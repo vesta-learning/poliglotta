@@ -1,0 +1,265 @@
+item: be-questions
+next_id: 29
+questions:
+- id: be-questions-0001
+  difficulty: 1
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: ___ your dad at home?
+  options:
+  - Are
+  - Is
+  answer: 1
+- id: be-questions-0002
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: error-id
+  prompt: Are the library open?
+  wrong_token: 0
+  accept:
+  - Is
+- id: be-questions-0003
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: gap
+  prompt: ___ she your friend? (be)
+  accept:
+  - Is
+- id: be-questions-0004
+  difficulty: 1
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: ___ this your seat?
+  options:
+  - Is
+  - Are
+  answer: 0
+- id: be-questions-0005
+  difficulty: 1
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: ___ we late?
+  options:
+  - Are
+  - Is
+  answer: 0
+- id: be-questions-0006
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: error-id
+  prompt: Is the children asleep?
+  wrong_token: 0
+  accept:
+  - Are
+- id: be-questions-0007
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: gap
+  prompt: ___ they in London? (be)
+  accept:
+  - Are
+- id: be-questions-0008
+  difficulty: 1
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: ___ your bags heavy?
+  options:
+  - Is
+  - Are
+  answer: 1
+- id: be-questions-0009
+  difficulty: 1
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: ___ I right?
+  options:
+  - Are
+  - Am
+  answer: 1
+- id: be-questions-0010
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: error-id
+  prompt: Are I on time?
+  wrong_token: 0
+  accept:
+  - Am
+- id: be-questions-0011
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: gap
+  prompt: ___ I next? (be)
+  accept:
+  - Am
+- id: be-questions-0012
+  difficulty: 1
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: ___ I in the photo?
+  options:
+  - Am
+  - Are
+  answer: 0
+- id: be-questions-0013
+  difficulty: 1
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: ___ you hungry?
+  options:
+  - Are
+  - Do
+  answer: 0
+- id: be-questions-0014
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: error-id
+  prompt: Do you a student?
+  wrong_token: 0
+  accept:
+  - Are
+- id: be-questions-0015
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: gap
+  prompt: ___ you ready now? (be)
+  accept:
+  - Are
+- id: be-questions-0016
+  difficulty: 1
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: ___ you at the park?
+  options:
+  - Do
+  - Are
+  answer: 1
+- id: be-questions-0017
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: in bed? / Is / the dog → ___
+  accept:
+  - Is the dog in bed?
+  - Is the dog in bed
+- id: be-questions-0018
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: closed? / Are / the shops → ___
+  accept:
+  - Are the shops closed?
+  - Are the shops closed
+- id: be-questions-0019
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: I / first? / Am → ___
+  accept:
+  - Am I first?
+  - Am I first
+- id: be-questions-0020
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: your sister / Is / a pilot? → ___
+  accept:
+  - Is your sister a pilot?
+  - Is your sister a pilot
+- id: be-questions-0021
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: at the airport? / Are / you → ___
+  accept:
+  - Are you at the airport?
+  - Are you at the airport
+- id: be-questions-0022
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: on the right train? / Are / we → ___
+  accept:
+  - Are we on the right train?
+  - Are we on the right train
+- id: be-questions-0023
+  difficulty: 3
+  tests: be-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: She is busy. → ___ busy?
+  accept:
+  - Is she
+- id: be-questions-0024
+  difficulty: 3
+  tests: be-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: I am early. → ___ early?
+  accept:
+  - Am I
+- id: be-questions-0025
+  difficulty: 3
+  tests: be-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: The bags are ready. → ___ ready?
+  accept:
+  - Are the bags
+- id: be-questions-0026
+  difficulty: 3
+  tests: be-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: The milk is warm. → ___ warm?
+  accept:
+  - Is the milk
+- id: be-questions-0027
+  difficulty: 3
+  tests: be-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: You are free. → ___ free?
+  accept:
+  - Are you
+- id: be-questions-0028
+  difficulty: 3
+  tests: be-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: They are safe. → ___ safe?
+  accept:
+  - Are they

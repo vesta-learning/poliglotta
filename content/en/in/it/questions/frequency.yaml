@@ -1,0 +1,102 @@
+item: frequency
+questions:
+- id: frequency-0001
+  explanation: I never eat meat. Never esprime già la negazione nell’inglese standard.
+  status: draft
+  distractors:
+    '0': Never esprime già la negazione nell’inglese standard.
+- id: frequency-0002
+  explanation: They never drive at night. Never esprime già la negazione nell’inglese standard.
+  status: draft
+  distractors:
+    '1': Never esprime già la negazione nell’inglese standard.
+- id: frequency-0003
+  explanation: We never drink coffee. Never esprime già la negazione nell’inglese standard.
+  status: draft
+- id: frequency-0004
+  explanation: You never call me. Never esprime già la negazione nell’inglese standard.
+  status: draft
+  distractors:
+    '1': Never esprime già la negazione nell’inglese standard.
+- id: frequency-0005
+  explanation: My friends never walk here. Never esprime già la negazione nell’inglese standard.
+  status: draft
+  distractors:
+    '0': Never esprime già la negazione nell’inglese standard.
+- id: frequency-0006
+  explanation: The boys never watch TV. Never esprime già la negazione nell’inglese standard.
+  status: draft
+- id: frequency-0007
+  explanation: We are always early. Are è già presente. L’avverbio segue be senza ripeterlo.
+  status: draft
+  distractors:
+    '1': Are è già presente. L’avverbio segue be senza ripeterlo.
+- id: frequency-0008
+  explanation: The shops are always busy. Are è già presente. L’avverbio segue be senza ripeterlo.
+  status: draft
+  distractors:
+    '0': Are è già presente. L’avverbio segue be senza ripeterlo.
+- id: frequency-0009
+  explanation: They are always kind. Are è già presente. L’avverbio segue be senza ripeterlo.
+  status: draft
+- id: frequency-0010
+  explanation: You are always welcome. Are è già presente. L’avverbio segue be senza ripeterlo.
+  status: draft
+  distractors:
+    '0': Are è già presente. L’avverbio segue be senza ripeterlo.
+- id: frequency-0011
+  explanation: The buses are always full. Are è già presente. L’avverbio segue be senza ripeterlo.
+  status: draft
+  distractors:
+    '1': Are è già presente. L’avverbio segue be senza ripeterlo.
+- id: frequency-0012
+  explanation: My hands are always cold. Are è già presente. L’avverbio segue be senza ripeterlo.
+  status: draft
+- id: frequency-0013
+  explanation: We always walk home. — Di solito metti always, often e never prima del verbo ordinario ma dopo be.
+    Never è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft
+- id: frequency-0014
+  explanation: He is often tired. — Di solito metti always, often e never prima del verbo ordinario ma dopo be.
+    Never è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft
+- id: frequency-0015
+  explanation: They never buy meat. — Di solito metti always, often e never prima del verbo ordinario ma dopo be.
+    Never è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft
+- id: frequency-0016
+  explanation: I am usually early. — Di solito metti always, often e never prima del verbo ordinario ma dopo be.
+    Never è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft
+- id: frequency-0017
+  explanation: She often reads here. — Di solito metti always, often e never prima del verbo ordinario ma dopo be.
+    Never è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft
+- id: frequency-0018
+  explanation: Our cat is always hungry. — Di solito metti always, often e never prima del verbo ordinario ma dopo
+    be. Never è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft
+- id: frequency-0019
+  explanation: I often swim. — Di solito metti always, often e never prima del verbo ordinario ma dopo be. Never
+    è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft
+- id: frequency-0020
+  explanation: He is always busy. — Di solito metti always, often e never prima del verbo ordinario ma dopo be.
+    Never è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft
+- id: frequency-0021
+  explanation: We never go out. — Di solito metti always, often e never prima del verbo ordinario ma dopo be. Never
+    è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft
+- id: frequency-0022
+  explanation: I am often tired. — Di solito metti always, often e never prima del verbo ordinario ma dopo be. Never
+    è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft
+- id: frequency-0023
+  explanation: They usually cook. — Di solito metti always, often e never prima del verbo ordinario ma dopo be.
+    Never è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft
+- id: frequency-0024
+  explanation: She is never late. — Di solito metti always, often e never prima del verbo ordinario ma dopo be.
+    Never è già negativo. Evita di aggiungere don't per dire mai.
+  status: draft

@@ -1,0 +1,16 @@
+slug: some-any
+category: foundations
+level: A1
+prerequisites:
+- existence
+- countability
+concepts:
+- some-any
+common_errors:
+- wrong: The fridge is empty. We don't have some milk.
+  right: The fridge is empty. We don't have any milk.
+  why: some-any
+- wrong: We have a oranges.
+  right: We have some oranges.
+  why: some-any
+status: draft

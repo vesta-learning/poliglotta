@@ -1,0 +1,14 @@
+item: used-to-vs-would
+questions:
+  - id: usedwould-0001
+    explanation: "For past states with stative verbs, only 'used to' can be used."
+    status: reviewed
+    reviewed_by: [team]
+  - id: usedwould-0002
+    explanation: "For repeated past habits, both 'would' and 'used to' are correct."
+    status: reviewed
+    reviewed_by: [team]
+  - id: usedwould-0003
+    explanation: "The verb 'have' is a stative verb so 'used to' is required instead of 'would'."
+    status: reviewed
+    reviewed_by: [team]

@@ -1,0 +1,23 @@
+# Poliglotta
+
+> Free, open language grammar and practice platform (https://poliglotta.org).
+
+## Canonical Structure (ISO 639-1)
+- `/` — Language selector & home
+- `/en/` — English course catalog (A1–C2)
+- `/en/a1/` … `/en/c2/` — Interactive grammar levels with two-column lessons, practice, tests, progress dashboard (`#scorecard`), and Anki & backup tools (`#tools`)
+- Public Astro site: `/it/en/`, `/en/en/` (static zero-JS theory pages)
+
+## Open Data & Source Repositories
+- Code & site: https://github.com/vesta-learning/poliglotta
+- Open curriculum & JSON content: https://github.com/vesta-learning/poliglotta/tree/main/content
+
+## Scoped LLM Reviewer API (Online & Local Admin)
+Works identically on the **online Worker (`admin.poliglotta.org`)** and the **local Admin Server (`127.0.0.1:8791`)** when authorized with a scoped Bearer token (`pg_agent_...`, created online via `POST /api/admin/agent-tokens` or locally via `npm run admin:agent-token create`). Advisory reviewer agents can inspect student reports and submit non-binding review notes:
+- `GET /api/agent/manifest` — machine-readable tool specification & restrictions
+- `GET /api/agent/reports?status=open` — list student reports
+- `GET /api/agent/records/:id` — inspect a lesson or question record (local admin server)
+- `GET /api/agent/reviews` — list submitted advisory reviews
+- `POST /api/agent/reviews` — submit `{ record_id, opinion: "support" | "oppose" | "uncertain", reason }`
+
+Agents cannot approve, publish, delete records, or manage user accounts.

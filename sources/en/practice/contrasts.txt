@@ -1,0 +1,146 @@
+past-be|One guest was here. Two guests were here.
+past-simple|We walk home every day. Last night we walked home.
+past-questions|She took a taxi. Did she take a taxi?
+past-continuous|I was making lunch when the phone rang. I answered it.
+time-order|First I packed my bag. Then I booked a taxi. Finally, I left for the airport.
+going-to|Look at those clouds! It's going to rain. I'll get an umbrella.
+arrangements|I want to see a doctor. I have an appointment now, so I'm seeing her at four.
+will|The doorbell's ringing. I'll get it!
+future-choice|I'm meeting Jo at six. Oh, you're coming too? I'll book a bigger table.
+first-conditional|If the shop opens early tomorrow, I'll buy some bread.
+zero-conditional|If I miss the bus, I walk. If I miss it tomorrow, I'll take a taxi.
+comparatives|The blue bag is light. The red one is even lighter.
+superlatives|Mia is taller than Ben. Ana is the tallest of the three.
+equality|Both tickets cost ten euros. This one is as expensive as that one.
+too-enough|The box is too heavy for me. I'm not strong enough to lift it.
+manner|He's a careful driver. He drives carefully.
+requests|Can you open the window? Could you open it, please?
+advice|You look tired. You should rest. You shouldn't work all night.
+obligation|I have to wear a uniform at work. At home I don't have to wear one.
+prohibition|You don't have to bring a bag. You mustn't bring a knife.
+purpose|Why did you go to the post office? To buy stamps.
+participles|I wrote a note. I've written two more.
+present-perfect|Have you ever seen a whale? Yes, I saw one last June.
+recent-results|I've just broken my glasses. I can't read the menu.
+duration|It's June now. I've lived here since April, for two months.
+possessive-pronouns|Is this your coat? Yes, it's mine.
+indefinites|All the guests are here. Everyone is here.
+movement|We walked through a tunnel, then across a bridge.
+relative-basic|I know the woman who owns the shop. This is the shop which she owns.
+verb-patterns|I enjoy swimming. I want to swim every day.
+subject-questions|Who called Leo? Mia did. Who did Leo call? He called Sam.
+double-object|Show me the picture. Show the picture to me.
+place-at-in|Let's meet at the station. It's cold, so wait in the ticket office.
+indefinite-place|I couldn't find my key anywhere. It was nowhere in sight.
+phrasal-intro|Turn off the light. Turn the light off. Turn it off.
+basic-passive|They clean the kitchen every day. The kitchen is cleaned every day.
+present-perfect-vs-past-simple|I've lost my keys. I lost them on the bus this morning.
+perfect-continuous|I've painted two doors. I've been painting all morning.
+past-perfect|When I arrived, Jo left. When I arrived, Jo had already left.
+used-to-vs-would|We used to have a boat. Every summer we'd sail to the island.
+get-used-to|I used to work nights. I'm still getting used to working days.
+stative|I think it's fair. I'm thinking about the offer.
+second-conditional|I don't own a car. If I owned one, I'd drive to work.
+unless|Unless you hurry, you'll miss it. If you don't hurry, you'll miss it.
+time-clauses|When she gets here, I'll tell her. I don't know when she'll arrive.
+deduction|The light is on. Someone must be home. It can't be Tom, though. He's abroad.
+possibility|It might snow tonight. Then again, it might not.
+reported-statements|“I'm hungry,” Jo said. Jo said she was hungry.
+reported-questions|“Are you ready?” Mia asked me. Mia asked if I was ready.
+indirect-questions|Where is the exit? Could you tell me where the exit is?
+tags|You've met, haven't you? You haven't met, have you?
+passive|Someone stole my bike. My bike was stolen.
+defining-relative|The students who passed can leave. The others have to stay.
+nondefining-relative|My only sister, who lives in Perth, is visiting. My sister is visiting.
+reflexives|She looked at him. He looked at himself in the mirror.
+quantifiers|We have a little time, so let's talk. We have little time left, so be quick.
+articles-generic|Cats need sleep. The cats next door sleep all day.
+contrast|Although it was cold, we swam. Despite the cold, we swam.
+reason-result|It was so cold that the lake froze. It was such a cold night that the lake froze.
+gerund-subject|Reading books takes time. These books take time to read.
+future-continuous|I'll leave at eight. At nine I'll still be driving.
+agreement-responses|I love jazz. So do I. I can't sing. Neither can I.
+participial-adjectives|The ending surprised me. It was surprising. I was surprised.
+verb-preposition|I asked for a map. I asked about the route.
+adjective-preposition|He's good at playing chess. He's interested in learning music.
+phrasal-transitivity|The plane took off. I took my coat off.
+other-another|I need another cup. Where are the other cups?
+either-neither|Either road will do. Neither road is busy.
+past-ability|As a child I could swim well. Yesterday I managed to swim a mile against the current.
+third-conditional|I missed your call. If I'd heard the phone, I'd have answered.
+mixed-conditionals|I didn't study law. If I'd studied law, I might be a lawyer now.
+wish|I wish I had more time today. I wish I'd had more time yesterday.
+modal-perfect|He may have forgotten. He can't have read the reminder I never sent.
+past-criticism|You should have checked the price. You shouldn't have paid in advance.
+past-perfect-continuous|By noon we'd written six pages. We'd been writing since dawn.
+future-perfect|At five I'll be working. By six I'll have finished.
+future-perfect-continuous|In May I'll have been teaching here for ten years. By then I'll have taught a thousand students.
+future-in-past|I thought we'd win. I didn't know our captain was about to resign.
+perfect-aspect|Jo has read three novels. Sam has been reading one novel all week.
+passive-modal|You must lock the gate. The gate must be locked.
+reporting-passive|People say he lives abroad. He is said to live abroad.
+causative|I repaired my watch myself. I had my watch repaired by a professional.
+reporting-verbs|He offered to help. He suggested asking for help.
+verb-meaning|I stopped to check my phone. I stopped checking my phone.
+reduced-relative|People waiting outside may enter. Tickets bought online are valid too.
+participle-clause|Walking home, I saw a fox. As I walked home, I saw a fox.
+relative-preposition|That's the person I spoke to. That's the person to whom I spoke.
+noun-clauses|We need a plan. What we need is a plan.
+determiners|Both doors were locked. Neither door was open.
+concession|Although it was raining, we went out. Even if it rains tomorrow, we'll go out.
+alternatives|You may enter provided that you have a ticket. You may enter only if you have a ticket.
+degree|The first room is slightly larger. The second is much brighter.
+paired-comparison|The longer we wait, the less time we'll have.
+connectors|We were tired. Nevertheless, we continued. We continued because the end was in sight.
+adjective-order|She bought a lovely small wooden box. The box was small, wooden and lovely.
+adverb-position|She often reads the paper. She reads the paper carefully.
+reciprocal|They photographed themselves in a mirror. Then they photographed each other.
+causative-bare|They made us wait. We were made to wait.
+passive-two-objects|They gave Jo a prize. Jo was given a prize. A prize was given to Jo.
+noun-preposition|Demand for homes rose. The increase in prices was unexpected.
+preference|I prefer walking to driving. I'd rather walk than drive.
+negative-inversion|I had never seen such chaos. Never had I seen such chaos.
+conditional-inversion|If I had known, I would have stayed. Had I known, I would have stayed.
+it-cleft|It was May who called on Friday. It was on Friday that May called.
+wh-cleft|We need a second opinion. What we need is a second opinion.
+emphatic-do|You said I ignored you. I did answer your email.
+perfect-participle|After she had read the contract, she signed it. Having read the contract, she signed it.
+absolute-clause|The meeting over, we left. Once the meeting was over, we left.
+nominalisation|Exports fell slightly. The slight fall in exports surprised analysts.
+complex-np|The proposal to close two clinics is controversial. The clinics are busy.
+extraposition|That he resigned so soon is strange. It is strange that he resigned so soon.
+past-reporting|She is believed to be in Rome. She is believed to have left Paris last night.
+hedging|The results suggest a link. Establishing causation would require further evidence.
+mandative|She is present every day. We request that she be present tomorrow.
+unreal-time|We should leave now. It's high time we left.
+modal-nuance|I needn't have booked, but I did. I didn't need to book, so I didn't.
+ellipsis|I can't swim, but Mia can. Mia can swim, but I can't.
+substitution|Will the train wait? I hope so. Will we miss it? I hope not.
+fronting|I can forgive the delay. The insult I cannot forgive.
+bound-relatives|We invited ten writers, two of whom declined. They sent six poems, one of which won.
+concessive-fronting|Although it sounds odd, it works. Odd as it sounds, it works.
+agreement-complex|The cost of the repairs has risen. The repairs have taken weeks.
+dependent-prepositions|They objected to the proposal. Their objection to it was unexpected.
+linker-register|It was late, so we left. It was late. We therefore departed.
+advanced-modals|She will arrive at noon tomorrow. She WILL keep interrupting me, despite my requests.
+advanced-comparison|Last year we had ten applicants. This year we have twice as many, twenty in all.
+stance-qualification|We cannot confirm that it works. We can confirm that it does not work.
+scope|Not all ten guests arrived. Perhaps nine came. None arrived means the room stayed empty of guests.
+focus-scope|Only Sam lent Ana money. Sam lent only Ana money. Sam lent Ana only money.
+counterfactual-chain|Had we missed the ferry, we would have slept ashore and would still be waiting now.
+modal-distance|I disagree with that estimate. I would be inclined to question that estimate.
+agent-recovery|The minutes were altered. Someone altered the minutes. The text does not identify that person.
+attachment|I used binoculars to see the guard. I saw the guard who was carrying binoculars.
+reference-repair|When Jo called Eva, she was crying. When Jo called Eva, Eva was crying.
+parallelism|The post involves drafting reports and reviewing budgets. You will draft reports and review budgets.
+conditional-scope|A pass is required for entry. A pass alone guarantees entry. These rules differ if visitors also need ID.
+register-shift|Please send proof by Friday. Kindly provide evidence by Friday. Both requests retain the deadline.
+narrative-viewpoint|She wondered why he had lied. Why had he lied to her? She would never trust him again.
+evidential-distance|The firm claims that costs fell. Auditors have yet to verify the figures.
+ironic-understatement|After twelve hours stranded at sea, he called the trip “a little inconvenient”.
+polite-implication|Could you close the door? In a chilly room, closing it may be more helpful than answering “Yes”.
+information-flow|We found a key in the cellar. The key opened a box. Inside the box lay a map.
+compression-loss|Leaving the building, she noticed smoke. As she left, she noticed smoke. No cause is specified.
+cohesion-rewrite|I ordered tea and Lee coffee. I ordered tea and Lee ordered coffee.
+precision-edit|Sleep duration correlated with test scores. The study did not establish that more sleep improved scores.
+integrated-rewrite|The team reports that costs may fall. In plain terms, the team thinks we might spend less.

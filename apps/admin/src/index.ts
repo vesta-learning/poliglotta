@@ -1,0 +1,737 @@
+import {listEditors,changeEditor} from './routes/editors.ts'
+import {
+  authenticateAgent,
+  handleAdminCreateAgentToken,
+  handleAdminListAgentTokens,
+  handleAdminRevokeAgentToken,
+  handleAgentCreateReview,
+  handleAgentListReviews,
+  handleAgentManifest,
+  handleAgentReports,
+} from './routes/agent.ts'
+import { FsBackend, GitHubBackend, type ContentStorage } from './backend/storage.ts'
+import { handleBootstrap, handleCreaInvito, handleLogin, handleRiscattaInvito, type Env } from './routes/auth.ts'
+import { handleGetItem, handleGetQuestions, handleSalvaItem, handleSalvaQuestions } from './routes/items.ts'
+import { handleApproveProposal, handleListProposals, handleRejectProposal } from './routes/proposals.ts'
+import { handleCreaSegnalazione, handleListSegnalazioni, handleRisolviSegnalazione } from './routes/reports.ts'
+import { handleListRevisions, handleRollbackByAuthor, handleRollbackRevision } from './routes/revisions.ts'
+import {
+  handleCastVote,
+  handleGetMyReputation,
+  handlePriorityQueue,
+  handleTeacherVerdict,
+} from './routes/reputation.ts'
+import {
+  handleAdminListUsers,
+  handleAdminSetUserRole,
+  handleGetMe,
+  handleGetProgress,
+  handleLeaderboard,
+  handleRecoverAccount,
+  handleRegister,
+  handleSaveProgress,
+  handleUpdateProfile,
+  type UserRole,
+} from './routes/users.ts'
+
+export type { Env }
+
+function ottieniStorage(env: Env & { GITHUB_TOKEN?: string; GITHUB_REPO?: string; STORAGE?: ContentStorage }): ContentStorage {
+  if (env.STORAGE) return env.STORAGE
+  if (env.GITHUB_TOKEN && env.GITHUB_REPO) {
+    return new GitHubBackend(env.GITHUB_REPO, env.GITHUB_TOKEN)
+  }
+  return new FsBackend()
+}
+
+async function autentica(req: Request, db: D1Database) {
+  const authHeader = req.headers.get('Authorization')
+  const cookieHeader = req.headers.get('Cookie')
+  let token: string | null = null
+
+  if (authHeader?.startsWith('Bearer ')) {
+    token = authHeader.slice(7).trim()
+  } else if (cookieHeader) {
+    const match = cookieHeader.match(/session=([^;]+)/)
+    if (match) token = match[1]!
+  }
+
+  if (!token) return null
+
+  const row = await db.prepare(
+    'SELECT u.id, u.email, u.ruolo, u.trusted, s.expires_at FROM sessioni s JOIN utenti u ON s.user_id = u.id WHERE s.token = ? AND u.id NOT IN (SELECT editor FROM suspended_editors)',
+  ).bind(token).first<{
+    id: string
+    email: string
+    ruolo: UserRole
+    trusted: number
+    expires_at: string
+  }>()
+
+  if (!row || !(Date.parse(row.expires_at)>Date.now())) return null
+  return { id: row.id, email: row.email, ruolo: row.ruolo, trusted: Boolean(row.trusted) }
+}
+
+export default {
+  async fetch(req: Request, env: Env & { GITHUB_TOKEN?: string; GITHUB_REPO?: string; STORAGE?: ContentStorage }): Promise<Response> {
+    const url = new URL(req.url)
+    const path = url.pathname
+    const method = req.method
+
+    // CORS preflight
+    if (method === 'OPTIONS') {
+      return new Response(null, {
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+        },
+      })
+    }
+
+    const storage = ottieniStorage(env)
+    try {
+      // Strictly-scoped advisory-only LLM Reviewer API (never authenticates as a human session).
+      if (path.startsWith('/api/agent/')) {
+        const agent = await authenticateAgent(req, env.DB)
+        if (!agent) return Response.json({ error: 'Token agente non valido' }, { status: 401 })
+        if (path === '/api/agent/manifest' && method === 'GET') {
+          return handleAgentManifest(agent)
+        }
+        if (path === '/api/agent/reports' && method === 'GET') {
+          return await handleAgentReports(req, env.DB, agent)
+        }
+        if (path === '/api/agent/reviews' && method === 'GET') {
+          return await handleAgentListReviews(req, env.DB, agent)
+        }
+        if (path === '/api/agent/reviews' && method === 'POST') {
+          return await handleAgentCreateReview(req, env.DB, agent)
+        }
+        return Response.json({ error: 'Endpoint agente non trovato' }, { status: 404 })
+      }
+
+      const utente = await autentica(req, env.DB)
+      if (path.startsWith('/api/admin/agent-tokens')) {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        if (path === '/api/admin/agent-tokens' && method === 'GET') {
+          return await handleAdminListAgentTokens(env.DB, utente)
+        }
+        if (path === '/api/admin/agent-tokens' && method === 'POST') {
+          return await handleAdminCreateAgentToken(req, env.DB, utente)
+        }
+        const revokeMatch = path.match(/^\/api\/admin\/agent-tokens\/([a-z0-9-]+)\/revoke$/)
+        if (revokeMatch && method === 'POST') {
+          return await handleAdminRevokeAgentToken(revokeMatch[1]!, env.DB, utente)
+        }
+        return Response.json({ error: 'Endpoint non trovato' }, { status: 404 })
+      }
+      if(path.startsWith('/api/editors')){
+        if(!utente)return Response.json({error:'Autenticazione richiesta'},{status:401})
+        if(path==='/api/editors'&&method==='GET')return await listEditors(env.DB,utente)
+        const match=path.match(/^\/api\/editors\/([a-z0-9-]+)$/)
+        if(match&&method==='POST')return await changeEditor(env.DB,utente,match[1]!,req)
+      }
+      if (path === '/api/auth/bootstrap' && method === 'POST') {
+        return await handleBootstrap(req, env)
+      }
+      if (path === '/api/auth/register' && method === 'POST') {
+        return await handleRegister(req, env)
+      }
+      if (path === '/api/auth/recover' && method === 'POST') {
+        return await handleRecoverAccount(req, env)
+      }
+      if (path === '/api/auth/login' && method === 'POST') {
+        return await handleLogin(req, env)
+      }
+      if (path === '/api/leaderboard' && method === 'GET') {
+        return await handleLeaderboard(env.DB)
+      }
+      if (path === '/api/me' && method === 'GET') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleGetMe(env.DB, utente)
+      }
+      if (path === '/api/me/profile' && (method === 'PUT' || method === 'POST')) {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleUpdateProfile(req, env.DB, utente)
+      }
+      if (path === '/api/me/progress' && method === 'GET') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleGetProgress(env.DB, utente)
+      }
+      if (path === '/api/me/progress' && (method === 'PUT' || method === 'POST')) {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleSaveProgress(req, env.DB, utente)
+      }
+      if (path === '/api/admin/users' && method === 'GET') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleAdminListUsers(req, env.DB, utente)
+      }
+      const userRoleMatch = path.match(/^\/api\/admin\/users\/([a-zA-Z0-9_-]+)\/role$/)
+      if (userRoleMatch && method === 'POST') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleAdminSetUserRole(userRoleMatch[1]!, req, env.DB, utente)
+      }
+      if (path === '/api/auth/invite' && method === 'POST') {
+        if (!utente) return new Response(JSON.stringify({ error: 'Autenticazione richiesta' }), { status: 401 })
+        return await handleCreaInvito(req, env, utente)
+      }
+      if (path === '/api/auth/register-invite' && method === 'POST') {
+        return await handleRiscattaInvito(req, env)
+      }
+
+      // API Items e Domande
+      const itemMatch = path.match(/^\/api\/items\/([a-z0-9-]+)$/)
+      if (itemMatch) {
+        if(!utente)return Response.json({error:'Autenticazione richiesta'},{status:401})
+        const slug = itemMatch[1]!
+        if (method === 'GET') return await handleGetItem(slug, storage)
+        if (method === 'PUT') {
+          if (!utente) return new Response(JSON.stringify({ error: 'Autenticazione richiesta' }), { status: 401 })
+          return await handleSalvaItem(slug, req, storage, env.DB, utente)
+        }
+      }
+
+      const qMatch = path.match(/^\/api\/questions\/([a-z0-9-]+)$/)
+      if (qMatch) {
+        if(!utente)return Response.json({error:'Autenticazione richiesta'},{status:401})
+        const slug = qMatch[1]!
+        if (method === 'GET') return await handleGetQuestions(slug, storage)
+        if (method === 'PUT') {
+          if (!utente) return new Response(JSON.stringify({ error: 'Autenticazione richiesta' }), { status: 401 })
+          return await handleSalvaQuestions(slug, req, storage, env.DB, utente)
+        }
+      }
+
+      // API Proposte
+      if (path === '/api/proposals' && method === 'GET') {
+        if (!utente) return new Response(JSON.stringify({ error: 'Autenticazione richiesta' }), { status: 401 })
+        return await handleListProposals(env.DB, utente)
+      }
+      const propApproveMatch = path.match(/^\/api\/proposals\/([a-z0-9-]+)\/approve$/)
+      if (propApproveMatch && method === 'POST') {
+        if (!utente) return new Response(JSON.stringify({ error: 'Autenticazione richiesta' }), { status: 401 })
+        return await handleApproveProposal(propApproveMatch[1]!, env.DB, storage, utente)
+      }
+      const propRejectMatch = path.match(/^\/api\/proposals\/([a-z0-9-]+)\/reject$/)
+      if (propRejectMatch && method === 'POST') {
+        if (!utente) return new Response(JSON.stringify({ error: 'Autenticazione richiesta' }), { status: 401 })
+        return await handleRejectProposal(propRejectMatch[1]!, env.DB, utente)
+      }
+
+      // API Revisioni e Rollback
+      if (path === '/api/revisions' && method === 'GET') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleListRevisions(req, env.DB, utente)
+      }
+      const revAuthorRollbackMatch = path.match(/^\/api\/revisions\/author\/([a-zA-Z0-9_-]+)\/rollback$/)
+      if (revAuthorRollbackMatch && method === 'POST') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleRollbackByAuthor(revAuthorRollbackMatch[1]!, req, env.DB, storage, utente)
+      }
+      const revRollbackMatch = path.match(/^\/api\/revisions\/([a-zA-Z0-9_-]+)\/rollback$/)
+      if (revRollbackMatch && method === 'POST') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleRollbackRevision(revRollbackMatch[1]!, req, env.DB, storage, utente)
+      }
+
+      // API Segnalazioni
+      if (path === '/api/reports' && method === 'POST') {
+        return await handleCreaSegnalazione(req, env.DB)
+      }
+      if (path === '/api/reports' && method === 'GET') {
+        return await handleListSegnalazioni(env.DB, utente)
+      }
+      const reportResolveMatch = path.match(/^\/api\/reports\/([a-z0-9-]+)\/resolve$/)
+      if (reportResolveMatch && method === 'POST') {
+        return await handleRisolviSegnalazione(reportResolveMatch[1]!, env.DB, utente)
+      }
+
+      // API Voti, Reputazione e Revisione Professori
+      if (path === '/api/votes' && method === 'POST') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleCastVote(req, env.DB, utente)
+      }
+      if (path === '/api/reputation/me' && method === 'GET') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleGetMyReputation(env.DB, utente)
+      }
+      if (path === '/api/review/queue' && method === 'GET') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handlePriorityQueue(req, env.DB, utente)
+      }
+      if (path === '/api/review/verdict' && method === 'POST') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleTeacherVerdict(req, env.DB, utente)
+      }
+
+      // Dashboard Admin completa
+      if (path === '/' || path === '/admin') {
+        const html = `<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Poliglotta Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23152c53'/%3E%3Cpath d='M40 50v10l5-3.4L50 60V50z' fill='%23c85a3b'/%3E%3Crect x='11' y='9' width='42' height='44' rx='6' fill='%23fbf9f1'/%3E%3Cpath fill='%23ad371e' d='M29 21c-5.5 0-9.5 3.6-9.5 8.5 0 4.8 4 8.5 9.5 8.5h1.5V21H29z'/%3E%3Crect x='30.5' y='21' width='4.5' height='27' rx='1.5' fill='%23152c53'/%3E%3Crect x='38' y='21' width='4.5' height='27' rx='1.5' fill='%23152c53'/%3E%3Crect x='29' y='21' width='14.5' height='4.2' rx='1.5' fill='%23152c53'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #111827;
+      --card: #1f2937;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #374151;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    body { overflow-wrap: anywhere; font-family: system-ui, -apple-system, sans-serif; margin: 0; background: var(--bg); color: var(--text); padding: 1.5rem; }
+    h1, h2, h3 { color: var(--text); margin-top: 0; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .badge { background: var(--accent); color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .tab { padding: 0.6rem 1.2rem; background: transparent; border: none; color: var(--muted); cursor: pointer; font-weight: 600; border-bottom: 2px solid transparent; }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .card { background: var(--card); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid var(--border); }
+    label { display: block; margin-top: 0.75rem; color: var(--muted); font-size: 0.875rem; }
+    input, select, textarea, button { padding: 0.6rem; margin-top: 0.3rem; font: inherit; border-radius: 6px; box-sizing: border-box; }
+    input, select, textarea { background: var(--bg); border: 1px solid var(--border); color: #fff; width: 100%; }
+    button { max-width: 100%; overflow-wrap: anywhere; background: var(--accent); color: #fff; border: none; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+    button:hover { background: var(--accent-hover); }
+    button.btn-danger { background: var(--danger); }
+    button.btn-success { background: var(--success); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,300px), 1fr)); gap: 1.5rem; }
+    .hidden { display: none !important; }
+    pre { background: var(--bg); padding: 1rem; border-radius: 6px; overflow-x: auto; color: #a5f3fc; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Poliglotta <span class="badge">Admin</span></h1>
+      <small style="color: var(--muted)">Pannello di controllo e gestione contenuti</small>
+    </div>
+    <div id="user-info"></div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab" data-tab="tab-guida">Guida admin</button>
+    <button class="tab active" data-tab="tab-login">Accesso</button>
+    <button class="tab" data-tab="tab-proposte">Proposte</button>
+    <button class="tab" data-tab="tab-revisioni">Revisioni &amp; Rollback</button>
+    <button class="tab" data-tab="tab-revisione-prof">Revisione Professori</button>
+    <button class="tab" data-tab="tab-segnalazioni">Segnalazioni</button>
+    <button class="tab" data-tab="tab-editor">Collaboratori</button>
+    <button class="tab" data-tab="tab-users">Utenti &amp; Ruoli</button>
+    <button class="tab" data-tab="tab-inviti">Inviti</button>
+  </div>
+
+  <div id="tab-guida" class="tab-content hidden">
+    <article class="card" style="max-width:65ch;line-height:1.6">
+      <h2>Da dove cominciare</h2>
+      <p>Questo Worker è un prototipo separato. Per leggere le lezioni e annotare i pareri apri la copia locale <code>dist/index.html</code> e scegli Revisione. Non serve un account. Il Worker non importa quei pareri.</p>
+      <h3>Accesso</h3>
+      <p>Usa solo dati di prova in locale. Il bootstrap inizializza il primo amministratore di un ambiente vuoto. Non serve per studiare o per esaminare le bozze.</p>
+      <h3>Proposte</h3>
+      <p>Prima di approvare confronta testo precedente, soluzione, alternative e spiegazione. L’approvazione del Worker può scrivere nei contenuti configurati. Un parere nella copia locale non produce questa modifica. Se non hai esaminato la differenza, lascia in sospeso.</p>
+      <h3>Segnalazioni</h3>
+      <p>Riproduci il problema con lo stesso quesito e la stessa lingua. Fai verificare la correzione a un secondo lettore, poi chiudi la segnalazione. Chiuderla da sola non cambia la domanda.</p>
+      <h3>Inviti</h3>
+      <p>Il prototipo distingue admin ed editor. Gli inviti creano solo editor. Tutti gli editor propongono modifiche. Sospendere un editor revoca le sessioni e blocca le proposte pendenti. La riattivazione richiede un nuovo accesso e nuove proposte. Mancano ruoli per lingua e ripristino dei contenuti. Non invitare ancora persone reali. Un docente deve poter proporre correzioni senza diventare amministratore.</p>
+    </article>
+  </div>
+
+  <div id="tab-login" class="tab-content">
+    <div class="grid">
+      <div class="card">
+        <h2>Accedi</h2>
+        <form id="form-login">
+          <label>Email o Username: <input type="text" id="login-email" value="admin@poliglotta.local" required></label>
+          <label>Password: <input type="password" id="login-password" required></label>
+          <p><button type="submit">Entra</button></p>
+        </form>
+        <div id="status-login"></div>
+      </div>
+      <div class="card">
+        <h2>Inizializza Admin (Bootstrap)</h2>
+        <form id="form-bootstrap">
+          <label>Password Segreta Bootstrap: <input type="password" id="boot-password" required></label>
+          <p><button type="submit">Esegui Bootstrap</button></p>
+        </form>
+        <div id="status-bootstrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-proposte" class="tab-content hidden">
+    <div class="card">
+      <h2>Coda Proposte da Revisionare</h2>
+      <button id="btn-carica-proposte">Aggiorna Elenco</button>
+      <div id="lista-proposte" style="margin-top: 1rem"></div>
+    </div>
+  </div>
+
+  <div id="tab-revisioni" class="tab-content hidden">
+    <div class="card">
+      <h2>Revisioni &amp; Rollback</h2>
+      <p>Storico delle modifiche approvate e salvate. Puoi annullare una singola modifica o tutte le modifiche di un autore.</p>
+      <button id="btn-carica-revisioni">Aggiorna Revisioni</button>
+      <p role="status" id="status-revisioni"></p>
+      <div id="lista-revisioni" style="margin-top: 1rem"></div>
+    </div>
+  </div>
+
+  <div id="tab-revisione-prof" class="tab-content hidden">
+    <div class="card">
+      <h2>Revisione Professori</h2>
+      <p>Coda prioritaria ordinata per punteggio pesato dei voti della comunità. Il verdetto del docente aggiorna la credibilità e i livelli dei votanti.</p>
+      <button id="btn-carica-queue">Aggiorna Coda</button>
+      <p role="status" id="status-queue"></p>
+      <div id="lista-queue" style="margin-top: 1rem"></div>
+    </div>
+  </div>
+
+  <div id="tab-segnalazioni" class="tab-content hidden">
+    <div class="card">
+      <h2>Segnalazioni Errori degli Studenti</h2>
+      <button id="btn-carica-segnalazioni">Aggiorna Elenco</button>
+      <div id="lista-segnalazioni" style="margin-top: 1rem"></div>
+    </div>
+  </div>
+
+  <div id="tab-editor" class="tab-content hidden">
+    <div class="card">
+      <h2>Collaboratori</h2>
+      <p>Identifica l’editor con l’ID riportato nella proposta. La sospensione chiude le sessioni e blocca le proposte pendenti. La riattivazione non riapre le vecchie proposte.</p>
+      <button id="load-editors">Aggiorna collaboratori</button>
+      <p role="status" id="editor-status"></p>
+      <div id="editors"></div>
+      <h3>Ultime 50 decisioni</h3>
+      <div id="events"></div>
+    </div>
+  </div>
+  <div id="tab-users" class="tab-content hidden">
+    <div class="card">
+      <h2>Utenti &amp; Ruoli</h2>
+      <p>Cerca un utente per username o email e assegna il ruolo appropriato.</p>
+      <label>Cerca: <input type="text" id="users-search" placeholder="username o email"></label>
+      <p><button id="btn-carica-users">Aggiorna Elenco</button></p>
+      <p role="status" id="status-users"></p>
+      <div id="lista-users" style="margin-top: 1rem"></div>
+    </div>
+  </div>
+  <div id="tab-inviti" class="tab-content hidden">
+    <div class="card">
+      <h2>Crea Invito Editor</h2>
+      <form id="form-invito">
+        <label>Ruolo: 
+          <select id="invito-ruolo">
+            <option value="editor">Editor</option>
+
+          </select>
+        </label>
+        <p><button type="submit">Genera Codice Invito</button></p>
+      </form>
+      <div id="status-invito"></div>
+    </div>
+  </div>
+
+  <script>
+    let tokenSalvato = localStorage.getItem('admin_token') || '';
+
+    function cambiaTab(tabId) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('hidden', c.id !== tabId));
+    }
+
+    document.querySelectorAll('.tab').forEach(t => {
+      t.addEventListener('click', () => cambiaTab(t.dataset.tab));
+    });
+
+    document.getElementById('form-login').onsubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        tokenSalvato = data.token;
+        localStorage.setItem('admin_token', tokenSalvato);
+        document.getElementById('status-login').textContent = '✅ Autenticato come ' + data.user.email + ' (' + data.user.ruolo + ')';
+        document.getElementById('user-info').textContent = data.user.email;
+      } else {
+        document.getElementById('status-login').textContent = '❌ Errore: ' + data.error;
+      }
+    };
+
+    document.getElementById('form-bootstrap').onsubmit = async (e) => {
+      e.preventDefault();
+      const password = document.getElementById('boot-password').value;
+      const res = await fetch('/api/auth/bootstrap', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      });
+      const data = await res.json();
+      document.getElementById('status-bootstrap').textContent = res.ok ? '✅ Account admin attivato!' : '❌ ' + data.error;
+    };
+
+    function element(parent, tag, text, action, css) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (action) node.onclick = action;
+      if (css) node.className = css;
+      parent.append(node);
+      return node;
+    }
+
+    async function loadEditors(){
+      const status=document.getElementById('editor-status');
+      const list=document.getElementById('editors');
+      const log=document.getElementById('events');
+      list.replaceChildren();
+      log.replaceChildren();
+      const res=await fetch('/api/editors',{headers:{Authorization:'Bearer '+tokenSalvato}});
+      const data=await res.json();
+      if(!res.ok){status.textContent=data.error;return;}
+      status.textContent=data.editors.length+' editor';
+      for(const editor of data.editors){
+        const card=element(list,'section','',null,'card');
+        element(card,'strong',editor.id+' · '+(editor.suspended?'Sospeso':'Attivo'));
+        element(card,'p',editor.pending+' proposte pendenti, di cui '+editor.held+' bloccate');
+        const reason=element(card,'textarea','');
+        reason.maxLength=500;
+        reason.placeholder='Motivo della decisione, senza dati personali';
+        reason.setAttribute('aria-label','Motivo per '+editor.id);
+        const label=editor.suspended?'Riattiva':'Sospendi';
+        element(card,'button',label,async()=>{
+          if(!reason.value.trim()){status.textContent='Inserisci un motivo.';reason.focus();return;}
+          if(!confirm(label+' editor '+editor.id+'?'))return;
+          const result=await fetch('/api/editors/'+editor.id,{
+            method:'POST',headers:{Authorization:'Bearer '+tokenSalvato,'Content-Type':'application/json'},
+            body:JSON.stringify({action:editor.suspended?'reinstate':'suspend',reason:reason.value})
+          });
+          if(!result.ok){status.textContent=(await result.json()).error;return;}
+          await loadEditors();
+          await caricaProposte();
+        });
+      }
+      for(const row of data.events){
+        element(log,'p',row.created_at+' · '+row.actor+' · '+(row.action==='suspend'?'sospensione':'riattivazione')+' · '+row.editor+' · '+row.reason);
+      }
+    }
+    document.getElementById('load-editors').onclick=loadEditors;
+
+    async function caricaProposte() {
+      const res = await fetch('/api/proposals', { headers: { Authorization: 'Bearer ' + tokenSalvato } });
+      const data = await res.json();
+      const cont = document.getElementById('lista-proposte');
+      if (!res.ok) { cont.textContent = 'Errore: ' + (data.error || 'Non autorizzato'); return; }
+      if (!data.proposte || data.proposte.length === 0) { cont.textContent = 'Nessuna proposta in attesa.'; return; }
+      cont.replaceChildren();
+      for (const p of data.proposte) {
+        const card = element(cont, 'div', '', null, 'card');
+        element(card, 'strong', p.item_slug + ' (' + p.tipo + ') — ' + p.user_id);
+        element(card, 'pre', p.payload);
+        if(p.held) element(card,'p','Bloccata al momento della sospensione. Occorre una nuova proposta.');
+        else element(card, 'button', 'Approva', () => accettaProposta(p.id), 'btn-success');
+        element(card, 'button', 'Rifiuta', () => rifiutaProposta(p.id), 'btn-danger');
+      }
+    }
+
+    async function accettaProposta(id) {
+      await fetch('/api/proposals/' + id + '/approve', { method: 'POST', headers: { Authorization: 'Bearer ' + tokenSalvato } });
+      caricaProposte();
+    }
+    async function rifiutaProposta(id) {
+      await fetch('/api/proposals/' + id + '/reject', { method: 'POST', headers: { Authorization: 'Bearer ' + tokenSalvato } });
+      caricaProposte();
+    }
+
+    document.getElementById('btn-carica-proposte').onclick = caricaProposte;
+
+    async function caricaRevisioni() {
+      const status = document.getElementById('status-revisioni');
+      const cont = document.getElementById('lista-revisioni');
+      cont.replaceChildren();
+      const res = await fetch('/api/revisions', { headers: { Authorization: 'Bearer ' + tokenSalvato } });
+      const data = await res.json();
+      if (!res.ok) { status.textContent = 'Errore: ' + (data.error || 'Non autorizzato'); return; }
+      const revisions = data.revisions || [];
+      status.textContent = revisions.length + ' revisioni';
+      if (revisions.length === 0) { cont.textContent = 'Nessuna revisione registrata.'; return; }
+      for (const r of revisions) {
+        const card = element(cont, 'div', '', null, 'card');
+        element(card, 'strong', r.item_slug + ' (' + r.tipo + ') · ' + (r.reverted_at ? 'Annullata' : 'Attiva'));
+        element(card, 'p', 'Autore: ' + r.author_id + ' · Approvata da: ' + r.approved_by + ' · ' + r.created_at);
+        if (r.reverted_at) {
+          element(card, 'p', 'Annullata il ' + r.reverted_at + ' da ' + r.reverted_by + ' (' + (r.revert_reason || '') + ')');
+        } else {
+          element(card, 'button', 'Annulla modifica', () => annullaRevisione(r.id), 'btn-danger');
+          element(card, 'button', 'Annulla tutto di questo autore', () => annullaRevisioniAutore(r.author_id), 'btn-danger');
+        }
+      }
+    }
+
+    async function annullaRevisione(id) {
+      if (!confirm('Annullare questa modifica?')) return;
+      const status = document.getElementById('status-revisioni');
+      const res = await fetch('/api/revisions/' + id + '/rollback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tokenSalvato },
+        body: JSON.stringify({ reason: 'Rollback manuale' })
+      });
+      const data = await res.json();
+      if (!res.ok) { status.textContent = 'Errore: ' + (data.error || 'Operazione non riuscita'); return; }
+      await caricaRevisioni();
+    }
+
+    async function annullaRevisioniAutore(authorId) {
+      if (!confirm('Annullare tutte le modifiche attive di ' + authorId + '?')) return;
+      const status = document.getElementById('status-revisioni');
+      const res = await fetch('/api/revisions/author/' + authorId + '/rollback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tokenSalvato },
+        body: JSON.stringify({ reason: 'Rollback di massa per autore' })
+      });
+      const data = await res.json();
+      if (!res.ok) { status.textContent = 'Errore: ' + (data.error || 'Operazione non riuscita'); return; }
+      await caricaRevisioni();
+    }
+
+    document.getElementById('btn-carica-revisioni').onclick = caricaRevisioni;
+
+    async function inviaVerdetto(recordId, verdict, note, editedPayload) {
+      const status = document.getElementById('status-queue');
+      const payload = { record_id: recordId, verdict: verdict };
+      if (note && note.trim()) payload.note = note.trim();
+      if (editedPayload !== undefined && editedPayload.trim()) payload.edited_payload = editedPayload.trim();
+      const res = await fetch('/api/review/verdict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tokenSalvato },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) { status.textContent = 'Errore: ' + (data.error || 'Operazione non riuscita'); return; }
+      status.textContent = 'Verdetto registrato per ' + data.record_id + ' (' + data.verdict + ') · Votanti aggiornati: ' + data.settled_voters;
+      await caricaCodaRevisione();
+    }
+
+    async function caricaCodaRevisione() {
+      const status = document.getElementById('status-queue');
+      const cont = document.getElementById('lista-queue');
+      cont.replaceChildren();
+      const res = await fetch('/api/review/queue', { headers: { Authorization: 'Bearer ' + tokenSalvato } });
+      const data = await res.json();
+      if (!res.ok) { status.textContent = 'Errore: ' + (data.error || 'Non autorizzato'); return; }
+      const queue = data.queue || [];
+      status.textContent = queue.length + ' elementi in coda';
+      if (queue.length === 0) { cont.textContent = 'Nessuna domanda votata in coda.'; return; }
+      for (const item of queue) {
+        const card = element(cont, 'section', '', null, 'card');
+        element(card, 'strong', item.record_id + ' · Priorità: ' + item.priority_score);
+        element(card, 'p', 'Voti negativi: ' + item.bad_votes + ' · Voti positivi: ' + item.good_votes + ' · Verdetti: ' + item.verdicts_count + ' · Ultimo voto: ' + item.latest_vote_at);
+        const noteInput = element(card, 'textarea', '');
+        noteInput.placeholder = 'Nota del docente (facoltativa)';
+        noteInput.setAttribute('aria-label', 'Nota per ' + item.record_id);
+        const editWrap = element(card, 'div', '', null, 'hidden');
+        const editInput = element(editWrap, 'textarea', '');
+        editInput.placeholder = 'Contenuto corretto (JSON o testo)';
+        editInput.setAttribute('aria-label', 'Modifica per ' + item.record_id);
+        element(editWrap, 'button', 'Salva modifica', () => inviaVerdetto(item.record_id, 'edited', noteInput.value, editInput.value), 'btn-success');
+        const actions = element(card, 'div', '');
+        element(actions, 'button', 'Conferma: è giusto', () => inviaVerdetto(item.record_id, 'correct', noteInput.value), 'btn-success');
+        element(actions, 'button', 'È sbagliato', () => inviaVerdetto(item.record_id, 'wrong', noteInput.value), 'btn-danger');
+        element(actions, 'button', 'Modifica', () => editWrap.classList.toggle('hidden'));
+      }
+    }
+    document.getElementById('btn-carica-queue').onclick = caricaCodaRevisione;
+
+    async function caricaSegnalazioni() {
+      const res = await fetch('/api/reports', { headers: { Authorization: 'Bearer ' + tokenSalvato } });
+      const data = await res.json();
+      const cont = document.getElementById('lista-segnalazioni');
+      if (!res.ok) { cont.textContent = 'Errore: ' + (data.error || 'Non autorizzato'); return; }
+      if (!data.segnalazioni || data.segnalazioni.length === 0) { cont.textContent = 'Nessuna segnalazione presente.'; return; }
+      cont.replaceChildren();
+      for (const s of data.segnalazioni) {
+        const card = element(cont, 'div', '', null, 'card');
+        element(card, 'strong', 'Domanda ' + s.domanda_id + ' · ' + s.status);
+        element(card, 'p', s.messaggio);
+        if (s.status === 'open') element(card, 'button', 'Segna come risolto', () => risolviSegnalazione(s.id), 'btn-success');
+      }
+    }
+
+    async function risolviSegnalazione(id) {
+      await fetch('/api/reports/' + id + '/resolve', { method: 'POST', headers: { Authorization: 'Bearer ' + tokenSalvato } });
+      caricaSegnalazioni();
+    }
+    document.getElementById('btn-carica-segnalazioni').onclick = caricaSegnalazioni;
+
+    const ALL_ROLES = ['student', 'contributor', 'moderator', 'teacher', 'editor', 'admin'];
+
+    async function caricaUtenti() {
+      const status = document.getElementById('status-users');
+      const cont = document.getElementById('lista-users');
+      const q = document.getElementById('users-search').value.trim();
+      cont.replaceChildren();
+      const query = q ? '?q=' + encodeURIComponent(q) : '';
+      const res = await fetch('/api/admin/users' + query, { headers: { Authorization: 'Bearer ' + tokenSalvato } });
+      const data = await res.json();
+      if (!res.ok) { status.textContent = 'Errore: ' + (data.error || 'Non autorizzato'); return; }
+      const users = data.users || [];
+      status.textContent = users.length + ' utenti';
+      if (users.length === 0) { cont.textContent = 'Nessun utente trovato.'; return; }
+      for (const u of users) {
+        const card = element(cont, 'section', '', null, 'card');
+        element(card, 'strong', (u.username || '—') + ' · ' + u.email);
+        element(card, 'p', 'Ruolo attuale: ' + u.ruolo + ' · Profilo pubblico: ' + (u.public_profile ? 'sì' : 'no'));
+        const select = element(card, 'select', '');
+        select.setAttribute('aria-label', 'Ruolo per ' + u.email);
+        for (const r of ALL_ROLES) {
+          const opt = element(select, 'option', r);
+          opt.value = r;
+          if (r === u.ruolo) opt.selected = true;
+        }
+        element(card, 'button', 'Salva ruolo', async () => {
+          const saveRes = await fetch('/api/admin/users/' + encodeURIComponent(u.id) + '/role', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tokenSalvato },
+            body: JSON.stringify({ ruolo: select.value })
+          });
+          const saveData = await saveRes.json();
+          if (!saveRes.ok) { status.textContent = 'Errore: ' + (saveData.error || 'Operazione non riuscita'); return; }
+          status.textContent = 'Ruolo aggiornato per ' + u.email + ': ' + saveData.ruolo;
+          await caricaUtenti();
+        });
+      }
+    }
+    document.getElementById('btn-carica-users').onclick = caricaUtenti;
+
+    document.getElementById('form-invito').onsubmit = async (e) => {
+      e.preventDefault();
+      const ruolo = document.getElementById('invito-ruolo').value;
+      const res = await fetch('/api/auth/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tokenSalvato },
+        body: JSON.stringify({ ruolo })
+      });
+      const data = await res.json();
+      document.getElementById('status-invito').textContent = res.ok ? '✅ Codice Invito: ' + data.code : '❌ Errore: ' + data.error;
+    };
+  </script>
+</body>
+</html>`
+        return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
+      }
+
+      return new Response(JSON.stringify({ error: 'Endpoint non trovato' }), { status: 404 })
+    } catch {
+      return Response.json({error:'Operazione non riuscita'},{status:500})
+    }
+  },
+}

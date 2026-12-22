@@ -1,0 +1,55 @@
+nome: English
+categorie:
+  foundations: Foundations
+  verbs: Verbs
+  verbs/tense-aspect: Tense and aspect
+concetti:
+  subject-pronouns: "Subject pronouns"
+  be-positive: "Present forms of be"
+  be-negative: "Negative be"
+  be-questions: "Questions with be"
+  articles-basic: "A or an?"
+  regular-plurals: "Regular plurals"
+  present-simple: "Habits and routines"
+  third-person: "Third-person endings"
+  third-person-y: "Studies or plays?"
+  present-negative: "Don't and doesn't"
+  present-questions: "Questions with do and does"
+  short-answers: "Short answers"
+  possessive-adjectives: "Whose is it?"
+  possessive-s: "Possessive ’s"
+  demonstratives: "Near or far?"
+  irregular-plurals: "Irregular plurals"
+  adjectives: "Adjective position"
+  definite-article: "From a and an to the"
+  existence: "There is and there are"
+  place: "In, on and under"
+  countability: "Countable and uncountable nouns"
+  some-any: "Some and any"
+  much-many: "How much or how many?"
+  time-prepositions: "Clock times and days"
+  frequency: "How often?"
+  wh-questions: "Where, when and why"
+  object-pronouns: "Object pronouns"
+  have-got: "Possession with have got"
+  can: "Ability and permission"
+  imperative: "Giving instructions"
+  continuous: "Actions in progress"
+  now-vs-usually: "Usually and right now"
+  likes: "Talking about likes"
+  basic-linkers: "Joining ideas"
+  finished-time: finished time
+  sequence-of-events: sequence of events
+  past-form: past form
+  unfinished-time: unfinished time
+  life-experience: life experience
+  result-in-present: result in present
+  participle-form: participle form
+  ongoing-past-action: ongoing past action
+  interrupted-action: interrupted action
+  simultaneous-past-actions: simultaneous past actions
+  past-states-used-to: past states (used to)
+  past-habits-would: past habits (would)
+  stative-verbs-restriction: stative verbs restriction
+status: reviewed
+reviewed_by: [ribben]

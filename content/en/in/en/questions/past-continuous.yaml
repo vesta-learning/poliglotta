@@ -1,0 +1,14 @@
+item: past-continuous
+questions:
+  - id: pastcont-0001
+    explanation: "Use the Past Continuous for an action in progress in the past."
+    status: reviewed
+    reviewed_by: [team]
+  - id: pastcont-0002
+    explanation: "The continuous action is interrupted by a Past Simple event."
+    status: reviewed
+    reviewed_by: [team]
+  - id: pastcont-0003
+    explanation: "For simultaneous past actions, use the continuous (-ing) form."
+    status: reviewed
+    reviewed_by: [team]

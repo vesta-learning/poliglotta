@@ -1,0 +1,266 @@
+item: present-simple
+next_id: 29
+questions:
+- id: present-simple-0001
+  difficulty: 1
+  tests: present-simple
+  status: draft
+  type: mcq
+  prompt: I ___ to work.
+  options:
+  - walks
+  - walk
+  answer: 1
+- id: present-simple-0002
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: error-id
+  prompt: They walks home every day.
+  wrong_token: 1
+  accept:
+  - walk
+- id: present-simple-0003
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: gap
+  prompt: We ___ in the park on Mondays. (walks)
+  accept:
+  - walk
+- id: present-simple-0004
+  difficulty: 1
+  tests: present-simple
+  status: draft
+  type: mcq
+  prompt: You ___ very fast.
+  options:
+  - walk
+  - walks
+  answer: 0
+- id: present-simple-0005
+  difficulty: 1
+  tests: present-simple
+  status: draft
+  type: mcq
+  prompt: We ___ at six.
+  options:
+  - eat
+  - eats
+  answer: 0
+- id: present-simple-0006
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: error-id
+  prompt: I eats rice for lunch.
+  wrong_token: 1
+  accept:
+  - eat
+- id: present-simple-0007
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: gap
+  prompt: My friends ___ here on Fridays. (eats)
+  accept:
+  - eat
+- id: present-simple-0008
+  difficulty: 1
+  tests: present-simple
+  status: draft
+  type: mcq
+  prompt: You ___ a lot of fruit.
+  options:
+  - eats
+  - eat
+  answer: 1
+- id: present-simple-0009
+  difficulty: 1
+  tests: present-simple
+  status: draft
+  type: mcq
+  prompt: They ___ tennis.
+  options:
+  - to play
+  - play
+  answer: 1
+- id: present-simple-0010
+  difficulty: 1
+  tests: present-simple
+  status: draft
+  type: mcq
+  prompt: We ___ cards after dinner.
+  options:
+  - play
+  - to play
+  answer: 0
+- id: present-simple-0011
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: gap
+  prompt: I ___ the piano. (plays)
+  accept:
+  - play
+- id: present-simple-0012
+  difficulty: 1
+  tests: present-simple
+  status: draft
+  type: mcq
+  prompt: My sisters ___ football.
+  options:
+  - play
+  - to play
+  answer: 0
+- id: present-simple-0013
+  difficulty: 1
+  tests: present-simple
+  status: draft
+  type: mcq
+  prompt: I ___ at night.
+  options:
+  - read
+  - reading
+  answer: 0
+- id: present-simple-0014
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: error-id
+  prompt: You reading every morning.
+  wrong_token: 1
+  accept:
+  - read
+- id: present-simple-0015
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: gap
+  prompt: We ___ together before bed. (reads)
+  accept:
+  - read
+- id: present-simple-0016
+  difficulty: 1
+  tests: present-simple
+  status: draft
+  type: mcq
+  prompt: The children ___ comics.
+  options:
+  - reading
+  - read
+  answer: 1
+- id: present-simple-0017
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: gap
+  task: order
+  prompt: swim / on Tuesdays / We → ___
+  accept:
+  - We swim on Tuesdays.
+  - We swim on Tuesdays
+- id: present-simple-0018
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: gap
+  task: order
+  prompt: my school / love / I → ___
+  accept:
+  - I love my school.
+  - I love my school
+- id: present-simple-0019
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: gap
+  task: order
+  prompt: live / in a village / You → ___
+  accept:
+  - You live in a village.
+  - You live in a village
+- id: present-simple-0020
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: gap
+  task: order
+  prompt: take / the train / They → ___
+  accept:
+  - They take the train.
+  - They take the train
+- id: present-simple-0021
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: gap
+  task: order
+  prompt: Our friends / bread / make → ___
+  accept:
+  - Our friends make bread.
+  - Our friends make bread
+- id: present-simple-0022
+  difficulty: 2
+  tests: present-simple
+  status: draft
+  type: gap
+  task: order
+  prompt: in the kitchen / The dogs / sleep → ___
+  accept:
+  - The dogs sleep in the kitchen.
+  - The dogs sleep in the kitchen
+- id: present-simple-0023
+  difficulty: 3
+  tests: present-simple
+  status: draft
+  type: gap
+  task: transform
+  prompt: He visits the zoo. → We ___ the zoo.
+  accept:
+  - visit
+- id: present-simple-0024
+  difficulty: 3
+  tests: present-simple
+  status: draft
+  type: gap
+  task: transform
+  prompt: She listens to music. → I ___ to music.
+  accept:
+  - listen
+- id: present-simple-0025
+  difficulty: 3
+  tests: present-simple
+  status: draft
+  type: gap
+  task: transform
+  prompt: Tom speaks Polish. → They ___ Polish.
+  accept:
+  - speak
+- id: present-simple-0026
+  difficulty: 3
+  tests: present-simple
+  status: draft
+  type: gap
+  task: transform
+  prompt: He teaches art. → You ___ art.
+  accept:
+  - teach
+- id: present-simple-0027
+  difficulty: 3
+  tests: present-simple
+  status: draft
+  type: gap
+  task: transform
+  prompt: She walks home. → The girls ___ home.
+  accept:
+  - walk
+- id: present-simple-0028
+  difficulty: 3
+  tests: present-simple
+  status: draft
+  type: gap
+  task: transform
+  prompt: The train stops here. → The trains ___ here.
+  accept:
+  - stop

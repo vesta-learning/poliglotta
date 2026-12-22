@@ -1,0 +1,25 @@
+---
+item: third-person-y
+title: Studies or plays?
+status: draft
+---
+
+Look at the letter before the final y. After a consonant replace y with -ies. After a vowel keep y and add -s. First check that the subject is third-person singular.
+
+> Mum studies Italian at night.
+
+In study, d is a consonant. Replace just the y with ies. Study becomes studies.
+
+> Nina plays the drums.
+
+In play, a is a vowel. Keep y and add -s.
+
+> He tries a different soup every day.
+
+In try, r is a consonant. Replace y with -ies.
+
+> Our cat stays inside in winter.
+
+The a in stay comes before y. Do not change y to i.
+
+Check the subject first. The babies cry, but The baby cries. Keep y when the verb is in its base form.

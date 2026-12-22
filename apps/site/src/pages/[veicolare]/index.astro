@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import { creaT, via } from '../../i18n.ts'
+import { corsi, corso, interfaccia, veicolari } from '../../contenuti.ts'
+
+export async function getStaticPaths() {
+  const elenco = await corsi()
+
+  return Promise.all((await veicolari()).map(async veicolare => {
+    const stringhe = await interfaccia(veicolare)
+    const disponibili = await Promise.all(
+      elenco.filter(c => c.veicolari.includes(veicolare)).map(async c => {
+        const catalogo = await corso(c.studiata, veicolare)
+        const items = [...catalogo.items.values()].filter(i => i.status === 'reviewed')
+        const domande = [...catalogo.pools.values()]
+          .flatMap(p => p.questions).filter(q => q.status === 'reviewed').length
+        return { studiata: c.studiata, nome: catalogo.nome, items: items.length, domande }
+      }),
+    )
+    return { params: { veicolare }, props: { stringhe, disponibili } }
+  }))
+}
+
+const { veicolare } = Astro.params
+const { stringhe, disponibili } = Astro.props
+const t = creaT(stringhe)
+const corsoPrincipale = disponibili[0]!
+---
+
+<Base
+  stringhe={stringhe}
+  veicolare={veicolare!}
+  studiata={corsoPrincipale.studiata}
+  titolo={t('home.eyebrow', { corso: corsoPrincipale.nome })}
+  descrizione={t('home.tesi')}
+>
+  <div class="colonna">
+    <p class="etichetta">{t('home.eyebrow', { corso: corsoPrincipale.nome })}</p>
+
+    <p class="frase frase-grande riga-scrittura esempio">
+      I <span class="vuoto">&nbsp;</span> that film three times.
+    </p>
+
+    <ul class="candidati">
+      <li><s>saw</s> <span class="perche">{t('home.sbagliato')}</span></li>
+      <li><strong>have seen</strong> <span class="perche">{t('home.giusto')}</span></li>
+    </ul>
+
+    <p class="tesi">{t('home.tesi')}</p>
+
+    <div class="comandi">
+      <a class="pulsante" href={via.test(veicolare!, corsoPrincipale.studiata, { modo: 'placement' })}>
+        {t('home.comincia')}
+      </a>
+      <a class="pulsante pulsante-quieto" href={via.mappa(veicolare!, corsoPrincipale.studiata)}>
+        {t('home.mappa')}
+      </a>
+    </div>
+
+    <p class="conto etichetta">
+      {t('home.conto', { item: corsoPrincipale.items, domande: corsoPrincipale.domande })}
+    </p>
+  </div>
+</Base>
+
+<style>
+  .esempio { margin-top: calc(var(--riga) * 0.5); margin-bottom: calc(var(--riga) * 0.75); }
+  .candidati {
+    list-style: none;
+    padding: 0;
+    margin-bottom: calc(var(--riga) * 1.5);
+    font-family: var(--grazie);
+    font-size: 1.125rem;
+  }
+  .candidati li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; }
+  .candidati s { color: var(--sbagliato); text-decoration-thickness: 1px; }
+  .candidati strong { color: var(--corretto); font-weight: 650; }
+  .perche { font-family: var(--bastone); font-size: 0.8125rem; color: var(--inchiostro-tenue); }
+  .tesi { font-size: 1.0625rem; max-width: 30rem; margin-bottom: calc(var(--riga) * 1.25); }
+  .conto { margin-top: calc(var(--riga) * 0.75); }
+</style>

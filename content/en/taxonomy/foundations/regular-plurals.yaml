@@ -1,0 +1,21 @@
+slug: regular-plurals
+category: foundations
+level: A1
+prerequisites:
+- articles-basic
+concepts:
+- regular-plurals
+common_errors:
+- wrong: I have two book's.
+  right: I have two books.
+  why: regular-plurals
+- wrong: I can see four boxs.
+  right: I can see four boxes.
+  why: regular-plurals
+- wrong: We visit two citys.
+  right: We visit two cities.
+  why: regular-plurals
+- wrong: The children have many toies.
+  right: The children have many toys.
+  why: regular-plurals
+status: draft

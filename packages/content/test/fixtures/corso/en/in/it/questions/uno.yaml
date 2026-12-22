@@ -1,0 +1,8 @@
+item: uno
+questions:
+  - id: uno-0001
+    explanation: perché sì
+    distractors:
+      "0": motivo zero
+    status: reviewed
+    reviewed_by: [tizio]

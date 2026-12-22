@@ -1,0 +1,114 @@
+item: third-person-y
+questions:
+- id: third-person-y-0001
+  explanation: Eva studies English. In study, d is a consonant. Replace just the y with ies. Study becomes studies.
+  status: draft
+  distractors:
+    '0': In study, d is a consonant. Replace just the y with ies. Study becomes studies.
+- id: third-person-y-0002
+  explanation: My friend studies at night. In study, d is a consonant. Replace just the y with ies. Study becomes studies.
+  status: draft
+- id: third-person-y-0003
+  explanation: She studies music. In study, d is a consonant. Replace just the y with ies. Study becomes studies.
+  status: draft
+- id: third-person-y-0004
+  explanation: Tom studies in London. In study, d is a consonant. Replace just the y with ies. Study becomes studies.
+  status: draft
+  distractors:
+    '1': In study, d is a consonant. Replace just the y with ies. Study becomes studies.
+- id: third-person-y-0005
+  explanation: He plays tennis. In play, a is a vowel. Keep y and add -s.
+  status: draft
+  distractors:
+    '1': In play, a is a vowel. Keep y and add -s.
+- id: third-person-y-0006
+  explanation: My cousin plays the guitar. In play, a is a vowel. Keep y and add -s.
+  status: draft
+- id: third-person-y-0007
+  explanation: The child plays outside. In play, a is a vowel. Keep y and add -s.
+  status: draft
+- id: third-person-y-0008
+  explanation: She plays chess on Fridays. In play, a is a vowel. Keep y and add -s.
+  status: draft
+  distractors:
+    '0': In play, a is a vowel. Keep y and add -s.
+- id: third-person-y-0009
+  explanation: She tries a new dish. In try, r is a consonant. Replace y with -ies.
+  status: draft
+  distractors:
+    '0': In try, r is a consonant. Replace y with -ies.
+- id: third-person-y-0010
+  explanation: He tries to help. In try, r is a consonant. Replace y with -ies.
+  status: draft
+- id: third-person-y-0011
+  explanation: The baby tries to walk. In try, r is a consonant. Replace y with -ies.
+  status: draft
+- id: third-person-y-0012
+  explanation: Ana tries again. In try, r is a consonant. Replace y with -ies.
+  status: draft
+  distractors:
+    '1': In try, r is a consonant. Replace y with -ies.
+- id: third-person-y-0013
+  explanation: Dad stays at home on Mondays. The a in stay comes before y. Do not change y to i.
+  status: draft
+  distractors:
+    '1': The a in stay comes before y. Do not change y to i.
+- id: third-person-y-0014
+  explanation: She stays with friends. The a in stay comes before y. Do not change y to i.
+  status: draft
+- id: third-person-y-0015
+  explanation: He stays after class. The a in stay comes before y. Do not change y to i.
+  status: draft
+- id: third-person-y-0016
+  explanation: The dog stays near me. The a in stay comes before y. Do not change y to i.
+  status: draft
+  distractors:
+    '0': The a in stay comes before y. Do not change y to i.
+- id: third-person-y-0017
+  explanation: She flies a kite. — Look at the letter before the final y. After a consonant replace y with -ies.
+    After a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft
+- id: third-person-y-0018
+  explanation: Tom tidies his room. — Look at the letter before the final y. After a consonant replace y with -ies.
+    After a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft
+- id: third-person-y-0019
+  explanation: My uncle enjoys sailing. — Look at the letter before the final y. After a consonant replace y with
+    -ies. After a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft
+- id: third-person-y-0020
+  explanation: The boy carries a box. — Look at the letter before the final y. After a consonant replace y with
+    -ies. After a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft
+- id: third-person-y-0021
+  explanation: The baby cries at night. — Look at the letter before the final y. After a consonant replace y with
+    -ies. After a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft
+- id: third-person-y-0022
+  explanation: He buys a ticket. — Look at the letter before the final y. After a consonant replace y with -ies.
+    After a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft
+- id: third-person-y-0023
+  explanation: She copies words. — Look at the letter before the final y. After a consonant replace y with -ies.
+    After a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft
+- id: third-person-y-0024
+  explanation: Mia stays late. — Look at the letter before the final y. After a consonant replace y with -ies. After
+    a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft
+- id: third-person-y-0025
+  explanation: He hurries home. — Look at the letter before the final y. After a consonant replace y with -ies.
+    After a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft
+- id: third-person-y-0026
+  explanation: Max pays by card. — Look at the letter before the final y. After a consonant replace y with -ies.
+    After a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft
+- id: third-person-y-0027
+  explanation: Ella studies art. — Look at the letter before the final y. After a consonant replace y with -ies.
+    After a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft
+- id: third-person-y-0028
+  explanation: The girl plays outside. — Look at the letter before the final y. After a consonant replace y with
+    -ies. After a vowel keep y and add -s. First check that the subject is third-person singular.
+  status: draft

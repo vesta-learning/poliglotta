@@ -1,0 +1,114 @@
+item: present-questions
+questions:
+- id: present-questions-0001
+  explanation: Does he work here? Il soggetto che segue è una terza persona singolare.
+  status: draft
+  distractors:
+    '0': Il soggetto che segue è una terza persona singolare.
+- id: present-questions-0002
+  explanation: Does Anna drive? Il soggetto che segue è una terza persona singolare.
+  status: draft
+- id: present-questions-0003
+  explanation: Does the train stop here? Il soggetto che segue è una terza persona singolare.
+  status: draft
+- id: present-questions-0004
+  explanation: Does she know you? Il soggetto che segue è una terza persona singolare.
+  status: draft
+  distractors:
+    '1': Il soggetto che segue è una terza persona singolare.
+- id: present-questions-0005
+  explanation: Do they live nearby? Il soggetto richiede do anche nella domanda.
+  status: draft
+  distractors:
+    '1': Il soggetto richiede do anche nella domanda.
+- id: present-questions-0006
+  explanation: Do you play football? Il soggetto richiede do anche nella domanda.
+  status: draft
+- id: present-questions-0007
+  explanation: Do we need milk? Il soggetto richiede do anche nella domanda.
+  status: draft
+- id: present-questions-0008
+  explanation: Do your parents work? Il soggetto richiede do anche nella domanda.
+  status: draft
+  distractors:
+    '0': Il soggetto richiede do anche nella domanda.
+- id: present-questions-0009
+  explanation: Does Tom play chess? Does precede il soggetto e il verbo resta alla forma base.
+  status: draft
+  distractors:
+    '0': Does precede il soggetto e il verbo resta alla forma base.
+- id: present-questions-0010
+  explanation: Does she play the violin? Does precede il soggetto e il verbo resta alla forma base.
+  status: draft
+- id: present-questions-0011
+  explanation: Does your sister play tennis? Does precede il soggetto e il verbo resta alla forma base.
+  status: draft
+- id: present-questions-0012
+  explanation: Does he play cards? Does precede il soggetto e il verbo resta alla forma base.
+  status: draft
+  distractors:
+    '1': Does precede il soggetto e il verbo resta alla forma base.
+- id: present-questions-0013
+  explanation: Where does he go on Fridays? Il verbo dopo soggetto e does non prende -es.
+  status: draft
+  distractors:
+    '1': Il verbo dopo soggetto e does non prende -es.
+- id: present-questions-0014
+  explanation: Does she go by bus? Il verbo dopo soggetto e does non prende -es.
+  status: draft
+- id: present-questions-0015
+  explanation: When does Jo go home? Il verbo dopo soggetto e does non prende -es.
+  status: draft
+- id: present-questions-0016
+  explanation: Does this road go to the beach? Il verbo dopo soggetto e does non prende -es.
+  status: draft
+  distractors:
+    '0': Il verbo dopo soggetto e does non prende -es.
+- id: present-questions-0017
+  explanation: Does he live in York? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings ottieni
+    Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft
+- id: present-questions-0018
+  explanation: Do your friends sing? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings ottieni
+    Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft
+- id: present-questions-0019
+  explanation: Do we need a map? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings ottieni
+    Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft
+- id: present-questions-0020
+  explanation: Does the bus stop here? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings
+    ottieni Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft
+- id: present-questions-0021
+  explanation: Do you have a pet? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings ottieni
+    Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft
+- id: present-questions-0022
+  explanation: Does Mia speak Italian? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings
+    ottieni Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft
+- id: present-questions-0023
+  explanation: Do you love cats? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings ottieni
+    Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft
+- id: present-questions-0024
+  explanation: Does she get up early? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings ottieni
+    Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft
+- id: present-questions-0025
+  explanation: Does Max walk to school? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings
+    ottieni Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft
+- id: present-questions-0026
+  explanation: Do they make coffee? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings ottieni
+    Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft
+- id: present-questions-0027
+  explanation: Does your brother work here? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings
+    ottieni Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft
+- id: present-questions-0028
+  explanation: Do we start now? — Metti Do o Does davanti al soggetto e il verbo base dopo. Da She sings ottieni
+    Does she sing? Con una parola interrogativa, mettila prima dell’ausiliare. Per be si usa invece l’inversione.
+  status: draft

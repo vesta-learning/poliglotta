@@ -1,0 +1,98 @@
+item: likes
+questions:
+- id: likes-0001
+  explanation: I like reading comics. After like use reading or to read, not a bare base form.
+  status: draft
+  distractors:
+    '0': After like use reading or to read, not a bare base form.
+- id: likes-0002
+  explanation: She likes reading poems. After like use reading or to read, not a bare base form.
+  status: draft
+- id: likes-0003
+  explanation: They like reading stories. After like use reading or to read, not a bare base form.
+  status: draft
+- id: likes-0004
+  explanation: He likes reading in bed. After like use reading or to read, not a bare base form.
+  status: draft
+  distractors:
+    '1': After like use reading or to read, not a bare base form.
+- id: likes-0005
+  explanation: Do you like reading magazines? After like use reading or to read, not a bare base form.
+  status: draft
+- id: likes-0006
+  explanation: We like reading together. After like use reading or to read, not a bare base form.
+  status: draft
+- id: likes-0007
+  explanation: I enjoy cooking dinner. Enjoy takes an -ing form here.
+  status: draft
+  distractors:
+    '1': Enjoy takes an -ing form here.
+- id: likes-0008
+  explanation: He enjoys cooking for us. Enjoy takes an -ing form here.
+  status: draft
+  distractors:
+    '0': Enjoy takes an -ing form here.
+- id: likes-0009
+  explanation: We enjoy cooking together. Enjoy takes an -ing form here.
+  status: draft
+- id: likes-0010
+  explanation: Do you enjoy cooking at home? Enjoy takes an -ing form here.
+  status: draft
+  distractors:
+    '0': Enjoy takes an -ing form here.
+- id: likes-0011
+  explanation: My friends enjoy cooking outside. Enjoy takes an -ing form here.
+  status: draft
+  distractors:
+    '1': Enjoy takes an -ing form here.
+- id: likes-0012
+  explanation: They enjoy cooking fish. Enjoy takes an -ing form here.
+  status: draft
+- id: likes-0013
+  explanation: They enjoy hiking. — Use like, love or enjoy with an -ing form for an activity you like. Like and
+    love also allow a to-infinitive. Use -ing after enjoy.
+  status: draft
+- id: likes-0014
+  explanation: We love dancing. — Use like, love or enjoy with an -ing form for an activity you like. Like and love
+    also allow a to-infinitive. Use -ing after enjoy.
+  status: draft
+- id: likes-0015
+  explanation: He likes fishing. — Use like, love or enjoy with an -ing form for an activity you like. Like and
+    love also allow a to-infinitive. Use -ing after enjoy.
+  status: draft
+- id: likes-0016
+  explanation: Do you like swimming? — Use like, love or enjoy with an -ing form for an activity you like. Like
+    and love also allow a to-infinitive. Use -ing after enjoy.
+  status: draft
+- id: likes-0017
+  explanation: I enjoy skating. — Use like, love or enjoy with an -ing form for an activity you like. Like and love
+    also allow a to-infinitive. Use -ing after enjoy.
+  status: draft
+- id: likes-0018
+  explanation: She loves painting. — Use like, love or enjoy with an -ing form for an activity you like. Like and
+    love also allow a to-infinitive. Use -ing after enjoy.
+  status: draft
+- id: likes-0019
+  explanation: I enjoy swimming. — Use like, love or enjoy with an -ing form for an activity you like. Like and
+    love also allow a to-infinitive. Use -ing after enjoy.
+  status: draft
+- id: likes-0020
+  explanation: She enjoys singing. — Use like, love or enjoy with an -ing form for an activity you like. Like and
+    love also allow a to-infinitive. Use -ing after enjoy.
+  status: draft
+- id: likes-0021
+  explanation: We enjoy running. — Use like, love or enjoy with an -ing form for an activity you like. Like and
+    love also allow a to-infinitive. Use -ing after enjoy.
+  status: draft
+- id: likes-0022
+  explanation: He enjoys writing. — Use like, love or enjoy with an -ing form for an activity you like. Like and
+    love also allow a to-infinitive. Use -ing after enjoy.
+  status: draft
+- id: likes-0023
+  explanation: They enjoy travelling. — Use like, love or enjoy with an -ing form for an activity you like. Like
+    and love also allow a to-infinitive. Use -ing after enjoy.
+  status: draft
+- id: likes-0024
+  explanation: I enjoy baking. — Use like, love or enjoy with an -ing form for an activity you like. Like and love
+    also allow a to-infinitive. Use -ing after enjoy.
+  status: draft

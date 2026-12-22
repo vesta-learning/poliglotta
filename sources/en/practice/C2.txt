@@ -1,0 +1,240 @@
+stance-qualification|Distinguish uncertainty about a claim from evidence against it. Check what the negative actually modifies.
+@ found no proof of harm. This [leaves harm possible/excludes harm].
+The % could not rule out a benefit. It [remains possible/is guaranteed].
+The * fails to establish safety. Safety is [unconfirmed/disproved].
+No clear effect emerged in &. This means [the evidence was inconclusive/the effect was exactly zero].
+@ proved the claim false. The claim [was refuted/merely lacks support].
+The % found evidence against the claim. This goes [beyond a mere absence of evidence/no further than silence].
+The results reported by @ do not [establish/establishes] causation.
+The * leaves open the possibility [of/at] harm.
+Evidence from & falls short [of/to] proof.
+The % stopped short of [claiming/claim] certainty.
+!No harm was detected. Harm is [not demonstrated/impossible].|Not disproved means [still possible/proved].|The trial ruled out a large effect but lacked the power to detect a small one. A faithful summary is that [a modest effect remains possible/a modest effect has been established].|The data are inconclusive. The issue is [unresolved/settled].
+scope|Test a paraphrase against all cases allowed by the original. Not all excludes unanimity but need not mean none.
+Not all the % attended. [At least one was absent/Nobody attended] necessarily follows.
+None of the % agreed. [No member agreed/Some agreed].
+@ did not sign every page. At least one page [lacks that signature/has that signature] necessarily.
+Not every # is open. [At least one is closed/All are closed] necessarily follows.
+No one in & voted twice. [Nobody there voted twice/Nobody there voted].
+The * rejects both proposals. [Neither is accepted/Exactly one is accepted].
+Not one of the % [was/have] present.
+Neither of the two claims in the * [is/have] true.
+By no means [did/does] every visitor agree with @ yesterday.
+Hardly any evidence from & [was/were] available.
+!Not everyone left. [At least one stayed/Nobody left] necessarily follows.|Neither won. [Both failed to win/One won].|No appeal was dismissed solely for lateness. Which possibility remains open? [An appeal was dismissed for lateness combined with another breach/An appeal was dismissed for lateness alone].|The minutes say “Not all the motions were defeated.” The only guaranteed conclusion is that [at least one motion escaped defeat/no motion was defeated].
+focus-scope|Place only close to the restricted constituent. Decide whether the contrast concerns an agent, an object or a circumstance.
+Exclude all other signers: [Only @ signed the form/@ signed only the form].
+Restrict the destination: [We travelled only to &/Only we travelled to &].
+Restrict the day: [@ works only on ^/Only @ works on ^].
+Exclude all other objects: [We copied only the */Only we copied the *].
+Restrict the visitors: [Only the % visited us/The % visited only us].
+Exclude other venues: [We met only at the #/Only we met at the #].
+Only after the meeting [did/do] @ object yesterday.
+Not until the * appeared [did/does] we learn the truth.
+Only when the % [spoke/speaking] did I understand.
+It was @ alone [who/whom] signed the form.
+!Restrict the payer: [Only Kim paid/Kim paid only rent].|Restrict the amount: [I paid only £5/Only I paid £5].|Restrict the day: [We open only on Fridays/Only we open on Fridays].|Restrict the object: [He took only tea/Only he took tea].
+counterfactual-chain|Anchor each unreal event to its own time. Use an earlier unreal cause with a current or continuing imagined consequence when required.
+Had @ accepted last year, @ [would be here now/would have been here last year]. Choose a present effect.
+If the % had signed, we [would still have funding/would have had funding only then]. Choose a continuing effect.
+Had the # survived, it would [be/been] open today.
+If I had moved to &, I would [be living/been living] there now.
+Had we read the *, we would [know/knew] the answer now.
+If @ knew the route, we might [have arrived/arrive] earlier yesterday.
+Had @ [acted/act] earlier, we would be safe now.
+Were the % better informed, they might have [chosen/chose] differently yesterday.
+If the # had survived, it would [stand/stood] here today.
+Without the * we might never have [known/knew].
+!Had we saved, we would [be/been] solvent now.|If she knew, she would [have called/call] yesterday.|Had they left, they would [be/been] there by now.|If I spoke Italian, I could [have helped/help] last night.
+modal-distance|Modal distance can soften disagreement while preserving it. Distinguish politeness from agreement and possibility from certainty.
+Disagree tactfully with @: [I would hesitate to endorse that/I agree without reservation].
+Question the * politely: [Might the figures need checking/The figures are certainly correct]?
+Soften a request to the %: [Could we reconsider this/We have already settled this]?
+Express guarded support for the # plan: [I could support it with safeguards/I reject it outright].
+Acknowledge @ without conceding the point: [I see your reasoning but remain unconvinced/You have completely persuaded me].
+Avoid overstating the results in &: [I would be cautious about generalising/The conclusion applies everywhere].
+I would be reluctant [to/for] contradict @ outright.
+One might [question/questions] the assumptions behind the *.
+I would prefer it if the % [waited/will wait] a little longer.
+Might it [be/is] premature to draw conclusions about &?
+!Polite doubt: [Might that be premature/That is certain]?|Guarded dissent: [I'm not entirely convinced/I fully agree].|Tentative recommendation: [We might consider it/We must do it].|A softened refusal: [I'm afraid I can't/Absolutely].
+agent-recovery|Restore an agent only when the text identifies one. Keep responsibility open if a passive clause leaves it unspecified.
+The * was withdrawn. The wording [leaves the agent unspecified/identifies the author as the agent].
+Approval was delayed by @. [@ delayed approval/@ requested approval].
+The % were consulted. [Someone consulted the %/The % initiated the consultation].
+The # was closed overnight. The decision maker [is not named/was the mayor].
+The audit in & was led by @. [@ led the audit/@ merely attended the audit].
+The * was sent to @. This identifies [the recipient/the sender].
+The * was approved [by/of] @ acting alone.
+Responsibility for the closure lies [with/at] the %.
+It was @ who [authorised/authorising] the transfer yesterday.
+The decision to close the # was attributed [to/at] the board.
+!The door was locked by someone. The person is [unidentified/identified as the owner].|The vote was delayed by Jo. [Jo delayed it/Jo opposed it].|The letter was sent to Sue. Sue is [recipient/sender].|The proposal was rejected. [No agent is named/The chair rejected it].
+attachment|Make it explicit whether a phrase modifies the action, the subject or the object. Preserve the intended reading without adding facts.
+@ used a lens to spot a bird. The lens was [an instrument used by @/carried by the bird].
+The % noticed a man carrying a camera. The camera was [with the man/necessarily used by the %].
+From the # I saw a bus. The opening phrase locates [the observer/the bus alone].
+The * on the desk was copied. On the desk identifies [the document/the copier].
+Using a drone, @ filmed the %. The operator was [@/one of the % by necessity].
+I packed the picture of & in a folder. The folder was in my bag. Which contained the picture directly? [The folder/The bag].
+Using a camera, @ [photographed/photographing] the procession.
+The * containing the photographs [was/were] misplaced.
+The % carrying cameras [were/was] asked to wait.
+Seen from above, the # [looks/look] tiny.
+!Using a mirror, I saw Jo. The mirror was used by [me/Jo].|The girl wearing glasses waved. The glasses were worn by [the girl/the observer].|From home I saw smoke. At home was [the observer/the fire necessarily].|The letter in the box was read. The box held [the letter/the reader].
+reference-repair|When two antecedents compete, repeat the intended name. If the context gives no basis for choosing, retain the ambiguity.
+@ met Jo. Jo smiled. Preserve the agent: [When @ met Jo, Jo smiled/When @ met Jo, @ smiled].
+The % called the guides because they were lost. Without context the pronoun “they” is [ambiguous/necessarily the guides].
+@ texted Kim after Kim landed. The arrival was [Kim's/@'s].
+The * replaced the previous version because the latter was incomplete. Incomplete refers to [the previous version/the replacement].
+The # and the station closed. The former reopened. Which one is explicitly said to have reopened? [The #/The station].
+@ phoned Lee after @ won. The winner was [@/Lee].
+Neither @ nor the % [were/is] present.
+The * and its appendix differ. The former [contains/contain] errors.
+The names in the * [refer/refers] to the %.
+Those of the % who applied [have/has] been notified.
+!Ana met Bea. The latter won. [Bea/Ana] won.|The book replaced the map. The former was new. [The book/The map] was new.|Max called Pat because Pat needed help. [Pat/Max] needed help.|Jo saw Kim after she arrived. The pronoun is [potentially ambiguous/necessarily Jo].
+parallelism|Align both coordinated elements at the same syntactic level. Locate the shared material before deciding where to put either or both.
+@ plans both to recruit and [to train/training of] staff.
+The % must either revise the * or [withdraw it/its withdrawal].
+The # needs both repairs and [funding/to fund].
+@ values accuracy, clarity and [brevity/to be brief].
+We went to & to listen and [to learn/learning of].
+The * aims to reduce costs and [increase efficiency/an increase in efficiency].
+@ is committed to reducing costs and [improving/improve] access.
+The % intend both to review and to [revise/revising] the policy.
+The * calls for greater openness and [accountability/accountable].
+We came to & to observe rather than to [intervene/intervening].
+!Either accept or [decline/a refusal].|She likes hiking and [swimming/to be a swimmer].|Both clarity and [precision/to be precise] matter.|We plan to teach and [to assess/assessment of].
+conditional-scope|Only if marks necessity. If can introduce a sufficient condition. Unless marks an exception. Do not silently reverse the direction.
+@ can enter only if registered. Registration is [required/guaranteed to secure entry].
+If the % approve, work begins. Approval is presented as [sufficient/necessarily the only route].
+The # opens only if funds arrive. Funding [is necessary/guarantees opening].
+The * is valid only if signed. An unsigned copy [is invalid/is automatically valid].
+@ may attend only if both referees agree. One approval alone [is insufficient/is sufficient].
+Unless the % object, we proceed. With no objection we [proceed/cancel].
+Only if @ agrees [can/does] the talks proceed.
+The % may attend provided [that/what] they register.
+Under no circumstances [may/does] the # be used without consent.
+Unless the * is signed it [remains/remain] invalid.
+!Only if invited may I enter. An invitation is [necessary/sufficient by itself].|If paid, we ship. Payment is [sufficient/the only possible condition].|Unless the chair objects, the vote will proceed. The chair objects. Taken strictly, the rule [does not settle whether the vote proceeds/requires the vote to be cancelled].|Only candidates who submitted a portfolio were interviewed. Maya submitted one. The statement [leaves her interview status open/guarantees she was interviewed].
+register-shift|Change formality while keeping the original condition, permission and degree of obligation intact.
+Make informal: Should @ require help, please call. → [If @ needs help, give us a call/@ must call before asking].
+Plain language: The % are not obliged to attend. → [They don't have to come/They must stay away].
+Make formal: Send the * by ^. → [Please submit the * by ^/Submission after ^ is preferred].
+Make informal: Entry to the # is prohibited. → [You can't go in/You don't need to go in].
+Make formal: @ can ask for more time. → [@ may request an extension/@ must request an extension].
+Plain language: Travel to & is optional. → [You can choose whether to go/You cannot go].
+Should @ [require/requires] further assistance, please respond.
+The % are under no obligation [to/for] attend.
+Visitors to the # are requested [to/for] wait.
+Please refrain [from/of] copying the *.
+!Formalise You may leave. → [Departure is permitted/Departure is compulsory].|Simplify Attendance is mandatory. → [You must come/You can come].|Simplify Should it rain. → [If it rains/It will rain].|Formalise You needn't pay. → [Payment is optional/Payment is prohibited].
+narrative-viewpoint|Free indirect narration can combine third person with a character's own time words and reactions, without a reporting frame.
+Choose free indirect thought: [@ was stranded. What now?/@ said that help was needed.]
+Choose explicit indirect reporting: [The % said they would leave/The % were trapped. How awful!]
+@ would leave & tomorrow. What a relief! Tomorrow may reflect [the character's time/the reader's calendar only].
+Choose direct speech: [@ said, “I need time.”/@ said that more time was needed.]
+Remove the reporting frame: [The % were safe. At last!/The % thought that they were safe.]
+Choose a character's reaction: [The # was shut. What rotten luck!/The # closed at six according to the schedule.]
+@ wondered where the % [had/have been] gone the previous day.
+Tomorrow @ would [leave/left] for good. What a thought!
+The % had [been/being] warned. Why had nobody listened?
+How could @ have [missed/miss] the warning?
+!Explicit report: [Jo said she was tired/Jo was tired. Why now?]|Direct speech: [He said, “Go.”/He told me to go.]|Free indirect thought: [She was late. What would they say?/She asked what they would say.]|A character's reaction: [How unfair!/The date was recorded.]
+evidential-distance|Attribute a claim to its source without treating it as established fact. Distinguish a reported belief from independent confirmation.
+@ claims the figures are sound. → [According to @, the figures are sound/The figures have been independently verified].
+The % allege misconduct. → [They report alleged misconduct/Misconduct has been proved].
+The * suggests a rise. → [A rise is possible/A rise is certain].
+The # reportedly closed. → [Reports say it closed/I witnessed the closure].
+@ denies involvement. The denial [does not settle the facts/proves innocence].
+Researchers in & suspect a link. → [A link is suspected/A causal link is established].
+@ is alleged to have [concealed/conceal] evidence.
+The * is said to [contain/contains] several errors.
+According [to/at] the %, the figures remain provisional.
+It has [been/being] claimed that the # is unsafe.
+!She claims victory. → [She says she won/Her win is certified].|Reportedly lost means [said to be lost/verified lost].|The auditor reports that the director denies authorising payment. Preserve both layers of attribution. [According to the auditor, the director disclaims responsibility for authorising payment/The auditor denies that the director authorised payment].|An unnamed official expects talks to resume. Preserve attribution and uncertainty. [An official anticipates fresh talks/Fresh talks have been formally scheduled].
+ironic-understatement|Read the contrast between the situation and the speaker's words. Understatement can convey strong criticism through deliberately mild language.
+After losing everything, @ called it a minor setback. In an ironic reading this [minimises a major loss/describes a trivial event literally].
+After a twelve-hour delay the % said “A little late.” They [understate the delay/exaggerate its length].
+The # collapsed. “A small repair job,” @ joked. The joke relies on [understatement/literal accuracy].
+The * contains hundreds of errors. “One or two slips,” said @ drily. This [downplays the problem/inflates the count].
+After a disastrous trip to &, @ called it “less than ideal”. The irony [softens a severe judgement/expresses complete satisfaction].
+The % lost the match by fifty points. “A narrow defeat,” they joked. This is [ironic minimisation/precise reporting].
+Calling the loss minor hardly [does/do] justice to the damage at the #.
+To describe the collapse in & as a setback [is/are] an understatement.
+The % were less [than/as] impressed with the chaos.
+@ could scarcely have [chosen/chose] a worse moment.
+!After a flood, “A bit damp” [understates/exaggerates] the damage.|The train is a day late. “Slight delay” [minimises/inflates] it.|After a total failure, “Not perfect” is [understated/exaggerated].|“Tiny bill” for a fortune, said ironically, signals [high cost/low cost].
+polite-implication|A question about possibility can function as an indirect request. Identify the expected action, not just the grammatical form.
+Pointing at an error, @ asks “Could we check this?” The likely aim is [a recheck/confirmation that it is correct].
+At the # a visitor asks “Would you mind closing the door?” The visitor most likely wants [the door shut/a discussion of the listener’s preferences].
+The % say “Perhaps we could lower the volume.” They suggest [making it quieter/raising it].
+@ tells a noisy group “Some people are trying to sleep.” The likely request is [less noise/more conversation].
+The editor asks whether the * could be shorter. The implied task is [condensing it/extending it].
+@ asks “Is there any chance of an extension?” This seeks [more time/an earlier deadline].
+Would @ mind [checking/check] the total again?
+Might the % [consider/considers] a shorter route?
+I was wondering [whether/will] the # might stay open.
+Would it be possible [to/for] revise the *?
+!At dinner, “Could you pass the salt?” requests [the salt/a skills test].|“Might we pause?” suggests [a break/a faster pace].|“Would you mind waiting?” requests [patience/immediate departure].|“Perhaps check the totals” asks for [verification/approval without checking].
+information-flow|Link sentences by starting with an idea already introduced before adding a new point. Keep the chain of reference visible.
+@ found a fault. Refer explicitly to the fault: [That fault affected delivery/Other matters arose].
+The % uncovered a gap. [This gap/These gaps] was costly.
+The # needs funding. Make funding the next topic: [That funding may come from donations/The roof is blue].
+The * raises two issues. [These issues/This issue] require attention.
+A storm hit &. Refer explicitly to the storm: [The storm damaged roads/Traffic exists].
+@ proposed a change. [This proposal/These proposals] attracted support.
+The * identified two flaws. Both [require/requires] attention.
+The % offered a solution. That solution [has/have] since failed.
+@ noticed an omission. This omission [explains/explain] the discrepancy.
+The # lost two grants. These losses [were/was] significant.
+!A leak appeared. Refer back explicitly: [The leak grew/Other issues arose].|Two risks emerged. [These risks/This risk] remain.|A rule changed. Refer back explicitly: [That rule now applies/Weather improved].|Three changes followed. [They/It] mattered.
+compression-loss|When expanding a participle clause, keep only the time or cause supported by context. Sequence alone does not establish a motive.
+Having read the *, @ left. Preserve time only: [After reading it/Because it was bad], @ left.
+Having visited &, the % resigned. This establishes [sequence/a reason for resigning].
+After meeting @, I withdrew. Preserve sequence: [I withdrew after the meeting/I withdrew because of @].
+Having checked the #, we returned. The check came [before the return/after the return].
+While drafting the *, @ listened to music. Preserve simultaneity: [The activities overlapped/The music began after the draft was finished].
+Because the % objected, we paused. To preserve causality use [because/merely after].
+Having [considered/consider] the *, @ adjourned the meeting.
+After [consulting/consult] the %, we took a break.
+Once the # had [closed/close], the staff left.
+While [visiting/visit] &, @ kept a diary.
+!Having arrived, he called. He called [after arriving/before arriving].|After lunch she left. Lunch [preceded departure/caused departure].|While waiting he read. The actions [overlapped/were necessarily consecutive].|She left because it hurt. Preserve [cause/time alone].
+cohesion-rewrite|Reconstruct omitted material using the first clause, then adjust person and agreement to the new subject.
+I like tea and @ coffee. → @ [likes coffee/likes tea].
+@ chose blue and the % red. → The % [chose red/rejected red].
+We went to & and @ to Rome. → @ [went to Rome/stayed in &].
+@ works here and the % there. → The % [work there/works there].
+The # opens at nine and the bank at ten. → The bank [opens at ten/closes at ten].
+I ordered soup and @ salad. → @ [ordered salad/ordered soup].
+@ has finished but the % [haven't/hasn't].
+The % objected and so [did/does] @ yesterday.
+In a remote hypothetical: I would sign the * if I [could/can].
+We were ready to leave & but @ [wasn't/didn't].
+!We analyse the figures and Priya the interviews. Priya [analyses the interviews/analyses the figures].|Kim bought rice and we bread. We [bought bread/sold bread].|I live here and Lou there. Lou [lives there/live there].|She ate rice and he soup. He [ate soup/cooked soup].
+precision-edit|Association does not specify direction or cause. Preserve the population, time window and uncertainty of the observation.
+The * links sleep and mood. → [They were associated/Sleep determined mood].
+Among the %, exercise correlated with health. This [does not establish causation/proves exercise caused health].
+A survey in & links income and travel. → [They varied together/Travel increased income by necessity].
+@ observed improvement after a change. This establishes [temporal order/a causal mechanism].
+The % reported less stress this week. Keep the scope: [They described a drop in stress this week/Stress fell permanently for everyone].
+The * records a correlation. Reverse causation [may remain possible/is impossible by definition].
+An association with the outcome in & [does/do] not prove causation.
+The * distinguishes correlation [from/at] causation.
+Nothing in the findings [allows/allow] @ to infer certainty.
+The % found no evidence [of/at] a long-term effect.
+!A link is [an association/proof of cause].|“After” does not entail [“because of”/“later than”].|In our sample refers to [participants/everyone].|A short-term gain [may fade/must last].
+integrated-rewrite|When adapting a claim to a new audience, check who made it, how certain it is and where or when it applies.
+@ suggests costs may fall in &. → [@ thinks costs could drop in &/Prices will fall everywhere].
+The % predict possible delays on ^. → [They say there may be delays on ^/Delays are certain all week].
+The * hints at a temporary gain. → [It suggests a short-lived benefit/It proves lasting success].
+@ reports progress in one #. → [According to @ one # improved/All sites improved].
+Results in & may not generalise. → [The findings might not apply elsewhere/The findings apply everywhere].
+The % suggest a modest saving. → [They think a small saving is possible/They guarantee major savings].
+The authors of the * [suggest/suggests] a limited benefit.
+Preserve uncertainty: @ thinks the change [might/will definitely] help.
+The % caution [against/under] generalising from this sample.
+The findings in & apply [to/at] adults only.
+!The team suspects a local effect. → [They think it may matter here/It always works].|A possible brief rise → [It might go up for a while/It will keep rising].|After adjustment, the apparent advantage largely disappeared in younger participants. Preserve the limits of the finding. [Adjustment left little of the apparent advantage in the younger group/Adjustment eliminated the advantage in all age groups].|One regional trial suggests a modest reduction in waiting times. Preserve every qualification. [A local trial points to a small possible decrease in waiting times/A local trial demonstrates a lasting reduction in waiting times].

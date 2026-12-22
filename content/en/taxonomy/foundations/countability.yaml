@@ -1,0 +1,15 @@
+slug: countability
+category: foundations
+level: A1
+prerequisites:
+- regular-plurals
+concepts:
+- countability
+common_errors:
+- wrong: The rice are ready.
+  right: The rice is ready.
+  why: countability
+- wrong: Two cups of tea is ready.
+  right: Two cups of tea are ready.
+  why: countability
+status: draft

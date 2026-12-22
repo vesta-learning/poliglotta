@@ -1,0 +1,21 @@
+slug: present-simple
+category: foundations
+level: A1
+prerequisites:
+- subject-pronouns
+concepts:
+- present-simple
+common_errors:
+- wrong: I walks to work.
+  right: I walk to work.
+  why: present-simple
+- wrong: We eats at six.
+  right: We eat at six.
+  why: present-simple
+- wrong: They to play tennis.
+  right: They play tennis.
+  why: present-simple
+- wrong: I reading at night.
+  right: I read at night.
+  why: present-simple
+status: draft

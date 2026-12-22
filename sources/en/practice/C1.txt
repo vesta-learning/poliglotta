@@ -1,0 +1,200 @@
+negative-inversion|A fronted negative or restrictive expression triggers auxiliary inversion. Supply do if there is no other auxiliary.
+Rarely [has @ spoken/@ has spoken] so freely.
+Never before [had the % seen/the % had seen] such chaos.
+Only then [did we understand/we understood] the *.
+At no time [was the #/the # was] unattended.
+Seldom [does @ visit/@ visits] &.
+Not until ^ [did the % respond/the % responded].
+!Never [have I/I have] felt better.|Only later [did he agree/he agreed].|Rarely [is it/it is] so quiet.|Under no circumstances [should we/we should] leave.
+conditional-inversion|In formal conditions replace if by moving had, were or should before the subject. Keep a past participle after had.
+Had @ [known/knew], we would have waited.
+Should the % [refuse/refused] our request, we would reconsider.
+Should the # [close/closes], call @.
+Had we [read/reading] the *, we might have objected.
+Should @ [need/needs] help, call us.
+Were it not [for/of] the %, we would fail.
+!Had we [met/meet], I'd have known.|Should he [call/calls], answer.|Were she [to ask/asked] me for advice, I would help.|Had they [paid/pay], we'd have stayed.
+it-cleft|Use it plus be to isolate the person, time or place being contrasted. The following clause supplies the background.
+It was @ [who/what] found the *.
+It was on ^ [that/what] the % arrived.
+It was in & [that/what] we first met @.
+It [was/were] the % who objected.
+It was the * [that/who] @ requested.
+It was outside the # [that/what] we waited.
+!It was Jo [who/what] won.|It was yesterday [that/what] I called.|Correct the object of the accusation, leaving the accuser unchanged. “Mira blamed the driver.” “No, [it was the dispatcher whom Mira blamed/it was the dispatcher who blamed the driver].”|Correct the date alone. “Did they sign in June?” “No, [it was in July that they signed/it was the chair who signed in June].”
+wh-cleft|A what clause can package familiar information as the subject. Put the point of focus after be.
+What @ needs [is/does] more time.
+What the % requested [was/did] a delay.
+What surprised me about & [was/did] the silence.
+What the * lacks [is/has] a conclusion.
+What I appreciate about @ [is/does] that willingness to help.
+What happened at the # [was/did] a misunderstanding.
+!What I want [is/does] peace.|What she bought [was/did] a book.|What counts [is/has] honesty.|What he said [was/did] a lie.
+emphatic-do|In emphatic statements do carries person and tense. The lexical verb returns to its base form.
+@ did [read/reads] the * after all.
+The % do [support/supports] the change.
+The # does [open/opens] on ^.
+We did [see/saw] @ in &.
+I do [understand/understood] the * now.
+@ does [know/knows] the % personally.
+!She does [care/cares].|We did [go/went].|They do [try/tries].|I did [write/wrote].
+perfect-participle|Having plus a participle locates a completed action before the main event. Both clauses normally share a subject.
+Having [seen/saw] the *, @ agreed.
+Having [left/leave] the #, we called @.
+Having [spoken/spoke] to the %, I changed my mind.
+Having [been/being] warned, @ declined.
+Having [taken/took] a train to &, we walked.
+Having [written/wrote] the *, @ went home.
+!Having [eaten/ate], I left.|Having [paid/pay], we waited.|Having [gone/went] home, she rested.|Having [been/being] invited, I came.
+absolute-clause|An absolute construction has its own subject and a non-finite predicate. It supplies background to the main clause.
+The meeting [over/is over], @ left.
+Weather [permitting/permits], the % will visit &.
+The * [signed/was signed], we left the #.
+All else [being/is] equal, @ would prefer &.
+The % [having left/have left], the hall fell silent.
+Time [allowing/allows], we'll discuss the *.
+!The work [done/was done], we rested.|Funds [permitting/permit], we'll go.|Everyone [having voted/has voted], we counted.|The doors [locked/were locked], I left.
+nominalisation|Turn a process into a noun phrase. Preserve direction, degree and participants. Rise sharply becomes a sharp rise.
+Costs rose sharply in &. → A sharp [rise/fall] in costs.
+The % refused to leave. → Their [refusal/refuse] to leave.
+@ decided to stay. → A [decision/decide] to stay.
+Attendance at the # declined slightly. → A slight [decline/increase] in attendance.
+The * was published late. → Late [publication/publish] of the *.
+Prices fell rapidly in &. → A rapid [fall/growth] in prices.
+!Numbers increased. → An [increase/decline] in numbers.|Sales fell. → A [fall/rise] in sales.|The board reluctantly withdrew its support. Retain the agent and its attitude. → [The board’s reluctant withdrawal of support/The reluctant withdrawal of support for the board].|Enrolment fell by nearly a third. Preserve the approximation. → [A fall of almost one third in enrolment/A fall of exactly one third in enrolment].
+complex-np|Identify the head noun and distinguish the following modifier from the complement that gives its content.
+The proposal [to expand/expand] the # was rejected.
+The decision [to send/sending to] @ abroad was final.
+The claim [that/what] the % had resigned was false.
+The * [submitted/submitting] by @ was brief.
+The need [to improve/improve] access to the # is clear.
+The possibility [of moving/to moving] to & appealed to us.
+!The decision [to sell/sell] stands.|The risk [of losing/to losing] is real.|The plan [to leave/leaving to] failed.|The suggestion [that/what] we stay was welcome.
+extraposition|Use anticipatory it when a long clause is postponed. Existential there normally introduces a noun phrase instead.
+[It/There] is unclear whether @ agrees.
+[It/There] surprised us that the % accepted.
+[It/There] seems likely that the # will close.
+[It/There] remains uncertain whether the * will change.
+[It/There] took @ a week to reach &.
+[It/There] was a relief to hear from the %.
+![It/There] seems that we won.|[It/There] is odd that he left.|[It/There] matters whether she agrees.|[It/There] was hard to wait.
+past-reporting|Use a perfect infinitive when the reported event is earlier than the current report. Passive events may need to have been plus a participle.
+@ is thought [to have/has] left & yesterday.
+The % are said to have [seen/saw] the *.
+The # is believed to have been [built/build] in 1910.
+The * is reported [to have been/to being] lost last week.
+@ is known to have [spoken/spoke] to the %.
+The % are alleged [to have/having] concealed the *.
+!He is said to have [fled/flee].|It is believed to have been [sold/sell].|They are thought [to have/have] left.|She is known to have [won/win].
+hedging|Hedges mark limits to an inference. Preserve the difference between preliminary evidence and conclusive proof.
+Preliminary data from & [may indicate/definitively prove] a trend. Choose caution.
+Avoid certainty: @ [appears to/undoubtedly does] support the plan.
+Limited evidence from the % [suggests/guarantees] a benefit. Keep the claim tentative.
+The * is inconclusive. An effect [cannot be ruled out/is certain].
+Soften the forecast for the #. Demand [could rise/will certainly rise].
+Retain doubt: the % [seem to agree/have unquestionably agreed].
+!Tentative: It [might/must necessarily] work.|Avoid overclaiming: results [suggest/prove conclusively] a link.|Limit the claim: [Some/All without exception] cases improved.|Leave room for doubt: [It appears/It is indisputable] that costs fell.
+mandative|In a formal mandative subjunctive use the base form for every subject, including be. A should construction is also possible.
+They requested that @ [attend/attends] the meeting. Use the subjunctive.
+We insist that the # [be/is] inspected. Use the subjunctive.
+The % recommended that @ [wait/waits]. Use the subjunctive.
+It is vital that the * [be/is] preserved. Use the subjunctive.
+I propose that @ [lead/leads] the team. Use the subjunctive.
+We demand that each of the % [receive/receives] a copy. Use the subjunctive.
+!Subjunctive: I ask that he [go/goes].|Subjunctive: We urge that it [be/is] kept.|Subjunctive: They insist she [stay/stays].|Subjunctive: I propose he [speak/speaks].
+unreal-time|After it is high time, a past form can express the view that a present action is overdue.
+It's high time @ [apologised/will apologise].
+It's high time the % [acted/will act].
+It's high time the # [was/will be] repaired.
+It's about time we [read/will read] the *.
+It's high time @ [took/takes] responsibility.
+It's about time the % [came/will come] back.
+!It's high time he [left/will leave].|It's about time you [knew/will know].|It's high time we [met/will meet].|It's high time she [paid/will pay].
+modal-nuance|Need not have done entails that the action occurred. Did not need to do describes absence of necessity without settling what happened.
+@ paid unnecessarily. @ needn't have [paid/pay].
+Make the past purchase explicit: The % [needn't have bought/didn't need to buy] tickets.
+We needn't have [taken/took] a taxi to &.
+@ needn't have [sent/send] the *.
+The % didn't need [to wait/waiting] at the #.
+No trip was necessary. We didn't need [to go/going] to &.
+!She needn't have [rushed/rush].|We didn't need [to call/calling].|The report was filed on time. We want to criticise the unnecessary rush while acknowledging that it occurred. [They needn't have rushed/They shouldn't have delayed].|The courier charged us even though delivery was included. Which wording explicitly entails payment? [We needn't have paid the fee/We didn't need to pay the fee].
+ellipsis|Leave out a recoverable verb phrase but keep an auxiliary appropriate to the new subject, tense and meaning.
+@ hasn't signed the *, but we [have/has].
+The % can stay, and I [can/am] too.
+I work in &, but @ [doesn't/isn't].
+@ was ready, but the % [weren't/didn't].
+We left the #, but they [didn't/weren't].
+I've read the *, and @ [has/does] too.
+!I can swim. She [can/is] too.|He left but I [didn't/wasn't].|We have paid but he [hasn't/doesn't].|I'm ready and they [are/do] too.
+substitution|So can replace an affirmative clause after think or hope. Hope not replaces a negative clause. One replaces a countable noun.
+Will @ attend? I hope [so/it].
+Is the # closed? I hope [not/no].
+Do the % agree? I think [so/to].
+We need a new * because the old [one/ones] is missing.
+Will @ object? I hope [not/no].
+We replaced two maps of &. The old [ones/one] were unreadable.
+!Is he coming? I hope [so/it].|Will it rain? I hope [not/no].|“Did the panel reject the appeal?” Express a tentative belief that it did. “I [think so/hope so].”|Four microphones were tested. Two failed. We replaced the faulty [ones/one] before the show.
+fronting|A fronted object can mark a contrast without ordinary question inversion. Trace the object back to its normal position.
+Front the object: [This * I remember/I remember this *].
+Front the place: [Outside the # we waited/We waited outside the #].
+Front the time: [On ^ we met @/We met @ on ^].
+Front the object: [That part @ understood/@ understood that part].
+Front the destination: [To & we went/We went to &].
+Front the object: [Those % I trust/I trust those %].
+!Front the object: [That I know/I know that].|Front the time: [At noon we left/We left at noon].|Front the place: [Here I stayed/I stayed here].|Front the object: [This I regret/I regret this].
+bound-relatives|Use a quantity plus of whom for a human group and of which for things. Choose agreement for the quantity selected.
+The %, two of [whom/which] I knew, arrived.
+We visited six buildings in &, one of [which/whom] was closed.
+@ invited ten people, none of [whom/which] came.
+I read two reports about the #, both of [which/whom] were useful.
+The %, several of [whom/who] spoke, remained calm.
+@ brought three maps, one of [which/that] was torn.
+!Two guests, both of [whom/which] sang, left.|Three bags, one of [which/whom] broke, arrived.|Five pilots, all of [whom/that] passed, stayed.|Four books, two of [which/that] sold well, remain.
+concessive-fronting|Put the quality first in adjective plus as plus subject and verb. The main clause describes an unexpected outcome.
+Tired [as @ was/as was @], @ completed the work.
+Busy [as they were/as were they], the % helped.
+Old [as it was/as was it], the # remained safe.
+Brief [as it was/as was it], the * was useful.
+Difficult [as it seemed/as seemed it], @ succeeded.
+Cold [as it was/as was it], we explored &.
+!Young [as he was/as was he], he knew.|Late [as it was/as was it], we stayed.|Hard [as it seemed/as seemed it], I tried.|Poor [as they were/as were they], they shared.
+agreement-complex|Locate the head of the subject. A nearby plural inside a prepositional phrase does not control agreement.
+The number of % [has/have] risen.
+The cost of repairs to the # [is/are] rising.
+The results of the study in & [are/is] clear.
+A list of names in the * [was/were] missing.
+The reasons for the delay in & [remain/remains] unclear.
+The quality of the maps @ bought [varies/vary].
+!The price of eggs [has/have] risen.|The pages of the book [are/is] torn.|The cause of the delays [is/are] clear.|The keys to the door [were/was] lost.
+dependent-prepositions|Check which preposition the head word requires. Some related nouns keep the verb's preposition, while others change it.
+Our reliance [on/of] @ has increased.
+The * refers [to/at] the %.
+The % objected [to/of] the plan.
+Demand [for/of] housing in & rose.
+@ is responsible [for/of] the #.
+The * makes reference [to/at] the decision.
+!We rely [on/at] her.|They object [to/of] it.|The need [for/of] help grew.|He is capable [of/to] change.
+linker-register|Select a connector that signals the intended relation and fits the audience. A formal concession can begin with nevertheless.
+Formal concession: The * was short. [Nevertheless,/Therefore,] it covered every issue.
+Formal consequence: The # was unsafe. [Consequently,/Conversely,] it was closed.
+Formal contrast: The % disagreed. [However,/Accordingly,] they cooperated despite this.
+Formal addition: @ supplied evidence. [Furthermore,/Instead,] @ also provided references.
+Formal concession: The study in & was small. [Nevertheless,/Consequently,] the results warrant attention.
+Formal conclusion: The % met all requirements. [Accordingly,/By the way,] funding was approved.
+!Formal concession: Funds were scarce. [Nevertheless,/Therefore,] we persisted.|Formal addition: It is safe. [Moreover,/Instead,] it is affordable.|The bridge failed its safety inspection. Introduce the direct consequence. [Consequently,/Nevertheless,] the council closed it to traffic.|The sample was small. [Nevertheless,/Consequently,] the results proved remarkably robust. Mark a contrast, not a result.
+advanced-modals|Stressed will can express irritation at repeated behaviour. Would can describe a past habit or refusal. Always read the surrounding context.
+@ WILL keep interrupting! This conveys [annoyance/a timetable].
+The % WOULD leave the door open despite repeated warnings. This suggests [a persistent habit/a single prediction].
+The key at the # wouldn't turn despite repeated attempts. This indicates [persistent failure/a future plan].
+@ will [keep/keeps] asking the same question!
+As children the % would [gather/gathered] near the # every day.
+@ wouldn't [listen/listened] despite my repeated requests.
+!He WILL interrupt! This may express [annoyance/a promise].|The car wouldn't [start/started].|She will [keep/keeps] complaining!|Each summer he would [visit/visited].
+advanced-comparison|Put the multiplier before as. Use many with plural count nouns and much with mass nouns. Compare like quantities.
+The # uses twice as [much/many] electricity as ours.
+@ processed three times as [many/much] requests as I did.
+The % spent half as [much/many] time as expected.
+We saw twice as many visitors in & [as/than] last year.
+The * contains twice as [many/much] errors as before.
+@ earns half [as much as/as much than] I do.
+!Twice as [much/many] water was used.|Half as [many/much] cars passed.|It cost three times as much [as/than] mine.|We spent half as [much/many] money.

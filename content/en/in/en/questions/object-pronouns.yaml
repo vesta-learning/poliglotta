@@ -1,0 +1,94 @@
+item: object-pronouns
+questions:
+- id: object-pronouns-0001
+  explanation: I know him well. The male pronoun is an object here.
+  status: draft
+  distractors:
+    '0': The male pronoun is an object here.
+- id: object-pronouns-0002
+  explanation: She helps him every day. The male pronoun is an object here.
+  status: draft
+- id: object-pronouns-0003
+  explanation: We play with him. The male pronoun is an object here.
+  status: draft
+- id: object-pronouns-0004
+  explanation: This is for him. The male pronoun is an object here.
+  status: draft
+  distractors:
+    '1': The male pronoun is an object here.
+- id: object-pronouns-0005
+  explanation: Please call him now. The male pronoun is an object here.
+  status: draft
+- id: object-pronouns-0006
+  explanation: Can you see him? The male pronoun is an object here.
+  status: draft
+- id: object-pronouns-0007
+  explanation: I love them very much. The group receives the action or follows a preposition.
+  status: draft
+  distractors:
+    '1': The group receives the action or follows a preposition.
+- id: object-pronouns-0008
+  explanation: Wait for them here. The group receives the action or follows a preposition.
+  status: draft
+- id: object-pronouns-0009
+  explanation: We visit them on Sundays. The group receives the action or follows a preposition.
+  status: draft
+- id: object-pronouns-0010
+  explanation: Talk to them today. The group receives the action or follows a preposition.
+  status: draft
+  distractors:
+    '0': The group receives the action or follows a preposition.
+- id: object-pronouns-0011
+  explanation: She teaches them English. The group receives the action or follows a preposition.
+  status: draft
+- id: object-pronouns-0012
+  explanation: Can I join them? The group receives the action or follows a preposition.
+  status: draft
+- id: object-pronouns-0013
+  explanation: She helps us. — Use an object form after a verb or a preposition. I becomes me, he becomes him, she
+    becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft
+- id: object-pronouns-0014
+  explanation: We know him. — Use an object form after a verb or a preposition. I becomes me, he becomes him, she
+    becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft
+- id: object-pronouns-0015
+  explanation: He visits them. — Use an object form after a verb or a preposition. I becomes me, he becomes him,
+    she becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft
+- id: object-pronouns-0016
+  explanation: They like her. — Use an object form after a verb or a preposition. I becomes me, he becomes him,
+    she becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft
+- id: object-pronouns-0017
+  explanation: Can you help me? — Use an object form after a verb or a preposition. I becomes me, he becomes him,
+    she becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft
+- id: object-pronouns-0018
+  explanation: Please wait for us. — Use an object form after a verb or a preposition. I becomes me, he becomes
+    him, she becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft
+- id: object-pronouns-0019
+  explanation: Look at me. — Use an object form after a verb or a preposition. I becomes me, he becomes him, she
+    becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft
+- id: object-pronouns-0020
+  explanation: Come with us. — Use an object form after a verb or a preposition. I becomes me, he becomes him, she
+    becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft
+- id: object-pronouns-0021
+  explanation: Speak to them. — Use an object form after a verb or a preposition. I becomes me, he becomes him,
+    she becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft
+- id: object-pronouns-0022
+  explanation: I know her. — Use an object form after a verb or a preposition. I becomes me, he becomes him, she
+    becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft
+- id: object-pronouns-0023
+  explanation: Listen to him. — Use an object form after a verb or a preposition. I becomes me, he becomes him,
+    she becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft
+- id: object-pronouns-0024
+  explanation: This is for you. — Use an object form after a verb or a preposition. I becomes me, he becomes him,
+    she becomes her, we becomes us and they becomes them. You and it stay the same.
+  status: draft

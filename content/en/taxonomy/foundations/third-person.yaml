@@ -1,0 +1,21 @@
+slug: third-person
+category: foundations
+level: A1
+prerequisites:
+- present-simple
+concepts:
+- third-person
+common_errors:
+- wrong: She working at a bank.
+  right: She works at a bank.
+  why: third-person
+- wrong: Mia watchs a film every Friday.
+  right: Mia watches a film every Friday.
+  why: third-person
+- wrong: My son going to school.
+  right: My son goes to school.
+  why: third-person
+- wrong: My parents cooks together.
+  right: My parents cook together.
+  why: third-person
+status: draft

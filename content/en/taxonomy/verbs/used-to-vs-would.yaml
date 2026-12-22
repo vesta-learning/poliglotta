@@ -1,0 +1,14 @@
+slug: used-to-vs-would
+category: verbs/tense-aspect
+level: B1
+prerequisites:
+  - past-simple
+concepts:
+  - past-states-used-to
+  - past-habits-would
+  - stative-verbs-restriction
+common_errors:
+  - wrong: "When I was young, I would have a red bike"
+    right: "When I was young, I used to have a red bike"
+    why: stative-verbs-restriction
+status: reviewed

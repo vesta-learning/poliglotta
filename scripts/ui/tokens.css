@@ -1,0 +1,105 @@
+/* Single source of truth for Poliglotta design tokens.
+ * Keep palette values synchronized with apps/site/src/stili/globale.css
+ * (verified automatically by `npm run verify`).
+ */
+:root {
+  color-scheme: light;
+  scrollbar-gutter: stable;
+  --paper: #fbf9f1;
+  --card: #ffffff;
+  --panel: #ffffff;
+  --ink: #152c53;
+  --brand: #152c53;
+  --accent: #ad371e;
+  --rule: #bcc4ce;
+  --line: #bcc4ce;
+  --muted: #465570;
+  --hover: #e8edf4;
+  --surface: #e8edf4;
+  --surface-hover: #dde6f5;
+  --good: #176b4f;
+  --bad: #a43f25;
+  --max-width: 76rem;
+  --pad-x: clamp(1.1rem, 5vw, 4rem);
+  --font-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', Palatino, serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='paper']) {
+    color-scheme: dark;
+    --paper: #141c2a;
+    --card: #1e2c42;
+    --panel: #1e2c42;
+    --ink: #eef1f7;
+    --brand: #ffa588;
+    --accent: #ffa588;
+    --rule: #4b5c77;
+    --line: #4b5c77;
+    --muted: #b9c5d9;
+    --hover: #324969;
+    --surface: #263751;
+    --surface-hover: #324969;
+    --good: #4cc79b;
+    --bad: #ff9e7d;
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --paper: #fbf9f1;
+  --card: #ffffff;
+  --panel: #ffffff;
+  --ink: #152c53;
+  --brand: #152c53;
+  --accent: #ad371e;
+  --rule: #bcc4ce;
+  --line: #bcc4ce;
+  --muted: #465570;
+  --hover: #e8edf4;
+  --surface: #e8edf4;
+  --surface-hover: #dde6f5;
+  --good: #176b4f;
+  --bad: #a43f25;
+}
+
+:root[data-theme='paper'] {
+  color-scheme: light;
+  --paper: #f6efdb;
+  --card: #fbf9f1;
+  --panel: #fbf9f1;
+  --ink: #30291f;
+  --brand: #71411f;
+  --accent: #8c3b1e;
+  --rule: #c8bda5;
+  --line: #c8bda5;
+  --muted: #665d4c;
+  --hover: #eae1cb;
+  --surface: #ede3ca;
+  --surface-hover: #e3d7bc;
+  --good: #276346;
+  --bad: #9b2717;
+}
+
+:root[data-theme='night'] {
+  color-scheme: dark;
+  --paper: #141c2a;
+  --card: #1e2c42;
+  --panel: #1e2c42;
+  --ink: #eef1f7;
+  --brand: #ffa588;
+  --accent: #ffa588;
+  --rule: #4b5c77;
+  --line: #4b5c77;
+  --muted: #b9c5d9;
+  --hover: #324969;
+  --surface: #263751;
+  --surface-hover: #324969;
+  --good: #4cc79b;
+  --bad: #ff9e7d;
+}
+
+:root[data-size='112'] { font-size: 112.5%; }
+:root[data-size='125'] { font-size: 125%; }
+:root[data-size='150'] { font-size: 150%; }

@@ -1,0 +1,509 @@
+import { readFileSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
+import { expect, test } from 'vitest'
+import worker from '../src/index.ts'
+import { clampCredibility, computeLevel } from '../src/routes/reputation.ts'
+
+function fixture() {
+  const sql = new DatabaseSync(':memory:')
+  const schema = readFileSync('apps/admin/schema.sql', 'utf8')
+  sql.exec(schema)
+  // Confirm idempotency of appended tables & indexes
+  sql.exec(schema)
+
+  const seedUser = (id: string, email: string, ruolo: string, username: string, publicProfile = 0) => {
+    sql
+      .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, 'hash-secret', ?, 1, '2026-01-01T00:00:00.000Z')")
+      .run(id, email, ruolo)
+    sql
+      .prepare("INSERT INTO user_profiles (user_id, username, public_profile, website_url, github_url, linkedin_url, bio, updated_at) VALUES (?, ?, ?, NULL, NULL, NULL, NULL, '2026-01-01T00:00:00.000Z')")
+      .run(id, username, publicProfile)
+    sql.prepare("INSERT INTO sessioni VALUES (?, ?, '2099-01-01T00:00:00.000Z')").run(`tok-${id}`, id)
+  }
+
+  seedUser('admin-1', 'admin@poliglotta.local', 'admin', 'admin_user', 0)
+  seedUser('mod-1', 'mod@poliglotta.local', 'moderator', 'mod_user', 0)
+  seedUser('teacher-1', 't1@school.it', 'teacher', 'prof_anna', 1)
+  seedUser('teacher-2', 't2@school.it', 'teacher', 'prof_marco', 1)
+  seedUser('teacher-3', 't3@school.it', 'teacher', 'prof_elena', 0)
+  seedUser('student-hi', 'hi@student.it', 'student', 'luca_hi', 1)
+  seedUser('student-lo', 'lo@student.it', 'student', 'sara_lo', 1)
+  seedUser('student-priv', 'priv@student.it', 'student', 'hidden_user', 0)
+  seedUser('editor-1', 'ed@poliglotta.local', 'editor', 'ed_user', 0)
+
+  const DB = {
+    prepare(query: string) {
+      const stmt = sql.prepare(query)
+      let args: (number | string | null)[] = []
+      return {
+        bind(...values: (number | string | null)[]) {
+          args = values
+          return this
+        },
+        async first() {
+          return stmt.get(...args) ?? null
+        },
+        async all() {
+          return { results: stmt.all(...args) }
+        },
+        run() {
+          return { meta: stmt.run(...args) }
+        },
+      }
+    },
+    async batch(statements: { run(): unknown }[]) {
+      sql.exec('BEGIN')
+      try {
+        const results = statements.map((s) => s.run())
+        sql.exec('COMMIT')
+        return results
+      } catch (error) {
+        sql.exec('ROLLBACK')
+        throw error
+      }
+    },
+  } as unknown as D1Database
+
+  const call = (path: string, options: { token?: string; method?: string; body?: unknown } = {}) =>
+    worker.fetch(
+      new Request('https://admin.poliglotta.org' + path, {
+        method: options.method ?? (options.body !== undefined ? 'POST' : 'GET'),
+        headers: {
+          ...(options.token ? { Authorization: 'Bearer ' + options.token } : {}),
+          ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        },
+        ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
+      }),
+      { DB },
+    )
+
+  return { call, sql }
+}
+
+test('computeLevel and clampCredibility enforce 5-tier badge progression and bounds', () => {
+  expect(clampCredibility(0.1)).toBe(0.4)
+  expect(clampCredibility(0.4)).toBe(0.4)
+  expect(clampCredibility(1.234)).toBe(1.23)
+  expect(clampCredibility(3.5)).toBe(3.0)
+
+  // Level 1: Apprendista (0-99 XP)
+  expect(computeLevel(0, 1.0)).toEqual({
+    level: 1,
+    badge: 'Apprendista',
+    ring: 'slate',
+    icon: 'seed',
+    next_level_xp: 100,
+  })
+  expect(computeLevel(99, 2.5).badge).toBe('Apprendista')
+
+  // Level 2: Esploratore (100+ XP, even if credibility < 1.2)
+  expect(computeLevel(100, 0.8)).toEqual({
+    level: 2,
+    badge: 'Esploratore',
+    ring: 'copper',
+    icon: 'compass',
+    next_level_xp: 300,
+  })
+  expect(computeLevel(500, 1.19).level).toBe(2)
+
+  // Level 3: Revisore (300+ XP && cred >= 1.2)
+  expect(computeLevel(300, 1.2)).toEqual({
+    level: 3,
+    badge: 'Revisore',
+    ring: 'emerald',
+    icon: 'check',
+    next_level_xp: 700,
+  })
+  expect(computeLevel(800, 1.49).level).toBe(3)
+
+  // Level 4: Mentore (700+ XP && cred >= 1.5)
+  expect(computeLevel(700, 1.5)).toEqual({
+    level: 4,
+    badge: 'Mentore',
+    ring: 'gold',
+    icon: 'star',
+    next_level_xp: 1500,
+  })
+  expect(computeLevel(2000, 1.99).level).toBe(4)
+
+  // Level 5: Maestro (1500+ XP && cred >= 2.0)
+  expect(computeLevel(1500, 2.0)).toEqual({
+    level: 5,
+    badge: 'Maestro',
+    ring: 'royal',
+    icon: 'crown',
+    next_level_xp: null,
+  })
+})
+
+test('weighted voting, upsert, and priority queue ordering', async () => {
+  const { call, sql } = fixture()
+
+  // Seed different credibilities
+  sql
+    .prepare("INSERT INTO user_reputation VALUES ('student-hi', 2.5, 400, 3, 10, 0, 0, '2026-01-01')")
+    .run()
+  sql
+    .prepare("INSERT INTO user_reputation VALUES ('student-lo', 0.5, 10, 1, 0, 5, 0, '2026-01-01')")
+    .run()
+
+  // Validation errors
+  expect(
+    (await call('/api/votes', { token: 'tok-student-hi', body: { record_id: '', vote: 'bad' } })).status,
+  ).toBe(400)
+  expect(
+    (await call('/api/votes', { token: 'tok-student-hi', body: { record_id: 'q-1', vote: 'meh' } })).status,
+  ).toBe(400)
+
+  // student-hi votes 'bad' on q-high (weight 2.5 -> 2.5 * 2 + 1 = 6.0)
+  const v1 = await call('/api/votes', {
+    token: 'tok-student-hi',
+    body: { record_id: 'q-high', vote: 'bad', reason: 'Risposta ambigua' },
+  })
+  expect(v1.status).toBe(200)
+  expect(await v1.json()).toEqual({ record_id: 'q-high', vote: 'bad', weight: 2.5 })
+
+  // student-lo votes 'bad' on q-low (weight 0.5 -> 0.5 * 2 + 1 = 2.0)
+  const v2 = await call('/api/votes', {
+    token: 'tok-student-lo',
+    body: { record_id: 'q-low', vote: 'bad' },
+  })
+  expect(v2.status).toBe(200)
+  expect(await v2.json()).toEqual({ record_id: 'q-low', vote: 'bad', weight: 0.5 })
+
+  // student-hi votes 'good' on q-good (weight 2.5 -> -2.5 * 0.4 + 0 = -1.0)
+  const v3 = await call('/api/votes', {
+    token: 'tok-student-hi',
+    body: { record_id: 'q-good', vote: 'good' },
+  })
+  expect(v3.status).toBe(200)
+
+  // Upsert: student-lo changes q-low from 'bad' to 'good' (now -0.5 * 0.4 = -0.2)
+  const vUpsert = await call('/api/votes', {
+    token: 'tok-student-lo',
+    body: { record_id: 'q-low', vote: 'good' },
+  })
+  expect(vUpsert.status).toBe(200)
+  expect(await vUpsert.json()).toEqual({ record_id: 'q-low', vote: 'good', weight: 0.5 })
+
+  // Queue ordering: q-high (6.0) > q-low (-0.2) > q-good (-1.0)
+  const qRes = await call('/api/review/queue', { token: 'tok-teacher-1' })
+  expect(qRes.status).toBe(200)
+  const qBody = (await qRes.json()) as {
+    queue: Array<{
+      record_id: string
+      bad_votes: number
+      good_votes: number
+      priority_score: number
+      verdicts_count: number
+    }>
+  }
+  expect(qBody.queue.map((x) => x.record_id)).toEqual(['q-high', 'q-low', 'q-good'])
+  expect(qBody.queue[0]).toMatchObject({ bad_votes: 1, good_votes: 0, priority_score: 6, verdicts_count: 0 })
+  expect(qBody.queue[1]).toMatchObject({ bad_votes: 0, good_votes: 1, priority_score: -0.2, verdicts_count: 0 })
+  expect(qBody.queue[2]).toMatchObject({ bad_votes: 0, good_votes: 1, priority_score: -1, verdicts_count: 0 })
+
+  sql.close()
+})
+
+test('teacher ground-truth verdicts settle aligned/misaligned voters and clamp credibility to [0.4, 3.0]', async () => {
+  const { call, sql } = fixture()
+
+  // Near-bound reputations to verify clamping
+  sql
+    .prepare("INSERT INTO user_reputation VALUES ('student-hi', 2.95, 290, 2, 0, 0, 0, '2026-01-01')")
+    .run()
+  sql
+    .prepare("INSERT INTO user_reputation VALUES ('student-lo', 0.42, 0, 1, 0, 0, 0, '2026-01-01')")
+    .run()
+
+  // Case 1: verdict = 'correct' (student-hi voted good -> aligned +0.12 clamped to 3.0, +25 XP -> 315 XP & level 3!)
+  // student-lo voted bad -> misaligned -0.10 clamped to 0.4
+  await call('/api/votes', { token: 'tok-student-hi', body: { record_id: 'q-c', vote: 'good' } })
+  await call('/api/votes', { token: 'tok-student-lo', body: { record_id: 'q-c', vote: 'bad' } })
+
+  const verdictCorrectRes = await call('/api/review/verdict', {
+    token: 'tok-teacher-1',
+    body: { record_id: 'q-c', verdict: 'correct', note: 'Frase corretta' },
+  })
+  expect(verdictCorrectRes.status).toBe(201)
+  const vc = (await verdictCorrectRes.json()) as {
+    verdict_id: string
+    record_id: string
+    verdict: string
+    settled_voters: number
+    consensus_teachers: number
+  }
+  expect(vc).toMatchObject({
+    record_id: 'q-c',
+    verdict: 'correct',
+    settled_voters: 2,
+    consensus_teachers: 0,
+  })
+
+  const hiAfter1 = (await (await call('/api/reputation/me', { token: 'tok-student-hi' })).json()) as {
+    reputation: { credibility: number; xp: number; level: number; badge: string; votes_aligned: number; votes_misaligned: number }
+  }
+  expect(hiAfter1.reputation).toMatchObject({
+    credibility: 3.0,
+    xp: 315,
+    level: 3,
+    badge: 'Revisore',
+    votes_aligned: 1,
+    votes_misaligned: 0,
+  })
+
+  const loAfter1 = (await (await call('/api/reputation/me', { token: 'tok-student-lo' })).json()) as {
+    reputation: { credibility: number; xp: number; level: number; votes_aligned: number; votes_misaligned: number }
+  }
+  expect(loAfter1.reputation).toMatchObject({
+    credibility: 0.4,
+    xp: 0,
+    level: 1,
+    votes_aligned: 0,
+    votes_misaligned: 1,
+  })
+
+  // Case 2: verdict = 'edited' (treated same as 'wrong': bad -> +0.15, +30 XP; good -> -0.08)
+  await call('/api/votes', { token: 'tok-student-hi', body: { record_id: 'q-e', vote: 'good' } })
+  await call('/api/votes', { token: 'tok-student-lo', body: { record_id: 'q-e', vote: 'bad' } })
+
+  const verdictEditRes = await call('/api/review/verdict', {
+    token: 'tok-mod-1',
+    body: { record_id: 'q-e', verdict: 'edited', edited_payload: '{"fix":true}', note: 'Corretto refuso' },
+  })
+  expect(verdictEditRes.status).toBe(201)
+
+  const hiAfter2 = (await (await call('/api/reputation/me', { token: 'tok-student-hi' })).json()) as {
+    reputation: { credibility: number; xp: number; votes_aligned: number; votes_misaligned: number }
+  }
+  expect(hiAfter2.reputation).toMatchObject({
+    credibility: 2.92,
+    xp: 315,
+    votes_aligned: 1,
+    votes_misaligned: 1,
+  })
+
+  const loAfter2 = (await (await call('/api/reputation/me', { token: 'tok-student-lo' })).json()) as {
+    reputation: { credibility: number; xp: number; votes_aligned: number; votes_misaligned: number }
+  }
+  expect(loAfter2.reputation).toMatchObject({
+    credibility: 0.55,
+    xp: 30,
+    votes_aligned: 1,
+    votes_misaligned: 1,
+  })
+
+  // Case 3: verdicts_count updated in priority queue
+  const qRes = await call('/api/review/queue', { token: 'tok-admin-1' })
+  const qBody = (await qRes.json()) as { queue: Array<{ record_id: string; verdicts_count: number }> }
+  const qc = qBody.queue.find((x) => x.record_id === 'q-c')
+  const qe = qBody.queue.find((x) => x.record_id === 'q-e')
+  expect(qc?.verdicts_count).toBe(1)
+  expect(qe?.verdicts_count).toBe(1)
+
+  sql.close()
+})
+
+test('multi-teacher consensus bonus rewards agreeing teachers and stacks with voter settlement', async () => {
+  const { call, sql } = fixture()
+
+  // teacher-2 also casts a vote on q-cons
+  await call('/api/votes', { token: 'tok-teacher-2', body: { record_id: 'q-cons', vote: 'bad' } })
+
+  // teacher-1 submits 'wrong' first -> no consensus yet
+  const v1 = (await (
+    await call('/api/review/verdict', {
+      token: 'tok-teacher-1',
+      body: { record_id: 'q-cons', verdict: 'wrong' },
+    })
+  ).json()) as { consensus_teachers: number }
+  expect(v1.consensus_teachers).toBe(0)
+
+  // teacher-1 repeating the same verdict must NOT trigger self-consensus
+  const vRepeat = (await (
+    await call('/api/review/verdict', {
+      token: 'tok-teacher-1',
+      body: { record_id: 'q-cons', verdict: 'wrong' },
+    })
+  ).json()) as { consensus_teachers: number }
+  expect(vRepeat.consensus_teachers).toBe(0)
+
+  // teacher-3 submits a different verdict ('correct') -> no consensus bonus
+  const vDisagree = (await (
+    await call('/api/review/verdict', {
+      token: 'tok-teacher-3',
+      body: { record_id: 'q-cons', verdict: 'correct' },
+    })
+  ).json()) as { consensus_teachers: number }
+  expect(vDisagree.consensus_teachers).toBe(0)
+
+  // teacher-2 agrees with teacher-1 ('wrong') -> BOTH teacher-1 and teacher-2 get +0.10 cred, +40 XP, +1 teacher_agreements
+  const v2 = (await (
+    await call('/api/review/verdict', {
+      token: 'tok-teacher-2',
+      body: { record_id: 'q-cons', verdict: 'wrong' },
+    })
+  ).json()) as { consensus_teachers: number }
+  expect(v2.consensus_teachers).toBe(2)
+
+  const t1Rep = (await (await call('/api/reputation/me', { token: 'tok-teacher-1' })).json()) as {
+    reputation: { credibility: number; xp: number; teacher_agreements: number }
+  }
+  expect(t1Rep.reputation).toMatchObject({
+    credibility: 1.1,
+    xp: 40,
+    teacher_agreements: 1,
+  })
+
+  // teacher-2 got settled for 3 wrong verdicts (+0.15/+30 each? Wait: 3 prior verdicts settled?
+  // Note: 2 'wrong' verdicts (+0.15, +30 each) + 1 'correct' verdict (-0.10, +0) + consensus (+0.10, +40)
+  // plus this verdict 'wrong' (+0.15, +30).
+  // Cred: 1.0 + 0.15 + 0.15 - 0.10 + 0.15 + 0.10 = 1.45, XP: 30 + 30 + 0 + 30 + 40 = 130, agreements: 1
+  const t2Rep = (await (await call('/api/reputation/me', { token: 'tok-teacher-2' })).json()) as {
+    reputation: { credibility: number; xp: number; teacher_agreements: number; level: number; badge: string }
+  }
+  expect(t2Rep.reputation).toMatchObject({
+    credibility: 1.45,
+    xp: 130,
+    teacher_agreements: 1,
+    level: 2,
+    badge: 'Esploratore',
+  })
+
+  // teacher-3 got no agreement bonus
+  const t3Rep = (await (await call('/api/reputation/me', { token: 'tok-teacher-3' })).json()) as {
+    reputation: { credibility: number; xp: number; teacher_agreements: number }
+  }
+  expect(t3Rep.reputation).toMatchObject({
+    credibility: 1.0,
+    xp: 0,
+    teacher_agreements: 0,
+  })
+
+  sql.close()
+})
+
+test('RBAC enforces 401 unauthenticated and 403 for non-reviewers, and admin HTML has Revisione Professori without innerHTML', async () => {
+  const { call, sql } = fixture()
+
+  // Unauthenticated -> 401 on all 4 endpoints
+  expect((await call('/api/votes', { body: { record_id: 'q-1', vote: 'good' } })).status).toBe(401)
+  expect((await call('/api/reputation/me')).status).toBe(401)
+  expect((await call('/api/review/queue')).status).toBe(401)
+  expect((await call('/api/review/verdict', { body: { record_id: 'q-1', verdict: 'correct' } })).status).toBe(401)
+
+  // Students and editors -> 403 on review endpoints
+  for (const tok of ['tok-student-hi', 'tok-editor-1']) {
+    expect((await call('/api/review/queue', { token: tok })).status).toBe(403)
+    expect(
+      (await call('/api/review/verdict', { token: tok, body: { record_id: 'q-1', verdict: 'correct' } })).status,
+    ).toBe(403)
+  }
+
+  // Teacher, moderator, admin -> 200 on queue
+  for (const tok of ['tok-teacher-1', 'tok-mod-1', 'tok-admin-1']) {
+    expect((await call('/api/review/queue', { token: tok })).status).toBe(200)
+  }
+
+  // Admin HTML tab + buttons + zero innerHTML
+  const html = await (await call('/admin')).text()
+  expect(html).toContain('Revisione Professori')
+  expect(html).toContain('Conferma: è giusto')
+  expect(html).toContain('È sbagliato')
+  expect(html).toContain('Modifica')
+  expect(html).not.toContain('innerHTML')
+
+  sql.close()
+})
+
+test('GET /api/me and GET /api/leaderboard include reputation, rank by contributions*50+xp, and never leak emails', async () => {
+  const { call, sql } = fixture()
+
+  // luca_hi: 0 contributions, 1600 XP, cred 2.2 -> score 1600, Maestro
+  sql
+    .prepare("INSERT INTO user_reputation VALUES ('student-hi', 2.2, 1600, 5, 40, 2, 0, '2026-01-01')")
+    .run()
+  // sara_lo: 2 approved proposals (100) + 60 XP -> score 160, Apprendista
+  sql
+    .prepare("INSERT INTO user_reputation VALUES ('student-lo', 1.0, 60, 1, 2, 0, 0, '2026-01-01')")
+    .run()
+  sql
+    .prepare("INSERT INTO proposte VALUES ('p1', 'student-lo', 's1', 'item', '{}', 'approved', '2026-01-01')")
+    .run()
+  sql
+    .prepare("INSERT INTO proposte VALUES ('p2', 'student-lo', 's2', 'item', '{}', 'approved', '2026-01-01')")
+    .run()
+  // hidden_user: 1000 XP, public_profile = 0 -> must NOT appear
+  sql
+    .prepare("INSERT INTO user_reputation VALUES ('student-priv', 2.5, 1000, 4, 20, 0, 0, '2026-01-01')")
+    .run()
+
+  // GET /api/me includes reputation
+  const meRes = await call('/api/me', { token: 'tok-student-hi' })
+  expect(meRes.status).toBe(200)
+  const meBody = (await meRes.json()) as {
+    user: {
+      username: string
+      reputation: {
+        level: number
+        badge: string
+        ring: string
+        icon: string
+        credibility: number
+        xp: number
+        votes_aligned: number
+        votes_misaligned: number
+        teacher_agreements: number
+        next_level_xp: number | null
+      }
+    }
+  }
+  expect(meBody.user.reputation).toEqual({
+    level: 5,
+    badge: 'Maestro',
+    ring: 'royal',
+    icon: 'crown',
+    credibility: 2.2,
+    xp: 1600,
+    votes_aligned: 40,
+    votes_misaligned: 2,
+    teacher_agreements: 0,
+    next_level_xp: null,
+  })
+
+  // GET /api/leaderboard ranks by contributions*50 + xp DESC, omits private profiles & emails
+  const lbRes = await call('/api/leaderboard')
+  expect(lbRes.status).toBe(200)
+  const raw = await lbRes.text()
+  expect(raw).not.toContain('email')
+  expect(raw).not.toContain('password_hash')
+  expect(raw).not.toContain('hi@student.it')
+  expect(raw).not.toContain('lo@student.it')
+  expect(raw).not.toContain('priv@student.it')
+  expect(raw).not.toContain('hidden_user')
+
+  const lbBody = JSON.parse(raw) as {
+    leaderboard: Array<{
+      username: string
+      contributions: number
+      reputation: { level: number; badge: string; xp: number; credibility: number }
+    }>
+  }
+  expect(lbBody.leaderboard.map((u) => u.username)).toEqual(['luca_hi', 'sara_lo', 'prof_anna', 'prof_marco'])
+  expect(lbBody.leaderboard[0]?.reputation).toMatchObject({
+    level: 5,
+    badge: 'Maestro',
+    xp: 1600,
+    credibility: 2.2,
+  })
+  expect(lbBody.leaderboard[1]?.contributions).toBe(2)
+  expect(lbBody.leaderboard[1]?.reputation).toMatchObject({
+    level: 1,
+    badge: 'Apprendista',
+    xp: 60,
+    credibility: 1.0,
+  })
+
+  sql.close()
+})

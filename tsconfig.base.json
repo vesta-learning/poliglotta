@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "lib": ["ES2024", "DOM"],
+    "baseUrl": ".",
+    "paths": {
+      "@poliglotta/content": ["./packages/content/src/index.ts"],
+      "@poliglotta/core": ["./packages/core/src/index.ts"],
+      "@poliglotta/schema": ["./packages/schema/src/index.ts"]
+    }
+  }
+}

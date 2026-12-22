@@ -1,0 +1,16 @@
+slug: past-simple
+category: verbs/tense-aspect
+level: A2
+prerequisites: []
+concepts:
+  - finished-time
+  - sequence-of-events
+  - past-form
+common_errors:
+  - wrong: "I have gone there last year"
+    right: "I went there last year"
+    why: finished-time-adverbial
+  - wrong: "She open the door"
+    right: "She opened the door"
+    why: missing-past-form
+status: reviewed

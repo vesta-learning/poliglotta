@@ -1,0 +1,16 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": ["node"],
+    "baseUrl": "../..",
+    "paths": {
+      "@poliglotta/content": ["./packages/content/src/index.ts"],
+      "@poliglotta/core": ["./packages/core/src/index.ts"],
+      "@poliglotta/schema": ["./packages/schema/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*", "scripts/**/*", "test/**/*", ".astro/types.d.ts"],
+  "exclude": ["dist"]
+}

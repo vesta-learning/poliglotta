@@ -1,0 +1,21 @@
+slug: be-positive
+category: foundations
+level: A1
+prerequisites:
+- subject-pronouns
+concepts:
+- be-positive
+common_errors:
+- wrong: I is from Spain.
+  right: I am from Spain.
+  why: be-positive
+- wrong: The water are cold.
+  right: The water is cold.
+  why: be-positive
+- wrong: We is fine.
+  right: We are fine.
+  why: be-positive
+- wrong: You am early.
+  right: You are early.
+  why: be-positive
+status: draft

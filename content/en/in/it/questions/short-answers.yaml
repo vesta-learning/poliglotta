@@ -1,0 +1,122 @@
+item: short-answers
+questions:
+- id: short-answers-0001
+  explanation: Do you cook? Yes, I do. La risposta ha soggetto I, we o they. Riprendi do.
+  status: draft
+  distractors:
+    '0': La risposta ha soggetto I, we o they. Riprendi do.
+- id: short-answers-0002
+  explanation: Do they play? Yes, they do. La risposta ha soggetto I, we o they. Riprendi do.
+  status: draft
+  distractors:
+    '1': La risposta ha soggetto I, we o they. Riprendi do.
+- id: short-answers-0003
+  explanation: Do we have time? Yes, we do. La risposta ha soggetto I, we o they. Riprendi do.
+  status: draft
+- id: short-answers-0004
+  explanation: Do your friends ski? Yes, they do. La risposta ha soggetto I, we o they. Riprendi do.
+  status: draft
+  distractors:
+    '1': La risposta ha soggetto I, we o they. Riprendi do.
+- id: short-answers-0005
+  explanation: Does he run? Yes, he does. Una risposta affermativa con he, she o it riprende does.
+  status: draft
+  distractors:
+    '1': Una risposta affermativa con he, she o it riprende does.
+- id: short-answers-0006
+  explanation: Does your sister swim? Yes, she does. Una risposta affermativa con he, she o it riprende does.
+  status: draft
+  distractors:
+    '0': Una risposta affermativa con he, she o it riprende does.
+- id: short-answers-0007
+  explanation: Does it work? Yes, it does. Una risposta affermativa con he, she o it riprende does.
+  status: draft
+- id: short-answers-0008
+  explanation: Does your dad drive? Yes, he does. Una risposta affermativa con he, she o it riprende does.
+  status: draft
+  distractors:
+    '0': Una risposta affermativa con he, she o it riprende does.
+- id: short-answers-0009
+  explanation: Does she sing? No, she doesn't. Con No e una terza persona singolare usa does not.
+  status: draft
+  distractors:
+    '0': Con No e una terza persona singolare usa does not.
+- id: short-answers-0010
+  explanation: Does it hurt? No, it doesn't. Con No e una terza persona singolare usa does not.
+  status: draft
+  distractors:
+    '1': Con No e una terza persona singolare usa does not.
+- id: short-answers-0011
+  explanation: Does he dance? No, he doesn't. Con No e una terza persona singolare usa does not.
+  status: draft
+- id: short-answers-0012
+  explanation: Does your mum work? No, she doesn't. Con No e una terza persona singolare usa does not.
+  status: draft
+  distractors:
+    '1': Con No e una terza persona singolare usa does not.
+- id: short-answers-0013
+  explanation: Do you smoke? No, I don't. Dopo No con questo soggetto serve do not.
+  status: draft
+  distractors:
+    '1': Dopo No con questo soggetto serve do not.
+- id: short-answers-0014
+  explanation: Do they walk? No, they don't. Dopo No con questo soggetto serve do not.
+  status: draft
+  distractors:
+    '0': Dopo No con questo soggetto serve do not.
+- id: short-answers-0015
+  explanation: Do we need help? No, we don't. Dopo No con questo soggetto serve do not.
+  status: draft
+- id: short-answers-0016
+  explanation: Do the shops open early? No, they don't. Dopo No con questo soggetto serve do not.
+  status: draft
+  distractors:
+    '0': Dopo No con questo soggetto serve do not.
+- id: short-answers-0017
+  explanation: Yes, we do. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un nome
+    diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft
+- id: short-answers-0018
+  explanation: No, I don't. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un nome
+    diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft
+- id: short-answers-0019
+  explanation: Yes, she does. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un
+    nome diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft
+- id: short-answers-0020
+  explanation: No, he doesn't. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un
+    nome diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft
+- id: short-answers-0021
+  explanation: Yes, they do. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un nome
+    diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft
+- id: short-answers-0022
+  explanation: No, it doesn't. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un
+    nome diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft
+- id: short-answers-0023
+  explanation: Yes, I do. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un nome
+    diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft
+- id: short-answers-0024
+  explanation: No, it does not. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un
+    nome diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft
+- id: short-answers-0025
+  explanation: Yes, they do. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un nome
+    diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft
+- id: short-answers-0026
+  explanation: Yes, she does. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un
+    nome diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft
+- id: short-answers-0027
+  explanation: No, we do not. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un
+    nome diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft
+- id: short-answers-0028
+  explanation: No, he does not. — Riprendi l’ausiliare della domanda. Con Do you…? chi risponde da solo usa I. Un
+    nome diventa un pronome. Nelle risposte negative puoi contrarre not. Con be riprendi la forma di be.
+  status: draft

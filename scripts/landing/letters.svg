@@ -1,0 +1,31 @@
+<svg viewBox="0 0 530 350" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#1b3261" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true">
+<defs>
+ <pattern id="ruled" width="184" height="19" patternUnits="userSpaceOnUse"><path d="M0 16h184" stroke="#aab9cf" stroke-width="1"/></pattern>
+</defs>
+<g transform="rotate(-7 260 195)">
+ <path d="M43 129Q152 83 255 122Q361 84 475 129L475 310Q350 279 255 322Q152 281 43 310Z" fill="#263e71"/>
+ <path d="M50 122Q151 85 255 119Q352 82 468 122L468 298Q349 269 255 311Q152 270 50 298Z" fill="#eee7d7"/>
+ <path d="M58 107Q166 71 255 115Q355 67 460 107V286Q351 249 255 300Q145 256 58 286Z" fill="#fffcf2"/>
+ <path d="M78 132Q154 103 236 132V265Q157 234 78 258ZM276 132Q354 98 438 129V256Q360 234 276 264Z" fill="url(#ruled)" stroke="none"/>
+ <path d="M255 115V300M65 291Q165 266 245 301M265 302Q357 260 448 290"/>
+ <path d="M326 265v64l-12-10-12 15v-60" fill="#cb4b2f"/>
+ <g stroke-width="3.3">
+ <!-- Lettered by hand -->
+ <path d="M83 183C98 176 129 111 114 120S86 201 107 181S147 110 133 127L114 189M85 159Q108 153 136 159M128 181Q151 162 140 162C131 162 120 197 145 179C162 165 176 121 166 130C155 139 139 199 161 181S193 118 183 133C176 145 152 201 182 181C184 158 204 162 193 181C186 192 179 181 185 173Q192 181 207 171"/>
+ <path d="M77 205Q144 186 212 205" stroke="#c7462b"/>
+ <path d="M96 226q8-11 13-1t13-2 12 0 15-2 12 2 17 2 10 2 19-1"/>
+ <path d="M289 214q9-9 13-1t14-1 16-2 16-1 13 0 16 1 11-2 17 2M288 231q15-9 23 0t21-3 20 1 16-3"/>
+ </g>
+ <g fill="#203562" stroke="none" font-family="Georgia,serif" font-size="46"><text x="298" y="185">あ</text><text x="362" y="183" font-style="italic">Ω</text></g>
+</g>
+<g transform="translate(412 171) rotate(34)">
+ <path d="M0 0Q-22-128 24-164Q83-94 0 0Z" fill="#c94c31"/>
+ <path d="M0 0L-10 48M23-145Q29-102 0 0M16-80L3-101M11-54L37-83M7-39L-3-57" stroke-width="3"/>
+</g>
+<path d="M379 236C356 270 457 238 477 264S425 293 449 315" stroke="#c94c31"/>
+<path d="M96 72Q55 39 48 69T77 75Q88 58 55 38M179 22l1 12m-7-6h13M472 180l4 15m-10-6 15-4M506 130l1 8m-5-3 9-1" stroke="#c94c31" stroke-width="3"/>
+<g fill="#1b3261" stroke="none" font-family="Georgia,serif" font-style="italic">
+<text x="114" y="78" font-size="54" transform="rotate(-13 114 78)">Ж</text>
+<text x="240" y="64" font-size="50" transform="rotate(8 240 64)">ع</text>
+<text x="326" y="54" font-size="39" transform="rotate(-9 326 54)">ñ</text>
+</g></svg>

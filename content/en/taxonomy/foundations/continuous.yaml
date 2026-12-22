@@ -1,0 +1,15 @@
+slug: continuous
+category: foundations
+level: A1
+prerequisites:
+- be-positive
+concepts:
+- continuous
+common_errors:
+- wrong: She is makeing tea.
+  right: She is making tea.
+  why: continuous
+- wrong: He is runing now.
+  right: He is running now.
+  why: continuous
+status: draft

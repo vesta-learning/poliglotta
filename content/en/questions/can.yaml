@@ -1,0 +1,229 @@
+item: can
+next_id: 25
+questions:
+- id: can-0001
+  difficulty: 1
+  tests: can
+  status: draft
+  type: mcq
+  prompt: She ___ swim.
+  options:
+  - cans
+  - can
+  answer: 1
+- id: can-0002
+  difficulty: 2
+  tests: can
+  status: draft
+  type: error-id
+  prompt: He cans drive.
+  wrong_token: 1
+  accept:
+  - can
+- id: can-0003
+  difficulty: 2
+  tests: can
+  status: draft
+  type: gap
+  prompt: My sister ___ sing. (ability, c__)
+  accept:
+  - can
+- id: can-0004
+  difficulty: 1
+  tests: can
+  status: draft
+  type: mcq
+  prompt: The bird ___ fly.
+  options:
+  - can
+  - cans
+  answer: 0
+- id: can-0005
+  difficulty: 2
+  tests: can
+  status: draft
+  type: error-id
+  prompt: My son cans read.
+  wrong_token: 2
+  accept:
+  - can
+- id: can-0006
+  difficulty: 2
+  tests: can
+  status: draft
+  type: gap
+  prompt: Ana ___ dance. (ability, c__)
+  accept:
+  - can
+- id: can-0007
+  difficulty: 1
+  tests: can
+  status: draft
+  type: mcq
+  prompt: Can I ___ here?
+  options:
+  - play
+  - to play
+  answer: 0
+- id: can-0008
+  difficulty: 1
+  tests: can
+  status: draft
+  type: mcq
+  prompt: We can ___ outside.
+  options:
+  - to play
+  - play
+  answer: 1
+- id: can-0009
+  difficulty: 2
+  tests: can
+  status: draft
+  type: gap
+  prompt: Can she ___ tennis? (plays)
+  accept:
+  - play
+- id: can-0010
+  difficulty: 1
+  tests: can
+  status: draft
+  type: mcq
+  prompt: I can ___ chess.
+  options:
+  - to play
+  - play
+  answer: 1
+- id: can-0011
+  difficulty: 1
+  tests: can
+  status: draft
+  type: mcq
+  prompt: He can't ___ today.
+  options:
+  - play
+  - to play
+  answer: 0
+- id: can-0012
+  difficulty: 2
+  tests: can
+  status: draft
+  type: gap
+  prompt: Can they ___ music? (plays)
+  accept:
+  - play
+- id: can-0013
+  difficulty: 2
+  tests: can
+  status: draft
+  type: gap
+  task: order
+  prompt: sing / can / I → ___
+  accept:
+  - I can sing.
+  - I can sing
+- id: can-0014
+  difficulty: 2
+  tests: can
+  status: draft
+  type: gap
+  task: order
+  prompt: swim? / Can / you → ___
+  accept:
+  - Can you swim?
+  - Can you swim
+- id: can-0015
+  difficulty: 2
+  tests: can
+  status: draft
+  type: gap
+  task: order
+  prompt: ride a bike / She / can → ___
+  accept:
+  - She can ride a bike.
+  - She can ride a bike
+- id: can-0016
+  difficulty: 2
+  tests: can
+  status: draft
+  type: gap
+  task: order
+  prompt: They / come today / cannot → ___
+  accept:
+  - They cannot come today.
+  - They cannot come today
+- id: can-0017
+  difficulty: 2
+  tests: can
+  status: draft
+  type: gap
+  task: order
+  prompt: we / sit here? / Can → ___
+  accept:
+  - Can we sit here?
+  - Can we sit here
+- id: can-0018
+  difficulty: 2
+  tests: can
+  status: draft
+  type: gap
+  task: order
+  prompt: can / The baby / crawl → ___
+  accept:
+  - The baby can crawl.
+  - The baby can crawl
+- id: can-0019
+  difficulty: 3
+  tests: can
+  status: draft
+  type: gap
+  task: transform
+  prompt: I can cook. → ___ cook?
+  accept:
+  - Can I
+- id: can-0020
+  difficulty: 3
+  tests: can
+  status: draft
+  type: gap
+  task: transform
+  prompt: She can walk. → She ___ walk. (−)
+  accept:
+  - cannot
+  - can not
+- id: can-0021
+  difficulty: 3
+  tests: can
+  status: draft
+  type: gap
+  task: transform
+  prompt: We can help. → ___ help?
+  accept:
+  - Can we
+- id: can-0022
+  difficulty: 3
+  tests: can
+  status: draft
+  type: gap
+  task: transform
+  prompt: Ben can read. → ___ read?
+  accept:
+  - Can Ben
+- id: can-0023
+  difficulty: 3
+  tests: can
+  status: draft
+  type: gap
+  task: transform
+  prompt: They can come. → They ___ come. (−)
+  accept:
+  - cannot
+  - can not
+- id: can-0024
+  difficulty: 3
+  tests: can
+  status: draft
+  type: gap
+  task: transform
+  prompt: I can drive. → He ___ drive.
+  accept:
+  - can

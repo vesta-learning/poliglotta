@@ -1,0 +1,122 @@
+item: subject-pronouns
+questions:
+- id: subject-pronouns-0001
+  explanation: Leo and I are brothers. We live in Rome. The speaker is part of the group, so use we.
+  status: draft
+  distractors:
+    '0': The speaker is part of the group, so use we.
+- id: subject-pronouns-0002
+  explanation: Mum and I cook together. We make soup. The speaker is part of the group, so use we.
+  status: draft
+  distractors:
+    '1': The speaker is part of the group, so use we.
+- id: subject-pronouns-0003
+  explanation: Ella and I are friends. We play chess. The speaker is part of the group, so use we.
+  status: draft
+- id: subject-pronouns-0004
+  explanation: You and I are late. We need a taxi. The speaker is part of the group, so use we.
+  status: draft
+  distractors:
+    '1': The speaker is part of the group, so use we.
+- id: subject-pronouns-0005
+  explanation: My parents live nearby. They have a garden. The group does not include the speaker.
+  status: draft
+  distractors:
+    '1': The group does not include the speaker.
+- id: subject-pronouns-0006
+  explanation: The girls are here. They are ready. The group does not include the speaker.
+  status: draft
+  distractors:
+    '0': The group does not include the speaker.
+- id: subject-pronouns-0007
+  explanation: My keys are new. They are blue. The group does not include the speaker.
+  status: draft
+- id: subject-pronouns-0008
+  explanation: Ben and Ali are twins. They look alike. The group does not include the speaker.
+  status: draft
+  distractors:
+    '0': The group does not include the speaker.
+- id: subject-pronouns-0009
+  explanation: This is my cup. It is empty. Use it for one thing.
+  status: draft
+  distractors:
+    '0': Use it for one thing.
+- id: subject-pronouns-0010
+  explanation: Look at the bus. It is yellow. Use it for one thing.
+  status: draft
+  distractors:
+    '1': Use it for one thing.
+- id: subject-pronouns-0011
+  explanation: My phone is old. It works well. Use it for one thing.
+  status: draft
+- id: subject-pronouns-0012
+  explanation: Here is your book. It is heavy. Use it for one thing.
+  status: draft
+  distractors:
+    '1': Use it for one thing.
+- id: subject-pronouns-0013
+  explanation: My sister is ten. She loves music. Use subject she before the verb. Her can be an object.
+  status: draft
+  distractors:
+    '1': Use subject she before the verb. Her can be an object.
+- id: subject-pronouns-0014
+  explanation: My aunt lives here. She has a cat. Use subject she before the verb. Her can be an object.
+  status: draft
+  distractors:
+    '0': Use subject she before the verb. Her can be an object.
+- id: subject-pronouns-0015
+  explanation: My mother reads a lot. She likes poems. Use subject she before the verb. Her can be an object.
+  status: draft
+- id: subject-pronouns-0016
+  explanation: My grandmother is at home. She is busy. Use subject she before the verb. Her can be an object.
+  status: draft
+  distractors:
+    '0': Use subject she before the verb. Her can be an object.
+- id: subject-pronouns-0017
+  explanation: We live in Paris. — The subject tells us who does something. English usually needs a subject. Always
+    write I with a capital letter. You can mean one person or more.
+  status: draft
+- id: subject-pronouns-0018
+  explanation: They are my friends. — The subject tells us who does something. English usually needs a subject.
+    Always write I with a capital letter. You can mean one person or more.
+  status: draft
+- id: subject-pronouns-0019
+  explanation: She likes green tea. — The subject tells us who does something. English usually needs a subject.
+    Always write I with a capital letter. You can mean one person or more.
+  status: draft
+- id: subject-pronouns-0020
+  explanation: He plays the drums. — The subject tells us who does something. English usually needs a subject. Always
+    write I with a capital letter. You can mean one person or more.
+  status: draft
+- id: subject-pronouns-0021
+  explanation: It is my bag. — The subject tells us who does something. English usually needs a subject. Always
+    write I with a capital letter. You can mean one person or more.
+  status: draft
+- id: subject-pronouns-0022
+  explanation: I am a student. — The subject tells us who does something. English usually needs a subject. Always
+    write I with a capital letter. You can mean one person or more.
+  status: draft
+- id: subject-pronouns-0023
+  explanation: We can dance. — The subject tells us who does something. English usually needs a subject. Always
+    write I with a capital letter. You can mean one person or more.
+  status: draft
+- id: subject-pronouns-0024
+  explanation: They are small. — The subject tells us who does something. English usually needs a subject. Always
+    write I with a capital letter. You can mean one person or more.
+  status: draft
+- id: subject-pronouns-0025
+  explanation: He is a driver. — The subject tells us who does something. English usually needs a subject. Always
+    write I with a capital letter. You can mean one person or more.
+  status: draft
+- id: subject-pronouns-0026
+  explanation: She is a baker. — The subject tells us who does something. English usually needs a subject. Always
+    write I with a capital letter. You can mean one person or more.
+  status: draft
+- id: subject-pronouns-0027
+  explanation: It is open. — The subject tells us who does something. English usually needs a subject. Always write
+    I with a capital letter. You can mean one person or more.
+  status: draft
+- id: subject-pronouns-0028
+  explanation: They are at home. — The subject tells us who does something. English usually needs a subject. Always
+    write I with a capital letter. You can mean one person or more.
+  status: draft

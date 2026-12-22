@@ -1,0 +1,15 @@
+slug: irregular-plurals
+category: foundations
+level: A1
+prerequisites:
+- regular-plurals
+concepts:
+- irregular-plurals
+common_errors:
+- wrong: We have two childs.
+  right: We have two children.
+  why: irregular-plurals
+- wrong: My foots are cold.
+  right: My feet are cold.
+  why: irregular-plurals
+status: draft

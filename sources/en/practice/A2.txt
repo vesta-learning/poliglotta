@@ -1,0 +1,288 @@
+past-be|Match was with I and singular nouns. Use were with you and plural subjects, even in questions.
+@ [was/were] at the # yesterday.
+The % [were/was] late on ^.
+[Was/Were] the # open on ^?
+[Were/Was] you in & with @?
+I [wasn't/weren't] at the # last night.
+Why [were/was] the % in &?
+!The rooms [were/was] cold.|[Was/Were] the baby asleep?|It [was/are] sunny yesterday.|Where [were/was] your keys?
+past-simple|Use a past form for a completed event. Regular verbs take -ed but frequent verbs like go and see have special forms.
+@ [visited/visit] the # yesterday.
+The % [went/go] to & last year.
+We [met/meet] @ on ^ last week.
+I [bought/buy] a map of & yesterday.
+@ [left/leave] the # an hour ago.
+The % [arrived/arrive] in & last night.
+!I [saw/see] a fox yesterday.|He [ran/run] home last Friday.|We [stayed/stay] there in 2010.|They [sold/sell] the car last year.
+past-questions|Did carries the past tense. Use a base verb after did or did not.
+Did @ [enjoy/enjoyed] the trip to &?
+The % didn't [visit/visited] the #.
+When did @ [get/got] to &?
+Why didn't the % [come/came] on ^?
+I did not [see/saw] @ at the #.
+Did the % [take/took] the train to &?
+!Did he [sleep/slept] well?|We didn't [eat/ate] lunch.|Where did you [sit/sat]?|Did the dog [run/ran] away?
+past-continuous|Use was or were with the -ing form for an action already in progress when another event happened.
+@ [was/were] reading when the % arrived.
+The % were [talking/talk] when @ came in.
+I was [walking/walk] past the # when it began to rain.
+[Were/Was] the % waiting for @ at noon yesterday?
+@ was [driving/drive] to & when it started to snow.
+We [were/was] eating when @ called on ^.
+!They were [playing/play] at noon.|She [was/were] sleeping when I arrived.|Was he [working/work] at six?|Halfway through my shower, the water stopped. I [was having/have] a shower when it stopped.
+time-order|Use first, then and finally to order events. Keep a past narrative in the past unless the time frame changes.
+Yesterday @ paid first. Then we [entered/enter] the #.
+The % checked in and then [went/go] to bed last night.
+Last week we visited & and finally [returned/return] home.
+Yesterday I saw @ first and then [called/call] the %.
+Yesterday we ate, rested and [took/take] a bus to &.
+After lunch on ^ last week, @ [went/go] home.
+!Yesterday we sat down and [ate/eat].|Last week we packed and [left/leave].|I woke up and [made/make] tea yesterday.|They ran and then [stopped/stop] last night.
+going-to|For an intention, put a present form of be before going to and a base verb after it.
+@ [is/are] going to visit &.
+The % [are/is] going to meet on ^.
+I am going to [visit/visiting] the # with @.
+[Is/Are] @ going to stay in &?
+We are going to [meet/met] the % at the #.
+The % aren't going to [travel/travelling] on ^.
+!I'm going to [study/studying].|Is it going to [rain/rains]?|You [are/is] going to win.|My brother [is/are] going to drive.
+arrangements|A present continuous form with a future time can describe an appointment already agreed.
+@ [is/are] meeting the % next ^.
+We are [flying/fly] to & tomorrow.
+The % [are/is] visiting the # next week.
+[Are/Is] you seeing @ next ^?
+I [am/are] meeting @ at the # tomorrow.
+The % are [leaving/leave] for & at dawn tomorrow.
+!We are [meeting/meet] at six tomorrow.|Jo [is/are] joining us tonight.|Are they [coming/come] tomorrow?|The guide [is/are] arriving next week.
+will|For a spontaneous offer use will with a base verb. The form stays the same for every subject.
+I'll [help/helps] the % on ^.
+@ will [call/called] the # for you.
+Will you [meet/met] @ in &?
+We won't [leave/left] the # without @.
+The % will [bring/brings] maps of &.
+I'll [show/showing] @ the way to the #.
+!I'll [get/getting] the phone.|Will he [wait/waits]?|We'll [pay/paid] now.|She won't [forget/forgets].
+future-choice|Use be going to for a plan and will for an offer made now. Check the form after each auxiliary.
+@ has a ticket and [is going to/going to] visit &.
+Need a ride? I [will drive/will driving] you to the #.
+The % have booked rooms and [are staying/are stay] in &.
+You're busy. I'll [call/to call] @ on ^ for you.
+Our plan is clear. We [are going to/is going to] visit the # on ^.
+@ is [meeting/meet] the % tomorrow as arranged.
+!I'll [carry/to carry] that for you.|They are going to [move/moved] soon.|She's [seeing/see] her doctor tomorrow.|The doorbell rings. You decide at that moment to get the door. “I [will answer it/was going to answer it, but I changed my mind].”
+first-conditional|For a possible future condition use a present form after if. Use will and a base form for the predicted result.
+If @ [comes/come], we'll meet at the #.
+If the % [agree/agrees], we'll leave on ^.
+We will [visit/visiting] the # if @ has time.
+If it [rains/will rain] tomorrow, the % will stay in.
+@ will [call/calls] if the # closes early.
+If the % [miss/misses] the train, they'll stay in &.
+!If she [calls/call], I'll answer.|If we win, we'll [celebrate/celebrated].|If it [snows/snow], we'll walk.|I'll wait if you [need/needs] me.
+zero-conditional|For a regular result, use a present form in both clauses. Check each subject separately.
+If @ works late, the % [wait/waits] outside.
+If the # closes early, @ [goes/go] home.
+When it rains in &, we [stay/stays] inside.
+If the % get tired, they [take/takes] a break.
+If I miss the bus, @ [drives/drive] me to the #.
+If @ [feels/feel] cold, we close the windows.
+!If ice gets warm, it [melts/melt].|If I run, I [get/gets] hot.|When the bell rings, class [ends/end].|If cats are hungry, they [eat/eats].
+comparatives|Compare two things with -er or more and use than before the second item. Avoid marking the comparison twice.
+The # is [bigger than/more bigger than] our house.
+@ is [taller than/taller that] my brother.
+A trip to & is [more expensive/expensiver] than a day here.
+The % are [faster/fastest] than us.
+Our # is [older than/older as] theirs.
+@ is [better/gooder] at chess than I am.
+!This car is [faster/fastest] than mine.|Tea is cheaper [than/that] juice.|This chair is [more comfortable/comfortabler] than that one.|Today is [hotter/hoter] than yesterday.
+superlatives|Use the superlative to pick an extreme in a group. Look for the and a group of three or more.
+Of the six buildings on this street in &, the # is the [oldest/older].
+Of the ten %, @ is the [youngest/younger].
+That was the [best/goodest] day of our trip to &.
+Of the five buildings here, the # is the [largest/larger].
+Of the ten finalists, @ gave the [most interesting/more interesting] talk.
+Of all ten hotels in &, the % chose the [cheapest/cheaper].
+!It's the [worst/baddest] result ever.|Of all five, Jo is the [tallest/taller].|It's the [most/more] popular song of all.|Of our eight rooms, this is the [biggest/bigger].
+equality|Use as on each side of the basic adjective for equality. Do not put a comparative between the two markers.
+The # is as [old/older] as our town hall.
+@ is as [fast/faster] as my friend.
+The % are as busy [as/than] we are.
+Our trip to & was as [long/longer] as yours.
+Is the # as [quiet/quieter] as the park?
+@ isn't as tired [as/than] I am.
+!It's as [light/lighter] as air.|We are as tall [as/than] Sam.|Is it as [good/better] as mine?|They are as late [as/that] us.
+too-enough|Put too before an adjective to mark excess. Enough goes after an adjective but before a noun.
+The # isn't [big enough/enough big] for everyone.
+@ is [too tired/tired too much] to walk home.
+We have [enough time/enough of time] for a day trip to &.
+The % aren't [warm enough/enough warm] in these coats.
+Is the # [close enough/enough close] to walk to?
+The bag is [too heavy/too much heavy] for @ to lift.
+!It's [too dark/too much dark] to read.|Is he [old enough/enough old]?|We have [enough money/enough of money] for lunch.|The box weighs 30 kilos. I can only lift 20. It is [too heavy/light enough] for me to lift.
+manner|In standard written English, use a manner adverb to describe an action. Many end in -ly. Good becomes well and fast stays fast.
+@ spoke [quietly/quietness] in the #.
+The % completed the task [carefully/carefulness].
+@ plays the piano [well/good].
+The % ran [fast/fastly] towards the #.
+We waited [patiently/patience] outside the #.
+@ answered the phone [politely/politeness].
+!They sang [well/good].|He drove [slowly/slowness].|She smiled [happily/happiness].|The dog ran [fast/fastly].
+requests|Put could before the subject and a base verb after it for a polite request.
+Could you [ask/asked] @ to call me?
+Could the % [wait/waiting] at the #?
+Could I [meet/met] @ on ^?
+Could you [show/to show] me the way to the #?
+Could we [leave/left] for & after lunch?
+Could @ [help/helps] the % today?
+!Could you [listen/listened]?|Could I [borrow/to borrow] this?|Could we [sit/sitting] here?|Could she [repeat/repeats] that?
+advice|Give advice with should or shouldn't plus the base form. Never add a third-person ending after should.
+@ should [rest/rests] before the trip to &.
+The % shouldn't [wait/waiting] outside the #.
+Should we [invite/invited] @ on ^?
+You should [take/to take] a map of &.
+@ shouldn't [skip/skips] lunch on ^.
+The % should [arrive/arrived] before @.
+!He should [sleep/sleeps] more.|Should I [ask/asking]?|We shouldn't [rush/to rush].|You should [read/reading] this.
+obligation|Have to changes with the subject. In questions or negatives put agreement on do or does and keep have.
+@ [has/have] to travel on ^.
+The % [have/has] to sign in at the #.
+Does @ [have/has] to leave & today?
+Do the % [have/has] to bring a ticket?
+I [have/has] to meet @ outside the #.
+@ had to [leave/left] the # early.
+!She [has/have] to work.|Do you [have/has] to go?|They [have/has] to pay.|Does he [have/has] to drive?
+prohibition|Use must not for a ban. Use do not have to when a choice remains. Decide whether permission remains.
+Entry is banned. The % [mustn't/don't have to] enter the #.
+Booking is optional. @ [doesn't have to/mustn't] book but can if necessary.
+Photos are forbidden in the #. You [mustn't/don't have to] take any.
+The % are free to stay or go. They [don't have to/mustn't] leave.
+The rules forbid it. @ [mustn't/doesn't have to] smoke at the #.
+Attendance on ^ is optional. The % [don't have to/mustn't] attend.
+!No parking. You [mustn't/don't have to] park here.|Tickets are optional. You [needn't/mustn't] get one.|Silence required. You [mustn't/needn't] talk.|The museum allows visitors to take notes but bans photography. You [mustn't/don't have to] take photos inside.
+purpose|Use to and the base form to explain why the same person performs an action.
+@ went to & [to meet/for meet] a friend.
+We called the # [to ask/for ask] about prices.
+The % stopped [to buy/to buying] a map of &.
+@ opened the door [to let/for let] us in.
+We left early [to catch/to caught] the bus to &.
+The % came here [to learn/to learnt] English.
+!I called [to help/for helping] you.|He ran [to win/to winning].|She came [to see/to saw] us.|We stopped [to rest/for resting].
+participles|After have or has use a past participle. A simple past form such as went cannot replace gone.
+@ has [gone/went] to &.
+The % have [seen/saw] the #.
+Have you [met/meet] @ in &?
+We have [taken/took] photos of the #.
+@ has [written/wrote] to the %.
+The % have [eaten/ate] with @.
+!I have [drunk/drank] it.|Has Jo [spoken/spoke]?|They have [made/make] tea.|We have [chosen/chose] a name.
+present-perfect|Use have or has plus a participle to ask about experience up to now without naming a finished date.
+Has @ ever [been/was] to &?
+Have the % ever [visited/visit] this #?
+I've never [seen/saw] @ in &.
+Has @ ever [flown/flew] alone?
+Have you ever [eaten/ate] at the #?
+The % have never [driven/drove] to &.
+!Have you ever [swum/swam] here?|Has he ever [sung/sang] live?|I've never [run/ran] a race.|We have never [lost/lose] a game.
+recent-results|A recent event may matter now. Put just between have or has and the participle.
+@ has just [arrived/arrive] in &.
+The % have just [left/leave] the #.
+I've just [found/find] a picture of @.
+The # has just [opened/opening] for the day.
+We've just [heard/hear] from the %.
+@ has just [sent/send] a postcard from &.
+!He's just [won/win].|We've just [finished/finish].|I've just [broken/broke] a cup.|They've just [come/came] home.
+duration|Use since for a starting point and for for an interval. The present perfect connects the period to now.
+@ has lived in & [since/for] 2020.
+The % have worked here [for/since] six months.
+I've known @ [since/for] last winter.
+The # has been open [for/since] a week.
+We've been in & [since/for] Monday.
+@ has studied here [for/since] two years.
+!I've waited [for/since] an hour.|He's been here [since/for] noon.|They've lived here [for/since] ages.|Her last visit was in June. She has not been back [since/for] then.
+possessive-pronouns|Use mine, yours, hers, ours or theirs in place of the whole noun phrase. Do not repeat the noun.
+The map of & belongs to me. It's [mine/my].
+The % own the van. It's [theirs/their].
+@ and I bought this tent. It's [ours/our].
+You paid for this ticket to &. It's [yours/your].
+My sister owns that #. It's [hers/her].
+The % brought these bags. These bags are [theirs/their].
+!This pen is [mine/my].|The bike is [ours/our].|Is the seat [yours/your]?|The keys are [hers/her].
+indefinites|Words like everyone, somebody and nobody take singular verb forms even when the context involves many people.
+Everyone at the # [knows/know] @.
+Someone in & [has/have] my bag.
+Nobody in the # [wants/want] to leave.
+Everybody here [likes/like] @.
+Something in the # [smells/smell] strange.
+Does anyone [know/knows] the way to &?
+!Everybody [is/are] busy.|Someone [needs/need] help.|Nobody [was/were] hurt.|Everything [looks/look] fine.
+movement|Go through a tunnel, across a road, into a room or along a path. Decide whether you cross, enter or follow something.
+@ walked [through/onto] a tunnel under the #.
+The % went [across/inside] the road to the other side.
+A train to & passed [through/above] a tunnel from end to end.
+@ swam [across/onto] the river from bank to bank.
+The % stepped [into/along] the lift and the doors closed.
+We walked [along/into] the path towards the #.
+!She swam [across/onto] the lake from shore to shore.|He stepped [into/along] the room.|We went [through/onto] the tunnel to the other end.|To reach the opposite bank, we rowed [across/along] the river in a straight line from one side to the other.
+relative-basic|Use who for people and which for things. When the relative word is the subject, do not add another subject.
+A guide is someone [who/which] shows people around &.
+This is the # [which/who] opened last year.
+The % [who/which] helped @ live nearby.
+I met a woman [who/which] knows @.
+Here is a photo [which/who] shows the #.
+We need someone [who/which] can take us to &.
+!A pilot is a person [who/which] flies planes.|Here's a book [which/who] explains it.|The girl [who/which] won is ten.|A tool [which/who] cuts glass is useful.
+verb-patterns|The first verb determines the next form. Enjoy takes -ing. Want and decide take a to-infinitive.
+@ wants [to visit/visit] &.
+The % enjoy [working/to work] at the #.
+We decided [to meet/meet] @ on ^.
+@ hopes [to see/see] the % soon.
+The % finished [packing/to pack] on ^.
+I plan [to visit/visiting] the #.
+!We enjoy [reading/to read].|He wants [to leave/leave].|She decided [to wait/wait].|They finished [eating/to eat].
+subject-questions|Ask who plus the past verb when the person is the subject. Use did when asking about an object in a neutral past question.
+Who [invited/did invited] @ on ^?
+Who did @ [invite/invited] to the #?
+Who [met/did met] the % in &?
+Who did the % [call/called] on ^?
+Who [sent/did sent] @ a postcard?
+Who did you [see/saw] at the #?
+!Who [left/did left] early?|Who did Sam [help/helped]?|Who [came/did came] first?|“A truck hit the gate.” “What [hit the gate/did the gate hit]?” “A truck did.”
+double-object|With give, send and show you can put the recipient first or put the thing first followed by to and the recipient.
+Give the map of & [to/at] @.
+@ showed the tickets [to/at] the %.
+We sent a letter [to/at] the #.
+I gave [the visitors a/the visitors to a] map of &.
+The % handed the key [to/at] @.
+Please send [me a/me to a] photo of the #.
+!Pass the cup [to/at] me.|Give [him a/him to a] seat.|Show the list [to/at] Jo.|Send [us a/us to a] card.
+place-at-in|At often treats a place as a meeting point. In emphasises the inside of a space or a city.
+We live [in/at] &.
+Meet @ [at/into] the entrance to the #.
+The % are [in/at] a small room inside the #.
+@ lives [in/onto] a flat in &.
+Wait [at/into] the bus stop near the #.
+The % work [in/at] the city of &.
+!I live [in/at] Rome.|Meet me [at/into] the gate.|She's [in/onto] the kitchen.|Wait [at/into] the corner.
+indefinite-place|Use anywhere after a negative verb in standard English. Nowhere already has negative meaning.
+@ couldn't find a taxi [anywhere/nowhere] in &.
+The % had [nowhere/anywhere] to sleep at all.
+I didn't see @ [anywhere/nowhere] near the #.
+There wasn't [anywhere/nowhere] to sit in the #.
+We can't find the % [anywhere/nowhere] in &.
+@ has [nowhere/anywhere] to go and needs help.
+!I can't go [anywhere/nowhere].|There is [nowhere/anywhere] to hide at all.|We didn't stop [anywhere/nowhere].|I saw it [nowhere/anywhere] else.
+phrasal-intro|When a phrasal verb is separable, place a short object pronoun between the verb and the particle.
+The light is on. @ should [turn it off/turn off it].
+The % dropped the keys. Please [pick them up/pick up them].
+The radio in the # is loud. [Turn it down/Turn down it].
+@ needs the number. Please [write it down/write down it].
+The % need a lift. Can we [pick them up/pick up them]?
+Your coat is wet, @. [Take it off/Take off it].
+!The lamp is off. [Turn it on/Turn on it].|Do these boots fit? [Try them on/Try on them].|This form is blank. [Fill it in/Fill in it].|The toys are out. [Put them away/Put away them].
+basic-passive|Make the object the subject of be plus a participle. Choose the form of be for the time and number.
+The # was [built/build] in 1980.
+The % were [invited/invite] by @.
+These photos of & were [taken/took] last year.
+The # is [cleaned/clean] by our team every morning.
+The letters were [written/wrote] by @.
+The % are [paid/pay] every Friday.
+!The door was [closed/close] by Ben.|The cups were [made/make] here.|Tea is [grown/grow] there.|The map was [drawn/drew] by me.

@@ -1,0 +1,269 @@
+item: articles-basic
+next_id: 29
+questions:
+- id: articles-basic-0001
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: I have ___ apple.
+  options:
+  - a
+  - an
+  answer: 1
+- id: articles-basic-0002
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: We need ___ umbrella.
+  options:
+  - an
+  - a
+  answer: 0
+- id: articles-basic-0003
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: gap
+  prompt: It is ___ orange.
+  accept:
+  - an
+- id: articles-basic-0004
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: She eats ___ egg.
+  options:
+  - an
+  - a
+  answer: 0
+- id: articles-basic-0005
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: He has ___ dog.
+  options:
+  - a
+  - an
+  answer: 0
+- id: articles-basic-0006
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: I want ___ sandwich.
+  options:
+  - an
+  - a
+  answer: 1
+- id: articles-basic-0007
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: gap
+  prompt: We see ___ bird.
+  accept:
+  - a
+- id: articles-basic-0008
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: She buys ___ pen.
+  options:
+  - an
+  - a
+  answer: 1
+- id: articles-basic-0009
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: It's ___ old car.
+  options:
+  - a
+  - an
+  answer: 1
+- id: articles-basic-0010
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: He wears ___ orange hat.
+  options:
+  - an
+  - a
+  answer: 0
+- id: articles-basic-0011
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: gap
+  prompt: We have ___ empty box.
+  accept:
+  - an
+- id: articles-basic-0012
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: That's ___ interesting idea.
+  options:
+  - an
+  - a
+  answer: 0
+- id: articles-basic-0013
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: She wears ___ uniform.
+  options:
+  - a
+  - an
+  answer: 0
+- id: articles-basic-0014
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: It is ___ useful bag.
+  options:
+  - an
+  - a
+  answer: 1
+- id: articles-basic-0015
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: gap
+  prompt: He works at ___ university.
+  accept:
+  - a
+- id: articles-basic-0016
+  difficulty: 1
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: I see ___ unicorn in the picture.
+  options:
+  - an
+  - a
+  answer: 1
+- id: articles-basic-0017
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: order
+  prompt: is / an office / It → ___
+  accept:
+  - It is an office.
+  - It is an office
+- id: articles-basic-0018
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: order
+  prompt: a taxi / need / We → ___
+  accept:
+  - We need a taxi.
+  - We need a taxi
+- id: articles-basic-0019
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: order
+  prompt: She / an idea / has → ___
+  accept:
+  - She has an idea.
+  - She has an idea
+- id: articles-basic-0020
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: order
+  prompt: I / a tomato / buy → ___
+  accept:
+  - I buy a tomato.
+  - I buy a tomato
+- id: articles-basic-0021
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: order
+  prompt: is / He / an actor → ___
+  accept:
+  - He is an actor.
+  - He is an actor
+- id: articles-basic-0022
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: order
+  prompt: a desk / share / They → ___
+  accept:
+  - They share a desk.
+  - They share a desk
+- id: articles-basic-0023
+  difficulty: 3
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: transform
+  prompt: 1 + ice cream cone → ___ ice cream cone
+  accept:
+  - an
+- id: articles-basic-0024
+  difficulty: 3
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: transform
+  prompt: 1 + new car → ___ new car
+  accept:
+  - a
+- id: articles-basic-0025
+  difficulty: 3
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: transform
+  prompt: 1 + orange bag → ___ orange bag
+  accept:
+  - an
+- id: articles-basic-0026
+  difficulty: 3
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: transform
+  prompt: 1 + hotel → ___ hotel
+  accept:
+  - a
+- id: articles-basic-0027
+  difficulty: 3
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: transform
+  prompt: 1 + artist → ___ artist
+  accept:
+  - an
+- id: articles-basic-0028
+  difficulty: 3
+  tests: articles-basic
+  status: draft
+  type: gap
+  task: transform
+  prompt: 1 + university student → ___ university student
+  accept:
+  - a

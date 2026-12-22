@@ -1,0 +1,265 @@
+item: regular-plurals
+next_id: 29
+questions:
+- id: regular-plurals-0001
+  difficulty: 1
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: I have two ___.
+  options:
+  - book's
+  - books
+  answer: 1
+- id: regular-plurals-0002
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: error-id
+  prompt: She reads three book's a week.
+  wrong_token: 3
+  accept:
+  - books
+- id: regular-plurals-0003
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: gap
+  prompt: There are six ___ on the shelf. (book)
+  accept:
+  - books
+- id: regular-plurals-0004
+  difficulty: 1
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: We need ten ___ for school.
+  options:
+  - books
+  - book's
+  answer: 0
+- id: regular-plurals-0005
+  difficulty: 1
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: I can see four ___.
+  options:
+  - boxes
+  - boxs
+  answer: 0
+- id: regular-plurals-0006
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: error-id
+  prompt: These boxs are heavy.
+  wrong_token: 1
+  accept:
+  - boxes
+- id: regular-plurals-0007
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: gap
+  prompt: We pack two ___. (box)
+  accept:
+  - boxes
+- id: regular-plurals-0008
+  difficulty: 1
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: The ___ are empty.
+  options:
+  - boxs
+  - boxes
+  answer: 1
+- id: regular-plurals-0009
+  difficulty: 1
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: We visit two ___.
+  options:
+  - citys
+  - cities
+  answer: 1
+- id: regular-plurals-0010
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: error-id
+  prompt: These citys are big.
+  wrong_token: 1
+  accept:
+  - cities
+- id: regular-plurals-0011
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: gap
+  prompt: The map shows five ___. (city)
+  accept:
+  - cities
+- id: regular-plurals-0012
+  difficulty: 1
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: I know three ___ in Spain.
+  options:
+  - cities
+  - citys
+  answer: 0
+- id: regular-plurals-0013
+  difficulty: 1
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: The children have many ___.
+  options:
+  - toys
+  - toies
+  answer: 0
+- id: regular-plurals-0014
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: error-id
+  prompt: Put the toies away.
+  wrong_token: 2
+  accept:
+  - toys
+- id: regular-plurals-0015
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: gap
+  prompt: Two ___ are on the floor. (toy)
+  accept:
+  - toys
+- id: regular-plurals-0016
+  difficulty: 1
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: These ___ are new.
+  options:
+  - toies
+  - toys
+  answer: 1
+- id: regular-plurals-0017
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: order
+  prompt: two dishes / I / need → ___
+  accept:
+  - I need two dishes.
+  - I need two dishes
+- id: regular-plurals-0018
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: order
+  prompt: three foxes / see / We → ___
+  accept:
+  - We see three foxes.
+  - We see three foxes
+- id: regular-plurals-0019
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: order
+  prompt: has / She / four dolls → ___
+  accept:
+  - She has four dolls.
+  - She has four dolls
+- id: regular-plurals-0020
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: order
+  prompt: The buses / green / are → ___
+  accept:
+  - The buses are green.
+  - The buses are green
+- id: regular-plurals-0021
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: order
+  prompt: open / The shops / are → ___
+  accept:
+  - The shops are open.
+  - The shops are open
+- id: regular-plurals-0022
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: order
+  prompt: My cousins / in Bath / live → ___
+  accept:
+  - My cousins live in Bath.
+  - My cousins live in Bath
+- id: regular-plurals-0023
+  difficulty: 3
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: transform
+  prompt: one class → two ___
+  accept:
+  - classes
+- id: regular-plurals-0024
+  difficulty: 3
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: transform
+  prompt: one day → seven ___
+  accept:
+  - days
+- id: regular-plurals-0025
+  difficulty: 3
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: transform
+  prompt: one family → five ___
+  accept:
+  - families
+- id: regular-plurals-0026
+  difficulty: 3
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: transform
+  prompt: one brush → four ___
+  accept:
+  - brushes
+- id: regular-plurals-0027
+  difficulty: 3
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: transform
+  prompt: one desk → ten ___
+  accept:
+  - desks
+- id: regular-plurals-0028
+  difficulty: 3
+  tests: regular-plurals
+  status: draft
+  type: gap
+  task: transform
+  prompt: one match → three ___
+  accept:
+  - matches

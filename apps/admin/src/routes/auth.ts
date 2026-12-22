@@ -1,0 +1,166 @@
+import { generaSalt, generaToken, hashPassword, verificaPassword } from '../auth.ts'
+import { SESSION_TTL_MS, type UserRole } from './users.ts'
+
+export interface Env {
+  DB: D1Database
+  BOOTSTRAP_ADMIN_PASSWORD?: string
+}
+
+export async function handleBootstrap(req: Request, env: Env): Promise<Response> {
+  const { password } = (await req.json()) as { password?: string }
+  const bootstrapSecret = env.BOOTSTRAP_ADMIN_PASSWORD
+  if (!bootstrapSecret) return Response.json({ error: 'Bootstrap disabilitato' }, { status: 403 })
+
+  if (!password || password !== bootstrapSecret) {
+    return new Response(JSON.stringify({ error: 'Password di bootstrap errata' }), { status: 401 })
+  }
+
+  // Verifica se esiste già un admin
+  const { results } = await env.DB.prepare('SELECT * FROM utenti WHERE ruolo = ?').bind('admin').all()
+  if (results && results.length > 0) {
+    return new Response(JSON.stringify({ error: 'Bootstrap già eseguito' }), { status: 400 })
+  }
+
+  const salt = generaSalt()
+  const passwordHash = await hashPassword(password, salt)
+  const id = crypto.randomUUID()
+  const now = new Date().toISOString()
+
+  await env.DB.prepare(
+    'INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+  )
+    .bind(id, 'admin@poliglotta.local', `${salt}:${passwordHash}`, 'admin', 1, now)
+    .run()
+
+  return new Response(JSON.stringify({ success: true, email: 'admin@poliglotta.local' }))
+}
+
+export async function handleLogin(req: Request, env: Env): Promise<Response> {
+  const { email, username, identifier, password } = (await req.json()) as {
+    email?: string
+    username?: string
+    identifier?: string
+    password?: string
+  }
+  const rawLogin =
+    typeof identifier === 'string' && identifier.trim()
+      ? identifier.trim()
+      : typeof email === 'string' && email.trim()
+        ? email.trim()
+        : typeof username === 'string' && username.trim()
+          ? username.trim()
+          : ''
+
+  if (!rawLogin || !password) {
+    return new Response(JSON.stringify({ error: 'Email/username e password richieste' }), { status: 400 })
+  }
+
+  const lookup = rawLogin.toLowerCase()
+  const user = await env.DB.prepare(
+    `SELECT u.id, u.email, u.password_hash, u.ruolo, u.trusted, p.username
+     FROM utenti u
+     LEFT JOIN user_profiles p ON p.user_id = u.id
+     WHERE (LOWER(u.email) = ? OR LOWER(p.username) = ?)
+       AND u.id NOT IN (SELECT editor FROM suspended_editors)`,
+  )
+    .bind(lookup, lookup)
+    .first<{
+      id: string
+      email: string
+      password_hash: string
+      ruolo: UserRole
+      trusted: number
+      username: string | null
+    }>()
+
+  if (!user) {
+    return new Response(JSON.stringify({ error: 'Credenziali non valide' }), { status: 401 })
+  }
+
+  const [salt, hash] = user.password_hash.split(':')
+  if (!salt || !hash || !(await verificaPassword(password, hash, salt))) {
+    return new Response(JSON.stringify({ error: 'Credenziali non valide' }), { status: 401 })
+  }
+
+  const token = generaToken()
+  const expiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString()
+  const session = await env.DB.prepare(
+    'INSERT INTO sessioni (token,user_id,expires_at) SELECT ?,id,? FROM utenti WHERE id=? AND id NOT IN (SELECT editor FROM suspended_editors) RETURNING user_id',
+  )
+    .bind(token, expiresAt, user.id)
+    .first()
+  if (!session) return Response.json({ error: 'Account non attivo' }, { status: 403 })
+
+  return new Response(
+    JSON.stringify({
+      token,
+      expiresAt,
+      user: {
+        id: user.id,
+        email: user.email,
+        username: user.username ?? null,
+        ruolo: user.ruolo,
+        trusted: Boolean(user.trusted),
+      },
+    }),
+  )
+}
+
+export async function handleCreaInvito(req: Request, env: Env, utente: any): Promise<Response> {
+  if (utente.ruolo !== 'admin') {
+    return new Response(JSON.stringify({ error: 'Solo gli admin possono creare inviti' }), { status: 403 })
+  }
+  const { ruolo = 'editor' } = (await req.json().catch(() => ({}))) as { ruolo?: string }
+  if (ruolo !== 'editor') return Response.json({ error: 'Sono ammessi solo inviti editor' }, { status: 400 })
+  const code = generaToken().slice(0, 16)
+  const expiresAt = new Date(Date.now() + 72 * 3600 * 1000).toISOString()
+
+  await env.DB.prepare(
+    'INSERT INTO inviti (code, created_by, ruolo, used, expires_at) VALUES (?, ?, ?, 0, ?)',
+  )
+    .bind(code, utente.id, ruolo, expiresAt)
+    .run()
+
+  return new Response(JSON.stringify({ code, expiresAt }))
+}
+
+export async function handleRiscattaInvito(req: Request, env: Env): Promise<Response> {
+  const { code, email, password } = (await req.json()) as { code?: string; email?: string; password?: string }
+  if (!code || !email || !password) {
+    return new Response(JSON.stringify({ error: 'Dati incompleti' }), { status: 400 })
+  }
+
+  const invito = await env.DB.prepare('SELECT * FROM inviti WHERE code = ? AND used = 0').bind(code).first<{
+    code: string
+    ruolo: 'admin' | 'editor'
+    expires_at: string
+  }>()
+
+  if (!invito || invito.ruolo !== 'editor' || !(Date.parse(invito.expires_at) > Date.now())) {
+    return new Response(JSON.stringify({ error: 'Invito non valido o scaduto' }), { status: 400 })
+  }
+
+  const salt = generaSalt()
+  const passwordHash = await hashPassword(password, salt)
+  const id = crypto.randomUUID()
+  const now = new Date().toISOString()
+
+  // Recheck the invitation after hashing and consume it in the same transaction.
+  const [created] = await env.DB.batch([
+    env.DB.prepare(
+      `
+      INSERT INTO utenti (id,email,password_hash,ruolo,trusted,created_at)
+      SELECT ?,?,?,'editor',0,? FROM inviti
+      WHERE code=? AND used=0 AND ruolo='editor' AND expires_at>?
+        AND created_by IN (SELECT id FROM utenti WHERE ruolo='admin')
+    `,
+    ).bind(id, email, `${salt}:${passwordHash}`, now, code, now),
+    env.DB.prepare(
+      `
+      UPDATE inviti SET used=1 WHERE code=? AND used=0 AND EXISTS(SELECT 1 FROM utenti WHERE id=?)
+    `,
+    ).bind(code, id),
+  ])
+  if (!created?.meta.changes) return Response.json({ error: 'Invito non disponibile' }, { status: 409 })
+  return Response.json({ success: true, email })
+}

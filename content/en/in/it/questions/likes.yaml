@@ -1,0 +1,98 @@
+item: likes
+questions:
+- id: likes-0001
+  explanation: I like reading comics. Dopo like puoi usare reading o to read, non la forma base da sola.
+  status: draft
+  distractors:
+    '0': Dopo like puoi usare reading o to read, non la forma base da sola.
+- id: likes-0002
+  explanation: She likes reading poems. Dopo like puoi usare reading o to read, non la forma base da sola.
+  status: draft
+- id: likes-0003
+  explanation: They like reading stories. Dopo like puoi usare reading o to read, non la forma base da sola.
+  status: draft
+- id: likes-0004
+  explanation: He likes reading in bed. Dopo like puoi usare reading o to read, non la forma base da sola.
+  status: draft
+  distractors:
+    '1': Dopo like puoi usare reading o to read, non la forma base da sola.
+- id: likes-0005
+  explanation: Do you like reading magazines? Dopo like puoi usare reading o to read, non la forma base da sola.
+  status: draft
+- id: likes-0006
+  explanation: We like reading together. Dopo like puoi usare reading o to read, non la forma base da sola.
+  status: draft
+- id: likes-0007
+  explanation: I enjoy cooking dinner. Enjoy richiede la forma in -ing qui.
+  status: draft
+  distractors:
+    '1': Enjoy richiede la forma in -ing qui.
+- id: likes-0008
+  explanation: He enjoys cooking for us. Enjoy richiede la forma in -ing qui.
+  status: draft
+  distractors:
+    '0': Enjoy richiede la forma in -ing qui.
+- id: likes-0009
+  explanation: We enjoy cooking together. Enjoy richiede la forma in -ing qui.
+  status: draft
+- id: likes-0010
+  explanation: Do you enjoy cooking at home? Enjoy richiede la forma in -ing qui.
+  status: draft
+  distractors:
+    '0': Enjoy richiede la forma in -ing qui.
+- id: likes-0011
+  explanation: My friends enjoy cooking outside. Enjoy richiede la forma in -ing qui.
+  status: draft
+  distractors:
+    '1': Enjoy richiede la forma in -ing qui.
+- id: likes-0012
+  explanation: They enjoy cooking fish. Enjoy richiede la forma in -ing qui.
+  status: draft
+- id: likes-0013
+  explanation: They enjoy hiking. — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti dalla
+    forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft
+- id: likes-0014
+  explanation: We love dancing. — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti dalla
+    forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft
+- id: likes-0015
+  explanation: He likes fishing. — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti dalla
+    forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft
+- id: likes-0016
+  explanation: Do you like swimming? — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti
+    dalla forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft
+- id: likes-0017
+  explanation: I enjoy skating. — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti dalla
+    forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft
+- id: likes-0018
+  explanation: She loves painting. — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti dalla
+    forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft
+- id: likes-0019
+  explanation: I enjoy swimming. — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti dalla
+    forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft
+- id: likes-0020
+  explanation: She enjoys singing. — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti dalla
+    forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft
+- id: likes-0021
+  explanation: We enjoy running. — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti dalla
+    forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft
+- id: likes-0022
+  explanation: He enjoys writing. — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti dalla
+    forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft
+- id: likes-0023
+  explanation: They enjoy travelling. — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti
+    dalla forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft
+- id: likes-0024
+  explanation: I enjoy baking. — Per indicare un’attività che piace puoi usare like, love o enjoy seguiti dalla
+    forma in -ing. Like e love ammettono anche l’infinito con to. Dopo enjoy usa -ing.
+  status: draft

@@ -1,0 +1,234 @@
+item: wh-questions
+next_id: 25
+questions:
+- id: wh-questions-0001
+  difficulty: 1
+  tests: wh-questions
+  status: draft
+  type: mcq
+  prompt: ___ do you live? In Rome.
+  options:
+  - When
+  - Where
+  answer: 1
+- id: wh-questions-0002
+  difficulty: 1
+  tests: wh-questions
+  status: draft
+  type: mcq
+  prompt: ___ is your bag? On the bed.
+  options:
+  - Where
+  - When
+  answer: 0
+- id: wh-questions-0003
+  difficulty: 2
+  tests: wh-questions
+  status: draft
+  type: gap
+  prompt: ___ does she work? At a bank.
+  accept:
+  - Where
+- id: wh-questions-0004
+  difficulty: 1
+  tests: wh-questions
+  status: draft
+  type: mcq
+  prompt: ___ are the keys? In my pocket.
+  options:
+  - Where
+  - When
+  answer: 0
+- id: wh-questions-0005
+  difficulty: 1
+  tests: wh-questions
+  status: draft
+  type: mcq
+  prompt: ___ do they play? In the park.
+  options:
+  - When
+  - Where
+  answer: 1
+- id: wh-questions-0006
+  difficulty: 2
+  tests: wh-questions
+  status: draft
+  type: gap
+  prompt: ___ is the bus? Outside.
+  accept:
+  - Where
+- id: wh-questions-0007
+  difficulty: 1
+  tests: wh-questions
+  status: draft
+  type: mcq
+  prompt: ___ does it start? At six.
+  options:
+  - When
+  - Where
+  answer: 0
+- id: wh-questions-0008
+  difficulty: 1
+  tests: wh-questions
+  status: draft
+  type: mcq
+  prompt: ___ is the match? On Friday.
+  options:
+  - Where
+  - When
+  answer: 1
+- id: wh-questions-0009
+  difficulty: 2
+  tests: wh-questions
+  status: draft
+  type: gap
+  prompt: ___ do you travel? In June.
+  accept:
+  - When
+  - What month
+- id: wh-questions-0010
+  difficulty: 1
+  tests: wh-questions
+  status: draft
+  type: mcq
+  prompt: ___ is lunch? At noon.
+  options:
+  - Where
+  - When
+  answer: 1
+- id: wh-questions-0011
+  difficulty: 1
+  tests: wh-questions
+  status: draft
+  type: mcq
+  prompt: ___ do we leave? Tomorrow.
+  options:
+  - When
+  - Where
+  answer: 0
+- id: wh-questions-0012
+  difficulty: 2
+  tests: wh-questions
+  status: draft
+  type: gap
+  prompt: ___ is your birthday? In May.
+  accept:
+  - When
+  - What month
+- id: wh-questions-0013
+  difficulty: 2
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: Where / your phone? / is → ___
+  accept:
+  - Where is your phone?
+  - Where is your phone
+- id: wh-questions-0014
+  difficulty: 2
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: are / you here? / Why → ___
+  accept:
+  - Why are you here?
+  - Why are you here
+- id: wh-questions-0015
+  difficulty: 2
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: school start? / When / does → ___
+  accept:
+  - When does school start?
+  - When does school start
+- id: wh-questions-0016
+  difficulty: 2
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: do / they work? / Where → ___
+  accept:
+  - Where do they work?
+  - Where do they work
+- id: wh-questions-0017
+  difficulty: 2
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: is / she sad? / Why → ___
+  accept:
+  - Why is she sad?
+  - Why is she sad
+- id: wh-questions-0018
+  difficulty: 2
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: When / you study? / do → ___
+  accept:
+  - When do you study?
+  - When do you study
+- id: wh-questions-0019
+  difficulty: 3
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: At the station. → ___ do you meet?
+  accept:
+  - Where
+- id: wh-questions-0020
+  difficulty: 3
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: Because I like it. → ___ do you dance?
+  accept:
+  - Why
+- id: wh-questions-0021
+  difficulty: 3
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: At nine o'clock. → ___ does school start?
+  accept:
+  - When
+  - What time
+- id: wh-questions-0022
+  difficulty: 3
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: In the garden. → ___ is your dog?
+  accept:
+  - Where
+- id: wh-questions-0023
+  difficulty: 3
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: Because we are hungry. → ___ are we eating?
+  accept:
+  - Why
+- id: wh-questions-0024
+  difficulty: 3
+  tests: wh-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: On Monday. → ___ do you leave?
+  accept:
+  - When
+  - What day
+  - On what day

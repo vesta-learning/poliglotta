@@ -1,0 +1,239 @@
+item: place
+next_id: 25
+questions:
+- id: place-0001
+  difficulty: 1
+  tests: place
+  status: draft
+  type: mcq
+  prompt: The key is inside the box. It is ___ the box.
+  options:
+  - 'on'
+  - in
+  answer: 1
+- id: place-0002
+  difficulty: 1
+  tests: place
+  status: draft
+  type: mcq
+  prompt: The milk is inside the bottle. It is ___ the bottle.
+  options:
+  - in
+  - 'on'
+  answer: 0
+- id: place-0003
+  difficulty: 2
+  tests: place
+  status: draft
+  type: gap
+  prompt: I am inside the room. I am ___ the room. (on / in)
+  accept:
+  - in
+- id: place-0004
+  difficulty: 1
+  tests: place
+  status: draft
+  type: mcq
+  prompt: The ring is inside the bag. It is ___ the bag.
+  options:
+  - in
+  - 'on'
+  answer: 0
+- id: place-0005
+  difficulty: 1
+  tests: place
+  status: draft
+  type: mcq
+  prompt: The fish is inside the bowl. It is ___ the bowl.
+  options:
+  - 'on'
+  - in
+  answer: 1
+- id: place-0006
+  difficulty: 2
+  tests: place
+  status: draft
+  type: gap
+  prompt: The toys are inside the basket. They are ___ the basket. (in / on)
+  accept:
+  - in
+- id: place-0007
+  difficulty: 1
+  tests: place
+  status: draft
+  type: mcq
+  prompt: The cat is below the table. It is ___ the table.
+  options:
+  - under
+  - 'on'
+  answer: 0
+- id: place-0008
+  difficulty: 1
+  tests: place
+  status: draft
+  type: mcq
+  prompt: The shoes are below the bed. They are ___ the bed.
+  options:
+  - 'on'
+  - under
+  answer: 1
+- id: place-0009
+  difficulty: 2
+  tests: place
+  status: draft
+  type: gap
+  prompt: The bag is below the chair. It is ___ the chair. (under / on)
+  accept:
+  - under
+- id: place-0010
+  difficulty: 1
+  tests: place
+  status: draft
+  type: mcq
+  prompt: The boat is below the bridge. It is ___ the bridge.
+  options:
+  - 'on'
+  - under
+  answer: 1
+- id: place-0011
+  difficulty: 1
+  tests: place
+  status: draft
+  type: mcq
+  prompt: The ball is below the car. It is ___ the car.
+  options:
+  - under
+  - 'on'
+  answer: 0
+- id: place-0012
+  difficulty: 2
+  tests: place
+  status: draft
+  type: gap
+  prompt: The box is below the desk. It is ___ the desk. (on / under)
+  accept:
+  - under
+- id: place-0013
+  difficulty: 2
+  tests: place
+  status: draft
+  type: gap
+  task: order
+  prompt: is / in the bag / The ball → ___
+  accept:
+  - The ball is in the bag.
+  - The ball is in the bag
+- id: place-0014
+  difficulty: 2
+  tests: place
+  status: draft
+  type: gap
+  task: order
+  prompt: on the shelf / The mug / is → ___
+  accept:
+  - The mug is on the shelf.
+  - The mug is on the shelf
+- id: place-0015
+  difficulty: 2
+  tests: place
+  status: draft
+  type: gap
+  task: order
+  prompt: is / The mouse / under the sofa → ___
+  accept:
+  - The mouse is under the sofa.
+  - The mouse is under the sofa
+- id: place-0016
+  difficulty: 2
+  tests: place
+  status: draft
+  type: gap
+  task: order
+  prompt: The hat / on the chair / is → ___
+  accept:
+  - The hat is on the chair.
+  - The hat is on the chair
+- id: place-0017
+  difficulty: 2
+  tests: place
+  status: draft
+  type: gap
+  task: order
+  prompt: in my coat / is / My scarf → ___
+  accept:
+  - My scarf is in my coat.
+  - My scarf is in my coat
+- id: place-0018
+  difficulty: 2
+  tests: place
+  status: draft
+  type: gap
+  task: order
+  prompt: under the tree / The boy / is → ___
+  accept:
+  - The boy is under the tree.
+  - The boy is under the tree
+- id: place-0019
+  difficulty: 3
+  tests: place
+  status: draft
+  type: gap
+  task: transform
+  prompt: inside a jar → ___ a jar
+  accept:
+  - in
+  - inside
+- id: place-0020
+  difficulty: 3
+  tests: place
+  status: draft
+  type: gap
+  task: transform
+  prompt: below a desk → ___ a desk
+  accept:
+  - under
+  - below
+  - beneath
+  - underneath
+- id: place-0021
+  difficulty: 3
+  tests: place
+  status: draft
+  type: gap
+  task: transform
+  prompt: on top of the box → ___ the box
+  accept:
+  - 'on'
+  - on top of
+- id: place-0022
+  difficulty: 3
+  tests: place
+  status: draft
+  type: gap
+  task: transform
+  prompt: inside my suitcase → ___ my suitcase
+  accept:
+  - in
+  - inside
+- id: place-0023
+  difficulty: 3
+  tests: place
+  status: draft
+  type: gap
+  task: transform
+  prompt: below a table → ___ a table
+  accept:
+  - under
+  - below
+  - beneath
+  - underneath
+- id: place-0024
+  difficulty: 3
+  tests: place
+  status: draft
+  type: gap
+  task: transform
+  prompt: on top of a book → ___ a book
+  accept:
+  - 'on'
+  - on top of

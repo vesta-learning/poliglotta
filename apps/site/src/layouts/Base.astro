@@ -1,0 +1,111 @@
+---
+import '../stili/globale.css'
+import { creaT, ID_STRINGHE, infoLingua, via, type Stringhe } from '../i18n.ts'
+
+interface Props {
+  stringhe: Stringhe
+  veicolare: string
+  /** Assente sulle pagine che non appartengono a un corso, come la scelta. */
+  studiata?: string
+  titolo: string
+  descrizione?: string
+}
+
+const { stringhe, veicolare, studiata, titolo, descrizione } = Astro.props
+const t = creaT(stringhe)
+const infoVeicolare = infoLingua(veicolare)
+const infoStudiata = studiata ? infoLingua(studiata) : null
+---
+
+<!doctype html>
+<html lang={veicolare}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titolo} — {t('sito.nome')}</title>
+    {descrizione && <meta name="description" content={descrizione} />}
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body data-veicolare={veicolare} data-studiata={studiata}>
+    <header class="testata">
+      <a class="marchio" href={studiata ? via.mappa(veicolare, studiata) : via.corsi(veicolare)}>
+        {t('sito.nome')}
+      </a>
+      {studiata && (
+        <nav>
+          <a href={via.mappa(veicolare, studiata)}>{t('nav.mappa')}</a>
+          <a href={via.test(veicolare, studiata, { modo: 'placement' })}>{t('nav.test')}</a>
+          <a href={via.progresso(veicolare, studiata)}>{t('nav.progresso')}</a>
+        </nav>
+      )}
+      <a class="cambia-lingua" href={`${via.scelta()}?da=${encodeURIComponent(Astro.url.pathname)}`} title={t('scelta.titolo')}>
+        <span class="info-corso">
+          <span class="lang-chip"><span class="bandiera">{infoVeicolare.bandiera}</span> <span class="nome-lingua">{infoVeicolare.nomeOriginale}</span></span>
+          {infoStudiata && (
+            <>
+              <span class="lang-sep" aria-hidden="true">→</span>
+              <span class="lang-chip"><span class="bandiera">{infoStudiata.bandiera}</span> <span class="nome-lingua">{infoStudiata.nomeOriginale}</span></span>
+            </>
+          )}
+        </span>
+      </a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a class="footer-link" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+          <span>Poliglotta · GitHub</span>
+        </a>
+        <a class="footer-link" href="https://github.com/vesta-learning/poliglotta/tree/main/content" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+          <span>{veicolare === 'it' ? 'Dataset e contenuti (GitHub)' : 'Open dataset (GitHub)'}</span>
+        </a>
+      </div>
+    </footer>
+
+    {/* Le stringhe per le isole: lette dal DOM, non importate, così ogni
+        pagina spedisce solo la propria lingua invece che tutte. */}
+    <script id={ID_STRINGHE} type="application/json" set:html={JSON.stringify(stringhe)} is:inline />
+  </body>
+</html>
+
+<style>
+  .cambia-lingua {
+    font-size: 0.92rem;
+    color: var(--inchiostro);
+    text-decoration: none;
+    border: 1px solid var(--riga-colore);
+    border-radius: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.85rem;
+    background: var(--carta-alta);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .cambia-lingua:hover {
+    color: var(--inchiostro);
+    border-color: var(--matita);
+    background: var(--superficie);
+  }
+  .info-corso {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .lang-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .lang-sep {
+    color: var(--inchiostro-tenue);
+    font-weight: 400;
+  }
+</style>

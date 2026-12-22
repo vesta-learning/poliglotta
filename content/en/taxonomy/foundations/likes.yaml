@@ -1,0 +1,15 @@
+slug: likes
+category: foundations
+level: A1
+prerequisites:
+- present-simple
+concepts:
+- likes
+common_errors:
+- wrong: I like read comics.
+  right: I like reading comics.
+  why: likes
+- wrong: I enjoy to cook dinner.
+  right: I enjoy cooking dinner.
+  why: likes
+status: draft

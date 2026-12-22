@@ -1,0 +1,126 @@
+item: third-person
+questions:
+- id: third-person-0001
+  explanation: She works at a bank. Una sola persona svolge l’azione. A work aggiungi -s.
+  status: draft
+  distractors:
+    '0': Una sola persona svolge l’azione. A work aggiungi -s.
+- id: third-person-0002
+  explanation: My uncle works from home. Una sola persona svolge l’azione. A work aggiungi -s.
+  status: draft
+- id: third-person-0003
+  explanation: Leo works on Saturdays. Una sola persona svolge l’azione. A work aggiungi -s.
+  status: draft
+- id: third-person-0004
+  explanation: He works in a garden. Una sola persona svolge l’azione. A work aggiungi -s.
+  status: draft
+  distractors:
+    '1': Una sola persona svolge l’azione. A work aggiungi -s.
+- id: third-person-0005
+  explanation: Mia watches a film every Friday. Dopo il suono finale di watch aggiungi -es.
+  status: draft
+  distractors:
+    '1': Dopo il suono finale di watch aggiungi -es.
+- id: third-person-0006
+  explanation: My dad watches the news. Dopo il suono finale di watch aggiungi -es.
+  status: draft
+- id: third-person-0007
+  explanation: She watches the birds. Dopo il suono finale di watch aggiungi -es.
+  status: draft
+- id: third-person-0008
+  explanation: He watches TV at night. Dopo il suono finale di watch aggiungi -es.
+  status: draft
+  distractors:
+    '0': Dopo il suono finale di watch aggiungi -es.
+- id: third-person-0009
+  explanation: My son goes to school. Go ha la forma goes con la terza persona singolare.
+  status: draft
+  distractors:
+    '0': Go ha la forma goes con la terza persona singolare.
+- id: third-person-0010
+  explanation: She goes home at four. Go ha la forma goes con la terza persona singolare.
+  status: draft
+- id: third-person-0011
+  explanation: The bus goes to town. Go ha la forma goes con la terza persona singolare.
+  status: draft
+- id: third-person-0012
+  explanation: Ben goes swimming on Sundays. Go ha la forma goes con la terza persona singolare.
+  status: draft
+  distractors:
+    '1': Go ha la forma goes con la terza persona singolare.
+- id: third-person-0013
+  explanation: My parents cook together. Il soggetto è plurale. Non aggiungere la desinenza del singolare.
+  status: draft
+  distractors:
+    '1': Il soggetto è plurale. Non aggiungere la desinenza del singolare.
+- id: third-person-0014
+  explanation: The boys cook dinner. Il soggetto è plurale. Non aggiungere la desinenza del singolare.
+  status: draft
+- id: third-person-0015
+  explanation: Sam and Jo cook on Mondays. Il soggetto è plurale. Non aggiungere la desinenza del singolare.
+  status: draft
+- id: third-person-0016
+  explanation: They cook rice every day. Il soggetto è plurale. Non aggiungere la desinenza del singolare.
+  status: draft
+  distractors:
+    '0': Il soggetto è plurale. Non aggiungere la desinenza del singolare.
+- id: third-person-0017
+  explanation: The shop opens at nine. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito
+    -s al verbo. Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con
+    they prima di decidere.
+  status: draft
+- id: third-person-0018
+  explanation: She washes the dishes. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito
+    -s al verbo. Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con
+    they prima di decidere.
+  status: draft
+- id: third-person-0019
+  explanation: He fixes bikes. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito -s al verbo.
+    Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con they prima di
+    decidere.
+  status: draft
+- id: third-person-0020
+  explanation: My aunt sells flowers. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito
+    -s al verbo. Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con
+    they prima di decidere.
+  status: draft
+- id: third-person-0021
+  explanation: The train leaves at ten. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito
+    -s al verbo. Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con
+    they prima di decidere.
+  status: draft
+- id: third-person-0022
+  explanation: My brother runs every day. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito
+    -s al verbo. Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con
+    they prima di decidere.
+  status: draft
+- id: third-person-0023
+  explanation: She watches films. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito -s al
+    verbo. Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con they
+    prima di decidere.
+  status: draft
+- id: third-person-0024
+  explanation: He reads poems. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito -s al verbo.
+    Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con they prima di
+    decidere.
+  status: draft
+- id: third-person-0025
+  explanation: Jo goes out. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito -s al verbo.
+    Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con they prima di
+    decidere.
+  status: draft
+- id: third-person-0026
+  explanation: Mia mixes the eggs. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito -s
+    al verbo. Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con they
+    prima di decidere.
+  status: draft
+- id: third-person-0027
+  explanation: The bus passes the station. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito
+    -s al verbo. Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con
+    they prima di decidere.
+  status: draft
+- id: third-person-0028
+  explanation: He finishes early. — Con he, she, it o un singolo nome di persona o cosa, aggiungi di solito -s al
+    verbo. Dopo sh, ch, s o x la desinenza è spesso -es. Go diventa goes. Confronta sempre il soggetto con they
+    prima di decidere.
+  status: draft

@@ -1,0 +1,94 @@
+item: adjectives
+questions:
+- id: adjectives-0001
+  explanation: I have two red bags. Red descrive il nome. Solo il nome prende la desinenza plurale.
+  status: draft
+  distractors:
+    '0': Red descrive il nome. Solo il nome prende la desinenza plurale.
+- id: adjectives-0002
+  explanation: Look at the red buses. Red descrive il nome. Solo il nome prende la desinenza plurale.
+  status: draft
+- id: adjectives-0003
+  explanation: She likes red flowers. Red descrive il nome. Solo il nome prende la desinenza plurale.
+  status: draft
+- id: adjectives-0004
+  explanation: He has red shoes. Red descrive il nome. Solo il nome prende la desinenza plurale.
+  status: draft
+  distractors:
+    '1': Red descrive il nome. Solo il nome prende la desinenza plurale.
+- id: adjectives-0005
+  explanation: They sell red apples. Red descrive il nome. Solo il nome prende la desinenza plurale.
+  status: draft
+- id: adjectives-0006
+  explanation: We need four red pens. Red descrive il nome. Solo il nome prende la desinenza plurale.
+  status: draft
+- id: adjectives-0007
+  explanation: The rooms are small. Anche dopo are l’aggettivo rimane invariato.
+  status: draft
+  distractors:
+    '1': Anche dopo are l’aggettivo rimane invariato.
+- id: adjectives-0008
+  explanation: These cups are small. Anche dopo are l’aggettivo rimane invariato.
+  status: draft
+- id: adjectives-0009
+  explanation: My hands are small. Anche dopo are l’aggettivo rimane invariato.
+  status: draft
+- id: adjectives-0010
+  explanation: Their dogs are small. Anche dopo are l’aggettivo rimane invariato.
+  status: draft
+  distractors:
+    '0': Anche dopo are l’aggettivo rimane invariato.
+- id: adjectives-0011
+  explanation: The windows are small. Anche dopo are l’aggettivo rimane invariato.
+  status: draft
+- id: adjectives-0012
+  explanation: Those cars are small. Anche dopo are l’aggettivo rimane invariato.
+  status: draft
+- id: adjectives-0013
+  explanation: This is a green bag. — L’aggettivo di solito precede il nome oppure segue be. Non cambia con il genere
+    o il numero. Confronta a cold day e two cold days.
+  status: draft
+- id: adjectives-0014
+  explanation: She buys black shoes. — L’aggettivo di solito precede il nome oppure segue be. Non cambia con il
+    genere o il numero. Confronta a cold day e two cold days.
+  status: draft
+- id: adjectives-0015
+  explanation: The sky is blue. — L’aggettivo di solito precede il nome oppure segue be. Non cambia con il genere
+    o il numero. Confronta a cold day e two cold days.
+  status: draft
+- id: adjectives-0016
+  explanation: He has short hair. — L’aggettivo di solito precede il nome oppure segue be. Non cambia con il genere
+    o il numero. Confronta a cold day e two cold days.
+  status: draft
+- id: adjectives-0017
+  explanation: We see a tall boy. — L’aggettivo di solito precede il nome oppure segue be. Non cambia con il genere
+    o il numero. Confronta a cold day e two cold days.
+  status: draft
+- id: adjectives-0018
+  explanation: My green keys are small. — L’aggettivo di solito precede il nome oppure segue be. Non cambia con
+    il genere o il numero. Confronta a cold day e two cold days.
+  status: draft
+- id: adjectives-0019
+  explanation: two nice days — L’aggettivo di solito precede il nome oppure segue be. Non cambia con il genere o
+    il numero. Confronta a cold day e two cold days.
+  status: draft
+- id: adjectives-0020
+  explanation: three red dresses — L’aggettivo di solito precede il nome oppure segue be. Non cambia con il genere
+    o il numero. Confronta a cold day e two cold days.
+  status: draft
+- id: adjectives-0021
+  explanation: two fast cars — L’aggettivo di solito precede il nome oppure segue be. Non cambia con il genere o
+    il numero. Confronta a cold day e two cold days.
+  status: draft
+- id: adjectives-0022
+  explanation: many big cities — L’aggettivo di solito precede il nome oppure segue be. Non cambia con il genere
+    o il numero. Confronta a cold day e two cold days.
+  status: draft
+- id: adjectives-0023
+  explanation: two cold drinks — L’aggettivo di solito precede il nome oppure segue be. Non cambia con il genere
+    o il numero. Confronta a cold day e two cold days.
+  status: draft
+- id: adjectives-0024
+  explanation: four happy children — L’aggettivo di solito precede il nome oppure segue be. Non cambia con il genere
+    o il numero. Confronta a cold day e two cold days.
+  status: draft

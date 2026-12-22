@@ -1,0 +1,256 @@
+third-conditional|For a different past use if plus past perfect, then would have plus a participle.
+If @ had [known/knew], we would have waited.
+The % would have [left/leave] if it had rained.
+Had I [seen/saw] @, I'd have stopped.
+If the # had closed, we [would have/would had] gone home.
+We'd have visited & if we had [had/have] time.
+If @ had arrived on ^, we could have [met/meet].
+!If I had [gone/went], I'd have seen it.|We would [have won/had won] if we'd tried.|Had she [spoken/spoke], I'd have listened.|I'd have [taken/took] it if I could.
+mixed-conditionals|Check the time of each clause independently. A past event may explain a present state or a permanent trait may explain a past decision.
+If @ had studied medicine, @ would [be/been] a doctor now.
+If the % had left earlier, they [would/would have] be in & now.
+If I spoke French, I would [have helped/helped] @ yesterday.
+If the # had closed, we would [need/needed] a new venue now.
+If @ were more careful, this would not [have happened/happen] yesterday.
+If we had moved to &, we would [live/lived] there now.
+!If I'd slept, I would [feel/felt] better now.|If he were taller, he might [have won/have win] yesterday.|Had I stayed, I would [be/been] there now.|I missed my flight yesterday. Had I caught it, I [would be sitting/would have sat] in the audience now, listening to the opening speech. Choose an ongoing present effect.
+wish|Use a past form for a different present and had plus a participle for a past regret.
+I wish @ [were/will be] here now.
+The % wish they had [stayed/stay] in & last week.
+I wish I had [seen/saw] @ yesterday.
+If only the # [were/is] open now!
+@ wishes we [hadn't left/haven't left] yesterday.
+I wish I [could/can] visit & today.
+!I wish I'd [kept/keep] it.|If only I [knew/know] now!|We wish we had [gone/went].|I wish you [were/are] here.
+modal-perfect|Use a modal plus have and a participle to draw conclusions about past events.
+@ must have [missed/miss] the train.
+The % might [have/has] gone to &.
+They can't have [seen/saw] @ yesterday.
+The # may have [closed/close] early.
+@ could [have left/has left] before noon.
+The % must [have taken/have took] a taxi.
+!It must [have rained/has rained].|She may have [forgotten/forget].|He can't have [done/did] it.|We might have [lost/lose] it.
+past-criticism|Should have plus a participle can express criticism of a past decision. The negative criticises something that happened.
+@ should have [warned/warn] us.
+The % shouldn't [have/has] left so soon.
+You ought [to have/to has] consulted @.
+We should have [chosen/chose] a different #.
+I shouldn't have [sent/send] that email to @.
+The % ought to have [spoken/spoke] earlier.
+!You should have [asked/ask].|I shouldn't [have said/have say] that.|We ought to have [known/knew].|He should [have waited/has waited].
+past-perfect-continuous|Had been plus an -ing form measures activity leading up to a past point.
+@ had been [working/work] for hours when we arrived.
+The % had [been/being] waiting since dawn when the # opened.
+How long had @ been [living/live] in & before moving?
+We had been [walking/walked] towards the # when it began to snow.
+By noon the % [had been/had being] travelling for six hours.
+@ was exhausted because we had been [training/train] all day.
+!I had been [cooking/cook] for hours.|Had he [been/being] studying long?|They had been [driving/drive] all night.|She had [been waiting/being waiting] since May.
+future-perfect|Will have plus a participle describes completion by a future deadline.
+By ^ @ will have [finished/finish] the work.
+The % will [have/has] arrived in & by noon.
+Will the # have [opened/open] by ^?
+By next year we will have [visited/visit] & twice.
+@ won't have [seen/saw] the results by then.
+By six the % will have [gone/went] home.
+!By then I'll have [paid/pay].|Will she [have/has] left the office by ten?|We'll have [written/wrote] it by May.|The last shift ends at midnight. By one tomorrow morning, everyone [will have gone/is still going] home and the building will be empty.
+future-perfect-continuous|Will have been plus -ing measures how long an activity will have continued at a future point.
+By ^ @ will have been [working/work] for a month.
+By May the % will [have been/has been] living in & for a year.
+By six I will have been [waiting/wait] at the # for hours.
+How long will @ have [been/being] teaching by June?
+By noon we will have been [driving/drive] to & for hours.
+By then the % will have [been training/being training] for weeks.
+!I'll have been [running/run] for hours.|Will we have [been/being] sailing long?|She'll have been [writing/write] for days.|They will [have been/has been] waiting for ages.
+future-in-past|Describe an earlier plan with was or were going to. Would can describe a future event from a past viewpoint.
+@ [was/were] going to move to & but stayed here.
+The % [were/was] going to meet on ^ but cancelled.
+We knew @ would [return/returned] later.
+The # was due [to open/opening] last year.
+@ promised we would [see/saw] & one day.
+They were about [to leave/leaving] the # when it snowed.
+!We [were/was] going to stop.|I knew she would [win/won].|He was about [to speak/speaking].|They said they would [pay/paid].
+perfect-aspect|Highlight a completed quantity with the simple perfect. Focus on an ongoing process with have been plus -ing.
+@ has [written/wrote] exactly four reports so far.
+The % have been [working/work] since dawn.
+We have [visited/visit] the # three times.
+How long has @ been [studying/study] in &?
+The % have already [completed/complete] all five tasks.
+I've been [trying/try] to contact @ all morning.
+!We've [made/make] ten so far.|He's been [digging/dig] all day.|I've [read/reading] the whole book.|Have you been [waiting/wait] long?
+passive-modal|In a modal passive keep be in its base form and put the action verb in its past participle form.
+The # must [be repaired/be repair] soon.
+The % should be [told/tell] today.
+@ may [be asked/is asked] to speak.
+The * must be [signed/sign] by @.
+Can the # [be reached/is reached] by train?
+The % cannot be [replaced/replace] overnight.
+!It must [be checked/be check].|She should be [paid/pay].|They may [be seen/are seen].|Can it be [fixed/fix]?
+reporting-passive|Use a reporting verb in the passive followed by a to-infinitive. This separates the report from your own claim.
+@ is said [to live/living] in &.
+The % are believed [to know/know] the answer.
+The # is thought [to be/being] very old.
+@ is reported [to have/has] resigned.
+The * is understood [to contain/containing] errors.
+It is [believed/believe] that the % will return.
+!He is said [to be/being] rich.|They are thought [to own/own] it.|It is [reported/report] that he left.|She is believed [to live/living] nearby.
+causative|For a service use have or get plus the affected object and a participle. A person after have takes a base verb when doing the work.
+@ had the car [repaired/repair] by a mechanic.
+The % got their badges [printed/print] yesterday.
+We had the # [painted/paint] by a local firm.
+@ had a plumber [fix/fixed] the sink.
+The % had their photos [taken/took] in &.
+We got the * [translated/translate] by @.
+!I had my bike [fixed/fix].|We got the lock [changed/change].|She had him [check/checked] it.|They had a suit [made/make].
+reporting-verbs|Reporting verbs select different patterns. Warn takes a person and an infinitive. Admit takes an -ing clause.
+@ admitted [taking/to take] the money.
+The % warned us [not to enter/not entering] the #.
+We persuaded @ [to wait/waiting] outside.
+@ suggested [moving/to move] to &.
+The % denied [seeing/to see] the *.
+I reminded @ [to call/calling] home.
+!He denied [lying/to lie].|We advised her [to stay/staying].|They admitted [cheating/to cheat].|I urged him [to go/going].
+verb-meaning|Check whether a verb refers to the activity itself or to the purpose of another action. Stop, remember and forget change meaning with their complement.
+To buy fuel, @ stopped [to fill/filling] the tank.
+The % gave up smoking. They stopped [smoking/to smoke] for good.
+I have a clear memory of the event. I remember [meeting/to meet] @ in &.
+Please remember [to bring/bringing] the * tomorrow.
+@ forgot [to lock/locking] the door, so it stayed open.
+We paused our walk in order to rest. We stopped [to rest/resting] near the #.
+!I recall [seeing/to see] him.|Don't forget [to pay/paying] tomorrow.|He quit. He stopped [working/to work] there for good.|The hikers paused their climb because they were thirsty. They stopped [to drink/drinking] some water, then carried on uphill.
+reduced-relative|Use a participle after a noun to shorten a relative clause. Choose -ing for an active meaning and a past participle for a passive one.
+The % [waiting/wait] outside waved to @.
+The * [signed/signing] by @ is missing.
+Anyone [living/lived] in & can apply.
+The photos [taken/taking] at the # are ready.
+The % [invited/inviting] by @ arrived early.
+The train [leaving/leaves] for & at dawn is full.
+!The man [standing/stand] there waved.|Items [sent/sending] by us arrived.|Those [working/works] here may vote.|The film [made/making] by Jo won.
+participle-clause|A participle clause without its own subject normally shares the subject of the main clause. Choose a subject capable of the action.
+Walking towards the #, [@ saw a bus/a bus came into view].
+Reading the *, [I noticed a typo/a typo annoyed me].
+Having met @, [we left/the meeting ended].
+Driving to &, [the % got lost/the road seemed long].
+Looking out of the window, [@ saw the sea/the sea looked blue].
+Waiting outside the #, [I checked my watch/my watch stopped].
+!Opening the door, [I saw a cat/a cat was visible to me].|Reading the book, [I smiled/the plot amused me].|Travelling alone, [I felt tired/my luggage was heavy].|The cyclist was checking the brakes. Complete the sentence with the same agent. Checking the brakes, [she spotted a crack/a crack caught her eye].
+relative-preposition|After a fronted preposition choose whom for people and which for things. Do not repeat the preposition at the end.
+The % with [whom/which] I worked knew @.
+The # in [which/that] we met has closed.
+@ is the person to [whom/which] I wrote.
+The * to [which/that] you refer is missing.
+The city from [which/that] @ came is near &.
+The % for [whom/which] this was arranged agreed.
+!The chair on [which/that] I sat broke.|The person for [whom/which] I work called.|The book in [which/that] it appears sold well.|The friend with [whom/which] I stayed left.
+noun-clauses|An embedded question or a what clause can act as a noun phrase. Use normal subject and verb order inside it.
+[What @ decided/What did @ decide] remains unclear.
+Nobody knows [why the % left/why did the % leave].
+[What we saw/What did we see] in & surprised us.
+I understand [how @ feels/how does @ feel].
+[Whether the # opens/Whether does the # open] depends on funding.
+Tell me [what the * says/what does the * say].
+![What I need/What do I need] is rest.|[Why he left/Why did he leave] is unclear.|I know [what she wants/what does she want].|Tell me [how it works/how does it work].
+determiners|Each and every select singular agreement. Both refers to two members together and takes plural agreement.
+Each of the % [has/have] a ticket.
+Both maps of & [are/is] missing.
+Every # [needs/need] an exit.
+Both @ and I [work/works] here.
+Each * [contains/contain] a summary.
+Both of the % [agree/agrees] with @.
+!Every child [is/are] ready.|Both keys [fit/fits].|Each answer [counts/count].|Both of us [know/knows].
+concession|Although introduces a fact. Even if leaves a possibility open and says the outcome would hold either way.
+Even if @ [declines/decline], we'll continue.
+Although the # [was/were] closed, we waited.
+Despite [being/be] tired, the % came.
+Even if the % [object/objects], I'll stay.
+In spite [of/for] the delay, @ arrived.
+Although we [had/having] little time, we visited &.
+!Even if he [says/say] no, I'll try.|Despite [losing/lose], we laughed.|In spite [of/for] this, she stayed.|Nobody knows the outcome yet. [Even if/Although] the appeal fails, we will continue campaigning.
+alternatives|Provided that states a requirement. Unless identifies an exception. Only if marks a necessary condition.
+@ may enter the # only [if/unless] invited.
+The % can join provided [that/what] they pay.
+Unless @ [agrees/agree], we won't sign.
+The # will open as long [as/than] it is safe.
+We'll go to & on condition [that/what] @ comes.
+The % won't join [unless/if not] we invite them.
+!I'll sign provided [that/what] you do.|We can go as long [as/than] it is free.|Unless it [rains/rain], we'll play.|Stay on condition [that/what] you help.
+degree|Use much, far or slightly with comparatives. Avoid doubling the comparative ending.
+The # is [much/very] older than ours.
+@ is [far/very] better at chess now.
+A trip to & is slightly [cheaper/cheapest] this year.
+The % arrived [much/very] earlier today.
+This * is [far/very] clearer than the last one.
+@ is a little [taller/more taller] than me.
+!It's [much/very] colder.|He is [far/very] quicker.|This is slightly [worse/worst].|They're a bit [older/more older].
+paired-comparison|Use the before both comparatives to show that two things vary together.
+The more @ reads, [the more/more the] @ learns.
+The earlier the % leave, [the sooner/sooner the] they arrive.
+The closer we get to &, [the busier/busier the] the roads become.
+The longer the *, [the more/more the] time we need.
+The bigger the #, [the higher/higher the] the cost.
+The more @ practises, the [better/best] the result.
+!The less we spend, [the more/more the] we save.|The longer we wait, the [later/latest] we arrive.|The faster you go, [the less/less the] you see.|The older I get, the [wiser/wisest] I become.
+connectors|Choose a connector for contrast or consequence. However introduces a contrast across sentences. Therefore introduces a result.
+The # was closed. [However,/Although,] the café was open.
+@ qualified. [Therefore,/Despite,] a place was guaranteed.
+The % arrived late. [Nevertheless,/Although,] they were admitted.
+The * was short. [However,/Despite,] it covered everything.
+The trip to & was cancelled. [Consequently,/Because,] we stayed home.
+@ spoke softly. [Even so,/Even though,] everyone heard.
+!It rained. [However,/Although,] we played.|It froze. [Therefore,/Because,] we stopped.|We lost. [Nevertheless,/Despite,] we celebrated.|He fell. [Even so,/Even if,] he finished.
+adjective-order|For a neutral description usually put opinion before size and origin before material. Context can change emphasis.
+Neutral order: a [beautiful old/old beautiful] # in &.
+@ bought a [small wooden/wooden small] box.
+The % visited a [lovely little/little lovely] village.
+A [large round/round large] table stood in the #.
+@ chose a [green silk/silk green] scarf.
+In & we saw a [charming old/old charming] house.
+!Neutral order: a [small blue/blue small] car.|Neutral order: a [lovely little/little lovely] bag.|Neutral order: a [black leather/leather black] coat.|Neutral order: a [large square/square large] room.
+adverb-position|In neutral word order keep a short object next to its verb. Put manner after the object or before the verb.
+@ [opened it slowly/opened slowly it].
+The % [checked it carefully/checked carefully it].
+We [read it aloud/read aloud it] at the #.
+@ [put it down/put down it] quietly.
+I [closed it gently/closed gently it] after @ left.
+The % [handled it safely/handled safely it].
+!She [moved it slowly/moved slowly it].|He [held it tightly/held tightly it].|We [lifted it carefully/lifted carefully it].|They [folded it neatly/folded neatly it].
+reciprocal|Use each other when two people act on one another. Use themselves when the action returns to the people performing it.
+The % exchanged gifts. They gave presents to [each other/themselves].
+@ and I swapped numbers. We gave our numbers to [each other/ourselves].
+Each of the % looked at their own reflection. They saw [themselves/each other].
+Each person took a selfie alone at the #. They photographed [themselves/each other].
+The % exchanged letters in pairs. They wrote to [each other/themselves].
+@ helped me and I helped @. We helped [each other/ourselves].
+!We exchanged looks. We looked at [each other/ourselves].|Each person accepted only their own share of the blame. They blamed [themselves/each other].|We exchanged greetings. We greeted [each other/ourselves].|Both dressed without help. They dressed [themselves/each other].
+causative-bare|In active clauses make and let take a bare infinitive after the object. Allow requires to. Passive be made also takes to.
+@ made us [wait/to wait] outside.
+The % allowed me [to enter/enter] the #.
+We let @ [choose/to choose] the date.
+The % were made [to leave/leave] early.
+@ allowed us [to visit/visit] &.
+The delay at the # made me [miss/to miss] lunch.
+!She made me [pay/to pay].|We let him [go/to go].|He allowed me [to stay/stay].|I was made [to wait/wait].
+passive-two-objects|With give, show or offer the recipient or the thing can become the passive subject. Use to before a remaining recipient.
+@ was [given/gave] the *.
+A ticket was offered [to/at] each of the %.
+The % were [shown/show] the #.
+The * was sent [to/at] @.
+We were [offered/offer] a trip to &.
+A map of & was handed [to/at] the %.
+!She was [given/gave] a prize.|It was sent [to/at] me.|They were [offered/offer] help.|The room was shown [to/at] us.
+noun-preposition|Learn nouns with their prepositions. Use solution to, reason for, interest in and access to.
+@ found a solution [to/of] the problem.
+The % showed interest [in/at] the *.
+Access [to/at] the # is limited.
+What is the reason [for/of] the delay in &?
+The * describes an increase [in/at] costs.
+@ has experience [of/at] this work.
+!A solution [to/of] this issue exists.|Give a reason [for/of] the change.|We need access [to/at] data.|His interest [in/at] art grew.
+preference|Would rather takes a bare infinitive for your own preference. For a different person use a past form for a present or future preference.
+@ would rather [stay/to stay] in &.
+I'd rather the % [came/will come] tomorrow.
+We'd rather [visit/visiting] the # first.
+I'd rather @ [waited/will wait] outside.
+The % would prefer [to leave/leave] now.
+Would @ rather [walk/to walk] home?
+!I'd rather [read/to read].|She'd prefer [to stay/stay] until noon.|We'd rather he [left/will leave] now.|I want you to make the decision. I'd rather [you chose/I chose] the venue.

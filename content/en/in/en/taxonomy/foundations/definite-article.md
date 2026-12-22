@@ -1,0 +1,17 @@
+---
+item: definite-article
+title: From a and an to the
+status: draft
+---
+
+Introduce a new thing with a or an. When you refer back to that same thing, the listener can identify it, so use the. The also works with plural nouns.
+
+> I see a bird. The bird is blue.
+
+You are referring back to the same thing.
+
+> I buy two bananas and put the bananas in my bag.
+
+The group is already identified and plural. This is singular.
+
+Even the first mention can take the when the listener knows which thing you mean. Close the door is natural in a room with just one door.

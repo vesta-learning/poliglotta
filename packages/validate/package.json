@@ -1,0 +1,12 @@
+{
+  "name": "@poliglotta/validate",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./src/cli.ts",
+  "dependencies": {
+    "@poliglotta/content": "*",
+    "@poliglotta/core": "*",
+    "@poliglotta/schema": "*",
+    "yaml": "^2.8.0"
+  }
+}

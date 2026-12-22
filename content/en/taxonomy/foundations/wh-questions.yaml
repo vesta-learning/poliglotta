@@ -1,0 +1,16 @@
+slug: wh-questions
+category: foundations
+level: A1
+prerequisites:
+- be-questions
+- present-questions
+concepts:
+- wh-questions
+common_errors:
+- wrong: When do you live? In Rome.
+  right: Where do you live? In Rome.
+  why: wh-questions
+- wrong: Where does it start? At six.
+  right: When does it start? At six.
+  why: wh-questions
+status: draft

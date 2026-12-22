@@ -1,0 +1,94 @@
+item: irregular-plurals
+questions:
+- id: irregular-plurals-0001
+  explanation: We have two children. Children is the plural of child. Do not add -s.
+  status: draft
+  distractors:
+    '0': Children is the plural of child. Do not add -s.
+- id: irregular-plurals-0002
+  explanation: Three children are playing. Children is the plural of child. Do not add -s.
+  status: draft
+- id: irregular-plurals-0003
+  explanation: The children are happy. Children is the plural of child. Do not add -s.
+  status: draft
+- id: irregular-plurals-0004
+  explanation: Five children live here. Children is the plural of child. Do not add -s.
+  status: draft
+  distractors:
+    '1': Children is the plural of child. Do not add -s.
+- id: irregular-plurals-0005
+  explanation: I teach six children. Children is the plural of child. Do not add -s.
+  status: draft
+- id: irregular-plurals-0006
+  explanation: Both children like music. Children is the plural of child. Do not add -s.
+  status: draft
+- id: irregular-plurals-0007
+  explanation: My feet are cold. The vowel in foot changes to ee in the plural.
+  status: draft
+  distractors:
+    '1': The vowel in foot changes to ee in the plural.
+- id: irregular-plurals-0008
+  explanation: Both feet hurt. The vowel in foot changes to ee in the plural.
+  status: draft
+- id: irregular-plurals-0009
+  explanation: Stand on two feet. The vowel in foot changes to ee in the plural.
+  status: draft
+- id: irregular-plurals-0010
+  explanation: Keep your feet dry. The vowel in foot changes to ee in the plural.
+  status: draft
+  distractors:
+    '0': The vowel in foot changes to ee in the plural.
+- id: irregular-plurals-0011
+  explanation: Her feet are small. The vowel in foot changes to ee in the plural.
+  status: draft
+- id: irregular-plurals-0012
+  explanation: His feet are wet. The vowel in foot changes to ee in the plural.
+  status: draft
+- id: irregular-plurals-0013
+  explanation: 'My teeth are white. — Some plurals change the word instead of adding -s. Learn pairs together: child/children,
+    person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft
+- id: irregular-plurals-0014
+  explanation: 'The children are outside. — Some plurals change the word instead of adding -s. Learn pairs together:
+    child/children, person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft
+- id: irregular-plurals-0015
+  explanation: 'Two men are waiting. — Some plurals change the word instead of adding -s. Learn pairs together:
+    child/children, person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft
+- id: irregular-plurals-0016
+  explanation: 'Three women are here. — Some plurals change the word instead of adding -s. Learn pairs together:
+    child/children, person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft
+- id: irregular-plurals-0017
+  explanation: 'My feet are sore. — Some plurals change the word instead of adding -s. Learn pairs together: child/children,
+    person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft
+- id: irregular-plurals-0018
+  explanation: 'Five people are ready. — Some plurals change the word instead of adding -s. Learn pairs together:
+    child/children, person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft
+- id: irregular-plurals-0019
+  explanation: 'two women — Some plurals change the word instead of adding -s. Learn pairs together: child/children,
+    person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft
+- id: irregular-plurals-0020
+  explanation: 'three people — Some plurals change the word instead of adding -s. Learn pairs together: child/children,
+    person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft
+- id: irregular-plurals-0021
+  explanation: 'many teeth — Some plurals change the word instead of adding -s. Learn pairs together: child/children,
+    person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft
+- id: irregular-plurals-0022
+  explanation: 'two men — Some plurals change the word instead of adding -s. Learn pairs together: child/children,
+    person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft
+- id: irregular-plurals-0023
+  explanation: 'four children — Some plurals change the word instead of adding -s. Learn pairs together: child/children,
+    person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft
+- id: irregular-plurals-0024
+  explanation: 'two feet — Some plurals change the word instead of adding -s. Learn pairs together: child/children,
+    person/people, man/men, woman/women, foot/feet and tooth/teeth.'
+  status: draft

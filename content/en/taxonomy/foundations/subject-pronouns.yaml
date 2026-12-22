@@ -1,0 +1,20 @@
+slug: subject-pronouns
+category: foundations
+level: A1
+prerequisites: []
+concepts:
+- subject-pronouns
+common_errors:
+- wrong: Leo and I are brothers. They live in Rome.
+  right: Leo and I are brothers. We live in Rome.
+  why: subject-pronouns
+- wrong: My parents live nearby. We have a garden.
+  right: My parents live nearby. They have a garden.
+  why: subject-pronouns
+- wrong: This is my cup. They is empty.
+  right: This is my cup. It is empty.
+  why: subject-pronouns
+- wrong: My sister is ten. Her loves music.
+  right: My sister is ten. She loves music.
+  why: subject-pronouns
+status: draft

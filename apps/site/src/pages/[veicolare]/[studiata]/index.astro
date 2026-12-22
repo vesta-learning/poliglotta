@@ -1,0 +1,70 @@
+---
+import Base from '../../../layouts/Base.astro'
+import { creaT, via } from '../../../i18n.ts'
+import { coppie, corso, interfaccia } from '../../../contenuti.ts'
+
+export async function getStaticPaths() {
+  return Promise.all((await coppie()).map(async ({ veicolare, studiata }) => {
+    const catalogo = await corso(studiata, veicolare)
+    const scala = catalogo.lingua.levels.values
+
+    const items = [...catalogo.items.values()]
+      .filter(i => i.status === 'reviewed')
+      .map(item => ({
+        slug: item.slug,
+        title: item.title,
+        level: item.level,
+        category: item.category,
+        domande: (catalogo.pools.get(item.slug)?.questions ?? [])
+          .filter(q => q.status === 'reviewed').length,
+      }))
+      .sort((a, b) => scala.indexOf(a.level) - scala.indexOf(b.level) || a.title.localeCompare(b.title))
+
+    const categorie = [...Map.groupBy(items, i => i.category)]
+      .map(([slug, voci]) => ({ slug, nome: catalogo.nomiCategoria.get(slug) ?? slug, voci }))
+      .sort((a, b) => a.nome.localeCompare(b.nome))
+
+    return {
+      params: { veicolare, studiata },
+      props: { stringhe: await interfaccia(veicolare), categorie, nome: catalogo.nome },
+    }
+  }))
+}
+
+const { veicolare, studiata } = Astro.params
+const { stringhe, categorie, nome } = Astro.props
+const t = creaT(stringhe)
+---
+
+<Base
+  stringhe={stringhe}
+  veicolare={veicolare!}
+  studiata={studiata!}
+  titolo={`${t('mappa.titolo')} — ${nome}`}
+  descrizione={t('mappa.spiega')}
+>
+  <div class="colonna-larga">
+    <h1>{t('mappa.titolo')}</h1>
+    <p class="introduzione">{t('mappa.spiega')}</p>
+
+    {categorie.map(categoria => (
+      <section class="gruppo">
+        <h2>{categoria.nome}</h2>
+        <ul class="indice">
+          {categoria.voci.map(item => (
+            <li>
+              <span class="livello">{item.level}</span>
+              <a href={via.item(veicolare!, studiata!, item.slug)}>{item.title}</a>
+              <span class="quante">{t('mappa.domande', { n: item.domande })}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  h1 { font-size: 1.75rem; line-height: calc(var(--riga) * 1.5); letter-spacing: -0.02em; }
+  .introduzione { color: var(--inchiostro-tenue); max-width: var(--misura); }
+</style>

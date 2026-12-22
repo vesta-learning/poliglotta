@@ -1,0 +1,229 @@
+item: definite-article
+next_id: 25
+questions:
+- id: definite-article-0001
+  difficulty: 1
+  tests: definite-article
+  status: draft
+  type: mcq
+  prompt: I have one dog. ___ dog is brown.
+  options:
+  - These
+  - The
+  answer: 1
+- id: definite-article-0002
+  difficulty: 1
+  tests: definite-article
+  status: draft
+  type: mcq
+  prompt: We rent one flat. ___ flat is tiny.
+  options:
+  - The
+  - These
+  answer: 0
+- id: definite-article-0003
+  difficulty: 2
+  tests: definite-article
+  status: draft
+  type: gap
+  prompt: I buy a book. ___ book costs five pounds. (a / an / the)
+  accept:
+  - The
+- id: definite-article-0004
+  difficulty: 1
+  tests: definite-article
+  status: draft
+  type: mcq
+  prompt: He opens a box. ___ box is empty.
+  options:
+  - The
+  - These
+  answer: 0
+- id: definite-article-0005
+  difficulty: 1
+  tests: definite-article
+  status: draft
+  type: mcq
+  prompt: We see a ship. ___ ship is white.
+  options:
+  - These
+  - The
+  answer: 1
+- id: definite-article-0006
+  difficulty: 2
+  tests: definite-article
+  status: draft
+  type: gap
+  prompt: I find a key. ___ key is old. (a / an / the)
+  accept:
+  - The
+- id: definite-article-0007
+  difficulty: 1
+  tests: definite-article
+  status: draft
+  type: mcq
+  prompt: I buy three apples and wash ___ apples.
+  options:
+  - the
+  - this
+  answer: 0
+- id: definite-article-0008
+  difficulty: 1
+  tests: definite-article
+  status: draft
+  type: mcq
+  prompt: She finds two eggs and cooks ___ eggs.
+  options:
+  - this
+  - the
+  answer: 1
+- id: definite-article-0009
+  difficulty: 2
+  tests: definite-article
+  status: draft
+  type: gap
+  prompt: He sees two owls and draws ___ owls. (a / an / the)
+  accept:
+  - the
+- id: definite-article-0010
+  difficulty: 1
+  tests: definite-article
+  status: draft
+  type: mcq
+  prompt: I get four oranges and peel ___ oranges.
+  options:
+  - this
+  - the
+  answer: 1
+- id: definite-article-0011
+  difficulty: 1
+  tests: definite-article
+  status: draft
+  type: mcq
+  prompt: We see two islands and visit ___ islands.
+  options:
+  - the
+  - this
+  answer: 0
+- id: definite-article-0012
+  difficulty: 2
+  tests: definite-article
+  status: draft
+  type: gap
+  prompt: She finds two old photos and keeps ___ old photos. (a / an / the)
+  accept:
+  - the
+- id: definite-article-0013
+  difficulty: 2
+  tests: definite-article
+  status: draft
+  type: gap
+  task: order
+  prompt: open / I / the window → ___
+  accept:
+  - I open the window.
+  - I open the window
+- id: definite-article-0014
+  difficulty: 2
+  tests: definite-article
+  status: draft
+  type: gap
+  task: order
+  prompt: the gate / She / closes → ___
+  accept:
+  - She closes the gate.
+  - She closes the gate
+- id: definite-article-0015
+  difficulty: 2
+  tests: definite-article
+  status: draft
+  type: gap
+  task: order
+  prompt: find / the key / We → ___
+  accept:
+  - We find the key.
+  - We find the key
+- id: definite-article-0016
+  difficulty: 2
+  tests: definite-article
+  status: draft
+  type: gap
+  task: order
+  prompt: the car / washes / He → ___
+  accept:
+  - He washes the car.
+  - He washes the car
+- id: definite-article-0017
+  difficulty: 2
+  tests: definite-article
+  status: draft
+  type: gap
+  task: order
+  prompt: They / the wall / paint → ___
+  accept:
+  - They paint the wall.
+  - They paint the wall
+- id: definite-article-0018
+  difficulty: 2
+  tests: definite-article
+  status: draft
+  type: gap
+  task: order
+  prompt: the answer / know / You → ___
+  accept:
+  - You know the answer.
+  - You know the answer
+- id: definite-article-0019
+  difficulty: 3
+  tests: definite-article
+  status: draft
+  type: gap
+  task: transform
+  prompt: A bird lands. → ___ same bird sings.
+  accept:
+  - The
+- id: definite-article-0020
+  difficulty: 3
+  tests: definite-article
+  status: draft
+  type: gap
+  task: transform
+  prompt: A woman arrives. → ___ same woman sits down.
+  accept:
+  - The
+- id: definite-article-0021
+  difficulty: 3
+  tests: definite-article
+  status: draft
+  type: gap
+  task: transform
+  prompt: I get a gift. → I open ___ same gift.
+  accept:
+  - the
+- id: definite-article-0022
+  difficulty: 3
+  tests: definite-article
+  status: draft
+  type: gap
+  task: transform
+  prompt: We find an address. → We use ___ same address.
+  accept:
+  - the
+- id: definite-article-0023
+  difficulty: 3
+  tests: definite-article
+  status: draft
+  type: gap
+  task: transform
+  prompt: He buys a map. → He keeps ___ same map.
+  accept:
+  - the
+- id: definite-article-0024
+  difficulty: 3
+  tests: definite-article
+  status: draft
+  type: gap
+  task: transform
+  prompt: She sees a cat. → ___ same cat follows her.
+  accept:
+  - The

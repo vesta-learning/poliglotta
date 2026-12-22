@@ -1,0 +1,20 @@
+slug: present-perfect-vs-past-simple
+category: verbs/tense-aspect
+level: B1
+prerequisites: [past-simple]
+concepts:
+  - unfinished-time
+  - life-experience
+  - result-in-present
+  - participle-form
+common_errors:
+  - wrong: "I have seen him yesterday"
+    right: "I saw him yesterday"
+    why: finished-time-adverbial
+  - wrong: "I went to London three times"
+    right: "I have been to London three times"
+    why: life-experience-without-time
+  - wrong: "I have saw that film"
+    right: "I have seen that film"
+    why: past-simple-instead-of-participle
+status: reviewed

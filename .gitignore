@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.*.example
+*.sqlite
+!docs/tracker.sqlite
+.astro/
+apps/site/public/packs/

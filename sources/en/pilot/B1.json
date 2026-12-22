@@ -1,0 +1,299 @@
+{
+  "present-perfect-vs-past-simple": {
+    "status": "draft",
+    "rule": "Una domanda sull’esperienza può usare il present perfect. Quando si precisa un’occasione ormai conclusa si passa al past simple.",
+    "prompt": "Have you been to Oslo? Yes, I ___ there in 2018.",
+    "answer": "went",
+    "alternative": "have gone",
+    "task": "Chiedi se qualcuno è mai stato a Berlino e rispondi con una visita datata.",
+    "model": "Have you ever been to Berlin? Yes, I went there last May."
+  },
+  "perfect-continuous": {
+    "status": "draft",
+    "rule": "Have been più -ing mette in primo piano un’attività durata fino a ora, anche se appena interrotta.",
+    "prompt": "My sleeves are wet because I've been ___ the car.",
+    "answer": "washing",
+    "alternative": "washed",
+    "task": "Sei sporco di vernice. Spiega quale attività stavi facendo fino a poco fa.",
+    "model": "I've been painting the kitchen."
+  },
+  "past-perfect": {
+    "status": "draft",
+    "rule": "Had più participio guarda indietro da un punto passato a un fatto precedente.",
+    "prompt": "By the time I reached the gate, the plane had already ___ to its next destination.",
+    "answer": "flown",
+    "alternative": "flew",
+    "task": "All’arrivo della polizia il ladro era già scappato. Raccontalo.",
+    "model": "The thief had already escaped when the police arrived."
+  },
+  "used-to-vs-would": {
+    "status": "draft",
+    "rule": "Per uno stato passato cessato usa used to. Would abituale si adatta ad azioni ripetute con un contesto passato già stabilito.",
+    "prompt": "Per descrivere una proprietà stabile ormai cessata → I ___ that house.",
+    "answer": "used to own",
+    "alternative": "would own",
+    "task": "Descrivi una casa posseduta in passato e l’abitudine di sedersi fuori ogni sera.",
+    "model": "We used to own a cottage. Every evening we'd sit outside."
+  },
+  "get-used-to": {
+    "status": "draft",
+    "rule": "Get used to indica il processo di adattamento. To è una preposizione, quindi il verbo seguente prende -ing.",
+    "prompt": "I'm getting used to ___ an office.",
+    "answer": "sharing",
+    "alternative": "share",
+    "task": "Stai prendendo l’abitudine di alzarti alle sei.",
+    "model": "I'm getting used to getting up at six."
+  },
+  "stative": {
+    "status": "draft",
+    "rule": "Think come opinione è di solito semplice. Per un processo di riflessione in corso puoi usare la forma progressiva.",
+    "prompt": "I am ___ about your offer right now.",
+    "answer": "thinking",
+    "alternative": "think",
+    "task": "Usa think per esprimere un’opinione e poi una riflessione in corso.",
+    "model": "I think it's a good idea. I'm thinking about the cost."
+  },
+  "second-conditional": {
+    "status": "draft",
+    "rule": "Per immaginare una situazione presente poco probabile usa if più passato e would più forma base nella conseguenza.",
+    "prompt": "If I lived closer, I would ___ more often.",
+    "answer": "visit",
+    "alternative": "visited",
+    "task": "Immagina che cosa faresti se avessi un anno libero.",
+    "model": "If I had a year off, I'd travel by train."
+  },
+  "unless": {
+    "status": "draft",
+    "rule": "Unless introduce l’eccezione che impedisce l’esito previsto. Spesso equivale a if ... not.",
+    "prompt": "La partita si farà salvo pioggia → We'll play ___ it rains.",
+    "answer": "unless",
+    "alternative": "only if",
+    "task": "Riformula If you don't hurry, you'll miss the train con unless.",
+    "model": "Unless you hurry, you'll miss the train."
+  },
+  "time-clauses": {
+    "status": "draft",
+    "rule": "Dopo as soon as riferito al futuro usa normalmente il presente per l’evento che farà scattare l’altro.",
+    "prompt": "I'll call as soon as the meeting ___.",
+    "answer": "ends",
+    "alternative": "will end",
+    "task": "Prometti di scrivere non appena arriverai in albergo.",
+    "model": "I'll write as soon as I reach the hotel."
+  },
+  "deduction": {
+    "status": "draft",
+    "rule": "Must può indicare una conclusione positiva forte. Per escludere una possibilità usa can't.",
+    "prompt": "This ___ be my suitcase. Mine is at home.",
+    "answer": "can't",
+    "alternative": "must",
+    "task": "La bici di Lea è qui e senti la sua voce. Deduci che sia in casa.",
+    "model": "Lea must be at home."
+  },
+  "possibility": {
+    "status": "draft",
+    "rule": "May e might esprimono possibilità senza impegnarti sulla certezza. Sono seguiti dall’infinito senza to.",
+    "prompt": "We might ___ another night.",
+    "answer": "stay",
+    "alternative": "to stay",
+    "task": "Spiega che forse il negozio chiuderà prima del solito.",
+    "model": "The shop might close early."
+  },
+  "reported-statements": {
+    "status": "draft",
+    "rule": "Quando riferisci da un punto passato puoi spostare indietro il tempo e adattare i riferimenti al parlante.",
+    "prompt": "I am ill, said Ann. → Ann said that ___ ill.",
+    "answer": "she was",
+    "alternative": "she were",
+    "task": "Riporta il giorno dopo le parole di Max “I'm busy today”.",
+    "model": "Max said he was busy that day."
+  },
+  "reported-questions": {
+    "status": "draft",
+    "rule": "Nelle domande riportate usa l’ordine soggetto-verbo. Per una domanda sì/no introduci if o whether.",
+    "prompt": "She asked me ___.",
+    "answer": "where I lived",
+    "alternative": "where did I live",
+    "task": "Riporta la domanda “Do you work here?” posta da Ana.",
+    "model": "Ana asked me if I worked there."
+  },
+  "indirect-questions": {
+    "status": "draft",
+    "rule": "Nella richiesta cortese si inverte la frase principale. La domanda incorporata resta in ordine dichiarativo.",
+    "prompt": "Could you tell me ___?",
+    "answer": "when the shop opens",
+    "alternative": "when does the shop open",
+    "task": "Chiedi cortesemente dove sia l’uscita.",
+    "model": "Could you tell me where the exit is?"
+  },
+  "tags": {
+    "status": "draft",
+    "rule": "Per chiedere conferma dopo una dichiarativa affermativa ripeti di solito l’ausiliare in negativo con un pronome.",
+    "prompt": "You've met Alex, ___?",
+    "answer": "haven't you",
+    "alternative": "don't you",
+    "task": "Chiedi conferma che la destinataria non abbia ancora pagato.",
+    "model": "You haven't paid yet, have you?"
+  },
+  "passive": {
+    "status": "draft",
+    "rule": "Con il passivo concorda be con il nuovo soggetto. Il participio non cambia al plurale.",
+    "prompt": "The windows ___ yesterday.",
+    "answer": "were cleaned",
+    "alternative": "was cleaned",
+    "task": "Descrivi come vengono consegnati i pacchi senza specificare chi li consegna.",
+    "model": "Parcels are delivered by bike."
+  },
+  "defining-relative": {
+    "status": "draft",
+    "rule": "Nella relativa identificativa puoi omettere il relativo oggetto se c’è già un soggetto espresso. Il relativo soggetto di norma resta.",
+    "prompt": "The keys ___ were yours.",
+    "answer": "I found",
+    "alternative": "I found them",
+    "task": "Unisci senza relativo espresso “I rented a car. The car was electric.”",
+    "model": "The car I rented was electric."
+  },
+  "nondefining-relative": {
+    "status": "draft",
+    "rule": "Un inciso aggiunge un’informazione su un referente già identificato. In inglese scritto usa virgole e who o which, evitando that.",
+    "prompt": "Dublin, ___ is on the coast, is the capital.",
+    "answer": "which",
+    "alternative": "that",
+    "task": "Aggiungi in un inciso che Paul vive a Leeds, poi racconta che ti ha chiamato.",
+    "model": "Paul, who lives in Leeds, called me."
+  },
+  "reflexives": {
+    "status": "draft",
+    "rule": "Usa un riflessivo quando il soggetto e chi riceve l’azione coincidono.",
+    "prompt": "Leo si è ferito da solo → Leo hurt ___.",
+    "answer": "himself",
+    "alternative": "him",
+    "task": "Di’ che hai imparato da solo a suonare il pianoforte con teach.",
+    "model": "I taught myself to play the piano."
+  },
+  "quantifiers": {
+    "status": "draft",
+    "rule": "A few sottolinea che qualcosa c’è. Few senza articolo suggerisce una quantità inferiore alle attese.",
+    "prompt": "Per sottolineare che restano delle possibilità → We still have ___ options.",
+    "answer": "a few",
+    "alternative": "a little",
+    "task": "Distingui l’avere pochi amici dal poter contare su alcuni amici.",
+    "model": "I have few friends here, but I have a few friends I can rely on."
+  },
+  "articles-generic": {
+    "status": "draft",
+    "rule": "Un plurale generico può comparire senza articolo. The individua un insieme riconoscibile dal contesto.",
+    "prompt": "Indica tutta la specie → ___ are mammals.",
+    "answer": "Elephants",
+    "alternative": "The elephants in this zoo",
+    "task": "Contrapponi i libri in generale ai libri su questo tavolo.",
+    "model": "Books can be expensive, but the books on this table are free."
+  },
+  "contrast": {
+    "status": "draft",
+    "rule": "Although può introdurre una frase completa o ridotta, come although tired. Despite regge un nome o una forma in -ing. Con un semplice nome come the delay usa despite.",
+    "prompt": "___ the long delay, she kept smiling.",
+    "answer": "Despite",
+    "alternative": "Although",
+    "task": "Rendi la stessa concessione con although e con despite.",
+    "model": "Although it was foggy, we left. Despite the fog, we left."
+  },
+  "reason-result": {
+    "status": "draft",
+    "rule": "So intensifica un aggettivo o avverbio. Such introduce un gruppo nominale. That può introdurre il risultato.",
+    "prompt": "It was ___ long walk that we needed a rest.",
+    "answer": "such a",
+    "alternative": "so a",
+    "task": "Usa so e that per spiegare che eri troppo stanco per continuare.",
+    "model": "I was so tired that I couldn't go on."
+  },
+  "gerund-subject": {
+    "status": "draft",
+    "rule": "Un’attività in -ing può essere soggetto. Quando indica una singola attività il verbo è singolare.",
+    "prompt": "Learning new languages ___ time.",
+    "answer": "takes",
+    "alternative": "take",
+    "task": "Metti l’attività di fare esercizio fisico come soggetto di una frase.",
+    "model": "Exercising regularly improves my mood."
+  },
+  "future-continuous": {
+    "status": "draft",
+    "rule": "Will be più -ing descrive un’azione vista nel suo svolgimento a un’ora futura.",
+    "prompt": "At noon tomorrow we'll be ___ the border.",
+    "answer": "crossing",
+    "alternative": "cross",
+    "task": "Descrivi cosa starai facendo domani a quest’ora.",
+    "model": "This time tomorrow I'll be sitting on a train."
+  },
+  "agreement-responses": {
+    "status": "draft",
+    "rule": "Usa so per condividere un’affermazione positiva e neither per una negativa. Segue l’ausiliare prima del soggetto.",
+    "prompt": "I can't drive. → Neither ___.",
+    "answer": "can I",
+    "alternative": "I can",
+    "task": "Rispondi dicendo che anche tu ami il jazz e non ami l’opera.",
+    "model": "I love jazz. So do I. I don't like opera. Neither do I."
+  },
+  "participial-adjectives": {
+    "status": "draft",
+    "rule": "Un aggettivo in -ing descrive spesso ciò che causa una sensazione. Quello in -ed descrive chi la prova.",
+    "prompt": "The lecture was confusing, so I felt ___ about the topic.",
+    "answer": "confused",
+    "alternative": "confusing",
+    "task": "Descrivi un film deludente e la reazione del pubblico con due aggettivi correlati.",
+    "model": "The film was disappointing and the audience was disappointed."
+  },
+  "verb-preposition": {
+    "status": "draft",
+    "rule": "Impara verbo e preposizione insieme. Depend richiede on prima della persona o cosa da cui qualcosa dipende.",
+    "prompt": "The date depends ___ the weather.",
+    "answer": "on",
+    "alternative": "of",
+    "task": "Di’ da che cosa dipende il prezzo.",
+    "model": "The price depends on the season."
+  },
+  "adjective-preposition": {
+    "status": "draft",
+    "rule": "Dopo una preposizione come at in good at usa il nome di un’attività in -ing.",
+    "prompt": "He's good at ___ puzzles.",
+    "answer": "solving",
+    "alternative": "solve",
+    "task": "Di’ che sei interessato a imparare il portoghese.",
+    "model": "I'm interested in learning Portuguese."
+  },
+  "phrasal-transitivity": {
+    "status": "draft",
+    "rule": "Il significato cambia con la costruzione. Take off può indicare decollo senza oggetto o rimozione con oggetto.",
+    "prompt": "Your boots are wet. Please ___.",
+    "answer": "take them off",
+    "alternative": "take off them",
+    "task": "Usa pick up con it per chiedere di raccogliere un oggetto.",
+    "model": "Could you pick it up?"
+  },
+  "other-another": {
+    "status": "draft",
+    "rule": "Another indica un elemento in più con un nome singolare. The other individua il restante di una coppia nota.",
+    "prompt": "I have two gloves. One is here. Where is ___?",
+    "answer": "the other",
+    "alternative": "other",
+    "task": "Chiedi un'altra tazza e indica le altre tazze rimaste sul vassoio.",
+    "model": "May I have another cup? The other cups are on the tray."
+  },
+  "either-neither": {
+    "status": "draft",
+    "rule": "Neither esclude entrambe le alternative di una coppia, either ne ammette una o l’altra.",
+    "prompt": "Both routes are blocked. ___ route is open.",
+    "answer": "Neither",
+    "alternative": "Either",
+    "task": "Escludi entrambe le date proposte per l’incontro.",
+    "model": "Neither date works for me."
+  },
+  "past-ability": {
+    "status": "draft",
+    "rule": "Could indica capacità generale nel passato. Per un singolo successo ottenuto con difficoltà è naturale managed to.",
+    "prompt": "After several attempts, we finally managed ___ the lock.",
+    "answer": "to open",
+    "alternative": "opening",
+    "task": "Descrivi una capacità generale e una difficoltà concreta superata ieri.",
+    "model": "I could swim well as a child. Yesterday I managed to swim across the lake."
+  }
+}

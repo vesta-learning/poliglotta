@@ -1,0 +1,16 @@
+slug: object-pronouns
+category: foundations
+level: A1
+prerequisites:
+- subject-pronouns
+- present-simple
+concepts:
+- object-pronouns
+common_errors:
+- wrong: I know he well.
+  right: I know him well.
+  why: object-pronouns
+- wrong: I love they very much.
+  right: I love them very much.
+  why: object-pronouns
+status: draft

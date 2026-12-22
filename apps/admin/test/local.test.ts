@@ -1,0 +1,199 @@
+import { it, expect } from 'vitest'
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { once } from 'node:events'
+import { studioServer, createAgentToken, revokeAgentToken } from '../../../scripts/studio/admin-server.mjs'
+import { totpCode } from '../../../scripts/studio/totp.mjs'
+
+it('isolates private pages, consumes the login once and persists simulated reports across restarts', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pg-admin-'))
+  writeFileSync(
+    join(dir, 'index.html'),
+    '<script id="data">{"packets":[],"records":[{"level":"A1","id":"sample"}]}</script>Private',
+  )
+  try {
+    for (const pass of [1, 2]) {
+      const { server, code } = studioServer(dir)
+      server.listen(0, '127.0.0.1')
+      await once(server, 'listening')
+      try {
+        const address = server.address()
+        if (!address || typeof address === 'string') throw Error()
+        const origin = 'http://127.0.0.1:' + address.port
+        const login = () =>
+          fetch(origin + '/login', {
+            method: 'POST',
+            headers: { origin },
+            body: new URLSearchParams({ code }),
+            redirect: 'manual',
+          })
+        expect((await fetch(origin + '/index.html')).status).toBe(401)
+        expect((await fetch(origin + '/reports')).status).toBe(401)
+        const res = await login()
+        expect(res.status).toBe(303)
+        expect((await login()).status).toBe(401)
+        const cookie = res.headers.get('set-cookie')!.split(';')[0]!
+        const headers = { origin, cookie }
+        expect(await (await fetch(origin + '/', { headers })).text()).toContain('Private')
+        const post = { method: 'POST', headers, body: JSON.stringify({ record: 'sample', text: 'Test' }) }
+        expect((await fetch(origin + '/reports', { ...post, headers: { cookie } })).status).toBe(403)
+        if (pass === 1) expect((await fetch(origin + '/reports', post)).status).toBe(200)
+        expect((await (await fetch(origin + '/reports', { headers })).json()).reports).toHaveLength(1)
+        await fetch(origin + '/logout', { method: 'POST', headers })
+        expect((await fetch(origin + '/reports', { headers })).status).toBe(401)
+      } finally {
+        server.close()
+        await once(server, 'close')
+      }
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+it('authenticates local admin with email, random scrypt password and RFC 6238 TOTP', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pg-admin-totp-'))
+  writeFileSync(
+    join(dir, 'index.html'),
+    '<script id="data">{"packets":[],"records":[{"level":"A1","id":"sample"}]}</script>Private',
+  )
+  const { server, createdAccount } = studioServer(dir, join(dir, 'simulation.sqlite'), {
+    adminEmail: 'owner@example.org',
+  })
+  expect(createdAccount).not.toBeNull()
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  try {
+    const address = server.address()
+    if (!address || typeof address === 'string') throw Error()
+    const origin = 'http://127.0.0.1:' + address.port
+    const postLogin = (fields: Record<string, string>) =>
+      fetch(origin + '/login', {
+        method: 'POST',
+        headers: { origin },
+        body: new URLSearchParams(fields),
+        redirect: 'manual',
+      })
+
+    const html = await (await fetch(origin + '/')).text()
+    expect(html).toContain('Codice TOTP')
+
+    expect(
+      (
+        await postLogin({
+          email: createdAccount!.email,
+          password: 'wrong-password',
+          totp: totpCode(createdAccount!.totpSecret),
+        })
+      ).status,
+    ).toBe(401)
+
+    expect(
+      (
+        await postLogin({
+          email: createdAccount!.email,
+          password: createdAccount!.password,
+          totp: '000000',
+        })
+      ).status,
+    ).toBe(401)
+
+    const ok = await postLogin({
+      email: createdAccount!.email,
+      password: createdAccount!.password,
+      totp: totpCode(createdAccount!.totpSecret),
+    })
+    expect(ok.status).toBe(303)
+    const cookie = ok.headers.get('set-cookie')!.split(';')[0]!
+    const data = await (await fetch(origin + '/reports', { headers: { cookie } })).json()
+    expect(data.user).toBe('owner@example.org')
+  } finally {
+    server.close()
+    await once(server, 'close')
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+it('scopes LLM reviewer Bearer tokens strictly to advisory API endpoints', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pg-admin-agent-'))
+  writeFileSync(
+    join(dir, 'index.html'),
+    '<script id="data">{"packets":[],"records":[{"level":"A1","id":"sample","prompt":"He ___ here."}]}</script>Private',
+  )
+  const { server, db } = studioServer(dir, join(dir, 'simulation.sqlite'))
+  const agent = createAgentToken(db, 'test-harness', 1)
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  try {
+    const address = server.address()
+    if (!address || typeof address === 'string') throw Error()
+    const origin = 'http://127.0.0.1:' + address.port
+    const headers = { Authorization: 'Bearer ' + agent.token, 'Content-Type': 'application/json' }
+
+    // Unauthenticated rejected
+    expect((await fetch(origin + '/api/agent/manifest')).status).toBe(401)
+    // Agent token CANNOT access admin endpoints
+    expect((await fetch(origin + '/reports', { headers })).status).toBe(401)
+
+    const manifest = await (await fetch(origin + '/api/agent/manifest', { headers })).json()
+    expect(manifest.restrictions).toContain('cannot-approve')
+
+    const rec = await (await fetch(origin + '/api/agent/records/sample', { headers })).json()
+    expect(rec.record.id).toBe('sample')
+
+    expect(
+      (
+        await fetch(origin + '/api/agent/reviews', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ record_id: 'sample', opinion: 'approve', reason: 'bad' }),
+        })
+      ).status,
+    ).toBe(400)
+
+    const created = await fetch(origin + '/api/agent/reviews', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ record_id: 'sample', opinion: 'support', reason: 'Grammar is accurate.' }),
+    })
+    expect(created.status).toBe(201)
+    const reviews = await (await fetch(origin + '/api/agent/reviews', { headers })).json()
+    expect(reviews.reviews).toHaveLength(1)
+    expect(reviews.reviews[0].agent_label).toBe('test-harness')
+
+    // Revoking immediately blocks access
+    expect(revokeAgentToken(db, agent.id)).toBe(true)
+    expect((await fetch(origin + '/api/agent/manifest', { headers })).status).toBe(401)
+  } finally {
+    server.close()
+    await once(server, 'close')
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+it('opens straight into local admin when localAutoLogin is enabled', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pg-admin-auto-'))
+  writeFileSync(
+    join(dir, 'index.html'),
+    '<script id="data">{"packets":[],"records":[{"level":"A1","id":"sample"}]}</script>DirectAdmin',
+  )
+  const { server } = studioServer(dir, join(dir, 'simulation.sqlite'), { localAutoLogin: true })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  try {
+    const address = server.address()
+    if (!address || typeof address === 'string') throw Error()
+    const origin = 'http://127.0.0.1:' + address.port
+    const home = await fetch(origin + '/')
+    expect(home.status).toBe(200)
+    expect(await home.text()).toContain('DirectAdmin')
+    const reports = await fetch(origin + '/reports')
+    expect(reports.status).toBe(200)
+    expect((await reports.json()).user).toBe('local-admin')
+  } finally {
+    server.close()
+    await once(server, 'close')
+    rmSync(dir, { recursive: true, force: true })
+  }
+})

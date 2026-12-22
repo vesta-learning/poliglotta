@@ -1,0 +1,31 @@
+item: past-continuous
+next_id: 4
+questions:
+  - id: pastcont-0001
+    type: mcq
+    difficulty: 2
+    tests: ongoing-past-action
+    prompt: "At 8 PM yesterday, I ___ dinner with my family."
+    options: [was having, have had, had had]
+    answer: 0
+    status: reviewed
+    reviewed_by: [team]
+
+  - id: pastcont-0002
+    type: gap
+    difficulty: 2
+    tests: interrupted-action
+    prompt: "They were walking in the park when it ___ (start) to rain."
+    accept: [started]
+    status: reviewed
+    reviewed_by: [team]
+
+  - id: pastcont-0003
+    type: error-id
+    difficulty: 3
+    tests: simultaneous-past-actions
+    prompt: "While Mary was studying, John was cook dinner."
+    wrong_token: 5
+    accept: [cooking]
+    status: reviewed
+    reviewed_by: [team]

@@ -1,0 +1,21 @@
+slug: present-questions
+category: foundations
+level: A1
+prerequisites:
+- third-person
+concepts:
+- present-questions
+common_errors:
+- wrong: Do he work here?
+  right: Does he work here?
+  why: present-questions
+- wrong: Does they live nearby?
+  right: Do they live nearby?
+  why: present-questions
+- wrong: Does Tom plays chess?
+  right: Does Tom play chess?
+  why: present-questions
+- wrong: Where does he goes on Fridays?
+  right: Where does he go on Fridays?
+  why: present-questions
+status: draft

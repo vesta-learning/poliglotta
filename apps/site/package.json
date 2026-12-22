@@ -1,0 +1,21 @@
+{
+  "name": "@poliglotta/site",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/genera-pack.ts && astro dev",
+    "build": "node ../../packages/validate/src/cli.ts ../../content && node scripts/genera-pack.ts && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^6.0.0",
+    "@poliglotta/content": "*",
+    "@poliglotta/core": "*",
+    "astro": "^5.0.0",
+    "qrcode-generator": "^1.4.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10"
+  }
+}

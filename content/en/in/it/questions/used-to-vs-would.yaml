@@ -1,0 +1,14 @@
+item: used-to-vs-would
+questions:
+  - id: usedwould-0001
+    explanation: "Per gli stati passati con verbi di stato si usa solo 'used to'."
+    status: reviewed
+    reviewed_by: [team]
+  - id: usedwould-0002
+    explanation: "Per abitudini o azioni passate ripetute si usano sia 'would' che 'used to'."
+    status: reviewed
+    reviewed_by: [team]
+  - id: usedwould-0003
+    explanation: "Il verbo 'have' è uno stato: occorre 'used to' invece di 'would'."
+    status: reviewed
+    reviewed_by: [team]

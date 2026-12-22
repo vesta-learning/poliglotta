@@ -1,0 +1,21 @@
+slug: third-person-y
+category: foundations
+level: A1
+prerequisites:
+- third-person
+concepts:
+- third-person-y
+common_errors:
+- wrong: Eva studys English.
+  right: Eva studies English.
+  why: third-person-y
+- wrong: He plaies tennis.
+  right: He plays tennis.
+  why: third-person-y
+- wrong: She trys a new dish.
+  right: She tries a new dish.
+  why: third-person-y
+- wrong: Dad staies at home on Mondays.
+  right: Dad stays at home on Mondays.
+  why: third-person-y
+status: draft

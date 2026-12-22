@@ -1,0 +1,269 @@
+item: short-answers
+next_id: 29
+questions:
+- id: short-answers-0001
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Do you cook? Yes, I ___.
+  options:
+  - does
+  - do
+  answer: 1
+- id: short-answers-0002
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Do they play? Yes, they ___.
+  options:
+  - do
+  - does
+  answer: 0
+- id: short-answers-0003
+  difficulty: 2
+  tests: short-answers
+  status: draft
+  type: gap
+  prompt: Do we have time? Yes, we ___.
+  accept:
+  - do
+- id: short-answers-0004
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Do your friends ski? Yes, they ___.
+  options:
+  - do
+  - does
+  answer: 0
+- id: short-answers-0005
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Does he run? Yes, he ___.
+  options:
+  - does
+  - do
+  answer: 0
+- id: short-answers-0006
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Does your sister swim? Yes, she ___.
+  options:
+  - do
+  - does
+  answer: 1
+- id: short-answers-0007
+  difficulty: 2
+  tests: short-answers
+  status: draft
+  type: gap
+  prompt: Does it work? Yes, it ___.
+  accept:
+  - does
+- id: short-answers-0008
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Does your dad drive? Yes, he ___.
+  options:
+  - do
+  - does
+  answer: 1
+- id: short-answers-0009
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Does she sing? No, she ___.
+  options:
+  - don't
+  - doesn't
+  answer: 1
+- id: short-answers-0010
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Does it hurt? No, it ___.
+  options:
+  - doesn't
+  - don't
+  answer: 0
+- id: short-answers-0011
+  difficulty: 2
+  tests: short-answers
+  status: draft
+  type: gap
+  prompt: Does he dance? No, he ___.
+  accept:
+  - doesn't
+- id: short-answers-0012
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Does your mum work? No, she ___.
+  options:
+  - doesn't
+  - don't
+  answer: 0
+- id: short-answers-0013
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Do you smoke? No, I ___.
+  options:
+  - don't
+  - doesn't
+  answer: 0
+- id: short-answers-0014
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Do they walk? No, they ___.
+  options:
+  - doesn't
+  - don't
+  answer: 1
+- id: short-answers-0015
+  difficulty: 2
+  tests: short-answers
+  status: draft
+  type: gap
+  prompt: Do we need help? No, we ___.
+  accept:
+  - don't
+- id: short-answers-0016
+  difficulty: 1
+  tests: short-answers
+  status: draft
+  type: mcq
+  prompt: Do the shops open early? No, they ___.
+  options:
+  - doesn't
+  - don't
+  answer: 1
+- id: short-answers-0017
+  difficulty: 2
+  tests: short-answers
+  status: draft
+  type: gap
+  task: order
+  prompt: do / we / Yes, → ___
+  accept:
+  - Yes, we do.
+  - Yes, we do
+- id: short-answers-0018
+  difficulty: 2
+  tests: short-answers
+  status: draft
+  type: gap
+  task: order
+  prompt: don't / No, / I → ___
+  accept:
+  - No, I don't.
+  - No, I don't
+- id: short-answers-0019
+  difficulty: 2
+  tests: short-answers
+  status: draft
+  type: gap
+  task: order
+  prompt: she / Yes, / does → ___
+  accept:
+  - Yes, she does.
+  - Yes, she does
+- id: short-answers-0020
+  difficulty: 2
+  tests: short-answers
+  status: draft
+  type: gap
+  task: order
+  prompt: doesn't / No, / he → ___
+  accept:
+  - No, he doesn't.
+  - No, he doesn't
+- id: short-answers-0021
+  difficulty: 2
+  tests: short-answers
+  status: draft
+  type: gap
+  task: order
+  prompt: they / Yes, / do → ___
+  accept:
+  - Yes, they do.
+  - Yes, they do
+- id: short-answers-0022
+  difficulty: 2
+  tests: short-answers
+  status: draft
+  type: gap
+  task: order
+  prompt: it / No, / doesn't → ___
+  accept:
+  - No, it doesn't.
+  - No, it doesn't
+- id: short-answers-0023
+  difficulty: 3
+  tests: short-answers
+  status: draft
+  type: gap
+  task: transform
+  prompt: Do you dance? → Yes, I ___.
+  accept:
+  - do
+- id: short-answers-0024
+  difficulty: 3
+  tests: short-answers
+  status: draft
+  type: gap
+  task: transform
+  prompt: Does the shop close at six? → No, it ___.
+  accept:
+  - does not
+- id: short-answers-0025
+  difficulty: 3
+  tests: short-answers
+  status: draft
+  type: gap
+  task: transform
+  prompt: Do the boys swim? → Yes, they ___.
+  accept:
+  - do
+- id: short-answers-0026
+  difficulty: 3
+  tests: short-answers
+  status: draft
+  type: gap
+  task: transform
+  prompt: Does your sister live here? → Yes, she ___.
+  accept:
+  - does
+- id: short-answers-0027
+  difficulty: 3
+  tests: short-answers
+  status: draft
+  type: gap
+  task: transform
+  prompt: Do we need a bag? → No, we ___.
+  accept:
+  - do not
+- id: short-answers-0028
+  difficulty: 3
+  tests: short-answers
+  status: draft
+  type: gap
+  task: transform
+  prompt: Does your uncle cook? → No, he ___.
+  accept:
+  - does not

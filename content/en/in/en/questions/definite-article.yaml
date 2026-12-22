@@ -1,0 +1,103 @@
+item: definite-article
+questions:
+- id: definite-article-0001
+  explanation: I have one dog. The dog is brown. You are referring back to the same thing.
+  status: draft
+  distractors:
+    '0': You are referring back to the same thing.
+- id: definite-article-0002
+  explanation: We rent one flat. The flat is tiny. You are referring back to the same thing.
+  status: draft
+  distractors:
+    '1': You are referring back to the same thing.
+- id: definite-article-0003
+  explanation: I buy a book. The book costs five pounds. You are referring back to the same thing.
+  status: draft
+- id: definite-article-0004
+  explanation: He opens a box. The box is empty. You are referring back to the same thing.
+  status: draft
+  distractors:
+    '1': You are referring back to the same thing.
+- id: definite-article-0005
+  explanation: We see a ship. The ship is white. You are referring back to the same thing.
+  status: draft
+  distractors:
+    '0': You are referring back to the same thing.
+- id: definite-article-0006
+  explanation: I find a key. The key is old. You are referring back to the same thing.
+  status: draft
+- id: definite-article-0007
+  explanation: I buy three apples and wash the apples. The group is already identified and plural. This is singular.
+  status: draft
+  distractors:
+    '1': The group is already identified and plural. This is singular.
+- id: definite-article-0008
+  explanation: She finds two eggs and cooks the eggs. The group is already identified and plural. This is singular.
+  status: draft
+  distractors:
+    '0': The group is already identified and plural. This is singular.
+- id: definite-article-0009
+  explanation: He sees two owls and draws the owls. The group is already identified and plural. This is singular.
+  status: draft
+- id: definite-article-0010
+  explanation: I get four oranges and peel the oranges. The group is already identified and plural. This is singular.
+  status: draft
+  distractors:
+    '0': The group is already identified and plural. This is singular.
+- id: definite-article-0011
+  explanation: We see two islands and visit the islands. The group is already identified and plural. This is singular.
+  status: draft
+  distractors:
+    '1': The group is already identified and plural. This is singular.
+- id: definite-article-0012
+  explanation: She finds two old photos and keeps the old photos. The group is already identified and plural. This
+    is singular.
+  status: draft
+- id: definite-article-0013
+  explanation: I open the window. — Introduce a new thing with a or an. When you refer back to that same thing,
+    the listener can identify it, so use the. The also works with plural nouns.
+  status: draft
+- id: definite-article-0014
+  explanation: She closes the gate. — Introduce a new thing with a or an. When you refer back to that same thing,
+    the listener can identify it, so use the. The also works with plural nouns.
+  status: draft
+- id: definite-article-0015
+  explanation: We find the key. — Introduce a new thing with a or an. When you refer back to that same thing, the
+    listener can identify it, so use the. The also works with plural nouns.
+  status: draft
+- id: definite-article-0016
+  explanation: He washes the car. — Introduce a new thing with a or an. When you refer back to that same thing,
+    the listener can identify it, so use the. The also works with plural nouns.
+  status: draft
+- id: definite-article-0017
+  explanation: They paint the wall. — Introduce a new thing with a or an. When you refer back to that same thing,
+    the listener can identify it, so use the. The also works with plural nouns.
+  status: draft
+- id: definite-article-0018
+  explanation: You know the answer. — Introduce a new thing with a or an. When you refer back to that same thing,
+    the listener can identify it, so use the. The also works with plural nouns.
+  status: draft
+- id: definite-article-0019
+  explanation: The same bird sings. — Introduce a new thing with a or an. When you refer back to that same thing,
+    the listener can identify it, so use the. The also works with plural nouns.
+  status: draft
+- id: definite-article-0020
+  explanation: The same woman sits down. — Introduce a new thing with a or an. When you refer back to that same
+    thing, the listener can identify it, so use the. The also works with plural nouns.
+  status: draft
+- id: definite-article-0021
+  explanation: I open the same gift. — Introduce a new thing with a or an. When you refer back to that same thing,
+    the listener can identify it, so use the. The also works with plural nouns.
+  status: draft
+- id: definite-article-0022
+  explanation: We use the same address. — Introduce a new thing with a or an. When you refer back to that same thing,
+    the listener can identify it, so use the. The also works with plural nouns.
+  status: draft
+- id: definite-article-0023
+  explanation: He keeps the same map. — Introduce a new thing with a or an. When you refer back to that same thing,
+    the listener can identify it, so use the. The also works with plural nouns.
+  status: draft
+- id: definite-article-0024
+  explanation: The same cat follows her. — Introduce a new thing with a or an. When you refer back to that same
+    thing, the listener can identify it, so use the. The also works with plural nouns.
+  status: draft

@@ -1,0 +1,20 @@
+item: past-simple
+questions:
+  - id: pastsimple-0001
+    explanation: '"last Friday" indica un momento chiuso: serve il past simple.'
+    distractors:
+      "0": "Presente semplice con un'espressione di tempo passato"
+      "2": "Present perfect con last Friday, che indica un momento concluso"
+      "3": "Continuo per un evento puntuale e concluso"
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: pastsimple-0002
+    explanation: "Nella sequenza narrativa tutti i verbi restano al past simple."
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: pastsimple-0003
+    explanation: "Il verbo coordinato è al past simple: anche il primo deve esserlo."
+    status: reviewed
+    reviewed_by: [ribben]

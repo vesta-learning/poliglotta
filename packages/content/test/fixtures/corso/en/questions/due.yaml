@@ -1,0 +1,12 @@
+item: due
+next_id: 2
+questions:
+  - id: due-0001
+    type: mcq
+    difficulty: 1
+    tests: beta
+    prompt: "I ___ it."
+    options: [saw, have seen]
+    answer: 1
+    status: reviewed
+    reviewed_by: [tizio]

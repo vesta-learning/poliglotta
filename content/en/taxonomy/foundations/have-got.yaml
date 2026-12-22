@@ -1,0 +1,15 @@
+slug: have-got
+category: foundations
+level: A1
+prerequisites:
+- be-questions
+concepts:
+- have-got
+common_errors:
+- wrong: She have got a car.
+  right: She has got a car.
+  why: have-got
+- wrong: Has you got a pen?
+  right: Have you got a pen?
+  why: have-got
+status: draft

@@ -1,0 +1,409 @@
+---
+import Base from '../../../layouts/Base.astro'
+import { creaT, via } from '../../../i18n.ts'
+import { coppie, interfaccia } from '../../../contenuti.ts'
+
+export async function getStaticPaths() {
+  return Promise.all((await coppie()).map(async ({ veicolare, studiata }) => ({
+    params: { veicolare, studiata },
+    props: { stringhe: await interfaccia(veicolare) },
+  })))
+}
+
+const { veicolare, studiata } = Astro.params
+const { stringhe } = Astro.props
+const t = creaT(stringhe)
+---
+
+<Base stringhe={stringhe} veicolare={veicolare!} studiata={studiata!} titolo={t('test.titolo')}>
+  <div class="colonna">
+    <p class="briciole">
+      <a href={via.mappa(veicolare!, studiata!)}>{t('nav.mappa')}</a> › {t('test.titolo')}
+    </p>
+
+    <div id="scelta-test" hidden></div>
+
+    <div id="area-quiz">
+      <p id="avanzamento" class="etichetta">{t('test.preparazione')}</p>
+
+      <div id="domanda" class="riquadro"></div>
+      <div id="esito" class="riquadro-esito" hidden></div>
+
+      <div id="comandi" class="comandi" hidden>
+        <button id="avanti" class="pulsante" type="button">{t('test.avanti')}</button>
+      </div>
+
+      <div id="finale" hidden>
+        <h1>{t('test.comeAndata')}</h1>
+        <div id="report"></div>
+        <p class="comandi">
+          <a class="pulsante" href={via.progresso(veicolare!, studiata!)}>{t('test.vediProgresso')}</a>
+          <a class="pulsante pulsante-quieto" href={via.mappa(veicolare!, studiata!)}>{t('test.tornaMappa')}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { costruisciReport, iniziaPiazzamento, livelloStimato, registraBlocco } from '@poliglotta/core'
+  import { caricaIndice, caricaPacchetti, costruisciCatalogoClient, mappeId } from '../../../isole/pacchetti.ts'
+  import { caricaProgresso, salvaProgresso } from '../../../isole/progresso.ts'
+  import { Quiz } from '../../../isole/quiz.ts'
+  import { rendiDomanda, rendiEsito } from '../../../isole/rendi-domanda.ts'
+  import { rendiReport } from '../../../isole/rendi-report.ts'
+  import { linguePagina, tDalDocumento, via } from '../../../i18n.ts'
+
+  const t = tDalDocumento()
+  const { veicolare, studiata } = linguePagina()
+  const q = new URLSearchParams(location.search)
+  const modo = q.get('modo') as 'placement' | 'fixed' | 'drill' | 'review' | null
+
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+  const contenitoreScelta = el('scelta-test')
+  const areaQuiz = el('area-quiz')
+  const avanzamento = el('avanzamento')
+  const ospiteDomanda = el('domanda')
+  const ospiteEsito = el('esito')
+  const comandi = el('comandi')
+  const finale = el('finale')
+
+  const indice = await caricaIndice(studiata, veicolare)
+  const pacchetti = await caricaPacchetti(studiata, veicolare, indice.items.map(i => i.slug))
+  const catalogo = costruisciCatalogoClient(indice, pacchetti)
+  const { idPerSlug, slugPerId } = mappeId(indice)
+  let progresso = await caricaProgresso(studiata, slugPerId)
+
+  const haQuery = Boolean(modo || q.get('items') || q.get('livello') || q.get('categoria'))
+
+  if (!haQuery) {
+    areaQuiz.hidden = true
+    contenitoreScelta.hidden = false
+    mostraSceltaTest()
+  } else {
+    areaQuiz.hidden = false
+    contenitoreScelta.hidden = true
+    await avviaQuiz()
+  }
+
+  function mostraSceltaTest() {
+    contenitoreScelta.replaceChildren()
+
+    const h1 = document.createElement('h1')
+    h1.textContent = t('test.sceltaTitolo')
+    contenitoreScelta.append(h1)
+
+    const sp = document.createElement('p')
+    sp.className = 'spiegazione'
+    sp.textContent = t('test.sceltaSpiega')
+    contenitoreScelta.append(sp)
+
+    // 1. Piazzamento
+    const sPlacement = document.createElement('section')
+    sPlacement.className = 'gruppo'
+    sPlacement.innerHTML = `
+      <h2>${t('test.sceltaPlacementTitolo')}</h2>
+      <p class="spiegazione">${t('test.sceltaPlacementSpiega')}</p>
+      <p class="comandi">
+        <a class="pulsante" href="${via.test(veicolare, studiata, { modo: 'placement' })}">${t('home.comincia')}</a>
+      </p>
+    `
+    contenitoreScelta.append(sPlacement)
+
+    // 2. Per livello
+    const sLivello = document.createElement('section')
+    sLivello.className = 'gruppo'
+    const h2Liv = document.createElement('h2')
+    h2Liv.textContent = t('test.sceltaLivelloTitolo')
+    sLivello.append(h2Liv)
+    const pLiv = document.createElement('p')
+    pLiv.className = 'spiegazione'
+    pLiv.textContent = t('test.sceltaLivelloSpiega')
+    sLivello.append(pLiv)
+
+    const ulLiv = document.createElement('ul')
+    ulLiv.className = 'indice'
+    for (const lvl of catalogo.lingua.levels.values) {
+      const li = document.createElement('li')
+      const spLvl = document.createElement('span')
+      spLvl.className = 'livello'
+      spLvl.textContent = lvl
+      li.append(spLvl)
+
+      const divComandi = document.createElement('div')
+      divComandi.className = 'comandi'
+      divComandi.style.marginLeft = 'auto'
+      for (const n of [10, 25, 50]) {
+        const a = document.createElement('a')
+        a.className = 'pulsante pulsante-quieto'
+        a.style.fontSize = '0.875rem'
+        a.style.padding = '0.2rem 0.5rem'
+        a.href = via.test(veicolare, studiata, { modo: 'fixed', livello: lvl, n })
+        a.textContent = `${n} q.`
+        divComandi.append(a)
+      }
+      li.append(divComandi)
+      ulLiv.append(li)
+    }
+    sLivello.append(ulLiv)
+    contenitoreScelta.append(sLivello)
+
+    // 3. Per area
+    const categorie = Object.keys(indice.nomiCategoria)
+    if (categorie.length > 0) {
+      const sArea = document.createElement('section')
+      sArea.className = 'gruppo'
+      const h2Area = document.createElement('h2')
+      h2Area.textContent = t('test.sceltaAreaTitolo')
+      sArea.append(h2Area)
+      const pArea = document.createElement('p')
+      pArea.className = 'spiegazione'
+      pArea.textContent = t('test.sceltaAreaSpiega')
+      sArea.append(pArea)
+
+      const ulArea = document.createElement('ul')
+      ulArea.className = 'indice'
+      for (const catKey of categorie) {
+        const li = document.createElement('li')
+        const a = document.createElement('a')
+        a.href = via.test(veicolare, studiata, { modo: 'fixed', categoria: catKey, n: 20 })
+        a.textContent = indice.nomiCategoria[catKey] ?? catKey
+        li.append(a)
+        ulArea.append(li)
+      }
+      sArea.append(ulArea)
+      contenitoreScelta.append(sArea)
+    }
+
+    // 4. Ripassa i tuoi errori
+    const sReview = document.createElement('section')
+    sReview.className = 'gruppo'
+    const h2Rev = document.createElement('h2')
+    h2Rev.textContent = t('test.sceltaRipassoTitolo')
+    sReview.append(h2Rev)
+
+    const report = costruisciReport(catalogo, progresso)
+    if (report.daStudiare.length > 0) {
+      const pRev = document.createElement('p')
+      pRev.className = 'spiegazione'
+      pRev.textContent = t('test.sceltaRipassoSpiega', { n: report.daStudiare.length })
+      sReview.append(pRev)
+
+      const pCmd = document.createElement('p')
+      pCmd.className = 'comandi'
+      const aRev = document.createElement('a')
+      aRev.className = 'pulsante'
+      aRev.href = via.test(veicolare, studiata, { modo: 'review', n: 20 })
+      aRev.textContent = t('report.ripassaErrori')
+      pCmd.append(aRev)
+      sReview.append(pCmd)
+    } else {
+      const pEmpty = document.createElement('p')
+      pEmpty.className = 'spiegazione'
+      pEmpty.textContent = t('test.sceltaRipassoVuoto')
+      sReview.append(pEmpty)
+    }
+    contenitoreScelta.append(sReview)
+  }
+
+  async function avviaQuiz() {
+    const argomenti = q.get('items')?.split(',').filter(Boolean)
+    const m = modo ?? 'fixed'
+    const base = {
+      lingua: studiata,
+      lunghezza: Number.parseInt(q.get('n') ?? '', 10) || (m === 'placement' ? 6 : 20),
+      ...(q.get('livello') ? { livello: q.get('livello')! } : {}),
+      ...(q.get('categoria') ? { categoria: q.get('categoria')! } : {}),
+      ...(argomenti?.length ? { items: argomenti } : {}),
+    }
+
+    let piazzamento = m === 'placement' ? iniziaPiazzamento(catalogo) : undefined
+    let quiz: Quiz
+    let giusteTotali = 0
+    let fatteTotali = 0
+
+    async function nuovoBlocco() {
+      quiz = await Quiz.avvia(
+        {
+          ...base,
+          modo: m,
+          seme: `${Date.now()}-${Math.random()}`,
+          ...(piazzamento ? { livello: piazzamento.livello } : {}),
+        },
+        indice, pacchetti, progresso,
+      )
+      if (quiz.stato.totale === 0) {
+        avanzamento.hidden = true
+        ospiteDomanda.textContent = t('test.niente')
+        return
+      }
+      mostra()
+    }
+
+    function mostra() {
+      const s = quiz.stato
+      if (s.finito) return chiudiBlocco()
+
+      avanzamento.textContent = piazzamento
+        ? t('test.avanzamentoLivello', { livello: piazzamento.livello, n: s.indice + 1, totale: s.totale })
+        : t('test.avanzamento', { n: s.indice + 1, totale: s.totale })
+
+      ospiteEsito.hidden = true
+      comandi.hidden = true
+      rendiDomanda(ospiteDomanda, s.corrente!.domanda, t, risposta => {
+        rendiEsito(ospiteEsito, quiz.rispondi(risposta), t)
+        ospiteEsito.hidden = false
+        comandi.hidden = false
+        el<HTMLButtonElement>('avanti').focus()
+      })
+    }
+
+    function chiudiBlocco() {
+      const s = quiz.stato
+      giusteTotali += s.giuste
+      fatteTotali += s.totale
+      progresso = quiz.progresso
+
+      if (piazzamento) {
+        piazzamento = registraBlocco(catalogo, piazzamento, s.giuste, s.totale, [])
+        if (!piazzamento.finito) return nuovoBlocco()
+      }
+      return finisci()
+    }
+
+    async function finisci() {
+      ospiteDomanda.replaceChildren()
+      ospiteDomanda.hidden = true
+      ospiteEsito.hidden = true
+      comandi.hidden = true
+      avanzamento.hidden = true
+      finale.hidden = false
+
+      await salvaProgresso(progresso, idPerSlug)
+
+      rendiReport(
+        el('report'),
+        costruisciReport(catalogo, progresso),
+        t,
+        slug => via.item(veicolare, studiata, slug),
+        indice.nomiCategoria,
+        {
+          giuste: giusteTotali,
+          totale: fatteTotali,
+          ...(piazzamento ? { livelloStimato: livelloStimato(piazzamento) } : {}),
+        },
+        via.test(veicolare, studiata, { modo: 'review', n: 20 }),
+      )
+    }
+
+    el<HTMLButtonElement>('avanti').addEventListener('click', () => {
+      quiz.avanti()
+      mostra()
+    })
+
+    await nuovoBlocco()
+  }
+
+  // Scorciatoie da tastiera
+  window.addEventListener('keydown', (e: KeyboardEvent) => {
+    const target = e.target as HTMLElement | null
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+      return
+    }
+
+    if (e.key >= '1' && e.key <= '9') {
+      const idx = Number.parseInt(e.key, 10) - 1
+      const opzioni = ospiteDomanda.querySelectorAll<HTMLButtonElement>('.opzione')
+      if (opzioni[idx]) {
+        e.preventDefault()
+        opzioni[idx].click()
+      }
+    }
+
+    if (e.key === 'Enter') {
+      const avantiBtn = el<HTMLButtonElement>('avanti')
+      if (!comandi.hidden && avantiBtn) {
+        e.preventDefault()
+        avantiBtn.click()
+      }
+    }
+  })
+</script>
+
+<style is:global>
+  .riquadro { padding: calc(var(--riga) * 0.5) 0 calc(var(--riga) * 0.75); }
+
+  .frase-domanda {
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
+    line-height: calc(var(--riga) * 2);
+    margin-bottom: calc(var(--riga) * 0.5);
+  }
+
+  .consegna { font-size: 0.875rem; color: var(--inchiostro-tenue); margin-bottom: 0.25rem; }
+
+  .opzioni { display: grid; gap: 0.5rem; }
+  .opzione {
+    font-family: var(--grazie);
+    font-size: 1.125rem;
+    text-align: left;
+    padding: 0.4rem 0.85rem;
+    background: var(--carta-alta);
+    color: var(--inchiostro);
+    border: 1px solid var(--riga-colore);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .opzione:hover { border-color: var(--matita); color: var(--matita); }
+
+  .campo-nel-buco {
+    font: inherit;
+    font-family: var(--grazie);
+    background: transparent;
+    border: none;
+    outline-offset: 1px;
+    color: var(--inchiostro);
+    width: 8ch;
+    text-align: center;
+  }
+
+  .token {
+    font-family: var(--grazie);
+    font-size: inherit;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0 0.1em;
+    color: inherit;
+    cursor: pointer;
+  }
+  .token:hover { border-bottom-color: var(--riga-colore); }
+  .token[aria-pressed="true"] { border-bottom-color: var(--sbagliato); color: var(--sbagliato); }
+
+  .risposta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .risposta input {
+    font: inherit;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--riga-colore);
+    border-radius: 2px;
+    background: var(--carta-alta);
+    color: var(--inchiostro);
+  }
+
+  .riquadro-esito {
+    border-left: 3px solid var(--riga-colore);
+    padding: 0.25rem 0 0.25rem 1rem;
+    margin-bottom: var(--riga);
+  }
+  .riquadro-esito[data-esito="giusto"] { border-left-color: var(--corretto); }
+  .riquadro-esito[data-esito="sbagliato"] { border-left-color: var(--sbagliato); }
+  .riquadro-esito p { margin-bottom: 0.25rem; }
+  .verdetto { font-weight: 650; }
+  [data-esito="giusto"] .verdetto { color: var(--corretto); }
+  [data-esito="sbagliato"] .verdetto { color: var(--sbagliato); }
+  .attesa strong { font-family: var(--grazie); }
+  .motivo, .spiegazione { font-size: 0.9375rem; color: var(--inchiostro-tenue); }
+
+  .punteggio { font-size: 1.125rem; margin-bottom: var(--riga); }
+  .quante.debole { color: var(--sbagliato); }
+  .quante.forte { color: var(--corretto); }
+</style>

@@ -1,0 +1,15 @@
+slug: imperative
+category: foundations
+level: A1
+prerequisites:
+- present-negative
+concepts:
+- imperative
+common_errors:
+- wrong: Turns left here.
+  right: Turn left here.
+  why: imperative
+- wrong: Doesn't touch the glass.
+  right: Don't touch the glass.
+  why: imperative
+status: draft

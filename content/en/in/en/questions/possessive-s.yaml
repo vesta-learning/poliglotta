@@ -1,0 +1,108 @@
+item: possessive-s
+questions:
+- id: possessive-s-0001
+  explanation: This pen belongs to Sam. It's Sam's pen. Sam is one person. Put the apostrophe before s.
+  status: draft
+  distractors:
+    '0': Sam is one person. Put the apostrophe before s.
+- id: possessive-s-0002
+  explanation: Sam has a dog. Sam's dog is small. Sam is one person. Put the apostrophe before s.
+  status: draft
+  distractors:
+    '1': Sam is one person. Put the apostrophe before s.
+- id: possessive-s-0003
+  explanation: I know Sam. This is Sam's room. Sam is one person. Put the apostrophe before s.
+  status: draft
+- id: possessive-s-0004
+  explanation: Sam owns a car. Sam's car is red. Sam is one person. Put the apostrophe before s.
+  status: draft
+  distractors:
+    '1': Sam is one person. Put the apostrophe before s.
+- id: possessive-s-0005
+  explanation: This is a photo of Sam's family. Sam is one person. Put the apostrophe before s.
+  status: draft
+  distractors:
+    '0': Sam is one person. Put the apostrophe before s.
+- id: possessive-s-0006
+  explanation: We are at Sam's house. Sam is one person. Put the apostrophe before s.
+  status: draft
+- id: possessive-s-0007
+  explanation: Two girls share a desk. The girls' desk is blue. There is more than one girl. Keep the plural s before
+    the apostrophe.
+  status: draft
+  distractors:
+    '1': There is more than one girl. Keep the plural s before the apostrophe.
+- id: possessive-s-0008
+  explanation: Three girls have a tent. The girls' tent is green. There is more than one girl. Keep the plural s
+    before the apostrophe.
+  status: draft
+  distractors:
+    '0': There is more than one girl. Keep the plural s before the apostrophe.
+- id: possessive-s-0009
+  explanation: Four girls share a room. The girls' room is big. There is more than one girl. Keep the plural s before
+    the apostrophe.
+  status: draft
+- id: possessive-s-0010
+  explanation: Two girls have a cat. The girls' cat is black. There is more than one girl. Keep the plural s before
+    the apostrophe.
+  status: draft
+  distractors:
+    '0': There is more than one girl. Keep the plural s before the apostrophe.
+- id: possessive-s-0011
+  explanation: Six girls share a table. The girls' table is round. There is more than one girl. Keep the plural
+    s before the apostrophe.
+  status: draft
+  distractors:
+    '1': There is more than one girl. Keep the plural s before the apostrophe.
+- id: possessive-s-0012
+  explanation: The bags belong to both girls. These are the girls' bags. There is more than one girl. Keep the plural
+    s before the apostrophe.
+  status: draft
+- id: possessive-s-0013
+  explanation: Lily's bag is heavy. — Put the owner first. Add ’s to a singular noun. After a regular plural ending
+    in s, add only an apostrophe.
+  status: draft
+- id: possessive-s-0014
+  explanation: The boys' room is upstairs. — Put the owner first. Add ’s to a singular noun. After a regular plural
+    ending in s, add only an apostrophe.
+  status: draft
+- id: possessive-s-0015
+  explanation: My sister's hat is pink. — Put the owner first. Add ’s to a singular noun. After a regular plural
+    ending in s, add only an apostrophe.
+  status: draft
+- id: possessive-s-0016
+  explanation: Dad's phone is here. — Put the owner first. Add ’s to a singular noun. After a regular plural ending
+    in s, add only an apostrophe.
+  status: draft
+- id: possessive-s-0017
+  explanation: The baby's toy is soft. — Put the owner first. Add ’s to a singular noun. After a regular plural
+    ending in s, add only an apostrophe.
+  status: draft
+- id: possessive-s-0018
+  explanation: The dogs' bowls are empty. — Put the owner first. Add ’s to a singular noun. After a regular plural
+    ending in s, add only an apostrophe.
+  status: draft
+- id: possessive-s-0019
+  explanation: Eva's book — Put the owner first. Add ’s to a singular noun. After a regular plural ending in s,
+    add only an apostrophe.
+  status: draft
+- id: possessive-s-0020
+  explanation: the girls' room — Put the owner first. Add ’s to a singular noun. After a regular plural ending in
+    s, add only an apostrophe.
+  status: draft
+- id: possessive-s-0021
+  explanation: a bird's nest — Put the owner first. Add ’s to a singular noun. After a regular plural ending in
+    s, add only an apostrophe.
+  status: draft
+- id: possessive-s-0022
+  explanation: two cats' toys — Put the owner first. Add ’s to a singular noun. After a regular plural ending in
+    s, add only an apostrophe.
+  status: draft
+- id: possessive-s-0023
+  explanation: the teacher's desk — Put the owner first. Add ’s to a singular noun. After a regular plural ending
+    in s, add only an apostrophe.
+  status: draft
+- id: possessive-s-0024
+  explanation: the sisters' names — Put the owner first. Add ’s to a singular noun. After a regular plural ending
+    in s, add only an apostrophe.
+  status: draft

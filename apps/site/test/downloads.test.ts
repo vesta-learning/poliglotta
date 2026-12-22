@@ -1,0 +1,102 @@
+import { beforeAll, describe, expect, it } from 'vitest'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
+import { exportDatasets } from '../../../scripts/dev/export-datasets.mjs'
+
+const LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']
+const EXPECTED_FILES = [
+  'manifest.json',
+  'poliglotta-all.json',
+  'poliglotta-all.sqlite',
+  'index.html',
+  ...LEVELS.map((l) => `poliglotta-en-${l}.json`),
+]
+
+beforeAll(async () => {
+  if (!existsSync('dist/en/a1/index.html')) {
+    execFileSync('python3', ['scripts/curriculum.py', '--preview'])
+  } else if (!existsSync('dist/downloads/manifest.json')) {
+    await exportDatasets('.')
+  }
+}, 30_000)
+
+describe('downloadable dataset packages', () => {
+  it('writes all expected JSON, SQLite, manifest, and HTML files', () => {
+    for (const file of EXPECTED_FILES) {
+      const path = `dist/downloads/${file}`
+      expect(existsSync(path), path).toBe(true)
+      expect(statSync(path).size, path).toBeGreaterThan(0)
+    }
+  })
+
+  it('produces poliglotta-all.json with 6 levels and 180 total lessons', () => {
+    const bundle = JSON.parse(readFileSync('dist/downloads/poliglotta-all.json', 'utf8'))
+    expect(bundle.schema_version).toBe(1)
+    expect(bundle.language).toBe('en')
+    expect(Object.keys(bundle.levels)).toEqual(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+
+    const totalLessons = Object.values(bundle.levels).reduce(
+      (sum: number, lvl: any) => sum + lvl.lessons.length,
+      0,
+    )
+    expect(totalLessons).toBe(180)
+    expect(bundle.stats.lessons_count).toBe(180)
+    expect(bundle.stats.records_count).toBe(6952)
+    expect(bundle.curriculum).toHaveLength(180)
+    expect(Object.keys(bundle.locales).length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('produces poliglotta-all.sqlite with normalized tables and 180 lessons', () => {
+    const db = new DatabaseSync('dist/downloads/poliglotta-all.sqlite', { readOnly: true })
+    try {
+      const tables = db
+        .prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")
+        .all()
+        .map((r: any) => r.name)
+      expect(tables).toEqual(['exams', 'lessons', 'levels', 'locales', 'meta', 'questions', 'scenarios'])
+
+      const lessonRow = db.prepare('SELECT COUNT(*) AS n FROM lessons').get() as { n: number }
+      expect(lessonRow.n).toBe(180)
+
+      const levelRow = db.prepare('SELECT COUNT(*) AS n FROM levels').get() as { n: number }
+      expect(levelRow.n).toBe(6)
+
+      const questionRow = db.prepare('SELECT COUNT(*) AS n FROM questions').get() as { n: number }
+      expect(questionRow.n).toBe(5578)
+    } finally {
+      db.close()
+    }
+  })
+
+  it('records valid manifest metadata and links every package from index.html', () => {
+    const manifest = JSON.parse(readFileSync('dist/downloads/manifest.json', 'utf8'))
+    expect(manifest.files).toHaveLength(8)
+    for (const entry of manifest.files) {
+      expect(entry.size_bytes).toBeGreaterThan(0)
+      expect(entry.sha256).toMatch(/^[a-f0-9]{64}$/)
+      expect(entry.lessons_count).toBeGreaterThan(0)
+      expect(entry.records_count).toBeGreaterThan(0)
+    }
+
+    const html = readFileSync('dist/downloads/index.html', 'utf8')
+    expect(html).not.toContain('innerHTML')
+    for (const file of EXPECTED_FILES.filter((f) => f !== 'index.html' && f !== 'manifest.json')) {
+      expect(html, file).toContain(`href="${file}"`)
+    }
+    expect(html).not.toContain('href="manifest.json"')
+    expect(html).toContain('data-flip-toggle')
+    expect(html).toContain('JSON Schema')
+    expect(html).toContain('SQLite Table Schema')
+    expect(html).toContain('content/en/')
+    expect(html).toContain('sources/en/')
+    expect(html).toContain('sqlite3 poliglotta-all.sqlite')
+    expect(html).toContain('https://github.com/vesta-learning/poliglotta')
+  })
+
+  it('wires Download & Dataset footer links on home, /en/, and level pages', () => {
+    expect(readFileSync('dist/index.html', 'utf8')).toContain('href="downloads/index.html"')
+    expect(readFileSync('dist/en/index.html', 'utf8')).toContain('href="../downloads/index.html"')
+    expect(readFileSync('dist/en/a1/index.html', 'utf8')).toContain('../../downloads/index.html?level=')
+  })
+})

@@ -1,0 +1,17 @@
+---
+item: existence
+title: C’è o ci sono?
+status: draft
+---
+
+Per dire che qualcosa è presente in un luogo, inizia con there is davanti a un singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande inverti be e there.
+
+> There is a mirror on the wall.
+
+A mirror indica una cosa sola. Usa there is.
+
+> There are three chairs in the kitchen.
+
+Il gruppo nominale è plurale. Nello scritto standard usa are.
+
+Per rispondere a Is there a lift? usa Yes, there is oppure No, there isn't. Al plurale usa there are o there aren't.

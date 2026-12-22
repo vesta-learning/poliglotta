@@ -1,0 +1,15 @@
+slug: place
+category: foundations
+level: A1
+prerequisites:
+- existence
+concepts:
+- place
+common_errors:
+- wrong: The key is inside the box. It is on the box.
+  right: The key is inside the box. It is in the box.
+  why: place
+- wrong: The cat is below the table. It is on the table.
+  right: The cat is below the table. It is under the table.
+  why: place
+status: draft

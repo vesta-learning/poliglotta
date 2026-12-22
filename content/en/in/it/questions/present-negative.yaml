@@ -1,0 +1,115 @@
+item: present-negative
+questions:
+- id: present-negative-0001
+  explanation: My father doesn't swim. Una terza persona singolare richiede does not.
+  status: draft
+  distractors:
+    '0': Una terza persona singolare richiede does not.
+- id: present-negative-0002
+  explanation: She doesn't eat fish. Una terza persona singolare richiede does not.
+  status: draft
+- id: present-negative-0003
+  explanation: He doesn't play cards. Una terza persona singolare richiede does not.
+  status: draft
+- id: present-negative-0004
+  explanation: This phone doesn't work. Una terza persona singolare richiede does not.
+  status: draft
+  distractors:
+    '1': Una terza persona singolare richiede does not.
+- id: present-negative-0005
+  explanation: I don't drink tea. Con I, you e i soggetti plurali usa do not.
+  status: draft
+  distractors:
+    '1': Con I, you e i soggetti plurali usa do not.
+- id: present-negative-0006
+  explanation: We don't drive at night. Con I, you e i soggetti plurali usa do not.
+  status: draft
+- id: present-negative-0007
+  explanation: They don't know my name. Con I, you e i soggetti plurali usa do not.
+  status: draft
+- id: present-negative-0008
+  explanation: You don't need a ticket. Con I, you e i soggetti plurali usa do not.
+  status: draft
+  distractors:
+    '0': Con I, you e i soggetti plurali usa do not.
+- id: present-negative-0009
+  explanation: He doesn't like milk. Doesn't porta già la marca della terza persona.
+  status: draft
+  distractors:
+    '0': Doesn't porta già la marca della terza persona.
+- id: present-negative-0010
+  explanation: Mum doesn't like coffee. Doesn't porta già la marca della terza persona.
+  status: draft
+- id: present-negative-0011
+  explanation: She doesn't like snow. Doesn't porta già la marca della terza persona.
+  status: draft
+- id: present-negative-0012
+  explanation: My dog doesn't like water. Doesn't porta già la marca della terza persona.
+  status: draft
+  distractors:
+    '1': Doesn't porta già la marca della terza persona.
+- id: present-negative-0013
+  explanation: He does not study French. Dopo does not recupera la y di study.
+  status: draft
+  distractors:
+    '1': Dopo does not recupera la y di study.
+- id: present-negative-0014
+  explanation: She does not study here. Dopo does not recupera la y di study.
+  status: draft
+- id: present-negative-0015
+  explanation: Lily does not study at night. Dopo does not recupera la y di study.
+  status: draft
+- id: present-negative-0016
+  explanation: My son does not study music. Dopo does not recupera la y di study.
+  status: draft
+  distractors:
+    '0': Dopo does not recupera la y di study.
+- id: present-negative-0017
+  explanation: They do not like fish. — Per negare un verbo ordinario usa do not o does not. Nelle forme brevi diventano
+    don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma base.
+  status: draft
+- id: present-negative-0018
+  explanation: My mum does not drive. — Per negare un verbo ordinario usa do not o does not. Nelle forme brevi diventano
+    don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma base.
+  status: draft
+- id: present-negative-0019
+  explanation: I do not know him. — Per negare un verbo ordinario usa do not o does not. Nelle forme brevi diventano
+    don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma base.
+  status: draft
+- id: present-negative-0020
+  explanation: She does not eat cheese. — Per negare un verbo ordinario usa do not o does not. Nelle forme brevi
+    diventano don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma base.
+  status: draft
+- id: present-negative-0021
+  explanation: Ben does not watch TV. — Per negare un verbo ordinario usa do not o does not. Nelle forme brevi diventano
+    don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma base.
+  status: draft
+- id: present-negative-0022
+  explanation: You do not need help. — Per negare un verbo ordinario usa do not o does not. Nelle forme brevi diventano
+    don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma base.
+  status: draft
+- id: present-negative-0023
+  explanation: Ben does not speak French. (−) — Per negare un verbo ordinario usa do not o does not. Nelle forme
+    brevi diventano don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma
+    base.
+  status: draft
+- id: present-negative-0024
+  explanation: I do not like soup. (−) — Per negare un verbo ordinario usa do not o does not. Nelle forme brevi
+    diventano don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma base.
+  status: draft
+- id: present-negative-0025
+  explanation: My aunt does not travel. (−) — Per negare un verbo ordinario usa do not o does not. Nelle forme brevi
+    diventano don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma base.
+  status: draft
+- id: present-negative-0026
+  explanation: We do not work here. (−) — Per negare un verbo ordinario usa do not o does not. Nelle forme brevi
+    diventano don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma base.
+  status: draft
+- id: present-negative-0027
+  explanation: It does not cost a lot. (−) — Per negare un verbo ordinario usa do not o does not. Nelle forme brevi
+    diventano don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma base.
+  status: draft
+- id: present-negative-0028
+  explanation: You do not play chess. (−) — Per negare un verbo ordinario usa do not o does not. Nelle forme brevi
+    diventano don't e doesn't. È l’ausiliare a concordare con il soggetto. Il verbo che segue torna alla forma base.
+  status: draft

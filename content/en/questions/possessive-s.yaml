@@ -1,0 +1,229 @@
+item: possessive-s
+next_id: 25
+questions:
+- id: possessive-s-0001
+  difficulty: 1
+  tests: possessive-s
+  status: draft
+  type: mcq
+  prompt: This pen belongs to Sam. It's ___ pen.
+  options:
+  - Sams
+  - Sam's
+  answer: 1
+- id: possessive-s-0002
+  difficulty: 1
+  tests: possessive-s
+  status: draft
+  type: mcq
+  prompt: Sam has a dog. ___ dog is small.
+  options:
+  - Sam's
+  - Sams
+  answer: 0
+- id: possessive-s-0003
+  difficulty: 2
+  tests: possessive-s
+  status: draft
+  type: gap
+  prompt: I know Sam. This is ___ room. (Sam)
+  accept:
+  - Sam's
+- id: possessive-s-0004
+  difficulty: 1
+  tests: possessive-s
+  status: draft
+  type: mcq
+  prompt: Sam owns a car. ___ car is red.
+  options:
+  - Sam's
+  - Sams
+  answer: 0
+- id: possessive-s-0005
+  difficulty: 1
+  tests: possessive-s
+  status: draft
+  type: mcq
+  prompt: This is a photo of ___ family.
+  options:
+  - Sams
+  - Sam's
+  answer: 1
+- id: possessive-s-0006
+  difficulty: 2
+  tests: possessive-s
+  status: draft
+  type: gap
+  prompt: We are at ___ house. (Sam)
+  accept:
+  - Sam's
+- id: possessive-s-0007
+  difficulty: 1
+  tests: possessive-s
+  status: draft
+  type: mcq
+  prompt: Two girls share a desk. The ___ desk is blue.
+  options:
+  - girls'
+  - girl's
+  answer: 0
+- id: possessive-s-0008
+  difficulty: 1
+  tests: possessive-s
+  status: draft
+  type: mcq
+  prompt: Three girls have a tent. The ___ tent is green.
+  options:
+  - girl's
+  - girls'
+  answer: 1
+- id: possessive-s-0009
+  difficulty: 2
+  tests: possessive-s
+  status: draft
+  type: gap
+  prompt: Four girls share a room. The ___ room is big. (girls)
+  accept:
+  - girls'
+- id: possessive-s-0010
+  difficulty: 1
+  tests: possessive-s
+  status: draft
+  type: mcq
+  prompt: Two girls have a cat. The ___ cat is black.
+  options:
+  - girl's
+  - girls'
+  answer: 1
+- id: possessive-s-0011
+  difficulty: 1
+  tests: possessive-s
+  status: draft
+  type: mcq
+  prompt: Six girls share a table. The ___ table is round.
+  options:
+  - girls'
+  - girl's
+  answer: 0
+- id: possessive-s-0012
+  difficulty: 2
+  tests: possessive-s
+  status: draft
+  type: gap
+  prompt: The bags belong to both girls. These are the ___ bags. (girls)
+  accept:
+  - girls'
+- id: possessive-s-0013
+  difficulty: 2
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: order
+  prompt: bag / is heavy / Lily's → ___
+  accept:
+  - Lily's bag is heavy.
+  - Lily's bag is heavy
+- id: possessive-s-0014
+  difficulty: 2
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: order
+  prompt: The boys' / is upstairs / room → ___
+  accept:
+  - The boys' room is upstairs.
+  - The boys' room is upstairs
+- id: possessive-s-0015
+  difficulty: 2
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: order
+  prompt: is pink / hat / My sister's → ___
+  accept:
+  - My sister's hat is pink.
+  - My sister's hat is pink
+- id: possessive-s-0016
+  difficulty: 2
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: order
+  prompt: is here / Dad's / phone → ___
+  accept:
+  - Dad's phone is here.
+  - Dad's phone is here
+- id: possessive-s-0017
+  difficulty: 2
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: order
+  prompt: is soft / The baby's / toy → ___
+  accept:
+  - The baby's toy is soft.
+  - The baby's toy is soft
+- id: possessive-s-0018
+  difficulty: 2
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: order
+  prompt: bowls / The dogs' / are empty → ___
+  accept:
+  - The dogs' bowls are empty.
+  - The dogs' bowls are empty
+- id: possessive-s-0019
+  difficulty: 3
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: transform
+  prompt: the book of Eva → ___ book
+  accept:
+  - Eva's
+- id: possessive-s-0020
+  difficulty: 3
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: transform
+  prompt: the room of the girls → the ___ room
+  accept:
+  - girls'
+- id: possessive-s-0021
+  difficulty: 3
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: transform
+  prompt: the nest of a bird → a ___ nest
+  accept:
+  - bird's
+- id: possessive-s-0022
+  difficulty: 3
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: transform
+  prompt: the toys of two cats → two ___ toys
+  accept:
+  - cats'
+- id: possessive-s-0023
+  difficulty: 3
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: transform
+  prompt: the desk of the teacher → the ___ desk
+  accept:
+  - teacher's
+- id: possessive-s-0024
+  difficulty: 3
+  tests: possessive-s
+  status: draft
+  type: gap
+  task: transform
+  prompt: the names of the sisters → the ___ names
+  accept:
+  - sisters'

@@ -1,0 +1,16 @@
+slug: adjectives
+category: foundations
+level: A1
+prerequisites:
+- regular-plurals
+- be-positive
+concepts:
+- adjectives
+common_errors:
+- wrong: I have two reds bags.
+  right: I have two red bags.
+  why: adjectives
+- wrong: The rooms are smalls.
+  right: The rooms are small.
+  why: adjectives
+status: draft

@@ -1,0 +1,229 @@
+item: much-many
+next_id: 25
+questions:
+- id: much-many-0001
+  difficulty: 1
+  tests: much-many
+  status: draft
+  type: mcq
+  prompt: How ___ apples do you need?
+  options:
+  - much
+  - many
+  answer: 1
+- id: much-many-0002
+  difficulty: 1
+  tests: much-many
+  status: draft
+  type: mcq
+  prompt: How ___ cups of tea are there?
+  options:
+  - many
+  - much
+  answer: 0
+- id: much-many-0003
+  difficulty: 2
+  tests: much-many
+  status: draft
+  type: gap
+  prompt: How ___ books do you have?
+  accept:
+  - many
+- id: much-many-0004
+  difficulty: 1
+  tests: much-many
+  status: draft
+  type: mcq
+  prompt: How ___ chairs are free?
+  options:
+  - many
+  - much
+  answer: 0
+- id: much-many-0005
+  difficulty: 1
+  tests: much-many
+  status: draft
+  type: mcq
+  prompt: How ___ bottles of water do we need?
+  options:
+  - much
+  - many
+  answer: 1
+- id: much-many-0006
+  difficulty: 2
+  tests: much-many
+  status: draft
+  type: gap
+  prompt: How ___ eggs are left?
+  accept:
+  - many
+- id: much-many-0007
+  difficulty: 1
+  tests: much-many
+  status: draft
+  type: mcq
+  prompt: How ___ rice do you want?
+  options:
+  - much
+  - many
+  answer: 0
+- id: much-many-0008
+  difficulty: 1
+  tests: much-many
+  status: draft
+  type: mcq
+  prompt: How ___ water is left?
+  options:
+  - many
+  - much
+  answer: 1
+- id: much-many-0009
+  difficulty: 2
+  tests: much-many
+  status: draft
+  type: gap
+  prompt: How ___ milk do we need?
+  accept:
+  - much
+- id: much-many-0010
+  difficulty: 1
+  tests: much-many
+  status: draft
+  type: mcq
+  prompt: How ___ sugar is there?
+  options:
+  - many
+  - much
+  answer: 1
+- id: much-many-0011
+  difficulty: 1
+  tests: much-many
+  status: draft
+  type: mcq
+  prompt: How ___ time do you have?
+  options:
+  - much
+  - many
+  answer: 0
+- id: much-many-0012
+  difficulty: 2
+  tests: much-many
+  status: draft
+  type: gap
+  prompt: How ___ money is left?
+  accept:
+  - much
+- id: much-many-0013
+  difficulty: 2
+  tests: much-many
+  status: draft
+  type: gap
+  task: order
+  prompt: How many / are there? / bags → ___
+  accept:
+  - How many bags are there?
+  - How many bags are there
+- id: much-many-0014
+  difficulty: 2
+  tests: much-many
+  status: draft
+  type: gap
+  task: order
+  prompt: is left? / tea / How much → ___
+  accept:
+  - How much tea is left?
+  - How much tea is left
+- id: much-many-0015
+  difficulty: 2
+  tests: much-many
+  status: draft
+  type: gap
+  task: order
+  prompt: books / do you read? / How many → ___
+  accept:
+  - How many books do you read?
+  - How many books do you read
+- id: much-many-0016
+  difficulty: 2
+  tests: much-many
+  status: draft
+  type: gap
+  task: order
+  prompt: salt / do we need? / How much → ___
+  accept:
+  - How much salt do we need?
+  - How much salt do we need
+- id: much-many-0017
+  difficulty: 2
+  tests: much-many
+  status: draft
+  type: gap
+  task: order
+  prompt: are free? / rooms / How many → ___
+  accept:
+  - How many rooms are free?
+  - How many rooms are free
+- id: much-many-0018
+  difficulty: 2
+  tests: much-many
+  status: draft
+  type: gap
+  task: order
+  prompt: do you drink? / How much / coffee → ___
+  accept:
+  - How much coffee do you drink?
+  - How much coffee do you drink
+- id: much-many-0019
+  difficulty: 3
+  tests: much-many
+  status: draft
+  type: gap
+  task: transform
+  prompt: two seats → How ___ seats?
+  accept:
+  - many
+- id: much-many-0020
+  difficulty: 3
+  tests: much-many
+  status: draft
+  type: gap
+  task: transform
+  prompt: a little water → How ___ water?
+  accept:
+  - much
+- id: much-many-0021
+  difficulty: 3
+  tests: much-many
+  status: draft
+  type: gap
+  task: transform
+  prompt: a lot of time → How ___ time?
+  accept:
+  - much
+- id: much-many-0022
+  difficulty: 3
+  tests: much-many
+  status: draft
+  type: gap
+  task: transform
+  prompt: three bags of rice → How ___ bags of rice?
+  accept:
+  - many
+- id: much-many-0023
+  difficulty: 3
+  tests: much-many
+  status: draft
+  type: gap
+  task: transform
+  prompt: seven apples → How ___ apples?
+  accept:
+  - many
+- id: much-many-0024
+  difficulty: 3
+  tests: much-many
+  status: draft
+  type: gap
+  task: transform
+  prompt: a little milk → How ___ milk?
+  accept:
+  - much

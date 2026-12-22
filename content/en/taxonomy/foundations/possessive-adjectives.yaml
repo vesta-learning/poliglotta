@@ -1,0 +1,15 @@
+slug: possessive-adjectives
+category: foundations
+level: A1
+prerequisites:
+- subject-pronouns
+concepts:
+- possessive-adjectives
+common_errors:
+- wrong: This bag belongs to my mother. It is his bag.
+  right: This bag belongs to my mother. It is her bag.
+  why: possessive-adjectives
+- wrong: The boys open they books.
+  right: The boys open their books.
+  why: possessive-adjectives
+status: draft

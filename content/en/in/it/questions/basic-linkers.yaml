@@ -1,0 +1,108 @@
+item: basic-linkers
+questions:
+- id: basic-linkers-0001
+  explanation: We stay in because it is cold. Segue una frase con soggetto e verbo. Usa because. Because of richiederebbe
+    un nome.
+  status: draft
+  distractors:
+    '0': Segue una frase con soggetto e verbo. Usa because. Because of richiederebbe un nome.
+- id: basic-linkers-0002
+  explanation: I eat because I am hungry. Segue una frase con soggetto e verbo. Usa because. Because of richiederebbe
+    un nome.
+  status: draft
+  distractors:
+    '1': Segue una frase con soggetto e verbo. Usa because. Because of richiederebbe un nome.
+- id: basic-linkers-0003
+  explanation: She runs because she is late. Segue una frase con soggetto e verbo. Usa because. Because of richiederebbe
+    un nome.
+  status: draft
+- id: basic-linkers-0004
+  explanation: They smile because they are happy. Segue una frase con soggetto e verbo. Usa because. Because of
+    richiederebbe un nome.
+  status: draft
+  distractors:
+    '1': Segue una frase con soggetto e verbo. Usa because. Because of richiederebbe un nome.
+- id: basic-linkers-0005
+  explanation: He sleeps because he is tired. Segue una frase con soggetto e verbo. Usa because. Because of richiederebbe
+    un nome.
+  status: draft
+  distractors:
+    '0': Segue una frase con soggetto e verbo. Usa because. Because of richiederebbe un nome.
+- id: basic-linkers-0006
+  explanation: I walk because the bus is full. Segue una frase con soggetto e verbo. Usa because. Because of richiederebbe
+    un nome.
+  status: draft
+- id: basic-linkers-0007
+  explanation: I like tea but I don't like coffee. Le due frasi si contrappongono. But introduce il contrasto.
+  status: draft
+  distractors:
+    '1': Le due frasi si contrappongono. But introduce il contrasto.
+- id: basic-linkers-0008
+  explanation: He is tired but he can't sleep. Le due frasi si contrappongono. But introduce il contrasto.
+  status: draft
+  distractors:
+    '0': Le due frasi si contrappongono. But introduce il contrasto.
+- id: basic-linkers-0009
+  explanation: She can swim but she can't dive. Le due frasi si contrappongono. But introduce il contrasto.
+  status: draft
+- id: basic-linkers-0010
+  explanation: It is sunny but it is cold. Le due frasi si contrappongono. But introduce il contrasto.
+  status: draft
+  distractors:
+    '0': Le due frasi si contrappongono. But introduce il contrasto.
+- id: basic-linkers-0011
+  explanation: They are small but they are strong. Le due frasi si contrappongono. But introduce il contrasto.
+  status: draft
+  distractors:
+    '1': Le due frasi si contrappongono. But introduce il contrasto.
+- id: basic-linkers-0012
+  explanation: We are late but we are happy. Le due frasi si contrappongono. But introduce il contrasto.
+  status: draft
+- id: basic-linkers-0013
+  explanation: I stay home because it is late. — Usa and per aggiungere, but per segnalare un contrasto e because
+    per rispondere a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft
+- id: basic-linkers-0014
+  explanation: It is warm but windy. — Usa and per aggiungere, but per segnalare un contrasto e because per rispondere
+    a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft
+- id: basic-linkers-0015
+  explanation: She cooks and he cleans. — Usa and per aggiungere, but per segnalare un contrasto e because per rispondere
+    a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft
+- id: basic-linkers-0016
+  explanation: I smile because I am happy. — Usa and per aggiungere, but per segnalare un contrasto e because per
+    rispondere a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft
+- id: basic-linkers-0017
+  explanation: He is small but strong. — Usa and per aggiungere, but per segnalare un contrasto e because per rispondere
+    a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft
+- id: basic-linkers-0018
+  explanation: We stop because the light is red. — Usa and per aggiungere, but per segnalare un contrasto e because
+    per rispondere a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft
+- id: basic-linkers-0019
+  explanation: I wear a coat because I'm cold. — Usa and per aggiungere, but per segnalare un contrasto e because
+    per rispondere a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft
+- id: basic-linkers-0020
+  explanation: I turn on the light because it's dark. — Usa and per aggiungere, but per segnalare un contrasto e
+    because per rispondere a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft
+- id: basic-linkers-0021
+  explanation: I wear a hat because it's sunny. — Usa and per aggiungere, but per segnalare un contrasto e because
+    per rispondere a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft
+- id: basic-linkers-0022
+  explanation: We open the window because it's hot. — Usa and per aggiungere, but per segnalare un contrasto e because
+    per rispondere a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft
+- id: basic-linkers-0023
+  explanation: I drink water because I'm thirsty. — Usa and per aggiungere, but per segnalare un contrasto e because
+    per rispondere a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft
+- id: basic-linkers-0024
+  explanation: We go home because it's late. — Usa and per aggiungere, but per segnalare un contrasto e because
+    per rispondere a why. Dopo because indica una ragione con soggetto e verbo.
+  status: draft

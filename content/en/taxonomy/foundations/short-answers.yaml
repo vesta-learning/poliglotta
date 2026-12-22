@@ -1,0 +1,22 @@
+slug: short-answers
+category: foundations
+level: A1
+prerequisites:
+- present-negative
+- present-questions
+concepts:
+- short-answers
+common_errors:
+- wrong: Do you cook? Yes, I does.
+  right: Do you cook? Yes, I do.
+  why: short-answers
+- wrong: Does he run? Yes, he do.
+  right: Does he run? Yes, he does.
+  why: short-answers
+- wrong: Does she sing? No, she don't.
+  right: Does she sing? No, she doesn't.
+  why: short-answers
+- wrong: Do you smoke? No, I doesn't.
+  right: Do you smoke? No, I don't.
+  why: short-answers
+status: draft

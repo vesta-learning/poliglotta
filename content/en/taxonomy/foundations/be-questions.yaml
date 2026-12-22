@@ -1,0 +1,21 @@
+slug: be-questions
+category: foundations
+level: A1
+prerequisites:
+- be-positive
+concepts:
+- be-questions
+common_errors:
+- wrong: Are your dad at home?
+  right: Is your dad at home?
+  why: be-questions
+- wrong: Is we late?
+  right: Are we late?
+  why: be-questions
+- wrong: Are I right?
+  right: Am I right?
+  why: be-questions
+- wrong: Do you hungry?
+  right: Are you hungry?
+  why: be-questions
+status: draft

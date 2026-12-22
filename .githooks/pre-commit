@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Se il commit non tocca né i contenuti né il codice che li interpreta,
+# non c'è niente da validare.
+if ! git diff --cached --name-only | grep -qE '^(content/|packages/|sources/en/|scripts/|locales/|translations.json)'; then
+  exit 0
+fi
+
+python3 -B scripts/test_i18n.py
+python3 scripts/curriculum.py
+echo "→ validazione dei contenuti"
+npm run --silent validate
+
+echo "→ test"
+npm test --silent

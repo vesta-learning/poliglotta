@@ -1,0 +1,16 @@
+slug: frequency
+category: foundations
+level: A1
+prerequisites:
+- be-positive
+- present-simple
+concepts:
+- frequency
+common_errors:
+- wrong: I don't never eat meat.
+  right: I never eat meat.
+  why: frequency
+- wrong: We are always are early.
+  right: We are always early.
+  why: frequency
+status: draft

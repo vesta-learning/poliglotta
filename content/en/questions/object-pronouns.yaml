@@ -1,0 +1,225 @@
+item: object-pronouns
+next_id: 25
+questions:
+- id: object-pronouns-0001
+  difficulty: 1
+  tests: object-pronouns
+  status: draft
+  type: mcq
+  prompt: I know ___ well.
+  options:
+  - he
+  - him
+  answer: 1
+- id: object-pronouns-0002
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: error-id
+  prompt: She helps he every day.
+  wrong_token: 2
+  accept:
+  - him
+- id: object-pronouns-0003
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: gap
+  prompt: We play with ___. (he)
+  accept:
+  - him
+- id: object-pronouns-0004
+  difficulty: 1
+  tests: object-pronouns
+  status: draft
+  type: mcq
+  prompt: This is for ___.
+  options:
+  - him
+  - he
+  answer: 0
+- id: object-pronouns-0005
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: error-id
+  prompt: Please call he now.
+  wrong_token: 2
+  accept:
+  - him
+- id: object-pronouns-0006
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: gap
+  prompt: Can you see ___? (he)
+  accept:
+  - him
+- id: object-pronouns-0007
+  difficulty: 1
+  tests: object-pronouns
+  status: draft
+  type: mcq
+  prompt: I love ___ very much.
+  options:
+  - them
+  - they
+  answer: 0
+- id: object-pronouns-0008
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: error-id
+  prompt: Wait for they here.
+  wrong_token: 2
+  accept:
+  - them
+- id: object-pronouns-0009
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: gap
+  prompt: We visit ___ on Sundays. (they)
+  accept:
+  - them
+- id: object-pronouns-0010
+  difficulty: 1
+  tests: object-pronouns
+  status: draft
+  type: mcq
+  prompt: Talk to ___ today.
+  options:
+  - they
+  - them
+  answer: 1
+- id: object-pronouns-0011
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: error-id
+  prompt: She teaches they English.
+  wrong_token: 2
+  accept:
+  - them
+- id: object-pronouns-0012
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: gap
+  prompt: Can I join ___? (they)
+  accept:
+  - them
+- id: object-pronouns-0013
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: helps / us / She → ___
+  accept:
+  - She helps us.
+  - She helps us
+- id: object-pronouns-0014
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: him / We / know → ___
+  accept:
+  - We know him.
+  - We know him
+- id: object-pronouns-0015
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: visits / them / He → ___
+  accept:
+  - He visits them.
+  - He visits them
+- id: object-pronouns-0016
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: They / her / like → ___
+  accept:
+  - They like her.
+  - They like her
+- id: object-pronouns-0017
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: Can / help me? / you → ___
+  accept:
+  - Can you help me?
+  - Can you help me
+- id: object-pronouns-0018
+  difficulty: 2
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: for us / wait / Please → ___
+  accept:
+  - Please wait for us.
+  - Please wait for us
+- id: object-pronouns-0019
+  difficulty: 3
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: I → Look at ___.
+  accept:
+  - me
+- id: object-pronouns-0020
+  difficulty: 3
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: We → Come with ___.
+  accept:
+  - us
+- id: object-pronouns-0021
+  difficulty: 3
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: They → Speak to ___.
+  accept:
+  - them
+- id: object-pronouns-0022
+  difficulty: 3
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: She → I know ___.
+  accept:
+  - her
+- id: object-pronouns-0023
+  difficulty: 3
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: He → Listen to ___.
+  accept:
+  - him
+- id: object-pronouns-0024
+  difficulty: 3
+  tests: object-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: You → This is for ___.
+  accept:
+  - you

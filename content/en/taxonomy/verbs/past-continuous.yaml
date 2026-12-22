@@ -1,0 +1,14 @@
+slug: past-continuous
+category: verbs/tense-aspect
+level: A2
+prerequisites:
+  - past-simple
+concepts:
+  - ongoing-past-action
+  - interrupted-action
+  - simultaneous-past-actions
+common_errors:
+  - wrong: "I ate dinner at 8 PM when you called"
+    right: "I was eating dinner at 8 PM when you called"
+    why: ongoing-past-action
+status: reviewed

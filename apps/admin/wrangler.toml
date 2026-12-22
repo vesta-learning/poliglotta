@@ -1,0 +1,8 @@
+name = "poliglotta-admin"
+main = "src/index.ts"
+compatibility_date = "2026-08-10"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "poliglotta-admin-db"
+database_id = "local-db-id"

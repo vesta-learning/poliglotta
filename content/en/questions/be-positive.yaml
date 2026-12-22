@@ -1,0 +1,265 @@
+item: be-positive
+next_id: 29
+questions:
+- id: be-positive-0001
+  difficulty: 1
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: I ___ from Spain.
+  options:
+  - is
+  - am
+  answer: 1
+- id: be-positive-0002
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: error-id
+  prompt: I is your new teacher.
+  wrong_token: 1
+  accept:
+  - am
+- id: be-positive-0003
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: gap
+  prompt: I ___ hungry. (be)
+  accept:
+  - am
+- id: be-positive-0004
+  difficulty: 1
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: I ___ at the station.
+  options:
+  - am
+  - is
+  answer: 0
+- id: be-positive-0005
+  difficulty: 1
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: The water ___ cold.
+  options:
+  - is
+  - are
+  answer: 0
+- id: be-positive-0006
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: error-id
+  prompt: My brother are here.
+  wrong_token: 2
+  accept:
+  - is
+- id: be-positive-0007
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: gap
+  prompt: She ___ a nurse. (be)
+  accept:
+  - is
+- id: be-positive-0008
+  difficulty: 1
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: The shop ___ open.
+  options:
+  - are
+  - is
+  answer: 1
+- id: be-positive-0009
+  difficulty: 1
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: We ___ fine.
+  options:
+  - is
+  - are
+  answer: 1
+- id: be-positive-0010
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: error-id
+  prompt: The boys is tired.
+  wrong_token: 2
+  accept:
+  - are
+- id: be-positive-0011
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: gap
+  prompt: My glasses ___ on the table. (be)
+  accept:
+  - are
+- id: be-positive-0012
+  difficulty: 1
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: Jo and Kim ___ at school.
+  options:
+  - are
+  - is
+  answer: 0
+- id: be-positive-0013
+  difficulty: 1
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: You ___ early.
+  options:
+  - are
+  - am
+  answer: 0
+- id: be-positive-0014
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: error-id
+  prompt: You am my best friend.
+  wrong_token: 1
+  accept:
+  - are
+- id: be-positive-0015
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: gap
+  prompt: You ___ very kind. (be)
+  accept:
+  - are
+- id: be-positive-0016
+  difficulty: 1
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: You ___ next in line.
+  options:
+  - am
+  - are
+  answer: 1
+- id: be-positive-0017
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: gap
+  task: order
+  prompt: from Leeds / I / am → ___
+  accept:
+  - I am from Leeds.
+  - I am from Leeds
+- id: be-positive-0018
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: gap
+  task: order
+  prompt: She / my neighbour / is → ___
+  accept:
+  - She is my neighbour.
+  - She is my neighbour
+- id: be-positive-0019
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: gap
+  task: order
+  prompt: on holiday / are / They → ___
+  accept:
+  - They are on holiday.
+  - They are on holiday
+- id: be-positive-0020
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: gap
+  task: order
+  prompt: is / The baby / asleep → ___
+  accept:
+  - The baby is asleep.
+  - The baby is asleep
+- id: be-positive-0021
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: gap
+  task: order
+  prompt: at the beach / We / are → ___
+  accept:
+  - We are at the beach.
+  - We are at the beach
+- id: be-positive-0022
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: gap
+  task: order
+  prompt: are / You / very helpful → ___
+  accept:
+  - You are very helpful.
+  - You are very helpful
+- id: be-positive-0023
+  difficulty: 3
+  tests: be-positive
+  status: draft
+  type: gap
+  task: transform
+  prompt: I + be → I ___ a cook.
+  accept:
+  - am
+- id: be-positive-0024
+  difficulty: 3
+  tests: be-positive
+  status: draft
+  type: gap
+  task: transform
+  prompt: Leo + be → Leo ___ from Milan.
+  accept:
+  - is
+- id: be-positive-0025
+  difficulty: 3
+  tests: be-positive
+  status: draft
+  type: gap
+  task: transform
+  prompt: Two boys + be → Two boys ___ outside.
+  accept:
+  - are
+- id: be-positive-0026
+  difficulty: 3
+  tests: be-positive
+  status: draft
+  type: gap
+  task: transform
+  prompt: You + be → You ___ a good friend.
+  accept:
+  - are
+- id: be-positive-0027
+  difficulty: 3
+  tests: be-positive
+  status: draft
+  type: gap
+  task: transform
+  prompt: We + be → We ___ twins.
+  accept:
+  - are
+- id: be-positive-0028
+  difficulty: 3
+  tests: be-positive
+  status: draft
+  type: gap
+  task: transform
+  prompt: The soup + be → The soup ___ hot.
+  accept:
+  - is

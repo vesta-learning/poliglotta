@@ -1,0 +1,94 @@
+item: existence
+questions:
+- id: existence-0001
+  explanation: There is a lamp here. The noun phrase introduces one thing.
+  status: draft
+  distractors:
+    '0': The noun phrase introduces one thing.
+- id: existence-0002
+  explanation: There is a letter for you. The noun phrase introduces one thing.
+  status: draft
+- id: existence-0003
+  explanation: There is one chair left. The noun phrase introduces one thing.
+  status: draft
+- id: existence-0004
+  explanation: There is a park nearby. The noun phrase introduces one thing.
+  status: draft
+  distractors:
+    '1': The noun phrase introduces one thing.
+- id: existence-0005
+  explanation: There is an egg in the bowl. The noun phrase introduces one thing.
+  status: draft
+- id: existence-0006
+  explanation: There is a bed upstairs. The noun phrase introduces one thing.
+  status: draft
+- id: existence-0007
+  explanation: There are two windows. The noun phrase is plural. Use are in standard writing.
+  status: draft
+  distractors:
+    '1': The noun phrase is plural. Use are in standard writing.
+- id: existence-0008
+  explanation: There are three dogs outside. The noun phrase is plural. Use are in standard writing.
+  status: draft
+- id: existence-0009
+  explanation: There are many buses. The noun phrase is plural. Use are in standard writing.
+  status: draft
+- id: existence-0010
+  explanation: There are four beds. The noun phrase is plural. Use are in standard writing.
+  status: draft
+  distractors:
+    '0': The noun phrase is plural. Use are in standard writing.
+- id: existence-0011
+  explanation: There are some keys here. The noun phrase is plural. Use are in standard writing.
+  status: draft
+- id: existence-0012
+  explanation: There are six pages. The noun phrase is plural. Use are in standard writing.
+  status: draft
+- id: existence-0013
+  explanation: There is a bus stop. — Use there is to introduce one thing or an uncountable noun in a place. In
+    standard written English use there are for a plural. In questions put be before there.
+  status: draft
+- id: existence-0014
+  explanation: There are two doors. — Use there is to introduce one thing or an uncountable noun in a place. In
+    standard written English use there are for a plural. In questions put be before there.
+  status: draft
+- id: existence-0015
+  explanation: Is there any milk? — Use there is to introduce one thing or an uncountable noun in a place. In standard
+    written English use there are for a plural. In questions put be before there.
+  status: draft
+- id: existence-0016
+  explanation: Are there any tickets? — Use there is to introduce one thing or an uncountable noun in a place. In
+    standard written English use there are for a plural. In questions put be before there.
+  status: draft
+- id: existence-0017
+  explanation: There isn't a lift. — Use there is to introduce one thing or an uncountable noun in a place. In standard
+    written English use there are for a plural. In questions put be before there.
+  status: draft
+- id: existence-0018
+  explanation: There aren't any towels. — Use there is to introduce one thing or an uncountable noun in a place.
+    In standard written English use there are for a plural. In questions put be before there.
+  status: draft
+- id: existence-0019
+  explanation: There are two shops. — Use there is to introduce one thing or an uncountable noun in a place. In
+    standard written English use there are for a plural. In questions put be before there.
+  status: draft
+- id: existence-0020
+  explanation: There is one room. — Use there is to introduce one thing or an uncountable noun in a place. In standard
+    written English use there are for a plural. In questions put be before there.
+  status: draft
+- id: existence-0021
+  explanation: Is there a gate? — Use there is to introduce one thing or an uncountable noun in a place. In standard
+    written English use there are for a plural. In questions put be before there.
+  status: draft
+- id: existence-0022
+  explanation: Are there beds? — Use there is to introduce one thing or an uncountable noun in a place. In standard
+    written English use there are for a plural. In questions put be before there.
+  status: draft
+- id: existence-0023
+  explanation: There is not a lake. (−) — Use there is to introduce one thing or an uncountable noun in a place.
+    In standard written English use there are for a plural. In questions put be before there.
+  status: draft
+- id: existence-0024
+  explanation: There are not six toys. (−) — Use there is to introduce one thing or an uncountable noun in a place.
+    In standard written English use there are for a plural. In questions put be before there.
+  status: draft

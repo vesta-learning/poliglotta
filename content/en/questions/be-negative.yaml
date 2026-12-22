@@ -1,0 +1,268 @@
+item: be-negative
+next_id: 29
+questions:
+- id: be-negative-0001
+  difficulty: 1
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: The café ___ open today.
+  options:
+  - aren't
+  - isn't
+  answer: 1
+- id: be-negative-0002
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: error-id
+  prompt: It aren't cold here.
+  wrong_token: 1
+  accept:
+  - isn't
+- id: be-negative-0003
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: gap
+  prompt: My bus ___ late. (be · −)
+  accept:
+  - isn't
+- id: be-negative-0004
+  difficulty: 1
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: He ___ at work.
+  options:
+  - isn't
+  - aren't
+  answer: 0
+- id: be-negative-0005
+  difficulty: 1
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: The tickets ___ free.
+  options:
+  - aren't
+  - isn't
+  answer: 0
+- id: be-negative-0006
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: error-id
+  prompt: We isn't ready yet.
+  wrong_token: 1
+  accept:
+  - aren't
+- id: be-negative-0007
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: gap
+  prompt: They ___ from Italy. (be · −)
+  accept:
+  - aren't
+- id: be-negative-0008
+  difficulty: 1
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: These shoes ___ mine.
+  options:
+  - isn't
+  - aren't
+  answer: 1
+- id: be-negative-0009
+  difficulty: 1
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: I ___ tired.
+  options:
+  - don't be
+  - am not
+  answer: 1
+- id: be-negative-0010
+  difficulty: 1
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: I ___ a doctor.
+  options:
+  - am not
+  - don't be
+  answer: 0
+- id: be-negative-0011
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: gap
+  prompt: I ___ at home today. (be · −)
+  accept:
+  - am not
+  - '''m not'
+- id: be-negative-0012
+  difficulty: 1
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: I ___ angry.
+  options:
+  - am not
+  - don't be
+  answer: 0
+- id: be-negative-0013
+  difficulty: 1
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: You ___ alone.
+  options:
+  - aren't
+  - don't be
+  answer: 0
+- id: be-negative-0014
+  difficulty: 1
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: You ___ in my class.
+  options:
+  - don't be
+  - aren't
+  answer: 1
+- id: be-negative-0015
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: gap
+  prompt: You ___ too late. (be · −)
+  accept:
+  - aren't
+- id: be-negative-0016
+  difficulty: 1
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: You ___ on the list.
+  options:
+  - don't be
+  - aren't
+  answer: 1
+- id: be-negative-0017
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: tall / is not / She → ___
+  accept:
+  - She is not tall.
+  - She is not tall
+- id: be-negative-0018
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: dirty / My shoes / are not → ___
+  accept:
+  - My shoes are not dirty.
+  - My shoes are not dirty
+- id: be-negative-0019
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: I / a singer / am not → ___
+  accept:
+  - I am not a singer.
+  - I am not a singer
+- id: be-negative-0020
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: are not / We / at work → ___
+  accept:
+  - We are not at work.
+  - We are not at work
+- id: be-negative-0021
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: are not / You / too young → ___
+  accept:
+  - You are not too young.
+  - You are not too young
+- id: be-negative-0022
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: is not / The café / nearby → ___
+  accept:
+  - The café is not nearby.
+  - The café is not nearby
+- id: be-negative-0023
+  difficulty: 3
+  tests: be-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: I am cold. → I ___ cold. (−)
+  accept:
+  - am not
+- id: be-negative-0024
+  difficulty: 3
+  tests: be-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: He is here. → He ___ here. (−)
+  accept:
+  - is not
+- id: be-negative-0025
+  difficulty: 3
+  tests: be-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: You are wrong. → You ___ wrong. (−)
+  accept:
+  - are not
+- id: be-negative-0026
+  difficulty: 3
+  tests: be-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: The cats are hungry. → The cats ___ hungry. (−)
+  accept:
+  - are not
+- id: be-negative-0027
+  difficulty: 3
+  tests: be-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: It is safe. → It ___ safe. (−)
+  accept:
+  - is not
+- id: be-negative-0028
+  difficulty: 3
+  tests: be-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: We are lost. → We ___ lost. (−)
+  accept:
+  - are not

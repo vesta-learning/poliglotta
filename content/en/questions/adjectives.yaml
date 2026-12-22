@@ -1,0 +1,225 @@
+item: adjectives
+next_id: 25
+questions:
+- id: adjectives-0001
+  difficulty: 1
+  tests: adjectives
+  status: draft
+  type: mcq
+  prompt: I have two ___ bags.
+  options:
+  - reds
+  - red
+  answer: 1
+- id: adjectives-0002
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: error-id
+  prompt: Look at the reds buses.
+  wrong_token: 3
+  accept:
+  - red
+- id: adjectives-0003
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: gap
+  prompt: She likes ___ flowers. (reds / red)
+  accept:
+  - red
+- id: adjectives-0004
+  difficulty: 1
+  tests: adjectives
+  status: draft
+  type: mcq
+  prompt: He has ___ shoes.
+  options:
+  - red
+  - reds
+  answer: 0
+- id: adjectives-0005
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: error-id
+  prompt: They sell reds apples.
+  wrong_token: 2
+  accept:
+  - red
+- id: adjectives-0006
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: gap
+  prompt: We need four ___ pens. (red / reds)
+  accept:
+  - red
+- id: adjectives-0007
+  difficulty: 1
+  tests: adjectives
+  status: draft
+  type: mcq
+  prompt: The rooms are ___.
+  options:
+  - small
+  - smalls
+  answer: 0
+- id: adjectives-0008
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: error-id
+  prompt: These cups are smalls.
+  wrong_token: 3
+  accept:
+  - small
+- id: adjectives-0009
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: gap
+  prompt: My hands are ___. (small / smalls)
+  accept:
+  - small
+- id: adjectives-0010
+  difficulty: 1
+  tests: adjectives
+  status: draft
+  type: mcq
+  prompt: Their dogs are ___.
+  options:
+  - smalls
+  - small
+  answer: 1
+- id: adjectives-0011
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: error-id
+  prompt: The windows are smalls.
+  wrong_token: 3
+  accept:
+  - small
+- id: adjectives-0012
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: gap
+  prompt: Those cars are ___. (smalls / small)
+  accept:
+  - small
+- id: adjectives-0013
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: a green bag / is / This → ___
+  accept:
+  - This is a green bag.
+  - This is a green bag
+- id: adjectives-0014
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: She / black shoes / buys → ___
+  accept:
+  - She buys black shoes.
+  - She buys black shoes
+- id: adjectives-0015
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: is / The sky / blue → ___
+  accept:
+  - The sky is blue.
+  - The sky is blue
+- id: adjectives-0016
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: has / He / short hair → ___
+  accept:
+  - He has short hair.
+  - He has short hair
+- id: adjectives-0017
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: a tall boy / see / We → ___
+  accept:
+  - We see a tall boy.
+  - We see a tall boy
+- id: adjectives-0018
+  difficulty: 2
+  tests: adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: are / small / My green keys → ___
+  accept:
+  - My green keys are small.
+  - My green keys are small
+- id: adjectives-0019
+  difficulty: 3
+  tests: adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: a nice day → two ___
+  accept:
+  - nice days
+- id: adjectives-0020
+  difficulty: 3
+  tests: adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: a red dress → three ___
+  accept:
+  - red dresses
+- id: adjectives-0021
+  difficulty: 3
+  tests: adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: a fast car → two ___
+  accept:
+  - fast cars
+- id: adjectives-0022
+  difficulty: 3
+  tests: adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: a big city → many ___
+  accept:
+  - big cities
+- id: adjectives-0023
+  difficulty: 3
+  tests: adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: a cold drink → two ___
+  accept:
+  - cold drinks
+- id: adjectives-0024
+  difficulty: 3
+  tests: adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: a happy child → four ___
+  accept:
+  - happy children

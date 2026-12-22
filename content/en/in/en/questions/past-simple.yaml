@@ -1,0 +1,20 @@
+item: past-simple
+questions:
+  - id: pastsimple-0001
+    explanation: '"last Friday" marks a closed moment, so the past simple is required.'
+    distractors:
+      "0": "Present simple with a past-time expression"
+      "2": "Present perfect with last Friday, which names a finished moment"
+      "3": "Continuous for a single, completed event"
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: pastsimple-0002
+    explanation: "In a narrative sequence every verb stays in the past simple."
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: pastsimple-0003
+    explanation: "The coordinated verb is in the past simple, so the first one must be too."
+    status: reviewed
+    reviewed_by: [ribben]

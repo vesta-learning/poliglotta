@@ -1,0 +1,265 @@
+item: present-negative
+next_id: 29
+questions:
+- id: present-negative-0001
+  difficulty: 1
+  tests: present-negative
+  status: draft
+  type: mcq
+  prompt: My father ___ swim.
+  options:
+  - don't
+  - doesn't
+  answer: 1
+- id: present-negative-0002
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: error-id
+  prompt: She don't eat fish.
+  wrong_token: 1
+  accept:
+  - doesn't
+- id: present-negative-0003
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: gap
+  prompt: He ___ play cards. (do · −)
+  accept:
+  - doesn't
+- id: present-negative-0004
+  difficulty: 1
+  tests: present-negative
+  status: draft
+  type: mcq
+  prompt: This phone ___ work.
+  options:
+  - doesn't
+  - don't
+  answer: 0
+- id: present-negative-0005
+  difficulty: 1
+  tests: present-negative
+  status: draft
+  type: mcq
+  prompt: I ___ drink tea.
+  options:
+  - don't
+  - doesn't
+  answer: 0
+- id: present-negative-0006
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: error-id
+  prompt: We doesn't drive at night.
+  wrong_token: 1
+  accept:
+  - don't
+- id: present-negative-0007
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: gap
+  prompt: They ___ know my name. (do · −)
+  accept:
+  - don't
+- id: present-negative-0008
+  difficulty: 1
+  tests: present-negative
+  status: draft
+  type: mcq
+  prompt: You ___ need a ticket.
+  options:
+  - doesn't
+  - don't
+  answer: 1
+- id: present-negative-0009
+  difficulty: 1
+  tests: present-negative
+  status: draft
+  type: mcq
+  prompt: He doesn't ___ milk.
+  options:
+  - likes
+  - like
+  answer: 1
+- id: present-negative-0010
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: error-id
+  prompt: Mum doesn't likes coffee.
+  wrong_token: 2
+  accept:
+  - like
+- id: present-negative-0011
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: gap
+  prompt: She doesn't ___ snow. (likes)
+  accept:
+  - like
+- id: present-negative-0012
+  difficulty: 1
+  tests: present-negative
+  status: draft
+  type: mcq
+  prompt: My dog doesn't ___ water.
+  options:
+  - like
+  - likes
+  answer: 0
+- id: present-negative-0013
+  difficulty: 1
+  tests: present-negative
+  status: draft
+  type: mcq
+  prompt: He does not ___ French.
+  options:
+  - study
+  - studies
+  answer: 0
+- id: present-negative-0014
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: error-id
+  prompt: She does not studies here.
+  wrong_token: 3
+  accept:
+  - study
+- id: present-negative-0015
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: gap
+  prompt: Lily does not ___ at night. (studies)
+  accept:
+  - study
+- id: present-negative-0016
+  difficulty: 1
+  tests: present-negative
+  status: draft
+  type: mcq
+  prompt: My son does not ___ music.
+  options:
+  - studies
+  - study
+  answer: 1
+- id: present-negative-0017
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: They / like fish / do not → ___
+  accept:
+  - They do not like fish.
+  - They do not like fish
+- id: present-negative-0018
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: drive / does not / My mum → ___
+  accept:
+  - My mum does not drive.
+  - My mum does not drive
+- id: present-negative-0019
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: I / know him / do not → ___
+  accept:
+  - I do not know him.
+  - I do not know him
+- id: present-negative-0020
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: eat cheese / does not / She → ___
+  accept:
+  - She does not eat cheese.
+  - She does not eat cheese
+- id: present-negative-0021
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: watch TV / does not / Ben → ___
+  accept:
+  - Ben does not watch TV.
+  - Ben does not watch TV
+- id: present-negative-0022
+  difficulty: 2
+  tests: present-negative
+  status: draft
+  type: gap
+  task: order
+  prompt: do not / You / need help → ___
+  accept:
+  - You do not need help.
+  - You do not need help
+- id: present-negative-0023
+  difficulty: 3
+  tests: present-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: Ben speaks French. → Ben ___ French. (−)
+  accept:
+  - does not speak
+- id: present-negative-0024
+  difficulty: 3
+  tests: present-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: I like soup. → I ___ soup. (−)
+  accept:
+  - do not like
+- id: present-negative-0025
+  difficulty: 3
+  tests: present-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: My aunt travels. → My aunt ___. (−)
+  accept:
+  - does not travel
+- id: present-negative-0026
+  difficulty: 3
+  tests: present-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: We work here. → We ___ here. (−)
+  accept:
+  - do not work
+- id: present-negative-0027
+  difficulty: 3
+  tests: present-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: It costs a lot. → It ___ a lot. (−)
+  accept:
+  - does not cost
+- id: present-negative-0028
+  difficulty: 3
+  tests: present-negative
+  status: draft
+  type: gap
+  task: transform
+  prompt: You play chess. → You ___ chess. (−)
+  accept:
+  - do not play

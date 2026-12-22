@@ -1,0 +1,102 @@
+item: much-many
+questions:
+- id: much-many-0001
+  explanation: How many apples do you need? A countable plural comes next.
+  status: draft
+  distractors:
+    '0': A countable plural comes next.
+- id: much-many-0002
+  explanation: How many cups of tea are there? A countable plural comes next.
+  status: draft
+  distractors:
+    '1': A countable plural comes next.
+- id: much-many-0003
+  explanation: How many books do you have? A countable plural comes next.
+  status: draft
+- id: much-many-0004
+  explanation: How many chairs are free? A countable plural comes next.
+  status: draft
+  distractors:
+    '1': A countable plural comes next.
+- id: much-many-0005
+  explanation: How many bottles of water do we need? A countable plural comes next.
+  status: draft
+  distractors:
+    '0': A countable plural comes next.
+- id: much-many-0006
+  explanation: How many eggs are left? A countable plural comes next.
+  status: draft
+- id: much-many-0007
+  explanation: How much rice do you want? The question asks for an amount without counting units.
+  status: draft
+  distractors:
+    '1': The question asks for an amount without counting units.
+- id: much-many-0008
+  explanation: How much water is left? The question asks for an amount without counting units.
+  status: draft
+  distractors:
+    '0': The question asks for an amount without counting units.
+- id: much-many-0009
+  explanation: How much milk do we need? The question asks for an amount without counting units.
+  status: draft
+- id: much-many-0010
+  explanation: How much sugar is there? The question asks for an amount without counting units.
+  status: draft
+  distractors:
+    '0': The question asks for an amount without counting units.
+- id: much-many-0011
+  explanation: How much time do you have? The question asks for an amount without counting units.
+  status: draft
+  distractors:
+    '1': The question asks for an amount without counting units.
+- id: much-many-0012
+  explanation: How much money is left? The question asks for an amount without counting units.
+  status: draft
+- id: much-many-0013
+  explanation: How many bags are there? — Ask How many with a countable plural. Ask How much about an uncountable
+    amount. If you add a unit, count the units.
+  status: draft
+- id: much-many-0014
+  explanation: How much tea is left? — Ask How many with a countable plural. Ask How much about an uncountable amount.
+    If you add a unit, count the units.
+  status: draft
+- id: much-many-0015
+  explanation: How many books do you read? — Ask How many with a countable plural. Ask How much about an uncountable
+    amount. If you add a unit, count the units.
+  status: draft
+- id: much-many-0016
+  explanation: How much salt do we need? — Ask How many with a countable plural. Ask How much about an uncountable
+    amount. If you add a unit, count the units.
+  status: draft
+- id: much-many-0017
+  explanation: How many rooms are free? — Ask How many with a countable plural. Ask How much about an uncountable
+    amount. If you add a unit, count the units.
+  status: draft
+- id: much-many-0018
+  explanation: How much coffee do you drink? — Ask How many with a countable plural. Ask How much about an uncountable
+    amount. If you add a unit, count the units.
+  status: draft
+- id: much-many-0019
+  explanation: How many seats? — Ask How many with a countable plural. Ask How much about an uncountable amount.
+    If you add a unit, count the units.
+  status: draft
+- id: much-many-0020
+  explanation: How much water? — Ask How many with a countable plural. Ask How much about an uncountable amount.
+    If you add a unit, count the units.
+  status: draft
+- id: much-many-0021
+  explanation: How much time? — Ask How many with a countable plural. Ask How much about an uncountable amount.
+    If you add a unit, count the units.
+  status: draft
+- id: much-many-0022
+  explanation: How many bags of rice? — Ask How many with a countable plural. Ask How much about an uncountable
+    amount. If you add a unit, count the units.
+  status: draft
+- id: much-many-0023
+  explanation: How many apples? — Ask How many with a countable plural. Ask How much about an uncountable amount.
+    If you add a unit, count the units.
+  status: draft
+- id: much-many-0024
+  explanation: How much milk? — Ask How many with a countable plural. Ask How much about an uncountable amount.
+    If you add a unit, count the units.
+  status: draft

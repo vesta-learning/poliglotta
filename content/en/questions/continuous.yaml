@@ -1,0 +1,225 @@
+item: continuous
+next_id: 25
+questions:
+- id: continuous-0001
+  difficulty: 1
+  tests: continuous
+  status: draft
+  type: mcq
+  prompt: She is ___ tea.
+  options:
+  - makeing
+  - making
+  answer: 1
+- id: continuous-0002
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: error-id
+  prompt: I am makeing lunch.
+  wrong_token: 2
+  accept:
+  - making
+- id: continuous-0003
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: gap
+  prompt: They are ___ a cake. (make)
+  accept:
+  - making
+- id: continuous-0004
+  difficulty: 1
+  tests: continuous
+  status: draft
+  type: mcq
+  prompt: Are you ___ soup?
+  options:
+  - making
+  - makeing
+  answer: 0
+- id: continuous-0005
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: error-id
+  prompt: Dad is makeing coffee.
+  wrong_token: 2
+  accept:
+  - making
+- id: continuous-0006
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: gap
+  prompt: We are ___ a list. (make)
+  accept:
+  - making
+- id: continuous-0007
+  difficulty: 1
+  tests: continuous
+  status: draft
+  type: mcq
+  prompt: He is ___ now.
+  options:
+  - running
+  - runing
+  answer: 0
+- id: continuous-0008
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: error-id
+  prompt: The boys are runing home.
+  wrong_token: 3
+  accept:
+  - running
+- id: continuous-0009
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: gap
+  prompt: I am ___ in the park. (run)
+  accept:
+  - running
+- id: continuous-0010
+  difficulty: 1
+  tests: continuous
+  status: draft
+  type: mcq
+  prompt: We are ___ outside.
+  options:
+  - runing
+  - running
+  answer: 1
+- id: continuous-0011
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: error-id
+  prompt: Is she runing fast?
+  wrong_token: 2
+  accept:
+  - running
+- id: continuous-0012
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: gap
+  prompt: The dog is ___ away. (run)
+  accept:
+  - running
+- id: continuous-0013
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: gap
+  task: order
+  prompt: The boy / eating / is → ___
+  accept:
+  - The boy is eating.
+  - The boy is eating
+- id: continuous-0014
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: gap
+  task: order
+  prompt: working / They / are → ___
+  accept:
+  - They are working.
+  - They are working
+- id: continuous-0015
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: gap
+  task: order
+  prompt: cooking / am / I → ___
+  accept:
+  - I am cooking.
+  - I am cooking
+- id: continuous-0016
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: gap
+  task: order
+  prompt: The bus / coming / is → ___
+  accept:
+  - The bus is coming.
+  - The bus is coming
+- id: continuous-0017
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: gap
+  task: order
+  prompt: We / swimming / are → ___
+  accept:
+  - We are swimming.
+  - We are swimming
+- id: continuous-0018
+  difficulty: 2
+  tests: continuous
+  status: draft
+  type: gap
+  task: order
+  prompt: The dog / barking / is → ___
+  accept:
+  - The dog is barking.
+  - The dog is barking
+- id: continuous-0019
+  difficulty: 3
+  tests: continuous
+  status: draft
+  type: gap
+  task: transform
+  prompt: dance → She is ___.
+  accept:
+  - dancing
+- id: continuous-0020
+  difficulty: 3
+  tests: continuous
+  status: draft
+  type: gap
+  task: transform
+  prompt: sit → He is ___.
+  accept:
+  - sitting
+- id: continuous-0021
+  difficulty: 3
+  tests: continuous
+  status: draft
+  type: gap
+  task: transform
+  prompt: write → I am ___.
+  accept:
+  - writing
+- id: continuous-0022
+  difficulty: 3
+  tests: continuous
+  status: draft
+  type: gap
+  task: transform
+  prompt: swim → They are ___.
+  accept:
+  - swimming
+- id: continuous-0023
+  difficulty: 3
+  tests: continuous
+  status: draft
+  type: gap
+  task: transform
+  prompt: read → We are ___.
+  accept:
+  - reading
+- id: continuous-0024
+  difficulty: 3
+  tests: continuous
+  status: draft
+  type: gap
+  task: transform
+  prompt: close → You are ___ the door.
+  accept:
+  - closing

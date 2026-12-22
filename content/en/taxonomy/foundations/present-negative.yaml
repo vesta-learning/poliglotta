@@ -1,0 +1,21 @@
+slug: present-negative
+category: foundations
+level: A1
+prerequisites:
+- third-person
+concepts:
+- present-negative
+common_errors:
+- wrong: My father don't swim.
+  right: My father doesn't swim.
+  why: present-negative
+- wrong: I doesn't drink tea.
+  right: I don't drink tea.
+  why: present-negative
+- wrong: He doesn't likes milk.
+  right: He doesn't like milk.
+  why: present-negative
+- wrong: He does not studies French.
+  right: He does not study French.
+  why: present-negative
+status: draft

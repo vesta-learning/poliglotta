@@ -1,0 +1,229 @@
+item: time-prepositions
+next_id: 25
+questions:
+- id: time-prepositions-0001
+  difficulty: 1
+  tests: time-prepositions
+  status: draft
+  type: mcq
+  prompt: I start ___ six o'clock.
+  options:
+  - 'on'
+  - at
+  answer: 1
+- id: time-prepositions-0002
+  difficulty: 1
+  tests: time-prepositions
+  status: draft
+  type: mcq
+  prompt: We meet ___ noon.
+  options:
+  - at
+  - 'on'
+  answer: 0
+- id: time-prepositions-0003
+  difficulty: 2
+  tests: time-prepositions
+  status: draft
+  type: gap
+  prompt: He eats ___ 12:30. (at / on / in)
+  accept:
+  - at
+- id: time-prepositions-0004
+  difficulty: 1
+  tests: time-prepositions
+  status: draft
+  type: mcq
+  prompt: The film starts ___ eight.
+  options:
+  - at
+  - 'on'
+  answer: 0
+- id: time-prepositions-0005
+  difficulty: 1
+  tests: time-prepositions
+  status: draft
+  type: mcq
+  prompt: She gets up ___ seven.
+  options:
+  - 'on'
+  - at
+  answer: 1
+- id: time-prepositions-0006
+  difficulty: 2
+  tests: time-prepositions
+  status: draft
+  type: gap
+  prompt: The shop closes ___ 5 pm. (at / on / in)
+  accept:
+  - at
+- id: time-prepositions-0007
+  difficulty: 1
+  tests: time-prepositions
+  status: draft
+  type: mcq
+  prompt: We play ___ Friday.
+  options:
+  - 'on'
+  - in
+  answer: 0
+- id: time-prepositions-0008
+  difficulty: 1
+  tests: time-prepositions
+  status: draft
+  type: mcq
+  prompt: School starts ___ Monday.
+  options:
+  - in
+  - 'on'
+  answer: 1
+- id: time-prepositions-0009
+  difficulty: 2
+  tests: time-prepositions
+  status: draft
+  type: gap
+  prompt: I work ___ Tuesday morning. (at / on / in)
+  accept:
+  - 'on'
+- id: time-prepositions-0010
+  difficulty: 1
+  tests: time-prepositions
+  status: draft
+  type: mcq
+  prompt: She visits ___ Sunday.
+  options:
+  - in
+  - 'on'
+  answer: 1
+- id: time-prepositions-0011
+  difficulty: 1
+  tests: time-prepositions
+  status: draft
+  type: mcq
+  prompt: He runs ___ Saturday afternoon.
+  options:
+  - 'on'
+  - in
+  answer: 0
+- id: time-prepositions-0012
+  difficulty: 2
+  tests: time-prepositions
+  status: draft
+  type: gap
+  prompt: We meet ___ Thursday evening. (at / on / in)
+  accept:
+  - 'on'
+- id: time-prepositions-0013
+  difficulty: 2
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: order
+  prompt: start / at noon / We → ___
+  accept:
+  - We start at noon.
+  - We start at noon
+- id: time-prepositions-0014
+  difficulty: 2
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: order
+  prompt: in April / is / My birthday → ___
+  accept:
+  - My birthday is in April.
+  - My birthday is in April
+- id: time-prepositions-0015
+  difficulty: 2
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: order
+  prompt: on Sunday / They / leave → ___
+  accept:
+  - They leave on Sunday.
+  - They leave on Sunday
+- id: time-prepositions-0016
+  difficulty: 2
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: order
+  prompt: wake up / I / at six → ___
+  accept:
+  - I wake up at six.
+  - I wake up at six
+- id: time-prepositions-0017
+  difficulty: 2
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: order
+  prompt: in June / ends / School → ___
+  accept:
+  - School ends in June.
+  - School ends in June
+- id: time-prepositions-0018
+  difficulty: 2
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: order
+  prompt: The game / on Friday / is → ___
+  accept:
+  - The game is on Friday.
+  - The game is on Friday
+- id: time-prepositions-0019
+  difficulty: 3
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: transform
+  prompt: nine o'clock → ___ nine o'clock
+  accept:
+  - at
+- id: time-prepositions-0020
+  difficulty: 3
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: transform
+  prompt: Wednesday → ___ Wednesday
+  accept:
+  - 'on'
+- id: time-prepositions-0021
+  difficulty: 3
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: transform
+  prompt: February → ___ February
+  accept:
+  - in
+- id: time-prepositions-0022
+  difficulty: 3
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: transform
+  prompt: Sunday evening → ___ Sunday evening
+  accept:
+  - 'on'
+- id: time-prepositions-0023
+  difficulty: 3
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: transform
+  prompt: 2020 → ___ 2020
+  accept:
+  - in
+- id: time-prepositions-0024
+  difficulty: 3
+  tests: time-prepositions
+  status: draft
+  type: gap
+  task: transform
+  prompt: half past three → ___ half past three
+  accept:
+  - at

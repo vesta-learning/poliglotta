@@ -1,0 +1,538 @@
+import { readFileSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
+import { expect, test } from 'vitest'
+import worker from '../src/index.ts'
+
+const THIRTY_DAYS_MS = 30 * 24 * 3600 * 1000
+
+function fixture() {
+  const sql = new DatabaseSync(':memory:')
+  const schema = readFileSync('apps/admin/schema.sql', 'utf8')
+  sql.exec(schema)
+  // Confirm idempotency
+  sql.exec(schema)
+
+  sql
+    .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, 'unused', 'admin', 1, '2026-01-01T00:00:00.000Z')")
+    .run('admin-1', 'admin@poliglotta.local')
+  sql.prepare("INSERT INTO sessioni VALUES ('admin-tok', 'admin-1', '2099-01-01T00:00:00.000Z')").run()
+
+  sql
+    .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, 'unused', 'editor', 1, '2026-01-01T00:00:00.000Z')")
+    .run('editor-1', 'editor@poliglotta.local')
+  sql.prepare("INSERT INTO sessioni VALUES ('editor-tok', 'editor-1', '2099-01-01T00:00:00.000Z')").run()
+
+  const DB = {
+    prepare(query: string) {
+      const stmt = sql.prepare(query)
+      let args: (number | string | null)[] = []
+      return {
+        bind(...values: (number | string | null)[]) {
+          args = values
+          return this
+        },
+        async first() {
+          return stmt.get(...args) ?? null
+        },
+        async all() {
+          return { results: stmt.all(...args) }
+        },
+        run() {
+          return { meta: stmt.run(...args) }
+        },
+      }
+    },
+    async batch(statements: { run(): unknown }[]) {
+      sql.exec('BEGIN')
+      try {
+        const results = statements.map((s) => s.run())
+        sql.exec('COMMIT')
+        return results
+      } catch (error) {
+        sql.exec('ROLLBACK')
+        throw error
+      }
+    },
+  } as unknown as D1Database
+
+  const call = (path: string, options: { token?: string; method?: string; body?: unknown } = {}) =>
+    worker.fetch(
+      new Request('https://admin.poliglotta.org' + path, {
+        method: options.method ?? (options.body !== undefined ? 'POST' : 'GET'),
+        headers: {
+          ...(options.token ? { Authorization: 'Bearer ' + options.token } : {}),
+          ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        },
+        ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
+      }),
+      { DB },
+    )
+
+  return { call, sql }
+}
+
+test('registration creates student account, 30-day session, private profile by default, and rejects duplicates', async () => {
+  const { call, sql } = fixture()
+
+  // Registration validation errors
+  expect(
+    (await call('/api/auth/register', { body: { username: 'ab', email: 'a@b.co', password: 'password123' } })).status,
+  ).toBe(400)
+  expect(
+    (await call('/api/auth/register', { body: { username: 'valid_user', email: 'not-an-email', password: 'password123' } })).status,
+  ).toBe(400)
+  expect(
+    (await call('/api/auth/register', { body: { username: 'valid_user', email: 'a@b.co', password: 'short' } })).status,
+  ).toBe(400)
+
+  const before = Date.now()
+  const regRes = await call('/api/auth/register', {
+    body: {
+      username: 'Mario_Rossi',
+      email: 'Mario@Example.com',
+      password: 'strong-password-1',
+    },
+  })
+  expect(regRes.status).toBe(201)
+  const reg = (await regRes.json()) as {
+    token: string
+    expiresAt: string
+    user: { id: string; username: string; email: string; ruolo: string }
+  }
+  expect(reg.token.length).toBeGreaterThan(20)
+  expect(reg.user).toMatchObject({
+    username: 'mario_rossi',
+    email: 'mario@example.com',
+    ruolo: 'student',
+  })
+
+  const expiryMs = Date.parse(reg.expiresAt) - before
+  expect(expiryMs).toBeGreaterThan(THIRTY_DAYS_MS - 60_000)
+  expect(expiryMs).toBeLessThan(THIRTY_DAYS_MS + 60_000)
+
+  // Profile defaults to public_profile = false (0 in DB)
+  const meRes = await call('/api/me', { token: reg.token })
+  expect(meRes.status).toBe(200)
+  const me = (await meRes.json()) as {
+    user: { username: string; ruolo: string; public_profile: boolean; website_url: string | null }
+  }
+  expect(me.user.username).toBe('mario_rossi')
+  expect(me.user.ruolo).toBe('student')
+  expect(me.user.public_profile).toBe(false)
+
+  const dbProfile = sql
+    .prepare('SELECT public_profile FROM user_profiles WHERE user_id = ?')
+    .get(reg.user.id) as { public_profile: number }
+  expect(dbProfile.public_profile).toBe(0)
+
+  // Duplicate email -> 409
+  expect(
+    (await call('/api/auth/register', { body: { username: 'other_user', email: 'mario@example.com', password: 'password123' } })).status,
+  ).toBe(409)
+
+  // Duplicate username -> 409
+  expect(
+    (await call('/api/auth/register', { body: { username: 'mario_rossi', email: 'other@example.com', password: 'password123' } })).status,
+  ).toBe(409)
+
+  sql.close()
+})
+
+test('login works with both email and username and issues ~30-day session', async () => {
+  const { call, sql } = fixture()
+
+  const regRes = await call('/api/auth/register', {
+    body: { username: 'alice_99', email: 'alice@example.org', password: 'my-secret-password' },
+  })
+  expect(regRes.status).toBe(201)
+
+  const beforeEmail = Date.now()
+  const emailLoginRes = await call('/api/auth/login', {
+    body: { email: 'alice@example.org', password: 'my-secret-password' },
+  })
+  expect(emailLoginRes.status).toBe(200)
+  const emailLogin = (await emailLoginRes.json()) as {
+    token: string
+    expiresAt: string
+    user: { email: string; username: string }
+  }
+  expect(emailLogin.user.email).toBe('alice@example.org')
+  expect(emailLogin.user.username).toBe('alice_99')
+  const emailTtl = Date.parse(emailLogin.expiresAt) - beforeEmail
+  expect(emailTtl).toBeGreaterThan(THIRTY_DAYS_MS - 60_000)
+  expect(emailTtl).toBeLessThan(THIRTY_DAYS_MS + 60_000)
+
+  const beforeUsername = Date.now()
+  const userLoginRes = await call('/api/auth/login', {
+    body: { username: 'ALICE_99', password: 'my-secret-password' },
+  })
+  expect(userLoginRes.status).toBe(200)
+  const userLogin = (await userLoginRes.json()) as {
+    token: string
+    expiresAt: string
+    user: { email: string; username: string }
+  }
+  expect(userLogin.user.username).toBe('alice_99')
+  const userTtl = Date.parse(userLogin.expiresAt) - beforeUsername
+  expect(userTtl).toBeGreaterThan(THIRTY_DAYS_MS - 60_000)
+
+  const idLoginRes = await call('/api/auth/login', {
+    body: { identifier: 'alice_99', password: 'my-secret-password' },
+  })
+  expect(idLoginRes.status).toBe(200)
+
+  const badLogin = await call('/api/auth/login', {
+    body: { username: 'alice_99', password: 'wrong-password' },
+  })
+  expect(badLogin.status).toBe(401)
+
+  sql.close()
+})
+
+test('cloud progress PUT/GET round-trips cleanly and enforces 500 KB cap', async () => {
+  const { call, sql } = fixture()
+
+  const reg = (await (
+    await call('/api/auth/register', {
+      body: { username: 'learner1', email: 'learner1@example.org', password: 'password123' },
+    })
+  ).json()) as { token: string }
+
+  // Initially empty
+  const emptyRes = await call('/api/me/progress', { token: reg.token })
+  expect(emptyRes.status).toBe(200)
+  expect(await emptyRes.json()).toEqual({ payload: null, updated_at: null })
+
+  // Save & round-trip
+  const progressPayload = { completed: ['present-simple', 'past-simple'], streak: 7, xp: 420 }
+  const putRes = await call('/api/me/progress', {
+    token: reg.token,
+    method: 'PUT',
+    body: { payload: progressPayload },
+  })
+  expect(putRes.status).toBe(200)
+  const saved = (await putRes.json()) as { payload: unknown; updated_at: string }
+  expect(saved.payload).toEqual(progressPayload)
+  expect(saved.updated_at).toBeTruthy()
+
+  const getRes = await call('/api/me/progress', { token: reg.token })
+  expect(getRes.status).toBe(200)
+  const loaded = (await getRes.json()) as { payload: unknown; updated_at: string }
+  expect(loaded.payload).toEqual(progressPayload)
+  expect(loaded.updated_at).toBe(saved.updated_at)
+
+  // Oversized payload > 500 KB -> 413
+  const huge = { blob: 'x'.repeat(501 * 1024) }
+  const hugeRes = await call('/api/me/progress', {
+    token: reg.token,
+    method: 'PUT',
+    body: { payload: huge },
+  })
+  expect(hugeRes.status).toBe(413)
+
+  sql.close()
+})
+
+test('profile update validates https URLs, upserts legacy accounts, and toggles public leaderboard safely', async () => {
+  const { call, sql } = fixture()
+
+  const pubReg = (await (
+    await call('/api/auth/register', {
+      body: { username: 'public_contrib', email: 'pub-secret@example.org', password: 'password123' },
+    })
+  ).json()) as { token: string; user: { id: string } }
+
+  const privReg = (await (
+    await call('/api/auth/register', {
+      body: { username: 'private_contrib', email: 'priv-secret@example.org', password: 'password123' },
+    })
+  ).json()) as { token: string; user: { id: string } }
+
+  // Reject non-https URLs
+  expect(
+    (await call('/api/me/profile', {
+      token: pubReg.token,
+      method: 'PUT',
+      body: { website_url: 'http://example.org' },
+    })).status,
+  ).toBe(400)
+  expect(
+    (await call('/api/me/profile', {
+      token: pubReg.token,
+      method: 'PUT',
+      body: { github_url: 'javascript:alert(1)' },
+    })).status,
+  ).toBe(400)
+  expect(
+    (await call('/api/me/profile', {
+      token: pubReg.token,
+      method: 'PUT',
+      body: { linkedin_url: 'ftp://linkedin.com/in/test' },
+    })).status,
+  ).toBe(400)
+  expect(
+    (await call('/api/me/profile', {
+      token: pubReg.token,
+      method: 'PUT',
+      body: { bio: 'a'.repeat(241) },
+    })).status,
+  ).toBe(400)
+
+  // Accept valid https URLs and opt in to public profile
+  const updRes = await call('/api/me/profile', {
+    token: pubReg.token,
+    method: 'PUT',
+    body: {
+      public_profile: true,
+      website_url: 'https://mario.example.org',
+      github_url: 'https://github.com/mario',
+      linkedin_url: 'https://www.linkedin.com/in/mario',
+      bio: 'Docente di inglese',
+    },
+  })
+  expect(updRes.status).toBe(200)
+  const upd = (await updRes.json()) as {
+    profile: { public_profile: boolean; website_url: string; bio: string }
+  }
+  expect(upd.profile.public_profile).toBe(true)
+  expect(upd.profile.website_url).toBe('https://mario.example.org')
+  expect(upd.profile.bio).toBe('Docente di inglese')
+
+  // Legacy account (no user_profiles row) can upsert cleanly
+  const legacyRes = await call('/api/me/profile', {
+    token: 'editor-tok',
+    method: 'PUT',
+    body: { public_profile: false, bio: 'Legacy editor' },
+  })
+  expect(legacyRes.status).toBe(200)
+
+  // Seed approved proposals and revisions:
+  // public_contrib:
+  //   - prop-1 (approved, NO revision row) -> +1
+  //   - prop-2 (approved, linked active revision rev-2) -> +1 (no double count)
+  //   - prop-3 (approved, linked reverted revision rev-3) -> 0
+  //   - rev-4 (direct active revision, no proposal_id) -> +1
+  //   Total expected = 3
+  sql
+    .prepare("INSERT INTO proposte VALUES ('prop-1', ?, 's1', 'item', '{}', 'approved', '2026-01-01')")
+    .run(pubReg.user.id)
+  sql
+    .prepare("INSERT INTO proposte VALUES ('prop-2', ?, 's2', 'item', '{}', 'approved', '2026-01-02')")
+    .run(pubReg.user.id)
+  sql
+    .prepare("INSERT INTO proposte VALUES ('prop-3', ?, 's3', 'item', '{}', 'approved', '2026-01-03')")
+    .run(pubReg.user.id)
+  sql
+    .prepare("INSERT INTO content_revisions VALUES ('rev-2', 's2', 'item', ?, 'admin-1', 'prop-2', NULL, '{}', '2026-01-02', NULL, NULL, NULL)")
+    .run(pubReg.user.id)
+  sql
+    .prepare("INSERT INTO content_revisions VALUES ('rev-3', 's3', 'item', ?, 'admin-1', 'prop-3', NULL, '{}', '2026-01-03', '2026-01-04', 'admin-1', 'reverted')")
+    .run(pubReg.user.id)
+  sql
+    .prepare("INSERT INTO content_revisions VALUES ('rev-4', 's4', 'question', ?, 'admin-1', NULL, NULL, '{}', '2026-01-04', NULL, NULL, NULL)")
+    .run(pubReg.user.id)
+
+  // private_contrib has 5 approved proposals but public_profile = 0 -> must NOT appear
+  for (let i = 0; i < 5; i++) {
+    sql
+      .prepare("INSERT INTO proposte VALUES (?, ?, 's1', 'item', '{}', 'approved', '2026-01-01')")
+      .run(`priv-prop-${i}`, privReg.user.id)
+  }
+
+  // PUBLIC leaderboard endpoint (no auth header)
+  const lbRes = await call('/api/leaderboard')
+  expect(lbRes.status).toBe(200)
+  const rawText = await lbRes.text()
+  expect(rawText).not.toContain('email')
+  expect(rawText).not.toContain('password_hash')
+  expect(rawText).not.toContain('pub-secret@example.org')
+  expect(rawText).not.toContain('priv-secret@example.org')
+  const lb = JSON.parse(rawText) as {
+    leaderboard: Array<{
+      username: string
+      ruolo: string
+      contributions: number
+      website_url: string | null
+      github_url: string | null
+      linkedin_url: string | null
+      bio: string | null
+    }>
+  }
+  expect(lb.leaderboard).toEqual([
+    {
+      username: 'public_contrib',
+      ruolo: 'student',
+      contributions: 3,
+      website_url: 'https://mario.example.org',
+      github_url: 'https://github.com/mario',
+      linkedin_url: 'https://www.linkedin.com/in/mario',
+      bio: 'Docente di inglese',
+      reputation: {
+        level: 1,
+        badge: 'Apprendista',
+        ring: 'slate',
+        icon: 'seed',
+        credibility: 1,
+        xp: 0,
+        votes_aligned: 0,
+        votes_misaligned: 0,
+        teacher_agreements: 0,
+        next_level_xp: 100,
+      },
+    },
+  ])
+
+  sql.close()
+})
+
+test('admin user list, search, and role promotion enforce RBAC', async () => {
+  const { call, sql } = fixture()
+
+  const studentReg = (await (
+    await call('/api/auth/register', {
+      body: { username: 'prof_giulia', email: 'giulia@school.it', password: 'password123' },
+    })
+  ).json()) as { token: string; user: { id: string } }
+
+  // Unauthenticated -> 401
+  expect((await call('/api/admin/users')).status).toBe(401)
+  expect((await call(`/api/admin/users/${studentReg.user.id}/role`, { body: { ruolo: 'teacher' } })).status).toBe(401)
+
+  // Non-admin (student & editor) -> 403
+  expect((await call('/api/admin/users', { token: studentReg.token })).status).toBe(403)
+  expect((await call('/api/admin/users', { token: 'editor-tok' })).status).toBe(403)
+  expect(
+    (await call(`/api/admin/users/${studentReg.user.id}/role`, {
+      token: studentReg.token,
+      body: { ruolo: 'admin' },
+    })).status,
+  ).toBe(403)
+  expect(
+    (await call(`/api/admin/users/${studentReg.user.id}/role`, {
+      token: 'editor-tok',
+      body: { ruolo: 'teacher' },
+    })).status,
+  ).toBe(403)
+
+  // Admin searches by substring
+  const searchRes = await call('/api/admin/users?q=giulia', { token: 'admin-tok' })
+  expect(searchRes.status).toBe(200)
+  const searchData = (await searchRes.json()) as {
+    users: Array<{ id: string; username: string | null; email: string; ruolo: string }>
+  }
+  expect(searchData.users).toHaveLength(1)
+  expect(searchData.users[0]).toMatchObject({
+    id: studentReg.user.id,
+    username: 'prof_giulia',
+    email: 'giulia@school.it',
+    ruolo: 'student',
+  })
+
+  // Invalid role -> 400
+  expect(
+    (await call(`/api/admin/users/${studentReg.user.id}/role`, {
+      token: 'admin-tok',
+      body: { ruolo: 'superadmin' },
+    })).status,
+  ).toBe(400)
+
+  // Missing user -> 404
+  expect(
+    (await call('/api/admin/users/does-not-exist/role', {
+      token: 'admin-tok',
+      body: { ruolo: 'moderator' },
+    })).status,
+  ).toBe(404)
+
+  // Promote student -> teacher -> moderator
+  const teacherRes = await call(`/api/admin/users/${studentReg.user.id}/role`, {
+    token: 'admin-tok',
+    body: { ruolo: 'teacher' },
+  })
+  expect(teacherRes.status).toBe(200)
+  expect(await teacherRes.json()).toEqual({ id: studentReg.user.id, ruolo: 'teacher' })
+
+  const modRes = await call(`/api/admin/users/${studentReg.user.id}/role`, {
+    token: 'admin-tok',
+    body: { ruolo: 'moderator' },
+  })
+  expect(modRes.status).toBe(200)
+  expect(await modRes.json()).toEqual({ id: studentReg.user.id, ruolo: 'moderator' })
+
+  const meAfter = (await (await call('/api/me', { token: studentReg.token })).json()) as {
+    user: { ruolo: string }
+  }
+  expect(meAfter.user.ruolo).toBe('moderator')
+
+  // Admin HTML includes Utenti & Ruoli tab without innerHTML
+  const html = await (await call('/admin')).text()
+  expect(html).toContain('Utenti &amp; Ruoli')
+  expect(html).not.toContain('innerHTML')
+
+  sql.close()
+})
+
+test('email-free registration issues a one-time recovery code that rotates on account recovery', async () => {
+  const { call, sql } = fixture()
+
+  const regRes = await call('/api/auth/register', {
+    body: { username: 'privacy_user', password: 'initial-password-1' },
+  })
+  expect(regRes.status).toBe(201)
+  const regBody = (await regRes.json()) as {
+    token: string
+    recovery_code: string
+    user: { id: string; username: string; ruolo: string }
+  }
+  expect(regBody.recovery_code).toMatch(/^PG-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/)
+  expect(regBody.user.username).toBe('privacy_user')
+  expect(regBody.user.ruolo).toBe('student')
+
+  // Wrong recovery code rejected
+  expect(
+    (
+      await call('/api/auth/recover', {
+        body: {
+          username: 'privacy_user',
+          recovery_code: 'PG-AAAA-BBBB-CCCC-DDDD',
+          new_password: 'new-password-2',
+        },
+      })
+    ).status,
+  ).toBe(401)
+
+  // Valid recovery code resets password, invalidates old code & old session, and returns a new recovery code
+  const recRes = await call('/api/auth/recover', {
+    body: {
+      username: 'privacy_user',
+      recovery_code: regBody.recovery_code,
+      new_password: 'new-password-2',
+    },
+  })
+  expect(recRes.status).toBe(200)
+  const recBody = (await recRes.json()) as { token: string; recovery_code: string }
+  expect(recBody.recovery_code).toMatch(/^PG-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/)
+  expect(recBody.recovery_code).not.toBe(regBody.recovery_code)
+
+  // Old session and old recovery code are invalidated
+  expect((await call('/api/me', { token: regBody.token })).status).toBe(401)
+  expect(
+    (
+      await call('/api/auth/recover', {
+        body: {
+          username: 'privacy_user',
+          recovery_code: regBody.recovery_code,
+          new_password: 'another-password-3',
+        },
+      })
+    ).status,
+  ).toBe(401)
+
+  // Login with new password succeeds
+  const loginRes = await call('/api/auth/login', {
+    body: { username: 'privacy_user', password: 'new-password-2' },
+  })
+  expect(loginRes.status).toBe(200)
+
+  sql.close()
+})

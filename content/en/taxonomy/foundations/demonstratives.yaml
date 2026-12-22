@@ -1,0 +1,15 @@
+slug: demonstratives
+category: foundations
+level: A1
+prerequisites:
+- regular-plurals
+concepts:
+- demonstratives
+common_errors:
+- wrong: Look at this shoes here.
+  right: Look at these shoes here.
+  why: demonstratives
+- wrong: Look at those boat over there.
+  right: Look at that boat over there.
+  why: demonstratives
+status: draft

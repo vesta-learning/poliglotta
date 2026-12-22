@@ -1,0 +1,229 @@
+item: possessive-adjectives
+next_id: 25
+questions:
+- id: possessive-adjectives-0001
+  difficulty: 1
+  tests: possessive-adjectives
+  status: draft
+  type: mcq
+  prompt: This bag belongs to my mother. It is ___ bag.
+  options:
+  - his
+  - her
+  answer: 1
+- id: possessive-adjectives-0002
+  difficulty: 1
+  tests: possessive-adjectives
+  status: draft
+  type: mcq
+  prompt: My sister owns this bike. It is ___ bike.
+  options:
+  - her
+  - his
+  answer: 0
+- id: possessive-adjectives-0003
+  difficulty: 2
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  prompt: The car belongs to my aunt. It is ___ car. (his / her)
+  accept:
+  - her
+- id: possessive-adjectives-0004
+  difficulty: 1
+  tests: possessive-adjectives
+  status: draft
+  type: mcq
+  prompt: The coat is hers. It is ___ coat.
+  options:
+  - her
+  - his
+  answer: 0
+- id: possessive-adjectives-0005
+  difficulty: 1
+  tests: possessive-adjectives
+  status: draft
+  type: mcq
+  prompt: My grandmother owns this house. It is ___ house.
+  options:
+  - his
+  - her
+  answer: 1
+- id: possessive-adjectives-0006
+  difficulty: 2
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  prompt: The ticket is hers. It is ___ ticket. (her / his)
+  accept:
+  - her
+- id: possessive-adjectives-0007
+  difficulty: 1
+  tests: possessive-adjectives
+  status: draft
+  type: mcq
+  prompt: The boys open ___ books.
+  options:
+  - their
+  - they
+  answer: 0
+- id: possessive-adjectives-0008
+  difficulty: 1
+  tests: possessive-adjectives
+  status: draft
+  type: mcq
+  prompt: My parents love ___ garden.
+  options:
+  - they
+  - their
+  answer: 1
+- id: possessive-adjectives-0009
+  difficulty: 2
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  prompt: The cats eat ___ food. (their / they)
+  accept:
+  - their
+- id: possessive-adjectives-0010
+  difficulty: 1
+  tests: possessive-adjectives
+  status: draft
+  type: mcq
+  prompt: They wash ___ hands.
+  options:
+  - they
+  - their
+  answer: 1
+- id: possessive-adjectives-0011
+  difficulty: 1
+  tests: possessive-adjectives
+  status: draft
+  type: mcq
+  prompt: The children pack ___ bags.
+  options:
+  - their
+  - they
+  answer: 0
+- id: possessive-adjectives-0012
+  difficulty: 2
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  prompt: My friends ride ___ bikes. (they / their)
+  accept:
+  - their
+- id: possessive-adjectives-0013
+  difficulty: 2
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: shoes / My / are clean → ___
+  accept:
+  - My shoes are clean.
+  - My shoes are clean
+- id: possessive-adjectives-0014
+  difficulty: 2
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: brother / Her / is here → ___
+  accept:
+  - Her brother is here.
+  - Her brother is here
+- id: possessive-adjectives-0015
+  difficulty: 2
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: is white / Our / cat → ___
+  accept:
+  - Our cat is white.
+  - Our cat is white
+- id: possessive-adjectives-0016
+  difficulty: 2
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: house / is big / Their → ___
+  accept:
+  - Their house is big.
+  - Their house is big
+- id: possessive-adjectives-0017
+  difficulty: 2
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: coat / is wet / Your → ___
+  accept:
+  - Your coat is wet.
+  - Your coat is wet
+- id: possessive-adjectives-0018
+  difficulty: 2
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: order
+  prompt: is new / bike / His → ___
+  accept:
+  - His bike is new.
+  - His bike is new
+- id: possessive-adjectives-0019
+  difficulty: 3
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: I → ___ friend
+  accept:
+  - my
+- id: possessive-adjectives-0020
+  difficulty: 3
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: We → ___ kitchen
+  accept:
+  - our
+- id: possessive-adjectives-0021
+  difficulty: 3
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: You → ___ address
+  accept:
+  - your
+- id: possessive-adjectives-0022
+  difficulty: 3
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: She → ___ desk
+  accept:
+  - her
+- id: possessive-adjectives-0023
+  difficulty: 3
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: It → ___ tail
+  accept:
+  - its
+- id: possessive-adjectives-0024
+  difficulty: 3
+  tests: possessive-adjectives
+  status: draft
+  type: gap
+  task: transform
+  prompt: They → ___ homework
+  accept:
+  - their

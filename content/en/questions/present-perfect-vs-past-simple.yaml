@@ -1,0 +1,51 @@
+item: present-perfect-vs-past-simple
+next_id: 6
+questions:
+  - id: ppvps-0001
+    type: mcq
+    difficulty: 2
+    tests: life-experience
+    prompt: "I ___ that film three times."
+    options: [saw, have seen, was seeing, had seen]
+    answer: 1
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0002
+    type: mcq
+    difficulty: 2
+    tests: unfinished-time
+    prompt: "I ___ him yesterday."
+    options: [have seen, saw, have been seeing, see]
+    answer: 1
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0003
+    type: mcq
+    difficulty: 4
+    tests: unfinished-time
+    prompt: "I ___ him since yesterday."
+    options: [saw, have known, knew, was knowing]
+    answer: 1
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0004
+    type: gap
+    difficulty: 3
+    tests: result-in-present
+    prompt: "Look! Someone ___ (break) the window."
+    accept: [has broken]
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0005
+    type: error-id
+    difficulty: 3
+    tests: participle-form
+    prompt: "I have saw that film twice"
+    wrong_token: 2
+    accept: [seen]
+    status: reviewed
+    reviewed_by: [ribben]

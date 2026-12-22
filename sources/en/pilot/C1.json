@@ -1,0 +1,227 @@
+{
+  "negative-inversion": {
+    "status": "draft",
+    "rule": "Un avverbiale negativo o restrittivo in apertura può richiedere inversione fra soggetto e ausiliare. Se manca un ausiliare usa do.",
+    "prompt": "Never before ___ such a rapid recovery.",
+    "answer": "had we seen",
+    "alternative": "we had seen",
+    "task": "Riscrivi “We have rarely faced such opposition” iniziando con Rarely.",
+    "model": "Rarely have we faced such opposition."
+  },
+  "conditional-inversion": {
+    "status": "draft",
+    "rule": "In un periodo ipotetico formale puoi eliminare if portando had davanti al soggetto e mantenendo il participio.",
+    "prompt": "___ the cost, we would have waited.",
+    "answer": "Had we known",
+    "alternative": "Had we knew",
+    "task": "Riformula “If she had replied, we would have waited” senza if.",
+    "model": "Had she replied, we would have waited."
+  },
+  "it-cleft": {
+    "status": "draft",
+    "rule": "It was X who o that permette di correggere un singolo elemento mantenendo il resto come informazione condivisa.",
+    "prompt": "Correggi chi ha chiamato → ___.",
+    "answer": "It was Mira who called",
+    "alternative": "It was yesterday that Mira called",
+    "task": "Correggi l’idea che sia stato Max a trovare la chiave. È stata Ada.",
+    "model": "It was Ada who found the key, not Max."
+  },
+  "wh-cleft": {
+    "status": "draft",
+    "rule": "Una proposizione con what introduce il presupposto e be collega il nuovo fuoco informativo.",
+    "prompt": "What the team needs ___ a clear deadline.",
+    "answer": "is",
+    "alternative": "does",
+    "task": "Metti in rilievo un bisogno di tempo, non di soldi, iniziando con What.",
+    "model": "What we need is time, not money."
+  },
+  "emphatic-do": {
+    "status": "draft",
+    "rule": "Per smentire una negazione puoi accentare do, does o did e lasciare il verbo lessicale alla forma base.",
+    "prompt": "Contrary to the report, she did ___ the hearing.",
+    "answer": "attend",
+    "alternative": "attended",
+    "task": "Smentisci enfaticamente “You never apologised” con un ausiliare.",
+    "model": "I did apologise."
+  },
+  "perfect-participle": {
+    "status": "draft",
+    "rule": "Having più participio segnala un’azione compiuta prima di quella principale. Controlla che il soggetto sia condiviso.",
+    "prompt": "Having ___ the file, the judge asked for clarification.",
+    "answer": "read",
+    "alternative": "reading",
+    "task": "Usa un participio composto per dire che, concluso il colloquio, sei andato a pranzo.",
+    "model": "Having finished the interview, I went for lunch."
+  },
+  "absolute-clause": {
+    "status": "draft",
+    "rule": "Una costruzione assoluta può avere un soggetto proprio, distinto da quello della principale. Il participio non ha tempo autonomo.",
+    "prompt": "___, we will sail at dawn.",
+    "answer": "Weather permitting",
+    "alternative": "Weather permits",
+    "task": "Subordina la partenza alla disponibilità di fondi usando una costruzione assoluta.",
+    "model": "Funds permitting, we will leave in June."
+  },
+  "nominalisation": {
+    "status": "draft",
+    "rule": "Trasforma un processo in nome per usarlo come tema. Mantieni la direzione del cambiamento e ciò che è cambiato.",
+    "prompt": "Demand declined sharply. → A sharp ___ followed.",
+    "answer": "decline in demand",
+    "alternative": "demand for decline",
+    "task": "Trasforma “Exports rose sharply” in un gruppo nominale e fanne il soggetto.",
+    "model": "The sharp rise in exports surprised analysts."
+  },
+  "complex-np": {
+    "status": "draft",
+    "rule": "Identifica la testa del sintagma nominale e distingui il complemento che ne specifica il contenuto.",
+    "prompt": "The proposal ___ the trial met resistance.",
+    "answer": "to extend",
+    "alternative": "of extend",
+    "task": "Costruisci un sintagma che identifichi una proposta di estensione presentata dal direttore.",
+    "model": "The director's proposal to extend the contract."
+  },
+  "extraposition": {
+    "status": "draft",
+    "rule": "Con it anticipatore puoi rimandare alla fine una proposizione lunga. Non serve un secondo soggetto nominale.",
+    "prompt": "___ remains unclear whether the witnesses agree.",
+    "answer": "It",
+    "alternative": "There",
+    "task": "Rendi più scorrevole “Whether the plan will work is uncertain” usando it.",
+    "model": "It is uncertain whether the plan will work."
+  },
+  "past-reporting": {
+    "status": "draft",
+    "rule": "Se il fatto riferito precede il momento del resoconto, nel passivo personale usa to have più participio.",
+    "prompt": "She is believed ___ last Tuesday.",
+    "answer": "to have left",
+    "alternative": "to leave",
+    "task": "Riporta una presunta fuga avvenuta prima del momento del resoconto.",
+    "model": "The suspect is thought to have fled overnight."
+  },
+  "hedging": {
+    "status": "draft",
+    "rule": "Per presentare un indizio senza trasformarlo in una prova scegli un verbo che lasci aperte altre spiegazioni.",
+    "prompt": "Evidenza preliminare → The pattern ___ this account.",
+    "answer": "appears to support",
+    "alternative": "conclusively establishes",
+    "task": "Attenua “The intervention improves attendance” indicando la natura preliminare dei dati.",
+    "model": "Early results suggest that the intervention may improve attendance."
+  },
+  "mandative": {
+    "status": "draft",
+    "rule": "Dopo una richiesta formale il congiuntivo inglese può usare la forma base anche alla terza persona. Esiste anche la variante con should.",
+    "prompt": "Congiuntivo mandativo → They requested that he ___ present.",
+    "answer": "be",
+    "alternative": "is being",
+    "task": "Formula una richiesta formale affinché ogni partecipante sia presente. Usa il congiuntivo.",
+    "model": "We request that every participant be present."
+  },
+  "unreal-time": {
+    "status": "draft",
+    "rule": "It's time più soggetto e passato può suggerire che un’azione dovrebbe avvenire adesso.",
+    "prompt": "It's high time we ___ responsibility.",
+    "answer": "took",
+    "alternative": "have taken",
+    "task": "Esprimi impazienza perché il comitato non ha ancora deciso, iniziando con It's high time.",
+    "model": "It's high time the committee made a decision."
+  },
+  "modal-nuance": {
+    "status": "draft",
+    "rule": "Needn't have done implica che l’azione sia stata compiuta inutilmente. Didn't need to da solo lascia aperto se sia avvenuta.",
+    "prompt": "Quale forma implica l’acquisto? We ___ tickets.",
+    "answer": "needn't have bought",
+    "alternative": "didn't need to buy",
+    "task": "Hai pagato un biglietto anche se l’ingresso era gratuito. Usa needn't.",
+    "model": "I needn't have bought a ticket. Admission was free."
+  },
+  "ellipsis": {
+    "status": "draft",
+    "rule": "Puoi omettere il predicato già recuperabile dopo un ausiliare. Conserva persona e tempo richiesti dal nuovo soggetto.",
+    "prompt": "She hasn't replied, but her colleagues ___.",
+    "answer": "have",
+    "alternative": "has",
+    "task": "Evita di ripetere “read the article” nel secondo membro di un contrasto.",
+    "model": "I haven't read the article, but my colleagues have."
+  },
+  "substitution": {
+    "status": "draft",
+    "rule": "Dopo hope, not sostituisce un’intera proposizione negativa. Evita la combinazione negativa con so in questa costruzione.",
+    "prompt": "Will the strike continue? I hope ___.",
+    "answer": "not",
+    "alternative": "no",
+    "task": "Rispondi brevemente a “Will the meeting run late?” dicendo che speri di no.",
+    "model": "I hope not."
+  },
+  "fronting": {
+    "status": "draft",
+    "rule": "Portare l’oggetto in apertura crea un contrasto con un altro elemento. L’oggetto anticipato mantiene il suo ruolo.",
+    "prompt": "Quale frase anticipa l’oggetto? ___.",
+    "answer": "That detail I remember",
+    "alternative": "I remember that detail",
+    "task": "Metti in apertura l’unico dettaglio che ricordi con certezza.",
+    "model": "That detail I remember clearly."
+  },
+  "bound-relatives": {
+    "status": "draft",
+    "rule": "Dopo una quantità e of usa whom con antecedente umano e which con un insieme di cose.",
+    "prompt": "We spoke to six nurses, three of ___ worked nights.",
+    "answer": "whom",
+    "alternative": "which",
+    "task": "Combina dieci relatori e tre assenze in una frase con of whom.",
+    "model": "We invited ten speakers, three of whom were unable to attend."
+  },
+  "concessive-fronting": {
+    "status": "draft",
+    "rule": "Una concessiva formale può iniziare con un aggettivo seguito da as, soggetto e verbo. La qualità non impedisce l’esito.",
+    "prompt": "___, we finished the task.",
+    "answer": "Difficult as it was",
+    "alternative": "Difficult as was it",
+    "task": "Anticipa tired in una concessiva che introduce il fatto che hai continuato.",
+    "model": "Tired as I was, I kept going."
+  },
+  "agreement-complex": {
+    "status": "draft",
+    "rule": "Cerca la testa del soggetto prima di scegliere il numero del verbo. Un plurale in un complemento vicino può trarre in inganno.",
+    "prompt": "The extent of the losses ___ unclear.",
+    "answer": "remains",
+    "alternative": "remain",
+    "task": "Completa con il verbo giusto spiegando che il costo dei materiali è salito.",
+    "model": "The cost of the materials has risen."
+  },
+  "dependent-prepositions": {
+    "status": "draft",
+    "rule": "Controlla se la preposizione cambia passando dal verbo al nome. Depend on corrisponde a dependence on.",
+    "prompt": "Their dependence ___ imports has grown.",
+    "answer": "on",
+    "alternative": "at",
+    "task": "Passa da rely a reliance in una frase sull’energia solare.",
+    "model": "We rely on solar energy. Our reliance on solar energy has increased."
+  },
+  "linker-register": {
+    "status": "draft",
+    "rule": "Una concessione può essere espressa in registri diversi. Scegli un connettivo compatibile con il genere del testo.",
+    "prompt": "In una relazione formale → The sample was small. ___ the trend merits attention.",
+    "answer": "Nevertheless,",
+    "alternative": "But hey,",
+    "task": "Riformula “Even so, it worked” per una relazione tecnica citando i limiti.",
+    "model": "Despite these limitations, the system performed as intended."
+  },
+  "advanced-modals": {
+    "status": "draft",
+    "rule": "Will accentato con keep può segnalare irritazione verso un’abitudine persistente, anche senza riferimento futuro.",
+    "prompt": "He WILL keep tapping his pen! Il parlante esprime ___.",
+    "answer": "insofferenza",
+    "alternative": "una promessa di aiutare",
+    "task": "Esprimi irritazione per chi insiste nel lasciare aperta la porta. Usa will enfatico.",
+    "model": "He WILL keep leaving the door open."
+  },
+  "advanced-comparison": {
+    "status": "draft",
+    "rule": "Usa as many con plurali numerabili e as much con quantità non numerabili. Il moltiplicatore precede il primo as.",
+    "prompt": "We processed twice as ___ requests as last year.",
+    "answer": "many",
+    "alternative": "much",
+    "task": "Confronta due laboratori: il secondo usa metà dell’acqua e produce il doppio dei campioni.",
+    "model": "The second lab uses half as much water and produces twice as many samples as the first."
+  }
+}

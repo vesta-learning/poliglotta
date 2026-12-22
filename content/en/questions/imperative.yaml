@@ -1,0 +1,225 @@
+item: imperative
+next_id: 25
+questions:
+- id: imperative-0001
+  difficulty: 1
+  tests: imperative
+  status: draft
+  type: mcq
+  prompt: ___ left here.
+  options:
+  - Turns
+  - Turn
+  answer: 1
+- id: imperative-0002
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: error-id
+  prompt: Turns right at the shop.
+  wrong_token: 0
+  accept:
+  - Turn
+- id: imperative-0003
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: gap
+  prompt: ___ the page, please. (turn)
+  accept:
+  - Turn
+- id: imperative-0004
+  difficulty: 1
+  tests: imperative
+  status: draft
+  type: mcq
+  prompt: ___ off the light.
+  options:
+  - Turn
+  - Turns
+  answer: 0
+- id: imperative-0005
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: error-id
+  prompt: Turns on the radio.
+  wrong_token: 0
+  accept:
+  - Turn
+- id: imperative-0006
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: gap
+  prompt: ___ around slowly. (turn)
+  accept:
+  - Turn
+- id: imperative-0007
+  difficulty: 1
+  tests: imperative
+  status: draft
+  type: mcq
+  prompt: ___ touch the glass.
+  options:
+  - Don't
+  - Doesn't
+  answer: 0
+- id: imperative-0008
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: error-id
+  prompt: Doesn't run inside.
+  wrong_token: 0
+  accept:
+  - Don't
+- id: imperative-0009
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: gap
+  prompt: ___ open the box. (do · −)
+  accept:
+  - Don't
+- id: imperative-0010
+  difficulty: 1
+  tests: imperative
+  status: draft
+  type: mcq
+  prompt: ___ forget your bag.
+  options:
+  - Doesn't
+  - Don't
+  answer: 1
+- id: imperative-0011
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: error-id
+  prompt: Doesn't sit there.
+  wrong_token: 0
+  accept:
+  - Don't
+- id: imperative-0012
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: gap
+  prompt: ___ eat in class. (do · −)
+  accept:
+  - Don't
+- id: imperative-0013
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: gap
+  task: order
+  prompt: Close / please / the door → ___
+  accept:
+  - Close the door please.
+  - Close the door please
+- id: imperative-0014
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: gap
+  task: order
+  prompt: the stove / touch / Don't → ___
+  accept:
+  - Don't touch the stove.
+  - Don't touch the stove
+- id: imperative-0015
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: gap
+  task: order
+  prompt: your books / please / Open → ___
+  accept:
+  - Open your books please.
+  - Open your books please
+- id: imperative-0016
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: gap
+  task: order
+  prompt: the road / cross / Don't → ___
+  accept:
+  - Don't cross the road.
+  - Don't cross the road
+- id: imperative-0017
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: gap
+  task: order
+  prompt: here / Put / the cup → ___
+  accept:
+  - Put the cup here.
+  - Put the cup here
+- id: imperative-0018
+  difficulty: 2
+  tests: imperative
+  status: draft
+  type: gap
+  task: order
+  prompt: your bag / Take / please → ___
+  accept:
+  - Take your bag please.
+  - Take your bag please
+- id: imperative-0019
+  difficulty: 3
+  tests: imperative
+  status: draft
+  type: gap
+  task: transform
+  prompt: Come in. → ___ in. (−)
+  accept:
+  - Do not come
+- id: imperative-0020
+  difficulty: 3
+  tests: imperative
+  status: draft
+  type: gap
+  task: transform
+  prompt: Sit down. → ___ down. (−)
+  accept:
+  - Do not sit
+- id: imperative-0021
+  difficulty: 3
+  tests: imperative
+  status: draft
+  type: gap
+  task: transform
+  prompt: Don't turn left. → ___ left. (+)
+  accept:
+  - Turn
+- id: imperative-0022
+  difficulty: 3
+  tests: imperative
+  status: draft
+  type: gap
+  task: transform
+  prompt: Don't open it. → ___ it. (+)
+  accept:
+  - Open
+- id: imperative-0023
+  difficulty: 3
+  tests: imperative
+  status: draft
+  type: gap
+  task: transform
+  prompt: Wait here. → ___ here. (−)
+  accept:
+  - Do not wait
+- id: imperative-0024
+  difficulty: 3
+  tests: imperative
+  status: draft
+  type: gap
+  task: transform
+  prompt: Don't look up. → ___ up. (+)
+  accept:
+  - Look

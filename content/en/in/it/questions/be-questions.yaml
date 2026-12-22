@@ -1,0 +1,114 @@
+item: be-questions
+questions:
+- id: be-questions-0001
+  explanation: Is your dad at home? Dopo lo spazio trovi una terza persona singolare.
+  status: draft
+  distractors:
+    '0': Dopo lo spazio trovi una terza persona singolare.
+- id: be-questions-0002
+  explanation: Is the library open? Dopo lo spazio trovi una terza persona singolare.
+  status: draft
+- id: be-questions-0003
+  explanation: Is she your friend? Dopo lo spazio trovi una terza persona singolare.
+  status: draft
+- id: be-questions-0004
+  explanation: Is this your seat? Dopo lo spazio trovi una terza persona singolare.
+  status: draft
+  distractors:
+    '1': Dopo lo spazio trovi una terza persona singolare.
+- id: be-questions-0005
+  explanation: Are we late? Il soggetto dopo il verbo è plurale.
+  status: draft
+  distractors:
+    '1': Il soggetto dopo il verbo è plurale.
+- id: be-questions-0006
+  explanation: Are the children asleep? Il soggetto dopo il verbo è plurale.
+  status: draft
+- id: be-questions-0007
+  explanation: Are they in London? Il soggetto dopo il verbo è plurale.
+  status: draft
+- id: be-questions-0008
+  explanation: Are your bags heavy? Il soggetto dopo il verbo è plurale.
+  status: draft
+  distractors:
+    '0': Il soggetto dopo il verbo è plurale.
+- id: be-questions-0009
+  explanation: Am I right? Anche invertendo l’ordine, I richiede am.
+  status: draft
+  distractors:
+    '0': Anche invertendo l’ordine, I richiede am.
+- id: be-questions-0010
+  explanation: Am I on time? Anche invertendo l’ordine, I richiede am.
+  status: draft
+- id: be-questions-0011
+  explanation: Am I next? Anche invertendo l’ordine, I richiede am.
+  status: draft
+- id: be-questions-0012
+  explanation: Am I in the photo? Anche invertendo l’ordine, I richiede am.
+  status: draft
+  distractors:
+    '1': Anche invertendo l’ordine, I richiede am.
+- id: be-questions-0013
+  explanation: Are you hungry? Chiedi uno stato con be. Porta are davanti a you.
+  status: draft
+  distractors:
+    '1': Chiedi uno stato con be. Porta are davanti a you.
+- id: be-questions-0014
+  explanation: Are you a student? Chiedi uno stato con be. Porta are davanti a you.
+  status: draft
+- id: be-questions-0015
+  explanation: Are you ready now? Chiedi uno stato con be. Porta are davanti a you.
+  status: draft
+- id: be-questions-0016
+  explanation: Are you at the park? Chiedi uno stato con be. Porta are davanti a you.
+  status: draft
+  distractors:
+    '0': Chiedi uno stato con be. Porta are davanti a you.
+- id: be-questions-0017
+  explanation: Is the dog in bed? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto della
+    frase conserva il suo ordine. Con be non aggiungere do.
+  status: draft
+- id: be-questions-0018
+  explanation: Are the shops closed? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto della
+    frase conserva il suo ordine. Con be non aggiungere do.
+  status: draft
+- id: be-questions-0019
+  explanation: Am I first? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto della frase
+    conserva il suo ordine. Con be non aggiungere do.
+  status: draft
+- id: be-questions-0020
+  explanation: Is your sister a pilot? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto
+    della frase conserva il suo ordine. Con be non aggiungere do.
+  status: draft
+- id: be-questions-0021
+  explanation: Are you at the airport? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto
+    della frase conserva il suo ordine. Con be non aggiungere do.
+  status: draft
+- id: be-questions-0022
+  explanation: Are we on the right train? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto
+    della frase conserva il suo ordine. Con be non aggiungere do.
+  status: draft
+- id: be-questions-0023
+  explanation: Is she busy? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto della frase
+    conserva il suo ordine. Con be non aggiungere do.
+  status: draft
+- id: be-questions-0024
+  explanation: Am I early? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto della frase
+    conserva il suo ordine. Con be non aggiungere do.
+  status: draft
+- id: be-questions-0025
+  explanation: Are the bags ready? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto della
+    frase conserva il suo ordine. Con be non aggiungere do.
+  status: draft
+- id: be-questions-0026
+  explanation: Is the milk warm? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto della
+    frase conserva il suo ordine. Con be non aggiungere do.
+  status: draft
+- id: be-questions-0027
+  explanation: Are you free? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto della frase
+    conserva il suo ordine. Con be non aggiungere do.
+  status: draft
+- id: be-questions-0028
+  explanation: Are they safe? — Per una domanda sì/no porta am, is o are davanti al soggetto. Il resto della frase
+    conserva il suo ordine. Con be non aggiungere do.
+  status: draft

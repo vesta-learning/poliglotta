@@ -1,0 +1,94 @@
+item: irregular-plurals
+questions:
+- id: irregular-plurals-0001
+  explanation: We have two children. Il plurale di child è children. Non aggiungere -s.
+  status: draft
+  distractors:
+    '0': Il plurale di child è children. Non aggiungere -s.
+- id: irregular-plurals-0002
+  explanation: Three children are playing. Il plurale di child è children. Non aggiungere -s.
+  status: draft
+- id: irregular-plurals-0003
+  explanation: The children are happy. Il plurale di child è children. Non aggiungere -s.
+  status: draft
+- id: irregular-plurals-0004
+  explanation: Five children live here. Il plurale di child è children. Non aggiungere -s.
+  status: draft
+  distractors:
+    '1': Il plurale di child è children. Non aggiungere -s.
+- id: irregular-plurals-0005
+  explanation: I teach six children. Il plurale di child è children. Non aggiungere -s.
+  status: draft
+- id: irregular-plurals-0006
+  explanation: Both children like music. Il plurale di child è children. Non aggiungere -s.
+  status: draft
+- id: irregular-plurals-0007
+  explanation: My feet are cold. Per il plurale di foot la vocale cambia in ee.
+  status: draft
+  distractors:
+    '1': Per il plurale di foot la vocale cambia in ee.
+- id: irregular-plurals-0008
+  explanation: Both feet hurt. Per il plurale di foot la vocale cambia in ee.
+  status: draft
+- id: irregular-plurals-0009
+  explanation: Stand on two feet. Per il plurale di foot la vocale cambia in ee.
+  status: draft
+- id: irregular-plurals-0010
+  explanation: Keep your feet dry. Per il plurale di foot la vocale cambia in ee.
+  status: draft
+  distractors:
+    '0': Per il plurale di foot la vocale cambia in ee.
+- id: irregular-plurals-0011
+  explanation: Her feet are small. Per il plurale di foot la vocale cambia in ee.
+  status: draft
+- id: irregular-plurals-0012
+  explanation: His feet are wet. Per il plurale di foot la vocale cambia in ee.
+  status: draft
+- id: irregular-plurals-0013
+  explanation: My teeth are white. — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme le
+    coppie child/children, person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft
+- id: irregular-plurals-0014
+  explanation: The children are outside. — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme
+    le coppie child/children, person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft
+- id: irregular-plurals-0015
+  explanation: Two men are waiting. — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme
+    le coppie child/children, person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft
+- id: irregular-plurals-0016
+  explanation: Three women are here. — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme
+    le coppie child/children, person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft
+- id: irregular-plurals-0017
+  explanation: My feet are sore. — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme le
+    coppie child/children, person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft
+- id: irregular-plurals-0018
+  explanation: Five people are ready. — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme
+    le coppie child/children, person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft
+- id: irregular-plurals-0019
+  explanation: two women — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme le coppie child/children,
+    person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft
+- id: irregular-plurals-0020
+  explanation: three people — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme le coppie
+    child/children, person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft
+- id: irregular-plurals-0021
+  explanation: many teeth — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme le coppie
+    child/children, person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft
+- id: irregular-plurals-0022
+  explanation: two men — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme le coppie child/children,
+    person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft
+- id: irregular-plurals-0023
+  explanation: four children — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme le coppie
+    child/children, person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft
+- id: irregular-plurals-0024
+  explanation: two feet — Alcuni plurali cambiano la parola invece di aggiungere -s. Impara insieme le coppie child/children,
+    person/people, man/men, woman/women, foot/feet e tooth/teeth.
+  status: draft

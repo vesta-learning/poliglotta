@@ -1,0 +1,196 @@
+import type { ContentStorage } from '../backend/storage.ts'
+
+export interface RecordRevisionInput {
+  item_slug: string
+  tipo: 'item' | 'question'
+  author_id: string
+  approved_by: string
+  proposal_id?: string | null
+  prev_payload: string | null
+  next_payload: string
+}
+
+export interface ContentRevisionRow {
+  id: string
+  item_slug: string
+  tipo: 'item' | 'question'
+  author_id: string
+  approved_by: string
+  proposal_id: string | null
+  prev_payload: string | null
+  next_payload: string
+  created_at: string
+  reverted_at: string | null
+  reverted_by: string | null
+  revert_reason: string | null
+}
+
+async function readOptionalJson(req: Request): Promise<Record<string, unknown>> {
+  try {
+    const text = await req.text()
+    if (!text.trim()) return {}
+    const parsed = JSON.parse(text)
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : {}
+  } catch {
+    return {}
+  }
+}
+
+export async function recordRevision(db: D1Database, input: RecordRevisionInput): Promise<string> {
+  const id = crypto.randomUUID()
+  const createdAt = new Date().toISOString()
+  await db
+    .prepare(
+      `INSERT INTO content_revisions (
+        id, item_slug, tipo, author_id, approved_by, proposal_id, prev_payload, next_payload, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .bind(
+      id,
+      input.item_slug,
+      input.tipo,
+      input.author_id,
+      input.approved_by,
+      input.proposal_id ?? null,
+      input.prev_payload ?? null,
+      input.next_payload,
+      createdAt,
+    )
+    .run()
+  return id
+}
+
+export async function handleListRevisions(req: Request, db: D1Database, utente: any): Promise<Response> {
+  if (utente.ruolo !== 'admin') {
+    return Response.json({ error: 'Accesso negato' }, { status: 403 })
+  }
+
+  const url = new URL(req.url)
+  const author = url.searchParams.get('author')
+  const slug = url.searchParams.get('slug')
+  const active = url.searchParams.get('active')
+
+  const clauses: string[] = []
+  const params: string[] = []
+
+  if (author) {
+    clauses.push('author_id = ?')
+    params.push(author)
+  }
+  if (slug) {
+    clauses.push('item_slug = ?')
+    params.push(slug)
+  }
+  if (active === '1') {
+    clauses.push('reverted_at IS NULL')
+  }
+
+  const where = clauses.length > 0 ? `WHERE ${clauses.join(' AND ')}` : ''
+  const query = `SELECT * FROM content_revisions ${where} ORDER BY created_at DESC, rowid DESC LIMIT 100`
+  const stmt = db.prepare(query)
+  const { results } = await (params.length > 0 ? stmt.bind(...params) : stmt).all<ContentRevisionRow>()
+
+  return Response.json({ revisions: results ?? [] })
+}
+
+export async function handleRollbackRevision(
+  id: string,
+  req: Request,
+  db: D1Database,
+  storage: ContentStorage,
+  utente: any,
+): Promise<Response> {
+  if (utente.ruolo !== 'admin') {
+    return Response.json({ error: 'Accesso negato' }, { status: 403 })
+  }
+
+  const rev = await db
+    .prepare('SELECT * FROM content_revisions WHERE id = ?')
+    .bind(id)
+    .first<ContentRevisionRow>()
+
+  if (!rev) {
+    return Response.json({ error: 'Revisione non trovata' }, { status: 404 })
+  }
+  if (rev.reverted_at !== null) {
+    return Response.json({ error: 'Revisione già annullata' }, { status: 409 })
+  }
+
+  const body = await readOptionalJson(req)
+  const rawReason = typeof body.reason === 'string' ? body.reason.trim() : ''
+  const reason = rawReason || 'Rollback manuale'
+
+  const hasPrev = rev.prev_payload !== null
+  if (hasPrev) {
+    const parsedPrev = JSON.parse(rev.prev_payload!)
+    if (rev.tipo === 'item') {
+      await storage.salvaItem(rev.item_slug, parsedPrev)
+    } else {
+      await storage.salvaPool(rev.item_slug, parsedPrev)
+    }
+  }
+
+  const now = new Date().toISOString()
+  await db
+    .prepare('UPDATE content_revisions SET reverted_at = ?, reverted_by = ?, revert_reason = ? WHERE id = ?')
+    .bind(now, utente.id, reason, id)
+    .run()
+
+  return Response.json({
+    reverted: id,
+    item_slug: rev.item_slug,
+    tipo: rev.tipo,
+    restored: Boolean(rev.prev_payload),
+    ...(hasPrev ? {} : { prev_payload_missing: true }),
+  })
+}
+
+export async function handleRollbackByAuthor(
+  authorId: string,
+  req: Request,
+  db: D1Database,
+  storage: ContentStorage,
+  utente: any,
+): Promise<Response> {
+  if (utente.ruolo !== 'admin') {
+    return Response.json({ error: 'Accesso negato' }, { status: 403 })
+  }
+
+  const body = await readOptionalJson(req)
+  const since = typeof body.since === 'string' && body.since.trim() ? body.since.trim() : null
+  const rawReason = typeof body.reason === 'string' ? body.reason.trim() : ''
+  const reason = rawReason || 'Rollback di massa per autore'
+
+  const query = since
+    ? 'SELECT * FROM content_revisions WHERE author_id = ? AND reverted_at IS NULL AND created_at >= ? ORDER BY created_at DESC, rowid DESC'
+    : 'SELECT * FROM content_revisions WHERE author_id = ? AND reverted_at IS NULL ORDER BY created_at DESC, rowid DESC'
+
+  const stmt = db.prepare(query)
+  const { results } = await (since ? stmt.bind(authorId, since) : stmt.bind(authorId)).all<ContentRevisionRow>()
+  const revisions = results ?? []
+
+  const now = new Date().toISOString()
+  const revertedIds: string[] = []
+
+  for (const rev of revisions) {
+    if (rev.prev_payload !== null) {
+      const parsedPrev = JSON.parse(rev.prev_payload)
+      if (rev.tipo === 'item') {
+        await storage.salvaItem(rev.item_slug, parsedPrev)
+      } else {
+        await storage.salvaPool(rev.item_slug, parsedPrev)
+      }
+    }
+    await db
+      .prepare('UPDATE content_revisions SET reverted_at = ?, reverted_by = ?, revert_reason = ? WHERE id = ?')
+      .bind(now, utente.id, reason, rev.id)
+      .run()
+    revertedIds.push(rev.id)
+  }
+
+  return Response.json({
+    author_id: authorId,
+    reverted_count: revertedIds.length,
+    reverted_ids: revertedIds,
+  })
+}

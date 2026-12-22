@@ -1,0 +1,15 @@
+slug: possessive-s
+category: foundations
+level: A1
+prerequisites:
+- possessive-adjectives
+concepts:
+- possessive-s
+common_errors:
+- wrong: This pen belongs to Sam. It's Sams pen.
+  right: This pen belongs to Sam. It's Sam's pen.
+  why: possessive-s
+- wrong: Two girls share a desk. The girl's desk is blue.
+  right: Two girls share a desk. The girls' desk is blue.
+  why: possessive-s
+status: draft

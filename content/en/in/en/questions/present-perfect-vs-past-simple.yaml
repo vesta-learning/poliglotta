@@ -1,0 +1,38 @@
+item: present-perfect-vs-past-simple
+questions:
+  - id: ppvps-0001
+    explanation: "Life experience with no time given: present perfect."
+    distractors:
+      "0": "Treats accumulated experience as a dated event"
+      "2": "Uses the continuous for a repeated experience"
+      "3": "Past perfect with no reference point in the past"
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0002
+    explanation: '"yesterday" closes the period, so past simple.'
+    distractors:
+      "0": "Present perfect with a finished-time expression"
+      "2": "Continuous for a single meeting"
+      "3": "Present tense for a past event"
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0003
+    explanation: 'Here "yesterday" appears but "since" opens a period running up to now, so present perfect. This is the item that catches anyone who learned "yesterday → past simple" as a reflex.'
+    distractors:
+      "0": 'Stops at "yesterday" without noticing that "since" opens the period'
+      "2": "Past simple with since, which needs a period still open"
+      "3": "Continuous with a stative verb"
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0004
+    explanation: "The result is visible right now: present perfect."
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0005
+    explanation: "After have you need the past participle, not the past simple."
+    status: reviewed
+    reviewed_by: [ribben]

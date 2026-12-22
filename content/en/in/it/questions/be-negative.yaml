@@ -1,0 +1,118 @@
+item: be-negative
+questions:
+- id: be-negative-0001
+  explanation: The café isn't open today. Un soggetto singolare di terza persona richiede is not.
+  status: draft
+  distractors:
+    '0': Un soggetto singolare di terza persona richiede is not.
+- id: be-negative-0002
+  explanation: It isn't cold here. Un soggetto singolare di terza persona richiede is not.
+  status: draft
+- id: be-negative-0003
+  explanation: My bus isn't late. Un soggetto singolare di terza persona richiede is not.
+  status: draft
+- id: be-negative-0004
+  explanation: He isn't at work. Un soggetto singolare di terza persona richiede is not.
+  status: draft
+  distractors:
+    '1': Un soggetto singolare di terza persona richiede is not.
+- id: be-negative-0005
+  explanation: The tickets aren't free. Il plurale richiede are not.
+  status: draft
+  distractors:
+    '1': Il plurale richiede are not.
+- id: be-negative-0006
+  explanation: We aren't ready yet. Il plurale richiede are not.
+  status: draft
+- id: be-negative-0007
+  explanation: They aren't from Italy. Il plurale richiede are not.
+  status: draft
+- id: be-negative-0008
+  explanation: These shoes aren't mine. Il plurale richiede are not.
+  status: draft
+  distractors:
+    '0': Il plurale richiede are not.
+- id: be-negative-0009
+  explanation: I am not tired. Con I nega direttamente am con not.
+  status: draft
+  distractors:
+    '0': Con I nega direttamente am con not.
+- id: be-negative-0010
+  explanation: I am not a doctor. Con I nega direttamente am con not.
+  status: draft
+  distractors:
+    '1': Con I nega direttamente am con not.
+- id: be-negative-0011
+  explanation: I am not at home today. Con I nega direttamente am con not.
+  status: draft
+- id: be-negative-0012
+  explanation: I am not angry. Con I nega direttamente am con not.
+  status: draft
+  distractors:
+    '1': Con I nega direttamente am con not.
+- id: be-negative-0013
+  explanation: You aren't alone. Con you si nega are direttamente, senza do.
+  status: draft
+  distractors:
+    '1': Con you si nega are direttamente, senza do.
+- id: be-negative-0014
+  explanation: You aren't in my class. Con you si nega are direttamente, senza do.
+  status: draft
+  distractors:
+    '0': Con you si nega are direttamente, senza do.
+- id: be-negative-0015
+  explanation: You aren't too late. Con you si nega are direttamente, senza do.
+  status: draft
+- id: be-negative-0016
+  explanation: You aren't on the list. Con you si nega are direttamente, senza do.
+  status: draft
+  distractors:
+    '0': Con you si nega are direttamente, senza do.
+- id: be-negative-0017
+  explanation: She is not tall. — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are not in aren't.
+    Per I am not la contrazione usuale è I'm not.
+  status: draft
+- id: be-negative-0018
+  explanation: My shoes are not dirty. — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are not
+    in aren't. Per I am not la contrazione usuale è I'm not.
+  status: draft
+- id: be-negative-0019
+  explanation: I am not a singer. — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are not in
+    aren't. Per I am not la contrazione usuale è I'm not.
+  status: draft
+- id: be-negative-0020
+  explanation: We are not at work. — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are not in
+    aren't. Per I am not la contrazione usuale è I'm not.
+  status: draft
+- id: be-negative-0021
+  explanation: You are not too young. — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are not
+    in aren't. Per I am not la contrazione usuale è I'm not.
+  status: draft
+- id: be-negative-0022
+  explanation: The café is not nearby. — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are not
+    in aren't. Per I am not la contrazione usuale è I'm not.
+  status: draft
+- id: be-negative-0023
+  explanation: I am not cold. (−) — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are not in
+    aren't. Per I am not la contrazione usuale è I'm not.
+  status: draft
+- id: be-negative-0024
+  explanation: He is not here. (−) — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are not in
+    aren't. Per I am not la contrazione usuale è I'm not.
+  status: draft
+- id: be-negative-0025
+  explanation: You are not wrong. (−) — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are not
+    in aren't. Per I am not la contrazione usuale è I'm not.
+  status: draft
+- id: be-negative-0026
+  explanation: The cats are not hungry. (−) — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are
+    not in aren't. Per I am not la contrazione usuale è I'm not.
+  status: draft
+- id: be-negative-0027
+  explanation: It is not safe. (−) — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are not in
+    aren't. Per I am not la contrazione usuale è I'm not.
+  status: draft
+- id: be-negative-0028
+  explanation: We are not lost. (−) — Metti not subito dopo am, is o are. Puoi unire is not in isn't e are not in
+    aren't. Per I am not la contrazione usuale è I'm not.
+  status: draft

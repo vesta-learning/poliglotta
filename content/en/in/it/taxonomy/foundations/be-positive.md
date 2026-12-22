@@ -1,0 +1,25 @@
+---
+item: be-positive
+title: Il presente di be
+status: draft
+---
+
+Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it a is e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
+
+> I am a bus driver.
+
+Con I la forma è am, anche davanti a un nome.
+
+> The door is open.
+
+Il soggetto è singolare e si può sostituire con he, she o it.
+
+> We are neighbours.
+
+Il soggetto indica più persone o cose.
+
+> You are a great cook.
+
+You richiede are anche se ci rivolgiamo a una sola persona.
+
+Per leggere più facilmente le frasi brevi sciogli le contrazioni. I'm = I am, she's = she is, we're = we are.

@@ -1,0 +1,326 @@
+{
+  "past-be": {
+    "status": "draft",
+    "rule": "Con I, he, she, it usa was. Con you, we, they usa were. In una domanda porta il verbo prima del soggetto.",
+    "prompt": "___ your cousins here yesterday?",
+    "answer": "Were",
+    "alternative": "Was",
+    "task": "Chiedi se ieri il museo era aperto.",
+    "model": "Was the museum open yesterday?"
+  },
+  "past-simple": {
+    "status": "draft",
+    "rule": "Un momento concluso richiede qui il passato. I verbi irregolari hanno una forma propria, come take → took.",
+    "prompt": "Last night we ___ the last bus.",
+    "answer": "took",
+    "alternative": "take",
+    "task": "Di’ che domenica hai preso il treno delle sei.",
+    "model": "I took the six o'clock train on Sunday."
+  },
+  "past-questions": {
+    "status": "draft",
+    "rule": "Did porta già il passato. Il verbo che segue torna alla forma base anche nella negativa.",
+    "prompt": "Did your sister ___ the keys?",
+    "answer": "find",
+    "alternative": "found",
+    "task": "Chiedi a un amico se ha visto il tuo cappello.",
+    "model": "Did you see my hat?"
+  },
+  "past-continuous": {
+    "status": "draft",
+    "rule": "Was o were più -ing descrive ciò che era in corso quando è successo un altro fatto.",
+    "prompt": "I ___ when the lights went out last night.",
+    "answer": "was cooking",
+    "alternative": "am cooking",
+    "task": "Stavi leggendo quando è arrivato il messaggio. Raccontalo.",
+    "model": "I was reading when the message arrived."
+  },
+  "time-order": {
+    "status": "draft",
+    "rule": "First apre la sequenza, then aggiunge un passo, finally chiude il racconto. Mantieni lo stesso riferimento temporale.",
+    "prompt": "Yesterday we bought tickets first and then ___ the plane.",
+    "answer": "boarded",
+    "alternative": "board",
+    "task": "Racconta in tre passi il viaggio dalla stazione all’hotel.",
+    "model": "First I left the station, then I took a taxi and finally I reached the hotel."
+  },
+  "going-to": {
+    "status": "draft",
+    "rule": "Per un’intenzione già formata usa be going to più la forma base. La persona determina la forma di be.",
+    "prompt": "They have a plan. They ___ open a shop.",
+    "answer": "are going to",
+    "alternative": "is going to",
+    "task": "Hai già deciso di iniziare un corso di cucina. Di’ cosa farai.",
+    "model": "I'm going to take a cooking course."
+  },
+  "arrangements": {
+    "status": "draft",
+    "rule": "Per un appuntamento fissato puoi usare il presente progressivo con un riferimento futuro.",
+    "prompt": "My appointment is booked. I ___ the dentist tomorrow.",
+    "answer": "am seeing",
+    "alternative": "am see",
+    "task": "Hai fissato un incontro con Luis alle cinque. Usa il progressivo.",
+    "model": "I'm meeting Luis at five."
+  },
+  "will": {
+    "status": "draft",
+    "rule": "Per un’offerta spontanea usa will più la forma base, anche dopo he o she.",
+    "prompt": "Those boxes look heavy. I'll ___ one.",
+    "answer": "carry",
+    "alternative": "to carry",
+    "task": "Offriti sul momento di lavare i piatti.",
+    "model": "I'll wash the dishes."
+  },
+  "future-choice": {
+    "status": "draft",
+    "rule": "Un accordo preso in precedenza può essere espresso con il presente progressivo. Per una decisione che prendi parlando è comune will.",
+    "prompt": "The phone is ringing. You decide now. “I ___ it.”",
+    "answer": "will answer",
+    "alternative": "will answering",
+    "task": "Contrapponi un appuntamento fissato a una decisione che prendi adesso.",
+    "model": "I'm seeing Jo at four. I'll call you afterwards."
+  },
+  "first-conditional": {
+    "status": "draft",
+    "rule": "Quando la condizione è possibile, usa il presente nella frase con if e will più infinito senza to nella conseguenza prevista.",
+    "prompt": "If it ___ tonight, we'll stay home.",
+    "answer": "rains",
+    "alternative": "raining",
+    "task": "Prometti che chiamerai se il treno arriva in ritardo.",
+    "model": "If the train is late, I'll call you."
+  },
+  "zero-conditional": {
+    "status": "draft",
+    "rule": "Per descrivere una regolarità puoi usare il presente in entrambe le parti. Controlla l’accordo separatamente.",
+    "prompt": "If a plant gets no water, it ___.",
+    "answer": "dies",
+    "alternative": "die",
+    "task": "Spiega cosa fai abitualmente se perdi l’autobus.",
+    "model": "If I miss the bus, I walk to work."
+  },
+  "comparatives": {
+    "status": "draft",
+    "rule": "Con molti aggettivi brevi aggiungi -er. Con quelli lunghi usa more. Introduci il secondo termine con than.",
+    "prompt": "This road is ___ the main road.",
+    "answer": "narrower than",
+    "alternative": "narrower that",
+    "task": "Di’ che il treno è più veloce dell’autobus.",
+    "model": "The train is faster than the bus."
+  },
+  "superlatives": {
+    "status": "draft",
+    "rule": "Per indicare un estremo di un gruppo usa di solito the con -est o most. Good ha la forma irregolare best.",
+    "prompt": "Of the four rooms, this one has the ___ view.",
+    "answer": "best",
+    "alternative": "better",
+    "task": "Indica il mese più caldo dell’anno nella tua città.",
+    "model": "July is the hottest month of the year here."
+  },
+  "equality": {
+    "status": "draft",
+    "rule": "Per dire che due cose hanno la stessa qualità usa as più aggettivo base più as.",
+    "prompt": "The new table is as ___ as the old one.",
+    "answer": "wide",
+    "alternative": "wider",
+    "task": "Di’ che una borsa pesa quanto l’altra. Usa as.",
+    "model": "This bag is as heavy as that one."
+  },
+  "too-enough": {
+    "status": "draft",
+    "rule": "Too precede l’aggettivo e indica un eccesso. Enough dopo l’aggettivo indica che si raggiunge la soglia richiesta.",
+    "prompt": "He can reach the shelf now. He's ___.",
+    "answer": "tall enough",
+    "alternative": "enough tall",
+    "task": "Di’ che una giacca è troppo corta ma l’altra è abbastanza lunga.",
+    "model": "This jacket is too short, but the other one is long enough."
+  },
+  "manner": {
+    "status": "draft",
+    "rule": "Per descrivere come avviene un’azione spesso aggiungi -ly. Good diventa well quando descrive il modo di agire.",
+    "prompt": "The team played very ___.",
+    "answer": "well",
+    "alternative": "good",
+    "task": "Descrivi come suona il tuo amico usando well.",
+    "model": "My friend plays the guitar well."
+  },
+  "requests": {
+    "status": "draft",
+    "rule": "Per rendere cortese una richiesta usa Could you seguito dal verbo base. Qui could riguarda la cortesia, non il passato.",
+    "prompt": "Could you ___ the window, please?",
+    "answer": "close",
+    "alternative": "closed",
+    "task": "Chiedi cortesemente di abbassare il volume.",
+    "model": "Could you turn the music down, please?"
+  },
+  "advice": {
+    "status": "draft",
+    "rule": "Usa should o shouldn't con la forma base per consigliare o sconsigliare un’azione.",
+    "prompt": "You should ___ a break.",
+    "answer": "take",
+    "alternative": "taking",
+    "task": "Consiglia a qualcuno di bere più acqua.",
+    "model": "You should drink more water."
+  },
+  "obligation": {
+    "status": "draft",
+    "rule": "Con have to l’obbligo può venire da una regola esterna. Al presente ricorda has con la terza persona singolare.",
+    "prompt": "Every visitor ___ sign in.",
+    "answer": "has to",
+    "alternative": "have to",
+    "task": "Spiega che tua sorella deve indossare un’uniforme a scuola.",
+    "model": "My sister has to wear a uniform at school."
+  },
+  "prohibition": {
+    "status": "draft",
+    "rule": "Mustn't vieta. Don't have to lascia libertà di scelta. Chiediti se l’azione rimane permessa.",
+    "prompt": "Entry is forbidden. You ___ go in.",
+    "answer": "mustn't",
+    "alternative": "don't have to",
+    "task": "Distingui il divieto di fumare dal fatto che non è necessario prenotare.",
+    "model": "You mustn't smoke here, but you don't have to book."
+  },
+  "purpose": {
+    "status": "draft",
+    "rule": "Per spiegare lo scopo di un’azione dello stesso soggetto usa to più verbo base.",
+    "prompt": "We stopped ___ some fruit.",
+    "answer": "to buy",
+    "alternative": "for buy",
+    "task": "Spiega che sei andato alla posta per inviare un pacco.",
+    "model": "I went to the post office to send a parcel."
+  },
+  "participles": {
+    "status": "draft",
+    "rule": "Dopo have o has serve il participio. Nei verbi irregolari può differire dal passato semplice, come wrote e written.",
+    "prompt": "I have ___ three messages.",
+    "answer": "written",
+    "alternative": "wrote",
+    "task": "Di’ che hai già mangiato usando have ed eat.",
+    "model": "I have already eaten."
+  },
+  "present-perfect": {
+    "status": "draft",
+    "rule": "Per chiedere di un’esperienza fino a oggi senza una data conclusa usa have o has più participio.",
+    "prompt": "Have you ever ___ a whale?",
+    "answer": "seen",
+    "alternative": "saw",
+    "task": "Chiedi se il tuo amico ha mai dormito in una tenda.",
+    "model": "Have you ever slept in a tent?"
+  },
+  "recent-results": {
+    "status": "draft",
+    "rule": "Per un risultato rilevante adesso puoi usare il present perfect. Just si inserisce tra ausiliare e participio.",
+    "prompt": "The train has just ___.",
+    "answer": "left",
+    "alternative": "leave",
+    "task": "Annuncia che il tuo volo è appena atterrato.",
+    "model": "My flight has just landed."
+  },
+  "duration": {
+    "status": "draft",
+    "rule": "Since indica il punto di partenza. For misura la durata. Cerca una data oppure un intervallo.",
+    "prompt": "We've lived here ___ 2019.",
+    "answer": "since",
+    "alternative": "for",
+    "task": "Di’ da quale anno abiti qui e per quanti anni hai studiato inglese.",
+    "model": "I've lived here since 2020 and I've studied English for two years."
+  },
+  "possessive-pronouns": {
+    "status": "draft",
+    "rule": "Un possessivo autonomo sostituisce possessivo e nome insieme. My coat diventa mine e her coat diventa hers.",
+    "prompt": "That umbrella belongs to her. It's ___.",
+    "answer": "hers",
+    "alternative": "her",
+    "task": "Distingui il tuo libro dal suo senza ripetere book.",
+    "model": "This book is mine and that one is hers."
+  },
+  "indefinites": {
+    "status": "draft",
+    "rule": "Someone e nobody hanno significato riferito a persone ma richiedono un verbo singolare.",
+    "prompt": "Nobody ___ the answer.",
+    "answer": "knows",
+    "alternative": "know",
+    "task": "Di’ che alla festa tutti conoscono il tuo nome.",
+    "model": "Everybody knows my name at the party."
+  },
+  "movement": {
+    "status": "draft",
+    "rule": "Across indica un attraversamento da un lato all’altro. Through indica il passaggio all’interno di qualcosa.",
+    "prompt": "The train went ___ a tunnel and came out the other side.",
+    "answer": "through",
+    "alternative": "onto",
+    "task": "Descrivi un percorso che attraversa un ponte e una galleria.",
+    "model": "Walk across the bridge and through the tunnel."
+  },
+  "relative-basic": {
+    "status": "draft",
+    "rule": "Per identificare una persona usa who. Per una cosa puoi usare which. Il pronome può fare da soggetto del verbo successivo.",
+    "prompt": "A baker is a person ___ makes bread.",
+    "answer": "who",
+    "alternative": "which",
+    "task": "Definisci un insegnante con una relativa introdotta da who.",
+    "model": "A teacher is someone who helps people learn."
+  },
+  "verb-patterns": {
+    "status": "draft",
+    "rule": "La scelta tra infinito e -ing dipende dal verbo precedente. Want regge to, enjoy regge -ing.",
+    "prompt": "We enjoyed ___ along the river.",
+    "answer": "walking",
+    "alternative": "to walk",
+    "task": "Di’ che vuoi imparare a nuotare e che ti piace ballare. Usa want ed enjoy.",
+    "model": "I want to learn to swim and I enjoy dancing."
+  },
+  "subject-questions": {
+    "status": "draft",
+    "rule": "Quando who è il soggetto non aggiungere did nella normale domanda al passato. Se chiedi dell’oggetto serve un soggetto distinto.",
+    "prompt": "Who ___ this cup?",
+    "answer": "broke",
+    "alternative": "did broke",
+    "task": "Chiedi prima chi ha chiamato Sara e poi chi Sara ha chiamato.",
+    "model": "Who called Sara? Who did Sara call?"
+  },
+  "double-object": {
+    "status": "draft",
+    "rule": "Con give puoi mettere prima il destinatario oppure prima l’oggetto seguito da to e dal destinatario.",
+    "prompt": "I gave the tickets ___ my neighbour.",
+    "answer": "to",
+    "alternative": "at",
+    "task": "Chiedi di passarti il sale in due modi usando pass.",
+    "model": "Pass me the salt, please. Please pass the salt to me."
+  },
+  "place-at-in": {
+    "status": "draft",
+    "rule": "At tratta un luogo come punto di riferimento. In mette in rilievo l’interno di uno spazio delimitato.",
+    "prompt": "The keys are inside the drawer. They are ___ the drawer.",
+    "answer": "in",
+    "alternative": "at",
+    "task": "Fissa un appuntamento alla stazione dentro la sala d’attesa.",
+    "model": "Let's meet at the station, in the waiting room."
+  },
+  "indefinite-place": {
+    "status": "draft",
+    "rule": "Per dire da nessuna parte con un verbo già negativo usa anywhere nell’inglese standard.",
+    "prompt": "I can't find the receipt ___.",
+    "answer": "anywhere",
+    "alternative": "nowhere",
+    "task": "Di’ che non riesci a trovare gli occhiali da nessuna parte.",
+    "model": "I can't find my glasses anywhere."
+  },
+  "phrasal-intro": {
+    "status": "draft",
+    "rule": "Con un verbo separabile come turn off, un pronome oggetto va fra verbo e particella.",
+    "prompt": "The radio is loud. Please ___.",
+    "answer": "turn it off",
+    "alternative": "turn off it",
+    "task": "Riferisciti alla luce con it e chiedi di accenderla.",
+    "model": "Please turn it on."
+  },
+  "basic-passive": {
+    "status": "draft",
+    "rule": "Per mettere al centro ciò che riceve l’azione usa be nel tempo opportuno e il participio. By può introdurre l’autore.",
+    "prompt": "These photos ___ by a friend.",
+    "answer": "were taken",
+    "alternative": "were took",
+    "task": "Di’ che la scuola fu costruita nel 1995 senza nominare i costruttori.",
+    "model": "The school was built in 1995."
+  }
+}

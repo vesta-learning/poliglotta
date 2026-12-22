@@ -1,0 +1,31 @@
+item: past-simple
+next_id: 4
+questions:
+  - id: pastsimple-0001
+    type: mcq
+    difficulty: 1
+    tests: finished-time
+    prompt: "We ___ to the cinema last Friday."
+    options: [go, went, have gone, were going]
+    answer: 1
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: pastsimple-0002
+    type: gap
+    difficulty: 2
+    tests: sequence-of-events
+    prompt: "She opened the door, ___ (look) around and left."
+    accept: [looked]
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: pastsimple-0003
+    type: error-id
+    difficulty: 2
+    tests: past-form
+    prompt: "She open the door and walked in"
+    wrong_token: 1
+    accept: [opened]
+    status: reviewed
+    reviewed_by: [ribben]

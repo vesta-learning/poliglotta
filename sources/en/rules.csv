@@ -1,0 +1,181 @@
+level,slug,prerequisites,objective,refs,state,evidence,chapter,example
+A1,subject-pronouns,,Sostituire il soggetto con un pronome,en-te en-track,draft,TE A1 pronomi personali,Presentarsi,Tom and I → we
+A1,be-positive,subject-pronouns,Concordare am is are,en-te en-track,draft,TE A1 presente di be,Presentarsi,My keys are here.
+A1,be-negative,be-positive,Negare be senza do,en-te en-track,draft,TE A1 presente di be,Presentarsi,She isn't at home.
+A1,be-questions,be-positive,Invertire soggetto e be,en-te en-track,draft,TE A1 presente di be,Presentarsi,Are you ready?
+A1,articles-basic,,Scegliere a o an dal suono,en-te en-track,draft,TE A1 articolo indeterminativo,Oggetti,an hour / a uniform
+A1,regular-plurals,articles-basic,Formare plurali regolari,en-te en-track,draft,TE A1 plurali,Oggetti,bus → buses
+A1,present-simple,subject-pronouns,Descrivere routine con la forma base,en-te en-track,draft,TE A1 presente abituale,Abitudini,We walk to school.
+A1,third-person,present-simple,Concordare la terza persona singolare,en-te en-track,draft,TE A1 presente abituale,Abitudini,He watches TV.
+A1,third-person-y,third-person,Distinguere consonante e vocale prima di y,en-te en-track,draft,TE A1 presente abituale,Abitudini,studies / plays
+A1,present-negative,third-person,Negare con do o does e forma base,en-te en-track,draft,TE A1 presente negativo,Conversazione,She doesn't drive.
+A1,present-questions,third-person,Chiedere informazioni con do o does,en-te en-track,draft,TE A1 interrogative,Conversazione,Does he work here?
+A1,short-answers,present-negative present-questions,Rispondere con pronome e ausiliare,en-te en-track,draft,TE A1 interrogative,Conversazione,"Yes, she does."
+A1,possessive-adjectives,subject-pronouns,Scegliere il possessivo dal possessore,en-te en-track,draft,TE A1 possessivi,Persone e cose,His sister is here.
+A1,possessive-s,possessive-adjectives,Indicare il proprietario con il genitivo,en-te en-track,draft,TE A1 genitivo,Persone e cose,Anna's dog
+A1,demonstratives,regular-plurals,Distinguere distanza e numero,en-te en-track,draft,TE A1 dimostrativi,Persone e cose,these shoes / that bag
+A1,irregular-plurals,regular-plurals,Usare plurali frequenti irregolari,en-te en-track,draft,TE A1 plurali,Persone e cose,child → children
+A1,adjectives,regular-plurals be-positive,Posizionare aggettivi invariabili,en-te en-track,draft,TE A1 aggettivi,Persone e cose,two red bags
+A1,definite-article,articles-basic,Riprendere un referente noto,en-te en-track,draft,TE A1 articoli,Persone e cose,I see a cat. The cat is white.
+A1,existence,be-positive regular-plurals,Descrivere ciò che c’è,en-te en-track,draft,TE A1 esistenza,Casa e spesa,There are two rooms.
+A1,place,existence,Localizzare oggetti,en-te en-track,draft,TE A1 posizione,Casa e spesa,The key is under the cup.
+A1,countability,regular-plurals,Distinguere nomi massa e numerabili,en-te en-track,draft,TE A1 numerabilità,Casa e spesa,rice / two apples
+A1,some-any,existence countability,Chiedere e dichiarare quantità indefinite,en-te en-track,draft,TE A1 quantità,Casa e spesa,Is there any milk?
+A1,much-many,countability,Chiedere quantità,en-te en-track,draft,TE A1 quantificatori,Casa e spesa,How many eggs?
+A1,time-prepositions,present-simple,Esprimere orari giorni e mesi,en-te en-track,draft,TE A1 tempo,Una giornata,at six / on Friday / in May
+A1,frequency,be-positive present-simple,Posizionare avverbi di frequenza,en-te en-track,draft,TE A1 frequenza,Una giornata,I often swim. I am never late.
+A1,wh-questions,be-questions present-questions,Chiedere dove quando e perché,en-te en-track,draft,TE A1 ordine interrogativo,Una giornata,Where do you live?
+A1,object-pronouns,subject-pronouns present-simple,Distinguere soggetto e oggetto,en-te en-track,draft,TE A1 pronomi complemento,Una giornata,She knows him.
+A1,have-got,be-questions,Descrivere il possesso,en-te en-track,draft,TE A1 possesso,Una giornata,Have you got a pen?
+A1,can,subject-pronouns,Esprimere capacità e permesso,en-te en-track,draft,TE A1 capacità,Azioni,Can I sit here?
+A1,imperative,present-negative,Dare istruzioni anche negative,en-te en-track,draft,TE A1 istruzioni,Azioni,Don't turn left.
+A1,continuous,be-positive,Descrivere azioni in corso con be e -ing,en-te en-track,draft,TE A1 progressivo,Azioni,They are cooking.
+A1,now-vs-usually,continuous frequency,Distinguere abitudine e azione attuale,en-te en-track,draft,TE A1 confronto dei presenti,Azioni,I usually walk but today I'm driving.
+A1,likes,present-simple,Dire cosa piace fare,en-te en-track,draft,TE A1 complementi verbali,Azioni,I like reading.
+A1,basic-linkers,be-positive present-simple,Unire idee con and but because,en-te en-track,draft,TE A1 congiunzioni,Azioni,I stay in because it is cold.
+A2,past-be,be-questions,Concordare was e were,en-te en-track,candidate,TE A1 passato di be,Raccontare,Were they at home?
+A2,past-simple,present-simple,Collocare eventi in un periodo concluso,en-te en-track,existing,TE A1 e A2 passato semplice,Raccontare,I left yesterday.
+A2,past-questions,past-simple,Formare domande e negazioni con did,en-te en-track,candidate,TE A1 negazioni e domande al passato,Raccontare,Did you go out?
+A2,past-continuous,past-be continuous past-simple,Descrivere lo sfondo di un fatto passato,en-te en-track,existing,TE A2 confronto dei passati,Raccontare,It was raining when I left.
+A2,time-order,past-simple,Ordinare eventi passati,en-te en-track,candidate,TE B1 narrazione,Raccontare,"First we ate, then we left."
+A2,going-to,be-positive,Indicare intenzioni e previsioni con indizi,en-te en-track,candidate,TE A1 e A2 intenzioni,Programmi,Look at the clouds. It's going to rain.
+A2,arrangements,continuous,Presentare appuntamenti fissati,en-te en-track,candidate,TE A2 appuntamenti,Programmi,We're meeting Jo at six.
+A2,will,can,Offrire aiuto e decidere sul momento,en-te en-track,candidate,TE A1 e A2 futuro,Programmi,I'll get the door.
+A2,future-choice,going-to arrangements will,Separare decisione immediata e piano,en-te en-track,candidate,TE A2 confronto dei futuri,Programmi,I've got a ticket. I'm flying on Friday.
+A2,first-conditional,will present-simple,Esprimere conseguenze possibili,en-te en-track,candidate,TE A2 condizionale reale,Programmi,"If it rains, we'll wait."
+A2,zero-conditional,present-simple,Descrivere conseguenze regolari,en-te en-track,candidate,TE B1+ regolarità e ipotesi,Programmi,"If I skip lunch, I get hungry."
+A2,comparatives,adjectives,Confrontare qualità brevi e lunghe,en-te en-track,candidate,TE A1 e A2 comparativi,Confronti,lighter than / more useful than
+A2,superlatives,comparatives,Selezionare un estremo nel gruppo,en-te en-track,candidate,TE A1 e A2 superlativi,Confronti,the best seat
+A2,equality,comparatives,Esprimere uguaglianza,en-te en-track,candidate,TE A2 paragoni,Confronti,as tall as Sam
+A2,too-enough,adjectives,Distinguere eccesso e sufficienza,en-te en-track,candidate,TE A2 quantità eccessiva,Confronti,too small / big enough
+A2,manner,adjectives,Modificare un verbo con un avverbio,en-te en-track,candidate,TE A1 modo,Confronti,She sings beautifully.
+A2,requests,can,Formulare richieste cortesi,en-te en-track,candidate,TE B1 can e could,Richieste e doveri,Could you help me?
+A2,advice,can,Dare consigli,en-te en-track,candidate,TE A2 consiglio,Richieste e doveri,You should rest.
+A2,obligation,present-negative,Indicare obbligo esterno,en-te en-track,candidate,TE A2 obbligo,Richieste e doveri,I have to leave.
+A2,prohibition,obligation,Separare divieto e assenza di obbligo,en-te en-track,candidate,TE A2 divieto,Richieste e doveri,mustn't / don't have to
+A2,purpose,past-simple,Esprimere scopo con to,en-te en-track,candidate,TE A2 finalità,Richieste e doveri,I went out to buy bread.
+A2,participles,past-simple,Usare participi frequenti con have,en-te en-track,candidate,TE A2 present perfect,Esperienze,She has written a letter.
+A2,present-perfect,participles,Chiedere di esperienze senza data,en-te en-track,candidate,TE A2 present perfect,Esperienze,Have you ever flown?
+A2,recent-results,present-perfect,Indicare risultati recenti,en-te en-track,candidate,TE A2 present perfect,Esperienze,I've just arrived.
+A2,duration,present-perfect,Distinguere inizio e durata,en-te en-track,candidate,TE B1 for e since,Esperienze,since June / for a week
+A2,possessive-pronouns,possessive-adjectives,Evitare di ripetere il nome posseduto,en-te en-track,candidate,TE A2 pronomi possessivi,Specificare,That one is mine.
+A2,indefinites,some-any third-person,Riferirsi a persone e cose indefinite,en-te en-track,candidate,TE A2 indefiniti,Specificare,Nobody knows.
+A2,movement,place imperative,Indicare il percorso,en-te en-track,candidate,TE A2 moto,Specificare,Walk across the bridge.
+A2,relative-basic,third-person,Identificare con who e which,en-te en-track,candidate,TE A2 relative,Specificare,a shop which sells shoes
+A2,verb-patterns,likes,Usare to o -ing dopo verbi comuni,en-te en-track,candidate,TE A2 infinito e gerundio,Specificare,want to go / enjoy walking
+A2,subject-questions,wh-questions,Distinguere chi compie e chi riceve l’azione,en-te,candidate,TE A2 soggetto interrogativo,Costruire la frase,Who saw Mia? / Who did Mia see?
+A2,double-object,object-pronouns,Alternare due complementi con la forma in to,en-te,candidate,TE A2 verbi ditransitivi,Costruire la frase,Give me the key. / Give the key to me.
+A2,place-at-in,place,Distinguere luogo inteso come punto e come spazio,en-te,candidate,TE A1 luogo,Costruire la frase,at the station / in the waiting room
+A2,indefinite-place,indefinites,Usare forme indefinite di luogo con una negazione,en-te,candidate,TE A2 indefiniti,Costruire la frase,I can't find it anywhere.
+A2,phrasal-intro,object-pronouns imperative,Inserire un pronome fra verbo e particella separabile,en-te,candidate,TE A2 verbi frasali,Costruire la frase,Turn it off.
+A2,basic-passive,participles past-be,Riconoscere il passivo presente e passato,en-te,candidate,TE A2 passivo,Costruire la frase,The shop was closed by the owner.
+B1,present-perfect-vs-past-simple,present-perfect past-simple,Separare esperienza e occasione datata,en-te en-track,existing,TE A2 e B1 confronto dei passati,Tempo e memoria,I've been there. I went in May.
+B1,perfect-continuous,duration continuous,Mettere in rilievo un’attività che dura,en-te en-track,candidate,TE B1 perfetto progressivo,Tempo e memoria,I've been waiting for hours.
+B1,past-perfect,participles past-simple,Segnalare anteriorità nel passato,en-te en-track,candidate,TE A2 e B1 anteriorità,Tempo e memoria,The train had left before we arrived.
+B1,used-to-vs-would,past-simple,Distinguere abitudini e stati passati,en-te en-track,existing,TE B1+ abitudini passate,Tempo e memoria,I used to own a bike.
+B1,get-used-to,used-to-vs-would,Distinguere abitudine e adattamento,en-te en-track,candidate,TE B1 e B1+ adattamento,Tempo e memoria,I'm getting used to driving here.
+B1,stative,now-vs-usually,Scegliere aspetto secondo il senso del verbo,en-te en-track,candidate,TE A2 verbi di stato,Tempo e memoria,I think so. I'm thinking about it.
+B1,second-conditional,first-conditional past-simple,Formulare scenari improbabili,en-te en-track,candidate,TE A2 e B1 ipotesi irreali,Ipotesi,"If I had time, I'd join you."
+B1,unless,first-conditional,Esprimere una condizione negativa,en-te en-track,candidate,TE B2 condizioni alternative,Ipotesi,"Unless you hurry, you'll be late."
+B1,time-clauses,will,Usare presente con riferimento futuro,en-te en-track,candidate,TE B1 tempo e futuro,Ipotesi,I'll call when I land.
+B1,deduction,can,Graduare deduzioni presenti,en-te en-track,candidate,TE B1 deduzioni,Ipotesi,That can't be right.
+B1,possibility,can,Esprimere possibilità con may e might,en-te en-track,candidate,TE A2 possibilità,Ipotesi,It might snow.
+B1,reported-statements,past-simple,Adattare tempi e riferimenti nel discorso indiretto,en-te en-track,candidate,TE A2 e B1 discorso indiretto,Citare e riferire,She said she was tired.
+B1,reported-questions,reported-statements wh-questions,Mantenere ordine dichiarativo nelle domande riferite,en-te en-track,candidate,TE B1 discorso indiretto,Citare e riferire,He asked where I lived.
+B1,indirect-questions,requests wh-questions,Inserire una domanda in una richiesta,en-te en-track,candidate,TE B1+ domande indirette,Citare e riferire,Could you tell me where it is?
+B1,tags,short-answers,Confermare con una coda interrogativa,en-te en-track,candidate,TE B1 domande di conferma,Citare e riferire,"You work here, don't you?"
+B1,passive,basic-passive,Mettere a tema il paziente con be e participio,en-te en-track,candidate,TE A2 e B1 passivo,Citare e riferire,The bridge was built in 1920.
+B1,defining-relative,relative-basic,Omettere il relativo oggetto dove possibile,en-te en-track,candidate,TE B1 relative,Descrivere,The book I bought is new.
+B1,nondefining-relative,defining-relative,Aggiungere un inciso con virgole,en-te en-track,candidate,TE B1 relative,Descrivere,"Lia, who lives nearby, called."
+B1,reflexives,object-pronouns,Indicare coreferenza tra soggetto e oggetto,en-te en-track,candidate,TE B1 riflessivi,Descrivere,He taught himself.
+B1,quantifiers,much-many,Distinguere few e a few,en-te en-track,candidate,TE B1 quantificatori,Descrivere,We have a few minutes.
+B1,articles-generic,definite-article,Contrapporre classe e insieme specifico,en-te en-track,candidate,TE B1 articoli,Descrivere,Dogs bark. The dogs next door bark.
+B1,contrast,basic-linkers,Differenziare although e despite,en-te en-track,candidate,TE B1 contrasto,Collegare,"Despite the rain, we went out."
+B1,reason-result,basic-linkers,Collegare causa e risultato,en-te en-track,candidate,TE B1 intensità,Collegare,It was so cold that we left.
+B1,gerund-subject,verb-patterns,Usare una forma in -ing come soggetto,en-te en-track,candidate,TE B1 gerundio,Collegare,Swimming helps me relax.
+B1,future-continuous,will continuous,Proiettare azioni in corso nel futuro,en-te en-track,candidate,TE B1+ futuro progressivo,Collegare,This time tomorrow I'll be flying.
+B1,agreement-responses,short-answers can,Condividere accordo positivo o negativo,en-te en-track,candidate,TE A2 accordo con so e neither,Collegare,So do I. Neither can she.
+B1,participial-adjectives,adjectives participles,Distinguere causa e persona che prova un’emozione,en-te,candidate,TE B1 aggettivi da participio,Scelte lessicogrammaticali,The book is boring. I am bored.
+B1,verb-preposition,object-pronouns,Selezionare la preposizione richiesta dal verbo,en-te,candidate,TE B1 reggenze verbali,Scelte lessicogrammaticali,She depends on us.
+B1,adjective-preposition,gerund-subject,Usare un gerundio dopo aggettivo e preposizione,en-te,candidate,TE B1 reggenze aggettivali,Scelte lessicogrammaticali,I'm good at solving puzzles.
+B1,phrasal-transitivity,phrasal-intro,Separare usi transitivi e intransitivi,en-te,candidate,TE B1 verbi frasali,Scelte lessicogrammaticali,The plane took off. / Take your coat off.
+B1,other-another,articles-generic,Distinguere elemento aggiuntivo e insieme restante,en-te,candidate,TE B1 alternative,Scelte lessicogrammaticali,another seat / the other seats
+B1,either-neither,quantifiers,Selezionare una o nessuna di due alternative,en-te,candidate,TE B1 quantificatori binari,Scelte lessicogrammaticali,Neither answer is correct.
+B1,past-ability,can past-simple,Distinguere capacità e successo in una singola occasione,en-te,candidate,TE B1 capacità,Scelte lessicogrammaticali,I could swim. / I managed to reach the shore.
+B2,third-conditional,past-perfect second-conditional,Immaginare un esito passato diverso,en-te en-track,candidate,TE B1 e B1+ ipotesi passate,Passato alternativo,"If I'd known, I'd have called."
+B2,mixed-conditionals,third-conditional,Collegare causa passata ed effetto presente,en-te en-track,candidate,TE B2 ipotesi miste,Passato alternativo,"If I'd slept, I'd feel better now."
+B2,wish,past-perfect second-conditional,Esprimere rammarico presente o passato,en-te en-track,candidate,TE B1+ e B2 desideri,Passato alternativo,I wish I'd stayed.
+B2,modal-perfect,deduction participles,Dedurre eventi passati,en-te en-track,candidate,TE B1+ e B2 deduzione passata,Passato alternativo,She must have missed the bus.
+B2,past-criticism,modal-perfect,Esprimere una critica retrospettiva,en-te en-track,candidate,TE B1+ modali passati,Passato alternativo,You should have told me.
+B2,past-perfect-continuous,past-perfect perfect-continuous,Rendere una durata prima di un evento,en-te en-track,candidate,TE B1+ narrazione,Aspetto,He had been running when I saw him.
+B2,future-perfect,will participles,Descrivere completamento entro una scadenza,en-te en-track,candidate,TE B1+ futuro perfetto,Aspetto,By Friday I'll have finished.
+B2,future-perfect-continuous,future-perfect perfect-continuous,Misurare durata fino a un punto futuro,en-te en-track,candidate,TE C1 tempi perfetti,Aspetto,By June I'll have been teaching for a year.
+B2,future-in-past,going-to reported-statements,Riportare progetti da un punto passato,en-te en-track,candidate,TE B2 futuro nel passato,Aspetto,We were going to leave.
+B2,perfect-aspect,perfect-continuous recent-results,Contrapporre risultato e processo,en-te en-track,candidate,TE B1+ confronto dei perfetti,Aspetto,I've read it. I've been reading it.
+B2,passive-modal,passive obligation,Combinare modali e passivo,en-te en-track,candidate,TE B1+ passivo,Prospettiva,It must be signed.
+B2,reporting-passive,passive reported-statements,Attribuire una notizia con il passivo,en-te en-track,candidate,TE B1+ passivo di riporto,Prospettiva,She is said to live abroad.
+B2,causative,participles,Descrivere un servizio richiesto,en-te en-track,candidate,TE B1+ causativo,Prospettiva,I had my bike repaired.
+B2,reporting-verbs,reported-statements verb-patterns,Scegliere il complemento del verbo di riporto,en-te en-track,candidate,TE B1+ verbi di riporto,Prospettiva,She warned me not to go.
+B2,verb-meaning,verb-patterns,Cambiare significato con infinito e gerundio,en-te en-track,candidate,TE B2 gerundio e infinito,Prospettiva,stop talking / stop to talk
+B2,reduced-relative,defining-relative passive,Ridurre relative con participi,en-te en-track,candidate,TE B2 participi e relative,Sintesi,The people waiting outside waved.
+B2,participle-clause,reduced-relative,Condividere il soggetto in una subordinata implicita,en-te en-track,candidate,TE B2 participi,Sintesi,"Feeling tired, I went home."
+B2,relative-preposition,defining-relative,Spostare una preposizione nel registro formale,en-te en-track,candidate,TE B2 relative e C1 preposizioni,Sintesi,the person to whom I spoke
+B2,noun-clauses,indirect-questions,Usare interrogative come gruppi nominali,en-te en-track,candidate,TE B1+ domande indirette,Sintesi,What matters is trust.
+B2,determiners,quantifiers,Concordare each e both,en-te en-track,candidate,TE B1+ quantificatori,Sintesi,Each of them has a key.
+B2,concession,contrast first-conditional,Formulare concessioni ipotetiche,en-te en-track,candidate,TE B2 concessione,Argomentare,"Even if it rains, we'll play."
+B2,alternatives,unless,Subordinare un esito a condizioni precise,en-te en-track,candidate,TE B2 condizioni,Argomentare,You can come provided that you book.
+B2,degree,comparatives,Graduare comparativi,en-te en-track,candidate,TE B2 paragoni,Argomentare,far more useful / slightly better
+B2,paired-comparison,degree,Mettere in relazione due variazioni,en-te en-track,candidate,TE B1+ comparativi correlati,Argomentare,"The longer we wait, the worse it gets."
+B2,connectors,contrast,Segnalare contrasto fra periodi,en-te en-track,candidate,TE B2 connettivi,Argomentare,"It was late. However, we stayed."
+B2,adjective-order,adjectives,Ordinare opinione dimensione ed origine,en-te,candidate,TE B1+ ordine degli aggettivi,Ordine e reggenza,a lovely little Italian café
+B2,adverb-position,frequency manner,Posizionare più avverbiali senza cambiare il fuoco,en-te,candidate,TE B1+ posizione avverbiale,Ordine e reggenza,She spoke quietly at home yesterday.
+B2,reciprocal,reflexives,Distinguere azione reciproca e riflessiva,en-te,candidate,TE B2 reciprocità,Ordine e reggenza,They blamed each other. / They blamed themselves.
+B2,causative-bare,causative,Distinguere make e allow nel complemento verbale,en-te,candidate,TE B2 verbo e oggetto,Ordine e reggenza,They made us wait. / They allowed us to leave.
+B2,passive-two-objects,double-object passive,Cambiare il tema nei passivi ditransitivi,en-te,candidate,TE B2 doppio oggetto,Ordine e reggenza,I was given a map. / A map was given to me.
+B2,noun-preposition,verb-preposition,Selezionare la preposizione dopo un nome,en-te,candidate,TE B2 reggenze nominali,Ordine e reggenza,a solution to the problem
+B2,preference,wish,Distinguere preferenze sul proprio comportamento e su quello altrui,en-te,candidate,TE B2 preferenze,Ordine e reggenza,I'd rather stay. / I'd rather you stayed.
+C1,negative-inversion,present-perfect tags,Invertire dopo locuzioni negative iniziali,en-te en-bc cefr,candidate,TE B2 inversione negativa · BC enfasi,Fuoco,Rarely have I seen such care.
+C1,conditional-inversion,third-conditional,Omettere if in condizioni formali,en-te en-bc cefr,candidate,TE B2 condizionali e inversione,Fuoco,"Had I known, I would have stayed."
+C1,it-cleft,defining-relative,Isolare il costituente contrastato,en-te en-bc cefr,candidate,TE B2 frasi scisse · BC enfasi,Fuoco,It was Sam who called.
+C1,wh-cleft,noun-clauses,Mettere il contenuto nuovo in posizione finale,en-te en-bc cefr,candidate,TE B2 frasi scisse · BC enfasi,Fuoco,What I need is time.
+C1,emphatic-do,present-questions,Correggere una presupposizione,en-te en-bc cefr,candidate,TE B1+ ausiliari · BC enfasi,Fuoco,I do understand your point.
+C1,perfect-participle,participle-clause past-perfect,Esplicitare anteriorità con un participio composto,en-te en-bc cefr,candidate,TE C1 subordinate participiali,Compressione,"Having finished, she left."
+C1,absolute-clause,participle-clause,Dare soggetto autonomo a una costruzione assoluta,en-te en-bc cefr,candidate,TE C1 subordinate participiali,Compressione,"Weather permitting, we'll walk."
+C1,nominalisation,noun-clauses,Trasformare una proposizione in sintagma nominale,en-te en-bc cefr,candidate,TE C1 gruppi nominali,Compressione,Demand fell → a fall in demand
+C1,complex-np,nominalisation reduced-relative,Disambiguare gruppi nominali con postmodificatori,en-te en-bc cefr,candidate,TE C1 gruppi nominali,Compressione,the decision to close the plant
+C1,extraposition,noun-clauses,Posticipare una subordinata pesante,en-te en-bc cefr,candidate,TE B2 it anticipatore,Compressione,It is unclear whether he agreed.
+C1,past-reporting,reporting-passive past-perfect,Collocare anteriormente un fatto riferito,en-te en-bc cefr,candidate,TE B1+ passivo di riporto,Posizione del parlante,He is thought to have left.
+C1,hedging,reporting-verbs,Attenuare una generalizzazione,en-te en-bc cefr,candidate,TE B2 distanziamento,Posizione del parlante,This appears to suggest a trend.
+C1,mandative,reported-statements,Formulare richieste in registro formale,en-te en-bc cefr,candidate,TE C1 congiuntivo,Posizione del parlante,They insisted that he be present.
+C1,unreal-time,wish,Esprimere urgenza con passato modale,en-te en-bc cefr,candidate,TE B2 tempi irreali,Posizione del parlante,It's time we left.
+C1,modal-nuance,modal-perfect prohibition,Distinguere azione superflua e necessità assente,en-te en-bc cefr,candidate,TE B1+ necessità,Posizione del parlante,needn't have gone / didn't need to go
+C1,ellipsis,modal-perfect,Recuperare un predicato omesso,en-te en-bc cefr,candidate,TE B2 ellissi,Coesione,I would have helped if I could have.
+C1,substitution,noun-clauses,Sostituire una proposizione con so o not,en-te en-bc cefr,candidate,TE B2 sostituzione,Coesione,I hope so.
+C1,fronting,it-cleft,Anticipare il tema per contrasto,en-te en-bc cefr,candidate,TE C1 ordine marcato,Coesione,That part I understand.
+C1,bound-relatives,nondefining-relative quantifiers,Legare quantità a un antecedente,en-te en-bc cefr,candidate,TE B2 relative,Coesione,"ten guests, two of whom left"
+C1,concessive-fronting,concession,Anteporre una qualità concessiva,en-te en-bc cefr,candidate,TE C1 ordine marcato,Coesione,"Tired as she was, she went on."
+C1,agreement-complex,determiners complex-np,Concordare con la testa di un soggetto complesso,en-te,candidate,TE C1 concordanza,Controllo sintattico,The cost of the repairs has risen.
+C1,dependent-prepositions,noun-preposition adjective-preposition,Conservare la reggenza nel cambio di categoria,en-te,candidate,TE C1 reggenze,Controllo sintattico,rely on / reliance on
+C1,linker-register,connectors,Calibrare il registro dei legami logici,en-te,candidate,TE C1 connettivi,Controllo sintattico,"That said, … / Nevertheless, …"
+C1,advanced-modals,modal-nuance,Riconoscere insistenza e disapprovazione con will,en-te,candidate,TE C1 modalità,Controllo sintattico,He will keep interrupting.
+C1,advanced-comparison,paired-comparison,Stabilire relazioni di proporzione precise,en-te,candidate,TE C1 comparazione,Controllo sintattico,twice as many as / half as much as
+C2,stance-qualification,hedging past-reporting,Distinguere assenza di prova e prova contraria,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Precisione,not shown to work / shown not to work
+C2,scope,quantifiers,Controllare la portata di quantificatori e negazione,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Precisione,Not all agreed. None agreed.
+C2,focus-scope,fronting,Spostare only per cambiare il fuoco,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Precisione,Only Jo called. Jo only called.
+C2,counterfactual-chain,conditional-inversion mixed-conditionals,Mantenere coerenti ipotesi concatenate nel tempo,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Precisione,"Had we left then, we would be there now."
+C2,modal-distance,hedging unreal-time,Modulare il dissenso senza cambiarne il contenuto,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Precisione,I wouldn't go so far as to say that.
+C2,agent-recovery,nominalisation passive,Esplicitare responsabilità oscurate da nominalizzazioni,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Riformulazione,The delay by the board → The board delayed approval.
+C2,attachment,complex-np,Risolvere ambiguità di aggancio senza aggiungere fatti,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Riformulazione,With binoculars I saw the man. / I saw the man carrying binoculars.
+C2,reference-repair,bound-relatives,Eliminare riferimenti pronominali ambigui,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Riformulazione,"When Jo met Pat, Jo smiled."
+C2,parallelism,ellipsis,Riparare coordinazioni con costituenti asimmetrici,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Riformulazione,either to stay or to leave
+C2,conditional-scope,negative-inversion alternatives,Delimitare eccezioni a condizioni multiple,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Riformulazione,Only if both agree may we proceed.
+C2,register-shift,conditional-inversion,Rendere colloquiale un periodo formale a parità di senso,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Registro e voce,Should you need help → If you need help
+C2,narrative-viewpoint,future-in-past,Alternare discorso indiretto libero e voce narrante,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Registro e voce,Tomorrow she would leave. What a relief!
+C2,evidential-distance,past-reporting hedging,Separare affermazione citata e adesione del narratore,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Registro e voce,He claims to have seen it.
+C2,ironic-understatement,modal-distance,Riconoscere un giudizio implicito dal contesto,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Registro e voce,A three-hour delay was hardly ideal.
+C2,polite-implication,modal-distance requests,Distinguere critica indiretta e richiesta letterale,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Registro e voce,Might it be worth checking again?
+C2,information-flow,fronting wh-cleft,Riorganizzare tema e fuoco su più frasi,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Controllo del testo,The plan had one flaw. That flaw was cost.
+C2,compression-loss,perfect-participle,Espandere participi chiarendo tempo o causa in base al contesto,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Controllo del testo,Having checked the lock → After checking the lock
+C2,cohesion-rewrite,ellipsis reference-repair,Ripristinare materiale ellittico senza cambiare referente,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Controllo del testo,Jo chose tea and Pat coffee.
+C2,precision-edit,stance-qualification,Eliminare sovrainterpretazioni di correlazioni,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Controllo del testo,associated with / caused by
+C2,integrated-rewrite,precision-edit register-shift evidential-distance,Riformulare per due destinatari preservando limiti e attribuzioni,cefr,candidate,QCER 2018 p.143 · applicazione editoriale alla precisione del significato,Controllo del testo,The authors suggest that costs may fall.

@@ -1,0 +1,230 @@
+item: likes
+next_id: 25
+questions:
+- id: likes-0001
+  difficulty: 1
+  tests: likes
+  status: draft
+  type: mcq
+  prompt: I like ___ comics.
+  options:
+  - read
+  - reading
+  answer: 1
+- id: likes-0002
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: error-id
+  prompt: She likes read poems.
+  wrong_token: 2
+  accept:
+  - reading
+- id: likes-0003
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: gap
+  prompt: They like ___ stories. (read)
+  accept:
+  - reading
+  - to read
+- id: likes-0004
+  difficulty: 1
+  tests: likes
+  status: draft
+  type: mcq
+  prompt: He likes ___ in bed.
+  options:
+  - reading
+  - read
+  answer: 0
+- id: likes-0005
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: error-id
+  prompt: Do you like read magazines?
+  wrong_token: 3
+  accept:
+  - reading
+- id: likes-0006
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: gap
+  prompt: We like ___ together. (read)
+  accept:
+  - reading
+  - to read
+- id: likes-0007
+  difficulty: 1
+  tests: likes
+  status: draft
+  type: mcq
+  prompt: I enjoy ___ dinner.
+  options:
+  - cooking
+  - to cook
+  answer: 0
+- id: likes-0008
+  difficulty: 1
+  tests: likes
+  status: draft
+  type: mcq
+  prompt: He enjoys ___ for us.
+  options:
+  - to cook
+  - cooking
+  answer: 1
+- id: likes-0009
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: gap
+  prompt: We enjoy ___ together. (cook)
+  accept:
+  - cooking
+- id: likes-0010
+  difficulty: 1
+  tests: likes
+  status: draft
+  type: mcq
+  prompt: Do you enjoy ___ at home?
+  options:
+  - to cook
+  - cooking
+  answer: 1
+- id: likes-0011
+  difficulty: 1
+  tests: likes
+  status: draft
+  type: mcq
+  prompt: My friends enjoy ___ outside.
+  options:
+  - cooking
+  - to cook
+  answer: 0
+- id: likes-0012
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: gap
+  prompt: They enjoy ___ fish. (cook)
+  accept:
+  - cooking
+- id: likes-0013
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: gap
+  task: order
+  prompt: They / hiking / enjoy → ___
+  accept:
+  - They enjoy hiking.
+  - They enjoy hiking
+- id: likes-0014
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: gap
+  task: order
+  prompt: love / dancing / We → ___
+  accept:
+  - We love dancing.
+  - We love dancing
+- id: likes-0015
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: gap
+  task: order
+  prompt: fishing / likes / He → ___
+  accept:
+  - He likes fishing.
+  - He likes fishing
+- id: likes-0016
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: gap
+  task: order
+  prompt: like swimming? / Do / you → ___
+  accept:
+  - Do you like swimming?
+  - Do you like swimming
+- id: likes-0017
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: gap
+  task: order
+  prompt: enjoy / skating / I → ___
+  accept:
+  - I enjoy skating.
+  - I enjoy skating
+- id: likes-0018
+  difficulty: 2
+  tests: likes
+  status: draft
+  type: gap
+  task: order
+  prompt: painting / She / loves → ___
+  accept:
+  - She loves painting.
+  - She loves painting
+- id: likes-0019
+  difficulty: 3
+  tests: likes
+  status: draft
+  type: gap
+  task: transform
+  prompt: swim → I enjoy ___.
+  accept:
+  - swimming
+- id: likes-0020
+  difficulty: 3
+  tests: likes
+  status: draft
+  type: gap
+  task: transform
+  prompt: sing → She enjoys ___.
+  accept:
+  - singing
+- id: likes-0021
+  difficulty: 3
+  tests: likes
+  status: draft
+  type: gap
+  task: transform
+  prompt: run → We enjoy ___.
+  accept:
+  - running
+- id: likes-0022
+  difficulty: 3
+  tests: likes
+  status: draft
+  type: gap
+  task: transform
+  prompt: write → He enjoys ___.
+  accept:
+  - writing
+- id: likes-0023
+  difficulty: 3
+  tests: likes
+  status: draft
+  type: gap
+  task: transform
+  prompt: travel → They enjoy ___.
+  accept:
+  - travelling
+  - traveling
+- id: likes-0024
+  difficulty: 3
+  tests: likes
+  status: draft
+  type: gap
+  task: transform
+  prompt: bake → I enjoy ___.
+  accept:
+  - baking

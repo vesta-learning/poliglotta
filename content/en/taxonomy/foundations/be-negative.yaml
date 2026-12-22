@@ -1,0 +1,21 @@
+slug: be-negative
+category: foundations
+level: A1
+prerequisites:
+- be-positive
+concepts:
+- be-negative
+common_errors:
+- wrong: The café aren't open today.
+  right: The café isn't open today.
+  why: be-negative
+- wrong: The tickets isn't free.
+  right: The tickets aren't free.
+  why: be-negative
+- wrong: I don't be tired.
+  right: I am not tired.
+  why: be-negative
+- wrong: You don't be alone.
+  right: You aren't alone.
+  why: be-negative
+status: draft

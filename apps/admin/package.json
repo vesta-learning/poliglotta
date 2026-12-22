@@ -1,0 +1,17 @@
+{
+  "name": "@poliglotta/admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx -y wrangler dev --port 8787",
+    "deploy": "npx -y wrangler deploy"
+  },
+  "dependencies": {
+    "@poliglotta/core": "*",
+    "@poliglotta/schema": "*"
+  },
+  "devDependencies": {
+    "wrangler": "^3.114.0"
+  }
+}

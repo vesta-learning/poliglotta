@@ -1,0 +1,225 @@
+item: have-got
+next_id: 25
+questions:
+- id: have-got-0001
+  difficulty: 1
+  tests: have-got
+  status: draft
+  type: mcq
+  prompt: She ___ got a car.
+  options:
+  - have
+  - has
+  answer: 1
+- id: have-got-0002
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: error-id
+  prompt: He have got blue eyes.
+  wrong_token: 1
+  accept:
+  - has
+- id: have-got-0003
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: gap
+  prompt: My dad ___ got a bike. (have)
+  accept:
+  - has
+- id: have-got-0004
+  difficulty: 1
+  tests: have-got
+  status: draft
+  type: mcq
+  prompt: The house ___ got a garden.
+  options:
+  - has
+  - have
+  answer: 0
+- id: have-got-0005
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: error-id
+  prompt: Lily have got a dog.
+  wrong_token: 1
+  accept:
+  - has
+- id: have-got-0006
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: gap
+  prompt: My brother ___ got a cold. (have)
+  accept:
+  - has
+- id: have-got-0007
+  difficulty: 1
+  tests: have-got
+  status: draft
+  type: mcq
+  prompt: ___ you got a pen?
+  options:
+  - Have
+  - Has
+  answer: 0
+- id: have-got-0008
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: error-id
+  prompt: Has they got a cat?
+  wrong_token: 0
+  accept:
+  - Have
+- id: have-got-0009
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: gap
+  prompt: ___ we got time? (have)
+  accept:
+  - Have
+- id: have-got-0010
+  difficulty: 1
+  tests: have-got
+  status: draft
+  type: mcq
+  prompt: ___ the boys got tickets?
+  options:
+  - Has
+  - Have
+  answer: 1
+- id: have-got-0011
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: error-id
+  prompt: Has your friends got bikes?
+  wrong_token: 0
+  accept:
+  - Have
+- id: have-got-0012
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: gap
+  prompt: ___ you got my keys? (have)
+  accept:
+  - Have
+- id: have-got-0013
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: gap
+  task: order
+  prompt: She / a brother / has got → ___
+  accept:
+  - She has got a brother.
+  - She has got a brother
+- id: have-got-0014
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: gap
+  task: order
+  prompt: a question / I / have got → ___
+  accept:
+  - I have got a question.
+  - I have got a question
+- id: have-got-0015
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: gap
+  task: order
+  prompt: you / Have / got a map? → ___
+  accept:
+  - Have you got a map?
+  - Have you got a map
+- id: have-got-0016
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: gap
+  task: order
+  prompt: He / a phone / hasn't got → ___
+  accept:
+  - He hasn't got a phone.
+  - He hasn't got a phone
+- id: have-got-0017
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: gap
+  task: order
+  prompt: Anna / got a ticket? / Has → ___
+  accept:
+  - Has Anna got a ticket?
+  - Has Anna got a ticket
+- id: have-got-0018
+  difficulty: 2
+  tests: have-got
+  status: draft
+  type: gap
+  task: order
+  prompt: They / a garden / have got → ___
+  accept:
+  - They have got a garden.
+  - They have got a garden
+- id: have-got-0019
+  difficulty: 3
+  tests: have-got
+  status: draft
+  type: gap
+  task: transform
+  prompt: We have got bikes. → She ___ a bike.
+  accept:
+  - has got
+- id: have-got-0020
+  difficulty: 3
+  tests: have-got
+  status: draft
+  type: gap
+  task: transform
+  prompt: He has got a cat. → They ___ a cat.
+  accept:
+  - have got
+- id: have-got-0021
+  difficulty: 3
+  tests: have-got
+  status: draft
+  type: gap
+  task: transform
+  prompt: I have got a car. → ___ got a car?
+  accept:
+  - Have I
+- id: have-got-0022
+  difficulty: 3
+  tests: have-got
+  status: draft
+  type: gap
+  task: transform
+  prompt: Ben has got a dog. → ___ got a dog?
+  accept:
+  - Has Ben
+- id: have-got-0023
+  difficulty: 3
+  tests: have-got
+  status: draft
+  type: gap
+  task: transform
+  prompt: She has got time. → She ___ got time. (−)
+  accept:
+  - has not
+- id: have-got-0024
+  difficulty: 3
+  tests: have-got
+  status: draft
+  type: gap
+  task: transform
+  prompt: We have got money. → We ___ got money. (−)
+  accept:
+  - have not

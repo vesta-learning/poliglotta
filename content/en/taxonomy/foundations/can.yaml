@@ -1,0 +1,15 @@
+slug: can
+category: foundations
+level: A1
+prerequisites:
+- subject-pronouns
+concepts:
+- can
+common_errors:
+- wrong: She cans swim.
+  right: She can swim.
+  why: can
+- wrong: Can I to play here?
+  right: Can I play here?
+  why: can
+status: draft

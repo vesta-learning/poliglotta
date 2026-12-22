@@ -1,0 +1,94 @@
+item: imperative
+questions:
+- id: imperative-0001
+  explanation: Turn left here. Start the instruction with a base verb and no ending.
+  status: draft
+  distractors:
+    '0': Start the instruction with a base verb and no ending.
+- id: imperative-0002
+  explanation: Turn right at the shop. Start the instruction with a base verb and no ending.
+  status: draft
+- id: imperative-0003
+  explanation: Turn the page, please. Start the instruction with a base verb and no ending.
+  status: draft
+- id: imperative-0004
+  explanation: Turn off the light. Start the instruction with a base verb and no ending.
+  status: draft
+  distractors:
+    '1': Start the instruction with a base verb and no ending.
+- id: imperative-0005
+  explanation: Turn on the radio. Start the instruction with a base verb and no ending.
+  status: draft
+- id: imperative-0006
+  explanation: Turn around slowly. Start the instruction with a base verb and no ending.
+  status: draft
+- id: imperative-0007
+  explanation: Don't touch the glass. Use don't for a negative instruction even to one person.
+  status: draft
+  distractors:
+    '1': Use don't for a negative instruction even to one person.
+- id: imperative-0008
+  explanation: Don't run inside. Use don't for a negative instruction even to one person.
+  status: draft
+- id: imperative-0009
+  explanation: Don't open the box. Use don't for a negative instruction even to one person.
+  status: draft
+- id: imperative-0010
+  explanation: Don't forget your bag. Use don't for a negative instruction even to one person.
+  status: draft
+  distractors:
+    '0': Use don't for a negative instruction even to one person.
+- id: imperative-0011
+  explanation: Don't sit there. Use don't for a negative instruction even to one person.
+  status: draft
+- id: imperative-0012
+  explanation: Don't eat in class. Use don't for a negative instruction even to one person.
+  status: draft
+- id: imperative-0013
+  explanation: Close the door please. — Begin an instruction with a base verb. The subject you is understood. For
+    a negative instruction put don't before the base verb. Please makes a request more polite.
+  status: draft
+- id: imperative-0014
+  explanation: Don't touch the stove. — Begin an instruction with a base verb. The subject you is understood. For
+    a negative instruction put don't before the base verb. Please makes a request more polite.
+  status: draft
+- id: imperative-0015
+  explanation: Open your books please. — Begin an instruction with a base verb. The subject you is understood. For
+    a negative instruction put don't before the base verb. Please makes a request more polite.
+  status: draft
+- id: imperative-0016
+  explanation: Don't cross the road. — Begin an instruction with a base verb. The subject you is understood. For
+    a negative instruction put don't before the base verb. Please makes a request more polite.
+  status: draft
+- id: imperative-0017
+  explanation: Put the cup here. — Begin an instruction with a base verb. The subject you is understood. For a negative
+    instruction put don't before the base verb. Please makes a request more polite.
+  status: draft
+- id: imperative-0018
+  explanation: Take your bag please. — Begin an instruction with a base verb. The subject you is understood. For
+    a negative instruction put don't before the base verb. Please makes a request more polite.
+  status: draft
+- id: imperative-0019
+  explanation: Do not come in. (−) — Begin an instruction with a base verb. The subject you is understood. For a
+    negative instruction put don't before the base verb. Please makes a request more polite.
+  status: draft
+- id: imperative-0020
+  explanation: Do not sit down. (−) — Begin an instruction with a base verb. The subject you is understood. For
+    a negative instruction put don't before the base verb. Please makes a request more polite.
+  status: draft
+- id: imperative-0021
+  explanation: Turn left. (+) — Begin an instruction with a base verb. The subject you is understood. For a negative
+    instruction put don't before the base verb. Please makes a request more polite.
+  status: draft
+- id: imperative-0022
+  explanation: Open it. (+) — Begin an instruction with a base verb. The subject you is understood. For a negative
+    instruction put don't before the base verb. Please makes a request more polite.
+  status: draft
+- id: imperative-0023
+  explanation: Do not wait here. (−) — Begin an instruction with a base verb. The subject you is understood. For
+    a negative instruction put don't before the base verb. Please makes a request more polite.
+  status: draft
+- id: imperative-0024
+  explanation: Look up. (+) — Begin an instruction with a base verb. The subject you is understood. For a negative
+    instruction put don't before the base verb. Please makes a request more polite.
+  status: draft

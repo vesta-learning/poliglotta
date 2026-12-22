@@ -1,0 +1,229 @@
+item: countability
+next_id: 25
+questions:
+- id: countability-0001
+  difficulty: 1
+  tests: countability
+  status: draft
+  type: mcq
+  prompt: The rice ___ ready.
+  options:
+  - are
+  - is
+  answer: 1
+- id: countability-0002
+  difficulty: 1
+  tests: countability
+  status: draft
+  type: mcq
+  prompt: The water ___ clean.
+  options:
+  - is
+  - are
+  answer: 0
+- id: countability-0003
+  difficulty: 2
+  tests: countability
+  status: draft
+  type: gap
+  prompt: The milk ___ fresh. (be)
+  accept:
+  - is
+- id: countability-0004
+  difficulty: 1
+  tests: countability
+  status: draft
+  type: mcq
+  prompt: The bread ___ warm.
+  options:
+  - is
+  - are
+  answer: 0
+- id: countability-0005
+  difficulty: 1
+  tests: countability
+  status: draft
+  type: mcq
+  prompt: The sugar ___ in the bowl.
+  options:
+  - are
+  - is
+  answer: 1
+- id: countability-0006
+  difficulty: 2
+  tests: countability
+  status: draft
+  type: gap
+  prompt: The butter ___ soft. (be)
+  accept:
+  - is
+- id: countability-0007
+  difficulty: 1
+  tests: countability
+  status: draft
+  type: mcq
+  prompt: Two cups of tea ___ ready.
+  options:
+  - are
+  - is
+  answer: 0
+- id: countability-0008
+  difficulty: 1
+  tests: countability
+  status: draft
+  type: mcq
+  prompt: Three bottles of milk ___ here.
+  options:
+  - is
+  - are
+  answer: 1
+- id: countability-0009
+  difficulty: 2
+  tests: countability
+  status: draft
+  type: gap
+  prompt: The bags of rice ___ heavy. (be)
+  accept:
+  - are
+- id: countability-0010
+  difficulty: 1
+  tests: countability
+  status: draft
+  type: mcq
+  prompt: Two glasses of water ___ on the table.
+  options:
+  - is
+  - are
+  answer: 1
+- id: countability-0011
+  difficulty: 1
+  tests: countability
+  status: draft
+  type: mcq
+  prompt: Four boxes of sugar ___ open.
+  options:
+  - are
+  - is
+  answer: 0
+- id: countability-0012
+  difficulty: 2
+  tests: countability
+  status: draft
+  type: gap
+  prompt: Both jars of honey ___ full. (be)
+  accept:
+  - are
+- id: countability-0013
+  difficulty: 2
+  tests: countability
+  status: draft
+  type: gap
+  task: order
+  prompt: in the bag / is / The flour → ___
+  accept:
+  - The flour is in the bag.
+  - The flour is in the bag
+- id: countability-0014
+  difficulty: 2
+  tests: countability
+  status: draft
+  type: gap
+  task: order
+  prompt: We / a loaf of bread / need → ___
+  accept:
+  - We need a loaf of bread.
+  - We need a loaf of bread
+- id: countability-0015
+  difficulty: 2
+  tests: countability
+  status: draft
+  type: gap
+  task: order
+  prompt: on the plate / are / The apples → ___
+  accept:
+  - The apples are on the plate.
+  - The apples are on the plate
+- id: countability-0016
+  difficulty: 2
+  tests: countability
+  status: draft
+  type: gap
+  task: order
+  prompt: wants / He / a glass of milk → ___
+  accept:
+  - He wants a glass of milk.
+  - He wants a glass of milk
+- id: countability-0017
+  difficulty: 2
+  tests: countability
+  status: draft
+  type: gap
+  task: order
+  prompt: are / empty / Two cups → ___
+  accept:
+  - Two cups are empty.
+  - Two cups are empty
+- id: countability-0018
+  difficulty: 2
+  tests: countability
+  status: draft
+  type: gap
+  task: order
+  prompt: is / The cheese / in the fridge → ___
+  accept:
+  - The cheese is in the fridge.
+  - The cheese is in the fridge
+- id: countability-0019
+  difficulty: 3
+  tests: countability
+  status: draft
+  type: gap
+  task: transform
+  prompt: a cup of tea → two ___ of tea
+  accept:
+  - cups
+- id: countability-0020
+  difficulty: 3
+  tests: countability
+  status: draft
+  type: gap
+  task: transform
+  prompt: a bottle of juice → three ___ of juice
+  accept:
+  - bottles
+- id: countability-0021
+  difficulty: 3
+  tests: countability
+  status: draft
+  type: gap
+  task: transform
+  prompt: a slice of bread → two ___ of bread
+  accept:
+  - slices
+- id: countability-0022
+  difficulty: 3
+  tests: countability
+  status: draft
+  type: gap
+  task: transform
+  prompt: a bag of sugar → four ___ of sugar
+  accept:
+  - bags
+- id: countability-0023
+  difficulty: 3
+  tests: countability
+  status: draft
+  type: gap
+  task: transform
+  prompt: a bowl of soup → three ___ of soup
+  accept:
+  - bowls
+- id: countability-0024
+  difficulty: 3
+  tests: countability
+  status: draft
+  type: gap
+  task: transform
+  prompt: a glass of water → two ___ of water
+  accept:
+  - glasses

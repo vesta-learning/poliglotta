@@ -1,0 +1,16 @@
+slug: now-vs-usually
+category: foundations
+level: A1
+prerequisites:
+- continuous
+- frequency
+concepts:
+- now-vs-usually
+common_errors:
+- wrong: Look! Tom is read your letter right now.
+  right: Look! Tom is reading your letter right now.
+  why: now-vs-usually
+- wrong: We usually walking home.
+  right: We usually walk home.
+  why: now-vs-usually
+status: draft

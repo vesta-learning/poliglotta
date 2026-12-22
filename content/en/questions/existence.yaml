@@ -1,0 +1,225 @@
+item: existence
+next_id: 25
+questions:
+- id: existence-0001
+  difficulty: 1
+  tests: existence
+  status: draft
+  type: mcq
+  prompt: There ___ a lamp here.
+  options:
+  - are
+  - is
+  answer: 1
+- id: existence-0002
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: error-id
+  prompt: There are a letter for you.
+  wrong_token: 1
+  accept:
+  - is
+- id: existence-0003
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: gap
+  prompt: There ___ one chair left. (be)
+  accept:
+  - is
+- id: existence-0004
+  difficulty: 1
+  tests: existence
+  status: draft
+  type: mcq
+  prompt: There ___ a park nearby.
+  options:
+  - is
+  - are
+  answer: 0
+- id: existence-0005
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: error-id
+  prompt: There are an egg in the bowl.
+  wrong_token: 1
+  accept:
+  - is
+- id: existence-0006
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: gap
+  prompt: There ___ a bed upstairs. (be)
+  accept:
+  - is
+- id: existence-0007
+  difficulty: 1
+  tests: existence
+  status: draft
+  type: mcq
+  prompt: There ___ two windows.
+  options:
+  - are
+  - is
+  answer: 0
+- id: existence-0008
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: error-id
+  prompt: There is three dogs outside.
+  wrong_token: 1
+  accept:
+  - are
+- id: existence-0009
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: gap
+  prompt: There ___ many buses. (be)
+  accept:
+  - are
+- id: existence-0010
+  difficulty: 1
+  tests: existence
+  status: draft
+  type: mcq
+  prompt: There ___ four beds.
+  options:
+  - is
+  - are
+  answer: 1
+- id: existence-0011
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: error-id
+  prompt: There is some keys here.
+  wrong_token: 1
+  accept:
+  - are
+- id: existence-0012
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: gap
+  prompt: There ___ six pages. (be)
+  accept:
+  - are
+- id: existence-0013
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: gap
+  task: order
+  prompt: a bus stop / is / There → ___
+  accept:
+  - There is a bus stop.
+  - There is a bus stop
+- id: existence-0014
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: gap
+  task: order
+  prompt: are / There / two doors → ___
+  accept:
+  - There are two doors.
+  - There are two doors
+- id: existence-0015
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: gap
+  task: order
+  prompt: there / Is / any milk? → ___
+  accept:
+  - Is there any milk?
+  - Is there any milk
+- id: existence-0016
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: gap
+  task: order
+  prompt: any tickets? / there / Are → ___
+  accept:
+  - Are there any tickets?
+  - Are there any tickets
+- id: existence-0017
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: gap
+  task: order
+  prompt: isn't / There / a lift → ___
+  accept:
+  - There isn't a lift.
+  - There isn't a lift
+- id: existence-0018
+  difficulty: 2
+  tests: existence
+  status: draft
+  type: gap
+  task: order
+  prompt: aren't / any towels / There → ___
+  accept:
+  - There aren't any towels.
+  - There aren't any towels
+- id: existence-0019
+  difficulty: 3
+  tests: existence
+  status: draft
+  type: gap
+  task: transform
+  prompt: There is a shop. → There ___ two shops.
+  accept:
+  - are
+- id: existence-0020
+  difficulty: 3
+  tests: existence
+  status: draft
+  type: gap
+  task: transform
+  prompt: There are two rooms. → There ___ one room.
+  accept:
+  - is
+- id: existence-0021
+  difficulty: 3
+  tests: existence
+  status: draft
+  type: gap
+  task: transform
+  prompt: There is a gate. → ___ a gate?
+  accept:
+  - Is there
+- id: existence-0022
+  difficulty: 3
+  tests: existence
+  status: draft
+  type: gap
+  task: transform
+  prompt: There are beds. → ___ beds?
+  accept:
+  - Are there
+- id: existence-0023
+  difficulty: 3
+  tests: existence
+  status: draft
+  type: gap
+  task: transform
+  prompt: There is a lake. → There ___ a lake. (−)
+  accept:
+  - is not
+- id: existence-0024
+  difficulty: 3
+  tests: existence
+  status: draft
+  type: gap
+  task: transform
+  prompt: There are six toys. → There ___ six toys. (−)
+  accept:
+  - are not

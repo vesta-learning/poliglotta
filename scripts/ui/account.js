@@ -1,0 +1,899 @@
+(function () {
+  if (window.__poliglottaAccountInit) return
+  window.__poliglottaAccountInit = true
+
+  var SESSION_KEY = 'polyglotta.session.v1'
+  var API_ORIGIN_KEY = 'polyglotta.apiOrigin'
+  var DEFAULT_API_ORIGIN = 'https://admin.poliglotta.org'
+  var EXCLUDED_SYNC_KEYS = {
+    'polyglotta.session.v1': true,
+    'polyglotta.apiOrigin': true,
+  }
+
+  function isIt() {
+    return (document.documentElement.lang || '').toLowerCase().startsWith('it')
+  }
+
+  function t(itText, enText) {
+    return isIt() ? itText : enText
+  }
+
+  function getApiBase() {
+    try {
+      var custom = (localStorage.getItem(API_ORIGIN_KEY) || '').trim()
+      if (custom && /^https?:\/\//i.test(custom)) return custom.replace(/\/+$/, '')
+    } catch (e) {}
+    return DEFAULT_API_ORIGIN
+  }
+
+  function readSession() {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY)
+      if (!raw) return null
+      var parsed = JSON.parse(raw)
+      if (!parsed || typeof parsed.token !== 'string' || !parsed.token) return null
+      var exp = parsed.expiresAt || parsed.expires_at
+      if (exp && Number.isFinite(Date.parse(exp)) && Date.parse(exp) <= Date.now()) {
+        localStorage.removeItem(SESSION_KEY)
+        return null
+      }
+      return parsed
+    } catch (e) {
+      return null
+    }
+  }
+
+  function writeSession(data) {
+    if (!data || typeof data.token !== 'string' || !data.token) return null
+    var exp = data.expiresAt || data.expires_at || new Date(Date.now() + 30 * 24 * 3600 * 1000).toISOString()
+    var session = {
+      token: data.token,
+      expiresAt: exp,
+      user: data.user || {},
+    }
+    try {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session))
+    } catch (e) {}
+    updateTrigger()
+    return session
+  }
+
+  var LEVEL_TIERS = [
+    { level: 1, ring: 'ring-slate', it: 'Apprendista', en: 'Apprentice' },
+    { level: 2, ring: 'ring-copper', it: 'Esploratore', en: 'Explorer' },
+    { level: 3, ring: 'ring-emerald', it: 'Revisore', en: 'Reviewer' },
+    { level: 4, ring: 'ring-gold', it: 'Mentore', en: 'Mentor' },
+    { level: 5, ring: 'ring-royal', it: 'Maestro', en: 'Master' },
+  ]
+  var cachedRep = null
+  var cachedRepKey = ''
+
+  function getTier(lvl) {
+    var n = Math.max(1, Math.min(5, Math.floor(Number(lvl) || 1)))
+    return LEVEL_TIERS[n - 1]
+  }
+
+  function defaultReputation() {
+    var tier = getTier(1)
+    return {
+      level: 1,
+      ring: tier.ring,
+      badge: t(tier.it, tier.en),
+      xp: 0,
+      levelStartXp: 0,
+      nextLevelXp: 100,
+      multiplier: 1,
+      votesAligned: 0,
+    }
+  }
+
+  function normalizeReputation(raw) {
+    if (!raw || typeof raw !== 'object') return defaultReputation()
+    var lvl = Math.max(1, Math.min(5, Math.floor(Number(raw.level) || 1)))
+    var tier = getTier(lvl)
+    var badge = (typeof raw.badge === 'string' && raw.badge.trim())
+      || (typeof raw.badge_name === 'string' && raw.badge_name.trim())
+      || t(tier.it, tier.en)
+    var xpRaw = raw.xp !== undefined ? raw.xp : raw.total_xp
+    var xp = Math.max(0, Number(xpRaw) || 0)
+    var startRaw = raw.level_start_xp !== undefined ? raw.level_start_xp : raw.current_level_xp
+    var levelStartXp = Math.max(0, Number(startRaw) || 0)
+    var nextRaw = raw.next_level_xp !== undefined ? raw.next_level_xp : raw.nextLevelXp
+    var nextLevelXp = Math.max(levelStartXp + 1, Number(nextRaw !== undefined ? nextRaw : 100) || 100)
+    var multSource = raw.credibility_multiplier !== undefined
+      ? raw.credibility_multiplier
+      : (raw.multiplier !== undefined ? raw.multiplier : raw.weight)
+    var multRaw = Number(multSource !== undefined ? multSource : 1)
+    var multiplier = Number.isFinite(multRaw) && multRaw > 0 ? multRaw : 1
+    var votesRaw = raw.votes_aligned !== undefined ? raw.votes_aligned : raw.aligned_votes
+    var votesAligned = Math.max(0, Math.floor(Number(votesRaw) || 0))
+    return {
+      level: lvl,
+      ring: tier.ring,
+      badge: badge,
+      xp: xp,
+      levelStartXp: levelStartXp,
+      nextLevelXp: nextLevelXp,
+      multiplier: multiplier,
+      votesAligned: votesAligned,
+    }
+  }
+
+  function userInitial(session) {
+    var handle = userHandle(session).replace(/^@+/, '')
+    var match = handle.match(/[A-Za-z0-9À-ÖØ-öø-ÿ]/)
+    return match ? match[0].toUpperCase() : 'P'
+  }
+
+  function isStaffRole(role) {
+    var r = String(role || '').toLowerCase()
+    return r === 'teacher' || r === 'moderator' || r === 'admin'
+  }
+
+  function clearSession() {
+    cachedRep = null
+    cachedRepKey = ''
+    try {
+      localStorage.removeItem(SESSION_KEY)
+    } catch (e) {}
+    updateTrigger()
+  }
+
+  function el(parent, tag, text, cls) {
+    var node = document.createElement(tag)
+    if (text) node.textContent = text
+    if (cls) node.className = cls
+    if (parent) parent.append(node)
+    return node
+  }
+
+  function collectProgressKeys() {
+    var out = {}
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i)
+        if (!k || !k.startsWith('polyglotta.') || EXCLUDED_SYNC_KEYS[k]) continue
+        var raw = localStorage.getItem(k)
+        if (raw === null) continue
+        try {
+          out[k] = JSON.parse(raw)
+        } catch (e) {
+          out[k] = raw
+        }
+      }
+    } catch (e) {}
+    return out
+  }
+
+  function restoreProgressKeys(payload) {
+    var map = payload && typeof payload.progress === 'object' && payload.progress !== null
+      ? payload.progress
+      : payload
+    if (!map || typeof map !== 'object') return 0
+    var count = 0
+    for (var k of Object.keys(map)) {
+      if (!k.startsWith('polyglotta.') || EXCLUDED_SYNC_KEYS[k]) continue
+      var v = map[k]
+      try {
+        localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v))
+        count++
+      } catch (e) {}
+    }
+    return count
+  }
+
+  function userHandle(session) {
+    var u = session && session.user ? session.user : {}
+    var raw = u.username || (typeof u.email === 'string' ? u.email.split('@')[0] : '') || 'account'
+    return '@' + String(raw).replace(/^@+/, '')
+  }
+
+  function userRole(session) {
+    var u = session && session.user ? session.user : {}
+    return String(u.role || u.ruolo || 'learner')
+  }
+
+  function isValidHttpsOrEmpty(value) {
+    if (!value) return true
+    try {
+      var u = new URL(value)
+      return u.protocol === 'https:'
+    } catch (e) {
+      return false
+    }
+  }
+
+  function setStatus(node, msg, kind) {
+    if (!node) return
+    node.textContent = msg || ''
+    node.className = 'account-status' + (kind ? ' is-' + kind : '')
+  }
+
+  function unreachableMessage() {
+    return t(
+      'Server di sincronizzazione non raggiungibile. La modalità ospite locale e il backup JSON restano pienamente disponibili.',
+      'Sync server is currently unreachable. Guest local mode and JSON backup remain fully available.'
+    )
+  }
+
+  async function apiFetch(path, options) {
+    var opts = options || {}
+    var headers = Object.assign({ Accept: 'application/json' }, opts.headers || {})
+    if (opts.body !== undefined && !headers['Content-Type']) {
+      headers['Content-Type'] = 'application/json'
+    }
+    var session = readSession()
+    if (opts.auth !== false && session && session.token) {
+      headers.Authorization = 'Bearer ' + session.token
+    }
+    var res = await fetch(getApiBase() + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+    })
+    var data = null
+    try {
+      data = await res.json()
+    } catch (e) {}
+    return { res: res, data: data }
+  }
+
+  var controls = document.querySelector('.header-controls') || document.querySelector('header')
+  var trigger = document.createElement('button')
+  trigger.type = 'button'
+  trigger.className = 'account-btn'
+  trigger.dataset.accountTrigger = 'true'
+  if (controls) {
+    controls.append(trigger)
+  }
+
+  var dialog = document.createElement('dialog')
+  dialog.className = 'account-dialog'
+  dialog.setAttribute('aria-labelledby', 'account-dialog-title')
+  document.body.append(dialog)
+
+  dialog.addEventListener('click', function (e) {
+    if (e.target === dialog) dialog.close()
+  })
+
+  var activeTab = 'login'
+  var pendingRecovery = null
+
+  function createUserIcon() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('fill', 'none')
+    svg.setAttribute('stroke', 'currentColor')
+    svg.setAttribute('stroke-width', '1.9')
+    svg.setAttribute('stroke-linecap', 'round')
+    svg.setAttribute('stroke-linejoin', 'round')
+    svg.setAttribute('aria-hidden', 'true')
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+    c.setAttribute('cx', '12')
+    c.setAttribute('cy', '8')
+    c.setAttribute('r', '4')
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    p.setAttribute('d', 'M4 20c0-4 3.6-7 8-7s8 3 8 7')
+    svg.append(c, p)
+    return svg
+  }
+
+  function updateTrigger() {
+    var session = readSession()
+    trigger.replaceChildren()
+    if (session) {
+      var handle = userHandle(session)
+      var rep = cachedRep && cachedRepKey === handle ? cachedRep : defaultReputation()
+      var ring = el(trigger, 'span', userInitial(session), 'avatar-ring ' + rep.ring)
+      ring.setAttribute('aria-hidden', 'true')
+      el(trigger, 'span', handle, 'account-btn-handle')
+      trigger.classList.add('signed-in')
+      var label = t('Account di ', 'Account for ') + handle
+      trigger.setAttribute('aria-label', label)
+      trigger.title = label
+    } else {
+      trigger.append(createUserIcon())
+      el(trigger, 'span', t('Accedi', 'Sign in'))
+      trigger.classList.remove('signed-in')
+      var guestTip = t('Accedi o sincronizza i progressi (opzionale)', 'Sign in or sync progress (optional)')
+      trigger.setAttribute('aria-label', guestTip)
+      trigger.title = guestTip
+    }
+  }
+
+  function renderDialog() {
+    dialog.replaceChildren()
+    var session = readSession()
+
+    var shell = el(dialog, 'div', '', 'account-shell')
+    var head = el(shell, 'div', '', 'account-head')
+    var title = el(head, 'h2', '', 'account-title')
+    title.id = 'account-dialog-title'
+    title.textContent = session
+      ? t('Profilo account', 'Account profile')
+      : t('Account Poliglotta', 'Poliglotta Account')
+
+    var closeBtn = el(head, 'button', '×', 'account-close')
+    closeBtn.type = 'button'
+    closeBtn.setAttribute('aria-label', t('Chiudi', 'Close'))
+    closeBtn.onclick = function () { dialog.close() }
+
+    if (session && pendingRecovery) {
+      renderRecoveryBox(shell, pendingRecovery)
+    } else if (session) {
+      renderAccountView(shell, session)
+    } else {
+      renderAuthView(shell)
+    }
+  }
+
+  function renderRecoveryBox(shell, code) {
+    var box = el(shell, 'div', '', 'account-recovery-box')
+    el(box, 'strong', t('Salva il tuo codice di recupero', 'Save your recovery code'))
+    el(
+      box,
+      'p',
+      t(
+        'Non raccogliamo email per la tua privacy. Questo codice viene mostrato una sola volta: è l’unico modo per ripristinare la password.',
+        'We do not collect email addresses. This code is shown once and is the only way to recover your password.'
+      ),
+      'account-note'
+    )
+    var codeRow = el(box, 'div', '', 'account-recovery-row')
+    el(codeRow, 'code', code, 'account-recovery-code')
+    var copyBtn = el(codeRow, 'button', t('Copia', 'Copy'))
+    copyBtn.type = 'button'
+    copyBtn.onclick = function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () {
+          copyBtn.textContent = t('Copiato!', 'Copied!')
+        }).catch(function () {})
+      }
+    }
+    var doneBtn = el(box, 'button', t('L’ho salvato, continua', 'I saved it, continue'), 'primary account-submit')
+    doneBtn.type = 'button'
+    doneBtn.onclick = function () {
+      pendingRecovery = null
+      renderDialog()
+    }
+  }
+
+  function renderAuthView(shell) {
+    el(
+      shell,
+      'p',
+      t(
+        'Studiare come ospite resta sempre gratuito e salvato nel browser. L’account serve solo per sincronizzare i progressi tra dispositivi.',
+        'Studying as a guest is always free and saved in your browser. An account is only needed to sync progress across devices.'
+      ),
+      'account-note'
+    )
+
+    var tabs = el(shell, 'div', '', 'account-tabs')
+    tabs.setAttribute('role', 'tablist')
+
+    var loginTab = el(tabs, 'button', t('Accedi', 'Login'), 'account-tab')
+    loginTab.type = 'button'
+    loginTab.setAttribute('role', 'tab')
+    loginTab.setAttribute('aria-selected', String(activeTab === 'login'))
+    if (activeTab === 'login') loginTab.classList.add('is-active')
+    loginTab.onclick = function () {
+      activeTab = 'login'
+      renderDialog()
+    }
+
+    var regTab = el(tabs, 'button', t('Registrati', 'Register'), 'account-tab')
+    regTab.type = 'button'
+    regTab.setAttribute('role', 'tab')
+    regTab.setAttribute('aria-selected', String(activeTab === 'register'))
+    if (activeTab === 'register') regTab.classList.add('is-active')
+    regTab.onclick = function () {
+      activeTab = 'register'
+      renderDialog()
+    }
+
+    var recTab = el(tabs, 'button', t('Recupera', 'Recover'), 'account-tab')
+    recTab.type = 'button'
+    recTab.setAttribute('role', 'tab')
+    recTab.setAttribute('aria-selected', String(activeTab === 'recover'))
+    if (activeTab === 'recover') recTab.classList.add('is-active')
+    recTab.onclick = function () {
+      activeTab = 'recover'
+      renderDialog()
+    }
+
+    var form = el(shell, 'form', '', 'account-form')
+    var status = el(shell, 'p', '', 'account-status')
+    status.setAttribute('role', 'status')
+
+    if (activeTab === 'login') {
+      var idLabel = el(form, 'label', t('Nome utente', 'Username'))
+      var idInput = el(idLabel, 'input')
+      idInput.type = 'text'
+      idInput.name = 'identifier'
+      idInput.required = true
+      idInput.autocomplete = 'username'
+      idInput.placeholder = t('es. giulia_en', 'e.g. giulia_en')
+
+      var pwLabel = el(form, 'label', 'Password')
+      var pwInput = el(pwLabel, 'input')
+      pwInput.type = 'password'
+      pwInput.name = 'password'
+      pwInput.required = true
+      pwInput.autocomplete = 'current-password'
+
+      el(
+        form,
+        'small',
+        t('Sessione locale di 30 giorni salvata su questo dispositivo.', '30-day session stored in this browser.'),
+        'account-hint'
+      )
+
+      var submitLogin = el(form, 'button', t('Accedi', 'Sign in'), 'primary account-submit')
+      submitLogin.type = 'submit'
+
+      form.onsubmit = async function (e) {
+        e.preventDefault()
+        var identifier = idInput.value.trim()
+        var password = pwInput.value
+        if (!identifier || !password) return
+        submitLogin.disabled = true
+        setStatus(status, t('Accesso in corso…', 'Signing in…'), '')
+        try {
+          var out = await apiFetch('/api/auth/login', {
+            method: 'POST',
+            auth: false,
+            body: { identifier: identifier, email: identifier, password: password },
+          })
+          if (!out.res.ok) {
+            var errMsg = (out.data && out.data.error) || (
+              out.res.status === 401
+                ? t('Credenziali non valide.', 'Invalid credentials.')
+                : out.res.status >= 500 || out.res.status === 404
+                  ? unreachableMessage()
+                  : t('Impossibile accedere.', 'Unable to sign in.')
+            )
+            setStatus(status, errMsg, 'error')
+            return
+          }
+          if (!out.data || !out.data.token) {
+            setStatus(status, unreachableMessage(), 'error')
+            return
+          }
+          writeSession(out.data)
+          renderDialog()
+        } catch (err) {
+          setStatus(status, unreachableMessage(), 'error')
+        } finally {
+          submitLogin.disabled = false
+        }
+      }
+    } else if (activeTab === 'recover') {
+      var recUserLabel = el(form, 'label', t('Nome utente', 'Username'))
+      var recUserInput = el(recUserLabel, 'input')
+      recUserInput.type = 'text'
+      recUserInput.required = true
+      recUserInput.autocomplete = 'username'
+
+      var recCodeLabel = el(form, 'label', t('Codice di recupero', 'Recovery code'))
+      var recCodeInput = el(recCodeLabel, 'input')
+      recCodeInput.type = 'text'
+      recCodeInput.required = true
+      recCodeInput.placeholder = 'PG-XXXX-XXXX-XXXX-XXXX'
+      recCodeInput.autocomplete = 'off'
+
+      var recPwLabel = el(form, 'label', t('Nuova password', 'New password'))
+      var recPwInput = el(recPwLabel, 'input')
+      recPwInput.type = 'password'
+      recPwInput.required = true
+      recPwInput.minLength = 8
+      recPwInput.autocomplete = 'new-password'
+
+      var submitRec = el(form, 'button', t('Ripristina accesso', 'Recover account'), 'primary account-submit')
+      submitRec.type = 'submit'
+
+      form.onsubmit = async function (e) {
+        e.preventDefault()
+        submitRec.disabled = true
+        setStatus(status, t('Verifica in corso…', 'Verifying…'), '')
+        try {
+          var out = await apiFetch('/api/auth/recover', {
+            method: 'POST',
+            auth: false,
+            body: {
+              username: recUserInput.value.trim(),
+              recovery_code: recCodeInput.value.trim(),
+              new_password: recPwInput.value,
+            },
+          })
+          if (!out.res.ok) {
+            setStatus(status, (out.data && out.data.error) || t('Codice non valido.', 'Invalid code.'), 'error')
+            return
+          }
+          if (out.data && out.data.token) {
+            pendingRecovery = out.data.recovery_code || null
+            writeSession(out.data)
+            renderDialog()
+          }
+        } catch (err) {
+          setStatus(status, unreachableMessage(), 'error')
+        } finally {
+          submitRec.disabled = false
+        }
+      }
+    } else {
+      var userLabel = el(form, 'label', t('Nome utente', 'Username'))
+      var userInput = el(userLabel, 'input')
+      userInput.type = 'text'
+      userInput.name = 'username'
+      userInput.required = true
+      userInput.minLength = 3
+      userInput.maxLength = 30
+      userInput.autocomplete = 'username'
+      userInput.placeholder = 'es. giulia_en'
+
+      var regPwLabel = el(form, 'label', 'Password')
+      var regPwInput = el(regPwLabel, 'input')
+      regPwInput.type = 'password'
+      regPwInput.name = 'password'
+      regPwInput.required = true
+      regPwInput.minLength = 8
+      regPwInput.autocomplete = 'new-password'
+
+      var regPw2Label = el(form, 'label', t('Conferma password', 'Confirm password'))
+      var regPw2Input = el(regPw2Label, 'input')
+      regPw2Input.type = 'password'
+      regPw2Input.name = 'confirm_password'
+      regPw2Input.required = true
+      regPw2Input.minLength = 8
+      regPw2Input.autocomplete = 'new-password'
+
+      el(
+        form,
+        'small',
+        t(
+          'Nessuna email richiesta. Salva il codice di recupero che apparirà dopo la registrazione: è l’unico modo per ripristinare l’accesso.',
+          'No email collected. Save the recovery code shown after signup — it is the only way to recover your account.'
+        ),
+        'account-hint'
+      )
+
+      var submitReg = el(form, 'button', t('Crea account', 'Create account'), 'primary account-submit')
+      submitReg.type = 'submit'
+
+      form.onsubmit = async function (e) {
+        e.preventDefault()
+        var username = userInput.value.trim().replace(/^@+/, '')
+        var password = regPwInput.value
+        var confirmPassword = regPw2Input.value
+        if (!username || !password) return
+        if (password !== confirmPassword) {
+          setStatus(status, t('Le password non coincidono.', 'Passwords do not match.'), 'error')
+          return
+        }
+        submitReg.disabled = true
+        setStatus(status, t('Registrazione in corso…', 'Creating account…'), '')
+        try {
+          var out = await apiFetch('/api/auth/register', {
+            method: 'POST',
+            auth: false,
+            body: { username: username, password: password },
+          })
+          if (!out.res.ok) {
+            var errMsg = (out.data && out.data.error) || (
+              out.res.status >= 500 || out.res.status === 404
+                ? unreachableMessage()
+                : t('Impossibile creare l’account.', 'Unable to create account.')
+            )
+            setStatus(status, errMsg, 'error')
+            return
+          }
+          if (out.data && out.data.token) {
+            pendingRecovery = out.data.recovery_code || null
+            writeSession(out.data)
+            renderDialog()
+          } else {
+            activeTab = 'login'
+            renderDialog()
+            var afterStatus = dialog.querySelector('.account-status')
+            setStatus(
+              afterStatus,
+              t('Account creato. Ora puoi accedere.', 'Account created. You can sign in now.'),
+              'ok'
+            )
+          }
+        } catch (err) {
+          setStatus(status, unreachableMessage(), 'error')
+        } finally {
+          submitReg.disabled = false
+        }
+      }
+    }
+  }
+
+  function renderAccountView(shell, session) {
+    var user = session.user || {}
+    var handle = userHandle(session)
+    var role = userRole(session)
+    var initialRep = cachedRep && cachedRepKey === handle ? cachedRep : defaultReputation()
+
+    // Reputation & Avatar Ring card
+    var repCard = el(shell, 'div', '', 'account-rep-card')
+    var repTop = el(repCard, 'div', '', 'account-rep-top')
+    var avatar = el(repTop, 'span', userInitial(session), 'avatar-ring is-lg ' + initialRep.ring)
+    avatar.setAttribute('aria-hidden', 'true')
+
+    var repMeta = el(repTop, 'div', '', 'account-rep-meta')
+    el(repMeta, 'span', handle, 'account-handle')
+    var badges = el(repMeta, 'div', '', 'account-rep-badges')
+    el(badges, 'span', role, 'account-role-badge')
+    var badgePill = el(badges, 'span', 'Lv. ' + initialRep.level + ' · ' + initialRep.badge, 'level-badge-pill')
+    if (user.email) el(repMeta, 'small', String(user.email), 'account-email')
+
+    var xpWrap = el(repCard, 'div', '', 'account-xp-wrap')
+    var xpLabelRow = el(xpWrap, 'div', '', 'account-xp-label')
+    el(xpLabelRow, 'span', t('Progresso XP', 'XP progress'))
+    var xpValueText = el(xpLabelRow, 'span', initialRep.xp + ' / ' + initialRep.nextLevelXp + ' XP')
+    var xpTrack = el(xpWrap, 'div', '', 'account-xp-track')
+    xpTrack.setAttribute('role', 'progressbar')
+    var xpFill = el(xpTrack, 'div', '', 'account-xp-fill')
+
+    var statsRow = el(repCard, 'div', '', 'account-rep-stats')
+    var multBox = el(statsRow, 'div', '', 'account-rep-stat')
+    var multVal = el(multBox, 'strong', initialRep.multiplier.toFixed(2) + '×')
+    el(multBox, 'small', t('Affidabilità', 'Credibility'))
+    var votesBox = el(statsRow, 'div', '', 'account-rep-stat')
+    var votesVal = el(votesBox, 'strong', String(initialRep.votesAligned))
+    el(votesBox, 'small', t('Voti allineati', 'Aligned votes'))
+
+    function applyReputation(rep) {
+      avatar.className = 'avatar-ring is-lg ' + rep.ring
+      badgePill.textContent = 'Lv. ' + rep.level + ' · ' + rep.badge
+      xpValueText.textContent = rep.xp + ' / ' + rep.nextLevelXp + ' XP'
+      var span = Math.max(1, rep.nextLevelXp - rep.levelStartXp)
+      var pct = Math.max(0, Math.min(100, Math.round(((rep.xp - rep.levelStartXp) / span) * 100)))
+      xpFill.style.width = pct + '%'
+      xpTrack.setAttribute('aria-valuemin', String(rep.levelStartXp))
+      xpTrack.setAttribute('aria-valuemax', String(rep.nextLevelXp))
+      xpTrack.setAttribute('aria-valuenow', String(Math.min(rep.xp, rep.nextLevelXp)))
+      multVal.textContent = rep.multiplier.toFixed(2) + '×'
+      votesVal.textContent = String(rep.votesAligned)
+    }
+    applyReputation(initialRep)
+
+    // Teacher / Moderator / Admin review console shortcut
+    if (isStaffRole(user.ruolo || user.role)) {
+      var consoleLink = el(
+        shell,
+        'a',
+        t('Apri console editoriale →', 'Open review console →'),
+        'account-console-link'
+      )
+      consoleLink.href = getApiBase()
+      consoleLink.target = '_blank'
+      consoleLink.rel = 'noopener noreferrer'
+    }
+
+    // Fetch live reputation quietly; gracefully keep Lv. 1 fallback if offline or not deployed
+    apiFetch('/api/reputation/me', { method: 'GET' })
+      .then(function (out) {
+        if (!out || !out.res || !out.res.ok || !out.data) return
+        var current = readSession()
+        if (!current || userHandle(current) !== handle) return
+        var rep = normalizeReputation(out.data)
+        cachedRep = rep
+        cachedRepKey = handle
+        applyReputation(rep)
+        updateTrigger()
+      })
+      .catch(function () {})
+
+    // Cloud Sync section
+    var syncSec = el(shell, 'div', '', 'account-section')
+    el(syncSec, 'h3', t('Sincronizzazione cloud', 'Cloud sync'))
+    el(
+      syncSec,
+      'p',
+      t(
+        'Invia o ripristina tutte le chiavi locali polyglotta.* dei progressi.',
+        'Upload or restore your local polyglotta.* progress keys.'
+      ),
+      'account-note'
+    )
+    var syncActions = el(syncSec, 'div', '', 'account-actions')
+    var pushBtn = el(syncActions, 'button', t('Sincronizza ora', 'Cloud Sync'), 'primary')
+    pushBtn.type = 'button'
+    var pullBtn = el(syncActions, 'button', t('Ripristina dal cloud', 'Restore from cloud'), '')
+    pullBtn.type = 'button'
+    var syncStatus = el(syncSec, 'p', '', 'account-status')
+    syncStatus.setAttribute('role', 'status')
+
+    pushBtn.onclick = async function () {
+      pushBtn.disabled = true
+      pullBtn.disabled = true
+      setStatus(syncStatus, t('Invio progressi…', 'Syncing progress…'), '')
+      try {
+        var progress = collectProgressKeys()
+        var out = await apiFetch('/api/me/progress', {
+          method: 'PUT',
+          body: { progress: progress, updatedAt: new Date().toISOString() },
+        })
+        if (!out.res.ok) {
+          if (out.res.status === 401) {
+            clearSession()
+            renderDialog()
+            return
+          }
+          setStatus(
+            syncStatus,
+            (out.data && out.data.error) || unreachableMessage(),
+            'error'
+          )
+          return
+        }
+        setStatus(
+          syncStatus,
+          t(
+            'Progressi sincronizzati (' + Object.keys(progress).length + ' chiavi).',
+            'Progress synced (' + Object.keys(progress).length + ' keys).'
+          ),
+          'ok'
+        )
+      } catch (err) {
+        setStatus(syncStatus, unreachableMessage(), 'error')
+      } finally {
+        pushBtn.disabled = false
+        pullBtn.disabled = false
+      }
+    }
+
+    pullBtn.onclick = async function () {
+      pushBtn.disabled = true
+      pullBtn.disabled = true
+      setStatus(syncStatus, t('Recupero dal cloud…', 'Restoring from cloud…'), '')
+      try {
+        var out = await apiFetch('/api/me/progress', { method: 'GET' })
+        if (!out.res.ok) {
+          if (out.res.status === 401) {
+            clearSession()
+            renderDialog()
+            return
+          }
+          setStatus(
+            syncStatus,
+            (out.data && out.data.error) || unreachableMessage(),
+            'error'
+          )
+          return
+        }
+        var restored = restoreProgressKeys(out.data)
+        setStatus(
+          syncStatus,
+          t(
+            'Ripristinate ' + restored + ' chiavi. Ricarica la pagina per aggiornare la vista.',
+            'Restored ' + restored + ' keys. Reload the page to refresh the view.'
+          ),
+          'ok'
+        )
+      } catch (err) {
+        setStatus(syncStatus, unreachableMessage(), 'error')
+      } finally {
+        pushBtn.disabled = false
+        pullBtn.disabled = false
+      }
+    }
+
+    // Opt-in public profile section
+    var profSec = el(shell, 'form', '', 'account-section account-form')
+    el(profSec, 'h3', t('Profilo pubblico (opzionale)', 'Public profile (opt-in)'))
+
+    var checkWrap = el(profSec, 'label', '', 'account-check')
+    var publicCheck = el(checkWrap, 'input')
+    publicCheck.type = 'checkbox'
+    publicCheck.checked = Boolean(user.public_profile)
+    el(
+      checkWrap,
+      'span',
+      t('Mostra il mio profilo pubblico', 'Enable opt-in public profile')
+    )
+
+    var webLabel = el(profSec, 'label', t('Sito web (https://)', 'Website (https://)'))
+    var webInput = el(webLabel, 'input')
+    webInput.type = 'url'
+    webInput.placeholder = 'https://example.org'
+    webInput.value = user.website || ''
+
+    var ghLabel = el(profSec, 'label', 'GitHub (https://)')
+    var ghInput = el(ghLabel, 'input')
+    ghInput.type = 'url'
+    ghInput.placeholder = 'https://github.com/username'
+    ghInput.value = user.github || ''
+
+    var liLabel = el(profSec, 'label', 'LinkedIn (https://)')
+    var liInput = el(liLabel, 'input')
+    liInput.type = 'url'
+    liInput.placeholder = 'https://linkedin.com/in/username'
+    liInput.value = user.linkedin || ''
+
+    var saveProfBtn = el(profSec, 'button', t('Salva profilo', 'Save profile'), '')
+    saveProfBtn.type = 'submit'
+    var profStatus = el(profSec, 'p', '', 'account-status')
+    profStatus.setAttribute('role', 'status')
+
+    profSec.onsubmit = async function (e) {
+      e.preventDefault()
+      var website = webInput.value.trim()
+      var github = ghInput.value.trim()
+      var linkedin = liInput.value.trim()
+      if (!isValidHttpsOrEmpty(website) || !isValidHttpsOrEmpty(github) || !isValidHttpsOrEmpty(linkedin)) {
+        setStatus(
+          profStatus,
+          t('Tutti i link devono iniziare con https://', 'All profile links must start with https://'),
+          'error'
+        )
+        return
+      }
+      saveProfBtn.disabled = true
+      setStatus(profStatus, t('Salvataggio…', 'Saving…'), '')
+      try {
+        var body = {
+          public_profile: publicCheck.checked,
+          website: website,
+          github: github,
+          linkedin: linkedin,
+        }
+        var out = await apiFetch('/api/me/profile', {
+          method: 'PUT',
+          body: body,
+        })
+        if (!out.res.ok) {
+          if (out.res.status === 401) {
+            clearSession()
+            renderDialog()
+            return
+          }
+          setStatus(
+            profStatus,
+            (out.data && out.data.error) || unreachableMessage(),
+            'error'
+          )
+          return
+        }
+        var updatedUser = Object.assign({}, user, body, (out.data && out.data.user) || {})
+        writeSession({ token: session.token, expiresAt: session.expiresAt, user: updatedUser })
+        setStatus(profStatus, t('Profilo salvato.', 'Profile saved.'), 'ok')
+      } catch (err) {
+        setStatus(profStatus, unreachableMessage(), 'error')
+      } finally {
+        saveProfBtn.disabled = false
+      }
+    }
+
+    // Sign out footer
+    var foot = el(shell, 'div', '', 'account-foot')
+    var signOutBtn = el(foot, 'button', t('Esci', 'Sign out'), 'account-signout')
+    signOutBtn.type = 'button'
+    signOutBtn.onclick = async function () {
+      signOutBtn.disabled = true
+      try {
+        await apiFetch('/api/auth/logout', { method: 'POST' })
+      } catch (e) {}
+      clearSession()
+      renderDialog()
+    }
+  }
+
+  function openAccount(tab) {
+    if (tab === 'login' || tab === 'register') activeTab = tab
+    renderDialog()
+    if (!dialog.open) dialog.showModal()
+  }
+
+  trigger.onclick = function () { openAccount() }
+  window.poliglottaOpenAccount = openAccount
+  window.addEventListener('poliglotta:lang', updateTrigger)
+  window.addEventListener('storage', function (e) {
+    if (e.key === SESSION_KEY || e.key === null) updateTrigger()
+  })
+  updateTrigger()
+})()

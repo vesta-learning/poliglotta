@@ -1,0 +1,94 @@
+item: object-pronouns
+questions:
+- id: object-pronouns-0001
+  explanation: I know him well. Qui il pronome maschile è complemento.
+  status: draft
+  distractors:
+    '0': Qui il pronome maschile è complemento.
+- id: object-pronouns-0002
+  explanation: She helps him every day. Qui il pronome maschile è complemento.
+  status: draft
+- id: object-pronouns-0003
+  explanation: We play with him. Qui il pronome maschile è complemento.
+  status: draft
+- id: object-pronouns-0004
+  explanation: This is for him. Qui il pronome maschile è complemento.
+  status: draft
+  distractors:
+    '1': Qui il pronome maschile è complemento.
+- id: object-pronouns-0005
+  explanation: Please call him now. Qui il pronome maschile è complemento.
+  status: draft
+- id: object-pronouns-0006
+  explanation: Can you see him? Qui il pronome maschile è complemento.
+  status: draft
+- id: object-pronouns-0007
+  explanation: I love them very much. Il gruppo riceve l’azione oppure segue una preposizione.
+  status: draft
+  distractors:
+    '1': Il gruppo riceve l’azione oppure segue una preposizione.
+- id: object-pronouns-0008
+  explanation: Wait for them here. Il gruppo riceve l’azione oppure segue una preposizione.
+  status: draft
+- id: object-pronouns-0009
+  explanation: We visit them on Sundays. Il gruppo riceve l’azione oppure segue una preposizione.
+  status: draft
+- id: object-pronouns-0010
+  explanation: Talk to them today. Il gruppo riceve l’azione oppure segue una preposizione.
+  status: draft
+  distractors:
+    '0': Il gruppo riceve l’azione oppure segue una preposizione.
+- id: object-pronouns-0011
+  explanation: She teaches them English. Il gruppo riceve l’azione oppure segue una preposizione.
+  status: draft
+- id: object-pronouns-0012
+  explanation: Can I join them? Il gruppo riceve l’azione oppure segue una preposizione.
+  status: draft
+- id: object-pronouns-0013
+  explanation: She helps us. — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he diventa
+    him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft
+- id: object-pronouns-0014
+  explanation: We know him. — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he diventa
+    him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft
+- id: object-pronouns-0015
+  explanation: He visits them. — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he diventa
+    him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft
+- id: object-pronouns-0016
+  explanation: They like her. — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he diventa
+    him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft
+- id: object-pronouns-0017
+  explanation: Can you help me? — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he diventa
+    him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft
+- id: object-pronouns-0018
+  explanation: Please wait for us. — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he
+    diventa him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft
+- id: object-pronouns-0019
+  explanation: Look at me. — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he diventa
+    him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft
+- id: object-pronouns-0020
+  explanation: Come with us. — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he diventa
+    him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft
+- id: object-pronouns-0021
+  explanation: Speak to them. — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he diventa
+    him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft
+- id: object-pronouns-0022
+  explanation: I know her. — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he diventa
+    him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft
+- id: object-pronouns-0023
+  explanation: Listen to him. — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he diventa
+    him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft
+- id: object-pronouns-0024
+  explanation: This is for you. — Dopo un verbo o una preposizione usa la forma complemento. I diventa me, he diventa
+    him, she diventa her, we diventa us e they diventa them. You e it restano uguali.
+  status: draft

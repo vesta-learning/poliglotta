@@ -1,0 +1,15 @@
+slug: time-prepositions
+category: foundations
+level: A1
+prerequisites:
+- present-simple
+concepts:
+- time-prepositions
+common_errors:
+- wrong: I start on six o'clock.
+  right: I start at six o'clock.
+  why: time-prepositions
+- wrong: We play in Friday.
+  right: We play on Friday.
+  why: time-prepositions
+status: draft

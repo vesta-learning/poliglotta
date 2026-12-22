@@ -1,0 +1,30 @@
+---
+import { creaT, via } from '../i18n.ts'
+import { interfaccia, veicolari } from '../contenuti.ts'
+import '../stili/globale.css'
+
+// La 404 non conosce la lingua di chi arriva: usa la prima e offre la scelta.
+const lingue = await veicolari()
+const t = creaT(await interfaccia(lingue[0]!))
+---
+
+<!doctype html>
+<html lang={lingue[0]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t('errore.titolo')} — Polyglotta</title>
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body>
+    <main>
+      <div class="colonna">
+        <h1>{t('errore.titolo')}</h1>
+        <p>{t('errore.spiega')}</p>
+        <p class="comandi">
+          {lingue.map(l => <a class="pulsante pulsante-quieto" href={via.corsi(l)}>{l}</a>)}
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,231 @@
+item: frequency
+next_id: 25
+questions:
+- id: frequency-0001
+  difficulty: 1
+  tests: frequency
+  status: draft
+  type: mcq
+  prompt: I ___ eat meat.
+  options:
+  - don't never
+  - never
+  answer: 1
+- id: frequency-0002
+  difficulty: 1
+  tests: frequency
+  status: draft
+  type: mcq
+  prompt: They ___ drive at night.
+  options:
+  - never
+  - don't never
+  answer: 0
+- id: frequency-0003
+  difficulty: 2
+  tests: frequency
+  status: draft
+  type: gap
+  prompt: We ___ drink coffee. (0%)
+  accept:
+  - never
+- id: frequency-0004
+  difficulty: 1
+  tests: frequency
+  status: draft
+  type: mcq
+  prompt: You ___ call me.
+  options:
+  - never
+  - don't never
+  answer: 0
+- id: frequency-0005
+  difficulty: 1
+  tests: frequency
+  status: draft
+  type: mcq
+  prompt: My friends ___ walk here.
+  options:
+  - don't never
+  - never
+  answer: 1
+- id: frequency-0006
+  difficulty: 2
+  tests: frequency
+  status: draft
+  type: gap
+  prompt: The boys ___ watch TV. (0%)
+  accept:
+  - never
+- id: frequency-0007
+  difficulty: 1
+  tests: frequency
+  status: draft
+  type: mcq
+  prompt: We are ___ early.
+  options:
+  - always
+  - always are
+  answer: 0
+- id: frequency-0008
+  difficulty: 1
+  tests: frequency
+  status: draft
+  type: mcq
+  prompt: The shops are ___ busy.
+  options:
+  - always are
+  - always
+  answer: 1
+- id: frequency-0009
+  difficulty: 2
+  tests: frequency
+  status: draft
+  type: gap
+  prompt: They are ___ kind. (100%)
+  accept:
+  - always
+- id: frequency-0010
+  difficulty: 1
+  tests: frequency
+  status: draft
+  type: mcq
+  prompt: You are ___ welcome.
+  options:
+  - always are
+  - always
+  answer: 1
+- id: frequency-0011
+  difficulty: 1
+  tests: frequency
+  status: draft
+  type: mcq
+  prompt: The buses are ___ full.
+  options:
+  - always
+  - always are
+  answer: 0
+- id: frequency-0012
+  difficulty: 2
+  tests: frequency
+  status: draft
+  type: gap
+  prompt: My hands are ___ cold. (100%)
+  accept:
+  - always
+- id: frequency-0013
+  difficulty: 2
+  tests: frequency
+  status: draft
+  type: gap
+  task: order
+  prompt: always / walk home / We → ___
+  accept:
+  - We always walk home.
+  - We always walk home
+- id: frequency-0014
+  difficulty: 2
+  tests: frequency
+  status: draft
+  type: gap
+  task: order
+  prompt: often tired / is / He → ___
+  accept:
+  - He is often tired.
+  - He is often tired
+- id: frequency-0015
+  difficulty: 2
+  tests: frequency
+  status: draft
+  type: gap
+  task: order
+  prompt: They / buy meat / never → ___
+  accept:
+  - They never buy meat.
+  - They never buy meat
+- id: frequency-0016
+  difficulty: 2
+  tests: frequency
+  status: draft
+  type: gap
+  task: order
+  prompt: am usually / early / I → ___
+  accept:
+  - I am usually early.
+  - I am usually early
+- id: frequency-0017
+  difficulty: 2
+  tests: frequency
+  status: draft
+  type: gap
+  task: order
+  prompt: She / reads here / often → ___
+  accept:
+  - She often reads here.
+  - She often reads here
+- id: frequency-0018
+  difficulty: 2
+  tests: frequency
+  status: draft
+  type: gap
+  task: order
+  prompt: hungry / Our cat / is always → ___
+  accept:
+  - Our cat is always hungry.
+  - Our cat is always hungry
+- id: frequency-0019
+  difficulty: 3
+  tests: frequency
+  status: draft
+  type: gap
+  task: transform
+  prompt: I swim. (+ often) → I ___.
+  accept:
+  - often swim
+- id: frequency-0020
+  difficulty: 3
+  tests: frequency
+  status: draft
+  type: gap
+  task: transform
+  prompt: He is busy. (+ always) → He ___ busy.
+  accept:
+  - is always
+  - always is
+- id: frequency-0021
+  difficulty: 3
+  tests: frequency
+  status: draft
+  type: gap
+  task: transform
+  prompt: We go out. (+ never) → We ___ out.
+  accept:
+  - never go
+- id: frequency-0022
+  difficulty: 3
+  tests: frequency
+  status: draft
+  type: gap
+  task: transform
+  prompt: I am tired. (+ often) → I ___ tired.
+  accept:
+  - am often
+  - often am
+- id: frequency-0023
+  difficulty: 3
+  tests: frequency
+  status: draft
+  type: gap
+  task: transform
+  prompt: They cook. (+ usually) → They ___.
+  accept:
+  - usually cook
+- id: frequency-0024
+  difficulty: 3
+  tests: frequency
+  status: draft
+  type: gap
+  task: transform
+  prompt: She is late. (+ never) → She ___ late.
+  accept:
+  - is never

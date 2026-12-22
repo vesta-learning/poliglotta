@@ -1,0 +1,17 @@
+---
+item: have-got
+title: Il possesso con have got
+status: draft
+---
+
+In inglese britannico have got indica spesso possesso. Con he, she e it usa has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have o has.
+
+> Ben has got a camera.
+
+Il possessore è una terza persona singolare.
+
+> Have you got a ticket?
+
+Con you, we o un soggetto plurale anteponi have.
+
+Usa lo stesso ausiliare nella risposta breve. Has she got a map? Yes, she has. Non ripetere got nella risposta breve.

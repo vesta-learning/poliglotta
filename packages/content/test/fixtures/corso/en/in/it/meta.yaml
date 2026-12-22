@@ -1,0 +1,8 @@
+nome: Inglese
+categorie:
+  verbs: Verbi
+concetti:
+  alfa: concetto alfa
+  beta: concetto beta
+status: reviewed
+reviewed_by: [tizio]

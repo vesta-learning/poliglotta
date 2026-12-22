@@ -1,0 +1,269 @@
+item: subject-pronouns
+next_id: 29
+questions:
+- id: subject-pronouns-0001
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: Leo and I are brothers. ___ live in Rome.
+  options:
+  - They
+  - We
+  answer: 1
+- id: subject-pronouns-0002
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: Mum and I cook together. ___ make soup.
+  options:
+  - We
+  - They
+  answer: 0
+- id: subject-pronouns-0003
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  prompt: Ella and I are friends. ___ play chess. (They / We)
+  accept:
+  - We
+- id: subject-pronouns-0004
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: You and I are late. ___ need a taxi.
+  options:
+  - We
+  - They
+  answer: 0
+- id: subject-pronouns-0005
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: My parents live nearby. ___ have a garden.
+  options:
+  - They
+  - We
+  answer: 0
+- id: subject-pronouns-0006
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: The girls are here. ___ are ready.
+  options:
+  - We
+  - They
+  answer: 1
+- id: subject-pronouns-0007
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  prompt: My keys are new. ___ are blue. (They / We)
+  accept:
+  - They
+- id: subject-pronouns-0008
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: Ben and Ali are twins. ___ look alike.
+  options:
+  - We
+  - They
+  answer: 1
+- id: subject-pronouns-0009
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: This is my cup. ___ is empty.
+  options:
+  - They
+  - It
+  answer: 1
+- id: subject-pronouns-0010
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: Look at the bus. ___ is yellow.
+  options:
+  - It
+  - They
+  answer: 0
+- id: subject-pronouns-0011
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  prompt: My phone is old. ___ works well. (They / It)
+  accept:
+  - It
+- id: subject-pronouns-0012
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: Here is your book. ___ is heavy.
+  options:
+  - It
+  - They
+  answer: 0
+- id: subject-pronouns-0013
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: My sister is ten. ___ loves music.
+  options:
+  - She
+  - Her
+  answer: 0
+- id: subject-pronouns-0014
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: My aunt lives here. ___ has a cat.
+  options:
+  - Her
+  - She
+  answer: 1
+- id: subject-pronouns-0015
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  prompt: My mother reads a lot. ___ likes poems. (She / Her)
+  accept:
+  - She
+- id: subject-pronouns-0016
+  difficulty: 1
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: My grandmother is at home. ___ is busy.
+  options:
+  - Her
+  - She
+  answer: 1
+- id: subject-pronouns-0017
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: in Paris / live / We → ___
+  accept:
+  - We live in Paris.
+  - We live in Paris
+- id: subject-pronouns-0018
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: They / my friends / are → ___
+  accept:
+  - They are my friends.
+  - They are my friends
+- id: subject-pronouns-0019
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: likes / green tea / She → ___
+  accept:
+  - She likes green tea.
+  - She likes green tea
+- id: subject-pronouns-0020
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: He / the drums / plays → ___
+  accept:
+  - He plays the drums.
+  - He plays the drums
+- id: subject-pronouns-0021
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: my bag / is / It → ___
+  accept:
+  - It is my bag.
+  - It is my bag
+- id: subject-pronouns-0022
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: order
+  prompt: a student / am / I → ___
+  accept:
+  - I am a student.
+  - I am a student
+- id: subject-pronouns-0023
+  difficulty: 3
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: Tom and I → ___ can dance.
+  accept:
+  - We
+- id: subject-pronouns-0024
+  difficulty: 3
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: The two birds → ___ are small.
+  accept:
+  - They
+- id: subject-pronouns-0025
+  difficulty: 3
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: My father → ___ is a driver.
+  accept:
+  - He
+- id: subject-pronouns-0026
+  difficulty: 3
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: My mother → ___ is a baker.
+  accept:
+  - She
+- id: subject-pronouns-0027
+  difficulty: 3
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: The door → ___ is open.
+  accept:
+  - It
+- id: subject-pronouns-0028
+  difficulty: 3
+  tests: subject-pronouns
+  status: draft
+  type: gap
+  task: transform
+  prompt: My sisters → ___ are at home.
+  accept:
+  - They

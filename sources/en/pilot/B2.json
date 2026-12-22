@@ -1,0 +1,290 @@
+{
+  "third-conditional": {
+    "status": "draft",
+    "rule": "Per immaginare un passato diverso usa if più had e participio. Nella conseguenza usa would have più participio.",
+    "prompt": "If we had left sooner, we would ___ the last train.",
+    "answer": "have caught",
+    "alternative": "have catch",
+    "task": "Immagina che con una sveglia funzionante non avresti perso il volo.",
+    "model": "If my alarm had worked, I wouldn't have missed the flight."
+  },
+  "mixed-conditionals": {
+    "status": "draft",
+    "rule": "Una causa irreale passata può avere conseguenze presenti. Usa had più participio nella condizione e would più forma base per lo stato attuale.",
+    "prompt": "If I'd accepted the job, I would ___ in Lisbon now.",
+    "answer": "be",
+    "alternative": "been",
+    "task": "Spiega come la decisione di ieri incida sul tuo stato attuale in uno scenario alternativo.",
+    "model": "If I'd gone to bed earlier, I wouldn't be so tired now."
+  },
+  "wish": {
+    "status": "draft",
+    "rule": "Dopo wish usa il passato per uno stato presente indesiderato e il past perfect per un rimpianto passato.",
+    "prompt": "I missed the deadline yesterday. I wish I ___ earlier.",
+    "answer": "had applied",
+    "alternative": "have applied",
+    "task": "Esprimi rammarico per aver venduto la tua bici.",
+    "model": "I wish I hadn't sold my bike."
+  },
+  "modal-perfect": {
+    "status": "draft",
+    "rule": "Per dedurre un fatto passato combina un modale con have e participio. Must segnala una conclusione forte.",
+    "prompt": "Her coat is gone. She must ___ already.",
+    "answer": "have left",
+    "alternative": "has left",
+    "task": "Trovi il terreno bagnato. Formula un’ipotesi sul tempo della notte scorsa.",
+    "model": "It may have rained overnight."
+  },
+  "past-criticism": {
+    "status": "draft",
+    "rule": "Should have più participio può criticare un comportamento ormai concluso o un’omissione.",
+    "prompt": "You should have ___ me before signing.",
+    "answer": "told",
+    "alternative": "tell",
+    "task": "Rimprovera un amico che non ti ha avvisato in tempo.",
+    "model": "You should have warned me sooner."
+  },
+  "past-perfect-continuous": {
+    "status": "draft",
+    "rule": "Had been più -ing mette in primo piano la durata di un’attività prima di un altro evento passato.",
+    "prompt": "When the doors opened, we had been ___ for hours.",
+    "answer": "queueing",
+    "alternative": "queue",
+    "task": "Quando arrivò il tecnico il motore girava da due ore. Ricostruisci la durata.",
+    "model": "The engine had been running for two hours when the technician arrived."
+  },
+  "future-perfect": {
+    "status": "draft",
+    "rule": "Will have più participio guarda a un evento già completato entro una scadenza futura.",
+    "prompt": "By June they will have ___ the bridge.",
+    "answer": "built",
+    "alternative": "build",
+    "task": "Prometti di avere finito il lavoro entro lunedì.",
+    "model": "I'll have finished the work by Monday."
+  },
+  "future-perfect-continuous": {
+    "status": "draft",
+    "rule": "Will have been più -ing misura quanto sarà durata un’attività a un punto futuro.",
+    "prompt": "By May she will have been ___ here for a decade.",
+    "answer": "teaching",
+    "alternative": "teach",
+    "task": "Proietta fino a dicembre la durata di cinque anni di servizio.",
+    "model": "By December I'll have been working here for five years."
+  },
+  "future-in-past": {
+    "status": "draft",
+    "rule": "Da un punto di vista passato, was going to esprime un’intenzione che può anche non essersi realizzata.",
+    "prompt": "We ___ leave yesterday, but the road was blocked.",
+    "answer": "were going to",
+    "alternative": "are going to",
+    "task": "Racconta un piano di viaggio poi abbandonato.",
+    "model": "We were going to drive to Cork, but we changed our minds."
+  },
+  "perfect-aspect": {
+    "status": "draft",
+    "rule": "Il perfetto semplice si presta a risultati contabili completati. Il progressivo mette a fuoco il processo.",
+    "prompt": "Per indicare tre prodotti finiti → I ___ exactly three reports today.",
+    "answer": "have written",
+    "alternative": "have wrote",
+    "task": "Contrapponi il numero di lettere finite al tempo passato a scriverle.",
+    "model": "I've written six letters. I've been writing since noon."
+  },
+  "passive-modal": {
+    "status": "draft",
+    "rule": "Dopo un modale il passivo richiede be e participio. Il modale non cambia con il numero.",
+    "prompt": "All bags must ___ before boarding.",
+    "answer": "be checked",
+    "alternative": "be checking",
+    "task": "Formula un obbligo di conservazione dei documenti al passivo.",
+    "model": "These documents must be kept for six years."
+  },
+  "reporting-passive": {
+    "status": "draft",
+    "rule": "Il passivo con un verbo di riporto permette di presentare un’informazione senza specificarne l’autore.",
+    "prompt": "The painting is believed ___ to a private collector.",
+    "answer": "to belong",
+    "alternative": "belong",
+    "task": "Riferisci al passivo la convinzione che un castello sia infestato.",
+    "model": "The castle is believed to be haunted."
+  },
+  "causative": {
+    "status": "draft",
+    "rule": "Have più oggetto e participio può indicare che si è incaricato qualcuno di eseguire un servizio.",
+    "prompt": "I had my watch ___ by a specialist.",
+    "answer": "repaired",
+    "alternative": "repair",
+    "task": "Di’ che ieri hai fatto tagliare i capelli dal parrucchiere.",
+    "model": "I had my hair cut yesterday."
+  },
+  "reporting-verbs": {
+    "status": "draft",
+    "rule": "Il verbo che introduce il discorso riferito determina la costruzione. Warn prende persona e infinito, anche negativo.",
+    "prompt": "They warned us ___ the cave.",
+    "answer": "not to enter",
+    "alternative": "not enter",
+    "task": "Riferisci che Jo ha accusato Pat di aver copiato.",
+    "model": "Jo accused Pat of copying."
+  },
+  "verb-meaning": {
+    "status": "draft",
+    "rule": "Stop doing conclude l’attività. Stop to do interrompe un’attività diversa per uno scopo.",
+    "prompt": "Interrompiamo la guida per fare rifornimento → We stopped ___ petrol.",
+    "answer": "to get",
+    "alternative": "getting",
+    "task": "Mostra la differenza tra smettere di fumare e fermarsi per fumare.",
+    "model": "He stopped smoking last year. Before that, he often stopped to smoke."
+  },
+  "reduced-relative": {
+    "status": "draft",
+    "rule": "Quando il nome subisce l’azione, una relativa passiva si può spesso ridurre al participio passato.",
+    "prompt": "Applications ___ by our team after noon will be reviewed tomorrow.",
+    "answer": "received",
+    "alternative": "receiving",
+    "task": "Riduci “The files that were uploaded yesterday are missing”.",
+    "model": "The files uploaded yesterday are missing."
+  },
+  "participle-clause": {
+    "status": "draft",
+    "rule": "Nella frase implicita senza soggetto controlla chi compie l’azione. Deve coincidere con il soggetto della principale.",
+    "prompt": "Walking into the gallery, ___.",
+    "answer": "I noticed a painting",
+    "alternative": "a painting caught my eye",
+    "task": "Unisci due azioni contemporanee con soggetto comune usando un participio.",
+    "model": "Walking along the beach, I watched the boats."
+  },
+  "relative-preposition": {
+    "status": "draft",
+    "rule": "Quando la preposizione è davanti al relativo, in registro formale usa whom per persone e which per cose.",
+    "prompt": "The colleague with ___ I travelled has retired.",
+    "answer": "whom",
+    "alternative": "that",
+    "task": "Esprimi formalmente “the company I work for” anticipando la preposizione.",
+    "model": "The company for which I work."
+  },
+  "noun-clauses": {
+    "status": "draft",
+    "rule": "Una proposizione introdotta da what può occupare la posizione di un nome. Mantiene l’ordine dichiarativo.",
+    "prompt": "___ will affect us all.",
+    "answer": "What you decide",
+    "alternative": "What do you decide",
+    "task": "Usa what per mettere ciò che ti sorprende in posizione di soggetto.",
+    "model": "What surprises me is the price."
+  },
+  "determiners": {
+    "status": "draft",
+    "rule": "Each tratta gli elementi singolarmente. Anche con of seguito da plurale il verbo standard resta singolare.",
+    "prompt": "Each of these buttons ___ a light.",
+    "answer": "controls",
+    "alternative": "control",
+    "task": "Descrivi due sorelle con both e poi con each.",
+    "model": "Both sisters play chess. Each of them owns a chess set."
+  },
+  "concession": {
+    "status": "draft",
+    "rule": "Even if indica che una condizione ipotetica non cambierebbe l’esito. Even though presenta invece un fatto acquisito.",
+    "prompt": "La pioggia è solo un’eventualità → We'll go even ___ it rains tomorrow.",
+    "answer": "if",
+    "alternative": "though",
+    "task": "Di’ che andrai comunque alla partita anche se dovesse nevicare.",
+    "model": "I'll go to the match even if it snows."
+  },
+  "alternatives": {
+    "status": "draft",
+    "rule": "Provided that stabilisce un requisito necessario nel contesto. Unless introduce un’eccezione negativa.",
+    "prompt": "È indispensabile prenotare → You may attend ___ you reserve a seat.",
+    "answer": "provided that",
+    "alternative": "unless",
+    "task": "Concedi l’uso della macchina a condizione che venga restituita stasera.",
+    "model": "You can borrow the car provided that you return it tonight."
+  },
+  "degree": {
+    "status": "draft",
+    "rule": "Per indicare un grande scarto davanti a un comparativo puoi usare far o much. Very non modifica direttamente better.",
+    "prompt": "The replacement works ___ better.",
+    "answer": "far",
+    "alternative": "very",
+    "task": "Confronta due preventivi indicando una piccola differenza.",
+    "model": "The second quote is slightly cheaper than the first."
+  },
+  "paired-comparison": {
+    "status": "draft",
+    "rule": "Con the più comparativo in ciascuna parte indichi che due quantità cambiano insieme.",
+    "prompt": "The longer you wait, ___ it gets.",
+    "answer": "the harder",
+    "alternative": "harder the",
+    "task": "Esprimi la relazione fra pratica e sicurezza crescente.",
+    "model": "The more I practise, the more confident I feel."
+  },
+  "connectors": {
+    "status": "draft",
+    "rule": "However può aprire una nuova frase in contrasto con la precedente. Although introduce invece una subordinata.",
+    "prompt": "The route was longer. ___ it was safer.",
+    "answer": "However,",
+    "alternative": "Although,",
+    "task": "Collega una forte domanda alla decisione inattesa di chiudere.",
+    "model": "Demand was high. Nevertheless, the firm closed."
+  },
+  "adjective-order": {
+    "status": "draft",
+    "rule": "Nell’ordine neutro il giudizio precede solitamente dimensione e provenienza. Il contesto può cambiare il fuoco.",
+    "prompt": "Ordine neutro → a ___ village.",
+    "answer": "lovely small French",
+    "alternative": "French lovely small",
+    "task": "Descrivi una scatola usando in ordine neutro beautiful, wooden e small.",
+    "model": "A beautiful small wooden box."
+  },
+  "adverb-position": {
+    "status": "draft",
+    "rule": "Un avverbio di modo di norma non separa il verbo transitivo dal suo oggetto breve.",
+    "prompt": "Ordine neutro → She ___.",
+    "answer": "closed the door quietly",
+    "alternative": "closed quietly the door",
+    "task": "Colloca con ordine neutro verbo, oggetto e avverbio in una frase su una porta.",
+    "model": "He shut the door gently."
+  },
+  "reciprocal": {
+    "status": "draft",
+    "rule": "Each other distribuisce l’azione fra persone diverse. Themselves la rivolge verso chi la compie.",
+    "prompt": "Ognuno fotografa l’altro → They photographed ___.",
+    "answer": "each other",
+    "alternative": "themselves",
+    "task": "Distingui due persone che si aiutano a vicenda da due che aiutano se stesse.",
+    "model": "They helped each other. They helped themselves."
+  },
+  "causative-bare": {
+    "status": "draft",
+    "rule": "Nella costruzione attiva make regge oggetto e verbo base. Allow richiede invece to.",
+    "prompt": "The delay made us ___ our connection.",
+    "answer": "miss",
+    "alternative": "to miss",
+    "task": "Di’ che ti hanno costretto a restare e poi permesso di partire.",
+    "model": "They made me stay and then allowed me to leave."
+  },
+  "passive-two-objects": {
+    "status": "draft",
+    "rule": "Con give puoi promuovere a soggetto chi riceve. Se promuovi la cosa, introduci il destinatario con to.",
+    "prompt": "A receipt was given ___ each passenger.",
+    "answer": "to",
+    "alternative": "at",
+    "task": "Rendi “They offered Mia a job” con due passivi alternativi.",
+    "model": "Mia was offered a job. A job was offered to Mia."
+  },
+  "noun-preposition": {
+    "status": "draft",
+    "rule": "Il nome solution richiede normalmente to prima del problema risolto. Non tradurre meccanicamente la preposizione italiana.",
+    "prompt": "We need a solution ___ this problem.",
+    "answer": "to",
+    "alternative": "of",
+    "task": "Esprimi la ragione di un ritardo usando il nome reason.",
+    "model": "The reason for the delay was a power cut."
+  },
+  "preference": {
+    "status": "draft",
+    "rule": "Con lo stesso soggetto usa would rather più verbo base. Se cambia il soggetto usa spesso il passato per una preferenza presente.",
+    "prompt": "I'd rather you ___ here tonight.",
+    "answer": "stayed",
+    "alternative": "will stay",
+    "task": "Esprimi una preferenza su cosa vorresti fare tu e una su cosa vorresti facesse Jo.",
+    "model": "I'd rather stay. I'd rather Jo came here."
+  }
+}

@@ -1,0 +1,99 @@
+item: now-vs-usually
+questions:
+- id: now-vs-usually-0001
+  explanation: Look! Tom is reading your letter right now. La scena mostra un’azione in corso proprio ora.
+  status: draft
+  distractors:
+    '0': La scena mostra un’azione in corso proprio ora.
+- id: now-vs-usually-0002
+  explanation: Be quiet! She is reading a story to the baby now. La scena mostra un’azione in corso proprio ora.
+  status: draft
+  distractors:
+    '1': La scena mostra un’azione in corso proprio ora.
+- id: now-vs-usually-0003
+  explanation: Look! My dad is reading the paper at this very moment. La scena mostra un’azione in corso proprio
+    ora.
+  status: draft
+- id: now-vs-usually-0004
+  explanation: I can see Liz. She is reading a book right now. La scena mostra un’azione in corso proprio ora.
+  status: draft
+  distractors:
+    '1': La scena mostra un’azione in corso proprio ora.
+- id: now-vs-usually-0005
+  explanation: Look at Ben! He is reading our menu right now. La scena mostra un’azione in corso proprio ora.
+  status: draft
+  distractors:
+    '0': La scena mostra un’azione in corso proprio ora.
+- id: now-vs-usually-0006
+  explanation: Please wait. Sam is reading your note right now. La scena mostra un’azione in corso proprio ora.
+  status: draft
+- id: now-vs-usually-0007
+  explanation: We usually walk home. La routine richiede un verbo finito. Walking da solo non basta.
+  status: draft
+  distractors:
+    '1': La routine richiede un verbo finito. Walking da solo non basta.
+- id: now-vs-usually-0008
+  explanation: They walk to school every day. La routine richiede un verbo finito. Walking da solo non basta.
+  status: draft
+- id: now-vs-usually-0009
+  explanation: I always walk to work. La routine richiede un verbo finito. Walking da solo non basta.
+  status: draft
+- id: now-vs-usually-0010
+  explanation: You often walk here. La routine richiede un verbo finito. Walking da solo non basta.
+  status: draft
+  distractors:
+    '0': La routine richiede un verbo finito. Walking da solo non basta.
+- id: now-vs-usually-0011
+  explanation: My friends walk every morning. La routine richiede un verbo finito. Walking da solo non basta.
+  status: draft
+- id: now-vs-usually-0012
+  explanation: We walk together on Sundays. La routine richiede un verbo finito. Walking da solo non basta.
+  status: draft
+- id: now-vs-usually-0013
+  explanation: I usually walk to school. — Il present simple descrive la routine. Per una scena osservata adesso
+    usa normalmente be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft
+- id: now-vs-usually-0014
+  explanation: Look! They are dancing. — Il present simple descrive la routine. Per una scena osservata adesso usa
+    normalmente be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft
+- id: now-vs-usually-0015
+  explanation: We often play tennis. — Il present simple descrive la routine. Per una scena osservata adesso usa
+    normalmente be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft
+- id: now-vs-usually-0016
+  explanation: Listen! She is singing. — Il present simple descrive la routine. Per una scena osservata adesso usa
+    normalmente be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft
+- id: now-vs-usually-0017
+  explanation: He usually takes the bus. — Il present simple descrive la routine. Per una scena osservata adesso
+    usa normalmente be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft
+- id: now-vs-usually-0018
+  explanation: Look! It is raining. — Il present simple descrive la routine. Per una scena osservata adesso usa
+    normalmente be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft
+- id: now-vs-usually-0019
+  explanation: I am walking right now. — Il present simple descrive la routine. Per una scena osservata adesso usa
+    normalmente be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft
+- id: now-vs-usually-0020
+  explanation: She is running right now. — Il present simple descrive la routine. Per una scena osservata adesso
+    usa normalmente be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft
+- id: now-vs-usually-0021
+  explanation: We cook every day. — Il present simple descrive la routine. Per una scena osservata adesso usa normalmente
+    be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft
+- id: now-vs-usually-0022
+  explanation: Ben works every Monday. — Il present simple descrive la routine. Per una scena osservata adesso usa
+    normalmente be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft
+- id: now-vs-usually-0023
+  explanation: They are playing right now. — Il present simple descrive la routine. Per una scena osservata adesso
+    usa normalmente be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft
+- id: now-vs-usually-0024
+  explanation: I read every evening. — Il present simple descrive la routine. Per una scena osservata adesso usa
+    normalmente be più -ing. Un’espressione di tempo aiuta, ma conta il significato della scena.
+  status: draft

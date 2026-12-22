@@ -1,0 +1,16 @@
+slug: basic-linkers
+category: foundations
+level: A1
+prerequisites:
+- be-positive
+- present-simple
+concepts:
+- basic-linkers
+common_errors:
+- wrong: We stay in because of it is cold.
+  right: We stay in because it is cold.
+  why: basic-linkers
+- wrong: I like tea because of I don't like coffee.
+  right: I like tea but I don't like coffee.
+  why: basic-linkers
+status: draft

@@ -1,0 +1,102 @@
+item: countability
+questions:
+- id: countability-0001
+  explanation: The rice is ready. Qui si parla della sostanza nel suo insieme. Usa il singolare.
+  status: draft
+  distractors:
+    '0': Qui si parla della sostanza nel suo insieme. Usa il singolare.
+- id: countability-0002
+  explanation: The water is clean. Qui si parla della sostanza nel suo insieme. Usa il singolare.
+  status: draft
+  distractors:
+    '1': Qui si parla della sostanza nel suo insieme. Usa il singolare.
+- id: countability-0003
+  explanation: The milk is fresh. Qui si parla della sostanza nel suo insieme. Usa il singolare.
+  status: draft
+- id: countability-0004
+  explanation: The bread is warm. Qui si parla della sostanza nel suo insieme. Usa il singolare.
+  status: draft
+  distractors:
+    '1': Qui si parla della sostanza nel suo insieme. Usa il singolare.
+- id: countability-0005
+  explanation: The sugar is in the bowl. Qui si parla della sostanza nel suo insieme. Usa il singolare.
+  status: draft
+  distractors:
+    '0': Qui si parla della sostanza nel suo insieme. Usa il singolare.
+- id: countability-0006
+  explanation: The butter is soft. Qui si parla della sostanza nel suo insieme. Usa il singolare.
+  status: draft
+- id: countability-0007
+  explanation: Two cups of tea are ready. Il soggetto è il numero di contenitori, non la sostanza.
+  status: draft
+  distractors:
+    '1': Il soggetto è il numero di contenitori, non la sostanza.
+- id: countability-0008
+  explanation: Three bottles of milk are here. Il soggetto è il numero di contenitori, non la sostanza.
+  status: draft
+  distractors:
+    '0': Il soggetto è il numero di contenitori, non la sostanza.
+- id: countability-0009
+  explanation: The bags of rice are heavy. Il soggetto è il numero di contenitori, non la sostanza.
+  status: draft
+- id: countability-0010
+  explanation: Two glasses of water are on the table. Il soggetto è il numero di contenitori, non la sostanza.
+  status: draft
+  distractors:
+    '0': Il soggetto è il numero di contenitori, non la sostanza.
+- id: countability-0011
+  explanation: Four boxes of sugar are open. Il soggetto è il numero di contenitori, non la sostanza.
+  status: draft
+  distractors:
+    '1': Il soggetto è il numero di contenitori, non la sostanza.
+- id: countability-0012
+  explanation: Both jars of honey are full. Il soggetto è il numero di contenitori, non la sostanza.
+  status: draft
+- id: countability-0013
+  explanation: The flour is in the bag. — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati
+    come sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft
+- id: countability-0014
+  explanation: We need a loaf of bread. — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati
+    come sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft
+- id: countability-0015
+  explanation: The apples are on the plate. — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati
+    come sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft
+- id: countability-0016
+  explanation: He wants a glass of milk. — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati
+    come sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft
+- id: countability-0017
+  explanation: Two cups are empty. — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati
+    come sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft
+- id: countability-0018
+  explanation: The cheese is in the fridge. — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati
+    come sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft
+- id: countability-0019
+  explanation: two cups of tea — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati come
+    sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft
+- id: countability-0020
+  explanation: three bottles of juice — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati
+    come sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft
+- id: countability-0021
+  explanation: two slices of bread — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati
+    come sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft
+- id: countability-0022
+  explanation: four bags of sugar — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati
+    come sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft
+- id: countability-0023
+  explanation: three bowls of soup — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati
+    come sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft
+- id: countability-0024
+  explanation: two glasses of water — Puoi contare direttamente apples o cups. Per acqua, riso o latte considerati
+    come sostanze usa una misura, per esempio two cups of rice. Il nome della sostanza di solito rimane singolare.
+  status: draft

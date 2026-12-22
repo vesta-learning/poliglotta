@@ -1,0 +1,182 @@
+{
+  "stance-qualification": {
+    "status": "draft",
+    "rule": "La negazione può riguardare la disponibilità di prove oppure l’efficacia. Spostarla oltre il verbo di dimostrazione modifica la conclusione.",
+    "prompt": "No benefit has yet been established. → ___.",
+    "answer": "Evidence of benefit is still lacking",
+    "alternative": "The treatment has been proved useless",
+    "task": "Parafrasa “We have not ruled out a small benefit” senza dare per dimostrato il beneficio.",
+    "model": "A small benefit remains possible, although it has not been established."
+  },
+  "scope": {
+    "status": "draft",
+    "rule": "Not all nega l’universalità. Non autorizza a concludere che nessun individuo soddisfi la condizione.",
+    "prompt": "Not all witnesses agreed. Quale conclusione è necessaria? ___.",
+    "answer": "At least one witness disagreed or withheld agreement",
+    "alternative": "No witness agreed",
+    "task": "Riscrivi “Not every applicant was interviewed” senza negare tutti i colloqui.",
+    "model": "At least one applicant did not receive an interview."
+  },
+  "focus-scope": {
+    "status": "draft",
+    "rule": "La posizione di only orienta il fuoco. Per eliminare la dipendenza dall’intonazione avvicinalo all’elemento esclusivo.",
+    "prompt": "L’unica firmataria è Lia → ___.",
+    "answer": "Only Lia signed",
+    "alternative": "Lia signed only the cover",
+    "task": "Esprimi prima che nessun altro ha pagato e poi che Jo ha pagato solo il deposito.",
+    "model": "Only Jo paid. Jo paid only the deposit."
+  },
+  "counterfactual-chain": {
+    "status": "draft",
+    "rule": "Mantieni distinti il momento della causa mancata e quello della conseguenza. Un avverbio come now può spostare l’effetto nel presente.",
+    "prompt": "Had we renewed the permit last June, we ___. Scegli un effetto attuale.",
+    "answer": "would still be operating now",
+    "alternative": "would have operated only last June",
+    "task": "Immagina che un finanziamento ottenuto l’anno scorso avrebbe permesso al centro di restare aperto oggi.",
+    "model": "Had we secured funding last year, the centre would still be open today."
+  },
+  "modal-distance": {
+    "status": "draft",
+    "rule": "Il passato modale e la litote possono ridurre la forza di un dissenso senza trasformarlo in accordo.",
+    "prompt": "Dissenso prudente verso una conclusione assoluta → ___.",
+    "answer": "I wouldn't put it quite that strongly",
+    "alternative": "I endorse every word",
+    "task": "Contesta con tatto la conclusione “This proves the theory” concedendo che i dati siano promettenti.",
+    "model": "The data are promising, though I wouldn't go so far as to call them proof."
+  },
+  "agent-recovery": {
+    "status": "draft",
+    "rule": "Puoi esplicitare l’autore solo se il contesto lo identifica. Una forma passiva senza agente non autorizza ad attribuire responsabilità.",
+    "prompt": "The files were deleted overnight. Senza altre prove → ___.",
+    "answer": "Someone or something deleted the files",
+    "alternative": "The night supervisor deleted the files",
+    "task": "Riscrivi “Approval was delayed by the finance committee” mantenendo chi ha causato il ritardo.",
+    "model": "The finance committee delayed approval."
+  },
+  "attachment": {
+    "status": "draft",
+    "rule": "Una frase preposizionale può descrivere lo strumento o modificare un nome. Esplicita il ruolo richiesto dal contesto.",
+    "prompt": "Il fotografo usava il telescopio → ___.",
+    "answer": "Using a telescope, the photographer spotted a climber",
+    "alternative": "The photographer spotted a climber carrying a telescope",
+    "task": "Distingui i due significati di “I saw the boy with the telescope” con due parafrasi.",
+    "model": "I used the telescope to see the boy. I saw the boy who had the telescope."
+  },
+  "reference-repair": {
+    "status": "draft",
+    "rule": "Se due persone possono essere l’antecedente di un pronome, ripeti il nome quando il contesto lo consente. Altrimenti conserva l’incertezza.",
+    "prompt": "Ava called Bea because she was lost. Sai che Bea si era persa → ___.",
+    "answer": "Ava called because Bea was lost",
+    "alternative": "Ava was lost, so she called Bea",
+    "task": "Rendi chiaro che in “Lee thanked Jo after she won” era Lee ad aver vinto.",
+    "model": "After winning, Lee thanked Jo."
+  },
+  "parallelism": {
+    "status": "draft",
+    "rule": "Le alternative coordinate devono coprire lo stesso tipo di costituente. Individua il verbo condiviso prima di spostare either.",
+    "prompt": "Coordinazione parallela → The panel will either ___.",
+    "answer": "approve the plan or reject it",
+    "alternative": "approve the plan or its rejection",
+    "task": "Riformula “We aim to reduce waste and an increase in efficiency” con due verbi paralleli.",
+    "model": "We aim to reduce waste and increase efficiency."
+  },
+  "conditional-scope": {
+    "status": "draft",
+    "rule": "Only if introduce un requisito necessario. Non convertire automaticamente il requisito in garanzia sufficiente.",
+    "prompt": "Access is granted only if you register. → ___.",
+    "answer": "Registration is required",
+    "alternative": "Registration guarantees access",
+    "task": "Per ottenere una borsa bisogna candidarsi, ma il finanziamento non è garantito. Rendi entrambe le condizioni esplicite.",
+    "model": "You must apply to be eligible for a grant, but applying does not guarantee funding."
+  },
+  "register-shift": {
+    "status": "draft",
+    "rule": "Nel passaggio al linguaggio comune sciogli l’inversione senza aggiungere obblighi o cambiare la condizione.",
+    "prompt": "Should you require assistance, contact us. → ___.",
+    "answer": "If you need help, get in touch",
+    "alternative": "You must get help before contacting us",
+    "task": "Trasforma “Should any difficulties arise, please notify us” in un messaggio informale.",
+    "model": "If you run into trouble, just let us know."
+  },
+  "narrative-viewpoint": {
+    "status": "draft",
+    "rule": "Nel discorso indiretto libero una terza persona può convivere con un riferimento temporale ancorato al personaggio e con la sua valutazione.",
+    "prompt": "Quale versione lascia emergere il pensiero senza verbo introduttivo? ___",
+    "answer": "She was free. Tomorrow she would leave at last!",
+    "alternative": "She told us that she would leave the next day.",
+    "task": "Descrivi in terza persona un treno perso e fai emergere il pensiero del personaggio senza she thought.",
+    "model": "The train had gone. Now how was she supposed to get home?"
+  },
+  "evidential-distance": {
+    "status": "draft",
+    "rule": "Claim attribuisce una tesi a una fonte senza garantirne la verità. Confermare la tesi in prima persona cambia la responsabilità enunciativa.",
+    "prompt": "The operator claims the leak has stopped. → ___.",
+    "answer": "According to the operator, the leak has stopped",
+    "alternative": "We have verified that the leak has stopped",
+    "task": "Parafrasa “The supplier says delivery is complete” senza garantire che la consegna sia avvenuta.",
+    "model": "Delivery is complete, according to the supplier."
+  },
+  "ironic-understatement": {
+    "status": "draft",
+    "rule": "Confronta l’intensità letterale con la situazione. Un giudizio deliberatamente debole può veicolare una critica forte.",
+    "prompt": "After losing an entire year's work, he sighed, “A slight inconvenience.” Lettura ironica → ___.",
+    "answer": "He is downplaying a serious loss",
+    "alternative": "He considers the loss trivial",
+    "task": "Scrivi una battuta in cui il ritardo di tre giorni venga presentato ironicamente come modesto.",
+    "model": "Three days late? Just a tiny slip in the schedule, then."
+  },
+  "polite-implication": {
+    "status": "draft",
+    "rule": "Una domanda sulla convenienza di agire può funzionare come richiesta indiretta. Distingui la forma interrogativa dalla funzione sociale.",
+    "prompt": "Un revisore indica un totale incoerente e scrive “Might we check this sum?” → ___.",
+    "answer": "He suggests recalculating it",
+    "alternative": "He confirms the sum is correct",
+    "task": "Invita un collega a ricontrollare le cifre evitando un’accusa diretta.",
+    "model": "Might it be worth taking another look at the figures?"
+  },
+  "information-flow": {
+    "status": "draft",
+    "rule": "Riprendere in apertura il dato introdotto alla fine della frase precedente aiuta il lettore a seguire il passaggio al nuovo tema.",
+    "prompt": "The audit exposed a gap in oversight. Quale ripresa è esplicita? ___.",
+    "answer": "That gap had persisted for years",
+    "alternative": "They had persisted for years",
+    "task": "Scrivi tre frasi collegate in cui l’ultimo dato diventa il punto di partenza della frase seguente.",
+    "model": "The team found a leak. The leak damaged a cable. That cable supplied the alarms."
+  },
+  "compression-loss": {
+    "status": "draft",
+    "rule": "Una subordinata participiale può lasciare implicito il rapporto logico. Se il testo garantisce solo successione, evitare di introdurre causalità.",
+    "prompt": "Having read the report, she resigned. Conserva la sola anteriorità → ___.",
+    "answer": "She resigned after reading the report",
+    "alternative": "She resigned because of the report",
+    "task": "Espandi “Having reviewed the data, they postponed the vote” senza affermare che i dati abbiano causato il rinvio.",
+    "model": "After they reviewed the data, they postponed the vote."
+  },
+  "cohesion-rewrite": {
+    "status": "draft",
+    "rule": "Quando il verbo manca nel secondo membro di una coordinazione, ricostruiscilo rispettando i nuovi ruoli e la concordanza.",
+    "prompt": "I prefer tea and Jo coffee. → ___.",
+    "answer": "Jo prefers coffee",
+    "alternative": "Jo prefers me to coffee",
+    "task": "Completa il predicato sottinteso in “I chose the blue file and Sam the red one”.",
+    "model": "I chose the blue file and Sam chose the red one."
+  },
+  "precision-edit": {
+    "status": "draft",
+    "rule": "Una correlazione può dipendere da cause comuni o da una direzione causale inversa. Una parafrasi accurata non rende causale la relazione.",
+    "prompt": "Longer sleep was associated with higher scores. → ___.",
+    "answer": "Scores tended to be higher among longer sleepers",
+    "alternative": "Extending sleep guaranteed better scores",
+    "task": "Riformula “The survey links cycling to better sleep” chiarendo il limite causale.",
+    "model": "Respondents who cycled reported better sleep, but the survey does not establish causation."
+  },
+  "integrated-rewrite": {
+    "status": "draft",
+    "rule": "In un testo divulgativo semplifica la forma mantenendo fonte, incertezza e ambito. Verifica uno per uno questi tre elementi.",
+    "prompt": "The authors suggest that costs may fall in rural areas. → ___.",
+    "answer": "The researchers think costs could drop in rural areas",
+    "alternative": "Costs will fall nationwide",
+    "task": "Rendi “The trial suggests a possible short-term gain for adults” in registro tecnico e poi colloquiale senza perdere i limiti.",
+    "model": "The trial indicates a potential short-term benefit for adults. Put simply, the study suggests adults might benefit for a while."
+  }
+}

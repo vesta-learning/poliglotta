@@ -1,0 +1,12 @@
+item: uno
+next_id: 2
+questions:
+  - id: uno-0001
+    type: mcq
+    difficulty: 1
+    tests: alfa
+    prompt: "I ___ it."
+    options: [saw, have seen]
+    answer: 1
+    status: reviewed
+    reviewed_by: [tizio]

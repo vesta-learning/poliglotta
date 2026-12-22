@@ -1,0 +1,140 @@
+---
+import Base from '../../../layouts/Base.astro'
+import { creaT, via } from '../../../i18n.ts'
+import { coppie, interfaccia } from '../../../contenuti.ts'
+
+export async function getStaticPaths() {
+  return Promise.all((await coppie()).map(async ({ veicolare, studiata }) => ({
+    params: { veicolare, studiata },
+    props: { stringhe: await interfaccia(veicolare) },
+  })))
+}
+
+const { veicolare, studiata } = Astro.params
+const { stringhe } = Astro.props
+const t = creaT(stringhe)
+---
+
+<Base
+  stringhe={stringhe}
+  veicolare={veicolare!}
+  studiata={studiata!}
+  titolo={t('progresso.titolo')}
+>
+  <div class="colonna">
+    <h1>{t('progresso.titolo')}</h1>
+
+    <div id="report"><p class="etichetta">{t('progresso.lettura')}</p></div>
+
+    <section id="salvataggio" hidden>
+      <h2>{t('progresso.portalo')}</h2>
+      <p class="spiega">{t('progresso.spiega')}</p>
+
+      <textarea id="codice" class="codice" readonly rows="4" aria-label={t('progresso.codice')}></textarea>
+
+      <p class="comandi">
+        <button id="copia" class="pulsante" type="button" data-copia={t('progresso.copia')} data-copiato={t('progresso.copiato')}>
+          {t('progresso.copia')}
+        </button>
+        <button id="scarica" class="pulsante pulsante-quieto" type="button">{t('progresso.scarica')}</button>
+        <button id="azzera" class="pulsante pulsante-quieto pericolo" type="button">{t('progresso.azzera')}</button>
+      </p>
+
+      <figure class="qr">
+        <div id="qr"></div>
+        <figcaption class="etichetta">{t('progresso.qr')}</figcaption>
+      </figure>
+    </section>
+
+    <section id="niente" hidden>
+      <p>{t('progresso.niente')}</p>
+      <p class="comandi">
+        <a class="pulsante" href={via.test(veicolare!, studiata!, { modo: 'placement' })}>
+          {t('progresso.comincia')}
+        </a>
+      </p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { codificaProgresso, costruisciReport } from '@poliglotta/core'
+  import { caricaIndice, caricaPacchetti, costruisciCatalogoClient, mappeId } from '../../../isole/pacchetti.ts'
+  import { CHIAVE, caricaProgresso } from '../../../isole/progresso.ts'
+  import { rendiReport } from '../../../isole/rendi-report.ts'
+  import { svgQr } from '../../../isole/qr.ts'
+  import { linguePagina, tDalDocumento, via } from '../../../i18n.ts'
+
+  const t = tDalDocumento()
+  const { veicolare, studiata } = linguePagina()
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+
+  const indice = await caricaIndice(studiata, veicolare)
+  const { idPerSlug, slugPerId } = mappeId(indice)
+  const progresso = await caricaProgresso(studiata, slugPerId)
+
+  const catalogo = costruisciCatalogoClient(indice, await caricaPacchetti(studiata, veicolare, []))
+  rendiReport(
+    el('report'),
+    costruisciReport(catalogo, progresso),
+    t,
+    slug => via.item(veicolare, studiata, slug),
+    indice.nomiCategoria,
+  )
+
+  if (progresso.items.size === 0) {
+    el('niente').hidden = false
+  } else {
+    el('salvataggio').hidden = false
+
+    const codice = await codificaProgresso(progresso, idPerSlug)
+    el<HTMLTextAreaElement>('codice').value = codice
+    el('qr').innerHTML = svgQr(`${location.origin}${via.importa(veicolare)}#${codice}`, t('progresso.qrAlt'))
+
+    el('copia').addEventListener('click', async e => {
+      const b = e.currentTarget as HTMLButtonElement
+      await navigator.clipboard.writeText(codice)
+      b.textContent = b.dataset['copiato']!
+      setTimeout(() => { b.textContent = b.dataset['copia']! }, 2000)
+    })
+
+    el('scarica').addEventListener('click', () => {
+      const url = URL.createObjectURL(new Blob([codice], { type: 'text/plain' }))
+      const a = document.createElement('a')
+      a.href = url
+      a.download = 'progresso.pgl'
+      a.click()
+      URL.revokeObjectURL(url)
+    })
+
+    el('azzera').addEventListener('click', () => {
+      // Il codice è lì sopra: chi non l'ha salvato perde tutto, quindi si chiede.
+      if (!confirm(t('progresso.confermaAzzera'))) return
+      localStorage.removeItem(`${CHIAVE}:${studiata}`)
+      location.reload()
+    })
+  }
+</script>
+
+<style is:global>
+  .codice {
+    width: 100%;
+    font-family: var(--dati);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    padding: 0.5rem;
+    border: 1px solid var(--riga-colore);
+    border-radius: 2px;
+    background: var(--carta-alta);
+    color: var(--inchiostro-tenue);
+    resize: vertical;
+    word-break: break-all;
+  }
+  .spiega { color: var(--inchiostro-tenue); font-size: 0.9375rem; }
+  .pericolo { border-color: var(--sbagliato); color: var(--sbagliato); }
+  .qr { margin: var(--riga) 0 0; }
+  .qr div { width: 11rem; }
+  .qr svg { width: 100%; height: auto; display: block; border: 1px solid var(--riga-colore); }
+  .qr figcaption { margin-top: 0.5rem; }
+  .vuoto-messaggio { color: var(--inchiostro-tenue); }
+</style>

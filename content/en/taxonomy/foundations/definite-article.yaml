@@ -1,0 +1,15 @@
+slug: definite-article
+category: foundations
+level: A1
+prerequisites:
+- articles-basic
+concepts:
+- definite-article
+common_errors:
+- wrong: I have one dog. These dog is brown.
+  right: I have one dog. The dog is brown.
+  why: definite-article
+- wrong: I buy three apples and wash this apples.
+  right: I buy three apples and wash the apples.
+  why: definite-article
+status: draft

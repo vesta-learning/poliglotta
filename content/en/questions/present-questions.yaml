@@ -1,0 +1,265 @@
+item: present-questions
+next_id: 29
+questions:
+- id: present-questions-0001
+  difficulty: 1
+  tests: present-questions
+  status: draft
+  type: mcq
+  prompt: ___ he work here?
+  options:
+  - Do
+  - Does
+  answer: 1
+- id: present-questions-0002
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: error-id
+  prompt: Do Anna drive?
+  wrong_token: 0
+  accept:
+  - Does
+- id: present-questions-0003
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: gap
+  prompt: ___ the train stop here? (do)
+  accept:
+  - Does
+- id: present-questions-0004
+  difficulty: 1
+  tests: present-questions
+  status: draft
+  type: mcq
+  prompt: ___ she know you?
+  options:
+  - Does
+  - Do
+  answer: 0
+- id: present-questions-0005
+  difficulty: 1
+  tests: present-questions
+  status: draft
+  type: mcq
+  prompt: ___ they live nearby?
+  options:
+  - Do
+  - Does
+  answer: 0
+- id: present-questions-0006
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: error-id
+  prompt: Does you play football?
+  wrong_token: 0
+  accept:
+  - Do
+- id: present-questions-0007
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: gap
+  prompt: ___ we need milk? (do)
+  accept:
+  - Do
+- id: present-questions-0008
+  difficulty: 1
+  tests: present-questions
+  status: draft
+  type: mcq
+  prompt: ___ your parents work?
+  options:
+  - Does
+  - Do
+  answer: 1
+- id: present-questions-0009
+  difficulty: 1
+  tests: present-questions
+  status: draft
+  type: mcq
+  prompt: Does Tom ___ chess?
+  options:
+  - plays
+  - play
+  answer: 1
+- id: present-questions-0010
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: error-id
+  prompt: Does she plays the violin?
+  wrong_token: 2
+  accept:
+  - play
+- id: present-questions-0011
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: gap
+  prompt: Does your sister ___ tennis? (plays)
+  accept:
+  - play
+- id: present-questions-0012
+  difficulty: 1
+  tests: present-questions
+  status: draft
+  type: mcq
+  prompt: Does he ___ cards?
+  options:
+  - play
+  - plays
+  answer: 0
+- id: present-questions-0013
+  difficulty: 1
+  tests: present-questions
+  status: draft
+  type: mcq
+  prompt: Where does he ___ on Fridays?
+  options:
+  - go
+  - goes
+  answer: 0
+- id: present-questions-0014
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: error-id
+  prompt: Does she goes by bus?
+  wrong_token: 2
+  accept:
+  - go
+- id: present-questions-0015
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: gap
+  prompt: When does Jo ___ home? (goes)
+  accept:
+  - go
+- id: present-questions-0016
+  difficulty: 1
+  tests: present-questions
+  status: draft
+  type: mcq
+  prompt: Does this road ___ to the beach?
+  options:
+  - goes
+  - go
+  answer: 1
+- id: present-questions-0017
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: he / in York? / live / Does → ___
+  accept:
+  - Does he live in York?
+  - Does he live in York
+- id: present-questions-0018
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: Do / sing? / your friends → ___
+  accept:
+  - Do your friends sing?
+  - Do your friends sing
+- id: present-questions-0019
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: Do / a map? / need / we → ___
+  accept:
+  - Do we need a map?
+  - Do we need a map
+- id: present-questions-0020
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: the bus / here? / Does / stop → ___
+  accept:
+  - Does the bus stop here?
+  - Does the bus stop here
+- id: present-questions-0021
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: have / a pet? / Do / you → ___
+  accept:
+  - Do you have a pet?
+  - Do you have a pet
+- id: present-questions-0022
+  difficulty: 2
+  tests: present-questions
+  status: draft
+  type: gap
+  task: order
+  prompt: speak / Mia / Does / Italian? → ___
+  accept:
+  - Does Mia speak Italian?
+  - Does Mia speak Italian
+- id: present-questions-0023
+  difficulty: 3
+  tests: present-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: You love cats. → ___ cats?
+  accept:
+  - Do you love
+- id: present-questions-0024
+  difficulty: 3
+  tests: present-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: She gets up early. → ___ up early?
+  accept:
+  - Does she get
+- id: present-questions-0025
+  difficulty: 3
+  tests: present-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: Max walks to school. → ___ to school?
+  accept:
+  - Does Max walk
+- id: present-questions-0026
+  difficulty: 3
+  tests: present-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: They make coffee. → ___ coffee?
+  accept:
+  - Do they make
+- id: present-questions-0027
+  difficulty: 3
+  tests: present-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: Your brother works here. → ___ here?
+  accept:
+  - Does your brother work
+- id: present-questions-0028
+  difficulty: 3
+  tests: present-questions
+  status: draft
+  type: gap
+  task: transform
+  prompt: We start now. → ___ now?
+  accept:
+  - Do we start

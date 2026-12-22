@@ -1,0 +1,31 @@
+item: used-to-vs-would
+next_id: 4
+questions:
+  - id: usedwould-0001
+    type: mcq
+    difficulty: 3
+    tests: past-states-used-to
+    prompt: "I ___ live in London when I was a child."
+    options: [used to, would, am used to]
+    answer: 0
+    status: reviewed
+    reviewed_by: [team]
+
+  - id: usedwould-0002
+    type: gap
+    difficulty: 3
+    tests: past-habits-would
+    prompt: "Every summer, we ___ (visit) our grandparents in the countryside."
+    accept: [would, used to]
+    status: reviewed
+    reviewed_by: [team]
+
+  - id: usedwould-0003
+    type: error-id
+    difficulty: 4
+    tests: stative-verbs-restriction
+    prompt: "When she was young, she would have a red bike"
+    wrong_token: 5
+    accept: ["used to have"]
+    status: reviewed
+    reviewed_by: [team]

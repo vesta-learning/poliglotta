@@ -1,0 +1,6 @@
+---
+import {landing} from '../../../../scripts/landing/render.mjs'
+import {resolve} from 'node:path'
+const html=await landing(resolve('../..'), true)
+---
+<Fragment set:html={html} />

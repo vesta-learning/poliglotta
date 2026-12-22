@@ -1,0 +1,13 @@
+code: en
+name:
+  it: Inglese
+  en: English
+direction: ltr
+scripts: [latn]
+levels:
+  system: cefr
+  values: [A1, A2, B1, B2, C1, C2]
+features:
+  readings: false
+  transliteration: false
+normalization: [case, apostrophes, contractions-en]

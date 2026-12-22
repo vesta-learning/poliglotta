@@ -1,0 +1,336 @@
+/*
+ * Poliglotta — foglio a righe.
+ *
+ * La riga orizzontale è l'unità di misura di tutto: interlinea, spaziature e
+ * altezze sono multipli di --riga, così il testo poggia davvero sulle righe
+ * invece di galleggiarci sopra. Il buco di un esercizio non è un elemento
+ * aggiunto: è un tratto della riga reso spesso.
+ */
+
+:root {
+  scrollbar-gutter: stable;
+  --riga: 2rem;
+
+  --carta: #fbf9f1;
+  --carta-alta: #ffffff;
+  --riga-colore: #bcc4ce;
+  --inchiostro: #152c53;
+  --inchiostro-tenue: #465570;
+  --matita: #152c53;
+  --accento: #ad371e;
+  --superficie: #e8edf4;
+  --corretto: #176b4f;
+  --sbagliato: #a43f25;
+
+  --grazie: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --bastone: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --dati: ui-monospace, SFMono-Regular, "SF Mono", "Cascadia Mono", Menlo, monospace;
+
+  --misura: 34rem;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --carta: #141c2a;
+    --carta-alta: #1e2c42;
+    --riga-colore: #4b5c77;
+    --inchiostro: #eef1f7;
+    --inchiostro-tenue: #b9c5d9;
+    --matita: #ffa588;
+    --accento: #ffa588;
+    --superficie: #263751;
+    --corretto: #4cc79b;
+    --sbagliato: #ff9e7d;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--carta);
+  color: var(--inchiostro);
+  font-family: var(--bastone);
+  font-size: 1rem;
+  line-height: var(--riga);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, p, ul, ol, figure { margin: 0 0 var(--riga); }
+ul, ol { padding-left: 1.4em; }
+
+a { color: var(--matita); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--matita);
+  outline-offset: 3px;
+}
+
+/* ---- intestazione ------------------------------------------------------ */
+
+.testata {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  min-height: 4.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem max(clamp(1.1rem, 5vw, 4rem), calc((100% - 76rem) / 2 + clamp(1.1rem, 5vw, 4rem)));
+  background: color-mix(in srgb, var(--carta) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--riga-colore);
+}
+.testata a { color: inherit; text-decoration: none; }
+.testata .marchio {
+  font: bold 2rem/1 Georgia, serif;
+  letter-spacing: -0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--inchiostro);
+}
+.testata .marchio::before {
+  content: '¶';
+  color: var(--accento);
+  font-weight: 400;
+}
+.testata nav { margin-inline-start: auto; display: flex; gap: 1.25rem; font-size: 0.92rem; }
+.testata nav a { color: var(--inchiostro-tenue); }
+.testata nav a:hover { color: var(--accento); }
+.testata nav + .cambia-lingua { margin-inline-start: 0.5rem; }
+.testata > .cambia-lingua { margin-inline-start: auto; }
+@media (max-width: 50rem) {
+  .testata {
+    min-height: 4.25rem;
+    padding-block: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .testata .marchio { font-size: 1.55rem; }
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: calc(var(--riga) * 1.5) clamp(1.1rem, 5vw, 4rem) calc(var(--riga) * 3);
+}
+.colonna { max-width: var(--misura); margin-inline: auto; }
+.colonna-larga { max-width: 52rem; margin-inline: auto; }
+
+/* ---- la riga di scrittura, la firma della pagina -----------------------
+ *
+ * La riga non è uno sfondo dietro al testo: è una sottolineatura del testo.
+ * Ancorandola alla linea di base invece che a una coordinata, riga e buco
+ * cadono sulla stessa retta per costruzione, a qualsiasi corpo e su quante
+ * righe si vuole. Un gradiente di sfondo andrebbe riaccordato a ogni
+ * cambio di dimensione, e sbaglierebbe in silenzio.
+ */
+
+.riga-scrittura {
+  --stacco: 0.42em;
+  text-decoration-line: underline;
+  text-decoration-color: var(--riga-colore);
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--stacco);
+  /* La riga del foglio non si interrompe attorno alle lettere discendenti. */
+  text-decoration-skip-ink: none;
+}
+
+/* ---- la frase inglese: è il contenuto, non un esempio ------------------ */
+
+.frase {
+  font-family: var(--grazie);
+  font-size: 1.5rem;
+  line-height: calc(var(--riga) * 1.5);
+  letter-spacing: -0.01em;
+}
+.frase-grande {
+  font-size: clamp(1.75rem, 5.5vw, 2.75rem);
+  line-height: calc(var(--riga) * 2);
+}
+
+/* Il buco è la riga stessa, resa spessa: stesso stacco, quindi stessa retta. */
+.vuoto {
+  display: inline-block;
+  min-width: 5ch;
+  text-decoration-line: underline;
+  text-decoration-color: var(--matita);
+  text-decoration-thickness: 3px;
+  text-underline-offset: var(--stacco, 0.42em);
+  text-decoration-skip-ink: none;
+}
+.vuoto[data-esito="giusto"] { text-decoration-color: var(--corretto); color: var(--corretto); }
+.vuoto[data-esito="sbagliato"] { text-decoration-color: var(--sbagliato); color: var(--sbagliato); }
+
+/* ---- etichette e dati -------------------------------------------------- */
+
+.etichetta {
+  font-family: var(--dati);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--inchiostro-tenue);
+}
+.livello {
+  font-family: var(--dati);
+  font-size: 0.75rem;
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--riga-colore);
+  border-radius: 2px;
+  color: var(--inchiostro-tenue);
+}
+
+/* ---- comandi ----------------------------------------------------------- */
+
+.pulsante {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--matita);
+  border-radius: 2px;
+  background: var(--matita);
+  color: var(--carta-alta);
+  text-decoration: none;
+  cursor: pointer;
+}
+.pulsante:hover { filter: brightness(1.12); }
+.pulsante-quieto {
+  background: transparent;
+  color: var(--matita);
+}
+.comandi { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+
+/* ---- la mappa grammaticale: un indice, non delle schede ---------------- */
+
+.gruppo { margin-bottom: calc(var(--riga) * 1.5); }
+.gruppo > h2 {
+  font-size: 0.875rem;
+  font-family: var(--dati);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--inchiostro-tenue);
+  font-weight: 600;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--riga-colore);
+  margin-bottom: 0.5rem;
+}
+.indice { list-style: none; margin: 0; padding: 0; }
+.indice li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--riga-colore) 50%, transparent);
+}
+.indice li a { flex: 1; text-decoration: none; color: var(--inchiostro); font-weight: 500; }
+.indice li a:hover { color: var(--matita); text-decoration: underline; }
+.indice .quante { font-family: var(--dati); font-size: 0.75rem; color: var(--inchiostro-tenue); }
+
+/* ---- errori frequenti: la coppia minima -------------------------------- */
+
+.coppie { list-style: none; padding: 0; }
+.coppie li {
+  font-family: var(--grazie);
+  font-size: 1.0625rem;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 2px solid var(--riga-colore);
+  margin-bottom: 0.5rem;
+}
+.coppie s { color: var(--sbagliato); text-decoration-thickness: 1px; }
+.coppie strong { color: var(--corretto); font-weight: 600; }
+
+/* ---- prosa della teoria ------------------------------------------------ */
+
+.prosa { font-size: 1.0625rem; }
+.prosa blockquote {
+  margin: var(--riga) 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--matita);
+  font-family: var(--grazie);
+  font-size: 1.25rem;
+}
+.prosa blockquote p { margin-bottom: 0.5rem; }
+.prosa code {
+  font-family: var(--dati);
+  font-size: 0.9em;
+  background: var(--carta-alta);
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+}
+.prosa strong { font-weight: 650; }
+
+.briciole { font-size: 0.8125rem; color: var(--inchiostro-tenue); }
+.briciole a { color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.pulsante-audio {
+  background: transparent;
+  border: 1px solid var(--riga-colore);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.15rem 0.4rem;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.pulsante-audio:hover {
+  background: var(--carta-alta);
+  border-color: var(--matita);
+}
+
+[hidden] { display: none !important; }
+
+.site-footer {
+  width: 100%;
+  max-width: 76rem;
+  margin: auto auto 0;
+  padding: 1.25rem clamp(1.1rem, 5vw, 4rem) 1.5rem;
+  border-top: 1px solid var(--riga-colore);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.25rem;
+  flex-wrap: wrap;
+}
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--inchiostro-tenue);
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+.footer-link:hover {
+  color: var(--accento);
+  text-decoration: underline;
+}
+.footer-link svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}

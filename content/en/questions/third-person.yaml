@@ -1,0 +1,265 @@
+item: third-person
+next_id: 29
+questions:
+- id: third-person-0001
+  difficulty: 1
+  tests: third-person
+  status: draft
+  type: mcq
+  prompt: She ___ at a bank.
+  options:
+  - working
+  - works
+  answer: 1
+- id: third-person-0002
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: error-id
+  prompt: My uncle working from home.
+  wrong_token: 2
+  accept:
+  - works
+- id: third-person-0003
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: gap
+  prompt: Leo ___ on Saturdays. (work)
+  accept:
+  - works
+- id: third-person-0004
+  difficulty: 1
+  tests: third-person
+  status: draft
+  type: mcq
+  prompt: He ___ in a garden.
+  options:
+  - works
+  - working
+  answer: 0
+- id: third-person-0005
+  difficulty: 1
+  tests: third-person
+  status: draft
+  type: mcq
+  prompt: Mia ___ a film every Friday.
+  options:
+  - watches
+  - watchs
+  answer: 0
+- id: third-person-0006
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: error-id
+  prompt: My dad watchs the news.
+  wrong_token: 2
+  accept:
+  - watches
+- id: third-person-0007
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: gap
+  prompt: She ___ the birds. (watch)
+  accept:
+  - watches
+- id: third-person-0008
+  difficulty: 1
+  tests: third-person
+  status: draft
+  type: mcq
+  prompt: He ___ TV at night.
+  options:
+  - watchs
+  - watches
+  answer: 1
+- id: third-person-0009
+  difficulty: 1
+  tests: third-person
+  status: draft
+  type: mcq
+  prompt: My son ___ to school.
+  options:
+  - going
+  - goes
+  answer: 1
+- id: third-person-0010
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: error-id
+  prompt: She going home at four.
+  wrong_token: 1
+  accept:
+  - goes
+- id: third-person-0011
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: gap
+  prompt: The bus ___ to town. (go)
+  accept:
+  - goes
+- id: third-person-0012
+  difficulty: 1
+  tests: third-person
+  status: draft
+  type: mcq
+  prompt: Ben ___ swimming on Sundays.
+  options:
+  - goes
+  - going
+  answer: 0
+- id: third-person-0013
+  difficulty: 1
+  tests: third-person
+  status: draft
+  type: mcq
+  prompt: My parents ___ together.
+  options:
+  - cook
+  - cooks
+  answer: 0
+- id: third-person-0014
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: error-id
+  prompt: The boys cooks dinner.
+  wrong_token: 2
+  accept:
+  - cook
+- id: third-person-0015
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: gap
+  prompt: Sam and Jo ___ on Mondays. (cooks)
+  accept:
+  - cook
+- id: third-person-0016
+  difficulty: 1
+  tests: third-person
+  status: draft
+  type: mcq
+  prompt: They ___ rice every day.
+  options:
+  - cooks
+  - cook
+  answer: 1
+- id: third-person-0017
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: gap
+  task: order
+  prompt: opens / The shop / at nine → ___
+  accept:
+  - The shop opens at nine.
+  - The shop opens at nine
+- id: third-person-0018
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: gap
+  task: order
+  prompt: washes / the dishes / She → ___
+  accept:
+  - She washes the dishes.
+  - She washes the dishes
+- id: third-person-0019
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: gap
+  task: order
+  prompt: bikes / He / fixes → ___
+  accept:
+  - He fixes bikes.
+  - He fixes bikes
+- id: third-person-0020
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: gap
+  task: order
+  prompt: sells / My aunt / flowers → ___
+  accept:
+  - My aunt sells flowers.
+  - My aunt sells flowers
+- id: third-person-0021
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: gap
+  task: order
+  prompt: The train / at ten / leaves → ___
+  accept:
+  - The train leaves at ten.
+  - The train leaves at ten
+- id: third-person-0022
+  difficulty: 2
+  tests: third-person
+  status: draft
+  type: gap
+  task: order
+  prompt: every day / runs / My brother → ___
+  accept:
+  - My brother runs every day.
+  - My brother runs every day
+- id: third-person-0023
+  difficulty: 3
+  tests: third-person
+  status: draft
+  type: gap
+  task: transform
+  prompt: I watch films. → She ___ films.
+  accept:
+  - watches
+- id: third-person-0024
+  difficulty: 3
+  tests: third-person
+  status: draft
+  type: gap
+  task: transform
+  prompt: We read poems. → He ___ poems.
+  accept:
+  - reads
+- id: third-person-0025
+  difficulty: 3
+  tests: third-person
+  status: draft
+  type: gap
+  task: transform
+  prompt: They go out. → Jo ___ out.
+  accept:
+  - goes
+- id: third-person-0026
+  difficulty: 3
+  tests: third-person
+  status: draft
+  type: gap
+  task: transform
+  prompt: You mix the eggs. → Mia ___ the eggs.
+  accept:
+  - mixes
+- id: third-person-0027
+  difficulty: 3
+  tests: third-person
+  status: draft
+  type: gap
+  task: transform
+  prompt: They pass the station. → The bus ___ the station.
+  accept:
+  - passes
+- id: third-person-0028
+  difficulty: 3
+  tests: third-person
+  status: draft
+  type: gap
+  task: transform
+  prompt: I finish early. → He ___ early.
+  accept:
+  - finishes

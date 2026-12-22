@@ -1,0 +1,102 @@
+item: demonstratives
+questions:
+- id: demonstratives-0001
+  explanation: Look at these shoes here. The nearby noun is plural. Use these for several things.
+  status: draft
+  distractors:
+    '0': The nearby noun is plural. Use these for several things.
+- id: demonstratives-0002
+  explanation: I like these books here. The nearby noun is plural. Use these for several things.
+  status: draft
+  distractors:
+    '1': The nearby noun is plural. Use these for several things.
+- id: demonstratives-0003
+  explanation: Try these apples here. The nearby noun is plural. Use these for several things.
+  status: draft
+- id: demonstratives-0004
+  explanation: Take these keys here. The nearby noun is plural. Use these for several things.
+  status: draft
+  distractors:
+    '1': The nearby noun is plural. Use these for several things.
+- id: demonstratives-0005
+  explanation: Are these seats here free? The nearby noun is plural. Use these for several things.
+  status: draft
+  distractors:
+    '0': The nearby noun is plural. Use these for several things.
+- id: demonstratives-0006
+  explanation: Can you see these marks here? The nearby noun is plural. Use these for several things.
+  status: draft
+- id: demonstratives-0007
+  explanation: Look at that boat over there. There is one distant thing. Use that.
+  status: draft
+  distractors:
+    '1': There is one distant thing. Use that.
+- id: demonstratives-0008
+  explanation: Can you see that star over there? There is one distant thing. Use that.
+  status: draft
+  distractors:
+    '0': There is one distant thing. Use that.
+- id: demonstratives-0009
+  explanation: Who lives in that house over there? There is one distant thing. Use that.
+  status: draft
+- id: demonstratives-0010
+  explanation: I like that dress over there. There is one distant thing. Use that.
+  status: draft
+  distractors:
+    '0': There is one distant thing. Use that.
+- id: demonstratives-0011
+  explanation: Is that bus over there ours? There is one distant thing. Use that.
+  status: draft
+  distractors:
+    '1': There is one distant thing. Use that.
+- id: demonstratives-0012
+  explanation: Look at that tree across the road. There is one distant thing. Use that.
+  status: draft
+- id: demonstratives-0013
+  explanation: These cups are clean. — Use this for one thing near you and these for several. For things farther
+    away use that or those. Look for here and over there.
+  status: draft
+- id: demonstratives-0014
+  explanation: Those hills are green. — Use this for one thing near you and these for several. For things farther
+    away use that or those. Look for here and over there.
+  status: draft
+- id: demonstratives-0015
+  explanation: This pencil is short. — Use this for one thing near you and these for several. For things farther
+    away use that or those. Look for here and over there.
+  status: draft
+- id: demonstratives-0016
+  explanation: That building is tall. — Use this for one thing near you and these for several. For things farther
+    away use that or those. Look for here and over there.
+  status: draft
+- id: demonstratives-0017
+  explanation: These flowers are yellow. — Use this for one thing near you and these for several. For things farther
+    away use that or those. Look for here and over there.
+  status: draft
+- id: demonstratives-0018
+  explanation: Those lights are bright. — Use this for one thing near you and these for several. For things farther
+    away use that or those. Look for here and over there.
+  status: draft
+- id: demonstratives-0019
+  explanation: these shoes — Use this for one thing near you and these for several. For things farther away use
+    that or those. Look for here and over there.
+  status: draft
+- id: demonstratives-0020
+  explanation: those horses — Use this for one thing near you and these for several. For things farther away use
+    that or those. Look for here and over there.
+  status: draft
+- id: demonstratives-0021
+  explanation: this desk — Use this for one thing near you and these for several. For things farther away use that
+    or those. Look for here and over there.
+  status: draft
+- id: demonstratives-0022
+  explanation: that bike — Use this for one thing near you and these for several. For things farther away use that
+    or those. Look for here and over there.
+  status: draft
+- id: demonstratives-0023
+  explanation: these sandwiches — Use this for one thing near you and these for several. For things farther away
+    use that or those. Look for here and over there.
+  status: draft
+- id: demonstratives-0024
+  explanation: those trees — Use this for one thing near you and these for several. For things farther away use
+    that or those. Look for here and over there.
+  status: draft

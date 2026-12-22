@@ -1,0 +1,115 @@
+---
+import { createMarkdownProcessor } from '@astrojs/markdown-remark'
+import Base from '../../../layouts/Base.astro'
+import { creaT, via } from '../../../i18n.ts'
+import { coppie, corso, interfaccia } from '../../../contenuti.ts'
+
+export async function getStaticPaths() {
+  const processore = await createMarkdownProcessor({})
+  const pagine = []
+
+  for (const { veicolare, studiata } of await coppie()) {
+    const catalogo = await corso(studiata, veicolare)
+    const stringhe = await interfaccia(veicolare)
+
+    for (const [slug, item] of catalogo.items) {
+      // In bozza — nella base o nella traduzione — non esce affatto.
+      if (item.status !== 'reviewed') continue
+
+      const { code } = await processore.render(item.corpo)
+      const domande = (catalogo.pools.get(slug)?.questions ?? [])
+        .filter(q => q.status === 'reviewed').length
+      const prerequisiti = item.prerequisites
+        .map(p => catalogo.items.get(p))
+        .filter(p => p !== undefined && p.status === 'reviewed')
+        .map(p => ({ slug: p!.slug, title: p!.title }))
+
+      pagine.push({
+        params: { veicolare, studiata, slug },
+        props: {
+          stringhe,
+          html: code,
+          domande,
+          prerequisiti,
+          title: item.title,
+          level: item.level,
+          categoria: catalogo.nomiCategoria.get(item.category) ?? item.category,
+          erroriComuni: item.common_errors,
+        },
+      })
+    }
+  }
+  return pagine
+}
+
+const { veicolare, studiata, slug } = Astro.params
+const { stringhe, html, domande, prerequisiti, title, level, categoria, erroriComuni } = Astro.props
+const t = creaT(stringhe)
+---
+
+<Base stringhe={stringhe} veicolare={veicolare!} studiata={studiata!} titolo={title}>
+  <article class="colonna">
+    <p class="briciole">
+      <a href={via.mappa(veicolare!, studiata!)}>{t('nav.mappa')}</a> › {categoria}
+    </p>
+
+    <h1>{title}</h1>
+    <p class="intestazione">
+      <span class="livello">{level}</span>
+      {prerequisiti.length > 0 && (
+        <span class="prima">
+          {t('item.prima')} {prerequisiti.map((p, i) => (
+            <>{i > 0 && ', '}<a href={via.item(veicolare!, studiata!, p.slug)}>{p.title}</a></>
+          ))}
+        </span>
+      )}
+    </p>
+
+    <div class="prosa" set:html={html} />
+
+    {erroriComuni.length > 0 && (
+      <section>
+        <h2>{t('item.errori')}</h2>
+        <ul class="coppie">
+          {erroriComuni.map(e => (
+            <li><s>{e.wrong}</s> → <strong>{e.right}</strong></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {domande > 0 && (
+      <p class="comandi">
+        <a class="pulsante" href={via.test(veicolare!, studiata!, { modo: 'drill', items: slug!, n: 10 })}>
+          {t('item.esercitati')}
+        </a>
+        <span class="etichetta">{t('item.disponibili', { n: domande })}</span>
+      </p>
+    )}
+  </article>
+</Base>
+
+<style>
+  h1 {
+    font-size: 1.75rem;
+    line-height: calc(var(--riga) * 1.5);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+  h2 {
+    font-size: 0.875rem;
+    font-family: var(--dati);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--inchiostro-tenue);
+    margin-bottom: 0.5rem;
+  }
+  .intestazione {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: var(--riga);
+  }
+  .prima { font-size: 0.8125rem; color: var(--inchiostro-tenue); }
+</style>

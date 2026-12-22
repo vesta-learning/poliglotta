@@ -1,0 +1,38 @@
+item: present-perfect-vs-past-simple
+questions:
+  - id: ppvps-0001
+    explanation: "Esperienza di vita, senza indicazione di quando: present perfect."
+    distractors:
+      "0": "Tratta un'esperienza accumulata come un evento datato"
+      "2": "Usa il continuo per un'esperienza ripetuta"
+      "3": "Trapassato senza un punto di riferimento nel passato"
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0002
+    explanation: '"yesterday" chiude il periodo: past simple.'
+    distractors:
+      "0": "Present perfect con un'espressione di tempo concluso"
+      "2": "Continuo per un incontro puntuale"
+      "3": "Presente per un fatto passato"
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0003
+    explanation: 'Qui "yesterday" compare ma "since" apre un periodo che arriva fino a ora: present perfect. È il caso che smaschera chi ha imparato "yesterday → past simple" come automatismo.'
+    distractors:
+      "0": 'Si ferma su "yesterday" senza vedere che "since" apre il periodo'
+      "2": "Past simple con since, che invece richiede un periodo ancora aperto"
+      "3": "Continuo con un verbo di stato"
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0004
+    explanation: "Il risultato è visibile adesso: present perfect."
+    status: reviewed
+    reviewed_by: [ribben]
+
+  - id: ppvps-0005
+    explanation: "Dopo have serve il participio passato, non il past simple."
+    status: reviewed
+    reviewed_by: [ribben]

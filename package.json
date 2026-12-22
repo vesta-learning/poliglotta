@@ -1,0 +1,42 @@
+{
+  "name": "poliglotta",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p packages/core && tsc -p packages/content && tsc -p packages/schema && tsc -p packages/validate && tsc -p scripts && tsc -p apps/admin && npm run --silent check --workspace @poliglotta/site",
+    "dev": "npm run dev --workspace @poliglotta/site",
+    "validate": "node packages/validate/src/cli.ts content",
+    "gen:plan": "node scripts/gen-plan.ts",
+    "prepare": "git config core.hooksPath .githooks",
+    "admin:local": "npm run studio && node scripts/studio/admin-server.mjs",
+    "cf:setup": "node scripts/dev/setup-cloudflare.mjs",
+    "export:datasets": "node scripts/dev/export-datasets.mjs",
+    "tracker:sync": "node scripts/dev/tracker.mjs sync",
+    "tracker:status": "node scripts/dev/tracker.mjs status",
+    "tracker:missing": "node scripts/dev/tracker.mjs missing",
+    "release:sync-tags": "node scripts/dev/sync-release-tags.mjs",
+    "admin:agent-token": "node scripts/studio/agent-token.mjs",
+    "db:export": "node scripts/dev/sync-db.mjs export",
+    "db:import": "node scripts/dev/sync-db.mjs import",
+    "studio": "python3 scripts/curriculum.py --preview",
+    "preview:studio": "npm run studio && node scripts/dev/preview.mjs",
+    "verify": "node scripts/dev/verify.mjs",
+    "screenshots": "node scripts/dev/screenshots.mjs",
+    "audit:public": "node scripts/dev/audit-public.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "esbuild": "0.28.2",
+    "happy-dom": "^20.11.2",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "yaml": "^2.8.0",
+    "zod": "^4.0.0"
+  }
+}

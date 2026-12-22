@@ -1,0 +1,15 @@
+slug: much-many
+category: foundations
+level: A1
+prerequisites:
+- countability
+concepts:
+- much-many
+common_errors:
+- wrong: How much apples do you need?
+  right: How many apples do you need?
+  why: much-many
+- wrong: How many rice do you want?
+  right: How much rice do you want?
+  why: much-many
+status: draft

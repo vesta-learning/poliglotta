@@ -1,0 +1,55 @@
+nome: Inglese
+categorie:
+  foundations: Basi
+  verbs: Verbi
+  verbs/tense-aspect: Tempi e aspetto
+concetti:
+  subject-pronouns: "I pronomi soggetto"
+  be-positive: "Il presente di be"
+  be-negative: "Negare con be"
+  be-questions: "Fare domande con be"
+  articles-basic: "A oppure an?"
+  regular-plurals: "Plurali regolari"
+  present-simple: "Parlare delle abitudini"
+  third-person: "He, she, it e la desinenza"
+  third-person-y: "Studies oppure plays?"
+  present-negative: "Don't e doesn't"
+  present-questions: "Domande con do e does"
+  short-answers: "Risposte brevi"
+  possessive-adjectives: "Di chi è?"
+  possessive-s: "Il genitivo in ’s"
+  demonstratives: "Vicino o lontano?"
+  irregular-plurals: "Plurali irregolari"
+  adjectives: "Dove va l’aggettivo?"
+  definite-article: "Da a e an a the"
+  existence: "C’è o ci sono?"
+  place: "In, on e under"
+  countability: "Cose e quantità"
+  some-any: "Some e any"
+  much-many: "Quanto o quanti?"
+  time-prepositions: "Orari e giorni"
+  frequency: "Quanto spesso?"
+  wh-questions: "Dove, quando e perché"
+  object-pronouns: "I pronomi complemento"
+  have-got: "Il possesso con have got"
+  can: "Capacità e permesso"
+  imperative: "Dare istruzioni"
+  continuous: "Azioni in corso"
+  now-vs-usually: "Di solito e adesso"
+  likes: "Parlare dei gusti"
+  basic-linkers: "Unire le idee"
+  finished-time: tempo concluso
+  sequence-of-events: sequenza di eventi
+  past-form: forma del passato
+  unfinished-time: tempo non concluso
+  life-experience: esperienza di vita
+  result-in-present: risultato nel presente
+  participle-form: forma del participio
+  ongoing-past-action: azione in corso nel passato
+  interrupted-action: azione interrotta nel passato
+  simultaneous-past-actions: azioni simultanee nel passato
+  past-states-used-to: stati passati (used to)
+  past-habits-would: abitudini passate (would)
+  stative-verbs-restriction: restrizione verbi di stato
+status: reviewed
+reviewed_by: [ribben]

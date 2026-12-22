@@ -1,0 +1,265 @@
+item: third-person-y
+next_id: 29
+questions:
+- id: third-person-y-0001
+  difficulty: 1
+  tests: third-person-y
+  status: draft
+  type: mcq
+  prompt: Eva ___ English.
+  options:
+  - studys
+  - studies
+  answer: 1
+- id: third-person-y-0002
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: error-id
+  prompt: My friend studys at night.
+  wrong_token: 2
+  accept:
+  - studies
+- id: third-person-y-0003
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: gap
+  prompt: She ___ music. (study)
+  accept:
+  - studies
+- id: third-person-y-0004
+  difficulty: 1
+  tests: third-person-y
+  status: draft
+  type: mcq
+  prompt: Tom ___ in London.
+  options:
+  - studies
+  - studys
+  answer: 0
+- id: third-person-y-0005
+  difficulty: 1
+  tests: third-person-y
+  status: draft
+  type: mcq
+  prompt: He ___ tennis.
+  options:
+  - plays
+  - plaies
+  answer: 0
+- id: third-person-y-0006
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: error-id
+  prompt: My cousin plaies the guitar.
+  wrong_token: 2
+  accept:
+  - plays
+- id: third-person-y-0007
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: gap
+  prompt: The child ___ outside. (play)
+  accept:
+  - plays
+- id: third-person-y-0008
+  difficulty: 1
+  tests: third-person-y
+  status: draft
+  type: mcq
+  prompt: She ___ chess on Fridays.
+  options:
+  - plaies
+  - plays
+  answer: 1
+- id: third-person-y-0009
+  difficulty: 1
+  tests: third-person-y
+  status: draft
+  type: mcq
+  prompt: She ___ a new dish.
+  options:
+  - trys
+  - tries
+  answer: 1
+- id: third-person-y-0010
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: error-id
+  prompt: He trys to help.
+  wrong_token: 1
+  accept:
+  - tries
+- id: third-person-y-0011
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: gap
+  prompt: The baby ___ to walk. (try)
+  accept:
+  - tries
+- id: third-person-y-0012
+  difficulty: 1
+  tests: third-person-y
+  status: draft
+  type: mcq
+  prompt: Ana ___ again.
+  options:
+  - tries
+  - trys
+  answer: 0
+- id: third-person-y-0013
+  difficulty: 1
+  tests: third-person-y
+  status: draft
+  type: mcq
+  prompt: Dad ___ at home on Mondays.
+  options:
+  - stays
+  - staies
+  answer: 0
+- id: third-person-y-0014
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: error-id
+  prompt: She staies with friends.
+  wrong_token: 1
+  accept:
+  - stays
+- id: third-person-y-0015
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: gap
+  prompt: He ___ after class. (stay)
+  accept:
+  - stays
+- id: third-person-y-0016
+  difficulty: 1
+  tests: third-person-y
+  status: draft
+  type: mcq
+  prompt: The dog ___ near me.
+  options:
+  - staies
+  - stays
+  answer: 1
+- id: third-person-y-0017
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: order
+  prompt: flies / She / a kite → ___
+  accept:
+  - She flies a kite.
+  - She flies a kite
+- id: third-person-y-0018
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: order
+  prompt: tidies / Tom / his room → ___
+  accept:
+  - Tom tidies his room.
+  - Tom tidies his room
+- id: third-person-y-0019
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: order
+  prompt: enjoys / My uncle / sailing → ___
+  accept:
+  - My uncle enjoys sailing.
+  - My uncle enjoys sailing
+- id: third-person-y-0020
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: order
+  prompt: carries / The boy / a box → ___
+  accept:
+  - The boy carries a box.
+  - The boy carries a box
+- id: third-person-y-0021
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: order
+  prompt: at night / cries / The baby → ___
+  accept:
+  - The baby cries at night.
+  - The baby cries at night
+- id: third-person-y-0022
+  difficulty: 2
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: order
+  prompt: He / a ticket / buys → ___
+  accept:
+  - He buys a ticket.
+  - He buys a ticket
+- id: third-person-y-0023
+  difficulty: 3
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: transform
+  prompt: I copy words. → She ___ words.
+  accept:
+  - copies
+- id: third-person-y-0024
+  difficulty: 3
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: transform
+  prompt: They stay late. → Mia ___ late.
+  accept:
+  - stays
+- id: third-person-y-0025
+  difficulty: 3
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: transform
+  prompt: We hurry home. → He ___ home.
+  accept:
+  - hurries
+- id: third-person-y-0026
+  difficulty: 3
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: transform
+  prompt: You pay by card. → Max ___ by card.
+  accept:
+  - pays
+- id: third-person-y-0027
+  difficulty: 3
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: transform
+  prompt: They study art. → Ella ___ art.
+  accept:
+  - studies
+- id: third-person-y-0028
+  difficulty: 3
+  tests: third-person-y
+  status: draft
+  type: gap
+  task: transform
+  prompt: We play outside. → The girl ___ outside.
+  accept:
+  - plays

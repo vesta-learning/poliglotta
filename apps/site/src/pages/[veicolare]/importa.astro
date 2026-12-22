@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro'
+import { creaT } from '../../i18n.ts'
+import { corsi, interfaccia, veicolari } from '../../contenuti.ts'
+
+export async function getStaticPaths() {
+  const elenco = await corsi()
+  return Promise.all((await veicolari()).map(async veicolare => ({
+    params: { veicolare },
+    props: {
+      stringhe: await interfaccia(veicolare),
+      // Il codice è per lingua studiata: si importa nel corso principale.
+      studiata: elenco.find(c => c.veicolari.includes(veicolare))!.studiata,
+    },
+  })))
+}
+
+const { veicolare } = Astro.params
+const { stringhe, studiata } = Astro.props
+const t = creaT(stringhe)
+---
+
+<Base stringhe={stringhe} veicolare={veicolare!} studiata={studiata} titolo={t('importa.titolo')}>
+  <div class="colonna">
+    <h1>{t('importa.titolo')}</h1>
+
+    <div id="stato"><p class="etichetta">{t('importa.lettura')}</p></div>
+
+    <form id="manuale" hidden>
+      <p class="spiega">{t('importa.incolla')}</p>
+      <textarea id="incolla" class="codice" rows="4" aria-label={t('progresso.codice')}></textarea>
+      <p class="comandi"><button class="pulsante" type="submit">{t('importa.leggi')}</button></p>
+    </form>
+
+    <div id="conferma" hidden>
+      <p id="riepilogo"></p>
+      <p class="avvertenza">{t('importa.avvertenza')}</p>
+      <p class="comandi">
+        <button id="procedi" class="pulsante" type="button">{t('importa.sostituisci')}</button>
+        <a class="pulsante pulsante-quieto" href={`/${veicolare}/${studiata}/progresso/`}>
+          {t('importa.lasciaStare')}
+        </a>
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { decodificaProgresso } from '@poliglotta/core'
+  import { caricaIndice, mappeId } from '../../isole/pacchetti.ts'
+  import { CHIAVE } from '../../isole/progresso.ts'
+  import { linguePagina, tDalDocumento, via } from '../../i18n.ts'
+
+  const t = tDalDocumento()
+  const { veicolare, studiata } = linguePagina()
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+  const stato = el('stato')
+
+  const indice = await caricaIndice(studiata, veicolare)
+  const { slugPerId } = mappeId(indice)
+
+  function messaggio(testo: string, classe = 'etichetta') {
+    const p = document.createElement('p')
+    p.className = classe
+    p.textContent = testo
+    stato.replaceChildren(p)
+  }
+
+  const quanti = (n: number, uno: string, molti: string) =>
+    n === 1 ? t(uno) : t(molti, { n })
+
+  async function esamina(codice: string) {
+    let progresso
+    try {
+      progresso = await decodificaProgresso(codice, slugPerId)
+    } catch (e) {
+      messaggio(t('importa.illeggibile', { motivo: (e as Error).message }), 'errore')
+      el('manuale').hidden = false
+      return
+    }
+
+    const domande = [...progresso.items.values()].reduce((s, x) => s + x.seen, 0)
+    const ignoti = progresso.sconosciuti.length
+
+    messaggio(t('importa.valido'))
+    el('riepilogo').textContent =
+      t('importa.riepilogo', {
+        item: quanti(progresso.items.size, 'importa.costrutto', 'importa.costrutti'),
+        domande: quanti(domande, 'importa.domanda', 'importa.domande'),
+      })
+      + (ignoti > 0 ? ` ${t('importa.ignoti', { n: ignoti })}` : '')
+
+    el('conferma').hidden = false
+    el('manuale').hidden = true
+
+    el('procedi').addEventListener('click', () => {
+      localStorage.setItem(`${CHIAVE}:${progresso.lingua}`, codice)
+      location.href = via.progresso(veicolare, studiata)
+    }, { once: true })
+  }
+
+  // Il codice arriva nel frammento: non è mai stato inviato al server.
+  const dalFrammento = decodeURIComponent(location.hash.slice(1))
+  if (dalFrammento) {
+    await esamina(dalFrammento)
+  } else {
+    messaggio(t('importa.nessuno'))
+    el('manuale').hidden = false
+  }
+
+  el('manuale').addEventListener('submit', async e => {
+    e.preventDefault()
+    await esamina(el<HTMLTextAreaElement>('incolla').value.trim())
+  })
+</script>
+
+<style is:global>
+  .errore { color: var(--sbagliato); }
+  .avvertenza {
+    font-size: 0.9375rem;
+    color: var(--inchiostro-tenue);
+    border-left: 3px solid var(--sbagliato);
+    padding-left: 1rem;
+  }
+</style>

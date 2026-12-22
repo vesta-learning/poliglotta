@@ -1,0 +1,20 @@
+slug: articles-basic
+category: foundations
+level: A1
+prerequisites: []
+concepts:
+- articles-basic
+common_errors:
+- wrong: I have a apple.
+  right: I have an apple.
+  why: articles-basic
+- wrong: He has an dog.
+  right: He has a dog.
+  why: articles-basic
+- wrong: It's a old car.
+  right: It's an old car.
+  why: articles-basic
+- wrong: She wears an uniform.
+  right: She wears a uniform.
+  why: articles-basic
+status: draft

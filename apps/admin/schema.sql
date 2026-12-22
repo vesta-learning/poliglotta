@@ -1,0 +1,160 @@
+-- Poliglotta Admin — Schema Cloudflare D1
+
+CREATE TABLE IF NOT EXISTS utenti (
+  id TEXT PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  ruolo TEXT NOT NULL CHECK (ruolo IN ('student', 'contributor', 'moderator', 'teacher', 'editor', 'admin')),
+  trusted INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessioni (
+  token TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES utenti(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS inviti (
+  code TEXT PRIMARY KEY,
+  created_by TEXT NOT NULL REFERENCES utenti(id),
+  ruolo TEXT NOT NULL CHECK (ruolo IN ('admin', 'editor')),
+  used INTEGER NOT NULL DEFAULT 0,
+  expires_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS proposte (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES utenti(id),
+  item_slug TEXT NOT NULL,
+  tipo TEXT NOT NULL CHECK (tipo IN ('item', 'question')),
+  payload TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending', 'approved', 'rejected')),
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS segnalazioni (
+  id TEXT PRIMARY KEY,
+  domanda_id TEXT NOT NULL,
+  messaggio TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'resolved')),
+  created_at TEXT NOT NULL
+);
+
+-- Append one decision per change. A later reinstatement never revives old
+-- sessions, unused invitations or proposals held during suspension.
+CREATE TABLE IF NOT EXISTS editor_events (
+  sequence INTEGER PRIMARY KEY,
+  actor TEXT NOT NULL REFERENCES utenti(id),
+  editor TEXT NOT NULL REFERENCES utenti(id),
+  action TEXT NOT NULL CHECK(action IN ('suspend','reinstate')),
+  reason TEXT NOT NULL CHECK(length(trim(reason)) BETWEEN 1 AND 500),
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS editor_history ON editor_events(editor, sequence DESC);
+CREATE TABLE IF NOT EXISTS held_proposals (
+  proposal TEXT PRIMARY KEY REFERENCES proposte(id),
+  event INTEGER NOT NULL REFERENCES editor_events(sequence)
+);
+CREATE VIEW IF NOT EXISTS suspended_editors AS
+  SELECT editor FROM editor_events e
+  WHERE action='suspend' AND sequence=(SELECT max(sequence) FROM editor_events WHERE editor=e.editor);
+
+CREATE TRIGGER IF NOT EXISTS on_editor_suspension
+AFTER INSERT ON editor_events WHEN NEW.action='suspend'
+BEGIN
+  DELETE FROM sessioni WHERE user_id=NEW.editor;
+  UPDATE inviti SET used=1 WHERE created_by=NEW.editor AND used=0;
+  INSERT OR IGNORE INTO held_proposals(proposal,event)
+    SELECT id, NEW.sequence FROM proposte WHERE user_id=NEW.editor AND status='pending';
+END;
+
+-- Scoped, advisory-only LLM reviewer tokens and non-binding review notes.
+CREATE TABLE IF NOT EXISTS agent_tokens (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  token_hash TEXT UNIQUE NOT NULL,
+  scopes TEXT NOT NULL,
+  created_by TEXT NOT NULL REFERENCES utenti(id),
+  created_at TEXT NOT NULL,
+  revoked_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS agent_reviews (
+  id TEXT PRIMARY KEY,
+  agent_id TEXT NOT NULL REFERENCES agent_tokens(id),
+  record_id TEXT NOT NULL,
+  opinion TEXT NOT NULL CHECK (opinion IN ('support', 'oppose', 'uncertain')),
+  reason TEXT NOT NULL CHECK (length(trim(reason)) BETWEEN 1 AND 2000),
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS agent_reviews_record ON agent_reviews(record_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS content_revisions (
+  id TEXT PRIMARY KEY,
+  item_slug TEXT NOT NULL,
+  tipo TEXT NOT NULL CHECK (tipo IN ('item', 'question')),
+  author_id TEXT NOT NULL REFERENCES utenti(id),
+  approved_by TEXT NOT NULL REFERENCES utenti(id),
+  proposal_id TEXT REFERENCES proposte(id),
+  prev_payload TEXT,
+  next_payload TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  reverted_at TEXT,
+  reverted_by TEXT REFERENCES utenti(id),
+  revert_reason TEXT
+);
+CREATE INDEX IF NOT EXISTS content_revisions_author ON content_revisions(author_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS content_revisions_item ON content_revisions(item_slug, tipo, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS user_profiles (
+  user_id TEXT PRIMARY KEY REFERENCES utenti(id) ON DELETE CASCADE,
+  username TEXT UNIQUE NOT NULL,
+  public_profile INTEGER NOT NULL DEFAULT 0,
+  website_url TEXT,
+  github_url TEXT,
+  linkedin_url TEXT,
+  bio TEXT,
+  recovery_hash TEXT,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS user_progress (
+  user_id TEXT PRIMARY KEY REFERENCES utenti(id) ON DELETE CASCADE,
+  payload TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS user_reputation (
+  user_id TEXT PRIMARY KEY REFERENCES utenti(id) ON DELETE CASCADE,
+  credibility REAL NOT NULL DEFAULT 1.0,
+  xp INTEGER NOT NULL DEFAULT 0,
+  level INTEGER NOT NULL DEFAULT 1,
+  votes_aligned INTEGER NOT NULL DEFAULT 0,
+  votes_misaligned INTEGER NOT NULL DEFAULT 0,
+  teacher_agreements INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS question_votes (
+  id TEXT PRIMARY KEY,
+  record_id TEXT NOT NULL,
+  user_id TEXT NOT NULL REFERENCES utenti(id) ON DELETE CASCADE,
+  vote TEXT NOT NULL CHECK (vote IN ('good', 'bad')),
+  weight REAL NOT NULL DEFAULT 1.0,
+  reason TEXT,
+  created_at TEXT NOT NULL,
+  UNIQUE(record_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS question_votes_record ON question_votes(record_id);
+
+CREATE TABLE IF NOT EXISTS teacher_verdicts (
+  id TEXT PRIMARY KEY,
+  record_id TEXT NOT NULL,
+  teacher_id TEXT NOT NULL REFERENCES utenti(id),
+  verdict TEXT NOT NULL CHECK (verdict IN ('correct', 'wrong', 'edited')),
+  edited_payload TEXT,
+  note TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS teacher_verdicts_record ON teacher_verdicts(record_id, created_at DESC);

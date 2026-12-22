@@ -1,0 +1,16 @@
+slug: existence
+category: foundations
+level: A1
+prerequisites:
+- be-positive
+- regular-plurals
+concepts:
+- existence
+common_errors:
+- wrong: There are a lamp here.
+  right: There is a lamp here.
+  why: existence
+- wrong: There is two windows.
+  right: There are two windows.
+  why: existence
+status: draft
