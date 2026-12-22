@@ -272,9 +272,68 @@ details {
 }
 
 .contribution {
-  border-block-start: 1px solid var(--line);
-  padding-block: 0.6rem;
-  margin-block-start: 2rem;
+  padding-block: 0.5rem;
+  margin-block-start: 1.5rem;
+}
+
+.contribution > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.contribution > summary:hover {
+  background: var(--hover);
+  border-color: var(--accent);
+}
+
+.contribution-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.85rem 0 0.65rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.contribution-id {
+  font: 600 0.78rem/1.2 var(--font-mono);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  padding: 0.22rem 0.5rem;
+}
+
+.contribution-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.contribution-actions {
+  margin-top: 0.65rem;
+}
+
+.contribution-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.contribution-status {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--muted);
 }
 
 button[aria-pressed='true'] {
@@ -691,8 +750,7 @@ main[data-page='map'] > p {
 
 .example-card-note {
   margin: 0;
-  padding: 0.85rem 1.25rem;
-  border-top: 1px solid var(--line);
+  padding: 0.65rem 1.25rem 0.95rem;
   font: 0.98rem/1.55 var(--font-sans);
   color: var(--muted);
   max-width: none;
@@ -739,31 +797,77 @@ main[data-page='map'] > p {
 }
 
 .lesson-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.lesson-pager-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  flex-wrap: wrap;
-  margin-top: 1.75rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--line);
-}
-
-.lesson-pager button {
-  background: transparent;
+  min-height: 4.8rem;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 0.45rem;
-  font-size: 0.92rem;
-  padding: 0.5rem 0.95rem;
+  border-radius: 0.75rem;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
 }
 
-.lesson-pager button:hover {
+.lesson-pager-card:hover {
   background: var(--hover);
-  border-color: var(--brand);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.lesson-pager-prev {
+  grid-column: 1;
+  justify-content: flex-start;
 }
 
 .lesson-pager-next {
-  margin-inline-start: auto;
+  grid-column: 2;
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.lesson-pager-text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.lesson-pager-text small {
+  font: 600 0.72rem/1.2 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lesson-pager-text strong {
+  font: 600 1.05rem/1.25 var(--font-serif);
+  color: var(--ink);
+}
+
+.lesson-pager-arrow {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+@media (max-width: 42rem) {
+  .lesson-pager {
+    grid-template-columns: 1fr;
+  }
+  .lesson-pager-prev,
+  .lesson-pager-next {
+    grid-column: 1;
+  }
 }
 
 .quiet main.reading {
@@ -1872,28 +1976,28 @@ header button:not(#map):not(.download)::before {
   background: color-mix(in srgb, var(--good) 10%, var(--panel));
 }
 
-/* Compact 1-line question & lesson quality vote bar */
+/* 5-level rapid rating bar for lessons and questions */
 .vote-bar {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.45rem;
   flex-wrap: wrap;
-  margin: 0.85rem 0 0.65rem;
+  margin: 1.25rem 0 0.4rem;
 }
 
 .vote-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  min-height: 2.1rem;
-  padding: 0.25rem 0.7rem;
+  justify-content: center;
+  min-height: 2.35rem;
+  padding: 0.35rem 0.85rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--panel);
   color: var(--muted);
-  font: 550 0.82rem/1.1 var(--font-sans);
+  font: 550 0.84rem/1.1 var(--font-sans);
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
 }
 
 .vote-btn:hover {
@@ -1902,16 +2006,27 @@ header button:not(#map):not(.download)::before {
   border-color: var(--brand);
 }
 
-.vote-btn.vote-good.is-active {
+.vote-btn.vote-5.is-active,
+.vote-btn.vote-4.is-active {
   background: color-mix(in srgb, var(--good) 14%, var(--panel));
   border-color: var(--good);
   color: var(--good);
+  font-weight: 650;
 }
 
-.vote-btn.vote-bad.is-active {
+.vote-btn.vote-3.is-active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.vote-btn.vote-2.is-active,
+.vote-btn.vote-1.is-active {
   background: color-mix(in srgb, var(--bad) 14%, var(--panel));
   border-color: var(--bad);
   color: var(--bad);
+  font-weight: 650;
 }
 
 .quiet main.reading .vote-bar {

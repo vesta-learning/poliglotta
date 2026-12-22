@@ -16,10 +16,10 @@ const SCORECARD_PATH = path.join(ROOT, 'docs', 'SCORECARD.md')
 const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 const PLANNED_COURSES = [
   { language: 'it', label: 'Italian', notes: 'Planned CEFR A1-C2 course' },
-  { language: 'de', label: 'German', notes: 'Planned CEFR A1-C2 course' },
+  { language: 'de', label: 'German', notes: 'Active A1 preview (5 starter lessons); planned CEFR A1-C2 course' },
   { language: 'es', label: 'Spanish', notes: 'Planned CEFR A1-C2 course' },
-  { language: 'ja', label: 'Japanese', notes: 'Planned CEFR A1-C2 course' },
-  { language: 'zh', label: 'Chinese', notes: 'Planned CEFR A1-C2 course' },
+  { language: 'ja', label: 'Japanese', notes: 'Planned JLPT N5-N1 course' },
+  { language: 'zh', label: 'Chinese', notes: 'Planned HSK 1-6 course' },
 ]
 
 function walkFiles(dir) {

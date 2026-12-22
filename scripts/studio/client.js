@@ -142,13 +142,15 @@ function getApiOrigin(){
   }catch{}
   return defaultApiOrigin
 }
-function sendVote(recordId,vote){
+function sendVote(recordId,vote,rating){
   const token=readSessionToken()
   if(!token||typeof fetch!=='function')return
+  const payload={record_id:recordId,vote}
+  if(typeof rating==='number')payload.rating=rating
   fetch(getApiOrigin()+'/api/votes',{
     method:'POST',
     headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,Accept:'application/json'},
-    body:JSON.stringify({record_id:recordId,vote})
+    body:JSON.stringify(payload)
   }).catch(()=>{})
 }
 function voteBar(recordId,container){
@@ -156,23 +158,37 @@ function voteBar(recordId,container){
   const it=state.lang==='it'
   const wrap=add(container,'div','','vote-bar')
   wrap.setAttribute('role','group')
-  wrap.setAttribute('aria-label',it?'Valuta questa domanda':'Rate this question')
-  const goodBtn=button(wrap,it?'👍 Fatta bene':'👍 Clear & helpful',()=>pick('good'),'vote-btn vote-good')
-  const badBtn=button(wrap,it?'👎 Poco chiara':'👎 Needs work',()=>pick('bad'),'vote-btn vote-bad')
-  function sync(current){
-    goodBtn.classList.toggle('is-active',current==='good')
-    goodBtn.setAttribute('aria-pressed',String(current==='good'))
-    badBtn.classList.toggle('is-active',current==='bad')
-    badBtn.setAttribute('aria-pressed',String(current==='bad'))
+  wrap.setAttribute('aria-label',it?'Valuta questa lezione':'Rate this lesson')
+  const choices=[
+    {score:5,vote:'good',cls:'vote-5',label:it?'Molto utile':'Very useful'},
+    {score:4,vote:'good',cls:'vote-4',label:it?'Utile':'Useful'},
+    {score:3,vote:'neutral',cls:'vote-3',label:it?'Neutro':'Neutral'},
+    {score:2,vote:'bad',cls:'vote-2',label:it?'Confuso':'Confusing'},
+    {score:1,vote:'bad',cls:'vote-1',label:it?'Molto confuso':'Very confusing'},
+  ]
+  const btns=choices.map(ch=>({ch,el:button(wrap,ch.label,()=>pick(ch),'vote-btn '+ch.cls)}))
+  function normalize(entry){
+    if(entry&&typeof entry==='object'&&typeof entry.rating==='number')return entry.rating
+    if(entry==='good')return 4
+    if(entry==='bad')return 2
+    if(entry==='neutral')return 3
+    return 0
   }
-  function pick(vote){
+  function sync(activeScore){
+    for(const {ch,el} of btns){
+      const active=ch.score===activeScore
+      el.classList.toggle('is-active',active)
+      el.setAttribute('aria-pressed',String(active))
+    }
+  }
+  function pick(ch){
     const votes=readVotes()
-    votes[recordId]=vote
+    votes[recordId]={vote:ch.vote,rating:ch.score}
     saveVotes(votes)
-    sync(vote)
-    sendVote(recordId,vote)
+    sync(ch.score)
+    sendVote(recordId,ch.vote,ch.score)
   }
-  sync(readVotes()[recordId]||'')
+  sync(normalize(readVotes()[recordId]))
   return wrap
 }
 function shareButton(shareTitle,shareText){
@@ -235,24 +251,33 @@ function shareButton(shareTitle,shareText){
 function suggest(id){
   const revision=data.revisions[id]
   if(!revision)return
+  const it=state.lang==='it'
   const panel=line('details','','contribution')
   add(panel,'summary',t('suggest'))
-  add(panel,'small',id+' · '+t('ideaInfo'))
+  panel.ontoggle=()=>{
+    if(panel.open){
+      requestAnimationFrame(()=>panel.scrollIntoView({behavior:'smooth',block:'center'}))
+    }
+  }
+  const meta=add(panel,'div','','contribution-meta')
+  add(meta,'code',id,'contribution-id')
+  const note=add(meta,'span','','contribution-note')
+  note.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'btn-icon'},[
+    ['rect',{x:'4',y:'11',width:'16',height:'10',rx:'2'}],
+    ['path',{d:'M8 11V7a4 4 0 0 1 8 0v4'}],
+  ]))
+  add(note,'span',t('ideaInfo'))
   const matches=x=>x.id===id&&x.revision===revision
   const old=ideas.read().find(matches)
-  const vote=add(panel,'select')
-  vote.setAttribute('aria-label',t('rating'))
-  for(const [n,k] of [[0,'rating'],[1,'useful'],[-1,'unclear']])add(vote,'option',t(k)).value=n
-  vote.value=old?.vote||0
   const input=add(panel,'textarea')
   input.rows=3
   input.placeholder=t('correction')
   input.setAttribute('aria-label',input.placeholder)
   input.maxLength=2000
   input.value=old?.text||''
-  const bar=add(panel,'div','','actions')
+  const bar=add(panel,'div','','actions contribution-actions')
   const history=[]
-  const status=add(panel,'small')
+  const status=add(panel,'small','','contribution-status')
   status.role='status'
   function edit(next){
     const others=ideas.read().filter(x=>!matches(x))
@@ -260,20 +285,23 @@ function suggest(id){
     status.textContent=ideas.write(others)?t('stored'):t('collision')
     undo.disabled=!history.length
   }
-  input.oninput=vote.onchange=()=>{
+  input.oninput=()=>{
     history.push(ideas.read().find(matches))
     if(history.length>50)history.shift()
     const text=input.value
-    edit(text.trim()||Number(vote.value)?{uid:crypto.randomUUID(),id,revision,text,vote:Number(vote.value)}:null)
+    edit(text.trim()?{uid:crypto.randomUUID(),id,revision,text,vote:old?.vote||0}:null)
   }
   const undo=button(bar,t('undoIdea'),()=>{
     const prev=history.pop()
-    vote.value=prev?.vote||0
     input.value=prev?.text||''
     edit(prev)
   })
   undo.disabled=true
-  button(bar,t('exportIdeas'),exportIdeas)
+  const exp=button(bar,'',exportIdeas,'contribution-export')
+  exp.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'btn-icon'},[
+    ['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}],
+  ]))
+  add(exp,'span',it?'Esporta contributi':'Export contributions')
 }
 const controls=$('.header-controls')||$('header')
 const previous=[]
@@ -980,10 +1008,18 @@ function read() {
     const pager = add(article,'nav','','lesson-pager')
     pager.setAttribute('aria-label',state.lang==='it'?'Navigazione tra lezioni':'Lesson navigation')
     if(data.path[pos-1]){
-      button(pager,'← '+lesson(data.path[pos-1].slug).title,()=>go('lesson',data.path[pos-1].slug))
+      const prevBtn=button(pager,'',()=>go('lesson',data.path[pos-1].slug),'lesson-pager-card lesson-pager-prev')
+      prevBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M19 12H5m6 6-6-6 6-6'}]]))
+      const txt=add(prevBtn,'span','','lesson-pager-text')
+      add(txt,'small',state.lang==='it'?'Lezione precedente':'Previous lesson')
+      add(txt,'strong',lesson(data.path[pos-1].slug).title)
     }
     if(data.path[pos+1]){
-      button(pager,lesson(data.path[pos+1].slug).title+' →',()=>go('lesson',data.path[pos+1].slug),'lesson-pager-next')
+      const nextBtn=button(pager,'',()=>go('lesson',data.path[pos+1].slug),'lesson-pager-card lesson-pager-next')
+      const txt=add(nextBtn,'span','','lesson-pager-text')
+      add(txt,'small',state.lang==='it'?'Lezione successiva':'Next lesson')
+      add(txt,'strong',lesson(data.path[pos+1].slug).title)
+      nextBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M5 12h14m-6-6 6 6-6 6'}]]))
     }
   }
 }
