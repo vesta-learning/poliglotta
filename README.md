@@ -6,29 +6,31 @@
 
 **Poliglotta** is a free, open platform to **learn languages** ([poliglotta.org](https://poliglotta.org)), built for calm, focused study and practice—without ads, paywalls, or mandatory accounts.
 
-English (A1–C2) is the first course currently being built. Italian, German, Spanish, Japanese, Chinese, and more languages are planned next as the platform and community grow.
+English (**CEFR A1–C2**) is the first full course (180 topics). German (**A1 preview** inside a CEFR **A1–C2** structure) is live for testing, and Italian, Spanish, Japanese (**JLPT N5–N1**), Chinese (**HSK 1–6**), and more languages are planned next as the community grows.
 
 ## What you can do
 
-- **Learn languages step by step (A1–C2):** start with structured English courses featuring clear explanations, practical examples, chapter checks, and final tests—with more language courses on the way.
-- **No account needed:** your progress and theme preferences stay right in your browser. You can export or restore a backup file anytime.
-- **Comfortable reading:** switch smoothly between light, paper, and dark themes on desktop or mobile.
-- **Free downloads:** grab the entire course library or individual CEFR levels as clean JSON or SQLite files from the site's **Downloads** page.
+- **Learn step by step by certification level:** ordered learning paths with prerequisites, clear explanations, commented examples, interactive practice, chapter checks, final tests, and large lesson navigation cards.
+- **No account required (privacy-first):** your progress, votes, and theme stay right in your browser, with one-click JSON backup and Anki TSV exports. Optional accounts use **username + password + one-time recovery code**—no email required.
+- **Comfortable reading:** switch smoothly between light, paper, and dark themes, adjust typography size, and toggle focus mode on desktop or mobile.
+- **Rate & help translate:** rate any lesson with the 5-level bar, suggest corrections directly from the study view, or click explicit missing-translation badges to propose translations for your language.
+- **Open downloads:** grab the entire corpus or individual CEFR levels as clean **JSON** or **SQLite** dumps (with interactive schema previews) from the site's **Downloads** page.
 
-Follow the growing list of planned languages and translations in the [Scorecard](docs/SCORECARD.md).
+Follow translation coverage and upcoming language frameworks in the [Scorecard & Roadmap](docs/SCORECARD.md).
 
 ## Want to help?
 
-Spotted a typo, a confusing explanation, or want to help translate Poliglotta into your language?
+Spotted a typo, a confusing explanation, or want to translate Poliglotta into your language?
 
 - **Report an issue:** open a note on [GitHub Issues](https://github.com/vesta-learning/poliglotta/issues).
-- **Suggest edits or translations:** browse the lessons in [`content/`](content) and [`locales/`](locales), then open a Pull Request.
-- **Run or develop locally:** see the short [Development Guide](docs/DEVELOPMENT.md).
+- **Suggest edits or translations:** browse [`content/`](content) and [`locales/`](locales), then open a Pull Request.
+- **Run or develop locally:** see the [Development & Contributing Guide](docs/DEVELOPMENT.md).
 
 ## Documentation
 
-- [Development & Contributing Guide](docs/DEVELOPMENT.md) — local preview, admin console, dataset exports, and API notes.
-- [Reputation System](docs/REPUTATION.md) — how weighted voting, teacher verdicts, credibility, XP, and level badges work.
+- [Development & Contributing Guide](docs/DEVELOPMENT.md) — local scripts, architecture map, dataset exports, API reference, and deployment.
+- [Agent Instructions](AGENTS.md) — invariants, verification gates, and workflow rules for automated contributors.
+- [Reputation System](docs/REPUTATION.md) — how weighted voting, teacher verdicts, credibility, XP, and level rings work.
 - [Credits](docs/CREDITS.md) — thank-you list for teachers, translators, and contributors.
 - [Scorecard & Roadmap](docs/SCORECARD.md) — live translation coverage, curriculum status, and next milestones.
 - [Project Notes](docs/PROJECT.md) — design history and architectural decisions.
