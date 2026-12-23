@@ -23,3 +23,15 @@ The subject refers to more than one person or thing.
 You takes are even when you speak to one person.
 
 Try expanding short forms when reading. I'm = I am, she's = she is, we're = we are.
+
+### Present forms of `be`
+
+| Subject | Full form | Contraction |
+|---|---|---|
+| I | **am** | I'm |
+| you | **are** | you're |
+| he / she / it | **is** | he's / she's / it's |
+| we | **are** | we're |
+| they | **are** | they're |
+
+[!TIP] Spoken English and everyday messages almost always use the short forms (`I'm`, `she's`, `they're`).

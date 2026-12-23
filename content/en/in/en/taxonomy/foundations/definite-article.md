@@ -15,3 +15,13 @@ You are referring back to the same thing.
 The group is already identified and plural. This is singular.
 
 Even the first mention can take the when the listener knows which thing you mean. Close the door is natural in a room with just one door.
+
+### When to use `a/an`, `the`, or no article
+
+| Situation | Article | Example |
+|---|---|---|
+| First mention (singular countable) | **a / an** | I saw **a** dog. |
+| Already known or shared context | **the** | **The** dog was friendly. |
+| General plurals or uncountable nouns | **— (none)** | Dogs are friendly. |
+
+[!TIP] Before adding `the` to a plural noun, ask yourself: *do we mean a specific group, or all of them in general?*

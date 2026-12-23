@@ -23,3 +23,14 @@ Con I nega direttamente am con not.
 Con you si nega are direttamente, senza do.
 
 Puoi accorciare il soggetto e il verbo oppure il verbo e not. She's not late e She isn't late hanno lo stesso significato.
+
+### Forme negative di `be`
+
+| Soggetto | Forma intera | Contrazione 1 | Contrazione 2 |
+|---|---|---|---|
+| I | am not | **I'm not** | — |
+| you | are not | you're not | **you aren't** |
+| he / she / it | is not | he's / she's / it's not | **isn't** |
+| we / they | are not | we're / they're not | **aren't** |
+
+[!WARNING] Con `I` non esiste una forma contratta per `am not`: si dice sempre **`I'm not`** (mai *amn't*).

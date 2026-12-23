@@ -23,3 +23,14 @@ With I, put not after am.
 With you, negate are directly without do.
 
 Shorten either the subject and verb or the verb and not. She's not late and She isn't late mean the same thing.
+
+### Negative forms of `be`
+
+| Subject | Full form | Short form 1 | Short form 2 |
+|---|---|---|---|
+| I | am not | **I'm not** | — |
+| you | are not | you're not | **you aren't** |
+| he / she / it | is not | he's / she's / it's not | **isn't** |
+| we / they | are not | we're / they're not | **aren't** |
+
+[!WARNING] Never contract `am` and `not`: with `I`, always say **`I'm not`**.

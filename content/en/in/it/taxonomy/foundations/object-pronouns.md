@@ -15,3 +15,17 @@ Him indica a chi dare la chiave. Puoi anche dire Give the key to him. Dopo to la
 Them riprende my cousins dopo visit. Se i cugini vengono da noi, diventano il soggetto e diciamo They visit us.
 
 Scambia i ruoli. She calls him → He calls her. Il soggetto cambia posto e cambia forma.
+
+### Da soggetto a complemento
+
+| Soggetto (prima del verbo) | Complemento (dopo verbo / preposizione) |
+|---|---|
+| I | **me** |
+| you | **you** |
+| he | **him** |
+| she | **her** |
+| it | **it** |
+| we | **us** |
+| they | **them** |
+
+[!TIP] Dopo preposizioni come `to`, `for`, `with` o `at` usa sempre la forma complemento: *with **me***, *for **them***.

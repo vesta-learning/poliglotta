@@ -15,3 +15,17 @@ Him tells us who gets the key. You can also say Give the key to him. The form st
 Them stands for my cousins after visit. If the cousins come to our house, they become the subject. They visit us.
 
 Swap the roles. She calls him → He calls her. Notice how each pronoun changes form when it moves.
+
+### From subject to object
+
+| Subject (before verb) | Object (after verb / preposition) |
+|---|---|
+| I | **me** |
+| you | **you** |
+| he | **him** |
+| she | **her** |
+| it | **it** |
+| we | **us** |
+| they | **them** |
+
+[!TIP] After prepositions such as `to`, `for`, `with`, or `at`, always use the object form: *with **me***, *for **them***.

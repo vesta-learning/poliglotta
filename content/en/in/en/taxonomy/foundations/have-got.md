@@ -15,3 +15,13 @@ The owner is third-person singular.
 Put have first with you, we or a plural subject.
 
 Use the same auxiliary in a short answer. Has she got a map? Yes, she has. Leave out got in the short answer.
+
+### `have got` overview
+
+| Form | `I / you / we / they` | `he / she / it` |
+|---|---|---|
+| Positive | **have got** (`'ve got`) | **has got** (`'s got`) |
+| Negative | **haven't got** | **hasn't got** |
+| Question | **Have** … **got**? | **Has** … **got**? |
+
+[!COMPARE] `I've got a car` (common in British English) and `I have a car` (standard everywhere) mean the same thing. With plain `have`, questions use `do` (`Do you have a car?`).

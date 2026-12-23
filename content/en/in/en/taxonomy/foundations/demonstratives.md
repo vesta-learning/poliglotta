@@ -15,3 +15,10 @@ The nearby noun is plural. Use these for several things.
 There is one distant thing. Use that.
 
 Change one thing at a time. This chair → these chairs changes number. This chair → that chair changes distance.
+
+### Demonstratives grid
+
+| Distance | Singular | Plural |
+|---|---|---|
+| **Near** (`here`) | **this** | **these** |
+| **Far** (`over there`) | **that** | **those** |

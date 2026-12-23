@@ -15,3 +15,16 @@ Children is the plural of child. Do not add -s.
 The vowel in foot changes to ee in the plural.
 
 Man and men sound different. In woman and women the spelling changes near the end, but the sound of the first vowel changes too.
+
+### Common irregular plurals
+
+| Singular | Plural | Note |
+|---|---|---|
+| child | **children** | never *childs* |
+| person | **people** | standard everyday plural |
+| man | **men** | vowel change |
+| woman | **women** | pronounced `/ˈwɪmɪn/` |
+| foot | **feet** | `oo` → `ee` |
+| tooth | **teeth** | `oo` → `ee` |
+
+[!WARNING] Never add `-s` to these forms: **`children`**, **`people`**, and **`feet`** are already plural.

@@ -23,3 +23,14 @@ The t before y is a consonant. Change y to -ies.
 The o before y is a vowel. Keep y and add -s.
 
 Do not use an apostrophe to count things. Two books means two separate books. The book’s cover belongs to one book.
+
+### Regular plural spelling rules
+
+| Singular ending | Rule | Example |
+|---|---|---|
+| Most nouns | `+ -s` | book → **books** |
+| `-s`, `-sh`, `-ch`, `-x`, `-z` | `+ -es` | box → **boxes** |
+| Consonant + `-y` | `-ies` | city → **cities** |
+| Vowel + `-y` | `+ -s` | toy → **toys** |
+
+[!TIP] Saying the extra syllable aloud in `-es` (like *boxes* and *buses*) makes the spelling much easier to remember.

@@ -15,3 +15,13 @@ Stai riprendendo proprio l’oggetto già introdotto.
 Il gruppo è già identificato e plurale. This è singolare.
 
 Non basta che un oggetto sia nuovo nel discorso. Puoi dire Close the door se chi ascolta sa già quale porta intendi.
+
+### Quando usare `a/an`, `the` o nessun articolo
+
+| Situazione | Articolo | Esempio |
+|---|---|---|
+| Prima menzione (singolare numerabile) | **a / an** | I saw **a** dog. |
+| Cosa già nota o menzionata | **the** | **The** dog was friendly. |
+| Plurale o non numerabile in senso generale | **— (nessuno)** | Dogs are friendly. |
+
+[!TIP] Prima di mettere `the` davanti a un plurale, chiediti: *stiamo parlando di un gruppo preciso oppure in generale?*

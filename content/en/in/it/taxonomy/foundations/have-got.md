@@ -15,3 +15,13 @@ Il possessore è una terza persona singolare.
 Con you, we o un soggetto plurale anteponi have.
 
 Usa lo stesso ausiliare nella risposta breve. Has she got a map? Yes, she has. Non ripetere got nella risposta breve.
+
+### Schema di `have got`
+
+| Forma | `I / you / we / they` | `he / she / it` |
+|---|---|---|
+| Affermativa | **have got** (`'ve got`) | **has got** (`'s got`) |
+| Negativa | **haven't got** | **hasn't got** |
+| Domanda | **Have** … **got**? | **Has** … **got**? |
+
+[!COMPARE] `I've got a car` (inglese britannico) e `I have a car` (usato ovunque) hanno lo stesso significato. Con `have` da solo le domande usano `do` (`Do you have a car?`).

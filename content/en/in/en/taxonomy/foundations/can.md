@@ -15,3 +15,12 @@ Can takes no s with he, she or it.
 Use a base verb without to after can.
 
 Ask permission by changing the order without do. I can leave → Can I leave? The reply can be Yes, you can.
+
+### Key rules for `can`
+
+- Same form for every subject: `I / you / he / she / we / they can`.
+- Always followed by the base verb (no `to`): `She can swim`.
+- Negative: `cannot` (one word) or `can't`.
+- Question: invert `can` and the subject (`Can you help me?`).
+
+[!WARNING] Avoid two common mistakes: never *he cans* and never *can to swim*.

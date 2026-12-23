@@ -23,3 +23,15 @@ Anche invertendo l’ordine, I richiede am.
 Chiedi uno stato con be. Porta are davanti a you.
 
 Your brother vale he. Your brothers vale they. Cambia la prima parola della domanda: Is your brother here? Are your brothers here?
+
+### Inversione nelle domande con `be`
+
+| Affermativa | Domanda sì/no |
+|---|---|
+| **You are** ready. | **Are you** ready? |
+| **She is** a doctor. | **Is she** a doctor? |
+| **We are** late. | **Are we** late? |
+| **I am** early. | **Am I** early? |
+
+- Risposta breve affermativa: `Yes, I am.` / `Yes, she is.` / `Yes, they are.` (senza contrazione!)
+- Risposta breve negativa: `No, I'm not.` / `No, she isn't.` / `No, they aren't.`
