@@ -10,7 +10,6 @@ import {
   renderBlanksPreview,
   renderErrorIdTokenPicker,
   renderMultiBlankEditor,
-  renderVerdictPills,
   serializeBlanks,
   syncBlanksToCount,
 } from './editor-fields.js'
@@ -349,13 +348,11 @@ export function versionPanel({
   ui = 'it',
   onSaveVersion,
   onCancel,
-  titleSlot = null,
-  currentVerdict = '',
-  currentNote = '',
-  verdicts = DEFAULT_VERDICTS,
+  titleSlot = /** @type {HTMLElement|null} */ (null),
   verdictTone = defaultVerdictTone,
   showToast = null,
   openHistory = false,
+  onLiveChange = null,
 }) {
   const panel = add(parent, 'details', '', 'versions')
   add(panel, 'summary', 'Editor e versioni private')
@@ -879,10 +876,16 @@ export function versionPanel({
     }
 
     let reason = null
-    let noteInput = null
+    const emitLiveChange = () => {
+      if (typeof onLiveChange !== 'function') return
+      try {
+        onLiveChange({ ...record, ...read(), blanks: cloneBlanks(blanksState) })
+      } catch {}
+    }
     const notifyDraft = () => {
       if (!reason) return
       draft.write([{ base, reason: reason.value, values: read() }])
+      emitLiveChange()
     }
 
     function attachFieldTracker({ headerEl, container, control, initialValue, isRich = false, onRestore }) {
@@ -1660,8 +1663,8 @@ export function versionPanel({
 
     syncBlankDerivedFields()
     updateChoiceDiagnosticsFn?.()
-    root.addEventListener('keydown', handleHistoryShortcut)
-    if (titleSlot) titleSlot.addEventListener('keydown', handleHistoryShortcut)
+    root.onkeydown = handleHistoryShortcut
+    if (useInlineTitle) controls[inlineTitleKey].onkeydown = handleHistoryShortcut
     commitHistory()
 
     let otherDetails = null
@@ -1673,38 +1676,7 @@ export function versionPanel({
       for (const k of otherKeys) makeTextField(otherGrid, k)
     }
 
-    const imageHint = add(
-      root,
-      'small',
-      'Scrivi direttamente nella scheda come su Word (B, I, </>, H, •, Esempio, Immagine). Le risposte restano in testo semplice per la correzione automatica.',
-      'editor-image-hint',
-    )
-    void imageHint
-
-    // Unified Submission Footer Panel inside the same Editor card.
     const submitPanel = add(root, 'section', '', 'editor-submit-panel')
-    const verdictField = add(submitPanel, 'div', '', 'editor-verdict-field')
-    const verdictLabel = add(verdictField, 'span', 'Stato revisione ', 'editor-submit-label')
-    add(verdictLabel, 'span', '*', 'editor-required-mark').setAttribute('aria-hidden', 'true')
-    const initialVerdict = verdicts.slice(1).includes(currentVerdict) ? currentVerdict : ''
-    let chosenVerdict = initialVerdict
-    const verdictPills = renderVerdictPills({
-      parent: verdictField,
-      add,
-      button,
-      verdicts,
-      verdictTone,
-      selected: initialVerdict,
-      showKeys: false,
-      allowDeselect: false,
-      ariaLabel: 'Stato revisione obbligatorio',
-      cls: 'review-verdict-pills editor-verdict-group',
-      onSelect(st) {
-        chosenVerdict = st
-        clearInvalidState(verdictPills.container)
-      },
-    })
-
     const reasonWrap = add(submitPanel, 'label', '', 'editor-reason-label')
     const reasonTitle = add(reasonWrap, 'span', 'Motivo della modifica ')
     add(reasonTitle, 'span', '*', 'editor-required-mark').setAttribute('aria-hidden', 'true')
@@ -1721,23 +1693,12 @@ export function versionPanel({
     })
     reason.addEventListener('input', () => clearInvalidState(reason))
 
-    const noteWrap = add(submitPanel, 'label', '', 'review-note-field')
-    add(noteWrap, 'span', 'Nota editoriale (facoltativa)', 'review-note-label')
-    noteInput = add(noteWrap, 'textarea')
-    noteInput.maxLength = 3000
-    noteInput.rows = 2
-    noteInput.value = currentNote || ''
-    noteInput.placeholder = 'Annotazioni aggiuntive per la redazione (facoltative)…'
-    noteInput.addEventListener('focus', () => {
-      activePlain = true
-      updateToolbarState()
-    })
-
     updateToolbarState()
 
     for (const input of [...Object.values(controls), reason]) {
       input.addEventListener('input', notifyDraft)
     }
+    emitLiveChange()
 
     const submitActions = add(submitPanel, 'div', '', 'editor-submit-actions')
 
@@ -1839,11 +1800,6 @@ export function versionPanel({
         })
       }
 
-      if (!verdicts.slice(1).includes(chosenVerdict)) {
-        invalidEls.push(verdictPills.container)
-        msgs.push('Seleziona uno stato di revisione.')
-      }
-
       const noteReason = String(reason.value || '').trim()
       if (!noteReason) {
         invalidEls.push(reason)
@@ -1866,8 +1822,6 @@ export function versionPanel({
           noteReason,
           null,
           {
-            verdict: chosenVerdict,
-            editorialNote: noteInput.value.trim(),
             basedOn: loadedFromVersion,
           },
         )
@@ -1882,11 +1836,6 @@ export function versionPanel({
       if (!draft.write([])) return
 
       const savedEntry = next.at(-1)
-      const savedMeta = {
-        verdict: chosenVerdict,
-        editorialNote: noteInput.value.trim(),
-        basedOn: loadedFromVersion,
-      }
       reason.value = ''
       loadedFromVersion = null
       loadedBanner.hidden = true
@@ -1894,7 +1843,7 @@ export function versionPanel({
       warning.textContent = ''
 
       if (typeof onSaveVersion === 'function') {
-        onSaveVersion(savedEntry, savedMeta)
+        onSaveVersion(savedEntry)
       } else {
         if (typeof showToast === 'function') {
           showToast('✓ Modifica salvata (v' + savedEntry.sequence + ')', 'is-good')
@@ -1903,7 +1852,7 @@ export function versionPanel({
       }
     }
 
-    button(submitActions, '✓ Salva e invia modifica', save, 'primary')
+    button(submitActions, 'Salva modifica', save, 'primary')
     if (typeof onCancel === 'function') {
       button(submitActions, 'Annulla', onCancel, 'portal-btn-secondary')
     }

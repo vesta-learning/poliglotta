@@ -139,12 +139,21 @@ header.portal-header {
   font-weight: 650;
 }
 
-/* --- Teacher Review Deck --- */
+/* --- Wide Portal Shell & Teacher Review Deck --- */
+main {
+  max-width: min(96rem, 100%);
+  padding-bottom: 6rem;
+}
+
 .review-deck {
-  max-width: 66rem;
+  max-width: min(84rem, 100%);
   margin: 0 auto;
   display: grid;
   gap: 1rem;
+}
+
+.review-deck:has(.review-card.is-editing) {
+  max-width: min(94rem, 100%);
 }
 
 .review-deck-heading {
@@ -390,14 +399,6 @@ header.portal-header {
   background: color-mix(in srgb, var(--accent) 8%, var(--card));
 }
 
-.review-pill-id {
-  font: 500 0.74rem/1.2 var(--font-mono);
-  color: var(--muted);
-  background: transparent;
-  border-color: transparent;
-  padding-inline: 0.25rem;
-}
-
 .review-header-right {
   margin-inline-start: auto;
   display: inline-flex;
@@ -411,8 +412,7 @@ header.portal-header {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  width: 11.4rem;
-  min-width: 11.4rem;
+  min-width: 7rem;
   min-height: 2rem;
   padding: 0.28rem 0.65rem;
   border-radius: 999px;
@@ -865,17 +865,11 @@ header.portal-header {
 
 /* Secondary Details (full verdict pills & optional editorial note) */
 .review-secondary {
-  margin: 0;
+  margin-block-start: 1.25rem;
   padding: 1rem 1.15rem;
   background: var(--card);
   border: 1px solid var(--rule);
   border-radius: 0.75rem;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.review-secondary[hidden] {
-  display: none;
 }
 
 .review-secondary-actions {
@@ -894,22 +888,12 @@ header.portal-header {
   display: none;
 }
 
-.review-deck details.versions {
-  margin: 0;
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 0.75rem;
-  padding: 0.3rem 1.15rem;
-}
+.review-deck details.versions {margin:0;padding:0;border:0}
 
 .review-deck details.versions > summary {
   font: 600 0.88rem var(--font-sans);
   color: var(--ink);
   padding: 0.65rem 0;
-}
-
-.review-deck details.versions[open] {
-  padding-bottom: 1.15rem;
 }
 
 .review-deck details.versions[open] > summary {
@@ -1048,11 +1032,428 @@ header.portal-header {
   }
 }
 
-.portal-back-hub {
-  justify-self: start;
-  margin-bottom: 0.75rem;
-  min-height: 2.15rem;
-  padding: 0.28rem 0.75rem;
+.portal-header a.logo {text-decoration:none;color:inherit}
+.review-info summary, .review-secondary summary {cursor:pointer}
+.review-header-meta [hidden] {display:none}
+.review-info {color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
+.review-secondary summary {font-weight:600}
+.review-secondary[open] > * + * {margin-block-start:.8rem}
+.review-header-right {flex-wrap:wrap}
+.review-card .wysiwyg-editor {min-height:3.75rem;padding:.65rem}
+.review-card .editor-submit-panel {border-radius:0;margin-top:1rem;padding:1rem 0 0;background:transparent;border:0;border-top:1px solid var(--rule)}
+
+/* --- Side-by-side Live Student Preview + Editor --- */
+.editor-split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.editor-live-preview {
+  position: sticky;
+  top: 5.5rem;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.85rem;
+  background: var(--paper);
+}
+
+.editor-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.editor-preview-kicker {
+  font: 700 0.72rem/1.2 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.editor-preview-student {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.editor-preview-title {
+  margin: 0;
+  font: normal clamp(1.45rem, 2.6vw, 2rem)/1.18 var(--font-serif);
+  color: var(--ink);
+}
+
+.editor-preview-sentence {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.editor-preview-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.editor-preview-option {
+  padding: 0.55rem 1.05rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: 550 1rem/1.2 var(--font-sans);
+}
+
+.editor-preview-option.is-correct {
+  border-color: color-mix(in srgb, var(--good) 55%, var(--line));
+  background: color-mix(in srgb, var(--good) 12%, var(--card));
+  color: var(--good);
+}
+
+.editor-preview-explanation {
+  padding: 0.85rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.editor-preview-exp-label {
+  font: 700 0.7rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.editor-split-form {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+@media (max-width: 62rem) {
+  .editor-split-layout {
+    grid-template-columns: 1fr;
+  }
+  .editor-live-preview {
+    position: static;
+  }
+}
+
+/* --- Unified Open Evaluation Card --- */
+.review-eval-card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.15rem 1.3rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 0.85rem;
+}
+
+/* --- Upgraded Users Management, Avatar Tier Rings & Activity Modal --- */
+.admin-role-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+button.admin-role-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 2.1rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--muted);
+  font: 600 0.8rem/1.1 var(--font-sans);
+  cursor: pointer;
+}
+
+button.admin-role-filter-pill:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+button.admin-role-filter-pill.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.admin-role-icon {
+  width: 0.92rem;
+  height: 0.92rem;
+  flex-shrink: 0;
+}
+
+.admin-user-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.avatar-ring {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 1.05rem/1 var(--font-serif);
+  background: var(--surface);
+  color: var(--ink);
+  border: 3px solid var(--rule);
+  flex-shrink: 0;
+}
+
+.avatar-ring-lg {
+  width: 3.1rem;
+  height: 3.1rem;
+  font-size: 1.25rem;
+}
+
+.avatar-ring.ring-slate { border-color: #64748b; }
+.avatar-ring.ring-copper { border-color: #d97706; }
+.avatar-ring.ring-emerald { border-color: #10b981; }
+.avatar-ring.ring-gold { border-color: #eab308; }
+.avatar-ring.ring-royal { border-color: #6366f1; }
+
+.admin-user-id-meta {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.admin-user-name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.admin-user-email {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.admin-status-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--good);
+  flex-shrink: 0;
+}
+
+.admin-status-dot.is-suspended {
+  background: var(--bad);
+}
+
+.admin-user-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.admin-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font: 650 0.74rem/1.2 var(--font-sans);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.admin-role-badge.role-admin { color: #b91c1c; border-color: color-mix(in srgb, #b91c1c 45%, var(--rule)); background: color-mix(in srgb, #b91c1c 10%, var(--card)); }
+.admin-role-badge.role-editor { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+.admin-role-badge.role-teacher { color: #0284c7; border-color: color-mix(in srgb, #0284c7 45%, var(--rule)); background: color-mix(in srgb, #0284c7 10%, var(--card)); }
+.admin-role-badge.role-moderator { color: #d97706; border-color: color-mix(in srgb, #d97706 45%, var(--rule)); background: color-mix(in srgb, #d97706 10%, var(--card)); }
+.admin-role-badge.role-contributor { color: #16a34a; border-color: color-mix(in srgb, #16a34a 45%, var(--rule)); background: color-mix(in srgb, #16a34a 10%, var(--card)); }
+
+.admin-user-card.is-suspended {
+  opacity: 0.78;
+  border-style: dashed;
+}
+
+.admin-user-edit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.65rem 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--rule);
+}
+
+.admin-inline-field {
+  display: grid;
+  gap: 0.2rem;
+  font: 600 0.72rem/1.2 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.admin-inline-field input,
+.admin-inline-field select {
+  min-height: 2.2rem;
+  padding: 0.28rem 0.6rem;
+  font: 550 0.86rem/1.2 var(--font-sans);
+  text-transform: none;
+  letter-spacing: 0;
+  width: auto;
+  min-width: 6.5rem;
+}
+
+.admin-user-save-btn {
+  min-height: 2.2rem;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.84rem;
+}
+
+.admin-xp-pill {
+  gap: 0.3rem;
+}
+
+/* Activity Modal Dialog */
+dialog.admin-activity-dialog {
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 3rem);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 0.95rem;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 24px 64px color-mix(in srgb, #000 45%, transparent);
+}
+
+dialog.admin-activity-dialog::backdrop {
+  background: color-mix(in srgb, #000 60%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.admin-act-shell {
+  display: grid;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem;
+}
+
+.admin-act-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.admin-act-head h2 {
+  margin: 0;
+  font: normal 1.45rem/1.2 var(--font-serif);
+}
+
+button.admin-act-close {
+  min-width: 2.2rem;
+  min-height: 2.2rem;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.admin-act-body {
+  display: grid;
+  gap: 1rem;
+  max-height: 62vh;
+  overflow-y: auto;
+}
+
+.admin-act-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 38rem) {
+  .admin-act-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.admin-act-kpi {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  display: grid;
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.admin-act-kpi strong {
+  font: 700 1.35rem/1.1 var(--font-serif);
+  color: var(--ink);
+}
+
+.admin-act-kpi span {
+  font: 600 0.72rem/1.2 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.admin-act-section {
+  display: grid;
+  gap: 0.45rem;
+  border-top: 0;
+  padding: 0;
+}
+
+.admin-act-section h3 {
+  margin: 0;
+  font: 650 0.82rem/1.2 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.admin-act-empty {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.admin-act-timeline {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+}
+
+.admin-act-item-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.admin-act-note {
+  color: var(--muted);
   font-size: 0.84rem;
 }
 
@@ -1246,8 +1647,7 @@ header.portal-header {
 }
 
 .portal-header-end select,.review-strip select {width:auto;max-width:12rem;font-size:.86rem}
-main {padding-bottom:6rem}
-.review-actions {grid-template-columns:1fr 1fr;margin-top:0.95rem}
+.review-actions {grid-template-columns:1fr 1fr;margin-top:0.45rem}
 .review-actions button:hover {filter:brightness(1.06)}
 .review-card>[hidden] {display:none!important}
 .review-card {scroll-margin-top:6rem}
@@ -1323,7 +1723,6 @@ details.review-card>* {margin-block:.5rem;max-width:100%}
 .editor-other-grid {display:grid;gap:.75rem;margin-top:.55rem}
 .editor-other-grid textarea {width:100%;field-sizing:content;min-height:4.5rem}
 .editor-grid textarea[hidden],.editor-other-langs textarea[hidden] {display:none}
-.editor-image-hint {display:block;margin:.5rem 0;color:var(--muted)}
 .review-text-line img,.review-quote img {display:block;max-width:100%;max-height:24rem;margin:.75rem auto;object-fit:contain}
 .edit-tools {position:sticky;top:5rem;z-index:2;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;background:var(--card);padding:.5rem 0;border-bottom:1px solid var(--rule)}
 .edit-tools button[aria-label^='Grassetto'] {font-weight:900}
@@ -1549,12 +1948,6 @@ details.review-card>* {margin-block:.5rem;max-width:100%}
   animation: pg-border-flash 0.9s ease 2;
 }
 
-.editor-verdict-group.is-invalid {
-  padding: 0.35rem;
-  border: 1.5px solid var(--bad);
-  border-radius: 0.75rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .is-flash-error {
     animation: none;
@@ -1774,16 +2167,6 @@ details.review-card>* {margin-block:.5rem;max-width:100%}
   border-radius: 0.75rem;
   display: grid;
   gap: 0.85rem;
-}
-
-.editor-verdict-field {
-  display: grid;
-  gap: 0.42rem;
-}
-
-.editor-submit-label {
-  font: 650 0.84rem/1.2 var(--font-sans);
-  color: var(--ink);
 }
 
 .editor-submit-actions {

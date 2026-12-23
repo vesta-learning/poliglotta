@@ -1,3 +1,4 @@
+import {buildClips} from './pronunciation.mjs'
 import {examFeedback} from './exam-feedback.js'
 import {spanish} from './review-ui.js'
 import {getLevelModules} from './level-modules.mjs'
@@ -9,10 +10,12 @@ import { text } from 'node:stream/consumers'
 // Local, isolated review build. Never place this output under apps/site.
 import {privateDir} from './private.mjs'
 import {landing} from '../landing/render.mjs'
-import {levelNav} from '../ui/level-nav.mjs'
 import {buildGermanCourses,LESSONS,LEVELS} from '../landing/german-preview.mjs'
 import {exportDatasets} from '../dev/export-datasets.mjs'
-import { readFile, readdir, mkdir, writeFile, rename, rm } from 'node:fs/promises'
+import {exportAnkiGuide} from '../dev/anki-guide.mjs'
+import {exportRoadmap} from '../dev/render-roadmap.mjs'
+import {exportMissionPage} from '../dev/mission-page.mjs'
+import { readFile, readdir, mkdir, writeFile, rename, rm, lstat } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { caricaCorso } from '@poliglotta/content'
 
@@ -22,10 +25,18 @@ const read = file => readFile(file, 'utf8')
 const groups = JSON.parse(await read('sources/en/a1-families.json'))
 const exam = JSON.parse(await read('sources/en/assessment.json'))
 const allLocales = {}
+const localeUi = {}
 for (const file of (await readdir('locales')).sort()) {
   if (/^[a-z]{2}\.json$/.test(file)) {
+    const code = file.slice(0, 2)
     const loc = JSON.parse(await read('locales/' + file))
-    allLocales[file.slice(0, 2)] = loc.name
+    allLocales[code] = loc.name
+    localeUi[code] = {
+      english: loc.english || 'English',
+      german: loc.german || 'German',
+      downloads: loc.downloads || 'Download & Dataset',
+      soon: loc.soon || 'Coming soon',
+    }
   }
 }
 const data = { ui:{}, allLocales, curriculum, path, exam: exam.questions }
@@ -180,17 +191,16 @@ const template = pageHtml
 const portalTemplate = pageHtml
   .replace('/*CSS*/', () => studioCss + '\n' + portalCss)
   .replace('/*THEME*/', () => themeInit)
-function renderStudioPage(courseData,level,levelCodes){
+function renderStudioPage(courseData,level){
   const courseTitle=courseData.courseMeta?.native||'English'
-  const enriched={...courseData,levelModules:getLevelModules(courseData.course||'en',level)}
+  const enriched={...courseData,localeUi,levelModules:getLevelModules(courseData.course||'en',level)}
+  enriched.clips=buildClips(enriched)
   return template
-    .replace('</header>',()=>'</header>'+levelNav(level,levelCodes))
     .replace('<a class="languages" href="../index.html">English</a>',()=>'<a class="languages" href="../index.html">'+courseTitle+'</a>')
     .replace('/*DATA*/',()=>JSON.stringify(enriched).replaceAll('<','\\u003c'))
     .replace('/*CLIENT*/',()=>(outputFiles[0].text+'\n'+accountClient).replaceAll('</script','<\\/script'))
     .replace('Poliglotta · English A1','Poliglotta · '+courseTitle+' '+level)
 }
-const enLevels=Object.keys(courses)
 for(const [level,data] of Object.entries(courses)){
   if(level!=='A1')data.writing=Object.fromEntries(data.path.map(({slug})=>{
     const {task,model,prompt,answer,alternative}=pilot[slug]
@@ -200,7 +210,7 @@ for(const [level,data] of Object.entries(courses)){
   data.course='en'
   data.courseMeta=getCourseMeta('en',level)
   data.revisions=Object.fromEntries(records.filter(r=>r.level===level).map(r=>[r.id,r.revision]))
-  const html=renderStudioPage(data,level,enLevels)
+  const html=renderStudioPage(data,level)
   await mkdir(privateDir+'/en/'+level.toLowerCase(),{recursive:true,mode:0o700})
   await writeFile(privateDir+'/en/'+level.toLowerCase()+'/index.html',html,{mode:0o600})
   await mkdir('dist/en/'+level.toLowerCase(),{recursive:true})
@@ -210,9 +220,12 @@ function portalPage(payload,header,iconHref='favicon.svg'){
   const footer=renderFooterHtml({
     extraClass:'portal-footer',
     links:[
-      {href:'https://github.com/vesta-learning/poliglotta',icon:ICONS.github,label:'Poliglotta · GitHub',external:true},
+      {href:'https://github.com/vesta-learning/poliglotta',icon:ICONS.github,label:'GitHub',external:true},
       {href:'https://github.com/vesta-learning/poliglotta/blob/main/docs/ARCHITECTURE.md',icon:ICONS.book,label:'Architettura & Contratti',external:true},
       {href:'https://poliglotta.org/downloads/index.html',icon:ICONS.dataset,label:'Dataset & Schema',external:true},
+      {href:'https://poliglotta.org/mission/index.html',icon:ICONS.mission,label:'Manifesto',external:true},
+      {href:'https://poliglotta.org/mission/index.html#license',icon:ICONS.license,label:'CC BY 4.0 · MIT',external:true},
+      {href:'https://pierspad.com',icon:ICONS.author,label:'pierspad.com',external:true},
     ],
     actionsHtml:'<div class="footer-actions"><span class="portal-footer-meta">Area Staff · Console editoriale</span></div>',
   })
@@ -228,7 +241,7 @@ function portalPage(payload,header,iconHref='favicon.svg'){
 const packets=[]
 await mkdir(privateDir+'/review',{recursive:true,mode:0o700})
 // Preserve local copies generated before the public/private split outside the student tree.
-try{await rename('dist/review',privateDir+'/legacy-'+Date.now())}catch(error){if(error.code!=='ENOENT')throw error}
+try{await lstat('dist/review');await rename('dist/review',privateDir+'/legacy-'+Date.now())}catch(error){if(error.code!=='ENOENT')throw error}
 // Remove legacy flat preview files replaced by ISO 639-1 routes (/en/, /en/a1/..c2/).
 for (const old of ['dist/inglese', 'dist/english-a1.html', 'dist/english-a2.html', 'dist/english-b1.html', 'dist/english-b2.html', 'dist/english-c1.html', 'dist/english-c2.html']) {
   await rm(old, { recursive: true, force: true })
@@ -240,11 +253,10 @@ await mkdir('dist/de',{recursive:true})
 const deCounts=Object.fromEntries(LEVELS.map(l=>[l.code,{...l,lessons:l.code==='A1'?LESSONS.length:0}]))
 await writeFile('dist/de/index.html',await landing('.',true,deCounts,'de'))
 const germanCourses=buildGermanCourses(data.ui,allLocales,data.rules,german.records,fingerprint)
-const deLevels=LEVELS.map(l=>l.code)
 for(const {code} of LEVELS){
   const dir='dist/de/'+code.toLowerCase()
   await mkdir(dir,{recursive:true})
-  await writeFile(dir+'/index.html',renderStudioPage(germanCourses[code],code,deLevels))
+  await writeFile(dir+'/index.html',renderStudioPage(germanCourses[code],code))
 }
 const faviconSvg = await read('apps/site/public/favicon.svg')
 // The assessment loads on its own route, keeping course home pages small.
@@ -298,4 +310,7 @@ const home=portalPage({german,curriculum,pilot,records,counts,packets},
   '</div>')
 await writeFile(privateDir+'/index.html',home,{mode:0o600})
 await exportDatasets('.')
+await exportAnkiGuide('.')
+await exportRoadmap('.')
+await exportMissionPage('.')
 console.log('Studio → dist/index.html',records.length,'records in',packets.length,'chapter packets')

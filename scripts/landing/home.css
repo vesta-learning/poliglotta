@@ -194,6 +194,7 @@ div.row small {
 }
 
 .volumes .row {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -202,6 +203,10 @@ div.row small {
   border-radius: 0.65rem;
   background: var(--surface);
   transition: background 0.15s, border-color 0.15s;
+}
+
+.volumes .level-card:not(.is-disabled) {
+  cursor: pointer;
 }
 
 .volumes .level-open {
@@ -214,6 +219,14 @@ div.row small {
   flex: 1;
 }
 
+.volumes a.level-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
 .volumes .level-open > span {
   display: grid;
   gap: 0.25rem;
@@ -221,6 +234,8 @@ div.row small {
 }
 
 .volumes .level-play {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;

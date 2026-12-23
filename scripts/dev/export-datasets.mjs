@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { fileURLToPath } from 'node:url'
 import { LOGO_INNER } from '../ui/brand.mjs'
-import { escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
+import { buildSiteFooterLinks, escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
 import { readSharedUiCss } from '../ui/assets.mjs'
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
@@ -744,10 +744,7 @@ ORDER BY level;`
   </main>
 
   ${renderFooterHtml({
-    links: [
-      { href: 'https://github.com/vesta-learning/poliglotta', icon: githubSvg, label: 'Poliglotta · GitHub', external: true },
-      { href: 'https://github.com/vesta-learning/poliglotta/tree/main/content', icon: datasetSvg, label: 'Dataset & source (GitHub)', external: true },
-    ],
+    links: buildSiteFooterLinks(rootPrefix, { includeDownloads: false }),
   })}
 
   <script>${themeScript}</script>

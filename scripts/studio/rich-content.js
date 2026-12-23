@@ -62,30 +62,77 @@ export function renderInline(parent, text) {
 export function canSpeak() {
   return (
     typeof window !== 'undefined' &&
-    'speechSynthesis' in window &&
+    typeof window.speechSynthesis?.speak === 'function' &&
     typeof SpeechSynthesisUtterance === 'function'
   )
 }
 
-export function speakText(text, lang, onEnd) {
-  if (!canSpeak()) return false
-  const clean = String(text ?? '').trim()
-  if (!clean) return false
+function pickVoice(targetLocale) {
   try {
-    window.speechSynthesis.cancel()
-    const utter = new SpeechSynthesisUtterance(clean)
-    utter.lang = SPEECH_LOCALE[lang] || lang || 'en-GB'
-    utter.rate = 0.96
-    if (typeof onEnd === 'function') {
-      utter.onend = onEnd
-      utter.onerror = onEnd
-    }
-    window.speechSynthesis.speak(utter)
-    return true
+    const voices = window.speechSynthesis.getVoices()
+    if (!voices.length) return null
+    const lower = targetLocale.toLowerCase()
+    const prefix = lower.split('-')[0]
+    return (
+      voices.find((v) => v.lang && v.lang.toLowerCase() === lower) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
+      null
+    )
   } catch {
-    if (typeof onEnd === 'function') onEnd()
-    return false
+    return null
   }
+}
+
+let clips = new Map()
+let stopSpeech
+export function setPronunciations(index) {
+  clips = new Map(Object.entries(index || {}))
+}
+
+export function speakText(text, lang, onEnd) {
+  stopSpeech?.()
+  const locale = SPEECH_LOCALE[lang] || lang
+  const voice = canSpeak() && pickVoice(locale)
+  const src = clips.get(text)
+  let audio, timer, finished = false
+  function finish(ok) {
+    if (finished) return
+    finished = true
+    clearTimeout(timer)
+    stopSpeech = null
+    onEnd?.(ok)
+  }
+  stopSpeech = () => {
+    finish(true)
+    audio?.pause()
+    if (canSpeak()) window.speechSynthesis.cancel()
+  }
+  function fallback() {
+    if (finished || audio) return
+    clearTimeout(timer)
+    if (!src) return finish(false)
+    try {
+      audio = new Audio(src)
+      audio.onended = () => finish(true)
+      audio.onerror = () => finish(false)
+      audio.play().catch(() => finish(false))
+    } catch { finish(false) }
+  }
+  if (!voice && (src || !canSpeak())) return fallback()
+  try {
+    const utter = new SpeechSynthesisUtterance(text)
+    utter.lang = locale
+    if (voice) utter.voice = voice
+    utter.rate = 0.96
+    utter.onend = () => { if (!audio) finish(true) }
+    utter.onerror = fallback
+    utter.onstart = () => clearTimeout(timer)
+    timer = setTimeout(() => {
+      fallback()
+      window.speechSynthesis.cancel()
+    }, 2500)
+    window.speechSynthesis.speak(utter)
+  } catch { fallback() }
 }
 
 function makeSpeakerSvg() {
@@ -109,7 +156,6 @@ function makeSpeakerSvg() {
 }
 
 export function createAudioButton(text, lang, uiLang = 'it') {
-  if (!canSpeak()) return null
   const clean = String(text ?? '').trim()
   if (!clean) return null
   const btn = document.createElement('button')
@@ -121,8 +167,17 @@ export function createAudioButton(text, lang, uiLang = 'it') {
   btn.append(makeSpeakerSvg())
   btn.onclick = (e) => {
     e.stopPropagation()
-    btn.classList.add('is-speaking')
-    speakText(clean, lang, () => btn.classList.remove('is-speaking'))
+    if (btn.nextElementSibling?.matches('[role=status]')) btn.nextElementSibling.remove()
+    speakText(clean, lang, ok => {
+      btn.classList.remove('is-speaking')
+      if (ok) return
+      const msg = document.createElement('span')
+      msg.setAttribute('role','status')
+      msg.textContent = uiLang === 'it' ? 'Audio non disponibile. Riprova o attiva una voce di sistema.' : 'Audio unavailable. Retry or enable a system voice.'
+      btn.after(msg)
+      setTimeout(() => msg.remove(), 6000)
+    })
+    btn.classList.toggle('is-speaking', Boolean(stopSpeech))
   }
   return btn
 }
@@ -323,18 +378,6 @@ export function renderRichBlocks(container, markdown, options = {}) {
           const note = document.createElement('p')
           note.className = 'example-card-note'
           renderInline(note, blocks[i + 1])
-          const hide = uiLang === 'it' ? 'Nascondi spiegazione' : 'Hide explanation'
-          const show = uiLang === 'it' ? 'Perché?' : 'Why?'
-          const toggle = document.createElement('button')
-          toggle.type = 'button'
-          toggle.textContent = hide
-          toggle.setAttribute('aria-expanded', 'true')
-          toggle.onclick = () => {
-            note.hidden = !note.hidden
-            toggle.textContent = note.hidden ? show : hide
-            toggle.setAttribute('aria-expanded', String(!note.hidden))
-          }
-          row.append(toggle)
           card.append(note)
           i++
         }

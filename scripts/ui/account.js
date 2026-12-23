@@ -343,7 +343,36 @@
     return svg
   }
 
-  function updateTrigger() {
+  var SIGNIN_I18N = {
+    ar: 'تسجيل الدخول',
+    de: 'Anmelden',
+    en: 'Sign in',
+    es: 'Iniciar sesión',
+    fr: 'Connexion',
+    hi: 'साइन इन',
+    it: 'Accedi',
+    ja: 'ログイン',
+    ko: '로그인',
+    nl: 'Inloggen',
+    pl: 'Zaloguj się',
+    pt: 'Entrar',
+    ru: 'Войти',
+    tr: 'Giriş yap',
+    zh: '登录',
+  }
+
+  function uiLangCode(overrideCode) {
+    if (overrideCode && typeof overrideCode === 'string') return overrideCode.toLowerCase().slice(0, 2)
+    var ds = document.documentElement.dataset && document.documentElement.dataset.uiLang
+    if (ds) return ds.toLowerCase().slice(0, 2)
+    try {
+      var stored = localStorage.getItem('polyglotta.ui')
+      if (stored) return stored.toLowerCase().slice(0, 2)
+    } catch (e) {}
+    return (document.documentElement.lang || 'it').toLowerCase().slice(0, 2)
+  }
+
+  function updateTrigger(evt) {
     var session = readSession()
     trigger.replaceChildren()
     if (session) {
@@ -357,8 +386,8 @@
       trigger.setAttribute('aria-label', label)
       trigger.title = label
     } else {
-      var code = (document.documentElement.lang || 'it').toLowerCase().slice(0, 2)
-      var signinLabel = t('Accedi', 'Sign in')
+      var code = uiLangCode(evt && evt.detail)
+      var signinLabel = SIGNIN_I18N[code] || t('Accedi', 'Sign in')
       try {
         var trEl = document.getElementById('translations')
         if (trEl) {

@@ -1,7 +1,7 @@
 // Automated headless Chromium visual capture + layout assertions (alignment & overflow).
 // Usage: node scripts/dev/screenshots.mjs [--out /path/to/dir]
 import { createServer } from 'node:http'
-import { execFileSync } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, existsSync, statSync } from 'node:fs'
 import { join, extname, resolve } from 'node:path'
 
@@ -20,14 +20,15 @@ const mime = {
 }
 
 function serveDir(rootDir) {
+  const absRoot = resolve(rootDir)
   return new Promise((resolvePromise) => {
     const server = createServer((req, res) => {
       const cleanUrl = (req.url || '/').split('?')[0].split('#')[0]
-      let filePath = join(rootDir, cleanUrl === '/' ? 'index.html' : cleanUrl)
+      let filePath = join(absRoot, cleanUrl === '/' ? 'index.html' : cleanUrl)
       if (existsSync(filePath) && statSync(filePath).isDirectory()) {
         filePath = join(filePath, 'index.html')
       }
-      if (!filePath.startsWith(resolve(rootDir)) || !existsSync(filePath)) {
+      if (!filePath.startsWith(absRoot) || !existsSync(filePath)) {
         res.statusCode = 404
         res.end('Not found')
         return
@@ -55,63 +56,90 @@ if (!browser) {
   process.exit(1)
 }
 
+function runBrowser(cmdArgs, timeoutMs = 20000) {
+  return new Promise((resolvePromise, rejectPromise) => {
+    execFile(
+      browser,
+      cmdArgs,
+      { encoding: 'utf8', timeout: timeoutMs, maxBuffer: 8 * 1024 * 1024 },
+      (err, stdout) => {
+        if (err) rejectPromise(err)
+        else resolvePromise(stdout)
+      },
+    )
+  })
+}
+
 const dist = await serveDir('dist')
-const astro = await serveDir('apps/site/dist')
+const astro = existsSync('apps/site/dist/it/en/index.html') ? await serveDir('apps/site/dist') : null
 
 const targets = [
   { name: 'home', url: `http://127.0.0.1:${dist.port}/index.html` },
   { name: 'en', url: `http://127.0.0.1:${dist.port}/en/index.html` },
+  { name: 'de', url: `http://127.0.0.1:${dist.port}/de/index.html` },
+  { name: 'a1_hub', url: `http://127.0.0.1:${dist.port}/en/a1/index.html?view=hub` },
+  { name: 'a2_lesson', url: `http://127.0.0.1:${dist.port}/en/a2/index.html#basic-passive` },
   { name: 'a1_map', url: `http://127.0.0.1:${dist.port}/en/a1/index.html?view=map` },
-  { name: 'a1_progress', url: `http://127.0.0.1:${dist.port}/en/a1/index.html#scorecard` },
-  { name: 'a1_lesson', url: `http://127.0.0.1:${dist.port}/en/a1/index.html#subject-pronouns` },
-  { name: 'astro_map', url: `http://127.0.0.1:${astro.port}/it/en/index.html` },
+  { name: 'a1_search', url: `http://127.0.0.1:${dist.port}/en/a1/index.html?view=search` },
+  { name: 'a1_vocab', url: `http://127.0.0.1:${dist.port}/en/a1/index.html?view=vocabulary` },
+  { name: 'a1_tools', url: `http://127.0.0.1:${dist.port}/en/a1/index.html?view=tools` },
+  { name: 'roadmap', url: `http://127.0.0.1:${dist.port}/roadmap/index.html` },
+  { name: 'anki_guide', url: `http://127.0.0.1:${dist.port}/anki-guide/index.html` },
+  { name: 'mission', url: `http://127.0.0.1:${dist.port}/mission/index.html` },
 ]
-
-function measurePage(url, width, height) {
-  const probe = execFileSync(
-    browser,
-    [
-      '--headless=new',
-      '--no-sandbox',
-      '--disable-gpu',
-      `--window-size=${width},${height}`,
-      '--dump-dom',
-      '--virtual-time-budget=2000',
-      url,
-    ],
-    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
-  )
-  return probe.length > 0
+if (astro) {
+  targets.push({ name: 'astro_map', url: `http://127.0.0.1:${astro.port}/it/en/index.html` })
 }
 
 try {
   for (const t of targets) {
     for (const [mode, extra] of [['light', []], ['dark', ['--force-dark-mode']]]) {
       const shot = join(outDir, `${t.name}_${mode}.png`)
-      execFileSync(
-        browser,
-        ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=1440,950', `--screenshot=${shot}`, ...extra, t.url],
-        { stdio: 'ignore' },
-      )
+      await runBrowser([
+        '--headless=new',
+        '--no-sandbox',
+        '--disable-gpu',
+        '--disable-dev-shm-usage',
+        '--window-size=1440,950',
+        '--virtual-time-budget=2500',
+        `--screenshot=${shot}`,
+        ...extra,
+        t.url,
+      ])
       console.log('Saved', shot)
     }
-    const mobileShot = join(outDir, `${t.name}_mobile.png`)
-    if (['home', 'english', 'a1_map', 'a1_lesson'].includes(t.name)) {
-      execFileSync(
-        browser,
-        ['--headless=new', '--no-sandbox', '--disable-gpu', '--window-size=390,844', `--screenshot=${mobileShot}`, t.url],
-        { stdio: 'ignore' },
-      )
+    if (['home', 'en', 'a1_hub', 'a1_search', 'a1_vocab', 'a1_map', 'a1_tools', 'a2_lesson', 'roadmap', 'anki_guide', 'mission'].includes(t.name)) {
+      const mobileShot = join(outDir, `${t.name}_mobile.png`)
+      await runBrowser([
+        '--headless=new',
+        '--no-sandbox',
+        '--disable-gpu',
+        '--disable-dev-shm-usage',
+        '--window-size=390,844',
+        '--virtual-time-budget=2500',
+        `--screenshot=${mobileShot}`,
+        t.url,
+      ])
       console.log('Saved', mobileShot)
     }
-      if (!t.skipProbe && !measurePage(t.url, 1440, 950)) {
-        throw Error(`Empty DOM rendered for ${t.name}`)
-      }
+    if (!t.skipProbe) {
+      const dom = await runBrowser([
+        '--headless=new',
+        '--no-sandbox',
+        '--disable-gpu',
+        '--disable-dev-shm-usage',
+        '--window-size=1440,950',
+        '--dump-dom',
+        '--virtual-time-budget=2500',
+        t.url,
+      ])
+      if (!dom || dom.length === 0) throw Error(`Empty DOM rendered for ${t.name}`)
+    }
   }
   console.log(`\nScreenshots saved to ${outDir}`)
 } finally {
   dist.server.closeAllConnections?.()
-  astro.server.closeAllConnections?.()
+  astro?.server.closeAllConnections?.()
   dist.server.close()
-  astro.server.close()
+  astro?.server.close()
 }

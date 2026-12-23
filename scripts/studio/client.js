@@ -1,7 +1,8 @@
+import {levelRoute, changesView, restoreLevelRoute} from '../ui/level-nav.mjs'
 import {chapterStages} from './stages.js'
 import {finalQueue,finalSize} from './assessment.js'
 import {readingDock} from '../ui/reading-dock.js'
-import {renderRichBlocks, createAudioButton} from './rich-content.js'
+import {renderRichBlocks, createAudioButton, setPronunciations} from './rich-content.js'
 import {COURSE_CATALOG, COURSE_LABEL_I18N, COURSE_SOON_I18N, courseBaseLabel} from '../ui/courses.mjs'
 import {STORAGE_KEYS, getApiOrigin, readSessionToken, readWindowFallback, writeWindowFallback, readReadingSettings, readUiLang, writeUiLang} from '../ui/storage.js'
 import {MISSING_LABEL_I18N} from '../ui/locales-meta.js'
@@ -10,12 +11,13 @@ import {renderLevelHub, renderVocabularyView, renderListeningView} from './level
 import {journal, downloadJSON} from './contributions.js'
 import {calendar,completeSession} from './rotation.js'
 import {studyReport,observe,evidence} from './scorecard.js'
-import {practice, chunks, backup, mergeProgress, reviewQueue} from './session.js'
+import {chapterQueue, chapterSize, practice, chunks, backup, mergeProgress, reviewQueue} from './session.js'
 import {correggi} from '@poliglotta/core'
 
 const $ = selector => document.querySelector(selector)
 const main = $('main')
 const data = JSON.parse($('#data').textContent)
+setPronunciations(data.clips)
 const courseCode = data.course || 'en'
 const targetLang = courseCode
 const level=data.level
@@ -348,20 +350,67 @@ const ghLink=add(footerLinks,'a','','footer-link')
 ghLink.href='https://github.com/vesta-learning/poliglotta'
 ghLink.target='_blank';ghLink.rel='noopener noreferrer'
 ghLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'currentColor'},[['path',{d:'M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z'}]]))
-add(ghLink,'span','Poliglotta · GitHub')
+add(ghLink,'span','GitHub')
+const rmLink=add(footerLinks,'a','','footer-link')
+rmLink.href='../../roadmap/index.html'
+rmLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['rect',{x:'3',y:'4',width:'5',height:'16',rx:'1.2'}],['rect',{x:'9.5',y:'4',width:'5',height:'11',rx:'1.2'}],['rect',{x:'16',y:'4',width:'5',height:'14',rx:'1.2'}]]))
+add(rmLink,'span','Roadmap')
 const dlLink=add(footerLinks,'a','','footer-link')
 dlLink.href=courseMeta.downloadsHref
 dlLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}]]))
-add(dlLink,'span','Download & Dataset')
+const dlLinkText=add(dlLink,'span','Download & Dataset')
+const msLink=add(footerLinks,'a','','footer-link')
+msLink.href='../../mission/index.html'
+msLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['circle',{cx:'12',cy:'12',r:'9'}],['polygon',{points:'16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'}]]))
+add(msLink,'span','Manifesto')
+const licLink=add(footerLinks,'a','','footer-link')
+licLink.href='../../mission/index.html#license'
+licLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'}],['path',{d:'m9 12 2 2 4-4'}]]))
+add(licLink,'span','CC BY 4.0 · MIT')
+const authorLink=add(footerLinks,'a','','footer-link')
+authorLink.href='https://pierspad.com'
+authorLink.target='_blank';authorLink.rel='noopener noreferrer'
+authorLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['circle',{cx:'12',cy:'12',r:'9'}],['path',{d:'M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'}]]))
+add(authorLink,'span','pierspad.com')
 const footerActions=add(downloads,'div','','footer-actions')
 const snapshotName='poliglotta-'+(courseCode==='en'?'':courseCode+'-')+code+'.json'
-const snapshot=button(footerActions,'',()=>exportFile(snapshotName,backup(state,code,courseCode),'application/json'))
+const exportBackup=()=>exportFile(snapshotName,backup(state,code,courseCode),'application/json')
+const snapshot=button(footerActions,'',exportBackup)
 snapshot.className='download'
 
+let searchOrigin='hub'
+let routing=false
 function go(page,slug=state.slug) {
-  state.page = page
-  state.slug = slug
+  if(page==='search'&&(state.page==='hub'||state.page==='map'||state.page==='vocabulary'))searchOrigin=state.page
+  const previous=history.state
+  const changed=changesView(state,page,slug)
+  if(routing&&changed){
+    const chapter=page==='quiz' && state.run?.mode==='chapter' ? state.run.scope : page==='scenario' ? state.scenario?.chapter : null
+    const first=chapters.get(chapter)?.[0]
+    const anchor=state.page==='map' && (first ? document.getElementById('chapter-'+first.slug) :
+      document.activeElement?.closest('.chapter-card')?.querySelector('[id^="chapter-"]'))
+    const offset=anchor ? {anchor:anchor.id,top:anchor.getBoundingClientRect().top} : {}
+    history.replaceState({...previous,anchor:null,...offset,y:window.scrollY},'')
+  }
+  state.page=page
+  state.slug=slug
+  if(routing&&changed)history.pushState({...levelRoute(state),from:previous?.page},'')
   render()
+}
+function backTo(page,slug){
+  if(history.state?.from===page)history.back()
+  else go(page,slug)
+}
+window.addEventListener('popstate',({state:entry})=>{
+  if(!entry?.page)return
+  restoreLevelRoute(state,entry)
+  render()
+  const anchor=entry.anchor && document.getElementById(entry.anchor)
+  const top=anchor ? window.scrollY+anchor.getBoundingClientRect().top-entry.top : entry.y||0
+  window.scrollTo({top,behavior:'instant'})
+})
+function testSize(items){
+  return courseCode==='en'?chapterSize(items.length):items.reduce((n,r)=>n+Math.min(2,data.exam[r.slug]?.length||0),0)
 }
 function shuffle(items) {
   const copy = items.slice()
@@ -386,61 +435,243 @@ function levelFinalQuestionCount(){
     ? finalSize(data.path.length)
     : data.path.reduce((s,r)=>s+(data.en[r.slug]?.questions?.length||0),0)
 }
+function normalizeSearchText(str){
+  return String(str??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+}
+function appendHighlighted(parent,text,tokens){
+  const raw=String(text??'')
+  if(!tokens.length||!raw){parent.append(document.createTextNode(raw));return}
+  const escaped=tokens.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).filter(Boolean)
+  if(!escaped.length){parent.append(document.createTextNode(raw));return}
+  const re=new RegExp('('+escaped.join('|')+')','ig')
+  let last=0,m
+  while((m=re.exec(raw))!==null){
+    if(m.index>last)parent.append(document.createTextNode(raw.slice(last,m.index)))
+    const mark=document.createElement('mark')
+    mark.textContent=m[0]
+    parent.append(mark)
+    last=re.lastIndex
+    if(m[0].length===0)break
+  }
+  if(last<raw.length)parent.append(document.createTextNode(raw.slice(last)))
+}
+let cachedSearchIndex=null
+function getSearchIndex(){
+  if(cachedSearchIndex)return cachedSearchIndex
+  const catalog=new Map(data.curriculum.map(row=>[row.slug,row]))
+  const grammarItems=data.curriculum.map(row=>({
+    type:'grammar',
+    level:row.level,
+    chapter:row.chapter,
+    title:row.objective,
+    example:row.example||'',
+    slug:row.slug,
+    prereqLabels:row.prerequisites?row.prerequisites.split(' ').map(id=>catalog.get(id)?.objective).filter(Boolean):[],
+    titleNorm:normalizeSearchText(row.objective),
+    chapterNorm:normalizeSearchText(row.chapter),
+    slugNorm:normalizeSearchText(row.slug),
+    haystack:normalizeSearchText([row.level,row.chapter,row.objective,row.example,row.slug,row.prerequisites].join(' ')),
+  }))
+  const vocabItems=(data.levelModules?.vocabulary||[]).map(v=>({
+    type:'vocab',
+    level:level,
+    chapter:v.pos,
+    title:v.word,
+    meaningIt:v.it||'',
+    meaningEn:v.en||'',
+    example:v.example||'',
+    slug:v.id,
+    titleNorm:normalizeSearchText(v.word),
+    chapterNorm:normalizeSearchText(v.pos),
+    slugNorm:normalizeSearchText(v.id),
+    haystack:normalizeSearchText([level,v.word,v.it,v.en,v.pos,v.example].join(' ')),
+  }))
+  cachedSearchIndex=[...grammarItems,...vocabItems]
+  return cachedSearchIndex
+}
+function scoreSearchItem(item,tokens){
+  let score=0
+  for(const tok of tokens){
+    if(!item.haystack.includes(tok))return -1
+    if(item.titleNorm.startsWith(tok))score+=100
+    else if(item.titleNorm.includes(tok))score+=60
+    else if(item.slugNorm.includes(tok))score+=45
+    else if(item.chapterNorm.includes(tok))score+=25
+    else score+=10
+  }
+  if(item.level===level)score+=5
+  return score
+}
 function searchView() {
   const it=state.lang==='it'
+  const index=getSearchIndex()
+  const hasVocab=index.some(x=>x.type==='vocab')
+  const levelsList=[...new Set(data.curriculum.map(row=>row.level))]
+  let activeLevel=''
+  let activeScope='all'
+
   const topbar=line('div','','lesson-topbar scenario-topbar')
-  button(topbar,'← '+u('learningPath'),()=>go('map'),'lesson-back')
-  add(topbar,'span',(it?'Ricerca':'Search')+' · '+data.curriculum.length,'lesson-pill')
+  const backTarget=searchOrigin==='map'?'map':searchOrigin==='vocabulary'?'vocabulary':'hub'
+  const backLabel=backTarget==='map'?u('learningPath'):backTarget==='vocabulary'?u('vocabShort'):level
+  button(topbar,'← '+backLabel,()=>backTo(backTarget),'lesson-back')
+  add(topbar,'span',u('search')+' · '+index.length,'lesson-pill')
 
-  const panel=line('section','','search-panel')
-  add(panel,'h1',it?'Cerca nel curriculum':'Search curriculum')
-  add(panel,'p',it?'Trova rapidamente una regola, un capitolo o un esempio in tutti i livelli.':'Quickly find a grammar rule, chapter, or example across all levels.','scenario-lead')
+  const panel=line('div','','search-panel')
+  add(panel,'h1',u('searchTitle'))
 
-  const filters=add(panel,'div','','search-bar')
-  const search=add(filters,'input')
+  const inputWrap=add(panel,'div','','search-input-wrap')
+  inputWrap.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'search-input-icon'},[
+    ['circle',{cx:'11',cy:'11',r:'7'}],
+    ['line',{x1:'16.5',y1:'16.5',x2:'21',y2:'21'}],
+  ]))
+  const search=add(inputWrap,'input','','search-input')
   search.type='search'
-  search.placeholder=it?'Cerca una regola, un esempio o un prerequisito…':'Search a rule, example, or prerequisite…'
-  search.setAttribute('aria-label',it?'Cerca nel curriculum':'Search curriculum')
-  const select=add(filters,'select')
-  select.setAttribute('aria-label',it?'Livello':'Level')
-  add(select,'option',it?'Tutti i livelli':'All levels').value=''
-  for(const lvl of new Set(data.curriculum.map(row=>row.level))) add(select,'option',lvl)
+  search.placeholder=u('searchPlaceholder')
+  search.setAttribute('aria-label',u('searchTitle'))
+  const clearBtn=button(inputWrap,'×',()=>{
+    search.value=''
+    clearBtn.hidden=true
+    filter()
+    search.focus({preventScroll:true})
+  },'search-clear-btn')
+  clearBtn.hidden=true
+  clearBtn.setAttribute('aria-label',it?'Svuota ricerca':'Clear search')
+
+  const filterBar=add(panel,'div','','search-filter-bar')
+  const levelPills=add(filterBar,'div','','search-pills')
+  levelPills.setAttribute('role','group')
+  const makeLevelPill=(lbl,val)=>{
+    const b=button(levelPills,lbl,()=>{
+      activeLevel=val
+      for(const el of levelPills.querySelectorAll('button')){
+        const active=el.dataset.levelVal===activeLevel
+        el.classList.toggle('is-active',active)
+        el.setAttribute('aria-pressed',String(active))
+      }
+      filter()
+    },'search-pill'+(val===activeLevel?' is-active':''))
+    b.dataset.levelVal=val
+    if(val)b.dataset.level=val.toLowerCase()
+    b.setAttribute('aria-pressed',String(val===activeLevel))
+    return b
+  }
+  makeLevelPill(u('searchAllLevels'),'')
+  for(const lvl of levelsList)makeLevelPill(lvl,lvl)
+
+  if(hasVocab){
+    const scopeTabs=add(filterBar,'div','','vocab-mode-tabs search-scope-tabs')
+    scopeTabs.setAttribute('role','tablist')
+    const makeScope=(lbl,val)=>{
+      const b=button(scopeTabs,lbl,()=>{
+        activeScope=val
+        for(const el of scopeTabs.querySelectorAll('button')){
+          const active=el.dataset.scopeVal===activeScope
+          el.classList.toggle('is-active',active)
+          el.setAttribute('aria-selected',String(active))
+        }
+        filter()
+      },'vocab-tab'+(val===activeScope?' is-active':''))
+      b.dataset.scopeVal=val
+      b.setAttribute('role','tab')
+      b.setAttribute('aria-selected',String(val===activeScope))
+      return b
+    }
+    makeScope(u('searchAllScope'),'all')
+    makeScope(u('grammar'),'grammar')
+    makeScope(u('vocabShort'),'vocab')
+  }
 
   const summary=add(panel,'p','','search-summary')
   summary.setAttribute('role','status')
   const results=add(panel,'div','','search-results')
-  const catalog=new Map(data.curriculum.map(row=>[row.slug,row]))
+
+  function renderResultCard(item,tokens){
+    const isLink=item.type==='grammar'&&item.level!==level
+    const card=isLink?add(results,'a','','search-result-card'):button(results,'',()=>{
+      if(item.type==='vocab')go('vocabulary')
+      else go('lesson',item.slug)
+    },'search-result-card')
+    if(isLink)card.href=lessonUrl(item)
+    const body=add(card,'div','','search-result-body')
+    const meta=add(body,'div','','search-result-meta')
+    const lvlBadge=add(meta,'span',item.level,'search-level-badge')
+    lvlBadge.dataset.level=item.level.toLowerCase()
+    add(meta,'span',item.type==='vocab'?u('vocabShort')+' · '+item.chapter:item.chapter,'search-result-chapter')
+    const titleEl=add(body,'strong','','search-result-title')
+    if(item.type==='vocab'){
+      appendHighlighted(titleEl,item.title,tokens)
+      const meaning=it?item.meaningIt:item.meaningEn
+      if(meaning){
+        const mSpan=add(titleEl,'span',' — ','search-result-sep')
+        mSpan.setAttribute('aria-hidden','true')
+        appendHighlighted(titleEl,meaning,tokens)
+      }
+    }else{
+      appendHighlighted(titleEl,item.title,tokens)
+    }
+    if(item.example){
+      const ex=add(body,'p','','search-result-example')
+      ex.lang=targetLang
+      appendHighlighted(ex,item.example,tokens)
+    }
+    if(item.prereqLabels?.length){
+      add(body,'small',(it?'Prima: ':'After: ')+item.prereqLabels.join(' · '),'search-result-prereq')
+    }
+    add(card,'span','→','search-result-arrow')
+  }
 
   function filter(){
-    const term=search.value.trim().toLowerCase()
-    const matches=data.curriculum.filter(r=>(!select.value||r.level===select.value)&&
-      [r.chapter,r.objective,r.example,r.slug,r.prerequisites].join(' ').toLowerCase().includes(term))
-    summary.textContent=matches.length+' / '+data.curriculum.length+(it?' obiettivi':' objectives')
+    const rawTerm=search.value.trim()
+    clearBtn.hidden=!rawTerm
+    const tokens=normalizeSearchText(rawTerm).split(/\s+/).filter(Boolean)
+    const pool=index.filter(item=>{
+      if(activeLevel&&item.level!==activeLevel)return false
+      if(activeScope!=='all'&&item.type!==activeScope)return false
+      return true
+    })
+    const scored=[]
+    for(const item of pool){
+      const s=tokens.length?scoreSearchItem(item,tokens):0
+      if(s>=0)scored.push({item,score:s})
+    }
+    if(tokens.length)scored.sort((a,b)=>b.score-a.score)
+    const maxShown=tokens.length||activeLevel||activeScope!=='all'?120:40
+    const shown=scored.slice(0,maxShown)
+    summary.textContent=u('searchResultsCount').replace('{n}',String(scored.length)).replace('{total}',String(index.length))
     results.replaceChildren()
-    if(!matches.length){
-      add(results,'p',it?'Nessun risultato trovato.':'No matching results.','search-empty')
+    if(!shown.length){
+      add(results,'p',u('searchNoResults'),'search-empty')
       return
     }
-    for(const [chapter,rows] of Map.groupBy(matches,r=>r.level+' · '+r.chapter)){
-      const group=add(results,'details','','search-group')
-      group.open=!!term||!!select.value||matches.length<=12
-      add(group,'summary',chapter+' ('+rows.length+')')
-      for(const row of rows){
-        const card=add(group,'article','','search-card')
-        if(row.level===level) button(card,row.objective,()=>go('lesson',row.slug),'link search-card-title')
-        else{
-          const a=add(card,'a',row.objective,'search-card-title')
-          a.href=lessonUrl(row)
-        }
-        if(row.example)add(card,'p',row.example,'search-card-example').lang=targetLang
-        if(row.prerequisites){
-          const reqs=row.prerequisites.split(' ').map(id=>catalog.get(id)?.objective).filter(Boolean)
-          if(reqs.length)add(card,'small',(it?'Prima: ':'Prerequisites: ')+reqs.join(' · '))
-        }
-      }
-    }
+    for(const {item} of shown)renderResultCard(item,tokens)
   }
-  search.oninput=select.onchange=filter
+
+  panel.addEventListener('keydown',e=>{
+    const items=[...results.querySelectorAll('.search-result-card')]
+    if(e.key==='Escape'){
+      if(search.value){
+        e.preventDefault()
+        search.value=''
+        filter()
+        search.focus({preventScroll:true})
+      }else{
+        e.preventDefault()
+        go(backTarget)
+      }
+      return
+    }
+    if(e.key==='ArrowDown'&&items.length){
+      const idx=items.indexOf(document.activeElement)
+      if(document.activeElement===search){e.preventDefault();items[0].focus()}
+      else if(idx>=0&&idx<items.length-1){e.preventDefault();items[idx+1].focus()}
+    }else if(e.key==='ArrowUp'){
+      const idx=items.indexOf(document.activeElement)
+      if(idx===0){e.preventDefault();search.focus()}
+      else if(idx>0){e.preventDefault();items[idx-1].focus()}
+    }
+  })
+
+  search.oninput=filter
   filter()
   requestAnimationFrame(()=>search.focus({preventScroll:true}))
 }
@@ -624,36 +855,40 @@ function btnIcon(parent,paths,label,click,cls=''){
 
 function tools(){
   const it=state.lang==='it'
-  const topbar=line('div','','lesson-topbar')
-  add(topbar,'span','Anki & Backup','lesson-pill')
-
   const head=line('div','','tools-head')
   add(head,'div',t('level'),'meta')
   add(head,'h1',it?'Anki e backup dei progressi':'Anki & progress backup')
-  add(head,'p',it
-    ?'Esporta le regole per studiarle con Anki oppure salva e ripristina i tuoi progressi locali.'
-    :'Export rules for Anki spaced repetition, or save and restore your local study progress.')
-
   const grid=line('div','','tools-grid')
 
-  // Card 1: Anki export — interactive flip card revealing the Note Type example on click
-  const ankiCard=add(grid,'section','','tools-card anki-flip-card')
-  const ankiInner=add(ankiCard,'div','','anki-flip-inner')
-  const front=add(ankiInner,'div','','anki-face anki-face-front')
-  const back=add(ankiInner,'div','','anki-face anki-face-back')
-  const setFlipped=(next)=>{
-    ankiCard.classList.toggle('is-flipped',next)
-    ankiCard.dataset.flipped=String(next)
+  function flipCard(label,backLabel,enabled=true){
+    const card=add(grid,'div','','anki-flip-card')
+    const inner=add(card,'div','','anki-flip-inner')
+    const front=add(inner,'article','','tools-card anki-face anki-face-front')
+    const back=add(inner,'article','','tools-card anki-face anki-face-back')
+    const head=add(front,'div','','tools-card-head anki-back-head')
+    const title=add(head,'div','','tools-card-head-left')
+    const preview=add(back,'div','','tools-card-head anki-back-head')
+    add(preview,'h2',backLabel)
+    const show=button(head,label+' ↻',()=>flip(true),'anki-flip-btn')
+    const hide=button(preview,it?'Torna':'Back',()=>flip(false),'anki-flip-btn')
+    show.disabled=!enabled
+    back.inert=true
+    function flip(next){
+      card.classList.toggle('is-flipped',next)
+      front.inert=next
+      back.inert=!next
+      ;(next?hide:show).focus({preventScroll:true})
+    }
+    card.onclick=e=>{
+      if(!enabled||e.target.closest('button,a,input,select,label,code,pre')||window.getSelection()?.toString())return
+      flip(back.inert)
+    }
+    return {front,back,title}
   }
-  setFlipped(false)
-  ankiCard.addEventListener('click',(e)=>{
-    if(e.target.closest('button, a, input, select, label'))return
-    setFlipped(!ankiCard.classList.contains('is-flipped'))
-  })
 
-  const ankiTitle=add(front,'div','','tools-card-head')
-  ankiTitle.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'},[['path',{d:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20'}],['path',{d:'M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'}]]))
-  add(ankiTitle,'h2',it?'Esporta regole per Anki (TSV)':'Export rules for Anki (TSV)')
+  const {front,back,title:ankiTitleLeft}=flipCard(it?'Esempio':'Example',it?'Nota Anki':'Anki note',data.path.length>0)
+  ankiTitleLeft.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'},[['path',{d:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20'}],['path',{d:'M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'}]]))
+  add(ankiTitleLeft,'h2',it?'Esporta regole per Anki (TSV)':'Export rules for Anki (TSV)')
   const steps=add(front,'ol','','tools-steps')
   for(const s of it?[
     'Importa il file TSV in Anki (File → Importa).',
@@ -672,17 +907,14 @@ function tools(){
     it?'Scarica mazzo Anki · '+level+' (TSV)':'Download Anki deck · '+level+' (TSV)',
     ()=>download(),'primary')
   dlAnki.disabled=!data.path.length
-  const flipBtn=button(ankiActions,it?'Anteprima Note Type ↻':'Preview Note Type ↻',()=>setFlipped(true),'anki-flip-btn')
-  flipBtn.disabled=!data.path.length
+  const guideLink=add(front,'a',it?'Guida alla configurazione di Anki →':'Anki setup guide →','tools-guide-link')
+  guideLink.href='../../anki-guide/index.html'
 
   const sampleSlug=data.path[0]?.slug
-  const previewHead=add(back,'div','','anki-preview-head anki-back-head')
-  add(previewHead,'strong',it?'Tipo di nota · Esempio':'Note type · Example')
-  button(previewHead,it?'← Torna all’export':'← Back to export',()=>setFlipped(false),'anki-flip-btn')
   if(sampleSlug){
     const sampleInfo=lesson(sampleSlug)
     const sampleBack=sampleInfo.corpo.replace(/^>\s*/gm,'').replace(/\s+/g,' ').trim()
-    const truncatedBack=sampleBack.length>200?sampleBack.slice(0,200).trimEnd()+'…':sampleBack
+    const truncatedBack=sampleBack.length>220?sampleBack.slice(0,220).trimEnd()+'…':sampleBack
     const previewFields=[
       ['Field 1 · ID',courseCode+'-'+code+'-'+sampleSlug+'-'+state.lang,'is-meta'],
       ['Field 2 · '+(it?'Fronte':'Front'),sampleInfo.title,'is-body'],
@@ -697,29 +929,27 @@ function tools(){
     }
   }
 
-  // Card 2: Personal progress backup & cloud sync (structured in 2 clean subsections)
-  const bak=add(grid,'section','','tools-card')
-  const bakTitle=add(bak,'div','','tools-card-head')
+  const {front:bak,back:details,title:bakTitle}=flipCard(it?'Dettagli':'Details',it?'Cosa contiene il backup':'Backup contents')
   bakTitle.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'},[['ellipse',{cx:'12',cy:'5',rx:'8',ry:'3'}],['path',{d:'M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3'}]]))
   add(bakTitle,'h2',it?'Backup dei progressi':'Progress backup')
-  add(bak,'p',it?'Salva punteggi, tentativi e ripassi di questo livello in JSON. I punteggi locali hanno precedenza. Sono esclusi test in corso, placement e bozze.':'Save scores, attempts and reviews for this level as JSON. Local scores take precedence. Active tests, placement and drafts are excluded.')
+  add(bak,'p',it?'I progressi si salvano su questo dispositivo. Se accedi, si sincronizzano automaticamente.':'Progress is saved on this device. Sign in for automatic sync.')
+  add(details,'p',it?'Salva punteggi, tentativi e ripassi di questo livello in JSON. I punteggi locali hanno precedenza. Sono esclusi test in corso, placement e bozze.':'Save scores, attempts and reviews for this level as JSON. Local scores take precedence. Active tests, placement and drafts are excluded.')
 
   const localSub=add(bak,'div','','tools-subsection')
-  add(localSub,'span',it?'Backup locale (JSON)':'Local backup (JSON)','tools-sub-kicker')
   const bakActions=add(localSub,'div','','actions')
   btnIcon(bakActions,[['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}]],
-    it?'Esporta backup '+level+' (JSON)':'Export '+level+' backup (JSON)',
-    ()=>exportFile(snapshotName,backup(state,code,courseCode),'application/json'),'primary')
+    it?'Esporta JSON':'Export JSON',
+    exportBackup,'primary')
   const input=add(bakActions,'input')
   input.type='file';input.accept='.json';input.hidden=true
   btnIcon(bakActions,[['path',{d:'M12 21V9m-5 5 5-5 5 5M4 5h16'}]],t('import'),()=>input.click())
-  btnIcon(bakActions,[['path',{d:'M18 20V10M12 20V4M6 20v-6'}]],t('statsDump'),()=>downloadJSON('stats-'+code,{
+  btnIcon(details,[['path',{d:'M18 20V10M12 20V4M6 20v-6'}]],t('statsDump'),()=>downloadJSON('stats-'+code,{
     format:'polyglotta-study-1',level,revision:data.quizRevision,
     rows:data.path.flatMap(({slug})=>data.en[slug].questions.map(({id,family})=>({
       slug,id,revision:data.revisions[id],family:family||id,attempts:state.attempts[id]||0,firstCorrect:state.first?.[id]?.ok??null
     })))
   }))
-  if(ideas.read().length)button(bakActions,t('exportIdeas'),exportIdeas)
+  if(ideas.read().length)button(details,t('exportIdeas'),exportIdeas)
   const status=add(localSub,'p','','tools-status')
   status.setAttribute('role','status')
   input.onchange=async()=>{
@@ -737,17 +967,6 @@ function tools(){
     input.value=''
   }
 
-  const cloudSub=add(bak,'div','','tools-subsection')
-  add(cloudSub,'span',it?'Cloud & Open Source':'Cloud & Open Source','tools-sub-kicker')
-  const cloudRow=add(cloudSub,'div','','tools-cloud-row')
-  button(cloudRow,it?'Account e sincronizzazione':'Account & Cloud Sync',()=>{
-    if(typeof window.poliglottaOpenAccount==='function')window.poliglottaOpenAccount()
-  },'tools-sync-btn')
-  const repoBtn=add(cloudRow,'a','','tools-repo-btn')
-  repoBtn.href='https://github.com/vesta-learning/poliglotta/tree/main/content'
-  repoBtn.target='_blank';repoBtn.rel='noopener noreferrer'
-  repoBtn.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'currentColor'},[['path',{d:'M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z'}]]))
-  add(repoBtn,'span',it?'Apri contenuti su GitHub':'Open content on GitHub')
 }
 
 function placementRow(){
@@ -780,46 +999,33 @@ function contribute(){
   button(llm,u('cLlmCta'),openAuth,'primary')
 }
 
+function courseDisplayName(){
+  const locKey=courseCode==='de'?'german':'english'
+  return data.localeUi?.[selectedUi]?.[locKey]||courseMeta[state.lang]||courseMeta.native
+}
 function missingBanner(parent){
   if(!selectedUi||explainReady.has(selectedUi))return
   const uiCode=selectedUi.toUpperCase()
   const ban=add(parent,'div','','missing-banner')
-  const msg=state.lang==='it'
-    ?('Traduzioni mancanti in '+uiCode+'. Clicca per proporne una'+(readSessionToken()?'':' (accesso richiesto)')+'.')
-    :('Missing '+uiCode+' translations. Click to suggest one'+(readSessionToken()?'':' (sign in required)')+'.')
-  add(ban,'span','⚠ '+msg)
-  const btn=button(ban,'⚠ Missing '+uiCode+' · Click to suggest',()=>{
+  const base=u('missingBanner').replace('{lang}',uiCode)
+  const suffix=readSessionToken()?'':(selectedUi==='it'?' (accesso richiesto)':'')
+  add(ban,'span','⚠ '+base+suffix+'.')
+  const btnLabel=u('missingAction').replace('{lang}',uiCode)
+  const btn=button(ban,btnLabel,()=>{
     if(!readSessionToken()){
       if(typeof window.poliglottaOpenAccount==='function')window.poliglottaOpenAccount('login')
       return
     }
     go('contribute')
   },'missing-suggest-btn')
-  btn.title=readSessionToken()?'Suggest a '+uiCode+' translation':'Sign in to suggest a '+uiCode+' translation'
-}
-function cloneRailBtn(link,slot,preserveView=true){
-  if(!link)return
-  const m=(link.getAttribute('href')||'').match(/\.\.\/([a-z0-9]+)\//i)
-  const targetLvl=m?m[1].toLowerCase():''
-  const ready=!courseMeta.readyLevels||!targetLvl||courseMeta.readyLevels.includes(targetLvl)
-  if(ready){
-    const c=link.cloneNode(true)
-    c.className='map-rail-btn'
-    if(!preserveView)c.setAttribute('href',(link.getAttribute('href')||'').split('?')[0])
-    slot.append(c)
-  }else{
-    const disabled=add(slot,'span','','map-rail-btn is-disabled')
-    disabled.setAttribute('aria-disabled','true')
-    if(link.getAttribute('rel'))disabled.setAttribute('rel',link.getAttribute('rel'))
-    for(const child of link.childNodes)disabled.append(child.cloneNode(true))
-  }
+  btn.title=btnLabel
 }
 const vocabKey='polyglotta.vocab.'+courseCode+'.'+code+'.v1'
 const listeningKey='polyglotta.listening.'+courseCode+'.'+code+'.v1'
 const hubCtx=()=>({
-  data,state,courseMeta,level,targetLang,vocabKey,listeningKey,studyPath,
-  add,line,button,go,render,missingBanner,placementRow,cloneRailBtn,
-  btnIcon,svgIcon,u,lesson,createAudioButton,
+  data,state,courseCode,courseMeta,courseDisplayName,level,targetLang,vocabKey,listeningKey,studyPath,
+  add,line,button,go,render,missingBanner,placementRow,
+  btnIcon,svgIcon,u,lesson,createAudioButton,exportFile,
 })
 const levelHub=()=>renderLevelHub(hubCtx())
 const vocabularyView=()=>renderVocabularyView(hubCtx())
@@ -844,9 +1050,6 @@ function map() {
   missingBanner(mast)
 
   const actionBar=add(mast,'div','','map-action-bar')
-  const prevSlot=add(actionBar,'div','','map-rail-prev')
-  const rails=document.querySelector('nav.level-rails')
-  cloneRailBtn(rails?.querySelector('a[rel="prev"]'),prevSlot)
 
   const buttons = add(actionBar,'div','','actions map-actions-center')
   const firstTarget=list=>list.find(x=>!covered(x))||list[0]
@@ -876,16 +1079,14 @@ function map() {
   const finalBtn=btnIcon(buttons,[['circle',{cx:'12',cy:'12',r:'9'}],['path',{d:'M9 12l2 2 4-4'}]],finalLabel,()=>start('final'))
   finalBtn.disabled=!levelFinalSize
   if(data.curriculum.length){
-    const searchBtn=btnIcon(buttons,[['circle',{cx:'11',cy:'11',r:'7'}],['line',{x1:'16.5',y1:'16.5',x2:'21',y2:'21'}]],it?'Cerca':'Search',()=>go('search'))
+    const searchBtn=btnIcon(buttons,[['circle',{cx:'11',cy:'11',r:'7'}],['line',{x1:'16.5',y1:'16.5',x2:'21',y2:'21'}]],u('search'),()=>go('search'))
     searchBtn.dataset.agentAction='open-search'
-    searchBtn.title=(it?'Cerca nel curriculum':'Search curriculum')+' (Ctrl+K)'
+    searchBtn.title=u('searchTitle')+' (Ctrl+K)'
   }
   if (state.pending.length) button(buttons,t('retry')+' · '+state.pending.length,()=>start('review'))
   const due=calendar(state.schedule,state.pending).due
   if(due.length)button(buttons,t('due')+' · '+due.length,()=>start('scheduled'))
 
-  const nextSlot=add(actionBar,'div','','map-rail-next')
-  cloneRailBtn(rails?.querySelector('a[rel="next"]'),nextSlot)
 
   // Prominent full-width progress bar card
   const barCard=add(mast,'div','','map-progress-card')
@@ -997,7 +1198,7 @@ function map() {
           go('scenario')
         },'chapter-foot-btn')
       }
-      const chTestCount=items.reduce((s,r)=>s+Math.min(2,(data.exam[r.slug]||[]).length),0)
+      const chTestCount=testSize(items)
       if(chTestCount>0){
         button(foot,u('chapterTest')+' · '+chTestCount,()=>start('chapter',chapter),'chapter-foot-btn')
       }
@@ -1049,7 +1250,7 @@ function scenario(){
   const chTarget=chapterItems.find(x=>!covered(x))||chapterItems[0]
 
   const topbar=line('div','','lesson-topbar scenario-topbar')
-  const backBtn=button(topbar,target?('← '+lesson(slug).title):('← '+u('learningPath')),()=>target?go('lesson',slug):go('map'),'lesson-back')
+  const backBtn=button(topbar,target?('← '+lesson(slug).title):('← '+u('learningPath')),()=>target?backTo('lesson',slug):backTo('map'),'lesson-back')
   backBtn.dataset.agentAction='scenario-back'
   add(topbar,'span',target?t('application'):(t('scenario')+' · '+chNum+' / '+totalCh),'lesson-pill')
 
@@ -1067,7 +1268,8 @@ function scenario(){
     const cls='option'+(selected?(option===answer?' is-correct':(option===selected?' is-wrong':'')):'')
     const b=button(choices,option,()=>{
       state.scenario.choice=option
-      if(target)state.applications[slug]={revision:item.revision,ok:option===answer}
+      history.replaceState({...history.state,scenario:state.scenario},'')
+    if(target)state.applications[slug]={revision:item.revision,ok:option===answer}
       render()
     },cls)
     b.lang=targetLang
@@ -1084,6 +1286,7 @@ function scenario(){
     button(fbActions,it?'Riprova':'Try again',()=>{
       delete state.scenario.choice
       state.scenario.flip=Math.random()<0.5
+      history.replaceState({...history.state,scenario:state.scenario},'')
       render()
     })
   }
@@ -1091,15 +1294,15 @@ function scenario(){
 
   const nav=line('div','','actions scenario-actions')
   if(target){
-    button(nav,'← '+lesson(slug).title,()=>go('lesson',slug),'primary')
+    button(nav,'← '+lesson(slug).title,()=>backTo('lesson',slug),'primary')
     button(nav,t('scorecard'),()=>go('scorecard'))
-    button(nav,'← '+u('learningPath'),()=>go('map'))
+    button(nav,'← '+u('learningPath'),()=>backTo('map'))
   }else{
     if(chTarget){
       button(nav,'▶ '+u('study')+' · '+title(chapter),()=>go('lesson',chTarget.slug),'primary')
     }
-    button(nav,u('chapterTest')+' · '+(chapterItems.length*2),()=>start('chapter',chapter))
-    button(nav,'← '+u('learningPath'),()=>go('map'))
+    button(nav,u('chapterTest')+' · '+testSize(chapterItems),()=>start('chapter',chapter))
+    button(nav,'← '+u('learningPath'),()=>backTo('map'))
   }
 
   if(target){
@@ -1254,7 +1457,10 @@ function read() {
   const cta = add(article,'div','','lesson-cta-card')
   add(cta,'h2',state.lang==='it'?'Metti in pratica':'Practise this rule')
   const bar = add(cta,'div','','actions')
-  button(bar,t('practice')+' · '+Math.min(10,info.questions.length),()=>start('practice',slug),'primary')
+  const total=info.questions.length
+  const batch=Math.min(10,total)
+  const count=batch===total ? String(total) : batch+(state.lang==='it'?' su ':' of ')+total
+  button(bar,t('practice')+' · '+count,()=>start('practice',slug),'primary')
   if(data.applications)button(bar,t('application'),()=>apply(slug))
   if(state.run)button(bar,t('continueSession'),()=>go('quiz'))
   button(bar,t('singleDeck'),()=>download(slug),'link')
@@ -1319,13 +1525,10 @@ function start(mode,scope='final') {
     }
     if(!queue.length)return go('map')
   } else {
-    for (const {slug} of chapters.get(scope)) {
-      const n=Math.min(2,(data.exam[slug]||[]).length)
-      for (let index=0;index<n;index++) queue.push({slug,index,flip:Math.random()<0.5})
-    }
+    queue.push(...chapterQueue(chapters.get(scope),data.exam,data.en,state.attempts,shuffle))
     if(!queue.length)return go('map')
   }
-  state.run = {revision:data.quizRevision,mode,scope,queue:shuffle(queue),answers:[],position:0}
+  state.run = {id:Date.now(),revision:data.quizRevision,mode,scope,queue:shuffle(queue),answers:[],position:0}
   go('quiz')
 }
 function question(ref) {
@@ -1345,7 +1548,7 @@ function respond(value) {
   if (ref.id) state.attempts[ref.id] = (state.attempts[ref.id]||0)+1
   delete r.draft
   r.answers.push({ok,value})
-  if (!ref.id || r.mode==='final') r.position++
+  if (!ref.id || r.mode==='final'||r.mode==='chapter') r.position++
   render()
 }
 function quiz() {
@@ -1353,7 +1556,13 @@ function quiz() {
   if (r.position===r.queue.length) return report(r)
   const ref = r.queue[r.position]
   const q = question(ref)
-  const practice = !!ref.id && r.mode!=='final'
+  const practice = !!ref.id && r.mode!=='final' && r.mode!=='chapter'
+  const origin=history.state?.from
+  const fallback=r.mode==='practice'?'lesson':'map'
+  button(main,'← '+(state.lang==='it'?'Indietro':'Back'),()=>{
+    if(origin)history.back()
+    else go(fallback,fallback==='lesson'?r.scope:state.slug)
+  },'lesson-back')
   const heading = practice?lesson(ref.slug).title:r.mode==='final'?t('final'):title(r.scope)
   line('div',level+'   /   '+(r.position+1)+' · '+r.queue.length,'meta')
   progress(r.position,r.queue.length)
@@ -1660,11 +1869,13 @@ function render() {
   main.dataset.page=state.page
   main.dataset.agentPage=state.page
   document.documentElement.lang = state.lang
+  document.documentElement.dataset.uiLang = selectedUi
+  dlLinkText.textContent = data.localeUi?.[selectedUi]?.downloads || 'Download & Dataset'
   window.dispatchEvent(new CustomEvent('poliglotta:lang',{detail:selectedUi}))
   const onHub=state.page==='hub'
   const onMap=state.page==='map'
   const crumbCourse=$('.course-path a.languages')
-  if(crumbCourse)crumbCourse.textContent=courseMeta[state.lang]||courseMeta.native
+  if(crumbCourse)crumbCourse.textContent=courseDisplayName()
   const crumbLevel=$('#crumb-level')
   if(crumbLevel){
     crumbLevel.textContent=level
@@ -1684,12 +1895,15 @@ function render() {
       if(showSection){
         const isVocab=state.page==='vocabulary'
         const isListen=state.page==='listening'
-        secBtn.textContent=isVocab?(state.lang==='it'?'Lessico':'Vocabulary'):isListen?(state.lang==='it'?'Ascolto':'Listening'):(state.lang==='it'?'Grammatica':'Grammar')
-        const atSectionRoot=onMap||isVocab||isListen
+        const isSearch=state.page==='search'
+        const isScore=state.page==='scorecard'
+        const isTools=state.page==='tools'
+        secBtn.textContent=isVocab?u('vocabShort'):isListen?u('listeningShort'):isSearch?u('search'):isScore?u('myProgress'):isTools?u('ankiBackup'):u('grammar')
+        const atSectionRoot=onMap||isVocab||isListen||isSearch||isScore||isTools
         secBtn.disabled=atSectionRoot
         if(atSectionRoot)secBtn.setAttribute('aria-current','page')
         else secBtn.removeAttribute('aria-current')
-        secBtn.onclick=()=>go(isVocab?'vocabulary':isListen?'listening':'map')
+        secBtn.onclick=()=>go(isVocab?'vocabulary':isListen?'listening':isSearch?'search':isScore?'scorecard':isTools?'tools':'map')
       }
     }
     const trail=$('#crumb-chapter')
@@ -1708,6 +1922,7 @@ function render() {
       }
     }
   }
+  window.dispatchEvent(new Event('poliglotta:viewchange'))
   main.replaceChildren()
   main.className=['hub','map','vocabulary','listening','scorecard','tools','contribute','search'].includes(state.page)?'':'reading'
   if (state.page==='lesson') read()
@@ -1721,6 +1936,7 @@ function render() {
   else if(state.page==='listening') listeningView()
   else if(state.page==='map') map()
   else levelHub()
+  snapshot.hidden=state.page==='tools'
   snapshot.textContent=u('saveBackup').replace('{level}',level)
   snapshot.setAttribute('aria-label',snapshot.textContent)
   if(state.page==='lesson')suggest(state.slug)
@@ -1756,40 +1972,16 @@ if(resetSession)$('#warning').textContent=t('updated')
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 const params=new URLSearchParams(location.search)
 const target=location.hash.slice(1)
+const view=params.get('view')||target
 if(params.get('start')==='1'){
-  try{history.replaceState(null,'',location.pathname)}catch{}
   const credited=new Set(placementRow()?.credited)
   const first=studyPath.find(x=>!state.scores[x.slug]&&!credited.has(x.slug))||studyPath[0]
   if(first)go('lesson',first.slug)
   else go('map')
-}
-else if(params.get('view')==='hub'||target==='hub'){
-  try{history.replaceState(null,'',location.pathname)}catch{}
-  go('hub')
-}
-else if(params.get('view')==='vocabulary'||target==='vocabulary'){
-  try{history.replaceState(null,'',location.pathname)}catch{}
-  go('vocabulary')
-}
-else if(params.get('view')==='listening'||target==='listening'){
-  try{history.replaceState(null,'',location.pathname)}catch{}
-  go('listening')
-}
-else if(params.get('view')==='map'||params.get('view')==='grammar'||target==='map'||target==='grammar'){
-  try{history.replaceState(null,'',location.pathname)}catch{}
-  go('map')
-}
-else if(target==='scorecard'){
-  try{history.replaceState(null,'',location.pathname)}catch{}
-  go('scorecard')
-}
-else if(target==='tools'){
-  try{history.replaceState(null,'',location.pathname)}catch{}
-  go('tools')
-}
-else if (Object.hasOwn(data.en,target)){
-  try{history.replaceState(null,'',location.pathname)}catch{}
-  go('lesson',target)
-}
+}else if(['hub','vocabulary','listening','map','grammar','scorecard','search','tools','contribute'].includes(view)){
+  go(view==='grammar'?'map':view)
+}else if(Object.hasOwn(data.en,target))go('lesson',target)
 else render()
+history.replaceState({...levelRoute(state),from:history.state?.from},'',location.pathname)
+routing=true
 requestAnimationFrame(()=>window.scrollTo(0,0))

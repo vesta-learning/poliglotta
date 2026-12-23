@@ -2,6 +2,10 @@
 
 This repository is **public** (`vesta-learning/poliglotta`). Never commit credentials, API tokens, personal email addresses, local filesystem paths (`/home/...`, `/Users/...`), private SQLite databases, `.env*` files, or unreviewed drafts into tracked files or public builds. Always run `npm run audit:public` (included in `npm run verify`) before committing.
 
+## Kanban contributions
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md). For open-ended work run `npm run -s kanban -- next`, check existing PRs and select one unclaimed todo. Edit `docs/kanban.json`, regenerate the tracker and verify. Keep completed IDs in the archive. Never infer permission to publish from a task description.
+
 ## Read First
 
 1. `README.md` — user-facing mission, documentation index, and license summary.
@@ -10,6 +14,7 @@ This repository is **public** (`vesta-learning/poliglotta`). Never commit creden
 4. `docs/DEVELOPMENT.md` — local scripts, architecture map, API endpoints, and deployment guide.
 5. `docs/SCORECARD.md` — live translation coverage, rich-content enrichment, level modules, and roadmap tasks (generated from `docs/tracker.sqlite`).
 6. `sources/common/ATTRIBUTIONS.md` — master provenance register for frameworks, frequency lists, and listening links.
+7. `docs/UI_PRINCIPLES.md` — 7 enforceable UI/UX, card-affordance, localization, search, and visual-verification rules.
 
 When behavior or requirements change, update the relevant doc section in place rather than duplicating status reports.
 

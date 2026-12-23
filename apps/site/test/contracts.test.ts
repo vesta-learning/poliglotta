@@ -162,7 +162,7 @@ describe('architectural contracts and invariants', () => {
     expect(german).not.toContain('renderGermanPreview')
 
     const controls = read('scripts/ui/controls.css')
-    expect(controls).toContain('body:has(main[data-page]:not([data-page=path])) .level-rails {display:none}')
+    expect(controls).not.toContain('.level-rails')
 
     const client = read('scripts/studio/client.js')
     expect(client).toContain('course-switcher')
@@ -201,7 +201,7 @@ describe('architectural contracts and invariants', () => {
     expect(rich).toContain('createAudioButton')
 
     const client = read('scripts/studio/client.js')
-    expect(client).toContain("import {renderRichBlocks, createAudioButton} from './rich-content.js'")
+    expect(client).toContain("import {renderRichBlocks, createAudioButton, setPronunciations} from './rich-content.js'")
     expect(client).toContain('function searchView()')
     expect(client).toContain('session-banner')
     expect(client).toContain("dispatchEvent(new Event('poliglotta:progress'))")
@@ -250,5 +250,103 @@ describe('architectural contracts and invariants', () => {
     ]) {
       expect(read(docPath).trim().length, docPath).toBeGreaterThan(100)
     }
+  })
+
+  it('keeps book icon sized, level cards fully clickable to Hub, 3D flips, and Roadmap/Anki Guide pages wired', () => {
+    const htmlHelper = read('scripts/ui/html.mjs')
+    expect(htmlHelper).toMatch(/book:\s*'<svg class="icon"/)
+    expect(htmlHelper).toContain('roadmap:')
+
+    const render = read('scripts/landing/render.mjs')
+    expect(render).toContain("/index.html?view=hub")
+    expect(render).toContain('buildSiteFooterLinks(')
+    expect(htmlHelper).toContain('roadmap/index.html')
+
+    const homeCss = read('scripts/landing/home.css')
+    expect(homeCss).toContain('.volumes a.level-open::after')
+    expect(homeCss).toMatch(/\.volumes \.level-play\s*\{[^}]*z-index:\s*2/s)
+
+    const studioCss = read('scripts/studio/studio.css')
+    expect(studioCss).toMatch(/\.anki-flip-inner\s*\{[^}]*transform-style:\s*preserve-3d/s)
+    expect(studioCss).toMatch(/\.anki-flip-card\.is-flipped \.anki-flip-inner\s*\{[^}]*rotateY\(180deg\)/s)
+    expect(studioCss).toMatch(/\.vocab-flashcard-inner\s*\{[^}]*transform-style:\s*preserve-3d/s)
+    expect(studioCss).toMatch(/\.vocab-flashcard\.is-flipped \.vocab-flashcard-inner\s*\{[^}]*rotateY\(180deg\)/s)
+
+    const client = read('scripts/studio/client.js')
+    expect(client).toContain('../../roadmap/index.html')
+    expect(client).toContain('../../anki-guide/index.html')
+    expect(read('dist/en/a1/index.html')).not.toContain('level-rails')
+
+    const hub = read('scripts/studio/level-hub.js')
+    expect(hub).toContain('vocab-flashcard')
+    expect(hub).toContain('downloadVocabTsv')
+    expect(hub).toContain('../../anki-guide/index.html')
+    expect(hub).toContain('../../roadmap/index.html')
+
+    for (const page of ['dist/roadmap/index.html', 'dist/anki-guide/index.html']) {
+      const content = read(page)
+      expect(content.length, page).toBeGreaterThan(1000)
+      expect(content, page).not.toContain('innerHTML')
+    }
+    expect(read('dist/index.html')).toContain('href="roadmap/index.html"')
+    expect(read('dist/en/index.html')).toContain('href="../roadmap/index.html"')
+    expect(read('dist/en/a1/index.html')).toContain('../../roadmap/index.html')
+  })
+
+  it('enforces UI principles doc, 15-locale chrome (incl. Sign in), and clean redesigned search', () => {
+    const uiDoc = read('docs/UI_PRINCIPLES.md')
+    expect(uiDoc).toContain('Visual Verification Gate')
+    expect(read('AGENTS.md')).toContain('docs/UI_PRINCIPLES.md')
+
+    const account = read('scripts/ui/account.js')
+    expect(account).toContain('SIGNIN_I18N')
+    expect(account).toContain("fr: 'Connexion'")
+    expect(account).toContain("de: 'Anmelden'")
+    expect(account).toContain("it: 'Accedi'")
+
+    const uiStrings = read('scripts/studio/ui-strings.js')
+    for (const key of ['search:', 'grammar:', 'vocabulary:', 'listening:', 'missingBanner:', 'missingAction:']) {
+      expect(uiStrings.split(key).length - 1, key).toBe(15)
+    }
+
+    const client = read('scripts/studio/client.js')
+    expect(client).toContain("const view=params.get('view')||target")
+    expect(client).toContain('function appendHighlighted(')
+    expect(client).not.toContain('innerHTML')
+
+    const studioCss = read('scripts/studio/studio.css')
+    expect(studioCss).toMatch(/\.search-panel\s*\{[^}]*border-top:\s*0/s)
+    expect(studioCss).toContain('.hub-card-foot > button:first-child')
+  })
+
+  it('keeps mission/license page, spacious footer links, split live-preview editor, unified eval card, and upgraded Users modal', () => {
+    const mission = read('dist/mission/index.html')
+    expect(mission.length).toBeGreaterThan(1000)
+    expect(mission).toContain('CC BY 4.0')
+    expect(mission).toContain('MIT')
+    expect(mission).toContain('pierspad.com')
+    expect(mission).not.toContain('innerHTML')
+
+    const homeHtml = read('dist/index.html')
+    const studioHtml = read('dist/en/a1/index.html')
+    for (const [label, html] of [
+      ['dist/index.html', homeHtml],
+      ['dist/en/a1/index.html', studioHtml],
+    ]) {
+      expect(html, label).toContain('mission/index.html')
+      expect(html, label).toContain('mission/index.html#license')
+      expect(html, label).toContain('https://pierspad.com')
+      expect(html, label).not.toContain('Poliglotta · GitHub')
+    }
+    expect(homeHtml).toContain('>GitHub<')
+    expect(studioHtml).toContain('add(ghLink, "span", "GitHub")')
+
+    const portal = read('scripts/studio/portal.js')
+    expect(portal).toContain('review-secondary review-eval-card')
+    expect(portal).toContain('editor-split-layout')
+    expect(portal).toContain('editor-live-preview')
+    expect(portal).toContain('admin-activity-dialog')
+    expect(portal).toContain('/verdicts/reset')
+    expect(portal).not.toMatch(/<details[^>]*review-secondary/)
   })
 })

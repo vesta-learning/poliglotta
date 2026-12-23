@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { LOGO_INNER } from '../ui/brand.mjs'
 import { COURSE_CATALOG, renderCourseSwitcherHtml } from '../ui/courses.mjs'
-import { escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
+import { buildSiteFooterLinks, escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
 import { readSharedUiCss } from '../ui/assets.mjs'
 
 const icon = (name) => ICONS[name] || ''
@@ -36,7 +36,7 @@ export async function landing(root, section = false, counts = null, course = 'en
               n.lessons +
               '"><a class="level-open" href="' +
               code +
-              '/index.html"><i class="level">' +
+              '/index.html?view=hub"><i class="level">' +
               level +
               '</i><span><span ' +
               titleAttrs +
@@ -144,23 +144,28 @@ export async function landing(root, section = false, counts = null, course = 'en
       ? (course === 'de' ? '../downloads/de/index.html' : '../downloads/index.html')
       : 'downloads/index.html'
     : 'https://github.com/vesta-learning/poliglotta/tree/main/content'
-  const footerLinks = [
-    { href: 'https://github.com/vesta-learning/poliglotta', icon: ICONS.github, label: 'Poliglotta · GitHub', external: true },
-  ]
-  if (!counts) {
-    footerLinks.push({
-      href: 'https://github.com/vesta-learning/poliglotta/tree/main/content' + (section ? '/en' : ''),
-      icon: ICONS.dataset,
-      labelHtml: '<span data-dataset-label>Dataset e contenuti (GitHub)</span>',
-      external: true,
-    })
-  }
-  footerLinks.push({
-    href: downloadsHref,
-    icon: ICONS.download,
-    labelHtml: '<span data-key="downloads">' + escape(locales.it.downloads || 'Download & Dataset') + '</span>',
-    external: !counts,
-  })
+  const footerLinks = counts
+    ? buildSiteFooterLinks(section ? '..' : '', {
+        downloadsHref,
+        downloadsLabelHtml: '<span data-key="downloads">' + escape(locales.it.downloads || 'Download & Dataset') + '</span>',
+        downloadsExternal: false,
+      })
+    : [
+        { href: 'https://github.com/vesta-learning/poliglotta', icon: ICONS.github, label: 'GitHub', external: true },
+        {
+          href: 'https://github.com/vesta-learning/poliglotta/tree/main/content' + (section ? '/en' : ''),
+          icon: ICONS.dataset,
+          labelHtml: '<span data-dataset-label>Dataset e contenuti (GitHub)</span>',
+          external: true,
+        },
+        {
+          href: downloadsHref,
+          icon: ICONS.download,
+          labelHtml: '<span data-key="downloads">' + escape(locales.it.downloads || 'Download & Dataset') + '</span>',
+          external: true,
+        },
+        { href: 'https://pierspad.com', icon: ICONS.author, label: 'pierspad.com', external: true },
+      ]
   const footer = renderFooterHtml({
     links: footerLinks,
     actionsHtml: '<div class="footer-actions" id="footer-actions"></div>',
