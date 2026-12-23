@@ -15,3 +15,18 @@ A clause with a subject and verb follows. Use because. Because of takes a noun p
 The two clauses contrast. But introduces the contrast.
 
 Because introduces a clause. Because of takes a noun phrase. We stay in because it rains. We stay in because of the rain.
+
+### Core linkers
+
+| Linker | Function | Followed by | Example |
+|---|---|---|---|
+| **and** | Addition | Word or clause | tea **and** toast |
+| **but** | Contrast | Clause or adjective | small **but** bright |
+| **because** | Reason | Subject + verb | **because** it rains |
+| **because of** | Reason | Noun phrase | **because of** the rain |
+
+- Use **and** to join similar or sequential ideas.
+- Use **but** to show a difference or obstacle.
+- Use **because** to answer `Why?`.
+
+[!COMPARE] Always separate `because` + clause (`because it rains`) from `because of` + noun (`because of the rain`).

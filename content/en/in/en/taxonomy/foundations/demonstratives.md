@@ -22,3 +22,9 @@ Change one thing at a time. This chair → these chairs changes number. This cha
 |---|---|---|
 | **Near** (`here`) | **this** | **these** |
 | **Far** (`over there`) | **that** | **those** |
+
+- **this / these** point to people or objects close to the speaker.
+- **that / those** point to people or objects farther away in space or time.
+- On the phone, introduce yourself with `This is...`.
+
+[!TIP] Watch the vowel sound: `this` has a short /ɪ/ (/ðɪs/), while `these` has a long /iː/ (/ðiːz/).

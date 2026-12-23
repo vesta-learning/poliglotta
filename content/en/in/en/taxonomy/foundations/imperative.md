@@ -15,3 +15,16 @@ Start the instruction with a base verb and no ending.
 Use don't for a negative instruction even to one person.
 
 Please can also go at the end. Please come in and Come in, please are both polite requests.
+
+### Imperative patterns
+
+| Type | Pattern | Example |
+|---|---|---|
+| **Positive** | Base verb | **Open** your book. |
+| **Negative** | `Don't` + base verb | **Don't touch** that cable. |
+| **Polite** | `Please` + imperative (start or end) | **Please** sit down. / Sit down, **please**. |
+
+- The English imperative is identical for one person or a whole group.
+- To include yourself in a suggestion, use `Let's` + base verb (`Let's go`).
+
+[!TIP] Leave out `you` in neutral instructions: say **Close the door** rather than *You close the door*, which sounds emphatic or blunt.

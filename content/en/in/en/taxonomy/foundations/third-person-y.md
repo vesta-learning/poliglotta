@@ -23,3 +23,15 @@ In try, r is a consonant. Replace y with -ies.
 The a in stay comes before y. Do not change y to i.
 
 Check the subject first. The babies cry, but The baby cries. Keep y when the verb is in its base form.
+
+### Final `-y` rule (`he / she / it`)
+
+| Letter before `-y` | Rule | Example |
+|---|---|---|
+| **Consonant + `y`** | `-y` → **`-ies`** | `study` → **studies**, `try` → **tries**, `cry` → **cries** |
+| **Vowel + `y`** (`ay`, `ey`, `oy`, `uy`) | Keep `y` + **`-s`** | `play` → **plays**, `stay` → **stays**, `buy` → **buys** |
+
+- This spelling change applies **only** in third-person singular positive sentences.
+- With `I / you / we / they` and after `don't / doesn't`, always keep `-y`.
+
+[!WARNING] Never write *playes* or *studys*! Always check the single letter **right before** `y`.

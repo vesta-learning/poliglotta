@@ -1041,6 +1041,17 @@ function vocabularyView(){
   }
   search.oninput=mode.onchange=draw
   draw()
+  const attr=data.levelModules?.attribution
+  if(attr?.vocabEn||attr?.vocabIt){
+    const note=line('p','','module-attribution')
+    add(note,'span',(it?attr.vocabIt:attr.vocabEn)+' ')
+    if(attr.sourcesUrl&&/^https:\/\//.test(attr.sourcesUrl)){
+      const a=add(note,'a',it?'Fonti e attribuzioni ↗':'Sources & attributions ↗')
+      a.href=attr.sourcesUrl
+      a.target='_blank'
+      a.rel='noopener noreferrer'
+    }
+  }
 }
 function listeningView(){
   const it=state.lang==='it'
@@ -1106,6 +1117,17 @@ function listeningView(){
       render()
     },isDone?'vocab-toggle is-known':'vocab-toggle')
     toggle.setAttribute('aria-pressed',String(isDone))
+  }
+  const attr=data.levelModules?.attribution
+  if(attr?.listeningEn||attr?.listeningIt){
+    const note=line('p','','module-attribution')
+    add(note,'span',(it?attr.listeningIt:attr.listeningEn)+' ')
+    if(attr.sourcesUrl&&/^https:\/\//.test(attr.sourcesUrl)){
+      const a=add(note,'a',it?'Fonti e attribuzioni ↗':'Sources & attributions ↗')
+      a.href=attr.sourcesUrl
+      a.target='_blank'
+      a.rel='noopener noreferrer'
+    }
   }
 }
 function map() {

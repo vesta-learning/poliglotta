@@ -23,3 +23,15 @@ Confronta It costs a lot e It doesn't cost much. La s di costs scompare perché 
 Dopo does not recupera la y di study.
 
 She studies → She doesn't study. Dopo does la forma base riacquista la y. Non scrivere doesn't studies.
+
+### Negazione al present simple
+
+| Soggetto | Forma estesa | Forma contratta | Esempio |
+|---|---|---|---|
+| `I / you / we / they` | `do not` + base | **don't** + base | We **don't watch** TV. |
+| `he / she / it` | `does not` + base | **doesn't** + base | She **doesn't drive**. |
+
+- La `-s` della terza persona passa all’ausiliare `doesn't`.
+- Il verbo principale torna sempre alla **forma base** (`doesn't cost`, `doesn't study`, `doesn't go`).
+
+[!WARNING] Errore classico: non raddoppiare la `-s`! Scrivi **He doesn't work**, mai *He doesn't works*.

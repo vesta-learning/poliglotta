@@ -15,3 +15,17 @@ Drop the final e of make before adding -ing.
 Double the n in run before -ing.
 
 Not all final consonants double. Sit → sitting and swim → swimming, but read → reading and cook → cooking.
+
+### `-ing` spelling rules
+
+| Rule | Base verb | `-ing` form |
+|---|---|---|
+| **Standard** | `read`, `cook`, `play` | `reading`, `cooking`, `playing` |
+| **Drop final `-e`** | `make`, `write`, `come` | `making`, `writing`, `coming` |
+| **Double consonant** (short CVC) | `run`, `sit`, `swim` | `running`, `sitting`, `swimming` |
+
+- Positive: subject + `am / is / are` + verb-`ing`.
+- Negative: add `not` after `be` (`She isn't working`).
+- Question: put `be` before the subject (`Are you reading?`).
+
+[!WARNING] Never drop the auxiliary `be`! *She working now* is incorrect — write **She is working now**.

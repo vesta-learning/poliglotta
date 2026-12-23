@@ -23,3 +23,15 @@ Compare It costs a lot with It doesn't cost much. The ending moves from costs to
 After does not restore the y in study.
 
 She studies → She doesn't study. After does, go back to the base form with y. Avoid doesn't studies.
+
+### Present simple negatives
+
+| Subject | Full form | Short form | Example |
+|---|---|---|
+| `I / you / we / they` | `do not` + base | **don't** + base | We **don't watch** TV. |
+| `he / she / it` | `does not` + base | **doesn't** + base | She **doesn't drive**. |
+
+- `doesn't` already carries the third-person singular ending.
+- Always return the main verb to its **base form** (`doesn't cost`, `doesn't study`, `doesn't go`).
+
+[!WARNING] Never mark `-s` twice! Write **He doesn't work**, never *He doesn't works*.

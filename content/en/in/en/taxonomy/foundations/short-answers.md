@@ -23,3 +23,17 @@ With No and third-person singular use does not.
 After No this subject takes do not.
 
 Keep the final affirmative form of be in full. Answer Are you ready? with Yes, I am. A negative reply can be No, I'm not.
+
+### Short answers at a glance
+
+| Question | Positive answer | Negative answer |
+|---|---|---|
+| `Do you…?` | **Yes, I do.** | **No, I don't.** |
+| `Does he/she/it…?` | **Yes, he/she/it does.** | **No, he/she/it doesn't.** |
+| `Are you…?` | **Yes, I am.** | **No, I'm not.** |
+| `Is she…?` | **Yes, she is.** | **No, she isn't.** |
+
+- Always echo the **same auxiliary** used in the question.
+- Replace names with subject pronouns (`Mark` → `he`).
+
+[!TIP] Saying just *Yes* or *No* can sound blunt in English — repeat subject + auxiliary (**Yes, I do.** / **No, she doesn't.**).

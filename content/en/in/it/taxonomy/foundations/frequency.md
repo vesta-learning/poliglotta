@@ -15,3 +15,18 @@ Never esprime già la negazione nell’inglese standard.
 Are è già presente. L’avverbio segue be senza ripeterlo.
 
 Su una scala indicativa always corrisponde al 100%, never allo 0%. Often significa spesso e non indica una percentuale fissa.
+
+### Avverbi di frequenza e posizione
+
+| Avverbio | Significato | Esempio con verbo normale | Esempio con `be` |
+|---|---|---|---|
+| **always** | sempre (~100%) | I **always** walk. | She is **always** late. |
+| **usually** | di solito | We **usually** cook. | They are **usually** calm. |
+| **often** | spesso | He **often** reads. | It is **often** cold. |
+| **sometimes** | a volte | I **sometimes** run. | We are **sometimes** tired. |
+| **never** | mai (0%) | They **never** smoke. | He is **never** angry. |
+
+- Regola pratica: **prima** del verbo ordinario, **dopo** `am / is / are`.
+- `never` si usa sempre con verbo affermativo (`They never drink coffee`).
+
+[!WARNING] Evita la doppia negazione! In inglese standard *They don't never drink* è scorretto: scrivi **They never drink**.

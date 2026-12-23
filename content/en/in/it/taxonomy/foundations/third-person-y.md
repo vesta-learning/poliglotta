@@ -23,3 +23,15 @@ In try la r è una consonante. Sostituisci y con -ies.
 La a di stay precede y. Non trasformare y in i.
 
 Verifica prima il numero del soggetto. The babies cry, ma The baby cries. Y non cambia quando il verbo è alla forma base.
+
+### Regola della `-y` finale (`he / she / it`)
+
+| Lettera prima di `-y` | Regola | Esempio |
+|---|---|---|
+| **Consonante + `y`** | `-y` → **`-ies`** | `study` → **studies**, `try` → **tries**, `cry` → **cries** |
+| **Vocale + `y`** (`ay`, `ey`, `oy`, `uy`) | Conserva `y` + **`-s`** | `play` → **plays**, `stay` → **stays**, `buy` → **buys** |
+
+- La modifica vale **solo** alla 3ª persona singolare affermativa.
+- Con `I / you / we / they` e dopo `don't / doesn't` si conserva sempre `-y`.
+
+[!WARNING] Non scrivere *playes* né *studys*! Controlla sempre la lettera **subito prima** della `y`.

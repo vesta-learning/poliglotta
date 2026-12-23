@@ -15,3 +15,16 @@ A countable plural comes next.
 The question asks for an amount without counting units.
 
 Ask about the same drink in two ways. How much tea? asks about the amount. How many cups of tea? asks for a number.
+
+### `How much` vs `How many`
+
+| Pattern | Noun type | Verb | Example |
+|---|---|---|---|
+| **How many** | Plural countable | `are` / plural | **How many eggs** are in the box? |
+| **How much** | Uncountable substance | `is` / singular | **How much water** is in the bottle? |
+| **How many** + unit | Container / measure | `are` / plural | **How many cups** of tea do you want? |
+
+- Always ask about prices with `How much` (`How much is this book?`).
+- With measure phrases, match the question to the container, not the substance.
+
+[!TIP] Quick test: *can you put `two` straight before the noun?* If yes (`two eggs`), use **How many**; if no, use **How much**.

@@ -23,3 +23,17 @@ Con No e una terza persona singolare usa does not.
 Dopo No con questo soggetto serve do not.
 
 Non contrarre la forma affermativa finale di be. Alla domanda Are you ready? rispondi Yes, I am. In negativo puoi dire No, I'm not.
+
+### Risposte brevi a confronto
+
+| Domanda | Risposta affermativa | Risposta negativa |
+|---|---|---|
+| `Do you…?` | **Yes, I do.** | **No, I don't.** |
+| `Does he/she/it…?` | **Yes, he/she/it does.** | **No, he/she/it doesn't.** |
+| `Are you…?` | **Yes, I am.** | **No, I'm not.** |
+| `Is she…?` | **Yes, she is.** | **No, she isn't.** |
+
+- Riprendi sempre **lo stesso ausiliare** usato nella domanda.
+- Sostituisci i nomi propri con pronomi soggetto (`Mark` → `he`).
+
+[!TIP] Rispondere solo *Yes* o *No* può sembrare brusco: aggiungi sempre soggetto + ausiliare (**Yes, I do.** / **No, she doesn't.**).

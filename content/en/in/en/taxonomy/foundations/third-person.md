@@ -23,3 +23,16 @@ Use goes for third-person singular go.
 The subject is plural. Do not add a singular ending.
 
 Compare My friend works and My friends work. In the first sentence the verb takes s. In the second the plural noun takes s.
+
+### Third-person singular endings
+
+| Verb ending | Rule | Example (`he / she / it`) |
+|---|---|---|
+| **Most verbs** | `+ -s` | `work` → **works**, `cook` → **cooks** |
+| **`-ch`, `-sh`, `-s`, `-x`, `-o`** | `+ -es` | `watch` → **watches**, `go` → **goes** |
+| **Irregular** | special form | `have` → **has** |
+
+- Test the subject mentally: if it maps to `he / she / it`, add `-s / -es`.
+- If the subject is plural (`my neighbours` → `they`), keep the base verb.
+
+[!TIP] Notice the balance: singular noun + `-s` verb (`My friend works`), vs plural `-s` noun + base verb (`My friends work`).

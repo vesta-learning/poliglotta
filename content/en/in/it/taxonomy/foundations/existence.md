@@ -15,3 +15,17 @@ A mirror indica una cosa sola. Usa there is.
 Il gruppo nominale è plurale. Nello scritto standard usa are.
 
 Per rispondere a Is there a lift? usa Yes, there is oppure No, there isn't. Al plurale usa there are o there aren't.
+
+### Forme di `there is / there are`
+
+| Forma | Singolare / non numerabile | Plurale |
+|---|---|---|
+| **Affermativa** | `There is` (`There's`) a mirror. | `There are` three chairs. |
+| **Negativa** | `There isn't` a lift. | `There aren't` any cups. |
+| **Domanda** | `Is there` a bank here? | `Are there` any buses? |
+
+- Usa `There is` con un solo oggetto o una sostanza (`There is milk`).
+- Usa `There are` con nomi plurali (`There are two parks`).
+- Nelle risposte brevi afferma senza contrarre (`Yes, there is` — non *Yes, there's*).
+
+[!TIP] Non confondere `There is` (esistenza: *c’è*) con `It is` (identità o descrizione: *è*).

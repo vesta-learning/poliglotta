@@ -23,3 +23,17 @@ The main verb follows the subject without to.
 An -ing form alone cannot be the finite verb here.
 
 Even when talking about just one person, use the base form with I and you. I live here. You live here.
+
+### Present simple: base forms
+
+| Subject | Verb (`walk`) | Example |
+|---|---|---|
+| `I` | **walk** | I **walk** to the station. |
+| `you` | **walk** | You **live** near here. |
+| `we` | **walk** | We **eat** lunch at school. |
+| `they` | **walk** | They **play** cards on Sundays. |
+
+- Common routine signals: `every day`, `every morning`, `on Fridays`, `always`, `usually`.
+- With `I / you / we / they`, use no auxiliary in positive statements.
+
+[!WARNING] Never put `am / is / are` before an ordinary present-simple verb: write **I walk**, never *I am walk*.

@@ -15,3 +15,16 @@ Dopo like puoi usare reading o to read, non la forma base da sola.
 Enjoy richiede la forma in -ing qui.
 
 Per like sono possibili I like reading e I like to read. Con enjoy mantieni invece I enjoy reading.
+
+### Costruzioni per esprimere i gusti
+
+| Verbo | + verbo-`ing` | + `to` + verbo base | Esempio |
+|---|---|---|---|
+| **like / love** | Sì | Sì | I **like reading** / I **like to read**. |
+| **enjoy** | Sì | No | They **enjoy playing** football. |
+| **don't like / hate** | Sì | Sì | He **hates waiting** in queues. |
+
+- Con un nome si usa direttamente il sostantivo (`I love coffee`, `She likes music`).
+- Dopo `enjoy` è obbligatoria la forma in `-ing`.
+
+[!WARNING] Non scrivere *I enjoy to read* o *We like read*: usa `enjoy` + `-ing` e `like` + `-ing` oppure `to` + base.

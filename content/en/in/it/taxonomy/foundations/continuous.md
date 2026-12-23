@@ -15,3 +15,17 @@ Togli la e finale di make prima di aggiungere -ing.
 In run raddoppia la n prima di -ing.
 
 Non tutte le consonanti raddoppiano. Sit → sitting e swim → swimming, ma read → reading e cook → cooking.
+
+### Ortografia della forma in `-ing`
+
+| Regola | Verbo base | Forma in `-ing` |
+|---|---|---|
+| **Standard** | `read`, `cook`, `play` | `reading`, `cooking`, `playing` |
+| **Cade la `-e` finale** | `make`, `write`, `come` | `making`, `writing`, `coming` |
+| **Raddoppio consonante** (CVC breve) | `run`, `sit`, `swim` | `running`, `sitting`, `swimming` |
+
+- Struttura affermativa: soggetto + `am / is / are` + verbo-`ing`.
+- Struttura negativa: aggiungi `not` dopo `be` (`She isn't working`).
+- Domanda: inverti `be` e soggetto (`Are you reading?`).
+
+[!WARNING] Non dimenticare mai l’ausiliare `be`! *She working now* è errato: scrivi **She is working now**.

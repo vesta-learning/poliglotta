@@ -15,3 +15,18 @@ Never already expresses the negative in standard English.
 Are is already present. The adverb follows be without repeating it.
 
 Always means 100% and never means 0% on a simple scale. Often has no fixed percentage.
+
+### Frequency adverbs and placement
+
+| Adverb | Meaning | With ordinary verb | With `be` |
+|---|---|---|---|
+| **always** | ~100% | I **always** walk. | She is **always** late. |
+| **usually** | most times | We **usually** cook. | They are **usually** calm. |
+| **often** | frequently | He **often** reads. | It is **often** cold. |
+| **sometimes** | occasionally | I **sometimes** run. | We are **sometimes** tired. |
+| **never** | 0% | They **never** smoke. | He is **never** angry. |
+
+- Word order: **before** ordinary verbs, **after** `am / is / are`.
+- Always pair `never` with a positive verb (`They never drink coffee`).
+
+[!WARNING] Avoid double negatives! *They don't never drink* is non-standard — write **They never drink**.

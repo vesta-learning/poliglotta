@@ -15,3 +15,18 @@ The reply gives a place.
 The reply gives a time, not a reason.
 
 Why asks for a reason. Why do you walk? Because I like it. The reply explains the reason rather than giving a place or time.
+
+### Core `wh-` question words
+
+| Word | Asks about | Example | Typical reply |
+|---|---|---|---|
+| **Where** | Place | **Where** is your office? | In Milan. |
+| **When** | Time / date | **When** is the concert? | On Saturday. |
+| **Why** | Reason | **Why** do you walk? | Because I like it. |
+| **What** | Thing / information | **What** is your name? | Sara. |
+| **Who** | Person | **Who** is that? | My brother. |
+
+- Standard order: **`Wh-` + auxiliary (`be / do / does`) + subject (+ base verb)**.
+- Read the reply first to see which piece of information the question asks for.
+
+[!TIP] Quick pairing: `Where` ↔ place · `When` ↔ date/time · `Why` ↔ `Because…`

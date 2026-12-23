@@ -21,6 +21,49 @@ const EN_A1_VOCAB = [
   { id: 'en-a1-person', word: 'person', pos: 'noun', it: 'persona', en: 'one human being', example: 'She is a very kind person.' },
   { id: 'en-a1-house', word: 'house', pos: 'noun', it: 'casa', en: 'a building where people live', example: 'Our house has a small garden.' },
   { id: 'en-a1-friend', word: 'friend', pos: 'noun', it: 'amico / amica', en: 'someone you like and trust', example: 'Marco is my best friend.' },
+  { id: 'en-a1-say', word: 'say', pos: 'verb', it: 'dire', en: 'to speak words', example: 'Please say your name slowly.' },
+  { id: 'en-a1-give', word: 'give', pos: 'verb', it: 'dare', en: 'to hand something to someone', example: 'Give me the blue bag, please.' },
+  { id: 'en-a1-find', word: 'find', pos: 'verb', it: 'trovare', en: 'to discover where something is', example: 'I cannot find my keys.' },
+  { id: 'en-a1-tell', word: 'tell', pos: 'verb', it: 'raccontare / dire a', en: 'to give information to someone', example: 'Tell us about your trip.' },
+  { id: 'en-a1-ask', word: 'ask', pos: 'verb', it: 'chiedere', en: 'to put a question to someone', example: 'Ask the teacher for help.' },
+  { id: 'en-a1-feel', word: 'feel', pos: 'verb', it: 'sentirsi', en: 'to experience an emotion or state', example: 'I feel tired today.' },
+  { id: 'en-a1-leave', word: 'leave', pos: 'verb', it: 'lasciare / partire', en: 'to go away from a place', example: 'We leave home at eight.' },
+  { id: 'en-a1-call', word: 'call', pos: 'verb', it: 'chiamare', en: 'to telephone or name someone', example: 'Call me after work.' },
+  { id: 'en-a1-people', word: 'people', pos: 'noun (pl)', it: 'persone / gente', en: 'more than one person', example: 'Many people like this park.' },
+  { id: 'en-a1-water', word: 'water', pos: 'noun', it: 'acqua', en: 'clear liquid we drink', example: 'Drink plenty of water.' },
+  { id: 'en-a1-food', word: 'food', pos: 'noun', it: 'cibo', en: 'things people eat', example: 'Italian food is very popular.' },
+  { id: 'en-a1-family', word: 'family', pos: 'noun', it: 'famiglia', en: 'parents, children, and relatives', example: 'My family lives in Milan.' },
+  { id: 'en-a1-school', word: 'school', pos: 'noun', it: 'scuola', en: 'a place where students learn', example: 'The school opens at eight thirty.' },
+  { id: 'en-a1-city', word: 'city', pos: 'noun', it: 'città', en: 'a large town', example: 'Berlin is a big city.' },
+  { id: 'en-a1-book', word: 'book', pos: 'noun', it: 'libro', en: 'pages bound together to read', example: 'This book is easy to read.' },
+  { id: 'en-a1-good', word: 'good', pos: 'adj', it: 'buono / bravo', en: 'of high quality or pleasant', example: 'That is a good idea.' },
+  { id: 'en-a1-new', word: 'new', pos: 'adj', it: 'nuovo', en: 'not old; recently made', example: 'She has a new bicycle.' },
+  { id: 'en-a1-big', word: 'big', pos: 'adj', it: 'grande', en: 'large in size', example: 'They live in a big flat.' },
+  { id: 'en-a1-small', word: 'small', pos: 'adj', it: 'piccolo', en: 'little in size', example: 'We have a small kitchen.' },
+  { id: 'en-a1-happy', word: 'happy', pos: 'adj', it: 'felice', en: 'feeling pleased or joyful', example: 'I am happy to see you.' },
+]
+
+const EN_A2_VOCAB = [
+  { id: 'en-a2-decide', word: 'decide', pos: 'verb', it: 'decidere', en: 'to choose after thinking', example: 'We need to decide soon.' },
+  { id: 'en-a2-explain', word: 'explain', pos: 'verb', it: 'spiegare', en: 'to make something clear', example: 'Can you explain this rule?' },
+  { id: 'en-a2-remember', word: 'remember', pos: 'verb', it: 'ricordare', en: 'to keep something in mind', example: 'Remember to lock the door.' },
+  { id: 'en-a2-forget', word: 'forget', pos: 'verb', it: 'dimenticare', en: 'to fail to remember', example: 'Do not forget your passport.' },
+  { id: 'en-a2-arrive', word: 'arrive', pos: 'verb', it: 'arrivare', en: 'to reach a place', example: 'The train arrives at noon.' },
+  { id: 'en-a2-return', word: 'return', pos: 'verb', it: 'tornare / restituire', en: 'to come or give back', example: 'Please return the book on Monday.' },
+  { id: 'en-a2-choose', word: 'choose', pos: 'verb', it: 'scegliere', en: 'to pick one option', example: 'Choose the seat by the window.' },
+  { id: 'en-a2-compare', word: 'compare', pos: 'verb', it: 'confrontare', en: 'to look at similarities and differences', example: 'Compare the two prices first.' },
+  { id: 'en-a2-journey', word: 'journey', pos: 'noun', it: 'viaggio / tragitto', en: 'the act of travelling from A to B', example: 'The journey took two hours.' },
+  { id: 'en-a2-advice', word: 'advice', pos: 'noun (u)', it: 'consiglio / consigli', en: 'helpful suggestions (uncountable)', example: 'Thank you for your advice.' },
+  { id: 'en-a2-weather', word: 'weather', pos: 'noun (u)', it: 'tempo atmosferico', en: 'sun, rain, wind, or temperature', example: 'The weather is cold today.' },
+  { id: 'en-a2-meeting', word: 'meeting', pos: 'noun', it: 'riunione / incontro', en: 'a planned group discussion', example: 'Our meeting starts at ten.' },
+  { id: 'en-a2-health', word: 'health', pos: 'noun (u)', it: 'salute', en: 'the state of your body and mind', example: 'Sleep is important for your health.' },
+  { id: 'en-a2-habit', word: 'habit', pos: 'noun', it: 'abitudine', en: 'something you do regularly', example: 'Reading daily is a great habit.' },
+  { id: 'en-a2-different', word: 'different', pos: 'adj', it: 'diverso', en: 'not the same', example: 'Our plans are very different.' },
+  { id: 'en-a2-important', word: 'important', pos: 'adj', it: 'importante', en: 'having great value or effect', example: 'This email is very important.' },
+  { id: 'en-a2-possible', word: 'possible', pos: 'adj', it: 'possibile', en: 'able to happen or be done', example: 'Is it possible to pay by card?' },
+  { id: 'en-a2-ready', word: 'ready', pos: 'adj', it: 'pronto', en: 'prepared to start or act', example: 'Are you ready to leave?' },
+  { id: 'en-a2-already', word: 'already', pos: 'adverb', it: 'già', en: 'before now or earlier than expected', example: 'I have already finished lunch.' },
+  { id: 'en-a2-however', word: 'however', pos: 'adverb', it: 'tuttavia / però', en: 'used to introduce a contrast', example: 'It rained; however, we walked home.' },
 ]
 
 const DE_A1_VOCAB = [
@@ -270,14 +313,30 @@ const DE_LISTENING = {
 
 export function getLevelModules(courseCode, level) {
   const lvl = String(level || 'A1').toUpperCase()
-  if (courseCode === 'de') {
+  const isDe = courseCode === 'de'
+  const sourcesUrl = `https://github.com/vesta-learning/poliglotta/blob/main/sources/${isDe ? 'de' : 'en'}/SOURCES.md`
+  if (isDe) {
     return {
       vocabulary: lvl === 'A1' ? DE_A1_VOCAB : [],
       listening: DE_LISTENING[lvl] || [],
+      attribution: {
+        vocabIt: 'Selezione ispirata a Goethe-Institut A1 Wortliste e FrequencyWords (OpenSubtitles, CC BY-SA 4.0). Definizioni ed esempi originali Poliglotta (CC BY 4.0).',
+        vocabEn: 'Selected with reference to Goethe-Institut A1 Wortliste and FrequencyWords (OpenSubtitles, CC BY-SA 4.0). Original Poliglotta glosses and examples (CC BY 4.0).',
+        listeningIt: 'Dialoghi TTS originali Poliglotta (CC BY 4.0). Le risorse esterne rimandano ai rispettivi editori gratuiti.',
+        listeningEn: 'Original Poliglotta TTS dialogues (CC BY 4.0). External resources link to their respective free publishers.',
+        sourcesUrl,
+      },
     }
   }
   return {
-    vocabulary: lvl === 'A1' ? EN_A1_VOCAB : [],
+    vocabulary: lvl === 'A1' ? EN_A1_VOCAB : lvl === 'A2' ? EN_A2_VOCAB : [],
     listening: EN_LISTENING[lvl] || [],
+    attribution: {
+      vocabIt: 'Selezione ispirata a NGSL 1.2 (Browne, Culligan & Phillips) e FrequencyWords (OpenSubtitles, CC BY-SA 4.0). Definizioni ed esempi originali Poliglotta (CC BY 4.0).',
+      vocabEn: 'Selected with reference to NGSL 1.2 (Browne, Culligan & Phillips) and FrequencyWords (OpenSubtitles, CC BY-SA 4.0). Original Poliglotta glosses and examples (CC BY 4.0).',
+      listeningIt: 'Dialoghi TTS originali Poliglotta (CC BY 4.0). Le risorse esterne rimandano ai rispettivi editori gratuiti.',
+      listeningEn: 'Original Poliglotta TTS dialogues (CC BY 4.0). External resources link to their respective free publishers.',
+      sourcesUrl,
+    },
   }
 }

@@ -22,3 +22,9 @@ Cambia una dimensione alla volta. This chair → these chairs cambia il numero. 
 |---|---|---|
 | **Vicino** (`here`) | **this** | **these** |
 | **Lontano** (`over there`) | **that** | **those** |
+
+- **this / these** indicano oggetti o persone vicini a chi parla.
+- **that / those** indicano oggetti o persone lontani nel luogo o nel tempo.
+- Al telefono in inglese si usa `This is...` per presentarsi.
+
+[!TIP] Fai attenzione alla pronuncia: `this` ha una *i* breve (/ðɪs/), mentre `these` ha una *i* lunga e sonora (/ðiːz/).
