@@ -879,8 +879,11 @@
     var votesBox = el(statsRow, 'div', '', 'account-rep-stat')
     var votesVal = el(votesBox, 'strong', String(initialRep.votesAligned))
     el(votesBox, 'small', t('Voti allineati', 'Aligned votes'))
+    var eloBox = el(statsRow, 'div', '', 'account-rep-stat')
+    var eloVal = el(eloBox, 'strong', '1000')
+    el(eloBox, 'small', 'Elo')
 
-    function applyReputation(rep) {
+    function applyReputation(rep, eloRating) {
       avatar.className = 'avatar-ring is-lg ' + rep.ring
       badgePill.textContent = 'Lv. ' + rep.level + ' · ' + rep.badge
       xpValueText.textContent = rep.xp + ' / ' + rep.nextLevelXp + ' XP'
@@ -892,6 +895,9 @@
       xpTrack.setAttribute('aria-valuenow', String(Math.min(rep.xp, rep.nextLevelXp)))
       multVal.textContent = rep.multiplier.toFixed(2) + '×'
       votesVal.textContent = String(rep.votesAligned)
+      if (typeof eloRating === 'number' && Number.isFinite(eloRating)) {
+        eloVal.textContent = String(Math.round(eloRating))
+      }
     }
     applyReputation(initialRep)
 
@@ -904,7 +910,8 @@
         var rep = normalizeReputation(out.data)
         cachedRep = rep
         cachedRepKey = handle
-        applyReputation(rep)
+        var eloRating = out.data.elo && typeof out.data.elo.rating === 'number' ? out.data.elo.rating : 1000
+        applyReputation(rep, eloRating)
         updateTrigger()
       })
       .catch(function () {})
@@ -1004,6 +1011,104 @@
         pushBtn.disabled = false
         pullBtn.disabled = false
       }
+    }
+
+    // Personal LLM / Codex Connector (available to ALL registered users, including student)
+    var codexSec = el(shell, 'details', '', 'account-section')
+    el(codexSec, 'summary', t('Connetti il tuo LLM (Codex / AI)', 'Connect your LLM (Codex / AI)'))
+    el(
+      codexSec,
+      'small',
+      t(
+        'Genera un token personale (pg_pat_...) per collegare Codex, Claude o ChatGPT: traduce e invia contributi CC BY 4.0 attribuiti al tuo account, sempre soggetti ad approvazione.',
+        'Generate a personal token (pg_pat_...) to connect Codex, Claude, or ChatGPT: translates and submits CC BY 4.0 contributions credited to your account, pending community and teacher approval.'
+      )
+    )
+    var codexName = el(codexSec, 'input')
+    codexName.type = 'text'
+    codexName.placeholder = t('es. codex-laptop', 'e.g. codex-laptop')
+    codexName.maxLength = 60
+    codexName.style.marginTop = '0.5rem'
+    var codexActions = el(codexSec, 'div', '', 'account-actions')
+    var codexCreateBtn = el(codexActions, 'button', t('Genera token personale', 'Create personal token'), 'primary')
+    codexCreateBtn.type = 'button'
+    var codexPromptBtn = el(codexActions, 'button', t('Copia prompt Codex', 'Copy Codex prompt'), '')
+    codexPromptBtn.type = 'button'
+    var codexOut = el(codexSec, 'div', '', 'account-status')
+    codexOut.setAttribute('role', 'status')
+    var codexList = el(codexSec, 'div', '', 'account-note')
+
+    async function refreshPersonalTokens() {
+      codexList.replaceChildren()
+      try {
+        var r = await apiFetch('/api/me/contrib-tokens', { method: 'GET' })
+        if (!r.res.ok || !r.data || !Array.isArray(r.data.tokens)) return
+        var active = r.data.tokens.filter(function (tk) { return !tk.revoked_at })
+        if (!active.length) return
+        el(codexList, 'small', t('Token attivi:', 'Active tokens:'))
+        active.forEach(function (tk) {
+          var row = el(codexList, 'div', tk.name + ' ')
+          row.style.marginTop = '0.25rem'
+          var rev = el(row, 'button', t('Revoca', 'Revoke'), 'account-mini-btn')
+          rev.type = 'button'
+          rev.onclick = async function () {
+            rev.disabled = true
+            try {
+              await apiFetch('/api/me/contrib-tokens/' + encodeURIComponent(tk.id) + '/revoke', { method: 'POST' })
+              await refreshPersonalTokens()
+            } finally {
+              rev.disabled = false
+            }
+          }
+        })
+      } catch (e) {}
+    }
+
+    codexSec.ontoggle = function () { if (codexSec.open) refreshPersonalTokens() }
+    codexCreateBtn.onclick = async function () {
+      codexCreateBtn.disabled = true
+      try {
+        var r = await apiFetch('/api/me/contrib-token', {
+          method: 'POST',
+          body: { name: codexName.value.trim() || undefined },
+        })
+        if (!r.res.ok || !r.data || !r.data.token) {
+          setStatus(codexOut, (r.data && r.data.error) || unreachableMessage(), 'error')
+          return
+        }
+        codexOut.replaceChildren()
+        var codeEl = el(codexOut, 'code', r.data.token)
+        codeEl.style.display = 'block'
+        codeEl.style.wordBreak = 'break-all'
+        codeEl.style.margin = '0.4rem 0'
+        var copyTok = el(codexOut, 'button', t('Copia token', 'Copy token'), 'account-mini-btn')
+        copyTok.type = 'button'
+        copyTok.onclick = function () {
+          navigator.clipboard?.writeText(r.data.token)
+          copyTok.textContent = t('Copiato!', 'Copied!')
+        }
+        setStatus(el(codexOut, 'small', ''), t('Mostrato una sola volta. Usalo come POLIGLOTTA_TOKEN (Bearer).', 'Shown once. Use it as POLIGLOTTA_TOKEN (Bearer).'), 'ok')
+        codexName.value = ''
+        await refreshPersonalTokens()
+      } catch (e) {
+        setStatus(codexOut, unreachableMessage(), 'error')
+      } finally {
+        codexCreateBtn.disabled = false
+      }
+    }
+    codexPromptBtn.onclick = function () {
+      var apiBase = getApiBase()
+      var promptText =
+        'Read ' + apiBase + '/api/contrib/guide. ' +
+        'Authenticate with POLIGLOTTA_TOKEN (Bearer pg_pat_...) from my environment. ' +
+        'Fetch open tasks from GET ' + apiBase + '/api/contrib/tasks?locale=es, ' +
+        'produce original accurate CC-BY-4.0 translations preserving placeholders (___), ' +
+        'and submit batches to POST ' + apiBase + '/api/contrib/submit with provenance {original_work:true, ai_assisted:true, tool_name:"codex", attribution_note:"..."}.'
+      navigator.clipboard?.writeText(promptText).then(function () {
+        setStatus(codexOut, t('Prompt copiato negli appunti.', 'Prompt copied to clipboard.'), 'ok')
+      }).catch(function () {
+        setStatus(codexOut, promptText, '')
+      })
     }
 
     // Opt-in public profile section

@@ -982,5 +982,29 @@
     "notes": "Add dedicated prompts independent of practice. Update scoring and backup checks.",
     "status": "todo",
     "priority": "medium"
+  },
+  {
+    "id": "open-ai-contrib-pipeline",
+    "area": "api",
+    "title": "Open CC BY 4.0 AI/LLM contribution pipeline, personal pg_pat_* tokens, and Elo chained trust",
+    "notes": "Implemented in @poliglotta/core (reputation.ts, cc-verify.ts), apps/admin/src/routes/contributions.ts, account.js Codex connector, and translation-agent.mjs.",
+    "status": "done",
+    "priority": "high"
+  },
+  {
+    "id": "portal-contrib-review-tab",
+    "area": "admin",
+    "title": "Add visual review queue tab in Review Console for community_contributions",
+    "notes": "Surface /api/contrib/submissions with CC BY 4.0 provenance badge, AI flag, crowd score, Elo, and Approve/Reject buttons calling /api/contrib/submissions/:id/decision.",
+    "status": "todo",
+    "priority": "high"
+  },
+  {
+    "id": "mobile-dock-overlap",
+    "area": "ui",
+    "title": "Prevent bottom-left floating theme/language controls from overlapping card text on 390px screens",
+    "notes": "Move or auto-compact the floating dock on narrow viewports so mobile hub and search cards remain fully unobstructed.",
+    "status": "todo",
+    "priority": "medium"
   }
 ]

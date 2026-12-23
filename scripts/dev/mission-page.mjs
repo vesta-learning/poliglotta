@@ -174,6 +174,7 @@ export async function exportMissionPage(root = '.') {
         <p>Ogni fonte linguistica o lista di frequenza esterna è documentata e verificata per compatibilità Creative Commons in <code>sources/common/ATTRIBUTIONS.md</code>. Nessun testo o banca d’esame protetta da copyright viene copiato.</p>
         <div class="ms-actions">
           <a class="ms-btn" href="https://github.com/vesta-learning/poliglotta/blob/main/sources/common/ATTRIBUTIONS.md" target="_blank" rel="noopener noreferrer">Attribuzioni &amp; fonti ↗</a>
+          <a class="ms-btn" href="https://github.com/vesta-learning/poliglotta/blob/main/apps/site/public/llms.txt" target="_blank" rel="noopener noreferrer">API LLM &amp; llms.txt ↗</a>
           <a class="ms-btn" href="../downloads/index.html">Download &amp; Dataset →</a>
           <a class="ms-btn" href="../roadmap/index.html">Roadmap Kanban →</a>
         </div>

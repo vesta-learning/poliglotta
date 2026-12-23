@@ -17,6 +17,17 @@
 - Code & site: https://github.com/vesta-learning/poliglotta
 - Open curriculum & JSON content: https://github.com/vesta-learning/poliglotta/tree/main/content
 
+## Open Community & Personal LLM Contributor API (CC BY 4.0)
+Any registered user (including `student`) can connect Codex/Claude/ChatGPT using either `POST /api/auth/login` or a personal scoped token (`pg_pat_...`, created in the account dialog or `POST /api/me/contrib-token`). All submissions pass automated **CC-BY-4.0** provenance and safety verification and remain attributed to the user account:
+- `GET /api/contrib/guide` — public machine-readable onboarding guide, schema, and CC BY 4.0 compatibility rules
+- `GET /api/contrib/tasks?locale=&course=&level=&kind=` — list open translation/authoring jobs
+- `POST /api/contrib/submit` — submit one item or `{ items: [...] }` (max 25 per batch) with `license: "CC-BY-4.0"` and `provenance`
+- `GET /api/contrib/submissions` — list community submissions with Bayesian crowd reliability scores
+- `POST /api/contrib/submissions/:id/vote` — cast weighted peer vote (`approve` | `reject`, no self-voting)
+- `POST /api/contrib/submissions/:id/decision` — teacher/moderator/admin ground-truth verdict updating XP, credibility, **Elo**, and 2-hop peer trust chains
+
+CLI helper: `POLIGLOTTA_TOKEN=pg_pat_... node scripts/dev/translation-agent.mjs tasks --locale es`
+
 ## Scoped LLM Reviewer API (Online & Local Admin)
 Works identically on the **online Worker (`admin.poliglotta.org`)** and the **local Admin Server (`127.0.0.1:8791`)** when authorized with a scoped Bearer token (`pg_agent_...`, created online via `POST /api/admin/agent-tokens` or locally via `npm run admin:agent-token create`). Advisory reviewer agents can inspect student reports and submit non-binding review notes:
 - `GET /api/agent/manifest` — machine-readable tool specification & restrictions

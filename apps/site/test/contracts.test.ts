@@ -349,4 +349,24 @@ describe('architectural contracts and invariants', () => {
     expect(portal).toContain('/verdicts/reset')
     expect(portal).not.toMatch(/<details[^>]*review-secondary/)
   })
+
+  it('keeps shared static page shell, core Elo/CC engines, contrib API, and Codex onboarding wired', () => {
+    for (const gen of [
+      'scripts/dev/mission-page.mjs',
+      'scripts/dev/anki-guide.mjs',
+      'scripts/dev/render-roadmap.mjs',
+    ]) {
+      expect(read(gen), gen).toContain("from '../ui/page-shell.mjs'")
+    }
+    expect(read('scripts/dev/export-datasets.mjs')).toContain('THEME_TOGGLE_SCRIPT')
+    expect(read('packages/core/src/index.ts')).toContain("./reputation.ts")
+    expect(read('packages/core/src/index.ts')).toContain("./cc-verify.ts")
+    expect(read('apps/admin/src/index.ts')).toContain("'/api/contrib/guide'")
+    expect(read('apps/admin/src/index.ts')).toContain("'/api/me/contrib-token'")
+    expect(read('apps/admin/src/index.ts')).toContain("'/api/reputation/ledger'")
+    expect(read('scripts/ui/account.js')).toContain('/api/me/contrib-token')
+    expect(read('scripts/ui/account.js')).toContain('Copia prompt Codex')
+    expect(read('apps/site/public/llms.txt')).toContain('/api/contrib/guide')
+    expect(read('apps/site/public/llms.txt')).toContain('CC-BY-4.0')
+  })
 })
