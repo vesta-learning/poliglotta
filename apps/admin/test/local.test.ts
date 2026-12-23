@@ -40,7 +40,8 @@ it('isolates private pages, consumes the login once and persists simulated repor
         expect((await fetch(origin + '/reports', { ...post, headers: { cookie } })).status).toBe(403)
         if (pass === 1) expect((await fetch(origin + '/reports', post)).status).toBe(200)
         expect((await (await fetch(origin + '/reports', { headers })).json()).reports).toHaveLength(1)
-        await fetch(origin + '/logout', { method: 'POST', headers })
+        const logoutRes = await fetch(origin + '/logout', { method: 'POST', headers, redirect: 'manual' })
+        expect(logoutRes.status).toBe(303)
         expect((await fetch(origin + '/reports', { headers })).status).toBe(401)
       } finally {
         server.close()

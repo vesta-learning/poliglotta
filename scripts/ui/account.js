@@ -401,6 +401,91 @@
     var status = el(shell, 'p', '', 'account-status')
     status.setAttribute('role', 'status')
 
+    var generateStrongPassword = function () {
+      var upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
+      var lower = 'abcdefghijkmnopqrstuvwxyz'
+      var digits = '23456789'
+      var symbols = '!@#$%^&*-_=+'
+      var all = upper + lower + digits + symbols
+      var buf = new Uint32Array(16)
+      crypto.getRandomValues(buf)
+      var chars = [
+        upper[buf[0] % upper.length],
+        lower[buf[1] % lower.length],
+        digits[buf[2] % digits.length],
+        symbols[buf[3] % symbols.length],
+      ]
+      for (var i = 4; i < 16; i++) chars.push(all[buf[i] % all.length])
+      for (var j = chars.length - 1; j > 0; j--) {
+        var swap = buf[j] % (j + 1)
+        var tmp = chars[j]
+        chars[j] = chars[swap]
+        chars[swap] = tmp
+      }
+      return chars.join('')
+    }
+    var eyeSvg = function (shown) {
+      var ns = 'http://www.w3.org/2000/svg'
+      var svg = document.createElementNS(ns, 'svg')
+      svg.setAttribute('viewBox', '0 0 24 24')
+      svg.setAttribute('fill', 'none')
+      svg.setAttribute('stroke', 'currentColor')
+      svg.setAttribute('stroke-width', '2')
+      svg.setAttribute('stroke-linecap', 'round')
+      svg.setAttribute('stroke-linejoin', 'round')
+      svg.setAttribute('aria-hidden', 'true')
+      var p1 = document.createElementNS(ns, 'path')
+      p1.setAttribute('d', 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z')
+      svg.appendChild(p1)
+      var c = document.createElementNS(ns, 'circle')
+      c.setAttribute('cx', '12')
+      c.setAttribute('cy', '12')
+      c.setAttribute('r', '3')
+      svg.appendChild(c)
+      if (shown) {
+        var slash = document.createElementNS(ns, 'path')
+        slash.setAttribute('d', 'M3 3l18 18')
+        svg.appendChild(slash)
+      }
+      return svg
+    }
+    var makePasswordField = function (parent, opts) {
+      var lbl = el(parent, 'label', opts.labelText)
+      var wrap = el(lbl, 'div', '', 'account-pw-wrap')
+      var inp = el(wrap, 'input')
+      inp.type = 'password'
+      inp.name = opts.name
+      inp.required = true
+      inp.autocomplete = opts.autocomplete
+      if (opts.minLength) inp.minLength = opts.minLength
+      if (opts.maxLength) inp.maxLength = opts.maxLength
+      var eye = el(wrap, 'button', '', 'account-pw-eye')
+      eye.type = 'button'
+      var setShown = function (shown) {
+        inp.type = shown ? 'text' : 'password'
+        eye.setAttribute('aria-pressed', String(shown))
+        var txt = shown ? t('Nascondi password', 'Hide password') : t('Mostra password', 'Show password')
+        eye.setAttribute('aria-label', txt)
+        eye.title = txt
+        eye.replaceChildren(eyeSvg(shown))
+      }
+      setShown(false)
+      eye.onclick = function () { setShown(inp.type === 'password') }
+      if (opts.withSuggest) {
+        var sug = el(wrap, 'button', t('Suggerisci', 'Suggest'), 'account-pw-suggest')
+        sug.type = 'button'
+        sug.title = t('Genera una password sicura', 'Generate a strong password')
+        sug.onclick = function () {
+          var pw = generateStrongPassword()
+          inp.value = pw
+          setShown(true)
+          inp.dispatchEvent(new Event('input'))
+          if (typeof opts.onSuggest === 'function') opts.onSuggest(pw)
+        }
+      }
+      return inp
+    }
+
     if (activeTab === 'login') {
       var idLabel = el(form, 'label', t('Nome utente', 'Username'))
       var idInput = el(idLabel, 'input')
@@ -410,12 +495,11 @@
       idInput.autocomplete = 'username'
       idInput.placeholder = t('es. giulia_en', 'e.g. giulia_en')
 
-      var pwLabel = el(form, 'label', 'Password')
-      var pwInput = el(pwLabel, 'input')
-      pwInput.type = 'password'
-      pwInput.name = 'password'
-      pwInput.required = true
-      pwInput.autocomplete = 'current-password'
+      var pwInput = makePasswordField(form, {
+        labelText: 'Password',
+        name: 'password',
+        autocomplete: 'current-password',
+      })
 
       var forgotBtn = el(form, 'button', t('Password dimenticata?', 'Forgot your password?'), 'account-link')
       forgotBtn.type = 'button'
@@ -484,12 +568,14 @@
       recCodeInput.placeholder = 'PG-XXXX-XXXX-XXXX-XXXX'
       recCodeInput.autocomplete = 'off'
 
-      var recPwLabel = el(form, 'label', t('Nuova password', 'New password'))
-      var recPwInput = el(recPwLabel, 'input')
-      recPwInput.type = 'password'
-      recPwInput.required = true
-      recPwInput.minLength = 8
-      recPwInput.autocomplete = 'new-password'
+      var recPwInput = makePasswordField(form, {
+        labelText: t('Nuova password', 'New password'),
+        name: 'new_password',
+        autocomplete: 'new-password',
+        minLength: 8,
+        maxLength: 64,
+        withSuggest: true,
+      })
 
       var submitRec = el(form, 'button', t('Ripristina accesso', 'Recover account'), 'primary account-submit')
       submitRec.type = 'submit'
@@ -534,28 +620,50 @@
       userInput.autocomplete = 'username'
       userInput.placeholder = t('es. giulia_en', 'e.g. giulia_en')
 
-      var regPwLabel = el(form, 'label', 'Password')
-      var regPwInput = el(regPwLabel, 'input')
-      regPwInput.type = 'password'
-      regPwInput.name = 'password'
-      regPwInput.required = true
-      regPwInput.minLength = 8
-      regPwInput.autocomplete = 'new-password'
+      var regPw2Input = null
+      var regPwInput = makePasswordField(form, {
+        labelText: 'Password',
+        name: 'password',
+        autocomplete: 'new-password',
+        minLength: 8,
+        maxLength: 64,
+        withSuggest: true,
+        onSuggest: function (pw) {
+          if (regPw2Input) {
+            regPw2Input.value = pw
+            regPw2Input.dispatchEvent(new Event('input'))
+          }
+        },
+      })
 
-      var regPw2Label = el(form, 'label', t('Conferma password', 'Confirm password'))
-      var regPw2Input = el(regPw2Label, 'input')
-      regPw2Input.type = 'password'
-      regPw2Input.name = 'confirm_password'
-      regPw2Input.required = true
-      regPw2Input.minLength = 8
-      regPw2Input.autocomplete = 'new-password'
+      var rulesBar = el(form, 'div', '', 'account-pw-rules')
+      var ruleLen = el(rulesBar, 'span', '○ ' + t('8–64 caratteri', '8–64 characters'), 'account-pw-rule')
+      var ruleNum = el(rulesBar, 'span', '○ ' + t('Almeno 1 numero', 'At least 1 number'), 'account-pw-rule')
+      var updateRules = function () {
+        var val = regPwInput.value
+        var okLen = val.length >= 8 && val.length <= 64
+        var okNum = /\d/.test(val)
+        ruleLen.classList.toggle('is-met', okLen)
+        ruleLen.textContent = (okLen ? '✓ ' : '○ ') + t('8–64 caratteri', '8–64 characters')
+        ruleNum.classList.toggle('is-met', okNum)
+        ruleNum.textContent = (okNum ? '✓ ' : '○ ') + t('Almeno 1 numero', 'At least 1 number')
+      }
+      regPwInput.addEventListener('input', updateRules)
+
+      regPw2Input = makePasswordField(form, {
+        labelText: t('Conferma password', 'Confirm password'),
+        name: 'confirm_password',
+        autocomplete: 'new-password',
+        minLength: 8,
+        maxLength: 64,
+      })
 
       el(
         form,
         'small',
         t(
-          'Nessuna email richiesta. Salva il codice di recupero che apparirà dopo la registrazione: è l’unico modo per ripristinare l’accesso.',
-          'No email collected. Save the recovery code shown after signup — it is the only way to recover your account.'
+          'Nessuna email richiesta. Salva il codice di recupero mostrato subito dopo.',
+          'No email collected. Save the recovery code shown right after signup.'
         ),
         'account-hint'
       )
@@ -569,6 +677,10 @@
         var password = regPwInput.value
         var confirmPassword = regPw2Input.value
         if (!username || !password) return
+        if (password.length < 8 || password.length > 64 || !/\d/.test(password)) {
+          setStatus(status, t('Usa 8–64 caratteri con almeno 1 numero.', 'Use 8–64 characters including at least 1 number.'), 'error')
+          return
+        }
         if (password !== confirmPassword) {
           setStatus(status, t('Le password non coincidono.', 'Passwords do not match.'), 'error')
           return
