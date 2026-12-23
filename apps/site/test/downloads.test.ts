@@ -42,7 +42,7 @@ describe('downloadable dataset packages', () => {
     )
     expect(totalLessons).toBe(180)
     expect(bundle.stats.lessons_count).toBe(180)
-    expect(bundle.stats.records_count).toBe(6952)
+    expect(bundle.stats.records_count).toBe(6976)
     expect(bundle.curriculum).toHaveLength(180)
     expect(Object.keys(bundle.locales).length).toBeGreaterThanOrEqual(2)
   })
@@ -63,7 +63,7 @@ describe('downloadable dataset packages', () => {
       expect(levelRow.n).toBe(6)
 
       const questionRow = db.prepare('SELECT COUNT(*) AS n FROM questions').get() as { n: number }
-      expect(questionRow.n).toBe(5578)
+      expect(questionRow.n).toBe(5602)
     } finally {
       db.close()
     }
@@ -99,4 +99,58 @@ describe('downloadable dataset packages', () => {
     expect(readFileSync('dist/en/index.html', 'utf8')).toContain('href="../downloads/index.html"')
     expect(readFileSync('dist/en/a1/index.html', 'utf8')).toContain('../../downloads/index.html?level=')
   })
+})
+
+it('renders each tracker task exactly once in its Kanban column and uses the tracker date', () => {
+  const db = new DatabaseSync('docs/tracker.sqlite', { readOnly: true })
+  try {
+    const html = readFileSync('dist/roadmap/index.html', 'utf8')
+    const tasks = db.prepare("SELECT id, status FROM roadmap_tasks WHERE status != 'done'").all()
+    const feed = JSON.parse(readFileSync('dist/roadmap/tasks.json','utf8'))
+    expect(feed.map((t:{id:string})=>t.id).sort()).toEqual(tasks.map(t=>t.id).sort())
+    const date = db.prepare("SELECT value FROM meta WHERE key='updated_at'").get()
+    expect(html).toContain(String(date?.value).slice(0, 10))
+    const columns = new Map([...html.matchAll(/<section class="rm-col" data-status="([^"]+)">([\s\S]*?)<\/section>/g)]
+      .map(match => [match[1], match[2]]))
+    expect(html.match(/<article class="rm-card"/g)).toHaveLength(tasks.length)
+    for (const task of tasks) {
+      expect(columns.get(String(task.status))).toContain('id="' + task.id + '"')
+    }
+  } finally {
+    db.close()
+  }
+})
+
+it('keeps the contributor CLI, editable queue and tracker in sync', () => {
+  const source = JSON.parse(readFileSync('docs/kanban.json','utf8'))
+  const ready = JSON.parse(execFileSync('node',['scripts/dev/kanban.mjs'],{encoding:'utf8'}))
+  expect(ready.every((task:{status:string})=>task.status==='todo')).toBe(true)
+  const next = execFileSync('node',['scripts/dev/kanban.mjs','next'],{encoding:'utf8'})
+  expect(JSON.parse(next)).toEqual(ready.slice(0,1))
+  const db = new DatabaseSync('docs/tracker.sqlite',{readOnly:true})
+  try {
+    expect(db.prepare('SELECT * FROM roadmap_tasks ORDER BY id').all())
+      .toEqual(source.sort((a:{id:string},b:{id:string})=>a.id < b.id ? -1 : 1))
+  } finally {db.close()}
+})
+
+it('ships unique bilingual vocabulary and links pronunciation assets when built', () => {
+  const seen = new Set<string>()
+  for (const level of LEVELS) {
+    const html = readFileSync('dist/en/'+level+'/index.html','utf8')
+    const data = JSON.parse(html.split('id="data">')[1]!.split('</script>')[0]!)
+    const items = data.levelModules.vocabulary
+    expect(items.length).toBeGreaterThanOrEqual(level==='a1'?80:level==='a2'?50:15)
+    for (const item of items) {
+      expect(item.id).toMatch(new RegExp('^en-'+level+'-'))
+      expect(seen.has(item.id)).toBe(false)
+      seen.add(item.id)
+      for (const key of ['word','it','en','example']) expect(item[key].trim()).toBeTruthy()
+      if (Object.keys(data.clips).length) {
+        for (const text of [item.word,item.example]) {
+          expect(statSync('dist/en/'+level+'/'+data.clips[text]).size).toBeGreaterThan(44)
+        }
+      }
+    }
+  }
 })

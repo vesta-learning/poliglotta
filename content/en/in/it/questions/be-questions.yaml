@@ -106,3 +106,23 @@ questions:
   - id: be-questions-0028
     explanation: Are they safe? Inverti «They are» in «Are they» all’inizio della domanda.
     status: draft
+  - id: be-questions-0029
+    explanation: "Parents è plurale. Are precede il soggetto."
+    status: draft
+    distractors:
+      "0": "Parents è plurale. Are precede il soggetto."
+  - id: be-questions-0030
+    explanation: "This seat è singolare. Porta is davanti al soggetto."
+    status: draft
+    distractors:
+      "1": "This seat è singolare. Porta is davanti al soggetto."
+  - id: be-questions-0031
+    explanation: "Inverti I am per ottenere Am I."
+    status: draft
+    distractors:
+      "1": "Inverti I am per ottenere Am I."
+  - id: be-questions-0032
+    explanation: "Con you si usa are anche quando parli a due persone."
+    status: draft
+    distractors:
+      "0": "Con you si usa are anche quando parli a due persone."

@@ -2,6 +2,10 @@
 
 This guide covers running Poliglotta locally, contributing lessons or translations, using all automation scripts, working with the API, and deploying updates.
 
+## Pronunciation
+
+Install espeak-ng and optionally lame before running `npm run studio` to generate local MP3 clips for lesson examples and vocabulary. Without lame the build emits WAV files. Without espeak-ng only Web Speech is available. The static host must serve dist/audio alongside the course pages. No learner installation or API key is needed for bundled audio. Exercise prompts without clips still depend on browser voices.
+
 ## Prerequisites
 
 - **Node.js 22+** (required for built-in `node:sqlite` in `tracker.mjs`)

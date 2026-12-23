@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-import { describe, expect, it } from 'vitest'
-import { isSafeMediaUrl, renderInline, renderRichBlocks } from '../../../scripts/studio/rich-content.js'
+import { describe, expect, it, vi } from 'vitest'
+import { createAudioButton, setPronunciations, isSafeMediaUrl, renderInline, renderRichBlocks } from '../../../scripts/studio/rich-content.js'
 
 describe('rich-content renderer', () => {
   it('renders inline bold, italic, and code safely without interpreting HTML tags', () => {
@@ -23,7 +23,7 @@ describe('rich-content renderer', () => {
     expect(isSafeMediaUrl('http://insecure.example.com/a.png')).toBe(false)
   })
 
-  it('renders tables, lists, callouts, safe figures, and collapsible example cards', () => {
+  it('renders tables, lists, callouts, safe figures, and annotated example cards', () => {
     const root = document.createElement('div')
     const md = [
       'Intro with **key** rule.',
@@ -57,4 +57,28 @@ describe('rich-content renderer', () => {
     expect(imgs[0]?.getAttribute('src')).toBe('https://poliglotta.org/assets/diagram.png')
     expect(root.textContent).toContain('Blocked image')
   })
+})
+
+it('plays a local clip without voices and allows retry after failure', async () => {
+  const play = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(undefined)
+  vi.stubGlobal('Audio', class {
+    play = play
+    constructor(public src: string) { expect(src).toBe('voice.mp3') }
+  })
+  try {
+    setPronunciations({hello:'voice.mp3'})
+    const button = createAudioButton('hello','en')!
+    const parent = document.createElement('div')
+    parent.append(button)
+    button.click()
+    await Promise.resolve()
+    expect(parent.querySelector('[role=status]')?.textContent).toContain('Riprova')
+    expect(button.disabled).toBe(false)
+    button.click()
+    expect(play).toHaveBeenCalledTimes(2)
+    expect(parent.querySelector('[role=status]')).toBeNull()
+  } finally {
+    setPronunciations({})
+    vi.unstubAllGlobals()
+  }
 })

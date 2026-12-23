@@ -1,5 +1,5 @@
 item: be-positive
-next_id: 29
+next_id: 33
 questions:
 - id: be-positive-0001
   difficulty: 1
@@ -263,3 +263,35 @@ questions:
   prompt: The soup + be → The soup ___ hot.
   accept:
   - is
+- id: be-positive-0029
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: "The tea in these cups ___ cold."
+  options: ["are", "is"]
+  answer: 1
+- id: be-positive-0030
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: "My cousin and I ___ on the same team."
+  options: ["are", "am"]
+  answer: 0
+- id: be-positive-0031
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: "I ___ the last person in line."
+  options: ["am", "is"]
+  answer: 0
+- id: be-positive-0032
+  difficulty: 2
+  tests: be-positive
+  status: draft
+  type: mcq
+  prompt: "Your gloves ___ on the sofa."
+  options: ["is", "are"]
+  answer: 1

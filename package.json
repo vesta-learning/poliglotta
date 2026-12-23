@@ -7,6 +7,7 @@
     "apps/*"
   ],
   "scripts": {
+    "kanban": "node scripts/dev/kanban.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -p packages/core && tsc -p packages/content && tsc -p packages/schema && tsc -p packages/validate && tsc -p scripts && tsc -p apps/admin && npm run --silent check --workspace @poliglotta/site",

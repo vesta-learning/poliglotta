@@ -100,3 +100,23 @@ questions:
   - id: regular-plurals-0028
     explanation: "three matches. «Match» finisce in -ch: al plurale aggiunge -es → «matches»."
     status: draft
+  - id: regular-plurals-0029
+    explanation: "One indica un solo orologio. Usa clock senza la s."
+    status: draft
+    distractors:
+      "0": "One indica un solo orologio. Usa clock senza la s."
+  - id: regular-plurals-0030
+    explanation: "Dopo la x di box il plurale si forma con es."
+    status: draft
+    distractors:
+      "1": "Dopo la x di box il plurale si forma con es."
+  - id: regular-plurals-0031
+    explanation: "One indica un solo autobus. Bus è già singolare, buses è plurale."
+    status: draft
+    distractors:
+      "1": "One indica un solo autobus. Bus è già singolare, buses è plurale."
+  - id: regular-plurals-0032
+    explanation: "Dopo una consonante la y finale diventa ies al plurale."
+    status: draft
+    distractors:
+      "0": "Dopo una consonante la y finale diventa ies al plurale."

@@ -109,7 +109,7 @@ it('builds a private review index covering every lesson and draft question',()=>
     for(const q of pool)groups.set(q.family,(groups.get(q.family)||0)+1)
     expect(new Set(practice(pool,{}).map(q=>q.family)).size).toBe(10)
   }
-  expect(groups.size).toBe(500)
+  expect(groups.size).toBe(524)
   expect([...groups.values()].filter(n=>n>1)).toHaveLength(92)
   const examples=new Set<string>()
   for(const {slug} of a1.path){
@@ -127,7 +127,7 @@ it('builds a private review index covering every lesson and draft question',()=>
     }
   }
   expect(Object.keys(pilot)).toHaveLength(146)
-  expect(records).toHaveLength(6952)
+  expect(records).toHaveLength(6976)
   for(const card of records){
     expect(card.it?.trim(),card.id).toBeTruthy()
     expect(card.en?.trim(),card.id).toBeTruthy()

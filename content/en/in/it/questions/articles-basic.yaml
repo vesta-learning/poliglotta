@@ -112,3 +112,23 @@ questions:
     explanation: "a university student. Attenzione al suono, non alla lettera: «university» si pronuncia
       /ˌjuːn.../ con suono /j/ iniziale (consonante), quindi serve «a»."
     status: draft
+  - id: articles-basic-0029
+    explanation: "Office inizia con un suono vocalico. Scegli an."
+    status: draft
+    distractors:
+      "0": "Office inizia con un suono vocalico. Scegli an."
+  - id: articles-basic-0030
+    explanation: "Uniform comincia con il suono iniziale di you. Usa a."
+    status: draft
+    distractors:
+      "1": "Uniform comincia con il suono iniziale di you. Usa a."
+  - id: articles-basic-0031
+    explanation: "In hour la h è muta. Il primo suono è vocalico."
+    status: draft
+    distractors:
+      "1": "In hour la h è muta. Il primo suono è vocalico."
+  - id: articles-basic-0032
+    explanation: "Ascolta la parola dopo l’articolo. Blue comincia per consonante."
+    status: draft
+    distractors:
+      "0": "Ascolta la parola dopo l’articolo. Blue comincia per consonante."

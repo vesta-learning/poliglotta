@@ -48,3 +48,9 @@ When enriching English A1 Markdown files for `scripts/studio/rich-content.js`:
 
 - A1–C2 content includes AI-assisted drafts undergoing ongoing human teacher review (see live review counts in [`docs/SCORECARD.md`](../../docs/SCORECARD.md)).
 - Only items marked `status: reviewed` publish into the static Astro theory pages (`apps/site`).
+
+## Local pronunciation builds
+
+[eSpeak NG](https://github.com/espeak-ng/espeak-ng) (GPL-3.0-or-later) synthesizes original lesson examples and vocabulary during the build. [LAME](https://lame.sourceforge.io/) (LGPL) optionally encodes the output. Only generated audio is served. No executable or voice database is bundled.
+
+The additional English A1–C2 vocabulary cards, glosses, examples and A1 practice items are original Poliglotta material (CC BY 4.0). Levels are editorial estimates pending review.

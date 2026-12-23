@@ -106,3 +106,23 @@ questions:
   - id: be-questions-0028
     explanation: Are they safe? Swap "They are" to "Are they" at the start of the question.
     status: draft
+  - id: be-questions-0029
+    explanation: "Parents is plural. Are comes before the subject."
+    status: draft
+    distractors:
+      "0": "Parents is plural. Are comes before the subject."
+  - id: be-questions-0030
+    explanation: "This seat is singular. Move is before the subject."
+    status: draft
+    distractors:
+      "1": "This seat is singular. Move is before the subject."
+  - id: be-questions-0031
+    explanation: "Reverse I am to form Am I."
+    status: draft
+    distractors:
+      "1": "Reverse I am to form Am I."
+  - id: be-questions-0032
+    explanation: "Use are with you even when addressing two people."
+    status: draft
+    distractors:
+      "0": "Use are with you even when addressing two people."

@@ -100,3 +100,23 @@ questions:
   - id: be-positive-0028
     explanation: The soup is hot. "The soup" is singular/uncountable (like "it"), so use "is".
     status: draft
+  - id: be-positive-0029
+    explanation: "Tea is the subject. Cups tells you where the tea is."
+    status: draft
+    distractors:
+      "0": "Tea is the subject. Cups tells you where the tea is."
+  - id: be-positive-0030
+    explanation: "My cousin and I means we. Pair we with are."
+    status: draft
+    distractors:
+      "1": "My cousin and I means we. Pair we with are."
+  - id: be-positive-0031
+    explanation: "I takes am even when a singular noun follows."
+    status: draft
+    distractors:
+      "1": "I takes am even when a singular noun follows."
+  - id: be-positive-0032
+    explanation: "Gloves is plural, so use are."
+    status: draft
+    distractors:
+      "0": "Gloves is plural, so use are."

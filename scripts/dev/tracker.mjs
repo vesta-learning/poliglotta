@@ -2,6 +2,7 @@
 // Progress & translation tracker generator for Poliglotta.
 // Zero external dependencies — uses Node's built-in node:sqlite (DatabaseSync).
 
+import {loadTasks} from './kanban.mjs'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -384,162 +385,6 @@ function scanLocales(explainLocales) {
   return rows
 }
 
-function buildRoadmapTasks(contentStats, trStats) {
-  return [
-    {
-      id: 'curriculum-en-a1-c2',
-      area: 'curriculum',
-      title: 'English CEFR A1-C2 curriculum (180 objectives, pilot cards, practice, assessments)',
-      status: 'done',
-      priority: 'high',
-      notes: '34 A1 + 36 A2 + 33 B1 + 32 B2 + 25 C1 + 20 C2 objectives authored with IT/EN explanations.',
-    },
-    {
-      id: 'iso-urls-shell-themes',
-      area: 'ui',
-      title: 'Canonical ISO 639-1 URLs, unified sticky shell, and light/paper/dark themes',
-      status: 'done',
-      priority: 'high',
-      notes: 'Unified header/footer shell across landing and studio routes (/, /en/, /en/a1/..c2/).',
-    },
-    {
-      id: 'stage-map-anki-backup',
-      area: 'study',
-      title: 'Prerequisite-stage course map, spaced review schedule, Anki TSV export, and JSON backup',
-      status: 'done',
-      priority: 'high',
-      notes: 'Local-first browser progress with #tools backup/import and Anki deck generation.',
-    },
-    {
-      id: 'local-totp-admin',
-      area: 'admin',
-      title: 'Local admin server with Email + Password + RFC 6238 TOTP and SQLite/D1 sync scripts',
-      status: 'done',
-      priority: 'high',
-      notes: 'Runs locally via ./0_start.sh --admin with db:export / db:import snapshot tooling.',
-    },
-    {
-      id: 'llm-reviewer-api',
-      area: 'api',
-      title: 'Advisory-only LLM Reviewer API and llms.txt discovery',
-      status: 'done',
-      priority: 'medium',
-      notes: 'Scoped SHA-256 agent tokens on both local admin server and Cloudflare Admin Worker.',
-    },
-    {
-      id: 'repo-consolidation-ci',
-      area: 'infra',
-      title: 'Monorepo consolidation, brand assets, CI verification, and semantic-release pipelines',
-      status: 'done',
-      priority: 'high',
-      notes: 'Single repository with npm run verify, audit:public, and Cloudflare Pages workflows.',
-    },
-    {
-      id: 'progress-sqlite-tracker',
-      area: 'docs',
-      title: 'Tracked SQLite progress & translation database (docs/tracker.sqlite) and SCORECARD.md',
-      status: 'done',
-      priority: 'medium',
-      notes: 'Generated idempotently with zero external dependencies via scripts/dev/tracker.mjs.',
-    },
-    {
-      id: 'editorial-review-a1-c2',
-      area: 'content',
-      title: 'Human editorial review of draft A1-C2 lessons and question pools',
-      status: 'in_progress',
-      priority: 'high',
-      notes: `${contentStats.taxonomyReviewed}/${contentStats.taxonomyTotal} A1 taxonomy structures and ${contentStats.questionsReviewed}/${contentStats.questionsTotal} A1 questions reviewed; A2-C2 pilot cards still in draft.`,
-    },
-    {
-      id: 'review-ui-translations',
-      area: 'i18n',
-      title: 'Review draft UI strings tracked in translations.json',
-      status: 'in_progress',
-      priority: 'medium',
-      notes: `${trStats.totalReviewed} reviewed / ${trStats.totalDraft} draft strings currently tracked in translations.json.`,
-    },
-    {
-      id: 'deploy-admin-d1',
-      area: 'infra',
-      title: 'Deploy online Admin Worker (admin.poliglotta.org) on Cloudflare Workers + D1',
-      status: 'todo',
-      priority: 'high',
-      notes: 'Pending owner confirmation on Cloudflare Workers/D1 provisioning and Access policy.',
-    },
-    {
-      id: 'translate-explanations-de-es-fr',
-      area: 'i18n',
-      title: 'Translate grammar explanations and course UI for German (de), Spanish (es), and French (fr)',
-      status: 'todo',
-      priority: 'high',
-      notes: 'Landing UI keys are complete, but content/en/in/{de,es,fr} explanations are not yet translated.',
-    },
-    {
-      id: 'translate-explanations-ja-zh-others',
-      area: 'i18n',
-      title: 'Translate grammar explanations for Japanese (ja), Chinese (zh), and remaining UI locales',
-      status: 'todo',
-      priority: 'medium',
-      notes: 'Extends explanation coverage beyond en/it to ar, hi, ja, ko, nl, pl, pt, ru, tr, zh.',
-    },
-    {
-      id: 'user-accounts-roles',
-      area: 'admin',
-      title: 'Optional learner/editor accounts and per-language editorial roles',
-      status: 'done',
-      priority: 'medium',
-      notes: 'Anonymous local-first study remains default; scoped contributor/editor roles implemented.',
-    },
-    {
-      id: 'opt-in-leaderboard',
-      area: 'study',
-      title: 'Opt-in privacy-preserving leaderboard and synced progress backup',
-      status: 'done',
-      priority: 'low',
-      notes: 'Strictly opt-in leaderboard and synced backup implemented with minimal data retention.',
-    },
-    {
-      id: 'release-tag-sync',
-      area: 'infra',
-      title: 'Zero-dependency release tag alignment script (scripts/dev/sync-release-tags.mjs)',
-      status: 'done',
-      priority: 'medium',
-      notes: 'Detects and repairs orphaned semantic-release v* tags after Git history rewrites.',
-    },
-    {
-      id: 'anki-card-preview',
-      area: 'study',
-      title: 'Interactive Anki flashcard preview before TSV export',
-      status: 'done',
-      priority: 'medium',
-      notes: 'Lets learners preview generated flashcards directly in the study tools before downloading.',
-    },
-    {
-      id: 'unified-15-lang-picker',
-      area: 'ui',
-      title: 'Unified 15-language picker across landing and course studio',
-      status: 'done',
-      priority: 'medium',
-      notes: 'Consistent ISO 639-1 language selector wired across all 15 UI locales.',
-    },
-    {
-      id: 'editorial-authoring-studio',
-      area: 'admin',
-      title: 'Editorial authoring studio with multi-blank support, unified submit, and version timeline',
-      status: 'done',
-      priority: 'high',
-      notes: 'Adds multi-gap schema/grading/pack/UI, editable exercise Titolo/Traccia, red-flash validation, unified verdict+reason submit panel, redesigned version history with load-to-editor, + Nuovo elemento authoring backed by /items/new, and deduplicated portal.css.',
-    },
-    {
-      id: 'additional-courses-it-de-es-ja-zh',
-      area: 'curriculum',
-      title: 'Author CEFR A1-C2 courses for Italian, German, Spanish, Japanese, and Chinese',
-      status: 'todo',
-      priority: 'low',
-      notes: 'Expansion phase after English A1-C2 editorial review and multilingual explanation pipeline mature.',
-    },
-  ]
-}
 
 function initSchema(db) {
   db.exec(`
@@ -685,7 +530,7 @@ function scanLessonEnrichment() {
       } else {
         const entry = pilotByLevel[level]?.[slug]
         const itFeat = detectRichFeatures([entry?.it, entry?.rule].filter(Boolean).join('\n\n'))
-        const enFeat = detectRichFeatures([entry?.en, entry?.rule].filter(Boolean).join('\n\n'))
+        const enFeat = detectRichFeatures(entry?.en || '')
         const has_table = itFeat.has_table && enFeat.has_table ? 1 : 0
         const has_list = itFeat.has_list && enFeat.has_list ? 1 : 0
         const has_callout = itFeat.has_callout && enFeat.has_callout ? 1 : 0
@@ -700,7 +545,7 @@ function scanLessonEnrichment() {
           has_inline,
           rich_status: computeRichStatus(has_table, has_list, has_callout),
           file_it: `sources/en/pilot/${level}.json`,
-          file_en: `sources/en/practice/${level}.txt`,
+          file_en: entry?.en ? `sources/en/pilot/${level}.json` : `sources/en/practice/${level}.txt`,
         })
       }
     }
@@ -786,7 +631,8 @@ function renderScorecard({
   const uiCompleteCount = locales.filter((l) => l.ui_keys_done === l.ui_keys_total).length
   const doneTasks = tasks.filter((t) => t.status === 'done')
   const inProgressTasks = tasks.filter((t) => t.status === 'in_progress')
-  const openTasks = tasks.filter((t) => t.status === 'todo' || t.status === 'blocked')
+  const plannedTasks = tasks.filter((t) => t.status === 'todo')
+  const blockedTasks = tasks.filter((t) => t.status === 'blocked')
 
   const lines = []
   lines.push('# Poliglotta Scorecard')
@@ -808,7 +654,7 @@ function renderScorecard({
   lines.push(`| Explanation locales | **${explainCount}/${locales.length}** available | Full grammar explanations currently in \`en\` and \`it\` only |`)
   lines.push(`| Item-level translations | **${itemSummary.complete}/${itemSummary.total}** complete | ${itemSummary.stale} stale · ${itemSummary.missing} missing across ${meta.total_lessons} lessons × ${locales.length} locales |`)
   lines.push(`| \`translations.json\` review | **${trStats.totalReviewed}** reviewed · **${trStats.totalDraft}** draft | Tracked landing, course, and studio UI strings |`)
-  lines.push(`| Roadmap progress | **${doneTasks.length}** done · **${inProgressTasks.length}** in progress · **${openTasks.length}** planned | ${tasks.length} tracked milestones |`)
+  lines.push(`| Roadmap progress | **${doneTasks.length}** done · **${inProgressTasks.length}** in progress · **${plannedTasks.length}** planned · **${blockedTasks.length}** blocked | ${tasks.length} tracked milestones |`)
   lines.push(`| Rich content (EN A1) | **${meta.en_a1_rich_done}/${meta.en_a1_rich_total}** lessons rich | Table, list, and/or callout in both IT & EN |`)
   lines.push(`| Level modules | **${meta.vocab_total}** vocab words · **${meta.listening_total}** listening items | Across ready courses & CEFR levels |`)
   lines.push('')
@@ -869,28 +715,21 @@ function renderScorecard({
   lines.push('')
   lines.push('## Roadmap')
   lines.push('')
-  lines.push('### Done')
-  lines.push('')
-  for (const t of doneTasks) {
-    lines.push(`- [x] **\`${t.id}\`** (${t.area}, ${t.priority}) — ${t.title}  `)
-    lines.push(`  _${t.notes}_`)
+  for (const [heading, rows] of [
+    ['Done', doneTasks],
+    ['Next Up (In Progress)', inProgressTasks],
+    ['Planned', plannedTasks],
+    ['Blocked', blockedTasks],
+  ]) {
+    if (!rows.length) continue
+    lines.push('### ' + heading, '')
+    for (const t of rows) {
+      const mark = t.status === 'done' ? 'x' : ' '
+      lines.push(`- [${mark}] **\`${t.id}\`** (${t.area}, ${t.priority}) — ${t.title}\\`)
+      lines.push(`  _${t.notes}_`)
+    }
+    lines.push('')
   }
-  lines.push('')
-  lines.push('### Next Up (In Progress)')
-  lines.push('')
-  for (const t of inProgressTasks) {
-    lines.push(`- [ ] **\`${t.id}\`** (${t.area}, ${t.priority}) — ${t.title}  `)
-    lines.push(`  _${t.notes}_`)
-  }
-  lines.push('')
-  lines.push('### Planned')
-  lines.push('')
-  for (const t of openTasks) {
-    const badge = t.status === 'blocked' ? ' `[blocked]`' : ''
-    lines.push(`- [ ] **\`${t.id}\`** (${t.area}, ${t.priority})${badge} — ${t.title}  `)
-    lines.push(`  _${t.notes}_`)
-  }
-  lines.push('')
   lines.push('## Querying `docs/tracker.sqlite`')
   lines.push('')
   lines.push('Contributors and agents can query the live SQLite tracker directly in one command:')
@@ -936,7 +775,7 @@ function runSync() {
   const sourceStats = scanSourcesEn()
   const trStats = scanTranslationsJson()
   const locales = scanLocales(contentStats.explainLocales)
-  const tasks = buildRoadmapTasks(contentStats, trStats)
+  const tasks = loadTasks()
 
   const totalLessons = Object.values(sourceStats.levelCounts).reduce((a, b) => a + b, 0)
   const totalRecords =

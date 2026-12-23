@@ -116,3 +116,23 @@ questions:
   - id: subject-pronouns-0028
     explanation: They are at home. «My sisters» è plurale → «They».
     status: draft
+  - id: subject-pronouns-0029
+    explanation: "Maya e chi parla formano un gruppo. Usa we."
+    status: draft
+    distractors:
+      "0": "Maya e chi parla formano un gruppo. Usa we."
+  - id: subject-pronouns-0030
+    explanation: "Keys è plurale. Anche per le cose usa they."
+    status: draft
+    distractors:
+      "1": "Keys è plurale. Anche per le cose usa they."
+  - id: subject-pronouns-0031
+    explanation: "Lo zio è il soggetto di flies. Usa he."
+    status: draft
+    distractors:
+      "1": "Lo zio è il soggetto di flies. Usa he."
+  - id: subject-pronouns-0032
+    explanation: "Scarf indica una sola cosa. Riprendila con it."
+    status: draft
+    distractors:
+      "0": "Scarf indica una sola cosa. Riprendila con it."

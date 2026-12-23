@@ -107,3 +107,23 @@ questions:
   - id: be-positive-0028
     explanation: The soup is hot. «The soup» è singolare e non numerabile (equivale a «it»), quindi si usa «is».
     status: draft
+  - id: be-positive-0029
+    explanation: "Il soggetto è tea. Cups indica solo dove si trova il tè."
+    status: draft
+    distractors:
+      "0": "Il soggetto è tea. Cups indica solo dove si trova il tè."
+  - id: be-positive-0030
+    explanation: "My cousin and I equivale a we. Con we usa are."
+    status: draft
+    distractors:
+      "1": "My cousin and I equivale a we. Con we usa are."
+  - id: be-positive-0031
+    explanation: "Con I scegli am, anche se dopo trovi un nome singolare."
+    status: draft
+    distractors:
+      "1": "Con I scegli am, anche se dopo trovi un nome singolare."
+  - id: be-positive-0032
+    explanation: "Gloves è plurale. La forma plurale è are."
+    status: draft
+    distractors:
+      "0": "Gloves è plurale. La forma plurale è are."

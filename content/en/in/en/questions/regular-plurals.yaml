@@ -100,3 +100,23 @@ questions:
   - id: regular-plurals-0028
     explanation: three matches. "Match" ends in -ch, so add -es → "matches".
     status: draft
+  - id: regular-plurals-0029
+    explanation: "One takes the singular clock. Leave off the plural s."
+    status: draft
+    distractors:
+      "0": "One takes the singular clock. Leave off the plural s."
+  - id: regular-plurals-0030
+    explanation: "Add es after the final x in box."
+    status: draft
+    distractors:
+      "1": "Add es after the final x in box."
+  - id: regular-plurals-0031
+    explanation: "One takes the singular bus. Buses means more than one."
+    status: draft
+    distractors:
+      "1": "One takes the singular bus. Buses means more than one."
+  - id: regular-plurals-0032
+    explanation: "When a consonant comes before final y, change y to ies."
+    status: draft
+    distractors:
+      "0": "When a consonant comes before final y, change y to ies."

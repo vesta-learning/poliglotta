@@ -21,6 +21,8 @@
   --superficie: #e8edf4;
   --corretto: #176b4f;
   --sbagliato: #a43f25;
+  --rating-again: #ad2036;
+  --rating-review: #785600;
   --cefr-a1: #ca8a04;
   --cefr-a2: #d97706;
   --cefr-b1: #0284c7;
@@ -48,6 +50,8 @@
     --superficie: #263751;
     --corretto: #4cc79b;
     --sbagliato: #ff9e7d;
+    --rating-again: #ff858c;
+    --rating-review: #facc15;
     --cefr-a1: #facc15;
     --cefr-a2: #fb923c;
     --cefr-b1: #38bdf8;

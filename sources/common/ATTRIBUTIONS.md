@@ -59,3 +59,9 @@ Every time you add a language course, vocabulary list, or listening module:
 2. Add any new shared corpus or publisher to this file (`sources/common/ATTRIBUTIONS.md`).
 3. Write **original** learner explanations, glosses, dialogues, and exercises — never paste copyrighted textbook text or exam banks.
 4. Keep verbatim imports from **CC BY-SA 4.0** corpora explicitly labeled so ShareAlike obligations remain transparent.
+
+## Local pronunciation builds
+
+[eSpeak NG](https://github.com/espeak-ng/espeak-ng) (GPL-3.0-or-later) synthesizes original lesson examples and vocabulary during the build. [LAME](https://lame.sourceforge.io/) (LGPL) optionally encodes the output. Only generated audio is served. No executable or voice database is bundled.
+
+The additional English A1–C2 vocabulary cards, glosses, examples and A1 practice items are original Poliglotta material (CC BY 4.0). Levels are editorial estimates pending review.

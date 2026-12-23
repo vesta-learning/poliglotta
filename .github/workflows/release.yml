@@ -30,16 +30,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng lame
       - run: npm ci
       - run: npm run validate
       - run: npm run typecheck
       - run: python3 -B scripts/test_i18n.py
+      - name: Build full A1-C2 site & downloads
+        run: npm run studio
       - run: npm test
       - run: npm run audit:public
       - name: Semantic Release
         run: npx --yes semantic-release
-      - name: Build full A1-C2 site & downloads
-        run: npm run studio
       - name: Deploy production to poliglotta.org
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         run: npx wrangler pages deploy dist --project-name=poliglotta --branch=main

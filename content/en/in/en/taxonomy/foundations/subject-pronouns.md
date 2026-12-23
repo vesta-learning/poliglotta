@@ -4,25 +4,31 @@ title: Subject pronouns
 status: draft
 ---
 
-The subject tells us who or what the sentence is about. Compare I am at home with They are at home. In each sentence the pronoun tells us who is at home. Always write I with a capital letter. You can mean one person or more.
+In **I am at home**, the word **I** tells you who is at home. In a statement like this, keep the subject before the verb.
+
+### Choose the pronoun
+
+1. Find the subject. Who or what are you talking about?
+2. For a group, ask whether you are part of it. **We** includes you as the speaker. **They** does not.
+3. Replace the name or names. **Sara and I** becomes **we**.
 
 > Sara and I are friends. We share a desk.
 
-The speaker is part of the group, so use we.
+**We** replaces *Sara and I*. The speaker shares a desk with Sara.
 
 > My cousins live in Canada. They speak French.
 
-The group does not include the speaker.
+**They** refers to *my cousins*. The cousins speak French.
 
 > This is my phone. It is new.
 
-Use it for one thing.
+**It** replaces *my phone*. You do not need to repeat the name of the object.
 
 > My aunt is a nurse. She works at night.
 
-Use subject she before the verb. Her can be an object.
+**She** replaces *my aunt*. The aunt works at night.
 
-Compare She calls me and I call her. In the first sentence she makes the call. In the second sentence I make the call and her tells us who receives it.
+[!COMPARE] **She** calls me. She makes the call. In I call **her**, she receives the call.
 
 ### Quick pronoun table
 
@@ -37,3 +43,9 @@ Compare She calls me and I call her. In the first sentence she makes the call. I
 | **they** | them | other people or things |
 
 [!TIP] Always capitalize `I`, even in the middle of a sentence. `you` has the same form for one person and many people.
+
+### Try it
+
+*Leo and I play tennis. ___ play on Fridays.*
+
+[!NOTE] **We**. The speaker plays with Leo. For *Leo and Mia*, use **they**.

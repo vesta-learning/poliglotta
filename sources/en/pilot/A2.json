@@ -56,6 +56,8 @@
   "arrangements": {
     "status": "draft",
     "rule": "Per un appuntamento fissato puoi usare il presente progressivo con un riferimento futuro.",
+    "it": "### Dal desiderio all’appuntamento\n\n1. **I want to see Alex.** Vorrei vedere Alex. Non abbiamo ancora deciso quando.\n2. **I'm meeting Alex at six.** Ci siamo messi d’accordo per le sei.\n\n[!COMPARE] *I'm working now* descrive ciò che faccio adesso. *I'm working tomorrow* indica un turno già fissato.\n\n[!WARNING] In **I'm meeting Alex** serve *am*, anche nella forma breve *'m*. Senza il verbo *be* manca un pezzo.",
+    "en": "### From a wish to a plan\n\n1. **I want to see Alex.** We have not agreed on a time yet.\n2. **I'm meeting Alex at six.** We have agreed on a time.\n\n[!COMPARE] *I'm working now* describes the present. *I'm working tomorrow* describes an agreed shift.\n\n[!WARNING] Keep *am* or its short form *'m* in **I'm meeting Alex**. The verb *meeting* needs a form of *be*.",
     "prompt": "My appointment is booked. I ___ the dentist tomorrow.",
     "answer": "am seeing",
     "alternative": "am see",
@@ -105,7 +107,9 @@
     "answer": "narrower than",
     "alternative": "narrower that",
     "task": "Di’ che il treno è più veloce dell’autobus.",
-    "model": "The train is faster than the bus."
+    "model": "The train is faster than the bus.",
+    "it": "### Confrontare due alternative\n\n| Tipo | Esempio |\n|---|---|\n| Aggettivo breve | The bus is cheaper than the train. |\n| Aggettivo lungo | The train is more comfortable than the bus. |\n| Irregolare | This route is better than that one. |\n\n[!WARNING] Non combinare more e -er: usa cheaper, non more cheaper. Dopo il comparativo usa than.\n\n[!TIP] Controllo: This bag is ___ (heavy) than mine. Risposta: **heavier**; la -y diventa -ier.",
+    "en": "### Comparing two options\n\n| Pattern | Example |\n|---|---|\n| Short adjective | The bus is cheaper than the train. |\n| Long adjective | The train is more comfortable than the bus. |\n| Irregular adjective | This route is better than that one. |\n\n[!WARNING] Do not combine more and -er: use cheaper, not more cheaper. Introduce the second option with than.\n\n[!TIP] Check: This bag is ___ (heavy) than mine. Answer: **heavier**; -y changes to -ier."
   },
   "superlatives": {
     "status": "draft",
@@ -155,6 +159,8 @@
   "advice": {
     "status": "draft",
     "rule": "Usa should o shouldn't con la forma base per consigliare o sconsigliare un’azione.",
+    "it": "### Dare un consiglio\n\n- **You should rest.** Consigli di riposare.\n- **You shouldn't drive.** Sconsigli di guidare.\n- **Should I call?** Chiedi un consiglio.\n\n[!COMPARE] **You should leave** è un consiglio. **You must leave** indica un obbligo.\n\n[!TIP] Anche con *she* usa **should call**. Niente *to* e niente *s* dopo il modale.",
+    "en": "### Giving advice\n\n- **You should rest.** You recommend resting.\n- **You shouldn't drive.** You advise against driving.\n- **Should I call?** You ask for advice.\n\n[!COMPARE] **You should leave** is advice. **You must leave** expresses an obligation.\n\n[!TIP] Even with *she*, use **should call**. Leave out *to* and the final *s*.",
     "prompt": "You should ___ a break.",
     "answer": "take",
     "alternative": "taking",
@@ -222,7 +228,9 @@
     "answer": "since",
     "alternative": "for",
     "task": "Di’ da quale anno abiti qui e per quanti anni hai studiato inglese.",
-    "model": "I've lived here since 2020 and I've studied English for two years."
+    "model": "I've lived here since 2020 and I've studied English for two years.",
+    "it": "### Punto iniziale o durata?\n\n- **since Monday**: indica quando è iniziata la situazione.\n- **for three days**: indica quanto dura.\n\n[!COMPARE] I lived there for two years descrive un periodo concluso. I've lived here for two years indica che abito ancora qui. For può comparire con entrambi i tempi.\n\n[!WARNING] Per una situazione iniziata nel passato e ancora vera, l'inglese usa qui il present perfect: I've known Eva since 2020, non I know Eva since 2020.\n\n[!TIP] Controllo: We've waited ___ an hour, ___ nine o'clock. Risposte: **for**, **since**.",
+    "en": "### Starting point or length of time?\n\n- **since Monday** tells us when the situation began.\n- **for three days** tells us its length.\n\n[!COMPARE] I lived there for two years describes a finished period. I've lived here for two years means I still live here. For works with both tenses.\n\n[!WARNING] For a state that began in the past and continues now, use the present perfect here: I've known Eva since 2020, not I know Eva since 2020.\n\n[!TIP] Check: We've waited ___ an hour, ___ nine o'clock. Answers: **for**, **since**."
   },
   "possessive-pronouns": {
     "status": "draft",
@@ -285,7 +293,9 @@
     "answer": "to",
     "alternative": "at",
     "task": "Chiedi di passarti il sale in due modi usando pass.",
-    "model": "Pass me the salt, please. Please pass the salt to me."
+    "model": "Pass me the salt, please. Please pass the salt to me.",
+    "it": "### Una cosa e un destinatario\n\n| Ordine | Esempio |\n|---|---|\n| Persona + cosa | Mia gave Leo a book. |\n| Cosa + to + persona | Mia gave a book to Leo. |\n\n[!COMPARE] Con buy usa for nella seconda costruzione: Mia bought Leo a book / Mia bought a book for Leo. Non tutti i verbi seguono lo schema di give: usa explain the problem to me.\n\n[!WARNING] Quando la cosa è un pronome, preferisci Give it to me, non Give me it.\n\n[!TIP] Controllo: Riscrivi Send Anna the photo iniziando con Send the photo. Risposta: **Send the photo to Anna.**",
+    "en": "### A thing and a recipient\n\n| Order | Example |\n|---|---|\n| Person + thing | Mia gave Leo a book. |\n| Thing + to + person | Mia gave a book to Leo. |\n\n[!COMPARE] With buy, use for in the second pattern: Mia bought Leo a book / Mia bought a book for Leo. Not every verb follows give: use explain the problem to me.\n\n[!WARNING] When the thing is a pronoun, prefer Give it to me rather than Give me it.\n\n[!TIP] Check: Rewrite Send Anna the photo starting with Send the photo. Answer: **Send the photo to Anna.**"
   },
   "place-at-in": {
     "status": "draft",
@@ -317,6 +327,8 @@
   "basic-passive": {
     "status": "draft",
     "rule": "Per mettere al centro ciò che riceve l’azione usa be nel tempo opportuno e il participio. By può introdurre l’autore.",
+    "it": "### Che cosa cambia?\n\n- **The team paints the doors.** Parti da chi lavora.\n- **The doors are painted.** Parti dalle porte. Chi le dipinge può restare sottinteso.\n\n| Quando | Una porta | Due porte |\n|---|---|---|\n| Ogni anno | is painted | are painted |\n| Ieri | was painted | were painted |\n\n[!TIP] Cambia **be** per indicare tempo e numero. Il participio resta uguale. Per *take* usa **taken**, non *took*.",
+    "en": "### What changes?\n\n- **The team paints the doors.** Start with the people doing the work.\n- **The doors are painted.** Start with the doors. You can leave out the team.\n\n| When | One door | Two doors |\n|---|---|---|\n| Every year | is painted | are painted |\n| Yesterday | was painted | were painted |\n\n[!TIP] Change **be** for time and number. Keep the same participle. For *take*, use **taken** instead of *took*.",
     "prompt": "These photos ___ by a friend.",
     "answer": "were taken",
     "alternative": "were took",

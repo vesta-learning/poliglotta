@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest'
 import { assess, finalQueue, sample } from '../../../scripts/studio/assessment.js'
-import { mergeProgress } from '../../../scripts/studio/session.js'
+import { chapterQueue, chapterSize, mergeProgress } from '../../../scripts/studio/session.js'
 
 type Question = { level: string; id: string; slug: string; options: number[] }
 const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
@@ -95,4 +95,45 @@ it('samples even a single-lesson chapter and restores only the active level from
   const lessons={s:{questions:[]}}
   expect(mergeProgress(state,file,path,lessons).scores.s).toBe('8 / 10')
   expect(()=>mergeProgress(state,file,path,lessons,'a2')).toThrow()
+})
+
+it('balances chapter practice and reserves final-only questions', () => {
+  const path = ['a','b','c','d'].map(slug => ({slug,chapter:'one'}))
+  const exam = Object.fromEntries(path.map(({slug}) => [slug,[0,1,2,3]]))
+  const lessons = Object.fromEntries(path.map(({slug}) => [slug,{questions:[1,2,3].map(n=>({id:slug+n,family:slug+n,type:'gap'}))}]))
+  const queue: {slug:string,index?:number,id?:string}[] = chapterQueue(path,exam,lessons,{a3:1},reverse)
+  expect(queue).toHaveLength(chapterSize(path.length))
+  expect(queue).toHaveLength(16)
+  for(const {slug} of path){
+    const refs = queue.filter(q=>q.slug===slug)
+    expect(refs.filter(q=>q.index!==undefined).map(q=>q.index)).toEqual([0,1])
+    expect(new Set(refs.filter(q=>q.id).map(q=>q.id)).size).toBe(2)
+  }
+  expect(queue.some(q=>q.id==='a3')).toBe(false)
+  const state={scores:{},tests:{},attempts:{},pending:[]}
+  for(const total of [4,8,16]){
+    const tests={one:'3 / '+total}
+    const file=JSON.stringify({...state,format:'polyglotta-en-a1-1',tests})
+    expect(mergeProgress(state,file,path,lessons).tests).toEqual(tests)
+  }
+})
+
+it('restores grammar without losing a quiz and rejects history for replaced attempts', async () => {
+  const {levelRoute,changesView,restoreLevelRoute}=await import('../../../scripts/ui/level-nav.mjs')
+  const state={page:'map',slug:'one',run:{id:1,position:0}}
+  const map=levelRoute(state)
+  expect(changesView(state,'quiz','one')).toBe(true)
+  state.page='quiz'
+  const test=levelRoute(state)
+  state.run.position++
+  expect(changesView(state,'quiz','one')).toBe(false)
+  restoreLevelRoute(state,map)
+  expect(state.page).toBe('map')
+  restoreLevelRoute(state,test)
+  expect(state.page).toBe('quiz')
+  expect(state.run.position).toBe(1)
+  state.run.id=2
+  restoreLevelRoute(state,test)
+  expect(state.page).toBe('map')
+  expect(changesView({page:'lesson',slug:'one'},'lesson','two')).toBe(true)
 })

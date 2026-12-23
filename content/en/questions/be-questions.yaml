@@ -1,5 +1,5 @@
 item: be-questions
-next_id: 29
+next_id: 33
 questions:
 - id: be-questions-0001
   difficulty: 1
@@ -263,3 +263,35 @@ questions:
   prompt: They are safe. → ___ safe?
   accept:
   - Are they
+- id: be-questions-0029
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: "___ your parents at home today?"
+  options: ["Is", "Are"]
+  answer: 1
+- id: be-questions-0030
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: "___ this seat free?"
+  options: ["Is", "Are"]
+  answer: 0
+- id: be-questions-0031
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: "___ I in the right room?"
+  options: ["Am", "Is"]
+  answer: 0
+- id: be-questions-0032
+  difficulty: 2
+  tests: be-questions
+  status: draft
+  type: mcq
+  prompt: "___ you both from Dublin?"
+  options: ["Am", "Are"]
+  answer: 1

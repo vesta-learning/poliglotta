@@ -1,5 +1,5 @@
 item: be-negative
-next_id: 29
+next_id: 33
 questions:
 - id: be-negative-0001
   difficulty: 1
@@ -266,3 +266,35 @@ questions:
   prompt: We are lost. → We ___ lost. (−)
   accept:
   - are not
+- id: be-negative-0029
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: "I ___ not at the station yet."
+  options: ["are", "am"]
+  answer: 1
+- id: be-negative-0030
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: "My glasses ___ not in my bag."
+  options: ["are", "is"]
+  answer: 0
+- id: be-negative-0031
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: "The cinema ___ not open today."
+  options: ["is", "are"]
+  answer: 0
+- id: be-negative-0032
+  difficulty: 2
+  tests: be-negative
+  status: draft
+  type: mcq
+  prompt: "We ___ not ready for lunch."
+  options: ["am", "are"]
+  answer: 1

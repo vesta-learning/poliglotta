@@ -1,5 +1,17 @@
 import {finalSize} from './assessment.js'
 import {validTiming} from './rotation.js'
+
+export const chapterSize = lessons => lessons * 4
+
+// Exam indices 2 and 3 belong exclusively to the level final.
+export function chapterQueue(items, exam, lessons, attempts, shuffle) {
+  return items.flatMap(({slug}) => {
+    const core = (exam[slug] || []).slice(0,2).map((_,index)=>({slug,index,flip:Math.random()<0.5}))
+    if (core.length < 2) return core
+    const extra = practice(shuffle(lessons[slug].questions), attempts, chapterSize(1)-core.length)
+    return [...core,...extra.map(({id})=>({slug,id}))]
+  })
+}
 /** Prefer unseen items, then rotate formats rather than exhausting a single one. */
 export function practice(questions, attempts, size=10) {
   const count = q => attempts[q.id] || 0
@@ -62,7 +74,7 @@ export function mergeProgress(state, text, path, lessons, code='a1', course='en'
   if (file?.format!=='polyglotta-'+course+'-'+code+'-1' ||
     !valid(file.scores,(key,v)=>hasLesson(key)&&score(v,course==='en'?10:Math.min(10,lessons[key].questions.length))) ||
     !valid(file.tests,(key,v)=>key==='final'?(score(v,path.length*2)||score(v,finalSize(path.length))||score(v,path.length)):
-      chapters.has(key)&&(score(v,chapters.get(key).length*2)||score(v,chapters.get(key).length))) ||
+      chapters.has(key)&&((course==='en'&&score(v,chapterSize(chapters.get(key).length)))||score(v,chapters.get(key).length*2)||score(v,chapters.get(key).length))) ||
     !valid(file.attempts,(key,v)=>ids.has(key)&&Number.isSafeInteger(v)&&v>=0&&v<1000000) ||
     (file.schedule!==undefined&&!valid(file.schedule,(slug,v)=>hasLesson(slug)&&validTiming(v))) ||
     (file.applications!==undefined&&!valid(file.applications,(slug,e)=>hasLesson(slug)&&e&&

@@ -110,3 +110,23 @@ questions:
     explanation: 'a university student. Listen to the sound, not the spelling: "university" begins with the
       consonant /j/ sound ("yoo"), so use "a".'
     status: draft
+  - id: articles-basic-0029
+    explanation: "Office starts with a vowel sound. Choose an."
+    status: draft
+    distractors:
+      "0": "Office starts with a vowel sound. Choose an."
+  - id: articles-basic-0030
+    explanation: "Uniform begins with the first sound in you. Use a."
+    status: draft
+    distractors:
+      "1": "Uniform begins with the first sound in you. Use a."
+  - id: articles-basic-0031
+    explanation: "The h in hour is silent. The first sound is a vowel."
+    status: draft
+    distractors:
+      "1": "The h in hour is silent. The first sound is a vowel."
+  - id: articles-basic-0032
+    explanation: "Listen to the word after the article. Blue starts with a consonant."
+    status: draft
+    distractors:
+      "0": "Listen to the word after the article. Blue starts with a consonant."

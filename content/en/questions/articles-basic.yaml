@@ -1,5 +1,5 @@
 item: articles-basic
-next_id: 29
+next_id: 33
 questions:
 - id: articles-basic-0001
   difficulty: 1
@@ -267,3 +267,35 @@ questions:
   prompt: 1 + university student → ___ university student
   accept:
   - a
+- id: articles-basic-0029
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: "My dad works in ___ office."
+  options: ["a", "an"]
+  answer: 1
+- id: articles-basic-0030
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: "She needs ___ uniform for school."
+  options: ["a", "an"]
+  answer: 0
+- id: articles-basic-0031
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: "We have ___ hour before lunch."
+  options: ["an", "a"]
+  answer: 0
+- id: articles-basic-0032
+  difficulty: 2
+  tests: articles-basic
+  status: draft
+  type: mcq
+  prompt: "He wants ___ blue umbrella."
+  options: ["an", "a"]
+  answer: 1

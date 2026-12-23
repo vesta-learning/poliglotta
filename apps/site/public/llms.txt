@@ -2,6 +2,11 @@
 
 > Free, open language grammar and practice platform (https://poliglotta.org).
 
+## Contributor queue
+
+- /roadmap/tasks.json — active tasks with stable IDs, scope, status and priority.
+- Read AGENTS.md and CONTRIBUTING.md in the clone. Run npm run -s kanban -- next. Edit docs/kanban.json, run npm run tracker:sync and npm run verify. Prepare one draft PR per task. Publishing requires explicit authorization.
+
 ## Canonical Structure (ISO 639-1)
 - `/` — Language selector & home
 - `/en/` — English course catalog (A1–C2)

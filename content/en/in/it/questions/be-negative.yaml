@@ -104,3 +104,23 @@ questions:
   - id: be-negative-0028
     explanation: We are not lost. Con «we», la forma negativa estesa è «are not».
     status: draft
+  - id: be-negative-0029
+    explanation: "La negazione non cambia la forma di be. I richiede am."
+    status: draft
+    distractors:
+      "0": "La negazione non cambia la forma di be. I richiede am."
+  - id: be-negative-0030
+    explanation: "Glasses indica gli occhiali e richiede il plurale are."
+    status: draft
+    distractors:
+      "1": "Glasses indica gli occhiali e richiede il plurale are."
+  - id: be-negative-0031
+    explanation: "Cinema è singolare. Metti not dopo is."
+    status: draft
+    distractors:
+      "1": "Cinema è singolare. Metti not dopo is."
+  - id: be-negative-0032
+    explanation: "Con we la forma negativa è are not."
+    status: draft
+    distractors:
+      "0": "Con we la forma negativa è are not."

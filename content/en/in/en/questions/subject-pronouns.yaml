@@ -112,3 +112,23 @@ questions:
   - id: subject-pronouns-0028
     explanation: They are at home. "My sisters" is plural → "They".
     status: draft
+  - id: subject-pronouns-0029
+    explanation: "Maya and the speaker form a group. Use we."
+    status: draft
+    distractors:
+      "0": "Maya and the speaker form a group. Use we."
+  - id: subject-pronouns-0030
+    explanation: "Keys is plural. Use they for more than one object."
+    status: draft
+    distractors:
+      "1": "Keys is plural. Use they for more than one object."
+  - id: subject-pronouns-0031
+    explanation: "The uncle does the flying. Use the subject form he."
+    status: draft
+    distractors:
+      "1": "The uncle does the flying. Use the subject form he."
+  - id: subject-pronouns-0032
+    explanation: "Scarf refers to one thing. Use it."
+    status: draft
+    distractors:
+      "0": "Scarf refers to one thing. Use it."

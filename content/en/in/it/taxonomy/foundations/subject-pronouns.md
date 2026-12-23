@@ -1,30 +1,36 @@
 ---
 item: subject-pronouns
-title: I pronomi soggetto
+title: Chi fa cosa? I pronomi personali
 status: draft
 ---
 
-Il soggetto indica di chi o di che cosa parli. In italiano basta «Sono a casa». In inglese devi dire chi è a casa, per esempio I am at home oppure They are at home. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
+In italiano basta «Sono a casa». In inglese, davanti ad **am** serve anche **I**. La frase completa è **I am at home**.
+
+### Come scegliere il pronome
+
+1. Trova il soggetto. Di chi o di che cosa stai parlando?
+2. Se c’è un gruppo, chiediti se ne fai parte. **We** ti include, **they** no.
+3. Metti il pronome al posto del nome. **Sara and I** diventa **we**.
 
 > Sara and I are friends. We share a desk.
 
-Chi parla fa parte del gruppo, quindi usa we.
+**We** sostituisce *Sara and I*. Chi parla condivide il banco con Sara.
 
 > My cousins live in Canada. They speak French.
 
-Il gruppo descritto non include chi parla.
+**They** riprende *my cousins*. A parlare francese sono i cugini.
 
 > This is my phone. It is new.
 
-Un singolo oggetto si riprende con it.
+**It** riprende *my phone*. Eviti di ripetere il nome di un oggetto.
 
 > My aunt is a nurse. She works at night.
 
-Prima del verbo serve la forma soggetto she. Her può essere complemento.
+**She** riprende *my aunt*. È la zia a lavorare di notte.
 
-Confronta She calls me e I call her. Nella prima frase è lei a telefonare. Nella seconda sono io e her indica chi riceve la telefonata.
+[!COMPARE] **She** calls me. È lei a telefonare. In I call **her** sono io a telefonare e lei riceve la chiamata.
 
-### Tabella rapida dei pronomi
+### Pronomi a confronto
 
 | Soggetto | Oggetto | Significato |
 |---|---|---|
@@ -32,8 +38,14 @@ Confronta She calls me e I call her. Nella prima frase è lei a telefonare. Nell
 | **you** | you | tu / voi |
 | **he** | him | lui |
 | **she** | her | lei |
-| **it** | it | esso (oggetto/animale) |
+| **it** | it | una cosa o un animale |
 | **we** | us | noi |
-| **they** | them | essi / loro |
+| **they** | them | loro |
 
-[!TIP] Il pronome `I` si scrive **sempre maiuscolo**, anche in mezzo alla frase. `you` è identico al singolare e al plurale.
+[!TIP] Il pronome `I` si scrive **sempre maiuscolo**, anche in mezzo alla frase. La forma **you** è identica al singolare e al plurale.
+
+### Prova tu
+
+*Leo and I play tennis. ___ play on Fridays.*
+
+[!NOTE] **We**. Chi parla gioca insieme a Leo. Con *Leo and Mia* useresti **they**.

@@ -1,0 +1,986 @@
+[
+  {
+    "id": "curriculum-en-a1-c2",
+    "area": "curriculum",
+    "title": "English CEFR A1-C2 curriculum (180 objectives, pilot cards, practice, assessments)",
+    "status": "done",
+    "priority": "high",
+    "notes": "34 A1 + 36 A2 + 33 B1 + 32 B2 + 25 C1 + 20 C2 objectives authored with IT/EN explanations."
+  },
+  {
+    "id": "iso-urls-shell-themes",
+    "area": "ui",
+    "title": "Canonical ISO 639-1 URLs, unified sticky shell, and light/paper/dark themes",
+    "status": "done",
+    "priority": "high",
+    "notes": "Unified header/footer shell across landing and studio routes (/, /en/, /en/a1/..c2/)."
+  },
+  {
+    "id": "stage-map-anki-backup",
+    "area": "study",
+    "title": "Prerequisite-stage course map, spaced review schedule, Anki TSV export, and JSON backup",
+    "status": "done",
+    "priority": "high",
+    "notes": "Local-first browser progress with #tools backup/import and Anki deck generation."
+  },
+  {
+    "id": "local-totp-admin",
+    "area": "admin",
+    "title": "Local admin server with Email + Password + RFC 6238 TOTP and SQLite/D1 sync scripts",
+    "status": "done",
+    "priority": "high",
+    "notes": "Runs locally via ./0_start.sh --admin with db:export / db:import snapshot tooling."
+  },
+  {
+    "id": "llm-reviewer-api",
+    "area": "api",
+    "title": "Advisory-only LLM Reviewer API and llms.txt discovery",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Scoped SHA-256 agent tokens on both local admin server and Cloudflare Admin Worker."
+  },
+  {
+    "id": "repo-consolidation-ci",
+    "area": "infra",
+    "title": "Monorepo consolidation, brand assets, CI verification, and semantic-release pipelines",
+    "status": "done",
+    "priority": "high",
+    "notes": "Single repository with npm run verify, audit:public, and Cloudflare Pages workflows."
+  },
+  {
+    "id": "progress-sqlite-tracker",
+    "area": "docs",
+    "title": "Tracked SQLite progress & translation database (docs/tracker.sqlite) and SCORECARD.md",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Generated idempotently with zero external dependencies via scripts/dev/tracker.mjs."
+  },
+  {
+    "id": "editorial-review-a1-c2",
+    "area": "content",
+    "title": "Human editorial review of draft A1-C2 lessons and question pools",
+    "status": "in_progress",
+    "priority": "high",
+    "notes": "Use the review counts in docs/SCORECARD.md. Human sign-off required."
+  },
+  {
+    "id": "review-ui-translations",
+    "area": "i18n",
+    "title": "Review draft UI strings tracked in translations.json",
+    "status": "in_progress",
+    "priority": "medium",
+    "notes": "Use the review counts in docs/SCORECARD.md. Human sign-off required."
+  },
+  {
+    "id": "deploy-admin-d1",
+    "area": "infra",
+    "title": "Deploy online Admin Worker (admin.poliglotta.org) on Cloudflare Workers + D1",
+    "status": "blocked",
+    "priority": "high",
+    "notes": "Pending owner confirmation on Cloudflare Workers/D1 provisioning and Access policy."
+  },
+  {
+    "id": "translate-explanations-de-es-fr",
+    "area": "i18n",
+    "title": "Translate English grammar explanations into German (de), Spanish (es), and French (fr)",
+    "status": "blocked",
+    "priority": "high",
+    "notes": "Roll-up pending the related language or level batches. Landing UI keys are complete, but content/en/in/{de,es,fr} explanations are not yet translated."
+  },
+  {
+    "id": "translate-explanations-ja-zh-others",
+    "area": "i18n",
+    "title": "Translate grammar explanations for Japanese (ja), Chinese (zh), and remaining UI locales",
+    "status": "blocked",
+    "priority": "medium",
+    "notes": "Roll-up pending the related language or level batches. Extends explanation coverage beyond en/it to ar, hi, ja, ko, nl, pl, pt, ru, tr, zh."
+  },
+  {
+    "id": "user-accounts-roles",
+    "area": "admin",
+    "title": "Optional learner/editor accounts and per-language editorial roles",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Anonymous local-first study remains default; scoped contributor/editor roles implemented."
+  },
+  {
+    "id": "opt-in-leaderboard",
+    "area": "study",
+    "title": "Opt-in privacy-preserving leaderboard and synced progress backup",
+    "status": "done",
+    "priority": "low",
+    "notes": "Strictly opt-in leaderboard and synced backup implemented with minimal data retention."
+  },
+  {
+    "id": "release-tag-sync",
+    "area": "infra",
+    "title": "Zero-dependency release tag alignment script (scripts/dev/sync-release-tags.mjs)",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Detects and repairs orphaned semantic-release v* tags after Git history rewrites."
+  },
+  {
+    "id": "anki-card-preview",
+    "area": "study",
+    "title": "Interactive Anki flashcard preview before TSV export",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Lets learners preview generated flashcards directly in the study tools before downloading."
+  },
+  {
+    "id": "unified-15-lang-picker",
+    "area": "ui",
+    "title": "Unified 15-language picker across landing and course studio",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Consistent ISO 639-1 language selector wired across all 15 UI locales."
+  },
+  {
+    "id": "editorial-authoring-studio",
+    "area": "admin",
+    "title": "Editorial authoring studio with multi-blank support, unified submit, and version timeline",
+    "status": "done",
+    "priority": "high",
+    "notes": "Adds multi-gap schema/grading/pack/UI, editable exercise Titolo/Traccia, red-flash validation, version reasons independent of review decisions, redesigned version history with load-to-editor, + Nuovo elemento authoring backed by /items/new, and deduplicated portal.css."
+  },
+  {
+    "id": "rich-content-en-a2-c2",
+    "area": "content",
+    "title": "Enrich English A2-C2 lessons with structured tables, lists, and callouts",
+    "status": "blocked",
+    "priority": "high",
+    "notes": "Check bilingual coverage and editorial consistency after all remaining English lessons are enriched."
+  },
+  {
+    "id": "anki-setup-guide",
+    "area": "study",
+    "title": "Complete the internal Anki setup guide (FSRS presets, card templates, filtered decks)",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Starter page published at /anki-guide/index.html; expand with FSRS recommendations and CSS templates."
+  },
+  {
+    "id": "curated-listening-resources",
+    "area": "content",
+    "title": "Curate free external listening resources directory by CEFR level (podcasts, radio, video)",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Replaces synthetic TTS dialogues with verified, free real-world listening links per course and level."
+  },
+  {
+    "id": "review-and-backup",
+    "area": "ui",
+    "title": "Separate content edits from verdicts and simplify manual backups",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Review metadata is optional. Anki and backup share accessible flip controls. Account sync remains automatic."
+  },
+  {
+    "id": "ui-polish-audit",
+    "area": "ui",
+    "title": "UI/UX polishing pass: design principles, 15-locale chrome, search redesign, and visual audit",
+    "status": "in_progress",
+    "priority": "medium",
+    "notes": "Check light, dark and paper themes on narrow screens and in RTL. Document regressions with reproduction steps."
+  },
+  {
+    "id": "localize-account-modal-15-langs",
+    "area": "i18n",
+    "title": "Translate optional Account modal interior beyond IT/EN to all 15 UI locales",
+    "status": "todo",
+    "priority": "low",
+    "notes": "Header Sign in button is already localized across all 15 locales; modal forms/sections still show IT/EN."
+  },
+  {
+    "id": "cross-level-vocab-search",
+    "area": "study",
+    "title": "Index vocabulary across levels and link each match to its card",
+    "status": "todo",
+    "priority": "low",
+    "notes": "Search currently indexes all 180 grammar objectives plus the active level vocabulary cards."
+  },
+  {
+    "id": "german-a1-a2-expansion",
+    "area": "curriculum",
+    "title": "Expand German course beyond the 5 starter A1 lessons toward full A1 and A2",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Builds on the unified Studio engine and sources/de/SOURCES.md provenance register."
+  },
+  {
+    "id": "additional-courses-it-de-es-ja-zh",
+    "area": "curriculum",
+    "title": "Start Italian, Spanish, Japanese and Chinese courses",
+    "status": "blocked",
+    "priority": "low",
+    "notes": "Roll-up pending the related language or level batches. Coordinate the individual pilots after English review. Do not mark a course ready without provenance and tests."
+  },
+  {
+    "id": "words-a1",
+    "area": "vocabulary",
+    "title": "Expand English A1 vocabulary by 30 distinct entries",
+    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "practice-a1",
+    "area": "practice",
+    "title": "Add two new English A1 exercise families",
+    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "listen-a1",
+    "area": "listening",
+    "title": "Select three English A1 listening resources",
+    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "words-a2",
+    "area": "vocabulary",
+    "title": "Expand English A2 vocabulary by 30 distinct entries",
+    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "practice-a2",
+    "area": "practice",
+    "title": "Add two new English A2 exercise families",
+    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "grammar-a2",
+    "area": "grammar",
+    "title": "Enrich the next three plain English A2 lessons",
+    "notes": "Bilingual contrasts and error checks in advice, arrangements and basic-passive. Check tracker enrichment and Studio rendering.",
+    "status": "done",
+    "priority": "high"
+  },
+  {
+    "id": "listen-a2",
+    "area": "listening",
+    "title": "Select three English A2 listening resources",
+    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "words-b1",
+    "area": "vocabulary",
+    "title": "Expand English B1 vocabulary by 30 distinct entries",
+    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "practice-b1",
+    "area": "practice",
+    "title": "Add two new English B1 exercise families",
+    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "grammar-b1",
+    "area": "grammar",
+    "title": "Enrich the next three plain English B1 lessons",
+    "notes": "Run npm run tracker:next -- --kind rich --level B1 --limit 3. Add a contrast, context and an error check in both languages.",
+    "status": "todo",
+    "priority": "high"
+  },
+  {
+    "id": "listen-b1",
+    "area": "listening",
+    "title": "Select three English B1 listening resources",
+    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "words-b2",
+    "area": "vocabulary",
+    "title": "Expand English B2 vocabulary by 30 distinct entries",
+    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "practice-b2",
+    "area": "practice",
+    "title": "Add two new English B2 exercise families",
+    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "grammar-b2",
+    "area": "grammar",
+    "title": "Enrich the next three plain English B2 lessons",
+    "notes": "Run npm run tracker:next -- --kind rich --level B2 --limit 3. Add a contrast, context and an error check in both languages.",
+    "status": "todo",
+    "priority": "high"
+  },
+  {
+    "id": "listen-b2",
+    "area": "listening",
+    "title": "Select three English B2 listening resources",
+    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "words-c1",
+    "area": "vocabulary",
+    "title": "Expand English C1 vocabulary by 30 distinct entries",
+    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "practice-c1",
+    "area": "practice",
+    "title": "Add two new English C1 exercise families",
+    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "grammar-c1",
+    "area": "grammar",
+    "title": "Enrich the next three plain English C1 lessons",
+    "notes": "Run npm run tracker:next -- --kind rich --level C1 --limit 3. Add a contrast, context and an error check in both languages.",
+    "status": "todo",
+    "priority": "high"
+  },
+  {
+    "id": "listen-c1",
+    "area": "listening",
+    "title": "Select three English C1 listening resources",
+    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "words-c2",
+    "area": "vocabulary",
+    "title": "Expand English C2 vocabulary by 30 distinct entries",
+    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "practice-c2",
+    "area": "practice",
+    "title": "Add two new English C2 exercise families",
+    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "grammar-c2",
+    "area": "grammar",
+    "title": "Enrich the next three plain English C2 lessons",
+    "notes": "Run npm run tracker:next -- --kind rich --level C2 --limit 3. Add a contrast, context and an error check in both languages.",
+    "status": "todo",
+    "priority": "high"
+  },
+  {
+    "id": "listen-c2",
+    "area": "listening",
+    "title": "Select three English C2 listening resources",
+    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-de",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in de",
+    "notes": "Run npm run tracker:missing -- --locale de --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "high"
+  },
+  {
+    "id": "explain-es",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in es",
+    "notes": "Run npm run tracker:missing -- --locale es --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "high"
+  },
+  {
+    "id": "explain-fr",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in fr",
+    "notes": "Run npm run tracker:missing -- --locale fr --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "high"
+  },
+  {
+    "id": "explain-ja",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in ja",
+    "notes": "Run npm run tracker:missing -- --locale ja --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-zh",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in zh",
+    "notes": "Run npm run tracker:missing -- --locale zh --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-ar",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in ar",
+    "notes": "Run npm run tracker:missing -- --locale ar --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-hi",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in hi",
+    "notes": "Run npm run tracker:missing -- --locale hi --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-ko",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in ko",
+    "notes": "Run npm run tracker:missing -- --locale ko --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-nl",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in nl",
+    "notes": "Run npm run tracker:missing -- --locale nl --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-pl",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in pl",
+    "notes": "Run npm run tracker:missing -- --locale pl --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-pt",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in pt",
+    "notes": "Run npm run tracker:missing -- --locale pt --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-ru",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in ru",
+    "notes": "Run npm run tracker:missing -- --locale ru --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-tr",
+    "area": "i18n",
+    "title": "Draft the first three missing English A1 explanations in tr",
+    "notes": "Run npm run tracker:missing -- --locale tr --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "pilot-it",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for it",
+    "notes": "Document sources, framework, examples and answer feedback. Keep the course unpublished until reviewed.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "pilot-es",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for es",
+    "notes": "Document sources, framework, examples and answer feedback. Keep the course unpublished until reviewed.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "pilot-ja",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for ja",
+    "notes": "Document sources, framework, examples and answer feedback. Keep the course unpublished until reviewed.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "pilot-zh",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for zh",
+    "notes": "Document sources, framework, examples and answer feedback. Keep the course unpublished until reviewed.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "articles",
+    "area": "grammar",
+    "title": "Contrast a, an and the using one short dialogue",
+    "notes": "Include a sound-based exception and an answer key.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "tense",
+    "area": "grammar",
+    "title": "Compare simple past with present perfect",
+    "notes": "Use a timeline and show how a finished date changes the answer.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "conditional",
+    "area": "grammar",
+    "title": "Distinguish imagined present and past conditions",
+    "notes": "Pair two scenarios with explanations of time and consequence.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "register",
+    "area": "grammar",
+    "title": "Show polite requests in three registers",
+    "notes": "Give equivalent meanings and explain the audience.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "prepositions",
+    "area": "grammar",
+    "title": "Clarify at, in and on for locations",
+    "notes": "Use a single journey with three stops.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "ambiguous",
+    "area": "practice",
+    "title": "Audit A1 items with multiple plausible answers",
+    "notes": "List affected IDs and test each accepted alternative.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "hints",
+    "area": "practice",
+    "title": "Add progressive hints after a wrong answer",
+    "notes": "Avoid revealing the answer on the first attempt.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "retry",
+    "area": "practice",
+    "title": "Offer a retry queue for missed questions",
+    "notes": "Keep first-attempt statistics intact.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "anki-roundtrip",
+    "area": "study",
+    "title": "Test Anki reimport with stable IDs",
+    "notes": "Cover tabs, line breaks and changed examples.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "backup-preview",
+    "area": "study",
+    "title": "Preview a JSON import before applying it",
+    "notes": "Count additions and conflicts without changing storage.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "vocab-backup",
+    "area": "study",
+    "title": "Include vocabulary progress in portable backups",
+    "notes": "Support old files and test cross-course isolation.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "vocab-due",
+    "area": "study",
+    "title": "Schedule vocabulary reviews by rating",
+    "notes": "Test due dates, reset and day boundaries.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "speed",
+    "area": "audio",
+    "title": "Offer a slower pronunciation control",
+    "notes": "Apply the same rate to browser and local audio.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "quality",
+    "area": "audio",
+    "title": "Review synthetic speech for homographs",
+    "notes": "Compare noun and verb readings and record ambiguous examples.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "mobile",
+    "area": "audio",
+    "title": "Check playback on iOS Safari and Android Chrome",
+    "notes": "Test repeated taps, interrupted playback and missing voices.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "focus",
+    "area": "accessibility",
+    "title": "Restore focus after closing study overlays",
+    "notes": "Test keyboard return to the opener.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "tables",
+    "area": "accessibility",
+    "title": "Improve grammar tables at 200 percent zoom",
+    "notes": "Keep headings associated and avoid page overflow.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "screen-reader",
+    "area": "accessibility",
+    "title": "Audit live feedback with a screen reader",
+    "notes": "Check quiz results, progress and missing translations.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "motion",
+    "area": "accessibility",
+    "title": "Audit reduced motion across card transitions",
+    "notes": "Verify that inactive faces are unreachable.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "search-empty",
+    "area": "ui",
+    "title": "Suggest alternatives for empty searches",
+    "notes": "Keep the query editable and localize the message.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "rtl",
+    "area": "ui",
+    "title": "Check mixed Arabic and Latin examples",
+    "notes": "Verify direction, punctuation and controls on mobile.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "print",
+    "area": "ui",
+    "title": "Prepare a printable lesson stylesheet",
+    "notes": "Print examples and tables without navigation.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "draft-guard",
+    "area": "admin",
+    "title": "Warn before leaving a modified draft",
+    "notes": "Cover filters, arrows, course changes and the logo.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "report-context",
+    "area": "admin",
+    "title": "Show the flagged passage beside its report",
+    "notes": "Keep personal information out of public builds.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "compare",
+    "area": "admin",
+    "title": "Highlight word changes between two revisions",
+    "notes": "Handle punctuation and RTL text safely.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "conflicts",
+    "area": "admin",
+    "title": "Explain concurrent draft edits",
+    "notes": "Preserve both copies and test recovery.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "broken-links",
+    "area": "quality",
+    "title": "Check internal links after a clean build",
+    "notes": "Fail on missing routes and invalid anchor targets.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "translation-drift",
+    "area": "quality",
+    "title": "Report stale explanation IDs in CI",
+    "notes": "Show actionable paths without approving drafts.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "offline",
+    "area": "quality",
+    "title": "Test guest study with the network disconnected",
+    "notes": "Cover practice, export and cached audio.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "payload",
+    "area": "performance",
+    "title": "Measure per-level compressed payloads",
+    "notes": "Report largest assets and set a reviewed baseline.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "search-index",
+    "area": "performance",
+    "title": "Benchmark search on low-end devices",
+    "notes": "Compare cold and repeated queries without telemetry.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "logout",
+    "area": "privacy",
+    "title": "Test account switching on a shared browser",
+    "notes": "Verify progress isolation across two users and guest mode.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "first-pr",
+    "area": "docs",
+    "title": "Walk through a first contribution on a clean fork",
+    "notes": "Record setup issues and verify the proposed patch locally.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "license",
+    "area": "docs",
+    "title": "Add attribution examples for external media",
+    "notes": "Show link-only and reusable cases with license fields.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "schema",
+    "area": "data",
+    "title": "Version the public dataset schema",
+    "notes": "Test compatibility using an old export fixture.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "parity",
+    "area": "data",
+    "title": "Compare SQLite and JSON lesson exports",
+    "notes": "Check IDs, counts, translations and exercise answers.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "de-articles",
+    "area": "curriculum",
+    "title": "Add German A1 definite article practice",
+    "notes": "Use nominative examples with gender and plural feedback.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "de-verbs",
+    "area": "curriculum",
+    "title": "Teach German present tense word order",
+    "notes": "Add statement and question contrasts with bilingual notes.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "a2-past",
+    "area": "grammar",
+    "title": "Contrast past simple and past continuous",
+    "notes": "Teach interruption with a timeline and a bilingual check.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "a2-plans",
+    "area": "grammar",
+    "title": "Compare future intentions with arrangements",
+    "notes": "Show a change from intention to booking in both languages.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "a2-quantity",
+    "area": "grammar",
+    "title": "Teach countable and uncountable quantities",
+    "notes": "Use a shopping list with a self-check on much and many.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "a2-next",
+    "area": "grammar",
+    "title": "Enrich three more plain A2 lessons",
+    "notes": "Added bilingual contrasts and self-checks for comparatives, duration and double-object. Verified with tracker and full verification.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "chapter-analysis",
+    "area": "practice",
+    "title": "Group chapter mistakes by objective",
+    "notes": "Link each missed topic to its lesson and preserve the report.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "chapter-retake",
+    "area": "practice",
+    "title": "Offer a fresh chapter retake",
+    "notes": "Rotate exercise families and test short banks without repeating IDs.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "resume-scroll",
+    "area": "study",
+    "title": "Remember the last paragraph across devices locally via backup",
+    "notes": "Use a lesson anchor that survives font changes. Keep old imports working.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "quiz-announce",
+    "area": "accessibility",
+    "title": "Announce question number and feedback",
+    "notes": "Test a screen reader with both written and multiple-choice prompts.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "large-type",
+    "area": "accessibility",
+    "title": "Audit 200 percent system text scaling",
+    "notes": "Check short phones, long translations and keyboard focus.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "mobile-keyboard",
+    "area": "ui",
+    "title": "Test the virtual keyboard during written questions",
+    "notes": "Keep the answer and submit controls reachable on iOS and Android.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "landscape",
+    "area": "ui",
+    "title": "Check landscape screens under 400 pixels tall",
+    "notes": "Measure usable lesson space and sticky header height.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "safe-areas",
+    "area": "ui",
+    "title": "Check device cutouts and gesture bars",
+    "notes": "Test floating controls in standalone mode.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "mobile-admin",
+    "area": "ui",
+    "title": "Review long drafts on a phone",
+    "notes": "Check the editor toolbar, keyboard and version history at narrow widths.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "history-e2e",
+    "area": "quality",
+    "title": "Run back and forward tests in WebKit and Firefox",
+    "notes": "Cover nested chapters, resume and stale attempts.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "links-lesson",
+    "area": "quality",
+    "title": "Check every lesson deep link after a build",
+    "notes": "Verify the requested slug, language and level.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "chapter-history",
+    "area": "data",
+    "title": "Preserve a history of chapter scores",
+    "notes": "Version the export and retain legacy totals on import.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "chapter-guide",
+    "area": "docs",
+    "title": "Explain chapter and final assessments to learners",
+    "notes": "Document exercise rotation, final-only items and score denominators.",
+    "status": "todo",
+    "priority": "medium"
+  },
+  {
+    "id": "de-chapter-bank",
+    "area": "curriculum",
+    "title": "Expand German chapter assessments",
+    "notes": "Add dedicated prompts independent of practice. Update scoring and backup checks.",
+    "status": "todo",
+    "priority": "medium"
+  }
+]

@@ -104,3 +104,23 @@ questions:
   - id: be-negative-0028
     explanation: We are not lost. With "we", the full negative form is "are not".
     status: draft
+  - id: be-negative-0029
+    explanation: "Adding not leaves the verb unchanged. I takes am."
+    status: draft
+    distractors:
+      "0": "Adding not leaves the verb unchanged. I takes am."
+  - id: be-negative-0030
+    explanation: "Glasses takes a plural verb even for a single pair."
+    status: draft
+    distractors:
+      "1": "Glasses takes a plural verb even for a single pair."
+  - id: be-negative-0031
+    explanation: "Cinema is singular. Put not after is."
+    status: draft
+    distractors:
+      "1": "Cinema is singular. Put not after is."
+  - id: be-negative-0032
+    explanation: "The negative form with we is are not."
+    status: draft
+    distractors:
+      "0": "The negative form with we is are not."

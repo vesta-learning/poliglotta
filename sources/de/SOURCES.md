@@ -34,3 +34,7 @@ Core vocabulary cards rendered in the 3-card Level Hub (`scripts/studio/level-mo
 
 - Current German A1 lessons and vocabulary cards are starter AI-assisted drafts (`status: preview`) awaiting full native German teacher review.
 - Keep `richIt`/`richEn` tables, lists, and callouts synchronized whenever adding German lessons so `docs/tracker.sqlite` stays accurate.
+
+## Local pronunciation builds
+
+[eSpeak NG](https://github.com/espeak-ng/espeak-ng) (GPL-3.0-or-later) synthesizes original lesson examples and vocabulary during the build. [LAME](https://lame.sourceforge.io/) (LGPL) optionally encodes the output. Only generated audio is served. No executable or voice database is bundled.

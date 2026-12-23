@@ -114,7 +114,7 @@ export function makeLevel(level, curriculum, pilot, source, contrasts, notes, cu
       const questions=frames.flatMap((f,i)=>Array.from({length:variants[level]},(_,n)=>makeQuestion(slug,level,f,i,n,rule,lang,targeted?.[i])))
       const title=lang==='it'?objective:titles[slug] ?? slug.replaceAll('-',' ').replace(/^./,s=>s.toUpperCase())
       result[lang][slug]={slug,title,status:'draft',prerequisites:prerequisites.split(' ').filter(Boolean),
-        corpo:rule+'\n\n> '+example+'\n\n> '+pilot[slug].model+'\n\n'+
+        corpo:[rule,pilot[slug][lang]].filter(Boolean).join('\n\n')+'\n\n> '+example+'\n\n> '+pilot[slug].model+'\n\n'+
           '> '+contrasts[slug]+'\n\n'+notes.get(slug)[lang],questions}
     }
   }

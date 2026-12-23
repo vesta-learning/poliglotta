@@ -1,0 +1,25 @@
+import {readFileSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
+
+export function loadTasks() {
+  const rows = JSON.parse(readFileSync(new URL('../../docs/kanban.json', import.meta.url), 'utf8'))
+  if (!Array.isArray(rows)) throw Error('Expected a task array in docs/kanban.json')
+  const ids = new Set()
+  for (const row of rows) {
+    if (!row || Object.keys(row).length !== 6 || !['id','area','title','notes'].every(k => typeof row[k] === 'string' && row[k].trim()) ||
+        !/^[a-z0-9-]+$/.test(row.id) || ['next','contribute','theme-toggle','rm-search'].includes(row.id) || ids.has(row.id) ||
+        !['high','medium','low'].includes(row.priority) ||
+        !['todo','in_progress','blocked','done'].includes(row.status)) throw Error('Invalid or duplicate task '+row.id)
+    ids.add(row.id)
+  }
+  return rows
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [id] = process.argv.slice(2)
+  const rank = ['high','medium','low']
+  const rows = loadTasks().filter(t => id && id !== 'next' ? t.id === id : t.status === 'todo')
+    .sort((a,b) => rank.indexOf(a.priority)-rank.indexOf(b.priority) || a.id.localeCompare(b.id))
+  if (id && id !== 'next' && !rows.length) throw Error('Unknown task '+id)
+  console.log(JSON.stringify(id === 'next' ? rows.slice(0,1) : rows, null, 2))
+}

@@ -1,5 +1,5 @@
 item: subject-pronouns
-next_id: 29
+next_id: 33
 questions:
 - id: subject-pronouns-0001
   difficulty: 1
@@ -267,3 +267,35 @@ questions:
   prompt: My sisters → ___ are at home.
   accept:
   - They
+- id: subject-pronouns-0029
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: "Maya and I share a flat. ___ cook together."
+  options: ["They", "We"]
+  answer: 1
+- id: subject-pronouns-0030
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: "The keys are on the shelf. ___ are yours."
+  options: ["They", "It"]
+  answer: 0
+- id: subject-pronouns-0031
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: "My uncle is a pilot. ___ flies to Spain."
+  options: ["He", "Him"]
+  answer: 0
+- id: subject-pronouns-0032
+  difficulty: 2
+  tests: subject-pronouns
+  status: draft
+  type: mcq
+  prompt: "This scarf is soft. ___ is made of wool."
+  options: ["They", "It"]
+  answer: 1

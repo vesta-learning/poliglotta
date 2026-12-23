@@ -6,6 +6,8 @@
 
 **Poliglotta** is a free, open-source platform to **learn languages** ([poliglotta.org](https://poliglotta.org)). Study calmly and at your own pace—with zero ads, zero paywalls, and no account required.
 
+**Want to contribute?** [Open the Kanban](docs/kanban.json) or run `npm run -s kanban -- next`. [Follow the clone-to-PR guide for people and coding agents](CONTRIBUTING.md).
+
 ## What you can do
 
 - **Structured courses by proficiency level:** follow ordered learning paths organized with each language's official framework (`CEFR`, `JLPT`, `HSK 3.0`, `TRKI`), with prerequisites, clear explanations, examples, and tests.

@@ -1,5 +1,5 @@
 item: regular-plurals
-next_id: 29
+next_id: 33
 questions:
 - id: regular-plurals-0001
   difficulty: 1
@@ -263,3 +263,35 @@ questions:
   prompt: one match → three ___
   accept:
   - matches
+- id: regular-plurals-0029
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: "There is only one ___ on the wall."
+  options: ["clocks", "clock"]
+  answer: 1
+- id: regular-plurals-0030
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: "We need two ___ for the picnic."
+  options: ["boxes", "boxs"]
+  answer: 0
+- id: regular-plurals-0031
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: "The shop has one toy ___ left."
+  options: ["bus", "buses"]
+  answer: 0
+- id: regular-plurals-0032
+  difficulty: 2
+  tests: regular-plurals
+  status: draft
+  type: mcq
+  prompt: "Both ___ are near the sea."
+  options: ["citys", "cities"]
+  answer: 1
