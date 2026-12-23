@@ -20,6 +20,6 @@ Does comes before the subject and the verb stays in its base form.
 
 > Where does the bus go after this stop?
 
-The verb after does and the subject takes no -es.
+Start with The bus goes. In the question does carries the ending, so goes becomes go.
 
-Start with a statement. Mia goes home → Does Mia go home? The auxiliary now carries the ending.
+When who is the subject, usually leave out does. Compare Who calls Mia? (someone calls Mia) with Who does Mia call? (Mia calls someone).

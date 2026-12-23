@@ -1,98 +1,87 @@
 item: can
 questions:
-- id: can-0001
-  explanation: She can swim. Can non prende la s con he, she o it.
-  status: draft
-  distractors:
-    '0': Can non prende la s con he, she o it.
-- id: can-0002
-  explanation: He can drive. Can non prende la s con he, she o it.
-  status: draft
-- id: can-0003
-  explanation: My sister can sing. Can non prende la s con he, she o it.
-  status: draft
-- id: can-0004
-  explanation: The bird can fly. Can non prende la s con he, she o it.
-  status: draft
-  distractors:
-    '1': Can non prende la s con he, she o it.
-- id: can-0005
-  explanation: My son can read. Can non prende la s con he, she o it.
-  status: draft
-- id: can-0006
-  explanation: Ana can dance. Can non prende la s con he, she o it.
-  status: draft
-- id: can-0007
-  explanation: Can I play here? Dopo can serve il verbo base senza to.
-  status: draft
-  distractors:
-    '1': Dopo can serve il verbo base senza to.
-- id: can-0008
-  explanation: We can play outside. Dopo can serve il verbo base senza to.
-  status: draft
-  distractors:
-    '0': Dopo can serve il verbo base senza to.
-- id: can-0009
-  explanation: Can she play tennis? Dopo can serve il verbo base senza to.
-  status: draft
-- id: can-0010
-  explanation: I can play chess. Dopo can serve il verbo base senza to.
-  status: draft
-  distractors:
-    '0': Dopo can serve il verbo base senza to.
-- id: can-0011
-  explanation: He can't play today. Dopo can serve il verbo base senza to.
-  status: draft
-  distractors:
-    '1': Dopo can serve il verbo base senza to.
-- id: can-0012
-  explanation: Can they play music? Dopo can serve il verbo base senza to.
-  status: draft
-- id: can-0013
-  explanation: I can sing. — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere permesso
-    usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
-- id: can-0014
-  explanation: Can you swim? — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere permesso
-    usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
-- id: can-0015
-  explanation: She can ride a bike. — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere
-    permesso usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
-- id: can-0016
-  explanation: They cannot come today. — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere
-    permesso usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
-- id: can-0017
-  explanation: Can we sit here? — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere permesso
-    usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
-- id: can-0018
-  explanation: The baby can crawl. — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere
-    permesso usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
-- id: can-0019
-  explanation: Can I cook? — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere permesso
-    usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
-- id: can-0020
-  explanation: She cannot walk. (−) — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere
-    permesso usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
-- id: can-0021
-  explanation: Can we help? — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere permesso
-    usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
-- id: can-0022
-  explanation: Can Ben read? — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere permesso
-    usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
-- id: can-0023
-  explanation: They cannot come. (−) — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere
-    permesso usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
-- id: can-0024
-  explanation: He can drive. — Can non cambia con la persona. Aggiungi il verbo base senza to. Per chiedere permesso
-    usa Can I…? Per negare scrivi cannot oppure can't.
-  status: draft
+  - id: can-0001
+    explanation: She can swim. Can non prende la s con he, she o it.
+    status: draft
+    distractors:
+      "0": Can non prende la s con he, she o it.
+  - id: can-0002
+    explanation: He can drive. Can non prende la s con he, she o it.
+    status: draft
+  - id: can-0003
+    explanation: My sister can sing. Can non prende la s con he, she o it.
+    status: draft
+  - id: can-0004
+    explanation: The bird can fly. Can non prende la s con he, she o it.
+    status: draft
+    distractors:
+      "1": Can non prende la s con he, she o it.
+  - id: can-0005
+    explanation: My son can read. Can non prende la s con he, she o it.
+    status: draft
+  - id: can-0006
+    explanation: Ana can dance. Can non prende la s con he, she o it.
+    status: draft
+  - id: can-0007
+    explanation: Can I play here? Dopo can serve il verbo base senza to.
+    status: draft
+    distractors:
+      "1": Dopo can serve il verbo base senza to.
+  - id: can-0008
+    explanation: We can play outside. Dopo can serve il verbo base senza to.
+    status: draft
+    distractors:
+      "0": Dopo can serve il verbo base senza to.
+  - id: can-0009
+    explanation: Can she play tennis? Dopo can serve il verbo base senza to.
+    status: draft
+  - id: can-0010
+    explanation: I can play chess. Dopo can serve il verbo base senza to.
+    status: draft
+    distractors:
+      "0": Dopo can serve il verbo base senza to.
+  - id: can-0011
+    explanation: He can't play today. Dopo can serve il verbo base senza to.
+    status: draft
+    distractors:
+      "1": Dopo can serve il verbo base senza to.
+  - id: can-0012
+    explanation: Can they play music? Dopo can serve il verbo base senza to.
+    status: draft
+  - id: can-0013
+    explanation: I can sing. Dopo «can» il verbo principale «sing» resta alla forma base senza «to».
+    status: draft
+  - id: can-0014
+    explanation: "Can you swim? Nelle domande non serve «do»: basta mettere «Can» davanti al soggetto «you»."
+    status: draft
+  - id: can-0015
+    explanation: She can ride a bike. Anche con «she», «can» non aggiunge mai la -s.
+    status: draft
+  - id: can-0016
+    explanation: They cannot come today. Il negativo di «can» è «cannot» (una parola sola) o «can’t», seguito dal
+      verbo base.
+    status: draft
+  - id: can-0017
+    explanation: Can we sit here? Metti «Can» prima di «we» per chiedere permesso.
+    status: draft
+  - id: can-0018
+    explanation: The baby can crawl. «Can» resta invariato con «the baby» ed è seguito da «crawl» alla forma base.
+    status: draft
+  - id: can-0019
+    explanation: Can I cook? Per fare una domanda con «can», inverti «I can» in «Can I».
+    status: draft
+  - id: can-0020
+    explanation: "She cannot walk. Per negare «can» non si usa «doesn’t»: si scrive «cannot» (o «can not» / «can’t»)."
+    status: draft
+  - id: can-0021
+    explanation: Can we help? Porta «can» all’inizio della frase prima di «we».
+    status: draft
+  - id: can-0022
+    explanation: Can Ben read? Metti «Can» davanti al nome proprio «Ben» e lascia «read» alla forma base.
+    status: draft
+  - id: can-0023
+    explanation: They cannot come. Al negativo «can» diventa «cannot» (o «can not» / «can’t») senza ausiliare «do».
+    status: draft
+  - id: can-0024
+    explanation: He can drive. A differenza degli altri verbi, «can» ha la stessa forma con «I» e con «he» (mai *cans).
+    status: draft

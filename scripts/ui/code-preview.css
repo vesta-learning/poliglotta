@@ -1,0 +1,4 @@
+pre.code-preview, pre.code-preview code {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;min-width:0}
+.code-preview .code-key {color:var(--accent);font-weight:600}
+.code-preview .code-string {color:color-mix(in srgb,var(--ink) 45%,#14996c)}
+.code-preview .code-literal {color:color-mix(in srgb,var(--ink) 45%,#7d7eff)}

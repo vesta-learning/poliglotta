@@ -25,7 +25,7 @@ questions:
     difficulty: 3
     tests: simultaneous-past-actions
     prompt: "While Mary was studying, John was cook dinner."
-    wrong_token: 5
+    wrong_token: 6
     accept: [cooking]
     status: reviewed
     reviewed_by: [team]

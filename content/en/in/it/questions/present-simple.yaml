@@ -1,123 +1,104 @@
 item: present-simple
 questions:
-- id: present-simple-0001
-  explanation: I walk to work. Il soggetto non è una terza persona singolare. Usa walk.
-  status: draft
-  distractors:
-    '0': Il soggetto non è una terza persona singolare. Usa walk.
-- id: present-simple-0002
-  explanation: They walk home every day. Il soggetto non è una terza persona singolare. Usa walk.
-  status: draft
-- id: present-simple-0003
-  explanation: We walk in the park on Mondays. Il soggetto non è una terza persona singolare. Usa walk.
-  status: draft
-- id: present-simple-0004
-  explanation: You walk very fast. Il soggetto non è una terza persona singolare. Usa walk.
-  status: draft
-  distractors:
-    '1': Il soggetto non è una terza persona singolare. Usa walk.
-- id: present-simple-0005
-  explanation: We eat at six. Con questo soggetto la forma base eat esprime l’abitudine.
-  status: draft
-  distractors:
-    '1': Con questo soggetto la forma base eat esprime l’abitudine.
-- id: present-simple-0006
-  explanation: I eat rice for lunch. Con questo soggetto la forma base eat esprime l’abitudine.
-  status: draft
-- id: present-simple-0007
-  explanation: My friends eat here on Fridays. Con questo soggetto la forma base eat esprime l’abitudine.
-  status: draft
-- id: present-simple-0008
-  explanation: You eat a lot of fruit. Con questo soggetto la forma base eat esprime l’abitudine.
-  status: draft
-  distractors:
-    '0': Con questo soggetto la forma base eat esprime l’abitudine.
-- id: present-simple-0009
-  explanation: They play tennis. Il verbo principale viene subito dopo il soggetto senza to.
-  status: draft
-  distractors:
-    '0': Il verbo principale viene subito dopo il soggetto senza to.
-- id: present-simple-0010
-  explanation: We play cards after dinner. Il verbo principale viene subito dopo il soggetto senza to.
-  status: draft
-  distractors:
-    '1': Il verbo principale viene subito dopo il soggetto senza to.
-- id: present-simple-0011
-  explanation: I play the piano. Il verbo principale viene subito dopo il soggetto senza to.
-  status: draft
-- id: present-simple-0012
-  explanation: My sisters play football. Il verbo principale viene subito dopo il soggetto senza to.
-  status: draft
-  distractors:
-    '1': Il verbo principale viene subito dopo il soggetto senza to.
-- id: present-simple-0013
-  explanation: I read at night. Una forma in -ing da sola non è il verbo finito della frase.
-  status: draft
-  distractors:
-    '1': Una forma in -ing da sola non è il verbo finito della frase.
-- id: present-simple-0014
-  explanation: You read every morning. Una forma in -ing da sola non è il verbo finito della frase.
-  status: draft
-- id: present-simple-0015
-  explanation: We read together before bed. Una forma in -ing da sola non è il verbo finito della frase.
-  status: draft
-- id: present-simple-0016
-  explanation: The children read comics. Una forma in -ing da sola non è il verbo finito della frase.
-  status: draft
-  distractors:
-    '0': Una forma in -ing da sola non è il verbo finito della frase.
-- id: present-simple-0017
-  explanation: We swim on Tuesdays. — Per routine e fatti abituali usa il present simple. Con I, you, we e they
-    usa il verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti al verbo
-    base.
-  status: draft
-- id: present-simple-0018
-  explanation: I love my school. — Per routine e fatti abituali usa il present simple. Con I, you, we e they usa
-    il verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti al verbo base.
-  status: draft
-- id: present-simple-0019
-  explanation: You live in a village. — Per routine e fatti abituali usa il present simple. Con I, you, we e they
-    usa il verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti al verbo
-    base.
-  status: draft
-- id: present-simple-0020
-  explanation: They take the train. — Per routine e fatti abituali usa il present simple. Con I, you, we e they
-    usa il verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti al verbo
-    base.
-  status: draft
-- id: present-simple-0021
-  explanation: Our friends make bread. — Per routine e fatti abituali usa il present simple. Con I, you, we e they
-    usa il verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti al verbo
-    base.
-  status: draft
-- id: present-simple-0022
-  explanation: The dogs sleep in the kitchen. — Per routine e fatti abituali usa il present simple. Con I, you,
-    we e they usa il verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti
-    al verbo base.
-  status: draft
-- id: present-simple-0023
-  explanation: We visit the zoo. — Per routine e fatti abituali usa il present simple. Con I, you, we e they usa
-    il verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti al verbo base.
-  status: draft
-- id: present-simple-0024
-  explanation: I listen to music. — Per routine e fatti abituali usa il present simple. Con I, you, we e they usa
-    il verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti al verbo base.
-  status: draft
-- id: present-simple-0025
-  explanation: They speak Polish. — Per routine e fatti abituali usa il present simple. Con I, you, we e they usa
-    il verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti al verbo base.
-  status: draft
-- id: present-simple-0026
-  explanation: You teach art. — Per routine e fatti abituali usa il present simple. Con I, you, we e they usa il
-    verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti al verbo base.
-  status: draft
-- id: present-simple-0027
-  explanation: The girls walk home. — Per routine e fatti abituali usa il present simple. Con I, you, we e they
-    usa il verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti al verbo
-    base.
-  status: draft
-- id: present-simple-0028
-  explanation: The trains stop here. — Per routine e fatti abituali usa il present simple. Con I, you, we e they
-    usa il verbo base senza to. Cerca espressioni come every day o on Fridays. Non inserire be davanti al verbo
-    base.
-  status: draft
+  - id: present-simple-0001
+    explanation: I walk to work. Il soggetto non è una terza persona singolare. Usa walk.
+    status: draft
+    distractors:
+      "0": Il soggetto non è una terza persona singolare. Usa walk.
+  - id: present-simple-0002
+    explanation: They walk home every day. Il soggetto non è una terza persona singolare. Usa walk.
+    status: draft
+  - id: present-simple-0003
+    explanation: We walk in the park on Mondays. Il soggetto non è una terza persona singolare. Usa walk.
+    status: draft
+  - id: present-simple-0004
+    explanation: You walk very fast. Il soggetto non è una terza persona singolare. Usa walk.
+    status: draft
+    distractors:
+      "1": Il soggetto non è una terza persona singolare. Usa walk.
+  - id: present-simple-0005
+    explanation: We eat at six. Con questo soggetto la forma base eat esprime l’abitudine.
+    status: draft
+    distractors:
+      "1": Con questo soggetto la forma base eat esprime l’abitudine.
+  - id: present-simple-0006
+    explanation: I eat rice for lunch. Con questo soggetto la forma base eat esprime l’abitudine.
+    status: draft
+  - id: present-simple-0007
+    explanation: My friends eat here on Fridays. Con questo soggetto la forma base eat esprime l’abitudine.
+    status: draft
+  - id: present-simple-0008
+    explanation: You eat a lot of fruit. Con questo soggetto la forma base eat esprime l’abitudine.
+    status: draft
+    distractors:
+      "0": Con questo soggetto la forma base eat esprime l’abitudine.
+  - id: present-simple-0009
+    explanation: They play tennis. Il verbo principale viene subito dopo il soggetto senza to.
+    status: draft
+    distractors:
+      "0": Il verbo principale viene subito dopo il soggetto senza to.
+  - id: present-simple-0010
+    explanation: We play cards after dinner. Il verbo principale viene subito dopo il soggetto senza to.
+    status: draft
+    distractors:
+      "1": Il verbo principale viene subito dopo il soggetto senza to.
+  - id: present-simple-0011
+    explanation: I play the piano. Il verbo principale viene subito dopo il soggetto senza to.
+    status: draft
+  - id: present-simple-0012
+    explanation: My sisters play football. Il verbo principale viene subito dopo il soggetto senza to.
+    status: draft
+    distractors:
+      "1": Il verbo principale viene subito dopo il soggetto senza to.
+  - id: present-simple-0013
+    explanation: I read at night. Una forma in -ing da sola non è il verbo finito della frase.
+    status: draft
+    distractors:
+      "1": Una forma in -ing da sola non è il verbo finito della frase.
+  - id: present-simple-0014
+    explanation: You read every morning. Una forma in -ing da sola non è il verbo finito della frase.
+    status: draft
+  - id: present-simple-0015
+    explanation: We read together before bed. Una forma in -ing da sola non è il verbo finito della frase.
+    status: draft
+  - id: present-simple-0016
+    explanation: The children read comics. Una forma in -ing da sola non è il verbo finito della frase.
+    status: draft
+    distractors:
+      "0": Una forma in -ing da sola non è il verbo finito della frase.
+  - id: present-simple-0017
+    explanation: We swim on Tuesdays. Con «we» il presente semplice usa la forma base «swim», senza -s.
+    status: draft
+  - id: present-simple-0018
+    explanation: I love my school. Con «I» il verbo «love» resta alla forma base.
+    status: draft
+  - id: present-simple-0019
+    explanation: You live in a village. Con «you» usa il verbo base «live», seguito dal luogo.
+    status: draft
+  - id: present-simple-0020
+    explanation: They take the train. Con «they» non si aggiunge la -s al verbo «take».
+    status: draft
+  - id: present-simple-0021
+    explanation: Our friends make bread. «Our friends» è plurale (equivale a «they»), quindi si usa «make».
+    status: draft
+  - id: present-simple-0022
+    explanation: The dogs sleep in the kitchen. «The dogs» è plurale, quindi il verbo «sleep» resta senza -s.
+    status: draft
+  - id: present-simple-0023
+    explanation: "We visit the zoo. Passando da «he» a «we», si toglie la -s finale: «visit»."
+    status: draft
+  - id: present-simple-0024
+    explanation: "I listen to music. Con «I», il verbo non prende la -s della terza persona: «listen»."
+    status: draft
+  - id: present-simple-0025
+    explanation: They speak Polish. Con «they» (plurale), togli la -s da «speaks» → «speak».
+    status: draft
+  - id: present-simple-0026
+    explanation: "You teach art. Con «you» sparisce la finale -es di «teaches»: resta la forma base «teach»."
+    status: draft
+  - id: present-simple-0027
+    explanation: The girls walk home. «The girls» è plurale, quindi usa la forma base «walk».
+    status: draft
+  - id: present-simple-0028
+    explanation: The trains stop here. «The trains» è plurale, quindi si perde la -s di «stops» → «stop».
+    status: draft

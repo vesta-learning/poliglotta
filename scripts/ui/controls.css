@@ -21,6 +21,7 @@
 }
 
 .floating-controls {
+  flex-direction:column-reverse;
   position: fixed;
   left: 1rem;
   bottom: 1rem;
@@ -77,6 +78,13 @@
   color: var(--ink);
   border: 1px solid var(--rule);
   box-shadow: 0 12px 28px #0003;
+}
+
+.floating-controls .language-picker input,
+.floating-controls .language-options {
+  left: 0;
+  right: auto;
+  inset-inline-start: auto;
 }
 
 .floating-controls .language-picker input {
@@ -391,7 +399,9 @@
 }
 
 .account-dialog {
+  box-sizing: border-box;
   width: min(29rem, calc(100vw - 2rem));
+  height: min(39.5rem, calc(100dvh - 2rem));
   max-height: calc(100dvh - 2rem);
   overflow: auto;
   padding: 0;
@@ -408,8 +418,11 @@
 }
 
 .account-shell {
+  box-sizing: border-box;
+  min-height: 100%;
   padding: 1.35rem 1.5rem 1.45rem;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
 }
 
@@ -482,8 +495,10 @@
 }
 
 .account-form {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.75rem;
+  flex: 1;
 }
 
 .account-form label {
@@ -557,6 +572,23 @@
   user-select: all;
 }
 
+.account-link {
+  align-self: flex-start;
+  padding: 0;
+  margin-top: -0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: 550 0.85rem var(--font-sans);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.account-link:hover {
+  color: var(--ink);
+}
+
 .account-hint {
   font-size: 0.8rem;
   color: var(--muted);
@@ -565,7 +597,7 @@
 .account-submit {
   width: 100%;
   min-height: 2.75rem;
-  margin-top: 0.2rem;
+  margin-top: auto;
 }
 
 .account-status {
@@ -728,16 +760,119 @@
 .prefs > div {
   position: absolute;
   inset-inline-end: 0;
-  top: calc(100% + 0.35rem);
-  min-width: 12.5rem;
-  z-index: 20;
+  top: calc(100% + 0.4rem);
+  width: min(16.5rem, calc(100vw - 2rem));
+  z-index: 30;
   display: grid;
-  gap: 0.7rem;
+  gap: 0.85rem;
   background: var(--panel);
   border: 1px solid var(--rule);
-  border-radius: 0.5rem;
-  padding: 0.85rem;
-  box-shadow: 0 12px 28px #0002;
+  border-radius: 0.75rem;
+  padding: 0.9rem;
+  box-shadow: 0 16px 36px color-mix(in srgb, #000 26%, transparent);
+}
+
+.prefs-group {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.prefs-kicker {
+  font: 700 0.7rem/1.2 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prefs-pills {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.prefs-pills-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.prefs-pills-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.prefs-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 550 0.82rem/1.2 var(--font-sans);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.prefs-pill-center {
+  justify-content: center;
+  padding-inline: 0.3rem;
+}
+
+.prefs-pill:hover {
+  border-color: var(--accent);
+}
+
+.prefs-pill[aria-pressed='true'] {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--ink);
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.prefs-swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.swatch-auto {
+  background: linear-gradient(135deg, #fbf9f1 50%, #141c2a 50%);
+}
+
+.swatch-paper {
+  background: #fbf9f1;
+}
+
+.swatch-light {
+  background: #ffffff;
+}
+
+.swatch-night {
+  background: #141c2a;
+}
+
+.prefs-focus-btn {
+  width: 100%;
+  min-height: 2.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 550 0.84rem/1.2 var(--font-sans);
+  cursor: pointer;
+}
+
+.prefs-focus-btn:hover {
+  border-color: var(--accent);
+}
+
+.prefs-focus-btn[aria-pressed='true'] {
+  background: var(--surface);
+  border-color: var(--accent);
+  font-weight: 650;
 }
 
 .prefs label {
@@ -766,4 +901,59 @@ progress {
 
 :root[data-theme='night'] progress {
   accent-color: var(--accent);
+}
+
+.floating-controls .language-picker {--menu-height:min(17.9rem,55vh,calc(100dvh - 8rem))}
+.floating-controls .language-picker input[type=search],
+.floating-controls .language-options {
+  width:min(20rem,calc(100vw - 2rem));max-width:none;box-sizing:border-box
+}
+.floating-controls .language-picker input[type=search] {
+  bottom:calc(100% + .45rem + var(--menu-height));margin:0;border-bottom:1px solid var(--rule)
+}
+.floating-controls .language-options {height:var(--menu-height)}
+.language-options button[aria-current=true]::after,select option:checked::after {
+  content:'✓';margin-inline-start:auto;color:var(--accent);font-weight:bold
+}
+.language-options button[aria-current=true] {
+  background:color-mix(in srgb,var(--accent) 15%,var(--panel));color:var(--ink)
+}
+.language-options button:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+select:not([multiple]) {cursor:pointer;border-radius:.55rem;color:var(--ink);background-color:var(--panel)}
+@supports (appearance:base-select) {
+  select:not([multiple]):not([size]),select:not([multiple]):not([size])::picker(select){appearance:base-select}
+  select::picker(select){
+    background:var(--panel);color:var(--ink);border:1px solid var(--rule);
+    border-radius:.75rem;padding:.3rem;box-shadow:0 10px 28px #0003;
+    margin-block:.3rem;max-height:min(22rem,55vh);min-width:min(11rem,90vw);max-width:92vw
+  }
+  select::picker-icon {color:var(--ink);font-size:.76em;align-self:center}
+  select:open::picker-icon {transform:rotate(180deg)}
+  select option {font:inherit;display:flex;align-items:center;gap:.8rem;padding:.6rem .8rem;border-radius:.45rem;white-space:normal}
+  select option::checkmark {display:none}
+  select option:checked {background:color-mix(in srgb,var(--accent) 15%,var(--panel));font-weight:650}
+  select option:hover,select option:focus-visible {background:var(--hover);outline:1px solid var(--accent);outline-offset:-1px}
+}
+.language-options.select-menu {position:fixed;inset:auto;margin:0;box-sizing:border-box;border-radius:.75rem}
+
+.review-dot {color:#946400}
+[data-theme=night] .review-dot {color:#ffcf56}
+.placement-link {display:inline-flex;align-items:center;font:600 .94rem var(--font-sans);color:var(--ink);background:var(--panel);border:1px solid var(--rule);padding:.75rem 1rem;border-radius:.65rem;text-decoration:none}
+.placement-link:hover {border-color:var(--accent)}
+.placement-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+
+.level-rails {display:flex; margin:.6rem auto 0; width:min(68rem,92%)}
+.level-rails a {display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.5rem .85rem;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:.7rem;font-weight:600}
+.level-rails a[rel=next] {margin-left:auto;flex-direction:row-reverse}
+.level-rails span {font:1.75rem/1 serif;color:var(--accent)}
+.level-rails a:is(:hover,:focus-visible) {background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:var(--accent)}
+body:has(main[data-page=quiz]) .level-rails,
+body:has(main[data-page=map]) .level-rails,
+body:has(main[data-page=contribute]) .level-rails {display:none}
+@media(min-width:80rem) and (min-height:26rem){
+ .level-rails {margin:0}
+ .level-rails a[rel] {position:fixed;top:5.5rem;bottom:8rem;width:3.25rem;padding:0;flex-direction:column;border-color:transparent}
+ .level-rails a[rel=prev] {left:.5rem}
+ .level-rails a[rel=next] {right:.5rem}
+ .level-rails span {font-size:2.6rem}
 }

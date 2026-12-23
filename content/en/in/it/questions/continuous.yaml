@@ -1,94 +1,85 @@
 item: continuous
 questions:
-- id: continuous-0001
-  explanation: She is making tea. Togli la e finale di make prima di aggiungere -ing.
-  status: draft
-  distractors:
-    '0': Togli la e finale di make prima di aggiungere -ing.
-- id: continuous-0002
-  explanation: I am making lunch. Togli la e finale di make prima di aggiungere -ing.
-  status: draft
-- id: continuous-0003
-  explanation: They are making a cake. Togli la e finale di make prima di aggiungere -ing.
-  status: draft
-- id: continuous-0004
-  explanation: Are you making soup? Togli la e finale di make prima di aggiungere -ing.
-  status: draft
-  distractors:
-    '1': Togli la e finale di make prima di aggiungere -ing.
-- id: continuous-0005
-  explanation: Dad is making coffee. Togli la e finale di make prima di aggiungere -ing.
-  status: draft
-- id: continuous-0006
-  explanation: We are making a list. Togli la e finale di make prima di aggiungere -ing.
-  status: draft
-- id: continuous-0007
-  explanation: He is running now. In run raddoppia la n prima di -ing.
-  status: draft
-  distractors:
-    '1': In run raddoppia la n prima di -ing.
-- id: continuous-0008
-  explanation: The boys are running home. In run raddoppia la n prima di -ing.
-  status: draft
-- id: continuous-0009
-  explanation: I am running in the park. In run raddoppia la n prima di -ing.
-  status: draft
-- id: continuous-0010
-  explanation: We are running outside. In run raddoppia la n prima di -ing.
-  status: draft
-  distractors:
-    '0': In run raddoppia la n prima di -ing.
-- id: continuous-0011
-  explanation: Is she running fast? In run raddoppia la n prima di -ing.
-  status: draft
-- id: continuous-0012
-  explanation: The dog is running away. In run raddoppia la n prima di -ing.
-  status: draft
-- id: continuous-0013
-  explanation: The boy is eating. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing. Con make
-    togli la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
-- id: continuous-0014
-  explanation: They are working. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing. Con make
-    togli la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
-- id: continuous-0015
-  explanation: I am cooking. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing. Con make togli
-    la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
-- id: continuous-0016
-  explanation: The bus is coming. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing. Con make
-    togli la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
-- id: continuous-0017
-  explanation: We are swimming. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing. Con make
-    togli la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
-- id: continuous-0018
-  explanation: The dog is barking. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing. Con
-    make togli la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
-- id: continuous-0019
-  explanation: She is dancing. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing. Con make
-    togli la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
-- id: continuous-0020
-  explanation: He is sitting. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing. Con make
-    togli la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
-- id: continuous-0021
-  explanation: I am writing. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing. Con make togli
-    la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
-- id: continuous-0022
-  explanation: They are swimming. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing. Con make
-    togli la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
-- id: continuous-0023
-  explanation: We are reading. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing. Con make
-    togli la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
-- id: continuous-0024
-  explanation: You are closing the door. — Per descrivere una scena in corso usa am, is o are e il verbo in -ing.
-    Con make togli la e finale e ottieni making. Con run raddoppia la n e ottieni running.
-  status: draft
+  - id: continuous-0001
+    explanation: She is making tea. Togli la e finale di make prima di aggiungere -ing.
+    status: draft
+    distractors:
+      "0": Togli la e finale di make prima di aggiungere -ing.
+  - id: continuous-0002
+    explanation: I am making lunch. Togli la e finale di make prima di aggiungere -ing.
+    status: draft
+  - id: continuous-0003
+    explanation: They are making a cake. Togli la e finale di make prima di aggiungere -ing.
+    status: draft
+  - id: continuous-0004
+    explanation: Are you making soup? Togli la e finale di make prima di aggiungere -ing.
+    status: draft
+    distractors:
+      "1": Togli la e finale di make prima di aggiungere -ing.
+  - id: continuous-0005
+    explanation: Dad is making coffee. Togli la e finale di make prima di aggiungere -ing.
+    status: draft
+  - id: continuous-0006
+    explanation: We are making a list. Togli la e finale di make prima di aggiungere -ing.
+    status: draft
+  - id: continuous-0007
+    explanation: He is running now. In run raddoppia la n prima di -ing.
+    status: draft
+    distractors:
+      "1": In run raddoppia la n prima di -ing.
+  - id: continuous-0008
+    explanation: The boys are running home. In run raddoppia la n prima di -ing.
+    status: draft
+  - id: continuous-0009
+    explanation: I am running in the park. In run raddoppia la n prima di -ing.
+    status: draft
+  - id: continuous-0010
+    explanation: We are running outside. In run raddoppia la n prima di -ing.
+    status: draft
+    distractors:
+      "0": In run raddoppia la n prima di -ing.
+  - id: continuous-0011
+    explanation: Is she running fast? In run raddoppia la n prima di -ing.
+    status: draft
+  - id: continuous-0012
+    explanation: The dog is running away. In run raddoppia la n prima di -ing.
+    status: draft
+  - id: continuous-0013
+    explanation: The boy is eating. «The boy» è singolare, quindi si costruisce il presente continuo con «is» + «eating».
+    status: draft
+  - id: continuous-0014
+    explanation: They are working. Con «they» il verbo «be» è «are», seguito dalla forma in -ing «working».
+    status: draft
+  - id: continuous-0015
+    explanation: I am cooking. Con «I» si usa «am» + «cooking» per un’azione in corso adesso.
+    status: draft
+  - id: continuous-0016
+    explanation: The bus is coming. «The bus» è singolare («is»); «come» perde la «e» finale muta prima di
+      aggiungere -ing.
+    status: draft
+  - id: continuous-0017
+    explanation: We are swimming. Con «we» serve «are»; «swim» raddoppia la «m» finale prima di -ing.
+    status: draft
+  - id: continuous-0018
+    explanation: The dog is barking. «The dog» richiede «is» + «barking» (aggiunta semplice di -ing).
+    status: draft
+  - id: continuous-0019
+    explanation: "She is dancing. Il verbo «dance» termina con «e» muta: la perde e diventa «dancing»."
+    status: draft
+  - id: continuous-0020
+    explanation: "He is sitting. «Sit» ha schema consonante-vocale-consonante su sillaba accentata: raddoppia la
+      «t» → «sitting»."
+    status: draft
+  - id: continuous-0021
+    explanation: "I am writing. «Write» perde la «e» finale muta prima di -ing: «writing» (una sola «t»)."
+    status: draft
+  - id: continuous-0022
+    explanation: "They are swimming. «Swim» termina in consonante-vocale-consonante: raddoppia la «m» → «swimming»."
+    status: draft
+  - id: continuous-0023
+    explanation: "We are reading. «Read» ha due vocali prima della consonante finale: aggiungi solo -ing, senza
+      raddoppiare."
+    status: draft
+  - id: continuous-0024
+    explanation: You are closing the door. «Close» perde la «e» finale prima di -ing → «closing».
+    status: draft

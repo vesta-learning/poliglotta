@@ -1,108 +1,102 @@
 item: possessive-adjectives
 questions:
-- id: possessive-adjectives-0001
-  explanation: This bag belongs to my mother. It is her bag. La proprietaria indicata è una donna. Il genere dell’oggetto
-    non conta.
-  status: draft
-  distractors:
-    '0': La proprietaria indicata è una donna. Il genere dell’oggetto non conta.
-- id: possessive-adjectives-0002
-  explanation: My sister owns this bike. It is her bike. La proprietaria indicata è una donna. Il genere dell’oggetto
-    non conta.
-  status: draft
-  distractors:
-    '1': La proprietaria indicata è una donna. Il genere dell’oggetto non conta.
-- id: possessive-adjectives-0003
-  explanation: The car belongs to my aunt. It is her car. La proprietaria indicata è una donna. Il genere dell’oggetto
-    non conta.
-  status: draft
-- id: possessive-adjectives-0004
-  explanation: The coat is hers. It is her coat. La proprietaria indicata è una donna. Il genere dell’oggetto non
-    conta.
-  status: draft
-  distractors:
-    '1': La proprietaria indicata è una donna. Il genere dell’oggetto non conta.
-- id: possessive-adjectives-0005
-  explanation: My grandmother owns this house. It is her house. La proprietaria indicata è una donna. Il genere
-    dell’oggetto non conta.
-  status: draft
-  distractors:
-    '0': La proprietaria indicata è una donna. Il genere dell’oggetto non conta.
-- id: possessive-adjectives-0006
-  explanation: The ticket is hers. It is her ticket. La proprietaria indicata è una donna. Il genere dell’oggetto
-    non conta.
-  status: draft
-- id: possessive-adjectives-0007
-  explanation: The boys open their books. Davanti al nome serve il possessivo their. They è un soggetto.
-  status: draft
-  distractors:
-    '1': Davanti al nome serve il possessivo their. They è un soggetto.
-- id: possessive-adjectives-0008
-  explanation: My parents love their garden. Davanti al nome serve il possessivo their. They è un soggetto.
-  status: draft
-  distractors:
-    '0': Davanti al nome serve il possessivo their. They è un soggetto.
-- id: possessive-adjectives-0009
-  explanation: The cats eat their food. Davanti al nome serve il possessivo their. They è un soggetto.
-  status: draft
-- id: possessive-adjectives-0010
-  explanation: They wash their hands. Davanti al nome serve il possessivo their. They è un soggetto.
-  status: draft
-  distractors:
-    '0': Davanti al nome serve il possessivo their. They è un soggetto.
-- id: possessive-adjectives-0011
-  explanation: The children pack their bags. Davanti al nome serve il possessivo their. They è un soggetto.
-  status: draft
-  distractors:
-    '1': Davanti al nome serve il possessivo their. They è un soggetto.
-- id: possessive-adjectives-0012
-  explanation: My friends ride their bikes. Davanti al nome serve il possessivo their. They è un soggetto.
-  status: draft
-- id: possessive-adjectives-0013
-  explanation: My shoes are clean. — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I →
-    my, you → your, he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
-- id: possessive-adjectives-0014
-  explanation: Her brother is here. — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I →
-    my, you → your, he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
-- id: possessive-adjectives-0015
-  explanation: Our cat is white. — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I → my,
-    you → your, he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
-- id: possessive-adjectives-0016
-  explanation: Their house is big. — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I →
-    my, you → your, he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
-- id: possessive-adjectives-0017
-  explanation: Your coat is wet. — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I → my,
-    you → your, he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
-- id: possessive-adjectives-0018
-  explanation: His bike is new. — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I → my,
-    you → your, he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
-- id: possessive-adjectives-0019
-  explanation: my friend — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I → my, you →
-    your, he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
-- id: possessive-adjectives-0020
-  explanation: our kitchen — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I → my, you
-    → your, he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
-- id: possessive-adjectives-0021
-  explanation: your address — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I → my, you
-    → your, he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
-- id: possessive-adjectives-0022
-  explanation: her desk — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I → my, you → your,
-    he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
-- id: possessive-adjectives-0023
-  explanation: its tail — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I → my, you → your,
-    he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
-- id: possessive-adjectives-0024
-  explanation: their homework — Davanti a un nome scegli il possessivo in base a chi possiede la cosa. I → my, you
-    → your, he → his, she → her, it → its, we → our, they → their. Non aggiungere l’articolo.
-  status: draft
+  - id: possessive-adjectives-0001
+    explanation: This bag belongs to my mother. It is her bag. La proprietaria indicata è una donna. Il genere
+      dell’oggetto non conta.
+    status: draft
+    distractors:
+      "0": La proprietaria indicata è una donna. Il genere dell’oggetto non conta.
+  - id: possessive-adjectives-0002
+    explanation: My sister owns this bike. It is her bike. La proprietaria indicata è una donna. Il genere
+      dell’oggetto non conta.
+    status: draft
+    distractors:
+      "1": La proprietaria indicata è una donna. Il genere dell’oggetto non conta.
+  - id: possessive-adjectives-0003
+    explanation: The car belongs to my aunt. It is her car. La proprietaria indicata è una donna. Il genere
+      dell’oggetto non conta.
+    status: draft
+  - id: possessive-adjectives-0004
+    explanation: The coat is hers. It is her coat. La proprietaria indicata è una donna. Il genere dell’oggetto non conta.
+    status: draft
+    distractors:
+      "1": La proprietaria indicata è una donna. Il genere dell’oggetto non conta.
+  - id: possessive-adjectives-0005
+    explanation: My grandmother owns this house. It is her house. La proprietaria indicata è una donna. Il genere
+      dell’oggetto non conta.
+    status: draft
+    distractors:
+      "0": La proprietaria indicata è una donna. Il genere dell’oggetto non conta.
+  - id: possessive-adjectives-0006
+    explanation: The ticket is hers. It is her ticket. La proprietaria indicata è una donna. Il genere
+      dell’oggetto non conta.
+    status: draft
+  - id: possessive-adjectives-0007
+    explanation: The boys open their books. Il gruppo corrisponde a they. Prima del nome usa il possessivo their.
+      Confronta They read e Their books.
+    status: draft
+    distractors:
+      "1": Il gruppo corrisponde a they. Prima del nome usa il possessivo their. Confronta They read e Their books.
+  - id: possessive-adjectives-0008
+    explanation: My parents love their garden. Il gruppo corrisponde a they. Prima del nome usa il possessivo
+      their. Confronta They read e Their books.
+    status: draft
+    distractors:
+      "0": Il gruppo corrisponde a they. Prima del nome usa il possessivo their. Confronta They read e Their books.
+  - id: possessive-adjectives-0009
+    explanation: The cats eat their food. Il gruppo corrisponde a they. Prima del nome usa il possessivo their.
+      Confronta They read e Their books.
+    status: draft
+  - id: possessive-adjectives-0010
+    explanation: They wash their hands. Il gruppo corrisponde a they. Prima del nome usa il possessivo their.
+      Confronta They read e Their books.
+    status: draft
+    distractors:
+      "0": Il gruppo corrisponde a they. Prima del nome usa il possessivo their. Confronta They read e Their books.
+  - id: possessive-adjectives-0011
+    explanation: The children pack their bags. Il gruppo corrisponde a they. Prima del nome usa il possessivo
+      their. Confronta They read e Their books.
+    status: draft
+    distractors:
+      "1": Il gruppo corrisponde a they. Prima del nome usa il possessivo their. Confronta They read e Their books.
+  - id: possessive-adjectives-0012
+    explanation: My friends ride their bikes. Il gruppo corrisponde a they. Prima del nome usa il possessivo
+      their. Confronta They read e Their books.
+    status: draft
+  - id: possessive-adjectives-0013
+    explanation: My shoes are clean. Il possessivo «My» precede il nome «shoes» e non cambia mai al plurale (mai *mys).
+    status: draft
+  - id: possessive-adjectives-0014
+    explanation: Her brother is here. Il possessivo si accorda con il possessore (lei → «Her»), non con «brother».
+    status: draft
+  - id: possessive-adjectives-0015
+    explanation: Our cat is white. «Our» corrisponde a «we» e sta subito prima di «cat», senza articolo «the».
+    status: draft
+  - id: possessive-adjectives-0016
+    explanation: Their house is big. Per indicare ciò che appartiene a «they», usa «Their» (attento a non
+      confonderlo con «there»).
+    status: draft
+  - id: possessive-adjectives-0017
+    explanation: Your coat is wet. Il possessivo di «you» è «Your» (senza apostrofo; «you’re» significa «you are»).
+    status: draft
+  - id: possessive-adjectives-0018
+    explanation: His bike is new. «His» si riferisce a un possessore maschile («he») e precede «bike».
+    status: draft
+  - id: possessive-adjectives-0019
+    explanation: my friend. L’aggettivo possessivo di «I» è «my».
+    status: draft
+  - id: possessive-adjectives-0020
+    explanation: our kitchen. L’aggettivo possessivo di «we» è «our».
+    status: draft
+  - id: possessive-adjectives-0021
+    explanation: your address. L’aggettivo possessivo di «you» è «your».
+    status: draft
+  - id: possessive-adjectives-0022
+    explanation: her desk. L’aggettivo possessivo di «she» è «her».
+    status: draft
+  - id: possessive-adjectives-0023
+    explanation: its tail. Per «it» si usa «its» senza apostrofo («it’s» vuol dire «it is»).
+    status: draft
+  - id: possessive-adjectives-0024
+    explanation: their homework. L’aggettivo possessivo di «they» è «their».
+    status: draft

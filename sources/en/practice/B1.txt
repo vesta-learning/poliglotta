@@ -1,11 +1,11 @@
-present-perfect-vs-past-simple|Use a simple past form for a dated occasion and a present perfect form for experience up to now.
+present-perfect-vs-past-simple|Use the past simple for a finished occasion. Use the present perfect for experience up to now when no finished occasion is specified. A finished date usually rules out the present perfect; a period introduced by since can include yesterday and continue to now.
 @ [visited/has visited] & in 2015.
 Have the % ever [seen/saw] this #?
 We [met/have met] @ last April.
 The % [arrived/have arrived] in & yesterday.
 I've never [been/was] to the #.
 @ [left/has left] the # two days ago.
-!I [went/have gone] there last May.|I [bought/have bought] this passport holder in 2016.|We [lost/have lost] yesterday.|Have you ever [eaten/ate] eel?
+!I [went/have gone] there last May.|I [bought/have bought] this passport holder in 2016.|Yesterday we [lost/have lost] our keys.|Have you ever [eaten/ate] eel?
 perfect-continuous|Have been plus an -ing form highlights the duration or recent activity behind a present result.
 @ has been [working/work] at the # since May.
 The % [have/has] been waiting in & for hours.
@@ -118,7 +118,7 @@ We went to &, [didn't we/haven't we]?
 The % can't stay, [can they/do they]?
 You'll help @, [won't you/aren't you]?
 !It's cold, [isn't it/doesn't it]?|We can go, [can't we/don't we]?|She left, [didn't she/hasn't she]?|You haven't paid, [have you/did you]?
-passive|Match be to the new subject and time. Keep the lexical verb in its past participle form.
+passive|Match be to the new subject and the time reference. Use the past participle of the main verb, not its past simple form.
 The # [was/were] painted by @.
 The % [were/was] interviewed in &.
 A prize was [given/gave] to @.
@@ -126,7 +126,7 @@ Two maps of & were [sent/send] to the #.
 The # is [visited/visits] by many people.
 The % are [shown/show] the new room by @.
 !The walls [were/was] painted.|The note was [written/wrote] by Jo.|Rice is [grown/grow] here.|The song [was/were] recorded live.
-defining-relative|A defining clause identifies the noun. An object relative may be omitted. Do not repeat that object inside the clause.
+defining-relative|A defining relative clause identifies which person or thing you mean. You can omit an object relative pronoun, but do not repeat the object inside the clause.
 The map [I bought/I bought it] in & was useful.
 The # [we visited/we visited it] was closed.
 The % [we met/we met them] knew @.
@@ -134,7 +134,7 @@ The person [who called/call] lives in &.
 The letter [@ wrote/@ wrote it] arrived.
 The train [we took/we took it] to & was late.
 !The bag [I lost/I lost it] was red.|The book [she chose/she chose it] sold well.|The man [I saw/I saw him] waved.|The song [we heard/we heard it] was new.
-nondefining-relative|Extra information about an identified noun is set off with commas. Use who or which rather than that.
+nondefining-relative|Set non-defining relative clauses off with commas. Use who for people and which for things, not that.
 @, [who/that] lives in &, called today.
 The #, [which/that] opened yesterday, is busy.
 &, [which/that] I visited in May, was lovely.
@@ -142,7 +142,7 @@ My friends, [who/that] work at the #, know @.
 The new map of &, [which/that] arrived today, is clear.
 @, [whose/who's] sister lives in &, is away.
 !Lily, [who/that] is ten, sings.|My coat, [which/that] is new, tore.|Ada, [whose/who's] cat ran away, called.|Rome, [which/that] I love, is busy.
-reflexives|A reflexive object refers back to the subject. Match both number and person.
+reflexives|Use a reflexive pronoun when the object refers to the subject. Match its person and number: myself, yourself, himself, herself, itself, ourselves, yourselves or themselves.
 The % taught [themselves/ourselves] English.
 I introduced [myself/yourself] to @.
 We enjoyed [ourselves/ourself] in &.
@@ -150,7 +150,7 @@ Please introduce [yourself/myself] to @.
 The machine at the # switches [itself/themselves] off.
 The % hurt [themselves/themself] by accident.
 !He cut [himself/yourself] while shaving.|We taught [ourselves/ourself].|The twins saw [themselves/itself] in the mirror.|I made it [myself/himself].
-quantifiers|A few signals some countable items. Few stresses scarcity. Use little rather than few for an uncountable amount.
+quantifiers|Use few and a few with plural count nouns. A few means some; few stresses that there are not many. Use little or a little with uncountable nouns.
 @ has a [few/little] friends in &.
 There is very [little/few] time to visit the #.
 The % need a [little/few] help from @.
@@ -158,7 +158,7 @@ We have very [few/little] tickets for ^.
 Only a [few/little] people visited the #.
 @ has very [little/few] money left.
 !A [few/little] seats remain.|There is [little/few] hope.|I need a [little/few] water.|Three places are still free. “There are [a few/a little] places left, so come along!”
-articles-generic|A bare plural can name a whole class. Use the for a particular group that both speakers can identify.
+articles-generic|Use a bare plural to make a general statement about a class. Use the when the context identifies a particular group.
 Refer to the profession in general: [%/the % in this room] need training.
 Please return [the/a] keys I lent you in &.
 @ bought a map. [The/An] same map is now missing.
@@ -166,7 +166,7 @@ We visited the #. [The/An] same building is still open.
 @ wants [an/a] answer today.
 I need [a/an] ticket to &.
 !I saw a dog. [The/An] same dog barked.|I need [an/a] idea.|She found [a/an] coin.|In general, [birds/a birds] have wings.
-contrast|Although often introduces a full clause. Despite takes a noun phrase or an -ing form. Although can also introduce a reduced clause such as although tired.
+contrast|Although introduces a clause with a subject and verb, or a reduced clause such as although tired. Despite takes a noun phrase or an -ing form, not a finite clause.
 [Although/Despite] @ was ill, we met in &.
 [Despite/Although] the rain, the % came.
 We visited the # [despite/although] our exhaustion.
@@ -174,7 +174,7 @@ We visited the # [despite/although] our exhaustion.
 @ stayed [despite/although] the noise outside.
 [Although/Despite] the % disagreed, they listened.
 !We left [despite/although] the fog.|[Although/Despite] it hurt, I ran.|[Despite/Although] our defeat, we smiled.|The match was cancelled [despite/although] the excellent weather.
-reason-result|Use so before an adjective and such before a noun phrase. A following that clause expresses a result.
+reason-result|Use so before an adjective or adverb and such before a noun phrase. A that-clause can state the resulting consequence.
 @ was [so/such] tired that we stopped.
 It was [such a/so a] long journey to & that I slept.
 The # was [so/such] busy that we left.
@@ -182,7 +182,7 @@ The % made [such/so] good progress that we celebrated.
 There were [so/such] many people at the # that we waited.
 @ spoke [so/such] quietly that I missed the name.
 !It was [so/such] cold that we ran.|It was [such a/so a] surprise that I cried.|He ate [so/such] much that he felt ill.|They were [so/such] tired that they slept.
-gerund-subject|An activity expressed by an -ing clause usually counts as one thing and takes a singular verb.
+gerund-subject|When an -ing clause names an activity as the subject, it normally takes a singular verb.
 Living in & [costs/cost] money.
 Helping the % [takes/take] patience.
 Visiting the # [is/are] free.
@@ -190,7 +190,7 @@ Working with @ [makes/make] me happy.
 Travelling to & [requires/require] planning.
 Teaching the % [keeps/keep] me busy.
 !Cooking [takes/take] time.|Finding keys [is/are] hard.|Reading novels [helps/help] me.|Walking dogs [keeps/keep] us fit.
-future-continuous|Use will be plus -ing for an activity in progress at a future moment.
+future-continuous|Use will be plus the -ing form for an activity that will be in progress at a stated future time.
 @ will be [flying/fly] to & at noon.
 This time tomorrow the % will be [waiting/wait] outside the #.
 Will you be [seeing/see] @ on ^?
@@ -198,7 +198,7 @@ We'll be [working/work] in & all morning.
 The % won't be [staying/stay] with @ next week.
 At six I'll be [walking/walk] past the #.
 !They will be [sleeping/sleep].|We'll be [travelling/travel].|Will she be [working/work]?|He'll be [cooking/cook] at noon.
-agreement-responses|Use so for positive agreement and neither for negative agreement. Put the matching auxiliary before the subject.
+agreement-responses|Use so + auxiliary + subject to agree with a positive statement, and neither + auxiliary + subject to agree with a negative one. Match the auxiliary to the original verb and tense.
 Agree with the speaker: “I know @.” “So [do I/I do].”
 “I haven't been to &.” “Neither [have I/I have].”
 Add your group: The % can swim. So [can we/we can].
@@ -206,7 +206,7 @@ Add yourself: @ is tired. So [am I/I am].
 We didn't visit the #. Neither [did they/they did].
 The % won't go. Neither [will I/I will].
 !I love it. So [do we/are we].|I'm not ready. Neither [am I/do I].|We can sing. So [can I/do I].|I left. So [did he/does he].
-participial-adjectives|The -ing adjective describes the stimulus. The -ed adjective describes the person experiencing a feeling.
+participial-adjectives|Use an -ing adjective for what causes a reaction and an -ed adjective for the person who experiences it.
 The delay annoyed @. It was [annoying/annoyed].
 The % felt [confused/confusing] by the instructions.
 The news from & was [surprising/surprised] to us.
@@ -214,7 +214,7 @@ The news from & was [surprising/surprised] to us.
 The trip to & made us tired. It was [tiring/tired].
 The lecture interested the %. It was [interesting/interested].
 !I was [amazed/amazing] by it.|The noise was [annoying/annoyed].|He felt [bored/boring] by the film.|The news was [shocking/shocked].
-verb-preposition|Learn a verb together with its usual preposition. The following object may be a noun or pronoun.
+verb-preposition|Some verbs select a particular preposition. Learn the verb and preposition together; the preposition can be followed by a noun, pronoun or -ing form.
 We depend [on/of] @.
 The % listened [to/at] the guide.
 I apologised [to/at] @ for leaving.
@@ -222,7 +222,7 @@ We arrived [in/on] & at dawn.
 @ waited [for/at] the % outside.
 The % agreed [with/at] @ about the cost.
 !Listen [to/at] me.|It depends [on/of] price.|We apologised [for/of] leaving.|She agreed [with/at] him.
-adjective-preposition|When a preposition follows an adjective, use an -ing form for an activity after it.
+adjective-preposition|After a preposition, use a noun or an -ing form. Do not use a to-infinitive directly after the preposition.
 @ is good at [drawing/draw] maps.
 The % are interested in [visiting/visit] &.
 I am tired of [waiting/wait] for @.
@@ -230,7 +230,7 @@ We are keen on [exploring/explore] the #.
 @ is afraid of [flying/fly] to &.
 The % are excited about [meeting/meet] @.
 !She's good at [skiing/ski].|I'm tired of [losing/lose].|He's keen on [fishing/fish].|They're interested in [learning/learn].
-phrasal-transitivity|Some verb and particle combinations take no object. With a separable combination put a pronoun object in the middle.
+phrasal-transitivity|Some phrasal verbs are intransitive and take no object. With a separable phrasal verb, place a short pronoun object between the verb and particle.
 The % need a lift. @ will [pick them up/pick up them].
 The lights at the # are on. [Switch them off/Switch off them].
 The plane to & [took off/took off it] at noon.
@@ -238,7 +238,7 @@ The plane to & [took off/took off it] at noon.
 The % found a note and [threw it away/threw away it].
 I looked the # up. I [looked it up/looked up it] online.
 !The radio is loud. [Turn it down/Turn down it].|The form is here. [Fill it in/Fill in it].|The book fell. [Pick it up/Pick up it].|My scarf was wet. I [took it off/took off it].
-other-another|Another means one more. The other refers to the remaining member of an identified pair. Others can stand alone.
+other-another|Another means one more or a different one. The other identifies the remaining member of a known pair or set. Others is a plural pronoun and can stand alone.
 @ ordered [another/others] drink.
 The % need [another/other] day in &.
 We saw two doors at the #. One was red and [the other/others] was blue.
@@ -246,7 +246,7 @@ Some % stayed and [others/other] went home.
 @ has two tickets. One is for me and [the other/others] is for you.
 I'd like to spend [another/others] week in &.
 !I need [another/others] pen.|Some came. [Others/Other] stayed.|Of two bags, one is red and [the other/others] is blue.|We ordered exactly two pizzas. One has arrived. We are still waiting for [the other/another two].
-either-neither|Either permits one of two options. Neither excludes both. Use a singular noun immediately after either or neither.
+either-neither|Either refers to one of two options and neither to not one or the other. When followed directly by a count noun, use the singular form.
 Both routes to & are closed. [Neither/Either] route is open.
 @ dislikes both plans. [Neither/Either] plan appeals to @.
 The % accept both dates. [Either/Neither] date is fine.
@@ -254,7 +254,7 @@ Both doors at the # are locked. [Neither/Either] door is unlocked.
 @ can take either [train/trains] to &.
 Neither [route/routes] to the # is short.
 !Both fail. [Neither/Either] works.|Pick either [card/cards].|Both fit. [Either/Neither] is fine.|Neither [answer/answers] is right.
-past-ability|For a particular successful effort use managed to plus a base verb. Could describes general ability in the past.
+past-ability|Use managed to for success in a particular situation. Could commonly describes general past ability, rather than a single successful event.
 @ managed [to reach/reaching] & before dark.
 As children the % could [swim/to swim] well.
 We managed [to enter/entering] the # at last.

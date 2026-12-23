@@ -1,102 +1,90 @@
 item: time-prepositions
 questions:
-- id: time-prepositions-0001
-  explanation: I start at six o'clock. The clue is a specific clock time.
-  status: draft
-  distractors:
-    '0': The clue is a specific clock time.
-- id: time-prepositions-0002
-  explanation: We meet at noon. The clue is a specific clock time.
-  status: draft
-  distractors:
-    '1': The clue is a specific clock time.
-- id: time-prepositions-0003
-  explanation: He eats at 12:30. The clue is a specific clock time.
-  status: draft
-- id: time-prepositions-0004
-  explanation: The film starts at eight. The clue is a specific clock time.
-  status: draft
-  distractors:
-    '1': The clue is a specific clock time.
-- id: time-prepositions-0005
-  explanation: She gets up at seven. The clue is a specific clock time.
-  status: draft
-  distractors:
-    '0': The clue is a specific clock time.
-- id: time-prepositions-0006
-  explanation: The shop closes at 5 pm. The clue is a specific clock time.
-  status: draft
-- id: time-prepositions-0007
-  explanation: We play on Friday. The phrase names a particular day of the week.
-  status: draft
-  distractors:
-    '1': The phrase names a particular day of the week.
-- id: time-prepositions-0008
-  explanation: School starts on Monday. The phrase names a particular day of the week.
-  status: draft
-  distractors:
-    '0': The phrase names a particular day of the week.
-- id: time-prepositions-0009
-  explanation: I work on Tuesday morning. The phrase names a particular day of the week.
-  status: draft
-- id: time-prepositions-0010
-  explanation: She visits on Sunday. The phrase names a particular day of the week.
-  status: draft
-  distractors:
-    '0': The phrase names a particular day of the week.
-- id: time-prepositions-0011
-  explanation: He runs on Saturday afternoon. The phrase names a particular day of the week.
-  status: draft
-  distractors:
-    '1': The phrase names a particular day of the week.
-- id: time-prepositions-0012
-  explanation: We meet on Thursday evening. The phrase names a particular day of the week.
-  status: draft
-- id: time-prepositions-0013
-  explanation: We start at noon. — Use at for a clock time, on for a day or date and in for a month or year. In
-    the morning becomes on Monday morning when you name the day.
-  status: draft
-- id: time-prepositions-0014
-  explanation: My birthday is in April. — Use at for a clock time, on for a day or date and in for a month or year.
-    In the morning becomes on Monday morning when you name the day.
-  status: draft
-- id: time-prepositions-0015
-  explanation: They leave on Sunday. — Use at for a clock time, on for a day or date and in for a month or year.
-    In the morning becomes on Monday morning when you name the day.
-  status: draft
-- id: time-prepositions-0016
-  explanation: I wake up at six. — Use at for a clock time, on for a day or date and in for a month or year. In
-    the morning becomes on Monday morning when you name the day.
-  status: draft
-- id: time-prepositions-0017
-  explanation: School ends in June. — Use at for a clock time, on for a day or date and in for a month or year.
-    In the morning becomes on Monday morning when you name the day.
-  status: draft
-- id: time-prepositions-0018
-  explanation: The game is on Friday. — Use at for a clock time, on for a day or date and in for a month or year.
-    In the morning becomes on Monday morning when you name the day.
-  status: draft
-- id: time-prepositions-0019
-  explanation: at nine o'clock — Use at for a clock time, on for a day or date and in for a month or year. In the
-    morning becomes on Monday morning when you name the day.
-  status: draft
-- id: time-prepositions-0020
-  explanation: on Wednesday — Use at for a clock time, on for a day or date and in for a month or year. In the morning
-    becomes on Monday morning when you name the day.
-  status: draft
-- id: time-prepositions-0021
-  explanation: in February — Use at for a clock time, on for a day or date and in for a month or year. In the morning
-    becomes on Monday morning when you name the day.
-  status: draft
-- id: time-prepositions-0022
-  explanation: on Sunday evening — Use at for a clock time, on for a day or date and in for a month or year. In
-    the morning becomes on Monday morning when you name the day.
-  status: draft
-- id: time-prepositions-0023
-  explanation: in 2020 — Use at for a clock time, on for a day or date and in for a month or year. In the morning
-    becomes on Monday morning when you name the day.
-  status: draft
-- id: time-prepositions-0024
-  explanation: at half past three — Use at for a clock time, on for a day or date and in for a month or year. In
-    the morning becomes on Monday morning when you name the day.
-  status: draft
+  - id: time-prepositions-0001
+    explanation: I start at six o'clock. The clue is a specific clock time.
+    status: draft
+    distractors:
+      "0": The clue is a specific clock time.
+  - id: time-prepositions-0002
+    explanation: We meet at noon. The clue is a specific clock time.
+    status: draft
+    distractors:
+      "1": The clue is a specific clock time.
+  - id: time-prepositions-0003
+    explanation: He eats at 12:30. The clue is a specific clock time.
+    status: draft
+  - id: time-prepositions-0004
+    explanation: The film starts at eight. The clue is a specific clock time.
+    status: draft
+    distractors:
+      "1": The clue is a specific clock time.
+  - id: time-prepositions-0005
+    explanation: She gets up at seven. The clue is a specific clock time.
+    status: draft
+    distractors:
+      "0": The clue is a specific clock time.
+  - id: time-prepositions-0006
+    explanation: The shop closes at 5 pm. The clue is a specific clock time.
+    status: draft
+  - id: time-prepositions-0007
+    explanation: We play on Friday. The phrase names a particular day of the week.
+    status: draft
+    distractors:
+      "1": The phrase names a particular day of the week.
+  - id: time-prepositions-0008
+    explanation: School starts on Monday. The phrase names a particular day of the week.
+    status: draft
+    distractors:
+      "0": The phrase names a particular day of the week.
+  - id: time-prepositions-0009
+    explanation: I work on Tuesday morning. The phrase names a particular day of the week.
+    status: draft
+  - id: time-prepositions-0010
+    explanation: She visits on Sunday. The phrase names a particular day of the week.
+    status: draft
+    distractors:
+      "0": The phrase names a particular day of the week.
+  - id: time-prepositions-0011
+    explanation: He runs on Saturday afternoon. The phrase names a particular day of the week.
+    status: draft
+    distractors:
+      "1": The phrase names a particular day of the week.
+  - id: time-prepositions-0012
+    explanation: We meet on Thursday evening. The phrase names a particular day of the week.
+    status: draft
+  - id: time-prepositions-0013
+    explanation: We start at noon. Use "at" with clock times and fixed points like "noon".
+    status: draft
+  - id: time-prepositions-0014
+    explanation: My birthday is in April. Always use "in" with months ("April").
+    status: draft
+  - id: time-prepositions-0015
+    explanation: They leave on Sunday. Use "on" with days of the week ("Sunday").
+    status: draft
+  - id: time-prepositions-0016
+    explanation: I wake up at six. Clock times ("six") take the preposition "at".
+    status: draft
+  - id: time-prepositions-0017
+    explanation: School ends in June. Months like "June" always take "in".
+    status: draft
+  - id: time-prepositions-0018
+    explanation: The game is on Friday. Days of the week ("Friday") take "on".
+    status: draft
+  - id: time-prepositions-0019
+    explanation: at nine o'clock. It is an exact clock time, so use "at".
+    status: draft
+  - id: time-prepositions-0020
+    explanation: on Wednesday. Days of the week take "on".
+    status: draft
+  - id: time-prepositions-0021
+    explanation: in February. Months on their own take "in".
+    status: draft
+  - id: time-prepositions-0022
+    explanation: on Sunday evening. When a day is named ("Sunday evening"), use "on" rather than "in".
+    status: draft
+  - id: time-prepositions-0023
+    explanation: in 2020. Years ("2020") always take "in".
+    status: draft
+  - id: time-prepositions-0024
+    explanation: at half past three. It is a specific clock time (3:30), so use "at".
+    status: draft

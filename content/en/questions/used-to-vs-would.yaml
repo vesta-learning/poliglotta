@@ -15,7 +15,7 @@ questions:
     type: gap
     difficulty: 3
     tests: past-habits-would
-    prompt: "Every summer, we ___ (visit) our grandparents in the countryside."
+    prompt: "Every summer, we ___ visit our grandparents in the countryside."
     accept: [would, used to]
     status: reviewed
     reviewed_by: [team]
@@ -26,6 +26,6 @@ questions:
     tests: stative-verbs-restriction
     prompt: "When she was young, she would have a red bike"
     wrong_token: 5
-    accept: ["used to have"]
+    accept: ["used to"]
     status: reviewed
     reviewed_by: [team]

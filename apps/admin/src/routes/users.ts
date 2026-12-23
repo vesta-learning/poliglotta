@@ -220,11 +220,12 @@ export async function handleGetMe(db: D1Database, utente: AuthUser): Promise<Res
   const row = await db
     .prepare(
       `SELECT u.id, u.email, u.ruolo, u.trusted,
-              p.username, p.public_profile, p.website_url, p.github_url, p.linkedin_url, p.bio,
+              p.username, p.public_profile, p.website_url, p.github_url, p.linkedin_url, p.bio, l.studying, l.known,
               r.credibility, r.xp, r.votes_aligned, r.votes_misaligned, r.teacher_agreements
        FROM utenti u
        LEFT JOIN user_profiles p ON p.user_id = u.id
        LEFT JOIN user_reputation r ON r.user_id = u.id
+       LEFT JOIN profile_languages l ON l.user_id = u.id
        WHERE u.id = ?`,
     )
     .bind(utente.id)
@@ -239,6 +240,8 @@ export async function handleGetMe(db: D1Database, utente: AuthUser): Promise<Res
       github_url: string | null
       linkedin_url: string | null
       bio: string | null
+      studying: string | null
+      known: string | null
       credibility: number | null
       xp: number | null
       votes_aligned: number | null
@@ -270,6 +273,7 @@ export async function handleGetMe(db: D1Database, utente: AuthUser): Promise<Res
       github_url: row.github_url ?? null,
       linkedin_url: row.linkedin_url ?? null,
       bio: row.bio ?? null,
+      ...(row.studying ? { languages: { studying: JSON.parse(row.studying), known: JSON.parse(row.known || "[]") } } : {}),
       reputation,
     },
   })
@@ -352,7 +356,7 @@ export async function handleUpdateProfile(
   const bio = bioInput !== undefined ? bioInput : (existing?.bio ?? null)
   const now = new Date().toISOString()
 
-  await db
+  const profile = db
     .prepare(
       `INSERT INTO user_profiles (user_id, username, public_profile, website_url, github_url, linkedin_url, bio, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -365,7 +369,17 @@ export async function handleUpdateProfile(
          updated_at = excluded.updated_at`,
     )
     .bind(utente.id, username, publicProfile ? 1 : 0, websiteUrl, githubUrl, linkedinUrl, bio, now)
-    .run()
+  if (body.languages !== undefined) {
+    const langs = body.languages as { studying?: unknown; known?: unknown } | null
+    const valid = (codes: unknown): codes is string[] => Array.isArray(codes) && codes.length <= 50 &&
+      codes.every(code => typeof code === 'string' && /^[a-z]{2,3}$/.test(code))
+    if (!valid(langs?.studying) || !valid(langs?.known))
+      return Response.json({ error: 'Usa codici ISO delle lingue' }, { status: 400 })
+    await db.batch([profile, db.prepare(
+      'INSERT OR REPLACE INTO profile_languages (user_id, studying, known) VALUES (?, ?, ?)',
+    ).bind(utente.id, JSON.stringify([...new Set(langs.studying)]), JSON.stringify([...new Set(langs.known)]))])
+  } else await profile.run()
+
 
   return Response.json({
     profile: {
@@ -442,7 +456,9 @@ export async function handleSaveProgress(
   return Response.json({ payload: value, updated_at: now })
 }
 
-export async function handleLeaderboard(db: D1Database): Promise<Response> {
+export async function handleLeaderboard(db: D1Database, course: string | null = null): Promise<Response> {
+  const match = course === 'de' ? "LIKE 'de-%'" : course === 'en' ? "NOT LIKE 'de-%'" : ''
+  const scope = (alias: string) => match ? ' AND ' + alias + '.item_slug ' + match : ''
   const { results } = await db
     .prepare(
       `SELECT
@@ -450,19 +466,26 @@ export async function handleLeaderboard(db: D1Database): Promise<Response> {
          u.ruolo,
          (
            (SELECT COUNT(*) FROM proposte pr
-            WHERE pr.user_id = u.id AND pr.status = 'approved'
+            WHERE pr.user_id = u.id AND pr.status = 'approved'${scope('pr')}
               AND NOT EXISTS (
                 SELECT 1 FROM content_revisions cr
                 WHERE cr.proposal_id = pr.id
               ))
            +
            (SELECT COUNT(*) FROM content_revisions cr
-            WHERE cr.author_id = u.id AND cr.reverted_at IS NULL)
+            WHERE cr.author_id = u.id AND cr.reverted_at IS NULL${scope('cr')})
          ) AS contributions,
+         (SELECT GROUP_CONCAT(DISTINCT CASE WHEN c.item_slug LIKE 'de-%' THEN 'de' ELSE 'en' END)
+          FROM (
+            SELECT author_id AS owner, item_slug FROM content_revisions WHERE reverted_at IS NULL
+            UNION ALL
+            SELECT user_id, item_slug FROM proposte pr WHERE status='approved'
+              AND NOT EXISTS (SELECT 1 FROM content_revisions cr WHERE cr.proposal_id=pr.id)
+          ) c WHERE c.owner=u.id) AS courses,
          p.website_url,
          p.github_url,
          p.linkedin_url,
-         p.bio,
+         p.bio, l.studying, l.known,
          COALESCE(r.credibility, 1.0) AS credibility,
          COALESCE(r.xp, 0) AS xp,
          COALESCE(r.votes_aligned, 0) AS votes_aligned,
@@ -471,18 +494,22 @@ export async function handleLeaderboard(db: D1Database): Promise<Response> {
        FROM utenti u
        JOIN user_profiles p ON p.user_id = u.id
        LEFT JOIN user_reputation r ON r.user_id = u.id
-       WHERE p.public_profile = 1
-       ORDER BY (contributions * 50 + COALESCE(r.xp, 0)) DESC, p.username ASC
+       LEFT JOIN profile_languages l ON l.user_id = u.id
+       WHERE p.public_profile = 1 ${match ? 'AND contributions > 0' : ''}
+       ORDER BY ${match ? 'contributions' : '(contributions * 50 + COALESCE(r.xp, 0))'} DESC, p.username ASC
        LIMIT 100`,
     )
     .all<{
       username: string
       ruolo: UserRole
+      courses: string | null
       contributions: number
       website_url: string | null
       github_url: string | null
       linkedin_url: string | null
       bio: string | null
+      studying: string | null
+      known: string | null
       credibility: number
       xp: number
       votes_aligned: number
@@ -495,10 +522,12 @@ export async function handleLeaderboard(db: D1Database): Promise<Response> {
       username: row.username,
       ruolo: row.ruolo,
       contributions: Number(row.contributions),
+      courses: row.courses?.split(",").sort() ?? [],
       website_url: row.website_url ?? null,
       github_url: row.github_url ?? null,
       linkedin_url: row.linkedin_url ?? null,
       bio: row.bio ?? null,
+      ...(row.studying ? { languages: { studying: JSON.parse(row.studying), known: JSON.parse(row.known || "[]") } } : {}),
       reputation: formatReputation({
         credibility: row.credibility,
         xp: row.xp,
@@ -522,24 +551,22 @@ export async function handleAdminListUsers(
   const url = new URL(req.url)
   const q = url.searchParams.get('q')?.trim().toLowerCase() ?? ''
 
+  const selectCols =
+    `SELECT u.id, p.username, u.email, u.ruolo, u.trusted, p.public_profile, u.created_at, ` +
+    `COALESCE(r.xp, 0) AS xp, COALESCE(r.level, 1) AS level, ` +
+    `CASE WHEN s.editor IS NOT NULL THEN 1 ELSE 0 END AS suspended ` +
+    `FROM utenti u ` +
+    `LEFT JOIN user_profiles p ON p.user_id = u.id ` +
+    `LEFT JOIN user_reputation r ON r.user_id = u.id ` +
+    `LEFT JOIN suspended_editors s ON s.editor = u.id `
+
   const stmt = q
     ? db
         .prepare(
-          `SELECT u.id, p.username, u.email, u.ruolo, u.trusted, p.public_profile, u.created_at
-           FROM utenti u
-           LEFT JOIN user_profiles p ON p.user_id = u.id
-           WHERE LOWER(COALESCE(p.username, '')) LIKE ? OR LOWER(u.email) LIKE ?
-           ORDER BY u.created_at DESC
-           LIMIT 200`,
+          `${selectCols} WHERE LOWER(COALESCE(p.username, '')) LIKE ? OR LOWER(u.email) LIKE ? ORDER BY u.created_at DESC LIMIT 200`,
         )
         .bind(`%${q}%`, `%${q}%`)
-    : db.prepare(
-        `SELECT u.id, p.username, u.email, u.ruolo, u.trusted, p.public_profile, u.created_at
-         FROM utenti u
-         LEFT JOIN user_profiles p ON p.user_id = u.id
-         ORDER BY u.created_at DESC
-         LIMIT 200`,
-      )
+    : db.prepare(`${selectCols} ORDER BY u.created_at DESC LIMIT 200`)
 
   const { results } = await stmt.all<{
     id: string
@@ -549,6 +576,9 @@ export async function handleAdminListUsers(
     trusted: number
     public_profile: number | null
     created_at: string
+    xp: number
+    level: number
+    suspended: number
   }>()
 
   return Response.json(
@@ -560,6 +590,9 @@ export async function handleAdminListUsers(
         ruolo: row.ruolo,
         trusted: Boolean(row.trusted),
         public_profile: Boolean(row.public_profile),
+        suspended: Boolean(row.suspended),
+        xp: Number(row.xp) || 0,
+        level: Number(row.level) || 1,
         created_at: row.created_at,
       })),
     },
@@ -596,4 +629,166 @@ export async function handleAdminSetUserRole(
   }
 
   return Response.json({ id: userId, ruolo })
+}
+
+export async function handleAdminGetUserActivity(
+  userId: string,
+  db: D1Database,
+  utente: AuthUser,
+): Promise<Response> {
+  if (utente.ruolo !== 'admin') {
+    return Response.json({ error: 'Permessi admin richiesti' }, { status: 403 })
+  }
+
+  const userRow = await db
+    .prepare(
+      `SELECT u.id, p.username, u.email, u.ruolo, u.trusted, u.created_at,
+              CASE WHEN s.editor IS NOT NULL THEN 1 ELSE 0 END AS suspended
+       FROM utenti u
+       LEFT JOIN user_profiles p ON p.user_id = u.id
+       LEFT JOIN suspended_editors s ON s.editor = u.id
+       WHERE u.id = ?`,
+    )
+    .bind(userId)
+    .first<Record<string, unknown>>()
+
+  if (!userRow) {
+    return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  }
+
+  const [revisions, verdicts, editorialChanges] = await Promise.all([
+    db
+      .prepare(
+        'SELECT id, item_slug, tipo, author_id, approved_by, proposal_id, prev_payload, next_payload, created_at, reverted_at, reverted_by, revert_reason FROM content_revisions WHERE author_id = ? ORDER BY created_at DESC LIMIT 100',
+      )
+      .bind(userId)
+      .all(),
+    db
+      .prepare(
+        'SELECT id, record_id, teacher_id, verdict, edited_payload, note, created_at FROM teacher_verdicts WHERE teacher_id = ? ORDER BY created_at DESC LIMIT 100',
+      )
+      .bind(userId)
+      .all(),
+    db
+      .prepare(
+        'SELECT id, author, record_id, revision, source_locale, content, reason, status, reviewed_by, created_at FROM editorial_changes WHERE author = ? ORDER BY created_at DESC LIMIT 100',
+      )
+      .bind(userId)
+      .all(),
+  ])
+
+  return Response.json(
+    {
+      user: {
+        id: userRow.id,
+        username: userRow.username ?? null,
+        email: userRow.email,
+        ruolo: userRow.ruolo,
+        trusted: Boolean(userRow.trusted),
+        suspended: Boolean(userRow.suspended),
+        created_at: userRow.created_at,
+      },
+      content_revisions: revisions.results ?? [],
+      teacher_verdicts: verdicts.results ?? [],
+      editorial_changes: editorialChanges.results ?? [],
+    },
+    { headers: { 'Cache-Control': 'no-store' } },
+  )
+}
+
+export async function handleAdminDeleteUser(
+  userId: string,
+  db: D1Database,
+  utente: AuthUser,
+): Promise<Response> {
+  if (utente.ruolo !== 'admin') {
+    return Response.json({ error: 'Permessi admin richiesti' }, { status: 403 })
+  }
+  if (userId === utente.id) {
+    return Response.json({ error: 'Non puoi eliminare il tuo stesso account admin' }, { status: 400 })
+  }
+
+  const target = await db
+    .prepare('SELECT id, ruolo FROM utenti WHERE id = ?')
+    .bind(userId)
+    .first<{ id: string; ruolo: UserRole }>()
+
+  if (!target) {
+    return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  }
+  if (target.ruolo === 'admin') {
+    return Response.json({ error: 'Non puoi eliminare un altro account admin' }, { status: 403 })
+  }
+
+  await db.batch([
+    db.prepare('DELETE FROM sessioni WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM user_profiles WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM user_progress WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM user_reputation WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM question_votes WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM profile_languages WHERE user_id = ?').bind(userId),
+  ])
+
+  const checks = await Promise.all([
+    db.prepare('SELECT 1 AS x FROM content_revisions WHERE author_id = ? OR approved_by = ? OR reverted_by = ? LIMIT 1').bind(userId, userId, userId).first(),
+    db.prepare('SELECT 1 AS x FROM proposte WHERE user_id = ? LIMIT 1').bind(userId).first(),
+    db.prepare('SELECT 1 AS x FROM teacher_verdicts WHERE teacher_id = ? LIMIT 1').bind(userId).first(),
+    db.prepare('SELECT 1 AS x FROM editorial_changes WHERE author = ? OR reviewed_by = ? LIMIT 1').bind(userId, userId).first(),
+    db.prepare('SELECT 1 AS x FROM editor_events WHERE actor = ? OR editor = ? LIMIT 1').bind(userId, userId).first(),
+    db.prepare('SELECT 1 AS x FROM agent_tokens WHERE created_by = ? LIMIT 1').bind(userId).first(),
+    db.prepare('SELECT 1 AS x FROM inviti WHERE created_by = ? LIMIT 1').bind(userId).first(),
+  ])
+  const hasHistory = checks.some(Boolean)
+
+  if (hasHistory) {
+    const now = new Date().toISOString()
+    await db
+      .prepare("UPDATE utenti SET email = ?, password_hash = 'deleted', ruolo = 'student', trusted = 0 WHERE id = ?")
+      .bind(`deleted-${userId}@deleted.local`, userId)
+      .run()
+    await db
+      .prepare('INSERT INTO editor_events (actor, editor, action, reason, created_at) VALUES (?, ?, ?, ?, ?)')
+      .bind(utente.id, userId, 'suspend', 'Account eliminato e anonimizzato dall’amministratore', now)
+      .run()
+    return Response.json({ deleted: userId, mode: 'anonymized' })
+  }
+
+  await db.prepare('DELETE FROM utenti WHERE id = ?').bind(userId).run()
+  return Response.json({ deleted: userId, mode: 'hard' })
+}
+
+const TRANSLATOR_TOKEN_ROLES = new Set<string>(['contributor', 'teacher', 'moderator', 'editor', 'admin'])
+
+export async function handleCreateContributorTranslatorToken(
+  req: Request,
+  db: D1Database,
+  utente: AuthUser,
+): Promise<Response> {
+  if (!TRANSLATOR_TOKEN_ROLES.has(utente.ruolo)) {
+    return Response.json(
+      { error: 'Serve il ruolo contributor (o superiore) per generare un token traduttore LLM' },
+      { status: 403 },
+    )
+  }
+
+  const body = await readJsonObject(req)
+  const rawName = typeof body?.name === 'string' ? body.name.trim() : ''
+  const name = (rawName || `contributor-${utente.id.slice(0, 8)}`).slice(0, 60)
+  const id = crypto.randomUUID()
+  const bytes = new Uint8Array(32)
+  crypto.getRandomValues(bytes)
+  const rawHex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
+  const token = `pg_agent_${rawHex}`
+  const tokenHash = await sha256Hex(token)
+  const createdAt = new Date().toISOString()
+  const scopes = ['translations:read', 'translations:write']
+
+  await db
+    .prepare(
+      'INSERT INTO agent_tokens (id, name, token_hash, scopes, created_by, created_at, revoked_at) VALUES (?, ?, ?, ?, ?, ?, NULL)',
+    )
+    .bind(id, name, tokenHash, scopes.join(','), utente.id, createdAt)
+    .run()
+
+  return Response.json({ id, name, token, scopes, created_at: createdAt }, { status: 201 })
 }

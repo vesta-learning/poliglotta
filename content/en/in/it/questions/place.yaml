@@ -1,102 +1,106 @@
 item: place
 questions:
-- id: place-0001
-  explanation: The key is inside the box. It is in the box. L’oggetto è all’interno, non appoggiato sopra.
-  status: draft
-  distractors:
-    '0': L’oggetto è all’interno, non appoggiato sopra.
-- id: place-0002
-  explanation: The milk is inside the bottle. It is in the bottle. L’oggetto è all’interno, non appoggiato sopra.
-  status: draft
-  distractors:
-    '1': L’oggetto è all’interno, non appoggiato sopra.
-- id: place-0003
-  explanation: I am inside the room. I am in the room. L’oggetto è all’interno, non appoggiato sopra.
-  status: draft
-- id: place-0004
-  explanation: The ring is inside the bag. It is in the bag. L’oggetto è all’interno, non appoggiato sopra.
-  status: draft
-  distractors:
-    '1': L’oggetto è all’interno, non appoggiato sopra.
-- id: place-0005
-  explanation: The fish is inside the bowl. It is in the bowl. L’oggetto è all’interno, non appoggiato sopra.
-  status: draft
-  distractors:
-    '0': L’oggetto è all’interno, non appoggiato sopra.
-- id: place-0006
-  explanation: The toys are inside the basket. They are in the basket. L’oggetto è all’interno, non appoggiato sopra.
-  status: draft
-- id: place-0007
-  explanation: The cat is below the table. It is under the table. L’indizio below colloca l’oggetto più in basso.
-  status: draft
-  distractors:
-    '1': L’indizio below colloca l’oggetto più in basso.
-- id: place-0008
-  explanation: The shoes are below the bed. They are under the bed. L’indizio below colloca l’oggetto più in basso.
-  status: draft
-  distractors:
-    '0': L’indizio below colloca l’oggetto più in basso.
-- id: place-0009
-  explanation: The bag is below the chair. It is under the chair. L’indizio below colloca l’oggetto più in basso.
-  status: draft
-- id: place-0010
-  explanation: The boat is below the bridge. It is under the bridge. L’indizio below colloca l’oggetto più in basso.
-  status: draft
-  distractors:
-    '0': L’indizio below colloca l’oggetto più in basso.
-- id: place-0011
-  explanation: The ball is below the car. It is under the car. L’indizio below colloca l’oggetto più in basso.
-  status: draft
-  distractors:
-    '1': L’indizio below colloca l’oggetto più in basso.
-- id: place-0012
-  explanation: The box is below the desk. It is under the desk. L’indizio below colloca l’oggetto più in basso.
-  status: draft
-- id: place-0013
-  explanation: The ball is in the bag. — In indica uno spazio che contiene qualcosa. On indica il contatto con una
-    superficie. Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
-- id: place-0014
-  explanation: The mug is on the shelf. — In indica uno spazio che contiene qualcosa. On indica il contatto con
-    una superficie. Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
-- id: place-0015
-  explanation: The mouse is under the sofa. — In indica uno spazio che contiene qualcosa. On indica il contatto
-    con una superficie. Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
-- id: place-0016
-  explanation: The hat is on the chair. — In indica uno spazio che contiene qualcosa. On indica il contatto con
-    una superficie. Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
-- id: place-0017
-  explanation: My scarf is in my coat. — In indica uno spazio che contiene qualcosa. On indica il contatto con una
-    superficie. Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
-- id: place-0018
-  explanation: The boy is under the tree. — In indica uno spazio che contiene qualcosa. On indica il contatto con
-    una superficie. Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
-- id: place-0019
-  explanation: in a jar — In indica uno spazio che contiene qualcosa. On indica il contatto con una superficie.
-    Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
-- id: place-0020
-  explanation: under a desk — In indica uno spazio che contiene qualcosa. On indica il contatto con una superficie.
-    Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
-- id: place-0021
-  explanation: on the box — In indica uno spazio che contiene qualcosa. On indica il contatto con una superficie.
-    Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
-- id: place-0022
-  explanation: in my suitcase — In indica uno spazio che contiene qualcosa. On indica il contatto con una superficie.
-    Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
-- id: place-0023
-  explanation: under a table — In indica uno spazio che contiene qualcosa. On indica il contatto con una superficie.
-    Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
-- id: place-0024
-  explanation: on a book — In indica uno spazio che contiene qualcosa. On indica il contatto con una superficie.
-    Under indica una posizione più bassa. Visualizza la relazione prima di scegliere.
-  status: draft
+  - id: place-0001
+    explanation: The key is inside the box. It is in the box. L’oggetto è all’interno, non appoggiato sopra.
+    status: draft
+    distractors:
+      "0": L’oggetto è all’interno, non appoggiato sopra.
+  - id: place-0002
+    explanation: The milk is inside the bottle. It is in the bottle. L’oggetto è all’interno, non appoggiato sopra.
+    status: draft
+    distractors:
+      "1": L’oggetto è all’interno, non appoggiato sopra.
+  - id: place-0003
+    explanation: I am inside the room. I am in the room. L’oggetto è all’interno, non appoggiato sopra.
+    status: draft
+  - id: place-0004
+    explanation: The ring is inside the bag. It is in the bag. L’oggetto è all’interno, non appoggiato sopra.
+    status: draft
+    distractors:
+      "1": L’oggetto è all’interno, non appoggiato sopra.
+  - id: place-0005
+    explanation: The fish is inside the bowl. It is in the bowl. L’oggetto è all’interno, non appoggiato sopra.
+    status: draft
+    distractors:
+      "0": L’oggetto è all’interno, non appoggiato sopra.
+  - id: place-0006
+    explanation: The toys are inside the basket. They are in the basket. L’oggetto è all’interno, non appoggiato sopra.
+    status: draft
+  - id: place-0007
+    explanation: The cat is below the table. It is under the table. Below indica una posizione più bassa. Qui puoi
+      usare under perché immagini qualcosa direttamente sotto un altro elemento. On indicherebbe contatto con
+      la superficie superiore.
+    status: draft
+    distractors:
+      "1": Below indica una posizione più bassa. Qui puoi usare under perché immagini qualcosa direttamente sotto un
+        altro elemento. On indicherebbe contatto con la superficie superiore.
+  - id: place-0008
+    explanation: The shoes are below the bed. They are under the bed. Below indica una posizione più bassa. Qui
+      puoi usare under perché immagini qualcosa direttamente sotto un altro elemento. On indicherebbe contatto
+      con la superficie superiore.
+    status: draft
+    distractors:
+      "0": Below indica una posizione più bassa. Qui puoi usare under perché immagini qualcosa direttamente sotto un
+        altro elemento. On indicherebbe contatto con la superficie superiore.
+  - id: place-0009
+    explanation: The bag is below the chair. It is under the chair. Below indica una posizione più bassa. Qui puoi
+      usare under perché immagini qualcosa direttamente sotto un altro elemento. On indicherebbe contatto con
+      la superficie superiore.
+    status: draft
+  - id: place-0010
+    explanation: The boat is below the bridge. It is under the bridge. Below indica una posizione più bassa. Qui
+      puoi usare under perché immagini qualcosa direttamente sotto un altro elemento. On indicherebbe contatto
+      con la superficie superiore.
+    status: draft
+    distractors:
+      "0": Below indica una posizione più bassa. Qui puoi usare under perché immagini qualcosa direttamente sotto un
+        altro elemento. On indicherebbe contatto con la superficie superiore.
+  - id: place-0011
+    explanation: The ball is below the car. It is under the car. Below indica una posizione più bassa. Qui puoi
+      usare under perché immagini qualcosa direttamente sotto un altro elemento. On indicherebbe contatto con
+      la superficie superiore.
+    status: draft
+    distractors:
+      "1": Below indica una posizione più bassa. Qui puoi usare under perché immagini qualcosa direttamente sotto un
+        altro elemento. On indicherebbe contatto con la superficie superiore.
+  - id: place-0012
+    explanation: The box is below the desk. It is under the desk. Below indica una posizione più bassa. Qui puoi
+      usare under perché immagini qualcosa direttamente sotto un altro elemento. On indicherebbe contatto con
+      la superficie superiore.
+    status: draft
+  - id: place-0013
+    explanation: "The ball is in the bag. La palla si trova all’interno dello spazio chiuso della borsa: usa «in»."
+    status: draft
+  - id: place-0014
+    explanation: "The mug is on the shelf. La tazza poggia sulla superficie della mensola: usa «on»."
+    status: draft
+  - id: place-0015
+    explanation: The mouse is under the sofa. «Under» indica la posizione sotto il divano.
+    status: draft
+  - id: place-0016
+    explanation: "The hat is on the chair. Il cappello è appoggiato sopra la superficie della sedia: serve «on»."
+    status: draft
+  - id: place-0017
+    explanation: My scarf is in my coat. Dentro la tasca/interno del cappotto si usa «in».
+    status: draft
+  - id: place-0018
+    explanation: The boy is under the tree. Per dire che il ragazzo sta al riparo sotto i rami dell’albero usa «under».
+    status: draft
+  - id: place-0019
+    explanation: in a jar. Dentro uno spazio chiuso corrisponde a «in» (o «inside»).
+    status: draft
+  - id: place-0020
+    explanation: under a desk. In posizione inferiore rispetto alla scrivania si traduce con «under» (o «below»).
+    status: draft
+  - id: place-0021
+    explanation: on the box. A contatto sopra una superficie si dice «on».
+    status: draft
+  - id: place-0022
+    explanation: in my suitcase. All’interno della valigia si usa «in» (o «inside»).
+    status: draft
+  - id: place-0023
+    explanation: under a table. Sotto il piano del tavolo si dice «under».
+    status: draft
+  - id: place-0024
+    explanation: on a book. Appoggiato sopra il libro (superficie) richiede «on».
+    status: draft

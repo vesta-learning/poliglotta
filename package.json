@@ -16,6 +16,7 @@
     "prepare": "git config core.hooksPath .githooks",
     "admin:local": "npm run studio && node scripts/studio/admin-server.mjs",
     "cf:setup": "node scripts/dev/setup-cloudflare.mjs",
+    "cf:deploy-admin": "node scripts/dev/deploy-admin-worker.mjs",
     "export:datasets": "node scripts/dev/export-datasets.mjs",
     "tracker:sync": "node scripts/dev/tracker.mjs sync",
     "tracker:status": "node scripts/dev/tracker.mjs status",

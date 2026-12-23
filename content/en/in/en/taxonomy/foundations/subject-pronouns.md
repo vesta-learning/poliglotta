@@ -4,7 +4,7 @@ title: Subject pronouns
 status: draft
 ---
 
-The subject tells us who does something. English usually needs a subject. Always write I with a capital letter. You can mean one person or more.
+The subject tells us who or what the sentence is about. Compare I am at home with They are at home. In each sentence the pronoun tells us who is at home. Always write I with a capital letter. You can mean one person or more.
 
 > Sara and I are friends. We share a desk.
 
@@ -22,4 +22,4 @@ Use it for one thing.
 
 Use subject she before the verb. Her can be an object.
 
-My father and I → we. My father and my aunt → they. Include yourself with we. Use he for one man.
+Compare She calls me and I call her. In the first sentence she makes the call. In the second sentence I make the call and her tells us who receives it.

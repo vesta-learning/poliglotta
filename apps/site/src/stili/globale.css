@@ -94,15 +94,29 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   letter-spacing: -0.05em;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.02em;
   white-space: nowrap;
   flex-shrink: 0;
   color: var(--inchiostro);
 }
-.testata .marchio::before {
-  content: '¶';
+.testata .marchio .logo-p {
+  height: .94em;
+  width: auto;
   color: var(--accento);
-  font-weight: 400;
+  flex-shrink: 0;
+  transform: translateY(.015em);
+  margin-inline-end: -0.02em;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 .testata nav { margin-inline-start: auto; display: flex; gap: 1.25rem; font-size: 0.92rem; }
 .testata nav a { color: var(--inchiostro-tenue); }

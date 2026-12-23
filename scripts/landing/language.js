@@ -78,6 +78,24 @@ function choose(code){
   node.textContent=t[node.dataset.key]||'⚑ '+code
   node.classList.toggle('missing',!t[node.dataset.key])
  })
+ const missingLabel={
+  en:'Translation missing',
+  it:'Traduzione mancante',
+  fr:'Traduction manquante',
+  es:'Traducción faltante',
+  de:'Übersetzung fehlt',
+  pt:'Tradução ausente',
+  nl:'Vertaling ontbreekt',
+  pl:'Brak tłumaczenia',
+  ru:'Перевод отсутствует',
+  tr:'Çeviri eksik',
+  ar:'الترجمة غير متوفرة',
+  hi:'अनुवाद उपलब्ध नहीं',
+  ja:'翻訳がありません',
+  ko:'번역 없음',
+  zh:'缺少翻译'
+ }
+ const missingText=missingLabel[code]||'Translation missing'
  document.querySelectorAll('[data-course-title],[data-course-intro]').forEach(node=>{
   if(!node.dataset.original)node.dataset.original=node.textContent
   if(node.hasAttribute('data-course-title')){
@@ -92,18 +110,18 @@ function choose(code){
     node.classList.remove('missing')
     node.title=''
    }else{
-    node.textContent='⚑ '+code.toUpperCase()+' · A1–C2'
+    node.textContent='⚑ '+missingText
     node.classList.add('missing')
-    node.title='⚑ '+code.toUpperCase()
+    node.title=missingText+' ('+code.toUpperCase()+')'
    }
   }else{
    const translated=code==='it'
-   node.textContent=translated?node.dataset.original:'⚑ '+code.toUpperCase()+' · …'
+   node.textContent=translated?node.dataset.original:'⚑ '+missingText
    node.classList.toggle('missing',!translated)
-   node.title=translated?'':'⚑ '+code.toUpperCase()
+   node.title=translated?'':missingText+' ('+code.toUpperCase()+')'
   }
  })
- document.title='Poliglotta · '+(document.querySelector('.volumes')?t.english:t.study)
+ document.title='Poliglotta · '+(document.querySelector('.volumes')?.dataset.course==='de'?t.german:document.querySelector('.volumes')?t.english:t.study)
  list()
  window.dispatchEvent(new CustomEvent('poliglotta:lang',{detail:code}))
 }
@@ -113,7 +131,14 @@ search.oninput=list
 picker.ontoggle=()=>{if(picker.open){search.value='';list();search.focus()}}
 picker.onkeydown=e=>{
  if(e.key==='Escape'){picker.open=false;summary.focus()}
- if(e.key==='ArrowDown'&&document.activeElement===search){e.preventDefault();results.querySelector('button')?.focus()}
+  const rows=Array.from(results.querySelectorAll('button'))
+  const index=rows.indexOf(document.activeElement)
+  if(e.key==='Enter'&&document.activeElement===search){e.preventDefault();rows[0]?.click()}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault()
+    const next=index+(e.key==='ArrowDown'?1:-1)
+    ;(rows[next]||search).focus()
+  }
 }
 document.addEventListener('click',e=>{if(!picker.contains(e.target))picker.open=false})
 const theme=document.createElement('button')

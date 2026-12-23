@@ -1,114 +1,102 @@
 item: regular-plurals
 questions:
-- id: regular-plurals-0001
-  explanation: I have two books. Il numero è maggiore di uno. A book aggiungi -s.
-  status: draft
-  distractors:
-    '0': Il numero è maggiore di uno. A book aggiungi -s.
-- id: regular-plurals-0002
-  explanation: She reads three books a week. Il numero è maggiore di uno. A book aggiungi -s.
-  status: draft
-- id: regular-plurals-0003
-  explanation: There are six books on the shelf. Il numero è maggiore di uno. A book aggiungi -s.
-  status: draft
-- id: regular-plurals-0004
-  explanation: We need ten books for school. Il numero è maggiore di uno. A book aggiungi -s.
-  status: draft
-  distractors:
-    '1': Il numero è maggiore di uno. A book aggiungi -s.
-- id: regular-plurals-0005
-  explanation: I can see four boxes. Dopo x serve -es per pronunciare la nuova sillaba.
-  status: draft
-  distractors:
-    '1': Dopo x serve -es per pronunciare la nuova sillaba.
-- id: regular-plurals-0006
-  explanation: These boxes are heavy. Dopo x serve -es per pronunciare la nuova sillaba.
-  status: draft
-- id: regular-plurals-0007
-  explanation: We pack two boxes. Dopo x serve -es per pronunciare la nuova sillaba.
-  status: draft
-- id: regular-plurals-0008
-  explanation: The boxes are empty. Dopo x serve -es per pronunciare la nuova sillaba.
-  status: draft
-  distractors:
-    '0': Dopo x serve -es per pronunciare la nuova sillaba.
-- id: regular-plurals-0009
-  explanation: We visit two cities. La t prima di y è una consonante. Cambia y in -ies.
-  status: draft
-  distractors:
-    '0': La t prima di y è una consonante. Cambia y in -ies.
-- id: regular-plurals-0010
-  explanation: These cities are big. La t prima di y è una consonante. Cambia y in -ies.
-  status: draft
-- id: regular-plurals-0011
-  explanation: The map shows five cities. La t prima di y è una consonante. Cambia y in -ies.
-  status: draft
-- id: regular-plurals-0012
-  explanation: I know three cities in Spain. La t prima di y è una consonante. Cambia y in -ies.
-  status: draft
-  distractors:
-    '1': La t prima di y è una consonante. Cambia y in -ies.
-- id: regular-plurals-0013
-  explanation: The children have many toys. La o prima di y è una vocale. Mantieni y e aggiungi -s.
-  status: draft
-  distractors:
-    '1': La o prima di y è una vocale. Mantieni y e aggiungi -s.
-- id: regular-plurals-0014
-  explanation: Put the toys away. La o prima di y è una vocale. Mantieni y e aggiungi -s.
-  status: draft
-- id: regular-plurals-0015
-  explanation: Two toys are on the floor. La o prima di y è una vocale. Mantieni y e aggiungi -s.
-  status: draft
-- id: regular-plurals-0016
-  explanation: These toys are new. La o prima di y è una vocale. Mantieni y e aggiungi -s.
-  status: draft
-  distractors:
-    '0': La o prima di y è una vocale. Mantieni y e aggiungi -s.
-- id: regular-plurals-0017
-  explanation: I need two dishes. — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church,
-    x e z usa di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
-- id: regular-plurals-0018
-  explanation: We see three foxes. — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church,
-    x e z usa di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
-- id: regular-plurals-0019
-  explanation: She has four dolls. — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church,
-    x e z usa di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
-- id: regular-plurals-0020
-  explanation: The buses are green. — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church,
-    x e z usa di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
-- id: regular-plurals-0021
-  explanation: The shops are open. — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church,
-    x e z usa di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
-- id: regular-plurals-0022
-  explanation: My cousins live in Bath. — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church,
-    x e z usa di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
-- id: regular-plurals-0023
-  explanation: two classes — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church, x e z usa
-    di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
-- id: regular-plurals-0024
-  explanation: seven days — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church, x e z usa
-    di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
-- id: regular-plurals-0025
-  explanation: five families — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church, x e z
-    usa di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
-- id: regular-plurals-0026
-  explanation: four brushes — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church, x e z
-    usa di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
-- id: regular-plurals-0027
-  explanation: ten desks — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church, x e z usa
-    di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
-- id: regular-plurals-0028
-  explanation: three matches — Per più elementi aggiungi di solito -s. Dopo s, sh, ch con suono di church, x e z
-    usa di norma -es. Con consonante più y sostituisci y con -ies. Dopo una vocale mantieni y.
-  status: draft
+  - id: regular-plurals-0001
+    explanation: I have two books. Il numero è maggiore di uno. A book aggiungi -s.
+    status: draft
+    distractors:
+      "0": Il numero è maggiore di uno. A book aggiungi -s.
+  - id: regular-plurals-0002
+    explanation: She reads three books a week. Il numero è maggiore di uno. A book aggiungi -s.
+    status: draft
+  - id: regular-plurals-0003
+    explanation: There are six books on the shelf. Il numero è maggiore di uno. A book aggiungi -s.
+    status: draft
+  - id: regular-plurals-0004
+    explanation: We need ten books for school. Il numero è maggiore di uno. A book aggiungi -s.
+    status: draft
+    distractors:
+      "1": Il numero è maggiore di uno. A book aggiungi -s.
+  - id: regular-plurals-0005
+    explanation: I can see four boxes. Dopo x serve -es per pronunciare la nuova sillaba.
+    status: draft
+    distractors:
+      "1": Dopo x serve -es per pronunciare la nuova sillaba.
+  - id: regular-plurals-0006
+    explanation: These boxes are heavy. Dopo x serve -es per pronunciare la nuova sillaba.
+    status: draft
+  - id: regular-plurals-0007
+    explanation: We pack two boxes. Dopo x serve -es per pronunciare la nuova sillaba.
+    status: draft
+  - id: regular-plurals-0008
+    explanation: The boxes are empty. Dopo x serve -es per pronunciare la nuova sillaba.
+    status: draft
+    distractors:
+      "0": Dopo x serve -es per pronunciare la nuova sillaba.
+  - id: regular-plurals-0009
+    explanation: We visit two cities. La t prima di y è una consonante. Cambia y in -ies.
+    status: draft
+    distractors:
+      "0": La t prima di y è una consonante. Cambia y in -ies.
+  - id: regular-plurals-0010
+    explanation: These cities are big. La t prima di y è una consonante. Cambia y in -ies.
+    status: draft
+  - id: regular-plurals-0011
+    explanation: The map shows five cities. La t prima di y è una consonante. Cambia y in -ies.
+    status: draft
+  - id: regular-plurals-0012
+    explanation: I know three cities in Spain. La t prima di y è una consonante. Cambia y in -ies.
+    status: draft
+    distractors:
+      "1": La t prima di y è una consonante. Cambia y in -ies.
+  - id: regular-plurals-0013
+    explanation: The children have many toys. La o prima di y è una vocale. Mantieni y e aggiungi -s.
+    status: draft
+    distractors:
+      "1": La o prima di y è una vocale. Mantieni y e aggiungi -s.
+  - id: regular-plurals-0014
+    explanation: Put the toys away. La o prima di y è una vocale. Mantieni y e aggiungi -s.
+    status: draft
+  - id: regular-plurals-0015
+    explanation: Two toys are on the floor. La o prima di y è una vocale. Mantieni y e aggiungi -s.
+    status: draft
+  - id: regular-plurals-0016
+    explanation: These toys are new. La o prima di y è una vocale. Mantieni y e aggiungi -s.
+    status: draft
+    distractors:
+      "0": La o prima di y è una vocale. Mantieni y e aggiungi -s.
+  - id: regular-plurals-0017
+    explanation: "I need two dishes. «Dish» termina in -sh: al plurale aggiunge -es → «dishes»."
+    status: draft
+  - id: regular-plurals-0018
+    explanation: "We see three foxes. «Fox» termina in -x: al plurale aggiunge -es → «foxes»."
+    status: draft
+  - id: regular-plurals-0019
+    explanation: She has four dolls. «Doll» segue la regola generale e aggiunge solo -s → «dolls».
+    status: draft
+  - id: regular-plurals-0020
+    explanation: "The buses are green. «Bus» termina in -s: per il plurale aggiunge -es → «buses» con «are»."
+    status: draft
+  - id: regular-plurals-0021
+    explanation: The shops are open. «Shop» aggiunge semplicemente -s («shops») e usa il verbo plurale «are».
+    status: draft
+  - id: regular-plurals-0022
+    explanation: My cousins live in Bath. «Cousins» è plurale regolare, quindi il verbo «live» resta senza -s.
+    status: draft
+  - id: regular-plurals-0023
+    explanation: "two classes. «Class» finisce in -ss: aggiungi -es → «classes»."
+    status: draft
+  - id: regular-plurals-0024
+    explanation: "seven days. Davanti alla «y» c’è la vocale «a»: non si cambia la «y», aggiungi solo -s → «days»."
+    status: draft
+  - id: regular-plurals-0025
+    explanation: "five families. «Family» termina in consonante + y: cambia «y» in «ies» → «families»."
+    status: draft
+  - id: regular-plurals-0026
+    explanation: "four brushes. «Brush» termina in -sh: al plurale aggiungi -es → «brushes»."
+    status: draft
+  - id: regular-plurals-0027
+    explanation: "ten desks. Plurale regolare: aggiungi solo -s a «desk» → «desks»."
+    status: draft
+  - id: regular-plurals-0028
+    explanation: "three matches. «Match» finisce in -ch: al plurale aggiunge -es → «matches»."
+    status: draft

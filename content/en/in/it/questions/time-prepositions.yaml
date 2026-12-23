@@ -1,102 +1,90 @@
 item: time-prepositions
 questions:
-- id: time-prepositions-0001
-  explanation: I start at six o'clock. L’indizio è un orario preciso.
-  status: draft
-  distractors:
-    '0': L’indizio è un orario preciso.
-- id: time-prepositions-0002
-  explanation: We meet at noon. L’indizio è un orario preciso.
-  status: draft
-  distractors:
-    '1': L’indizio è un orario preciso.
-- id: time-prepositions-0003
-  explanation: He eats at 12:30. L’indizio è un orario preciso.
-  status: draft
-- id: time-prepositions-0004
-  explanation: The film starts at eight. L’indizio è un orario preciso.
-  status: draft
-  distractors:
-    '1': L’indizio è un orario preciso.
-- id: time-prepositions-0005
-  explanation: She gets up at seven. L’indizio è un orario preciso.
-  status: draft
-  distractors:
-    '0': L’indizio è un orario preciso.
-- id: time-prepositions-0006
-  explanation: The shop closes at 5 pm. L’indizio è un orario preciso.
-  status: draft
-- id: time-prepositions-0007
-  explanation: We play on Friday. La frase indica un giorno preciso della settimana.
-  status: draft
-  distractors:
-    '1': La frase indica un giorno preciso della settimana.
-- id: time-prepositions-0008
-  explanation: School starts on Monday. La frase indica un giorno preciso della settimana.
-  status: draft
-  distractors:
-    '0': La frase indica un giorno preciso della settimana.
-- id: time-prepositions-0009
-  explanation: I work on Tuesday morning. La frase indica un giorno preciso della settimana.
-  status: draft
-- id: time-prepositions-0010
-  explanation: She visits on Sunday. La frase indica un giorno preciso della settimana.
-  status: draft
-  distractors:
-    '0': La frase indica un giorno preciso della settimana.
-- id: time-prepositions-0011
-  explanation: He runs on Saturday afternoon. La frase indica un giorno preciso della settimana.
-  status: draft
-  distractors:
-    '1': La frase indica un giorno preciso della settimana.
-- id: time-prepositions-0012
-  explanation: We meet on Thursday evening. La frase indica un giorno preciso della settimana.
-  status: draft
-- id: time-prepositions-0013
-  explanation: We start at noon. — Usa at per un’ora precisa, on per un giorno o una data e in per un mese o un
-    anno. In the morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
-- id: time-prepositions-0014
-  explanation: My birthday is in April. — Usa at per un’ora precisa, on per un giorno o una data e in per un mese
-    o un anno. In the morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
-- id: time-prepositions-0015
-  explanation: They leave on Sunday. — Usa at per un’ora precisa, on per un giorno o una data e in per un mese o
-    un anno. In the morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
-- id: time-prepositions-0016
-  explanation: I wake up at six. — Usa at per un’ora precisa, on per un giorno o una data e in per un mese o un
-    anno. In the morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
-- id: time-prepositions-0017
-  explanation: School ends in June. — Usa at per un’ora precisa, on per un giorno o una data e in per un mese o
-    un anno. In the morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
-- id: time-prepositions-0018
-  explanation: The game is on Friday. — Usa at per un’ora precisa, on per un giorno o una data e in per un mese
-    o un anno. In the morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
-- id: time-prepositions-0019
-  explanation: at nine o'clock — Usa at per un’ora precisa, on per un giorno o una data e in per un mese o un anno.
-    In the morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
-- id: time-prepositions-0020
-  explanation: on Wednesday — Usa at per un’ora precisa, on per un giorno o una data e in per un mese o un anno.
-    In the morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
-- id: time-prepositions-0021
-  explanation: in February — Usa at per un’ora precisa, on per un giorno o una data e in per un mese o un anno.
-    In the morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
-- id: time-prepositions-0022
-  explanation: on Sunday evening — Usa at per un’ora precisa, on per un giorno o una data e in per un mese o un
-    anno. In the morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
-- id: time-prepositions-0023
-  explanation: in 2020 — Usa at per un’ora precisa, on per un giorno o una data e in per un mese o un anno. In the
-    morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
-- id: time-prepositions-0024
-  explanation: at half past three — Usa at per un’ora precisa, on per un giorno o una data e in per un mese o un
-    anno. In the morning diventa on Monday morning quando specifichi il giorno.
-  status: draft
+  - id: time-prepositions-0001
+    explanation: I start at six o'clock. L’indizio è un orario preciso.
+    status: draft
+    distractors:
+      "0": L’indizio è un orario preciso.
+  - id: time-prepositions-0002
+    explanation: We meet at noon. L’indizio è un orario preciso.
+    status: draft
+    distractors:
+      "1": L’indizio è un orario preciso.
+  - id: time-prepositions-0003
+    explanation: He eats at 12:30. L’indizio è un orario preciso.
+    status: draft
+  - id: time-prepositions-0004
+    explanation: The film starts at eight. L’indizio è un orario preciso.
+    status: draft
+    distractors:
+      "1": L’indizio è un orario preciso.
+  - id: time-prepositions-0005
+    explanation: She gets up at seven. L’indizio è un orario preciso.
+    status: draft
+    distractors:
+      "0": L’indizio è un orario preciso.
+  - id: time-prepositions-0006
+    explanation: The shop closes at 5 pm. L’indizio è un orario preciso.
+    status: draft
+  - id: time-prepositions-0007
+    explanation: We play on Friday. La frase indica un giorno preciso della settimana.
+    status: draft
+    distractors:
+      "1": La frase indica un giorno preciso della settimana.
+  - id: time-prepositions-0008
+    explanation: School starts on Monday. La frase indica un giorno preciso della settimana.
+    status: draft
+    distractors:
+      "0": La frase indica un giorno preciso della settimana.
+  - id: time-prepositions-0009
+    explanation: I work on Tuesday morning. La frase indica un giorno preciso della settimana.
+    status: draft
+  - id: time-prepositions-0010
+    explanation: She visits on Sunday. La frase indica un giorno preciso della settimana.
+    status: draft
+    distractors:
+      "0": La frase indica un giorno preciso della settimana.
+  - id: time-prepositions-0011
+    explanation: He runs on Saturday afternoon. La frase indica un giorno preciso della settimana.
+    status: draft
+    distractors:
+      "1": La frase indica un giorno preciso della settimana.
+  - id: time-prepositions-0012
+    explanation: We meet on Thursday evening. La frase indica un giorno preciso della settimana.
+    status: draft
+  - id: time-prepositions-0013
+    explanation: We start at noon. Con un orario o momento preciso della giornata («noon» = mezzogiorno) si usa «at».
+    status: draft
+  - id: time-prepositions-0014
+    explanation: My birthday is in April. Davanti ai mesi («April») si usa sempre «in».
+    status: draft
+  - id: time-prepositions-0015
+    explanation: They leave on Sunday. Davanti ai giorni della settimana («Sunday») si usa «on».
+    status: draft
+  - id: time-prepositions-0016
+    explanation: I wake up at six. Per indicare l’ora esatta («six») serve la preposizione «at».
+    status: draft
+  - id: time-prepositions-0017
+    explanation: School ends in June. I mesi come «June» vogliono sempre la preposizione «in».
+    status: draft
+  - id: time-prepositions-0018
+    explanation: The game is on Friday. Con i giorni («Friday») la preposizione corretta è «on».
+    status: draft
+  - id: time-prepositions-0019
+    explanation: at nine o’clock. È un orario preciso dell’orologio, quindi richiede «at».
+    status: draft
+  - id: time-prepositions-0020
+    explanation: on Wednesday. I giorni della settimana richiedono «on».
+    status: draft
+  - id: time-prepositions-0021
+    explanation: in February. I mesi da soli richiedono «in».
+    status: draft
+  - id: time-prepositions-0022
+    explanation: on Sunday evening. Anche se compare «evening», quando è specificato il giorno («Sunday») si usa «on».
+    status: draft
+  - id: time-prepositions-0023
+    explanation: in 2020. Gli anni («2020») usano sempre la preposizione «in».
+    status: draft
+  - id: time-prepositions-0024
+    explanation: at half past three. È un’ora precisa (3:30), quindi si usa «at».
+    status: draft

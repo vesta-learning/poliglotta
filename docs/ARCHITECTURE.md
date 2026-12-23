@@ -1,0 +1,134 @@
+# Poliglotta — Architecture, Invariants & Contracts
+
+This document is the single authoritative blueprint for developers and autonomous agents working on **Poliglotta** (`poliglotta.org`). Every invariant listed here is a hard contract: preserve it when adding features, content, languages, or refactors.
+
+---
+
+## 1. Canonical Page Names
+
+Use these exact names in code, reviews, issues, and documentation:
+
+| Page Name | URL / Path | Owner File(s) | Purpose |
+|---|---|---|---|
+| **Landing** | `/` (`dist/index.html`) | `scripts/landing/render.mjs`, `home.css` | Public language picker and entry point. |
+| **Portal** | `/en/`, `/de/` | `scripts/landing/german-preview.mjs`, `scripts/ui/level-nav.mjs` | Course hub displaying CEFR levels (`A1`–`C2`). |
+| **Learning Path** | `/en/a1/` … `/en/c2/` | `scripts/studio/client.js`, `studio.css`, `build.mjs` | Stage-grouped chapter map, lesson reader, quizzes, exams, Anki/backup tools. |
+| **Review / Admin Console** | Local private build or `/admin` | `scripts/studio/portal.js`, `portal.css`, `versions.js`, `admin-server.mjs`, `apps/admin/` | Role-gated editorial review, courses overview, reports/proposals queue, tools, and admin user management. |
+
+---
+
+## 2. The 5 Decoupled Layers
+
+Keep changes strictly inside one layer whenever possible so modifying content, styling, scoring, or API contracts never breaks unrelated layers.
+
+| Layer | Paths | Responsibility | Dependency Rule |
+|---|---|---|---|
+| **1. Design System (Style Only)** | `scripts/ui/tokens.css`, `shell.css`, `controls.css`, `components.css`, `brand.mjs`, `reading-dock.js`, `theme-init.js` | Shared palette tokens, light/dark themes, sticky header/footer, floating bottom-left dock (UI language flag + theme toggle), base controls, and reusable `.pg-*` primitives (cards, pills, badges, kbd hints, progress bars, toasts, buttons, inputs). | Zero business logic or content dependencies. Loaded by Landing, Portal, Learning Path, Console, Downloads, and Astro parity-checked by `npm run verify`. |
+| **2. Content & Curriculum (Data Only)** | `content/`, `sources/`, `locales/`, `packages/schema`, `packages/content`, `packages/validate` | Pure structured language data (YAML/JSON/MD), CEFR taxonomy, append-only IDs (`content/en/ids.log`), 15+ UI locales, and schema validators. | Zero DOM or server dependencies. Adding items, chapters, or languages regenerates stages, exams, and downloads without UI edits. |
+| **3. Core Pedagogical & Scoring Engine** | `packages/core`, `scripts/studio/stages.js`, `session.js`, `scorecard.js`, `rotation.js`, `assessment.js` | Stage topology & sorting, answer grading, spaced repetition scheduling, placement logic, chapter/final test assembly, mastery & scorecard calculations. | Pure functions only — zero DOM, fetch, or storage calls inside core modules. |
+| **4. Identity, Roles, Moderation & Agent API** | `apps/admin/` (`schema.sql`, `src/index.ts`, `src/routes/*`) | Cloudflare Workers + D1 backend: auth/recovery, progress sync, weighted voting, teacher verdicts, revision history + rollback, user management, contributor translator tokens, and scoped LLM agent APIs. | Single source of truth for accounts, roles, permissions, and audit trails. |
+| **5. Thin Frontend Surfaces** | `scripts/landing/*`, `scripts/studio/client.js`, `portal.js`, `versions.js`, `scripts/ui/account.js`, `apps/site/*` | Rendering layers that consume Layer 1 styles, Layer 2 data, Layer 3 pure logic, and Layer 4 APIs. | Never duplicate grading, permission checks, or raw CSS palette values here. |
+
+---
+
+## 3. Hard Invariants
+
+1. **Public / Private Isolation**:
+   - Never commit credentials, tokens, personal email addresses, local filesystem paths, `.env*` files, private SQLite databases, or unreviewed drafts.
+   - `dist/index.html` (which inlines `scripts/ui/account.js`) must never contain private admin strings (`/Guida admin|Revisione|Proposte|Scorecard|bozz|polyglotta-editor|<script[^>]*id="data"/i`, enforced by `apps/site/test/portal.test.ts`).
+2. **No `innerHTML`**:
+   - Never inject user or editorial content via `innerHTML`. Always use DOM APIs (`createElement`, `textContent`, `replaceChildren`).
+3. **CSS Token Parity**:
+   - All shared palette tokens live in `scripts/ui/tokens.css` and match `apps/site/src/stili/globale.css` (enforced by `npm run verify`).
+   - `scripts/studio/build.mjs`, `scripts/landing/render.mjs`, and `scripts/landing/german-preview.mjs` must all load `tokens.css`, `shell.css`, and `controls.css`.
+4. **Learning Path Stage Ordering & Triple Layout** (`scripts/studio/stages.js`, `client.js`, `studio.css`):
+   - `chapterStages()` (pure module in `scripts/studio/stages.js`) groups chapters by prerequisite dependencies and sorts entries (optional numeric `chapterMeta[chapter].priority` / `.order` ascending, tie-broken by lesson count descending) before `client.js` computes `displayOrder`.
+   - Therefore, card numbers (`01..N`), visual reading order, and the right-hand `Contents` sidebar always match 100%.
+   - Stages with exactly 3 chapters render with `.chapters-grid.triple`: the first two longest cards sit side-by-side on row 1, and the third card (`.span-two`) spans `grid-column: span 2` on row 2 (collapsing to `grid-column: auto` on narrow screens).
+5. **Review / Admin Console UX Contracts** (`scripts/studio/portal.js`, `versions.js`, `portal.css`, `build.mjs`):
+   - **Fixed Edit Toggle**: The `Modifica` / `Annulla modifica` button sits in `.review-header-right` immediately left of the status pill with fixed width (`11.4rem`). Toggling never scrolls the viewport (`preventScroll: true`, no `scrollIntoView`).
+   - **Word-like WYSIWYG Editor**: Rich-text fields (`it`, `en`, `es`, `prompt`, `example`) render as live `contenteditable` `.wysiwyg-editor` surfaces backed by hidden `<textarea>` controls. Untouched fields never overwrite `dataset.initial` on mount. No `Anteprima` toggle, no verbose browser-draft banner, and no manual JSON `Backup e ripristino` UI inside the editor panel.
+   - **Inline Lesson Title**: For `Lezione` records, `prompt` edits directly in `.review-inline-title-slot` at the top of the card without duplicating a `"Consegna o titolo"` field below.
+   - **Per-Field Quick Look-Back**: Every editable field uses `attachFieldTracker` to display `● Modificato · Vedi originale` whenever its value differs from the pre-edit snapshot, allowing field-level inspection and one-click restore (`↺ Ripristina originale`).
+   - **Mandatory Edit Reason**: Saving a revision requires a non-empty `Motivo della modifica *` (visual asterisk + `required` + `is-invalid` highlight + focus).
+   - **Language Comparison**: Up to 2 `<select>` pickers (`Confronta con:`), both empty by default, never auto-opened, mutually excluding duplicate selections.
+   - **Equidistant 1–5 Status Pills**: The 5 active verdicts (`verdicts.slice(1)`) fill a 5-column grid with keyboard numbers `1`–`5`; clicking the active pill or pressing `0` resets to `Da leggere`.
+   - **Safe Keyboard Shortcuts**: `G` (correct), `X` (incorrect), `E` (toggle edit), `1`–`5` (status), `0` (reset), `Esc` (close drawer / exit edit), `←` / `→` (navigate). Disabled while typing in inputs, textareas, selects, or `contenteditable` elements (except `Esc`).
+   - **Language Picker Separation**: Top-right `Corso:` selector switches the course under review and preserves the active tab via `currentTabHash()`. Bottom-left circular flag picker switches UI/explanation language.
+   - **Unified 2-Column Courses Grid**: Both English and Deutsch render 6 CEFR cards (`A1 | A2`, `B1 | B2`, `C1 | C2`) in `.portal-courses-grid`. Empty preview levels show an `In preparazione` badge with no broken links.
+   - **Clean Logout**: `POST /logout` in `scripts/studio/admin-server.mjs` clears the session cookie and returns `303` redirecting to `HOME_URL` (default `http://127.0.0.1:4173/`).
+6. **Role & Agent Isolation**:
+   - The `Utenti` tab (`#tab-users`) is hidden and inaccessible to non-admin roles.
+   - Deleting a user via `DELETE /api/admin/users/:id` refuses self-deletion (`400`) and deleting other admins (`403`). It performs a hard delete only if no FK-referenced history exists; otherwise it anonymizes the account and appends a `suspend` event to preserve audit history.
+   - Advisory agent tokens (`pg_agent_*`) never authenticate as human sessions.
+   - Moderation agent tokens (`moderation:read`, `moderation:write`) can audit users/activity, roll back revisions (prefixed `[agent:<name>]`), grant bounded XP/credibility bonuses (`xp_delta` integer `-500..1000`, `credibility_delta` `-0.5..0.5`), and promote non-admin roles — they can **never** promote to `admin` or modify an existing `admin` account (`403`).
+   - Contributor translator tokens issued via `POST /api/me/translator-token` are strictly scoped to `translations:read,translations:write` and forbidden to `student` (`403`). All submitted drafts require separate human approval.
+7. **Guest-First Study & Append-Only IDs**:
+   - Guest study, local JSON backup, Anki TSV export, and `/downloads/` work without an account.
+   - Never rewrite or delete existing IDs in `content/en/ids.log`.
+   - Dataset exports in `scripts/dev/export-datasets.mjs` must write atomically via temp file + rename.
+
+---
+
+## 4. Role & Agent Scope Contract Matrix
+
+| Actor / Scope | Study & Sync | Submit Reports / Votes | Issue Translator LLM Token | Review Console (`Revisione` / `Corsi` / `Coda` / `Strumenti`) | Manage Users (`Utenti`) | Promote to `admin` | Rollback Revisions |
+|---|---|---|---|---|---|---|---|
+| Guest | Local only | Read/local | No | No | No | No | No |
+| `student` | Cloud sync | Yes | No (`403`) | No | No | No | No |
+| `contributor` | Cloud sync | Yes | Yes (`translations:read/write`) | No | No | No | No |
+| `moderator` / `teacher` / `editor` | Cloud sync | Yes | Yes (`translations:read/write`) | Yes | No (`403`) | No | No |
+| `admin` | Cloud sync | Yes | Yes | Yes | Yes | Yes (via admin API) | Yes |
+| Agent: default (`reports:read`, `records:read`, `reviews:read/write`) | No | Advisory only | No | No | No (`403`) | No (`403`) | No (`403`) |
+| Agent: `translations:read/write` | No | No | No | Draft submissions only | No (`403`) | No (`403`) | No (`403`) |
+| Agent: `moderation:read/write` | No | Audit read | No | Read activity | Non-admin promote & bounded bonus | No (`403`) | Yes (audited) |
+
+---
+
+## 5. API Contract Reference (`apps/admin`)
+
+| Group | Method & Path | Auth / Scope | Behavior |
+|---|---|---|---|
+| Auth | `POST /api/auth/register`, `login`, `recover`, `logout`, `invite`, `register-invite` | Public / Bearer | Email-free or email accounts, 30-day sessions, one-time recovery codes. |
+| Self | `GET /api/me`, `PUT/POST /api/me/profile`, `GET/PUT/POST /api/me/progress` | Bearer (any user) | Account details, profile links, cloud progress sync. |
+| Self LLM | `POST /api/me/translator-token` | Bearer (`contributor`+) | Issues personal `pg_agent_` token scoped to `translations:read,translations:write`. |
+| Admin Users | `GET /api/admin/users?q=` | Bearer (`admin`) | Lists users with `ruolo`, `trusted`, `suspended`, `xp`, `level`. |
+| Admin Users | `POST /api/admin/users/:id/role` | Bearer (`admin`) | Updates user role. |
+| Admin Users | `GET /api/admin/users/:id/activity` | Bearer (`admin`) | Returns `content_revisions`, `teacher_verdicts`, `editorial_changes`. |
+| Admin Users | `DELETE /api/admin/users/:id` | Bearer (`admin`) | Hard-deletes clean users; anonymizes + suspends users with FK history. |
+| Admin Editors | `GET /api/editors`, `POST /api/editors/:id` | Bearer (`admin`) | Suspend or reinstate accounts via append-only `editor_events`. |
+| Admin Revisions | `GET /api/revisions`, `POST /api/revisions/:id/rollback` | Bearer (`admin`) | Lists revisions and restores `prev_payload` with reason. |
+| Agent Advisory | `GET /api/agent/manifest`, `GET /api/agent/reports`, `GET/POST /api/agent/reviews` | `pg_agent_*` | Advisory-only non-binding reviews. |
+| Agent Translations | `GET/POST /api/agent/translations` | `translations:read/write` | Reads approved source items; submits pending drafts for human review. |
+| Agent Moderation | `GET /api/agent/users`, `GET /api/agent/users/:id/activity` | `moderation:read` | Lists users and inspects revisions/verdicts/editorial changes. |
+| Agent Moderation | `POST /api/agent/revisions/:id/rollback`, `.../users/:id/promote`, `.../users/:id/bonus` | `moderation:write` | Audited rollback, non-admin promotion, bounded XP/credibility adjustment. |
+
+---
+
+## 6. Status Ledger & Remaining Milestones
+
+### Completed & Verified
+- Learning Path stage sorting inside `chapterStages()` before `displayOrder` and 2+1 `.chapters-grid.triple` layout.
+- Review Console overhaul: fixed top-right `Modifica`/`Annulla modifica` toggle, zero auto-scroll, select-based language comparison (up to 2), equidistant 1–5 status pills, `G`/`X`/`E`/`1–5`/`0`/`Esc`/`←`/`→` shortcuts, logout SVG icon, `Corso:` label & tooltip.
+- Word-like WYSIWYG editor (`versions.js`): live `contenteditable` editing, plain-text paste, inline lesson title editing, per-field modified dot + quick look-back + restore original, mandatory edit reason, manual JSON backup/restore removed.
+- Unified 2-column CEFR `Corsi` grid (`A1`–`C2`) for English & Deutsch with tab-preserving language switching (`currentTabHash()`) and `303` logout redirect to Landing.
+- Admin User Management tab (`Utenti`, admin-only UI + `activity` + safe `DELETE`/anonymize APIs).
+- Contributor self-service LLM translator token (`POST /api/me/translator-token` + account dialog UI) and scoped LLM moderation API (`moderation:read/write`).
+- Shared Design System components stylesheet (`scripts/ui/components.css`) wired into Landing, Portal, Learning Path, Review/Admin Console, and Downloads; duplicated pill, badge, kbd, progress bar, and toast rules removed from `studio.css` and `portal.css`.
+- Contributor LLM translation workflow end-to-end: locale-filtered `GET /api/agent/translations?locale=<code>`, batch CLI `scripts/dev/translation-agent.mjs` (`manifest`, `jobs --locale`, `submit`, `submit-batch`), human approval in `/api/editorial/decision`, and automatic `+25 XP` / `+0.02` credibility reward to the token owner.
+- Automated architectural contract tests (`apps/site/test/contracts.test.ts`).
+
+### Contributor LLM Translation Workflow (4 Steps)
+1. **Issue personal token**: A `contributor` (or staff user) opens the account dialog → **Dona token LLM (Traduzioni)** → **Genera token traduttore** (`POST /api/me/translator-token`, scoped strictly to `translations:read,translations:write`).
+2. **Fetch missing items for one language**:
+   `POLIGLOTTA_AGENT_TOKEN=pg_agent_... node scripts/dev/translation-agent.mjs jobs --locale hi`
+3. **Submit translations** (single or array via stdin; always stored as `pending`, never auto-published):
+   `POLIGLOTTA_AGENT_TOKEN=pg_agent_... node scripts/dev/translation-agent.mjs submit-batch < drafts.json`
+4. **Human approval & automatic reward**: An admin/reviewer approves the draft via `/api/editorial/decision`. The contributor automatically receives `+25 XP`, `+0.02` credibility, and `+1 teacher_agreements`.
+
+### Remaining Milestones (One Feature at a Time)
+| Milestone | Area | Definition of Done | Priority |
+|---|---|---|---|
+| **A. Cloud Admin Deploy** | `apps/admin` + Cloudflare D1 | `admin.poliglotta.org` live with D1 migrations, CORS, backup schedule, and rate limiting on registration/reports. Single login across Landing, Courses, and Console. | **P0** |
+| **B. English A1 Editorial QA** | `content/en/` | 100% of English A1 lessons and exam pools reviewed by human reviewers/teachers with zero critical open reports. | **P1** |
+| **E. Full Multi-Language Course Parity** | `content/de/`, `content/es/`, ... | Remove remaining `de` preview branches so every CEFR course runs through the exact same data-driven build pipeline as English. | **P2** |

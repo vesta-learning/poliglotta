@@ -150,11 +150,11 @@ async function ensureAccessApp() {
   if (!listRes.ok) {
     throw new Error(`Failed to list Access apps: ${JSON.stringify(listRes.data.errors || listRes.status)}`)
   }
-  let app = (listRes.data.result || []).find((a) => a.domain === config.adminHost)
+  let app = (listRes.data.result || []).find((a) => a.domain === `${config.adminHost}/admin` || a.domain === config.adminHost)
   if (!app) {
     const createRes = await cf('POST', `/accounts/${config.accountId}/access/apps`, {
       name: 'Poliglotta Admin',
-      domain: config.adminHost,
+      domain: `${config.adminHost}/admin`,
       type: 'self_hosted',
       session_duration: '24h',
     })

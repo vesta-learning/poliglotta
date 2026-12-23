@@ -16,7 +16,10 @@ export interface ContentStorage {
  * Backend locale per sviluppo: legge e scrive direttamente su file di content/
  */
 export class FsBackend implements ContentStorage {
-  constructor(private radice: string = 'content') {}
+  private radice: string
+  constructor(radice: string = 'content') {
+    this.radice = radice
+  }
 
   private percorsoItem(slug: string, lingua: string): string {
     return join(this.radice, lingua, 'taxonomy', `${slug}.yaml`)
@@ -92,11 +95,18 @@ export class FsBackend implements ContentStorage {
  * Backend GitHub per produzione Cloudflare Workers
  */
 export class GitHubBackend implements ContentStorage {
+  private repo: string
+  private token: string
+  private branch: string
   constructor(
-    private repo: string, // e.g. "pierspad/polyglotta"
-    private token: string,
-    private branch: string = 'main',
-  ) {}
+    repo: string, // e.g. "pierspad/polyglotta"
+    token: string,
+    branch: string = 'main',
+  ) {
+    this.repo = repo
+    this.token = token
+    this.branch = branch
+  }
 
   async leggiItem(slug: string, lingua = 'en'): Promise<any> {
     const res = await fetch(`https://raw.githubusercontent.com/${this.repo}/${this.branch}/content/${lingua}/taxonomy/${slug}.yaml`, {

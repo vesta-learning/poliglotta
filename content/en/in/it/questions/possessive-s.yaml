@@ -1,108 +1,99 @@
 item: possessive-s
 questions:
-- id: possessive-s-0001
-  explanation: This pen belongs to Sam. It's Sam's pen. Sam è una persona. L’apostrofo precede la s.
-  status: draft
-  distractors:
-    '0': Sam è una persona. L’apostrofo precede la s.
-- id: possessive-s-0002
-  explanation: Sam has a dog. Sam's dog is small. Sam è una persona. L’apostrofo precede la s.
-  status: draft
-  distractors:
-    '1': Sam è una persona. L’apostrofo precede la s.
-- id: possessive-s-0003
-  explanation: I know Sam. This is Sam's room. Sam è una persona. L’apostrofo precede la s.
-  status: draft
-- id: possessive-s-0004
-  explanation: Sam owns a car. Sam's car is red. Sam è una persona. L’apostrofo precede la s.
-  status: draft
-  distractors:
-    '1': Sam è una persona. L’apostrofo precede la s.
-- id: possessive-s-0005
-  explanation: This is a photo of Sam's family. Sam è una persona. L’apostrofo precede la s.
-  status: draft
-  distractors:
-    '0': Sam è una persona. L’apostrofo precede la s.
-- id: possessive-s-0006
-  explanation: We are at Sam's house. Sam è una persona. L’apostrofo precede la s.
-  status: draft
-- id: possessive-s-0007
-  explanation: Two girls share a desk. The girls' desk is blue. Si parla di più ragazze. Mantieni la s del plurale
-    prima dell’apostrofo.
-  status: draft
-  distractors:
-    '1': Si parla di più ragazze. Mantieni la s del plurale prima dell’apostrofo.
-- id: possessive-s-0008
-  explanation: Three girls have a tent. The girls' tent is green. Si parla di più ragazze. Mantieni la s del plurale
-    prima dell’apostrofo.
-  status: draft
-  distractors:
-    '0': Si parla di più ragazze. Mantieni la s del plurale prima dell’apostrofo.
-- id: possessive-s-0009
-  explanation: Four girls share a room. The girls' room is big. Si parla di più ragazze. Mantieni la s del plurale
-    prima dell’apostrofo.
-  status: draft
-- id: possessive-s-0010
-  explanation: Two girls have a cat. The girls' cat is black. Si parla di più ragazze. Mantieni la s del plurale
-    prima dell’apostrofo.
-  status: draft
-  distractors:
-    '0': Si parla di più ragazze. Mantieni la s del plurale prima dell’apostrofo.
-- id: possessive-s-0011
-  explanation: Six girls share a table. The girls' table is round. Si parla di più ragazze. Mantieni la s del plurale
-    prima dell’apostrofo.
-  status: draft
-  distractors:
-    '1': Si parla di più ragazze. Mantieni la s del plurale prima dell’apostrofo.
-- id: possessive-s-0012
-  explanation: The bags belong to both girls. These are the girls' bags. Si parla di più ragazze. Mantieni la s
-    del plurale prima dell’apostrofo.
-  status: draft
-- id: possessive-s-0013
-  explanation: Lily's bag is heavy. — Per indicare a chi appartiene una cosa metti prima il possessore. Per un nome
-    singolare aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
-- id: possessive-s-0014
-  explanation: The boys' room is upstairs. — Per indicare a chi appartiene una cosa metti prima il possessore. Per
-    un nome singolare aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
-- id: possessive-s-0015
-  explanation: My sister's hat is pink. — Per indicare a chi appartiene una cosa metti prima il possessore. Per
-    un nome singolare aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
-- id: possessive-s-0016
-  explanation: Dad's phone is here. — Per indicare a chi appartiene una cosa metti prima il possessore. Per un nome
-    singolare aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
-- id: possessive-s-0017
-  explanation: The baby's toy is soft. — Per indicare a chi appartiene una cosa metti prima il possessore. Per un
-    nome singolare aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
-- id: possessive-s-0018
-  explanation: The dogs' bowls are empty. — Per indicare a chi appartiene una cosa metti prima il possessore. Per
-    un nome singolare aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
-- id: possessive-s-0019
-  explanation: Eva's book — Per indicare a chi appartiene una cosa metti prima il possessore. Per un nome singolare
-    aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
-- id: possessive-s-0020
-  explanation: the girls' room — Per indicare a chi appartiene una cosa metti prima il possessore. Per un nome singolare
-    aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
-- id: possessive-s-0021
-  explanation: a bird's nest — Per indicare a chi appartiene una cosa metti prima il possessore. Per un nome singolare
-    aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
-- id: possessive-s-0022
-  explanation: two cats' toys — Per indicare a chi appartiene una cosa metti prima il possessore. Per un nome singolare
-    aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
-- id: possessive-s-0023
-  explanation: the teacher's desk — Per indicare a chi appartiene una cosa metti prima il possessore. Per un nome
-    singolare aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
-- id: possessive-s-0024
-  explanation: the sisters' names — Per indicare a chi appartiene una cosa metti prima il possessore. Per un nome
-    singolare aggiungi ’s. Dopo un plurale regolare che termina in s aggiungi solo l’apostrofo.
-  status: draft
+  - id: possessive-s-0001
+    explanation: This pen belongs to Sam. It's Sam's pen. Sam è una persona. L’apostrofo precede la s.
+    status: draft
+    distractors:
+      "0": Sam è una persona. L’apostrofo precede la s.
+  - id: possessive-s-0002
+    explanation: Sam has a dog. Sam's dog is small. Sam è una persona. L’apostrofo precede la s.
+    status: draft
+    distractors:
+      "1": Sam è una persona. L’apostrofo precede la s.
+  - id: possessive-s-0003
+    explanation: I know Sam. This is Sam's room. Sam è una persona. L’apostrofo precede la s.
+    status: draft
+  - id: possessive-s-0004
+    explanation: Sam owns a car. Sam's car is red. Sam è una persona. L’apostrofo precede la s.
+    status: draft
+    distractors:
+      "1": Sam è una persona. L’apostrofo precede la s.
+  - id: possessive-s-0005
+    explanation: This is a photo of Sam's family. Sam è una persona. L’apostrofo precede la s.
+    status: draft
+    distractors:
+      "0": Sam è una persona. L’apostrofo precede la s.
+  - id: possessive-s-0006
+    explanation: We are at Sam's house. Sam è una persona. L’apostrofo precede la s.
+    status: draft
+  - id: possessive-s-0007
+    explanation: Two girls share a desk. The girls' desk is blue. Si parla di più ragazze. Mantieni la s del
+      plurale prima dell’apostrofo.
+    status: draft
+    distractors:
+      "1": Si parla di più ragazze. Mantieni la s del plurale prima dell’apostrofo.
+  - id: possessive-s-0008
+    explanation: Three girls have a tent. The girls' tent is green. Si parla di più ragazze. Mantieni la s del
+      plurale prima dell’apostrofo.
+    status: draft
+    distractors:
+      "0": Si parla di più ragazze. Mantieni la s del plurale prima dell’apostrofo.
+  - id: possessive-s-0009
+    explanation: Four girls share a room. The girls' room is big. Si parla di più ragazze. Mantieni la s del
+      plurale prima dell’apostrofo.
+    status: draft
+  - id: possessive-s-0010
+    explanation: Two girls have a cat. The girls' cat is black. Si parla di più ragazze. Mantieni la s del plurale
+      prima dell’apostrofo.
+    status: draft
+    distractors:
+      "0": Si parla di più ragazze. Mantieni la s del plurale prima dell’apostrofo.
+  - id: possessive-s-0011
+    explanation: Six girls share a table. The girls' table is round. Si parla di più ragazze. Mantieni la s del
+      plurale prima dell’apostrofo.
+    status: draft
+    distractors:
+      "1": Si parla di più ragazze. Mantieni la s del plurale prima dell’apostrofo.
+  - id: possessive-s-0012
+    explanation: The bags belong to both girls. These are the girls' bags. Si parla di più ragazze. Mantieni la s
+      del plurale prima dell’apostrofo.
+    status: draft
+  - id: possessive-s-0013
+    explanation: Lily’s bag is heavy. In inglese si mette prima il possessore con «’s» («Lily’s») e poi la cosa
+      posseduta («bag»).
+    status: draft
+  - id: possessive-s-0014
+    explanation: "The boys’ room is upstairs. «Boys» è un plurale che finisce già in -s: aggiungi solo l’apostrofo
+      dopo la -s («boys’»)."
+    status: draft
+  - id: possessive-s-0015
+    explanation: My sister’s hat is pink. «Sister» è singolare, quindi si aggiunge apostrofo + s («sister’s»)
+      prima di «hat».
+    status: draft
+  - id: possessive-s-0016
+    explanation: Dad’s phone is here. Il possessore singolare «Dad» prende «’s» subito prima di «phone».
+    status: draft
+  - id: possessive-s-0017
+    explanation: "The baby’s toy is soft. «The baby» è singolare: aggiungi «’s» («baby’s») prima del nome «toy»."
+    status: draft
+  - id: possessive-s-0018
+    explanation: "The dogs’ bowls are empty. Con il plurale «dogs» che termina in -s, basta l’apostrofo: «dogs’»."
+    status: draft
+  - id: possessive-s-0019
+    explanation: Eva’s book. Sostituisci «of Eva» con «Eva’s» prima del nome «book».
+    status: draft
+  - id: possessive-s-0020
+    explanation: "the girls’ room. «Girls» è plurale in -s, quindi aggiungi solo l’apostrofo: «girls’»."
+    status: draft
+  - id: possessive-s-0021
+    explanation: "a bird’s nest. «Bird» è singolare: aggiungi «’s» («bird’s») davanti a «nest»."
+    status: draft
+  - id: possessive-s-0022
+    explanation: "two cats’ toys. «Two cats» è plurale in -s, quindi serve solo l’apostrofo dopo la s: «cats’»."
+    status: draft
+  - id: possessive-s-0023
+    explanation: "the teacher’s desk. Un solo insegnante («teacher»): si usa apostrofo + s («teacher’s»)."
+    status: draft
+  - id: possessive-s-0024
+    explanation: "the sisters’ names. Più sorelle («sisters»): aggiungi solo l’apostrofo finale («sisters’»)."
+    status: draft

@@ -1,102 +1,96 @@
 item: demonstratives
 questions:
-- id: demonstratives-0001
-  explanation: Look at these shoes here. The nearby noun is plural. Use these for several things.
-  status: draft
-  distractors:
-    '0': The nearby noun is plural. Use these for several things.
-- id: demonstratives-0002
-  explanation: I like these books here. The nearby noun is plural. Use these for several things.
-  status: draft
-  distractors:
-    '1': The nearby noun is plural. Use these for several things.
-- id: demonstratives-0003
-  explanation: Try these apples here. The nearby noun is plural. Use these for several things.
-  status: draft
-- id: demonstratives-0004
-  explanation: Take these keys here. The nearby noun is plural. Use these for several things.
-  status: draft
-  distractors:
-    '1': The nearby noun is plural. Use these for several things.
-- id: demonstratives-0005
-  explanation: Are these seats here free? The nearby noun is plural. Use these for several things.
-  status: draft
-  distractors:
-    '0': The nearby noun is plural. Use these for several things.
-- id: demonstratives-0006
-  explanation: Can you see these marks here? The nearby noun is plural. Use these for several things.
-  status: draft
-- id: demonstratives-0007
-  explanation: Look at that boat over there. There is one distant thing. Use that.
-  status: draft
-  distractors:
-    '1': There is one distant thing. Use that.
-- id: demonstratives-0008
-  explanation: Can you see that star over there? There is one distant thing. Use that.
-  status: draft
-  distractors:
-    '0': There is one distant thing. Use that.
-- id: demonstratives-0009
-  explanation: Who lives in that house over there? There is one distant thing. Use that.
-  status: draft
-- id: demonstratives-0010
-  explanation: I like that dress over there. There is one distant thing. Use that.
-  status: draft
-  distractors:
-    '0': There is one distant thing. Use that.
-- id: demonstratives-0011
-  explanation: Is that bus over there ours? There is one distant thing. Use that.
-  status: draft
-  distractors:
-    '1': There is one distant thing. Use that.
-- id: demonstratives-0012
-  explanation: Look at that tree across the road. There is one distant thing. Use that.
-  status: draft
-- id: demonstratives-0013
-  explanation: These cups are clean. — Use this for one thing near you and these for several. For things farther
-    away use that or those. Look for here and over there.
-  status: draft
-- id: demonstratives-0014
-  explanation: Those hills are green. — Use this for one thing near you and these for several. For things farther
-    away use that or those. Look for here and over there.
-  status: draft
-- id: demonstratives-0015
-  explanation: This pencil is short. — Use this for one thing near you and these for several. For things farther
-    away use that or those. Look for here and over there.
-  status: draft
-- id: demonstratives-0016
-  explanation: That building is tall. — Use this for one thing near you and these for several. For things farther
-    away use that or those. Look for here and over there.
-  status: draft
-- id: demonstratives-0017
-  explanation: These flowers are yellow. — Use this for one thing near you and these for several. For things farther
-    away use that or those. Look for here and over there.
-  status: draft
-- id: demonstratives-0018
-  explanation: Those lights are bright. — Use this for one thing near you and these for several. For things farther
-    away use that or those. Look for here and over there.
-  status: draft
-- id: demonstratives-0019
-  explanation: these shoes — Use this for one thing near you and these for several. For things farther away use
-    that or those. Look for here and over there.
-  status: draft
-- id: demonstratives-0020
-  explanation: those horses — Use this for one thing near you and these for several. For things farther away use
-    that or those. Look for here and over there.
-  status: draft
-- id: demonstratives-0021
-  explanation: this desk — Use this for one thing near you and these for several. For things farther away use that
-    or those. Look for here and over there.
-  status: draft
-- id: demonstratives-0022
-  explanation: that bike — Use this for one thing near you and these for several. For things farther away use that
-    or those. Look for here and over there.
-  status: draft
-- id: demonstratives-0023
-  explanation: these sandwiches — Use this for one thing near you and these for several. For things farther away
-    use that or those. Look for here and over there.
-  status: draft
-- id: demonstratives-0024
-  explanation: those trees — Use this for one thing near you and these for several. For things farther away use
-    that or those. Look for here and over there.
-  status: draft
+  - id: demonstratives-0001
+    explanation: Look at these shoes here. Here signals that the things are close. Use these, the plural of this.
+    status: draft
+    distractors:
+      "0": Here signals that the things are close. Use these, the plural of this.
+  - id: demonstratives-0002
+    explanation: I like these books here. Here signals that the things are close. Use these, the plural of this.
+    status: draft
+    distractors:
+      "1": Here signals that the things are close. Use these, the plural of this.
+  - id: demonstratives-0003
+    explanation: Try these apples here. Here signals that the things are close. Use these, the plural of this.
+    status: draft
+  - id: demonstratives-0004
+    explanation: Take these keys here. Here signals that the things are close. Use these, the plural of this.
+    status: draft
+    distractors:
+      "1": Here signals that the things are close. Use these, the plural of this.
+  - id: demonstratives-0005
+    explanation: Are these seats here free? Here signals that the things are close. Use these, the plural of this.
+    status: draft
+    distractors:
+      "0": Here signals that the things are close. Use these, the plural of this.
+  - id: demonstratives-0006
+    explanation: Can you see these marks here? Here signals that the things are close. Use these, the plural of this.
+    status: draft
+  - id: demonstratives-0007
+    explanation: Look at that boat over there. The noun is singular and the context suggests distance. Use that
+      for one and those for more than one.
+    status: draft
+    distractors:
+      "1": The noun is singular and the context suggests distance. Use that for one and those for more than one.
+  - id: demonstratives-0008
+    explanation: Can you see that star over there? The noun is singular and the context suggests distance. Use
+      that for one and those for more than one.
+    status: draft
+    distractors:
+      "0": The noun is singular and the context suggests distance. Use that for one and those for more than one.
+  - id: demonstratives-0009
+    explanation: Who lives in that house over there? The noun is singular and the context suggests distance. Use
+      that for one and those for more than one.
+    status: draft
+  - id: demonstratives-0010
+    explanation: I like that dress over there. The noun is singular and the context suggests distance. Use that
+      for one and those for more than one.
+    status: draft
+    distractors:
+      "0": The noun is singular and the context suggests distance. Use that for one and those for more than one.
+  - id: demonstratives-0011
+    explanation: Is that bus over there ours? The noun is singular and the context suggests distance. Use that for
+      one and those for more than one.
+    status: draft
+    distractors:
+      "1": The noun is singular and the context suggests distance. Use that for one and those for more than one.
+  - id: demonstratives-0012
+    explanation: Look at that tree across the road. The noun is singular and the context suggests distance. Use
+      that for one and those for more than one.
+    status: draft
+  - id: demonstratives-0013
+    explanation: These cups are clean. "Cups" is plural and near the speaker, so use "These" + "are".
+    status: draft
+  - id: demonstratives-0014
+    explanation: Those hills are green. "Hills" is plural and far from the speaker, so use "Those" + "are".
+    status: draft
+  - id: demonstratives-0015
+    explanation: This pencil is short. "Pencil" is singular and near, so use "This" + "is".
+    status: draft
+  - id: demonstratives-0016
+    explanation: That building is tall. "Building" is singular and far, so use "That" + "is".
+    status: draft
+  - id: demonstratives-0017
+    explanation: These flowers are yellow. "Flowers" is plural and near, so put "These" before the noun.
+    status: draft
+  - id: demonstratives-0018
+    explanation: Those lights are bright. "Lights" is plural and far, so use "Those" with "are".
+    status: draft
+  - id: demonstratives-0019
+    explanation: these shoes. The plural of "this" (near) is "these".
+    status: draft
+  - id: demonstratives-0020
+    explanation: those horses. The plural of "that" (far) is "those".
+    status: draft
+  - id: demonstratives-0021
+    explanation: this desk. The singular of "these" (near) is "this".
+    status: draft
+  - id: demonstratives-0022
+    explanation: that bike. The singular of "those" (far) is "that".
+    status: draft
+  - id: demonstratives-0023
+    explanation: these sandwiches. With the plural "sandwiches" nearby, "this" becomes "these".
+    status: draft
+  - id: demonstratives-0024
+    explanation: those trees. With the plural "trees" at a distance, "that" becomes "those".
+    status: draft

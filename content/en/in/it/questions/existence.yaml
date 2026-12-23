@@ -1,106 +1,82 @@
 item: existence
 questions:
-- id: existence-0001
-  explanation: There is a lamp here. Dopo lo spazio c’è una sola cosa.
-  status: draft
-  distractors:
-    '0': Dopo lo spazio c’è una sola cosa.
-- id: existence-0002
-  explanation: There is a letter for you. Dopo lo spazio c’è una sola cosa.
-  status: draft
-- id: existence-0003
-  explanation: There is one chair left. Dopo lo spazio c’è una sola cosa.
-  status: draft
-- id: existence-0004
-  explanation: There is a park nearby. Dopo lo spazio c’è una sola cosa.
-  status: draft
-  distractors:
-    '1': Dopo lo spazio c’è una sola cosa.
-- id: existence-0005
-  explanation: There is an egg in the bowl. Dopo lo spazio c’è una sola cosa.
-  status: draft
-- id: existence-0006
-  explanation: There is a bed upstairs. Dopo lo spazio c’è una sola cosa.
-  status: draft
-- id: existence-0007
-  explanation: There are two windows. Il gruppo nominale è plurale. Nello scritto standard usa are.
-  status: draft
-  distractors:
-    '1': Il gruppo nominale è plurale. Nello scritto standard usa are.
-- id: existence-0008
-  explanation: There are three dogs outside. Il gruppo nominale è plurale. Nello scritto standard usa are.
-  status: draft
-- id: existence-0009
-  explanation: There are many buses. Il gruppo nominale è plurale. Nello scritto standard usa are.
-  status: draft
-- id: existence-0010
-  explanation: There are four beds. Il gruppo nominale è plurale. Nello scritto standard usa are.
-  status: draft
-  distractors:
-    '0': Il gruppo nominale è plurale. Nello scritto standard usa are.
-- id: existence-0011
-  explanation: There are some keys here. Il gruppo nominale è plurale. Nello scritto standard usa are.
-  status: draft
-- id: existence-0012
-  explanation: There are six pages. Il gruppo nominale è plurale. Nello scritto standard usa are.
-  status: draft
-- id: existence-0013
-  explanation: There is a bus stop. — Per dire che qualcosa è presente in un luogo, inizia con there is davanti
-    a un singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande
-    inverti be e there.
-  status: draft
-- id: existence-0014
-  explanation: There are two doors. — Per dire che qualcosa è presente in un luogo, inizia con there is davanti
-    a un singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande
-    inverti be e there.
-  status: draft
-- id: existence-0015
-  explanation: Is there any milk? — Per dire che qualcosa è presente in un luogo, inizia con there is davanti a
-    un singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande
-    inverti be e there.
-  status: draft
-- id: existence-0016
-  explanation: Are there any tickets? — Per dire che qualcosa è presente in un luogo, inizia con there is davanti
-    a un singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande
-    inverti be e there.
-  status: draft
-- id: existence-0017
-  explanation: There isn't a lift. — Per dire che qualcosa è presente in un luogo, inizia con there is davanti a
-    un singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande
-    inverti be e there.
-  status: draft
-- id: existence-0018
-  explanation: There aren't any towels. — Per dire che qualcosa è presente in un luogo, inizia con there is davanti
-    a un singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande
-    inverti be e there.
-  status: draft
-- id: existence-0019
-  explanation: There are two shops. — Per dire che qualcosa è presente in un luogo, inizia con there is davanti
-    a un singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande
-    inverti be e there.
-  status: draft
-- id: existence-0020
-  explanation: There is one room. — Per dire che qualcosa è presente in un luogo, inizia con there is davanti a
-    un singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande
-    inverti be e there.
-  status: draft
-- id: existence-0021
-  explanation: Is there a gate? — Per dire che qualcosa è presente in un luogo, inizia con there is davanti a un
-    singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande inverti
-    be e there.
-  status: draft
-- id: existence-0022
-  explanation: Are there beds? — Per dire che qualcosa è presente in un luogo, inizia con there is davanti a un
-    singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande inverti
-    be e there.
-  status: draft
-- id: existence-0023
-  explanation: There is not a lake. (−) — Per dire che qualcosa è presente in un luogo, inizia con there is davanti
-    a un singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande
-    inverti be e there.
-  status: draft
-- id: existence-0024
-  explanation: There are not six toys. (−) — Per dire che qualcosa è presente in un luogo, inizia con there is davanti
-    a un singolare o a un nome non numerabile. Con un plurale nello scritto standard usa there are. Nelle domande
-    inverti be e there.
-  status: draft
+  - id: existence-0001
+    explanation: There is a lamp here. Dopo lo spazio c’è una sola cosa.
+    status: draft
+    distractors:
+      "0": Dopo lo spazio c’è una sola cosa.
+  - id: existence-0002
+    explanation: There is a letter for you. Dopo lo spazio c’è una sola cosa.
+    status: draft
+  - id: existence-0003
+    explanation: There is one chair left. Dopo lo spazio c’è una sola cosa.
+    status: draft
+  - id: existence-0004
+    explanation: There is a park nearby. Dopo lo spazio c’è una sola cosa.
+    status: draft
+    distractors:
+      "1": Dopo lo spazio c’è una sola cosa.
+  - id: existence-0005
+    explanation: There is an egg in the bowl. Dopo lo spazio c’è una sola cosa.
+    status: draft
+  - id: existence-0006
+    explanation: There is a bed upstairs. Dopo lo spazio c’è una sola cosa.
+    status: draft
+  - id: existence-0007
+    explanation: There are two windows. Il gruppo nominale è plurale. Nello scritto standard usa are.
+    status: draft
+    distractors:
+      "1": Il gruppo nominale è plurale. Nello scritto standard usa are.
+  - id: existence-0008
+    explanation: There are three dogs outside. Il gruppo nominale è plurale. Nello scritto standard usa are.
+    status: draft
+  - id: existence-0009
+    explanation: There are many buses. Il gruppo nominale è plurale. Nello scritto standard usa are.
+    status: draft
+  - id: existence-0010
+    explanation: There are four beds. Il gruppo nominale è plurale. Nello scritto standard usa are.
+    status: draft
+    distractors:
+      "0": Il gruppo nominale è plurale. Nello scritto standard usa are.
+  - id: existence-0011
+    explanation: There are some keys here. Il gruppo nominale è plurale. Nello scritto standard usa are.
+    status: draft
+  - id: existence-0012
+    explanation: There are six pages. Il gruppo nominale è plurale. Nello scritto standard usa are.
+    status: draft
+  - id: existence-0013
+    explanation: There is a bus stop. «A bus stop» è singolare, quindi si usa «There is».
+    status: draft
+  - id: existence-0014
+    explanation: There are two doors. «Two doors» è plurale, quindi serve «There are».
+    status: draft
+  - id: existence-0015
+    explanation: "Is there any milk? «Milk» è non numerabile (singolare) e nella domanda si inverte: «Is there»."
+    status: draft
+  - id: existence-0016
+    explanation: Are there any tickets? «Tickets» è plurale e nella domanda si porta «Are» davanti a «there».
+    status: draft
+  - id: existence-0017
+    explanation: There isn’t a lift. «A lift» è singolare, quindi al negativo si usa «There isn’t».
+    status: draft
+  - id: existence-0018
+    explanation: There aren’t any towels. «Towels» è plurale, quindi si usa «There aren’t» con «any».
+    status: draft
+  - id: existence-0019
+    explanation: There are two shops. Con «two shops» (plurale), «is» cambia in «are».
+    status: draft
+  - id: existence-0020
+    explanation: There is one room. Con «one room» (singolare), «are» cambia in «is».
+    status: draft
+  - id: existence-0021
+    explanation: Is there a gate? Per la domanda singolare si inverte «There is» in «Is there».
+    status: draft
+  - id: existence-0022
+    explanation: Are there beds? Per la domanda plurale si inverte «There are» in «Are there».
+    status: draft
+  - id: existence-0023
+    explanation: There is not a lake. Per negare «There is», inserisci «not» subito dopo «is».
+    status: draft
+  - id: existence-0024
+    explanation: There are not six toys. Per negare «There are», inserisci «not» subito dopo «are».
+    status: draft

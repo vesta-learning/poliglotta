@@ -38,15 +38,12 @@ const server = createServer((req, res) => {
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
     console.error(`\nPorta ${port} già occupata (preview già avviata?).`)
-    console.error(`Usa un'altra porta: PORT=${port + 1} ./1_preview.sh\n`)
+    console.error(`Usa un'altra porta: PORT=${port + 1} ./0_start.sh --home\n`)
     process.exit(1)
   }
   throw err
 })
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`Poliglotta preview: http://127.0.0.1:${port}/`)
-  console.log(`  Home:    http://127.0.0.1:${port}/`)
-  console.log(`  English: http://127.0.0.1:${port}/en/`)
-  console.log(`  A1:      http://127.0.0.1:${port}/en/a1/`)
+  console.log(`home: http://127.0.0.1:${port}/`)
 })

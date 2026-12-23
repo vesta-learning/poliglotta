@@ -12,6 +12,6 @@ The scene shows an action in progress right now.
 
 > They usually walk to the beach.
 
-A routine needs a finite verb. Walking alone is incomplete.
+Usually describes their habit. If you see them on the road now, say They are walking to the beach.
 
-Compare the same verb in two sentences. She takes the bus every day. Today she is taking the train.
+Some verbs describe a state even with now. When something becomes clear to you, say Now I understand.

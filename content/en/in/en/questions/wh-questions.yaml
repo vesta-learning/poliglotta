@@ -1,102 +1,91 @@
 item: wh-questions
 questions:
-- id: wh-questions-0001
-  explanation: Where do you live? In Rome. The reply gives a place.
-  status: draft
-  distractors:
-    '0': The reply gives a place.
-- id: wh-questions-0002
-  explanation: Where is your bag? On the bed. The reply gives a place.
-  status: draft
-  distractors:
-    '1': The reply gives a place.
-- id: wh-questions-0003
-  explanation: Where does she work? At a bank. The reply gives a place.
-  status: draft
-- id: wh-questions-0004
-  explanation: Where are the keys? In my pocket. The reply gives a place.
-  status: draft
-  distractors:
-    '1': The reply gives a place.
-- id: wh-questions-0005
-  explanation: Where do they play? In the park. The reply gives a place.
-  status: draft
-  distractors:
-    '0': The reply gives a place.
-- id: wh-questions-0006
-  explanation: Where is the bus? Outside. The reply gives a place.
-  status: draft
-- id: wh-questions-0007
-  explanation: When does it start? At six. The reply gives a time, not a reason.
-  status: draft
-  distractors:
-    '1': The reply gives a time, not a reason.
-- id: wh-questions-0008
-  explanation: When is the match? On Friday. The reply gives a time, not a reason.
-  status: draft
-  distractors:
-    '0': The reply gives a time, not a reason.
-- id: wh-questions-0009
-  explanation: When do you travel? In June. The reply gives a time, not a reason.
-  status: draft
-- id: wh-questions-0010
-  explanation: When is lunch? At noon. The reply gives a time, not a reason.
-  status: draft
-  distractors:
-    '0': The reply gives a time, not a reason.
-- id: wh-questions-0011
-  explanation: When do we leave? Tomorrow. The reply gives a time, not a reason.
-  status: draft
-  distractors:
-    '1': The reply gives a time, not a reason.
-- id: wh-questions-0012
-  explanation: When is your birthday? In May. The reply gives a time, not a reason.
-  status: draft
-- id: wh-questions-0013
-  explanation: Where is your phone? — Use where for a place, when for a time and why for a reason. Put the question
-    word before do/does or be. Read the reply to see what information is missing.
-  status: draft
-- id: wh-questions-0014
-  explanation: Why are you here? — Use where for a place, when for a time and why for a reason. Put the question
-    word before do/does or be. Read the reply to see what information is missing.
-  status: draft
-- id: wh-questions-0015
-  explanation: When does school start? — Use where for a place, when for a time and why for a reason. Put the question
-    word before do/does or be. Read the reply to see what information is missing.
-  status: draft
-- id: wh-questions-0016
-  explanation: Where do they work? — Use where for a place, when for a time and why for a reason. Put the question
-    word before do/does or be. Read the reply to see what information is missing.
-  status: draft
-- id: wh-questions-0017
-  explanation: Why is she sad? — Use where for a place, when for a time and why for a reason. Put the question word
-    before do/does or be. Read the reply to see what information is missing.
-  status: draft
-- id: wh-questions-0018
-  explanation: When do you study? — Use where for a place, when for a time and why for a reason. Put the question
-    word before do/does or be. Read the reply to see what information is missing.
-  status: draft
-- id: wh-questions-0019
-  explanation: Where do you meet? — Use where for a place, when for a time and why for a reason. Put the question
-    word before do/does or be. Read the reply to see what information is missing.
-  status: draft
-- id: wh-questions-0020
-  explanation: Why do you dance? — Use where for a place, when for a time and why for a reason. Put the question
-    word before do/does or be. Read the reply to see what information is missing.
-  status: draft
-- id: wh-questions-0021
-  explanation: When does school start? — Use where for a place, when for a time and why for a reason. Put the question
-    word before do/does or be. Read the reply to see what information is missing.
-  status: draft
-- id: wh-questions-0022
-  explanation: Where is your dog? — Use where for a place, when for a time and why for a reason. Put the question
-    word before do/does or be. Read the reply to see what information is missing.
-  status: draft
-- id: wh-questions-0023
-  explanation: Why are we eating? — Use where for a place, when for a time and why for a reason. Put the question
-    word before do/does or be. Read the reply to see what information is missing.
-  status: draft
-- id: wh-questions-0024
-  explanation: When do you leave? — Use where for a place, when for a time and why for a reason. Put the question
-    word before do/does or be. Read the reply to see what information is missing.
-  status: draft
+  - id: wh-questions-0001
+    explanation: Where do you live? In Rome. The reply gives a place.
+    status: draft
+    distractors:
+      "0": The reply gives a place.
+  - id: wh-questions-0002
+    explanation: Where is your bag? On the bed. The reply gives a place.
+    status: draft
+    distractors:
+      "1": The reply gives a place.
+  - id: wh-questions-0003
+    explanation: Where does she work? At a bank. The reply gives a place.
+    status: draft
+  - id: wh-questions-0004
+    explanation: Where are the keys? In my pocket. The reply gives a place.
+    status: draft
+    distractors:
+      "1": The reply gives a place.
+  - id: wh-questions-0005
+    explanation: Where do they play? In the park. The reply gives a place.
+    status: draft
+    distractors:
+      "0": The reply gives a place.
+  - id: wh-questions-0006
+    explanation: Where is the bus? Outside. The reply gives a place.
+    status: draft
+  - id: wh-questions-0007
+    explanation: When does it start? At six. The reply gives a time, not a reason.
+    status: draft
+    distractors:
+      "1": The reply gives a time, not a reason.
+  - id: wh-questions-0008
+    explanation: When is the match? On Friday. The reply gives a time, not a reason.
+    status: draft
+    distractors:
+      "0": The reply gives a time, not a reason.
+  - id: wh-questions-0009
+    explanation: When do you travel? In June. The reply gives a time, not a reason.
+    status: draft
+  - id: wh-questions-0010
+    explanation: When is lunch? At noon. The reply gives a time, not a reason.
+    status: draft
+    distractors:
+      "0": The reply gives a time, not a reason.
+  - id: wh-questions-0011
+    explanation: When do we leave? Tomorrow. The reply gives a time, not a reason.
+    status: draft
+    distractors:
+      "1": The reply gives a time, not a reason.
+  - id: wh-questions-0012
+    explanation: When is your birthday? In May. The reply gives a time, not a reason.
+    status: draft
+  - id: wh-questions-0013
+    explanation: Where is your phone? Put "Where" first, followed by "is" and the subject "your phone".
+    status: draft
+  - id: wh-questions-0014
+    explanation: Why are you here? After "Why", invert "you are" to "are you".
+    status: draft
+  - id: wh-questions-0015
+    explanation: 'When does school start? With an ordinary verb and singular "school": "When" + "does" + subject +
+      "start".'
+    status: draft
+  - id: wh-questions-0016
+    explanation: 'Where do they work? With "they" and a main verb: "Where" + "do" + "they" + "work".'
+    status: draft
+  - id: wh-questions-0017
+    explanation: Why is she sad? After "Why", "is" comes before the subject "she".
+    status: draft
+  - id: wh-questions-0018
+    explanation: When do you study? "When" + auxiliary "do" + subject "you" + base verb "study".
+    status: draft
+  - id: wh-questions-0019
+    explanation: Where do you meet? "At the station" is a place, so ask with "Where".
+    status: draft
+  - id: wh-questions-0020
+    explanation: Why do you dance? "Because I like it" gives a reason, so ask with "Why".
+    status: draft
+  - id: wh-questions-0021
+    explanation: When does school start? "At nine o'clock" names a time, so use "When" (or "What time").
+    status: draft
+  - id: wh-questions-0022
+    explanation: Where is your dog? "In the garden" answers a place question, so use "Where".
+    status: draft
+  - id: wh-questions-0023
+    explanation: Why are we eating? "Because we are hungry" explains a reason, so ask with "Why".
+    status: draft
+  - id: wh-questions-0024
+    explanation: When do you leave? "On Monday" gives a day/time, so ask with "When" (or "What day").
+    status: draft

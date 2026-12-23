@@ -1,3 +1,4 @@
+import {finalSize} from './assessment.js'
 import {validTiming} from './rotation.js'
 /** Prefer unseen items, then rotate formats rather than exhausting a single one. */
 export function practice(questions, attempts, size=10) {
@@ -47,19 +48,20 @@ export function backup(state, code='a1') {
 // Only merge recognised aggregate fields. A file cannot change the active quiz,
 // user answers, preferences or course material. Local scores win conflicts.
 export function mergeProgress(state, text, path, lessons, code='a1') {
-  const file = JSON.parse(text)
+  const payload = JSON.parse(text)
+  const file = payload?.format==='polyglotta-progress-collection-1' ? payload.courses?.[code] : payload
   const chapters = Map.groupBy(path,x=>x.chapter)
   const ids = new Set(path.flatMap(({slug})=>lessons[slug].questions.map(q=>q.id)))
   const hasLesson = slug => Object.hasOwn(lessons,slug)
   const score = (value,total) => typeof value==='string' &&
-    new RegExp('^(0|[1-9][0-9]?) / '+total+'$').test(value) && parseInt(value,10)<=total
+    new RegExp('^(0|[1-9][0-9]*) / '+total+'$').test(value) && parseInt(value,10)<=total
   function valid(obj,test) {
     return obj && typeof obj==='object' && !Array.isArray(obj) &&
       Object.entries(obj).every(([key,v])=>test(key,v))
   }
   if (file?.format!=='polyglotta-en-'+code+'-1' ||
     !valid(file.scores,(key,v)=>hasLesson(key)&&score(v,10)) ||
-    !valid(file.tests,(key,v)=>key==='final'?score(v,path.length*2):
+    !valid(file.tests,(key,v)=>key==='final'?(score(v,path.length*2)||score(v,finalSize(path.length))):
       chapters.has(key)&&score(v,chapters.get(key).length*2)) ||
     !valid(file.attempts,(key,v)=>ids.has(key)&&Number.isSafeInteger(v)&&v>=0&&v<1000000) ||
     (file.schedule!==undefined&&!valid(file.schedule,(slug,v)=>hasLesson(slug)&&validTiming(v))) ||

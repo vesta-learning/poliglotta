@@ -1,102 +1,100 @@
 item: place
 questions:
-- id: place-0001
-  explanation: The key is inside the box. It is in the box. The thing is inside rather than on the surface.
-  status: draft
-  distractors:
-    '0': The thing is inside rather than on the surface.
-- id: place-0002
-  explanation: The milk is inside the bottle. It is in the bottle. The thing is inside rather than on the surface.
-  status: draft
-  distractors:
-    '1': The thing is inside rather than on the surface.
-- id: place-0003
-  explanation: I am inside the room. I am in the room. The thing is inside rather than on the surface.
-  status: draft
-- id: place-0004
-  explanation: The ring is inside the bag. It is in the bag. The thing is inside rather than on the surface.
-  status: draft
-  distractors:
-    '1': The thing is inside rather than on the surface.
-- id: place-0005
-  explanation: The fish is inside the bowl. It is in the bowl. The thing is inside rather than on the surface.
-  status: draft
-  distractors:
-    '0': The thing is inside rather than on the surface.
-- id: place-0006
-  explanation: The toys are inside the basket. They are in the basket. The thing is inside rather than on the surface.
-  status: draft
-- id: place-0007
-  explanation: The cat is below the table. It is under the table. Below places the thing lower down.
-  status: draft
-  distractors:
-    '1': Below places the thing lower down.
-- id: place-0008
-  explanation: The shoes are below the bed. They are under the bed. Below places the thing lower down.
-  status: draft
-  distractors:
-    '0': Below places the thing lower down.
-- id: place-0009
-  explanation: The bag is below the chair. It is under the chair. Below places the thing lower down.
-  status: draft
-- id: place-0010
-  explanation: The boat is below the bridge. It is under the bridge. Below places the thing lower down.
-  status: draft
-  distractors:
-    '0': Below places the thing lower down.
-- id: place-0011
-  explanation: The ball is below the car. It is under the car. Below places the thing lower down.
-  status: draft
-  distractors:
-    '1': Below places the thing lower down.
-- id: place-0012
-  explanation: The box is below the desk. It is under the desk. Below places the thing lower down.
-  status: draft
-- id: place-0013
-  explanation: The ball is in the bag. — In means inside a space. On means touching a surface. Under means below
-    something. Picture the relationship before choosing.
-  status: draft
-- id: place-0014
-  explanation: The mug is on the shelf. — In means inside a space. On means touching a surface. Under means below
-    something. Picture the relationship before choosing.
-  status: draft
-- id: place-0015
-  explanation: The mouse is under the sofa. — In means inside a space. On means touching a surface. Under means
-    below something. Picture the relationship before choosing.
-  status: draft
-- id: place-0016
-  explanation: The hat is on the chair. — In means inside a space. On means touching a surface. Under means below
-    something. Picture the relationship before choosing.
-  status: draft
-- id: place-0017
-  explanation: My scarf is in my coat. — In means inside a space. On means touching a surface. Under means below
-    something. Picture the relationship before choosing.
-  status: draft
-- id: place-0018
-  explanation: The boy is under the tree. — In means inside a space. On means touching a surface. Under means below
-    something. Picture the relationship before choosing.
-  status: draft
-- id: place-0019
-  explanation: in a jar — In means inside a space. On means touching a surface. Under means below something. Picture
-    the relationship before choosing.
-  status: draft
-- id: place-0020
-  explanation: under a desk — In means inside a space. On means touching a surface. Under means below something.
-    Picture the relationship before choosing.
-  status: draft
-- id: place-0021
-  explanation: on the box — In means inside a space. On means touching a surface. Under means below something. Picture
-    the relationship before choosing.
-  status: draft
-- id: place-0022
-  explanation: in my suitcase — In means inside a space. On means touching a surface. Under means below something.
-    Picture the relationship before choosing.
-  status: draft
-- id: place-0023
-  explanation: under a table — In means inside a space. On means touching a surface. Under means below something.
-    Picture the relationship before choosing.
-  status: draft
-- id: place-0024
-  explanation: on a book — In means inside a space. On means touching a surface. Under means below something. Picture
-    the relationship before choosing.
-  status: draft
+  - id: place-0001
+    explanation: The key is inside the box. It is in the box. The thing is inside rather than on the surface.
+    status: draft
+    distractors:
+      "0": The thing is inside rather than on the surface.
+  - id: place-0002
+    explanation: The milk is inside the bottle. It is in the bottle. The thing is inside rather than on the surface.
+    status: draft
+    distractors:
+      "1": The thing is inside rather than on the surface.
+  - id: place-0003
+    explanation: I am inside the room. I am in the room. The thing is inside rather than on the surface.
+    status: draft
+  - id: place-0004
+    explanation: The ring is inside the bag. It is in the bag. The thing is inside rather than on the surface.
+    status: draft
+    distractors:
+      "1": The thing is inside rather than on the surface.
+  - id: place-0005
+    explanation: The fish is inside the bowl. It is in the bowl. The thing is inside rather than on the surface.
+    status: draft
+    distractors:
+      "0": The thing is inside rather than on the surface.
+  - id: place-0006
+    explanation: The toys are inside the basket. They are in the basket. The thing is inside rather than on the surface.
+    status: draft
+  - id: place-0007
+    explanation: The cat is below the table. It is under the table. Below tells you to look lower. Here under
+      means directly beneath something. On would suggest contact with the upper surface.
+    status: draft
+    distractors:
+      "1": Below tells you to look lower. Here under means directly beneath something. On would suggest contact with
+        the upper surface.
+  - id: place-0008
+    explanation: The shoes are below the bed. They are under the bed. Below tells you to look lower. Here under
+      means directly beneath something. On would suggest contact with the upper surface.
+    status: draft
+    distractors:
+      "0": Below tells you to look lower. Here under means directly beneath something. On would suggest contact with
+        the upper surface.
+  - id: place-0009
+    explanation: The bag is below the chair. It is under the chair. Below tells you to look lower. Here under
+      means directly beneath something. On would suggest contact with the upper surface.
+    status: draft
+  - id: place-0010
+    explanation: The boat is below the bridge. It is under the bridge. Below tells you to look lower. Here under
+      means directly beneath something. On would suggest contact with the upper surface.
+    status: draft
+    distractors:
+      "0": Below tells you to look lower. Here under means directly beneath something. On would suggest contact with
+        the upper surface.
+  - id: place-0011
+    explanation: The ball is below the car. It is under the car. Below tells you to look lower. Here under means
+      directly beneath something. On would suggest contact with the upper surface.
+    status: draft
+    distractors:
+      "1": Below tells you to look lower. Here under means directly beneath something. On would suggest contact with
+        the upper surface.
+  - id: place-0012
+    explanation: The box is below the desk. It is under the desk. Below tells you to look lower. Here under means
+      directly beneath something. On would suggest contact with the upper surface.
+    status: draft
+  - id: place-0013
+    explanation: The ball is in the bag. The ball is inside the enclosed space of the bag, so use "in".
+    status: draft
+  - id: place-0014
+    explanation: The mug is on the shelf. The mug rests on top of the shelf’s surface, so use "on".
+    status: draft
+  - id: place-0015
+    explanation: The mouse is under the sofa. "Under" describes a position below the sofa.
+    status: draft
+  - id: place-0016
+    explanation: The hat is on the chair. The hat is resting on the surface of the chair, so use "on".
+    status: draft
+  - id: place-0017
+    explanation: My scarf is in my coat. Being inside the coat takes "in".
+    status: draft
+  - id: place-0018
+    explanation: The boy is under the tree. Use "under" to say the boy is directly beneath the tree.
+    status: draft
+  - id: place-0019
+    explanation: in a jar. Inside an enclosed container corresponds to "in" (or "inside").
+    status: draft
+  - id: place-0020
+    explanation: under a desk. Directly below a desk is "under" (also "below" / "underneath").
+    status: draft
+  - id: place-0021
+    explanation: on the box. Resting on top of a surface takes "on".
+    status: draft
+  - id: place-0022
+    explanation: in my suitcase. Inside a suitcase uses "in" (or "inside").
+    status: draft
+  - id: place-0023
+    explanation: under a table. Beneath a table is "under".
+    status: draft
+  - id: place-0024
+    explanation: on a book. Resting on the surface of a book takes "on".
+    status: draft

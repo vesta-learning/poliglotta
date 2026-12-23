@@ -1,102 +1,96 @@
 item: countability
 questions:
-- id: countability-0001
-  explanation: The rice is ready. The substance is treated as a whole. Use singular agreement.
-  status: draft
-  distractors:
-    '0': The substance is treated as a whole. Use singular agreement.
-- id: countability-0002
-  explanation: The water is clean. The substance is treated as a whole. Use singular agreement.
-  status: draft
-  distractors:
-    '1': The substance is treated as a whole. Use singular agreement.
-- id: countability-0003
-  explanation: The milk is fresh. The substance is treated as a whole. Use singular agreement.
-  status: draft
-- id: countability-0004
-  explanation: The bread is warm. The substance is treated as a whole. Use singular agreement.
-  status: draft
-  distractors:
-    '1': The substance is treated as a whole. Use singular agreement.
-- id: countability-0005
-  explanation: The sugar is in the bowl. The substance is treated as a whole. Use singular agreement.
-  status: draft
-  distractors:
-    '0': The substance is treated as a whole. Use singular agreement.
-- id: countability-0006
-  explanation: The butter is soft. The substance is treated as a whole. Use singular agreement.
-  status: draft
-- id: countability-0007
-  explanation: Two cups of tea are ready. The subject counts containers, not the substance.
-  status: draft
-  distractors:
-    '1': The subject counts containers, not the substance.
-- id: countability-0008
-  explanation: Three bottles of milk are here. The subject counts containers, not the substance.
-  status: draft
-  distractors:
-    '0': The subject counts containers, not the substance.
-- id: countability-0009
-  explanation: The bags of rice are heavy. The subject counts containers, not the substance.
-  status: draft
-- id: countability-0010
-  explanation: Two glasses of water are on the table. The subject counts containers, not the substance.
-  status: draft
-  distractors:
-    '0': The subject counts containers, not the substance.
-- id: countability-0011
-  explanation: Four boxes of sugar are open. The subject counts containers, not the substance.
-  status: draft
-  distractors:
-    '1': The subject counts containers, not the substance.
-- id: countability-0012
-  explanation: Both jars of honey are full. The subject counts containers, not the substance.
-  status: draft
-- id: countability-0013
-  explanation: The flour is in the bag. — You can count apples or cups directly. For water, rice or milk as substances
-    use a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
-- id: countability-0014
-  explanation: We need a loaf of bread. — You can count apples or cups directly. For water, rice or milk as substances
-    use a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
-- id: countability-0015
-  explanation: The apples are on the plate. — You can count apples or cups directly. For water, rice or milk as
-    substances use a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
-- id: countability-0016
-  explanation: He wants a glass of milk. — You can count apples or cups directly. For water, rice or milk as substances
-    use a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
-- id: countability-0017
-  explanation: Two cups are empty. — You can count apples or cups directly. For water, rice or milk as substances
-    use a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
-- id: countability-0018
-  explanation: The cheese is in the fridge. — You can count apples or cups directly. For water, rice or milk as
-    substances use a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
-- id: countability-0019
-  explanation: two cups of tea — You can count apples or cups directly. For water, rice or milk as substances use
-    a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
-- id: countability-0020
-  explanation: three bottles of juice — You can count apples or cups directly. For water, rice or milk as substances
-    use a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
-- id: countability-0021
-  explanation: two slices of bread — You can count apples or cups directly. For water, rice or milk as substances
-    use a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
-- id: countability-0022
-  explanation: four bags of sugar — You can count apples or cups directly. For water, rice or milk as substances
-    use a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
-- id: countability-0023
-  explanation: three bowls of soup — You can count apples or cups directly. For water, rice or milk as substances
-    use a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
-- id: countability-0024
-  explanation: two glasses of water — You can count apples or cups directly. For water, rice or milk as substances
-    use a measure, such as two cups of rice. The substance normally stays singular.
-  status: draft
+  - id: countability-0001
+    explanation: The rice is ready. The substance is treated as a whole. Use singular agreement.
+    status: draft
+    distractors:
+      "0": The substance is treated as a whole. Use singular agreement.
+  - id: countability-0002
+    explanation: The water is clean. The substance is treated as a whole. Use singular agreement.
+    status: draft
+    distractors:
+      "1": The substance is treated as a whole. Use singular agreement.
+  - id: countability-0003
+    explanation: The milk is fresh. The substance is treated as a whole. Use singular agreement.
+    status: draft
+  - id: countability-0004
+    explanation: The bread is warm. The substance is treated as a whole. Use singular agreement.
+    status: draft
+    distractors:
+      "1": The substance is treated as a whole. Use singular agreement.
+  - id: countability-0005
+    explanation: The sugar is in the bowl. The substance is treated as a whole. Use singular agreement.
+    status: draft
+    distractors:
+      "0": The substance is treated as a whole. Use singular agreement.
+  - id: countability-0006
+    explanation: The butter is soft. The substance is treated as a whole. Use singular agreement.
+    status: draft
+  - id: countability-0007
+    explanation: Two cups of tea are ready. The plural noun before of controls the verb. Compare The milk is cold
+      and Two bottles of milk are cold.
+    status: draft
+    distractors:
+      "1": The plural noun before of controls the verb. Compare The milk is cold and Two bottles of milk are cold.
+  - id: countability-0008
+    explanation: Three bottles of milk are here. The plural noun before of controls the verb. Compare The milk is
+      cold and Two bottles of milk are cold.
+    status: draft
+    distractors:
+      "0": The plural noun before of controls the verb. Compare The milk is cold and Two bottles of milk are cold.
+  - id: countability-0009
+    explanation: The bags of rice are heavy. The plural noun before of controls the verb. Compare The milk is cold
+      and Two bottles of milk are cold.
+    status: draft
+  - id: countability-0010
+    explanation: Two glasses of water are on the table. The plural noun before of controls the verb. Compare The
+      milk is cold and Two bottles of milk are cold.
+    status: draft
+    distractors:
+      "0": The plural noun before of controls the verb. Compare The milk is cold and Two bottles of milk are cold.
+  - id: countability-0011
+    explanation: Four boxes of sugar are open. The plural noun before of controls the verb. Compare The milk is
+      cold and Two bottles of milk are cold.
+    status: draft
+    distractors:
+      "1": The plural noun before of controls the verb. Compare The milk is cold and Two bottles of milk are cold.
+  - id: countability-0012
+    explanation: Both jars of honey are full. The plural noun before of controls the verb. Compare The milk is
+      cold and Two bottles of milk are cold.
+    status: draft
+  - id: countability-0013
+    explanation: The flour is in the bag. "Flour" is uncountable, so it takes the singular verb "is".
+    status: draft
+  - id: countability-0014
+    explanation: We need a loaf of bread. "Bread" is uncountable, so count it with a unit like "a loaf of bread".
+    status: draft
+  - id: countability-0015
+    explanation: The apples are on the plate. "Apples" is a plural countable noun, so use "are".
+    status: draft
+  - id: countability-0016
+    explanation: He wants a glass of milk. "Milk" is uncountable; use "a glass of milk" to talk about one portion.
+    status: draft
+  - id: countability-0017
+    explanation: Two cups are empty. "Two cups" is plural countable, so the verb is "are".
+    status: draft
+  - id: countability-0018
+    explanation: The cheese is in the fridge. "Cheese" is uncountable and always takes the singular verb "is".
+    status: draft
+  - id: countability-0019
+    explanation: two cups of tea. Only the container "cup" becomes plural → "cups"; "tea" stays singular.
+    status: draft
+  - id: countability-0020
+    explanation: three bottles of juice. Pluralize the container "bottles", never "juice".
+    status: draft
+  - id: countability-0021
+    explanation: two slices of bread. "Slice" is countable ("slices"), while "bread" never takes -s.
+    status: draft
+  - id: countability-0022
+    explanation: four bags of sugar. Only "bag" becomes plural → "bags"; "sugar" stays uncountable.
+    status: draft
+  - id: countability-0023
+    explanation: three bowls of soup. Only "bowl" takes the plural → "bowls"; "soup" stays singular.
+    status: draft
+  - id: countability-0024
+    explanation: two glasses of water. "Glass" ends in -ss so it becomes "glasses"; "water" stays uncountable.
+    status: draft

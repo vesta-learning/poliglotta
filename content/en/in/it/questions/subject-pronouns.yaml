@@ -1,124 +1,118 @@
 item: subject-pronouns
 questions:
-- id: subject-pronouns-0001
-  explanation: Leo and I are brothers. We live in Rome. Chi parla fa parte del gruppo, quindi usa we.
-  status: draft
-  distractors:
-    '0': Chi parla fa parte del gruppo, quindi usa we.
-- id: subject-pronouns-0002
-  explanation: Mum and I cook together. We make soup. Chi parla fa parte del gruppo, quindi usa we.
-  status: draft
-  distractors:
-    '1': Chi parla fa parte del gruppo, quindi usa we.
-- id: subject-pronouns-0003
-  explanation: Ella and I are friends. We play chess. Chi parla fa parte del gruppo, quindi usa we.
-  status: draft
-- id: subject-pronouns-0004
-  explanation: You and I are late. We need a taxi. Chi parla fa parte del gruppo, quindi usa we.
-  status: draft
-  distractors:
-    '1': Chi parla fa parte del gruppo, quindi usa we.
-- id: subject-pronouns-0005
-  explanation: My parents live nearby. They have a garden. Il gruppo descritto non include chi parla.
-  status: draft
-  distractors:
-    '1': Il gruppo descritto non include chi parla.
-- id: subject-pronouns-0006
-  explanation: The girls are here. They are ready. Il gruppo descritto non include chi parla.
-  status: draft
-  distractors:
-    '0': Il gruppo descritto non include chi parla.
-- id: subject-pronouns-0007
-  explanation: My keys are new. They are blue. Il gruppo descritto non include chi parla.
-  status: draft
-- id: subject-pronouns-0008
-  explanation: Ben and Ali are twins. They look alike. Il gruppo descritto non include chi parla.
-  status: draft
-  distractors:
-    '0': Il gruppo descritto non include chi parla.
-- id: subject-pronouns-0009
-  explanation: This is my cup. It is empty. Un singolo oggetto si riprende con it.
-  status: draft
-  distractors:
-    '0': Un singolo oggetto si riprende con it.
-- id: subject-pronouns-0010
-  explanation: Look at the bus. It is yellow. Un singolo oggetto si riprende con it.
-  status: draft
-  distractors:
-    '1': Un singolo oggetto si riprende con it.
-- id: subject-pronouns-0011
-  explanation: My phone is old. It works well. Un singolo oggetto si riprende con it.
-  status: draft
-- id: subject-pronouns-0012
-  explanation: Here is your book. It is heavy. Un singolo oggetto si riprende con it.
-  status: draft
-  distractors:
-    '1': Un singolo oggetto si riprende con it.
-- id: subject-pronouns-0013
-  explanation: My sister is ten. She loves music. Prima del verbo serve la forma soggetto she. Her può essere complemento.
-  status: draft
-  distractors:
-    '1': Prima del verbo serve la forma soggetto she. Her può essere complemento.
-- id: subject-pronouns-0014
-  explanation: My aunt lives here. She has a cat. Prima del verbo serve la forma soggetto she. Her può essere complemento.
-  status: draft
-  distractors:
-    '0': Prima del verbo serve la forma soggetto she. Her può essere complemento.
-- id: subject-pronouns-0015
-  explanation: My mother reads a lot. She likes poems. Prima del verbo serve la forma soggetto she. Her può essere
-    complemento.
-  status: draft
-- id: subject-pronouns-0016
-  explanation: My grandmother is at home. She is busy. Prima del verbo serve la forma soggetto she. Her può essere
-    complemento.
-  status: draft
-  distractors:
-    '0': Prima del verbo serve la forma soggetto she. Her può essere complemento.
-- id: subject-pronouns-0017
-  explanation: We live in Paris. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche
-    se in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
-- id: subject-pronouns-0018
-  explanation: They are my friends. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche
-    se in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
-- id: subject-pronouns-0019
-  explanation: She likes green tea. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche
-    se in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
-- id: subject-pronouns-0020
-  explanation: He plays the drums. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche
-    se in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
-- id: subject-pronouns-0021
-  explanation: It is my bag. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche se
-    in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
-- id: subject-pronouns-0022
-  explanation: I am a student. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche
-    se in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
-- id: subject-pronouns-0023
-  explanation: We can dance. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche se
-    in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
-- id: subject-pronouns-0024
-  explanation: They are small. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche
-    se in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
-- id: subject-pronouns-0025
-  explanation: He is a driver. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche
-    se in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
-- id: subject-pronouns-0026
-  explanation: She is a baker. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche
-    se in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
-- id: subject-pronouns-0027
-  explanation: It is open. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche se in
-    italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
-- id: subject-pronouns-0028
-  explanation: They are at home. — Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche
-    se in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
-  status: draft
+  - id: subject-pronouns-0001
+    explanation: Leo and I are brothers. We live in Rome. Chi parla fa parte del gruppo, quindi usa we.
+    status: draft
+    distractors:
+      "0": Chi parla fa parte del gruppo, quindi usa we.
+  - id: subject-pronouns-0002
+    explanation: Mum and I cook together. We make soup. Chi parla fa parte del gruppo, quindi usa we.
+    status: draft
+    distractors:
+      "1": Chi parla fa parte del gruppo, quindi usa we.
+  - id: subject-pronouns-0003
+    explanation: Ella and I are friends. We play chess. Chi parla fa parte del gruppo, quindi usa we.
+    status: draft
+  - id: subject-pronouns-0004
+    explanation: You and I are late. We need a taxi. Chi parla fa parte del gruppo, quindi usa we.
+    status: draft
+    distractors:
+      "1": Chi parla fa parte del gruppo, quindi usa we.
+  - id: subject-pronouns-0005
+    explanation: My parents live nearby. They have a garden. Stai parlando di più persone o cose senza includere
+      chi parla. Usa they, anche per oggetti al plurale.
+    status: draft
+    distractors:
+      "1": Stai parlando di più persone o cose senza includere chi parla. Usa they, anche per oggetti al plurale.
+  - id: subject-pronouns-0006
+    explanation: The girls are here. They are ready. Stai parlando di più persone o cose senza includere chi
+      parla. Usa they, anche per oggetti al plurale.
+    status: draft
+    distractors:
+      "0": Stai parlando di più persone o cose senza includere chi parla. Usa they, anche per oggetti al plurale.
+  - id: subject-pronouns-0007
+    explanation: My keys are new. They are blue. Stai parlando di più persone o cose senza includere chi parla.
+      Usa they, anche per oggetti al plurale.
+    status: draft
+  - id: subject-pronouns-0008
+    explanation: Ben and Ali are twins. They look alike. Stai parlando di più persone o cose senza includere chi
+      parla. Usa they, anche per oggetti al plurale.
+    status: draft
+    distractors:
+      "0": Stai parlando di più persone o cose senza includere chi parla. Usa they, anche per oggetti al plurale.
+  - id: subject-pronouns-0009
+    explanation: This is my cup. It is empty. Un singolo oggetto si riprende con it.
+    status: draft
+    distractors:
+      "0": Un singolo oggetto si riprende con it.
+  - id: subject-pronouns-0010
+    explanation: Look at the bus. It is yellow. Un singolo oggetto si riprende con it.
+    status: draft
+    distractors:
+      "1": Un singolo oggetto si riprende con it.
+  - id: subject-pronouns-0011
+    explanation: My phone is old. It works well. Un singolo oggetto si riprende con it.
+    status: draft
+  - id: subject-pronouns-0012
+    explanation: Here is your book. It is heavy. Un singolo oggetto si riprende con it.
+    status: draft
+    distractors:
+      "1": Un singolo oggetto si riprende con it.
+  - id: subject-pronouns-0013
+    explanation: My sister is ten. She loves music. Prima del verbo serve la forma soggetto she. Her può essere
+      complemento.
+    status: draft
+    distractors:
+      "1": Prima del verbo serve la forma soggetto she. Her può essere complemento.
+  - id: subject-pronouns-0014
+    explanation: My aunt lives here. She has a cat. Prima del verbo serve la forma soggetto she. Her può essere
+      complemento.
+    status: draft
+    distractors:
+      "0": Prima del verbo serve la forma soggetto she. Her può essere complemento.
+  - id: subject-pronouns-0015
+    explanation: My mother reads a lot. She likes poems. Prima del verbo serve la forma soggetto she. Her può
+      essere complemento.
+    status: draft
+  - id: subject-pronouns-0016
+    explanation: My grandmother is at home. She is busy. Prima del verbo serve la forma soggetto she. Her può
+      essere complemento.
+    status: draft
+    distractors:
+      "0": Prima del verbo serve la forma soggetto she. Her può essere complemento.
+  - id: subject-pronouns-0017
+    explanation: We live in Paris. Il soggetto «We» va prima del verbo «live» e del complemento di luogo.
+    status: draft
+  - id: subject-pronouns-0018
+    explanation: They are my friends. Il pronome plurale «They» apre la frase prima di «are».
+    status: draft
+  - id: subject-pronouns-0019
+    explanation: She likes green tea. In inglese il soggetto «She» è sempre espresso prima del verbo «likes».
+    status: draft
+  - id: subject-pronouns-0020
+    explanation: He plays the drums. «He» occupa la prima posizione come soggetto di «plays».
+    status: draft
+  - id: subject-pronouns-0021
+    explanation: It is my bag. Per oggetti e frasi di presentazione («è la mia borsa»), l’inglese esige il soggetto «It».
+    status: draft
+  - id: subject-pronouns-0022
+    explanation: I am a student. Il pronome «I» va sempre maiuscolo e apre la frase davanti ad «am».
+    status: draft
+  - id: subject-pronouns-0023
+    explanation: We can dance. «Tom and I» include anche chi parla, quindi si sostituisce con «We».
+    status: draft
+  - id: subject-pronouns-0024
+    explanation: They are small. Anche per animali o cose al plurale («the two birds») si usa «They».
+    status: draft
+  - id: subject-pronouns-0025
+    explanation: He is a driver. «My father» è una persona di genere maschile al singolare → «He».
+    status: draft
+  - id: subject-pronouns-0026
+    explanation: She is a baker. «My mother» è una persona di genere femminile al singolare → «She».
+    status: draft
+  - id: subject-pronouns-0027
+    explanation: It is open. «The door» è una sola cosa (non una persona) → «It».
+    status: draft
+  - id: subject-pronouns-0028
+    explanation: They are at home. «My sisters» è plurale → «They».
+    status: draft

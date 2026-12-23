@@ -16,7 +16,7 @@ Use do not with I, you and plural subjects.
 
 > It doesn't cost much.
 
-Doesn't already carries the third-person ending.
+Compare It costs a lot with It doesn't cost much. The ending moves from costs to does.
 
 > Lily does not study Spanish.
 

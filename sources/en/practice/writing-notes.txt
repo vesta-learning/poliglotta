@@ -1,0 +1,146 @@
+past-be|Il museo è uno solo. Sposta was davanti a the museum per fare la domanda.|There is one museum. Move was before the museum to ask the question.
+past-simple|On Sunday colloca il viaggio nel passato. Il passato di take è took.|On Sunday pins down the journey. Take becomes took in the past.
+past-questions|Did indica il passato. Dopo you scrivi see e non saw.|Did marks past time. Write see after you, without changing it to saw.
+past-continuous|Was reading è l’attività in corso. Arrived interrompe la lettura.|Was reading supplies the background. Arrived marks the interruption.
+time-order|Left, took e reached restano al passato. First, then e finally ordinano le tappe.|Left, took and reached stay in the past. First, then and finally sequence the journey.
+going-to|Il corso è un progetto già deciso. Espandi I’m in I am e lascia take alla forma base.|The course is an existing plan. Expand I’m to I am and leave take in the base form.
+arrangements|Luis e at five rendono concreto l’appuntamento. I’m meeting indica un accordo futuro.|Luis and at five make this a definite arrangement. I’m meeting refers to that future plan.
+will|I’ll wash è un’offerta fatta sul momento. Dopo will serve wash.|I’ll wash makes an immediate offer. Will takes the base form wash.
+future-choice|Seeing Jo è un appuntamento già fissato. I’ll call aggiunge una promessa.|Seeing Jo is arranged. I’ll call adds a promise.
+first-conditional|Il possibile ritardo è espresso al presente con is. Will compare nella conseguenza.|Is expresses the possible delay in the present tense. Will appears in the consequence.
+zero-conditional|Miss e walk sono presenti semplici perché descrivono una routine ripetibile.|Miss and walk are simple present forms because the routine can recur.
+comparatives|Fast prende -er. Than introduce il secondo mezzo di trasporto.|Fast takes -er. Than introduces the second means of transport.
+superlatives|Raddoppia la t di hot prima di -est. Of the year delimita il confronto.|Double the t of hot before -est. Of the year defines the comparison set.
+equality|Heavy resta invariato tra i due as. That one evita di ripetere bag.|Heavy stays unchanged between the two occurrences of as. That one avoids repeating bag.
+too-enough|Too precede short e segnala un difetto. Enough segue long e indica sufficienza.|Too precedes short and signals a problem. Enough follows long and signals sufficiency.
+manner|Well descrive come suona l’amico. Good descriverebbe una persona o una cosa.|Well describes how the friend plays. Good would describe a person or thing.
+requests|Could you attenua la richiesta. Down significa che il volume deve diminuire.|Could you softens the request. Down means the volume should decrease.
+advice|Should suggerisce un comportamento. Il verbo drink non prende to.|Should recommends an action. Drink follows without to.
+obligation|My sister equivale a she. Con quel soggetto have to diventa has to.|My sister corresponds to she, so have to becomes has to.
+prohibition|Fumare è vietato. Prenotare è facoltativo. La negazione ha due effetti diversi.|Smoking is forbidden. Booking is optional. The negatives have different effects.
+purpose|To send spiega lo scopo della visita all’ufficio postale.|To send explains the purpose of the trip to the post office.
+participles|Already può stare tra have e il participio eaten. Ate sarebbe passato semplice.|Already fits between have and the participle eaten. Ate would be simple past.
+present-perfect|Ever estende la domanda a tutta l’esperienza fino a oggi. Il participio di sleep è slept.|Ever extends the question to any time up to now. Sleep has the participle slept.
+recent-results|Just tra has e landed segnala che l’aereo è appena arrivato.|Just between has and landed marks the flight’s very recent arrival.
+duration|2020 è il punto di partenza. Two years misura l’intervallo.|2020 is the starting point. Two years measures the interval.
+possessive-pronouns|Mine e hers sostituiscono my book e her book. Hers non vuole l’apostrofo.|Mine and hers stand for my book and her book. Hers takes no apostrophe.
+indefinites|Everybody include più persone ma richiede la forma singolare knows.|Everybody includes multiple people but requires singular knows.
+movement|Across descrive il passaggio da un lato all’altro del ponte. Through indica il percorso dentro il tunnel.|Across takes you to the other side of the bridge. Through takes you inside and out of the tunnel.
+relative-basic|Who riprende someone e fa da soggetto di helps. Non aggiungere he o she.|Who refers to someone and serves as the subject of helps. No additional pronoun is needed.
+verb-patterns|Want e learn reggono to + infinito. Enjoy regge dancing.|Want and learn take to-infinitives. Enjoy takes dancing.
+subject-questions|Nella prima domanda who chiama. Nella seconda Sara chiama e did porta il passato.|In the first question who makes the call. In the second Sara calls and did marks past time.
+double-object|Con il destinatario prima di the salt basta me. Se viene dopo, scrivi to me.|Before the salt the recipient is me. After the salt the recipient is to me.
+place-at-in|At indica il punto di incontro. In precisa lo spazio interno della sala d’attesa.|At names the meeting point. In specifies the interior of the waiting room.
+indefinite-place|Can’t contiene già la negazione. Anywhere estende la ricerca a ogni luogo.|Can’t already supplies the negative. Anywhere extends the search to all locations.
+phrasal-intro|Il pronome it separa il verbo turn dalla particella on.|The pronoun it separates turn from the particle on.
+basic-passive|La scuola subisce l’azione. Was indica il passato singolare e built è il participio di build.|The school receives the action. Was marks past singular and built is the participle of build.
+present-perfect-vs-past-simple|Ever chiede un’esperienza. Last May data il viaggio e richiede went.|Ever asks about experience. Last May dates the trip and calls for went.
+perfect-continuous|I’ve been painting mette in primo piano il lavoro svolto senza dire se la cucina sia finita.|I’ve been painting highlights the activity without claiming that the kitchen is finished.
+past-perfect|Had already escaped colloca la fuga prima dell’arrivo della polizia.|Had already escaped places the escape before the police arrived.
+used-to-vs-would|Own descrive un possesso passato. Would sit descrive invece un gesto ripetuto ogni sera.|Own describes past possession. Would sit describes a repeated evening activity.
+get-used-to|Il primo getting indica adattamento. Dopo la preposizione to usa getting up.|The first getting expresses adjustment. The preposition to is followed by getting up.
+stative|Think introduce un’opinione. Thinking about segnala una riflessione in corso.|Think introduces an opinion. Thinking about signals ongoing deliberation.
+second-conditional|Had esprime una condizione immaginaria. I’d travel equivale a I would travel.|Had marks the imagined condition. I’d travel expands to I would travel.
+unless|Unless you hurry equivale a if you don’t hurry. Non aggiungere un’altra negazione.|Unless you hurry means if you don’t hurry. No second negative is needed.
+time-clauses|Dopo as soon as usa reach anche se l’arrivo è futuro. Will è nella principale.|Use reach after as soon as even for a future arrival. Will belongs in the main clause.
+deduction|Must be presenta la presenza di Lea come una deduzione forte, senza imporle un obbligo.|Must be presents Lea’s presence as a strong inference rather than a duty.
+possibility|Might close lascia aperta la possibilità che il negozio resti aperto.|Might close leaves open the possibility that the shop stays open.
+reported-statements|Was sposta il presente originale nel passato. That day indica il giorno in cui Max parlava.|Was shifts the original present into past time. That day refers to the day Max spoke.
+reported-questions|If introduce una domanda sì/no. I precede worked senza do.|If introduces a yes-or-no question. I comes before worked without do.
+indirect-questions|Solo Could you ha l’inversione. Dopo where usa the exit is.|Only Could you is inverted. After where use the exit is.
+tags|Haven’t paid è negativo. La coda riprende have al positivo e il soggetto you.|Haven’t paid is negative. The tag echoes positive have and the subject you.
+passive|Parcels è plurale e richiede are. By bike indica il mezzo di consegna.|Parcels is plural and takes are. By bike names the means of delivery.
+defining-relative|Nella relativa I rented manca l’oggetto perché lo fornisce già the car.|I rented has an object gap because the car supplies the object.
+nondefining-relative|Il nome Paul identifica già la persona. Le virgole isolano l’informazione aggiuntiva.|Paul already identifies the person. Commas set off the added information.
+reflexives|I e myself indicano la stessa persona, insegnante e allievo.|I and myself refer to the same person, both teacher and learner.
+quantifiers|Few sottolinea la scarsità. A few mette in risalto che qualche amico fidato c’è.|Few stresses scarcity. A few stresses that some reliable friends do exist.
+articles-generic|Books senza articolo indica la categoria. On this table identifica un gruppo preciso e richiede the.|Bare books names the category. On this table identifies a specific set and calls for the.
+contrast|Although introduce it was foggy. Dopo despite la stessa idea diventa il nome the fog.|Although introduces it was foggy. After despite the same idea becomes the noun phrase the fog.
+reason-result|So intensifica tired. That introduce la conseguenza della stanchezza.|So intensifies tired. That introduces the consequence of being tired.
+gerund-subject|Exercising regularly è un unico soggetto e regge improves con -s.|Exercising regularly forms one subject and takes improves with -s.
+future-continuous|This time tomorrow fissa il momento futuro in cui il viaggio sarà in corso.|This time tomorrow fixes a future point during the train journey.
+agreement-responses|So riprende l’affermazione, neither la negazione. Entrambi precedono do I.|So echoes the positive statement and neither the negative. Both precede do I.
+participial-adjectives|Il film provoca la delusione. Il pubblico la prova. Le desinenze distinguono i due ruoli.|The film causes disappointment. The audience feels it. The endings distinguish the roles.
+verb-preposition|Depends on collega il prezzo alla variabile che lo determina, la stagione.|Depends on connects the price to the factor that determines it, the season.
+adjective-preposition|In è una preposizione. Perciò learn diventa learning.|In is a preposition, so learn becomes learning.
+phrasal-transitivity|Il pronome it si colloca tra pick e up anche nella richiesta con could.|The pronoun it sits between pick and up even in a request with could.
+other-another|Another aggiunge una tazza. The other cups identifica le restanti sul vassoio.|Another adds one cup. The other cups identifies the remaining cups on the tray.
+either-neither|Neither esclude entrambe le date. Date resta singolare e regge works.|Neither excludes both dates. Singular date takes works.
+past-ability|Could indica l’abilità generale da bambino. Managed to indica la traversata riuscita ieri.|Could describes a general childhood skill. Managed to reports yesterday’s successful crossing.
+third-conditional|La sveglia non ha funzionato. Had worked immagina la causa alternativa e wouldn’t have missed il risultato passato.|The alarm failed. Had worked imagines an alternative cause and wouldn’t have missed an alternative past result.
+mixed-conditionals|Il sonno perso appartiene al passato. Now sposta la stanchezza immaginata nel presente.|Lost sleep belongs to the past. Now locates the imagined tiredness in the present.
+wish|Hadn’t sold esprime il rimpianto per una vendita realmente avvenuta.|Hadn’t sold expresses regret about a sale that actually happened.
+modal-perfect|May lascia incerta la pioggia. Have rained la colloca nella notte trascorsa.|May leaves the rain uncertain. Have rained locates it in the preceding night.
+past-criticism|Should have warned indica che l’avviso sarebbe dovuto arrivare prima.|Should have warned says that an earlier warning was called for.
+past-perfect-continuous|Le due ore di funzionamento precedono l’arrivo del tecnico. Had been running mette in evidenza la durata.|The two hours of operation lead up to the technician’s arrival. Had been running highlights duration.
+future-perfect|By Monday fissa il termine entro cui il lavoro sarà finito. Usa will have finished.|By Monday sets the deadline by which the work will be complete. Use will have finished.
+future-perfect-continuous|A dicembre si conteranno cinque anni di attività. Have been working presenta il lavoro come continuativo.|By December the activity will span five years. Have been working presents it as ongoing.
+future-in-past|Were going to presenta un piano passato. Changed our minds chiarisce che è stato abbandonato.|Were going to introduces a past plan. Changed our minds shows it was abandoned.
+perfect-aspect|Six letters conta i risultati. Since noon mette in primo piano la durata della scrittura.|Six letters counts results. Since noon foregrounds the duration of writing.
+passive-modal|Must esprime l’obbligo. Be kept lascia implicito chi conserva i documenti.|Must expresses obligation. Be kept leaves the keeper of the documents implicit.
+reporting-passive|Is believed attribuisce la credenza a una fonte non specificata. To be haunted ne dà il contenuto.|Is believed attributes the belief to an unspecified source. To be haunted supplies its content.
+causative|Had my hair cut indica che un’altra persona ha effettuato il taglio. Hair precede il participio.|Had my hair cut means someone else performed the cut. Hair precedes the participle.
+reporting-verbs|Accuse richiede la persona accusata e of + forma in -ing. Pat è la persona accusata.|Accuse takes the person accused and of plus an -ing form. Pat is the person accused.
+verb-meaning|Stopped smoking indica la fine dell’abitudine. Stopped to smoke indica una pausa fatta per fumare.|Stopped smoking ends the habit. Stopped to smoke describes a pause taken to smoke.
+reduced-relative|Uploaded yesterday equivale a that were uploaded yesterday. I file ricevono l’azione.|Uploaded yesterday means that were uploaded yesterday. The files receive the action.
+participle-clause|I indica sia chi cammina sia chi osserva. Cambiare soggetto attribuirebbe la passeggiata a qualcun altro.|I identifies both the walker and the observer. Changing the subject would assign the walk to someone else.
+relative-preposition|Parti da I work for the company. Porta for davanti a which per ottenere il gruppo nominale richiesto.|Start with I work for the company. Move for before which to form the requested noun phrase.
+noun-clauses|What surprises me forma il soggetto di is. The price identifica ciò che sorprende.|What surprises me is the subject of is. The price identifies the surprising element.
+determiners|Both sisters richiede play. Each considera le sorelle una per volta e richiede owns.|Both sisters takes play. Each considers the sisters individually and takes owns.
+concession|Even if lascia aperta la possibilità che nevichi. La decisione di andare resta ferma.|Even if leaves snow possible. The decision to attend stands either way.
+alternatives|Provided that introduce il requisito per il prestito. Usa return al presente per la restituzione futura.|Provided that sets the condition for borrowing. Use present return for the future handover.
+degree|Slightly limita il vantaggio di prezzo. Cheaper esprime già il confronto.|Slightly limits the price advantage. Cheaper already marks the comparison.
+paired-comparison|Il primo the more introduce la quantità di pratica. Il secondo esprime il cambiamento parallelo nella fiducia.|The first the more introduces the amount of practice. The second tracks the parallel change in confidence.
+connectors|La domanda alta farebbe prevedere che l’impresa resti aperta. Nevertheless segnala l’esito inatteso.|High demand suggests the firm would stay open. Nevertheless signals the unexpected outcome.
+adjective-order|Beautiful esprime un giudizio, small la dimensione e wooden il materiale più vicino a box.|Beautiful expresses an opinion, small gives size and wooden names the material closest to box.
+adverb-position|Shut e the door rimangono uniti. Gently descrive il modo dopo il complemento.|Shut stays next to the door. Gently describes manner after the object.
+reciprocal|Each other collega persone diverse. Themselves rimanda l’azione a chi la compie.|Each other links different people. Themselves directs the action back to its performers.
+causative-bare|Made me regge stay senza to. Allowed me regge to leave.|Made me takes bare stay. Allowed me takes to leave.
+passive-two-objects|Con Mia soggetto non serve to. Con a job soggetto il destinatario diventa to Mia.|With Mia as subject there is no to. With a job as subject the recipient becomes to Mia.
+noun-preposition|For lega reason all’evento da spiegare. A power cut dà la causa concreta.|For links reason to the event being explained. A power cut gives the actual cause.
+preference|Con lo stesso soggetto basta stay. Introducendo Jo si usa came per una preferenza presente.|With the same subject use stay. Introducing Jo calls for came to express a present preference.
+negative-inversion|Rarely in apertura porta have prima di we. Faced rimane un participio.|Initial rarely moves have before we. Faced remains a participle.
+conditional-inversion|Had she replied equivale a if she had replied. Il risultato immaginato è would have waited.|Had she replied means if she had replied. Would have waited gives the imagined result.
+it-cleft|Ada è il fuoco del contrasto con Max. Who found the key rimane sullo sfondo.|Ada is contrasted with Max. Who found the key supplies the background.
+wh-cleft|What we need prepara il contrasto. Dopo is viene l’informazione in primo piano, time.|What we need sets up the contrast. Time, the focused information, comes after is.
+emphatic-do|Did conferma con enfasi che le scuse sono avvenute. Il verbo apologise rimane alla forma base.|Did insists that the apology happened. Apologise stays in the base form.
+perfect-participle|Having finished indica che il colloquio è terminato prima del pranzo. I vale per entrambe le azioni.|Having finished puts completion of the interview before lunch. I supplies both actions.
+absolute-clause|Funds è il soggetto autonomo di permitting. L’espressione equivale a if funds permit.|Funds supplies its own subject for permitting. The phrase means if funds permit.
+nominalisation|Exports rose sharply diventa the sharp rise in exports. L’avverbio sharply diventa aggettivo.|Exports rose sharply becomes the sharp rise in exports. The adverb sharply becomes an adjective.
+complex-np|Proposal è il nucleo. Il possessivo identifica l’autore e l’infinito esplicita il contenuto.|Proposal is the head. The possessive gives the author and the infinitive gives the content.
+extraposition|It riempie la posizione del soggetto. Whether introduce la questione ancora aperta.|It fills the subject position. Whether introduces the unresolved question.
+past-reporting|Is thought descrive l’opinione attuale. To have fled colloca la fuga prima di questa valutazione.|Is thought reports a current belief. To have fled places the escape before that assessment.
+hedging|Suggest e may limitano la forza dell’affermazione in presenza di risultati preliminari.|Suggest and may limit the strength of the claim because the results are preliminary.
+mandative|Request introduce una richiesta. Be resta alla forma base anche con every participant.|Request introduces a demand. Be stays in the base form even with every participant.
+unreal-time|Made dopo high time segnala che la decisione è ormai urgente. Non afferma che sia già stata presa.|Made after high time signals that a decision is overdue. It does not report a completed decision.
+modal-nuance|Needn’t have bought conferma l’acquisto. L’ingresso gratuito lo rende superfluo.|Needn’t have bought confirms the purchase. Free admission made it unnecessary.
+ellipsis|Have recupera read the article dal primo membro e concorda con my colleagues.|Have recovers read the article from the first clause and agrees with my colleagues.
+substitution|Not sostituisce una proposizione negativa il cui contenuto è già noto agli interlocutori.|Not stands for a negative clause already understood by both speakers.
+fronting|That detail è l’oggetto anticipato. Il soggetto I resta davanti a remember.|That detail is the fronted object. The subject I still precedes remember.
+bound-relatives|Three of whom seleziona tre persone fra i dieci invitati. La preposizione richiede whom.|Three of whom picks three people out of the ten invitees. The preposition calls for whom.
+concessive-fronting|Tired as I was equivale a although I was tired. La stanchezza non impedisce di continuare.|Tired as I was means although I was tired. Fatigue does not prevent the speaker from continuing.
+agreement-complex|Il nucleo è cost, singolare. Materials si trova nel complemento e non determina l’accordo.|The head is singular cost. Materials is inside the complement and does not control agreement.
+dependent-prepositions|Rely e il nome derivato reliance conservano entrambi on davanti alla fonte di energia.|Both rely and its related noun reliance retain on before the energy source.
+linker-register|Despite introduce il gruppo nominale these limitations. La prestazione contrasta con le difficoltà.|Despite introduces the noun phrase these limitations. Performance contrasts with the difficulties.
+advanced-modals|L’accento su WILL e keep indicano irritazione per un comportamento ripetuto.|Stress on WILL together with keep signals irritation at repeated behaviour.
+advanced-comparison|Water è non numerabile e prende much. Samples è numerabile e prende many. Half e twice quantificano i rapporti.|Water is uncountable and takes much. Samples is countable and takes many. Half and twice quantify the ratios.
+stance-qualification|Possible mantiene aperta l’ipotesi. Has not been established precisa il limite delle prove.|Possible keeps the hypothesis open. Has not been established states the limit of the evidence.
+scope|At least one è il minimo garantito. Non conosciamo il numero complessivo degli esclusi.|At least one is the guaranteed minimum. The total number excluded remains unknown.
+focus-scope|Only prima di Jo esclude altri pagatori. Prima di the deposit esclude altri pagamenti.|Only before Jo excludes other payers. Before the deposit it excludes other payments.
+counterfactual-chain|Had we secured riguarda l’anno scorso. Still e today mantengono aperta oggi la conseguenza immaginata.|Had we secured concerns last year. Still and today make the imagined consequence ongoing.
+modal-distance|Promising riconosce il valore dei dati. Wouldn’t go so far attenua il rifiuto di chiamarli prove.|Promising recognises the value of the data. Wouldn’t go so far softens the refusal to call them proof.
+agent-recovery|Il comitato diventa soggetto dell’attiva perché la fonte lo identifica come responsabile del ritardo.|The committee becomes the active subject because the source identifies it as responsible for the delay.
+attachment|Used assegna lo strumento a chi osserva. Who had lo assegna al ragazzo osservato.|Used assigns the instrument to the observer. Who had assigns it to the boy being watched.
+reference-repair|Il soggetto Lee è anche il vincitore implicito di after winning. Jo riceve il ringraziamento.|The subject Lee is the implied winner in after winning. Jo receives the thanks.
+parallelism|Reduce e increase condividono to. Entrambi introducono un obiettivo con verbo e complemento.|Reduce and increase share to. Each introduces a goal with a verb and an object.
+conditional-scope|Fare domanda è necessario per l’idoneità. La seconda parte esclude che basti per ottenere i fondi.|Applying is required for eligibility. The second clause rules out a guarantee of funding.
+register-shift|Run into trouble e let us know rendono informale l’invito mantenendo la condizione con if.|Run into trouble and let us know make the invitation informal while retaining the if condition.
+narrative-viewpoint|Now e la domanda rendono il pensiero del personaggio senza introdurlo con she wondered.|Now and the question voice the character’s thought without introducing it with she wondered.
+evidential-distance|According to mantiene la responsabilità dell’affermazione in capo al fornitore.|According to leaves responsibility for the claim with the supplier.
+ironic-understatement|Tiny contrasta con tre giorni di ritardo. La domanda iniziale prepara la lettura ironica.|Tiny clashes with a three-day delay. The opening question sets up the irony.
+polite-implication|Might e worth presentano la richiesta di ricontrollare le cifre come un suggerimento.|Might and worth frame the request to recheck the figures as a suggestion.
+information-flow|Leak e cable passano da informazione nuova a tema della frase successiva.|Leak and cable each move from new information to the topic of the next sentence.
+compression-loss|After conserva la sequenza tra verifica e rinvio senza asserire un rapporto causale.|After preserves the sequence of review and postponement without asserting causation.
+cohesion-rewrite|Ripeti chose con Sam e usa one per evitare di ripetere file. Il colore resta distinto.|Repeat chose with Sam and use one to avoid repeating file. The colours remain distinct.
+precision-edit|Reported limita il dato alle risposte dei partecipanti. La seconda frase esclude una conclusione causale.|Reported restricts the evidence to participant accounts. The second clause rules out a causal conclusion.
+integrated-rewrite|Potential diventa might e short-term diventa for a while. Adults resta in entrambe le versioni.|Potential becomes might and short-term becomes for a while. Adults stays in both versions.

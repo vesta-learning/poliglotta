@@ -1,94 +1,82 @@
 item: continuous
 questions:
-- id: continuous-0001
-  explanation: She is making tea. Drop the final e of make before adding -ing.
-  status: draft
-  distractors:
-    '0': Drop the final e of make before adding -ing.
-- id: continuous-0002
-  explanation: I am making lunch. Drop the final e of make before adding -ing.
-  status: draft
-- id: continuous-0003
-  explanation: They are making a cake. Drop the final e of make before adding -ing.
-  status: draft
-- id: continuous-0004
-  explanation: Are you making soup? Drop the final e of make before adding -ing.
-  status: draft
-  distractors:
-    '1': Drop the final e of make before adding -ing.
-- id: continuous-0005
-  explanation: Dad is making coffee. Drop the final e of make before adding -ing.
-  status: draft
-- id: continuous-0006
-  explanation: We are making a list. Drop the final e of make before adding -ing.
-  status: draft
-- id: continuous-0007
-  explanation: He is running now. Double the n in run before -ing.
-  status: draft
-  distractors:
-    '1': Double the n in run before -ing.
-- id: continuous-0008
-  explanation: The boys are running home. Double the n in run before -ing.
-  status: draft
-- id: continuous-0009
-  explanation: I am running in the park. Double the n in run before -ing.
-  status: draft
-- id: continuous-0010
-  explanation: We are running outside. Double the n in run before -ing.
-  status: draft
-  distractors:
-    '0': Double the n in run before -ing.
-- id: continuous-0011
-  explanation: Is she running fast? Double the n in run before -ing.
-  status: draft
-- id: continuous-0012
-  explanation: The dog is running away. Double the n in run before -ing.
-  status: draft
-- id: continuous-0013
-  explanation: The boy is eating. — Describe a scene in progress with am, is or are and the -ing form. Drop the
-    final e of make to form making. Double the n of run to form running.
-  status: draft
-- id: continuous-0014
-  explanation: They are working. — Describe a scene in progress with am, is or are and the -ing form. Drop the final
-    e of make to form making. Double the n of run to form running.
-  status: draft
-- id: continuous-0015
-  explanation: I am cooking. — Describe a scene in progress with am, is or are and the -ing form. Drop the final
-    e of make to form making. Double the n of run to form running.
-  status: draft
-- id: continuous-0016
-  explanation: The bus is coming. — Describe a scene in progress with am, is or are and the -ing form. Drop the
-    final e of make to form making. Double the n of run to form running.
-  status: draft
-- id: continuous-0017
-  explanation: We are swimming. — Describe a scene in progress with am, is or are and the -ing form. Drop the final
-    e of make to form making. Double the n of run to form running.
-  status: draft
-- id: continuous-0018
-  explanation: The dog is barking. — Describe a scene in progress with am, is or are and the -ing form. Drop the
-    final e of make to form making. Double the n of run to form running.
-  status: draft
-- id: continuous-0019
-  explanation: She is dancing. — Describe a scene in progress with am, is or are and the -ing form. Drop the final
-    e of make to form making. Double the n of run to form running.
-  status: draft
-- id: continuous-0020
-  explanation: He is sitting. — Describe a scene in progress with am, is or are and the -ing form. Drop the final
-    e of make to form making. Double the n of run to form running.
-  status: draft
-- id: continuous-0021
-  explanation: I am writing. — Describe a scene in progress with am, is or are and the -ing form. Drop the final
-    e of make to form making. Double the n of run to form running.
-  status: draft
-- id: continuous-0022
-  explanation: They are swimming. — Describe a scene in progress with am, is or are and the -ing form. Drop the
-    final e of make to form making. Double the n of run to form running.
-  status: draft
-- id: continuous-0023
-  explanation: We are reading. — Describe a scene in progress with am, is or are and the -ing form. Drop the final
-    e of make to form making. Double the n of run to form running.
-  status: draft
-- id: continuous-0024
-  explanation: You are closing the door. — Describe a scene in progress with am, is or are and the -ing form. Drop
-    the final e of make to form making. Double the n of run to form running.
-  status: draft
+  - id: continuous-0001
+    explanation: She is making tea. Drop the final e of make before adding -ing.
+    status: draft
+    distractors:
+      "0": Drop the final e of make before adding -ing.
+  - id: continuous-0002
+    explanation: I am making lunch. Drop the final e of make before adding -ing.
+    status: draft
+  - id: continuous-0003
+    explanation: They are making a cake. Drop the final e of make before adding -ing.
+    status: draft
+  - id: continuous-0004
+    explanation: Are you making soup? Drop the final e of make before adding -ing.
+    status: draft
+    distractors:
+      "1": Drop the final e of make before adding -ing.
+  - id: continuous-0005
+    explanation: Dad is making coffee. Drop the final e of make before adding -ing.
+    status: draft
+  - id: continuous-0006
+    explanation: We are making a list. Drop the final e of make before adding -ing.
+    status: draft
+  - id: continuous-0007
+    explanation: He is running now. Double the n in run before -ing.
+    status: draft
+    distractors:
+      "1": Double the n in run before -ing.
+  - id: continuous-0008
+    explanation: The boys are running home. Double the n in run before -ing.
+    status: draft
+  - id: continuous-0009
+    explanation: I am running in the park. Double the n in run before -ing.
+    status: draft
+  - id: continuous-0010
+    explanation: We are running outside. Double the n in run before -ing.
+    status: draft
+    distractors:
+      "0": Double the n in run before -ing.
+  - id: continuous-0011
+    explanation: Is she running fast? Double the n in run before -ing.
+    status: draft
+  - id: continuous-0012
+    explanation: The dog is running away. Double the n in run before -ing.
+    status: draft
+  - id: continuous-0013
+    explanation: The boy is eating. "The boy" is singular, so build the present continuous with "is" + "eating".
+    status: draft
+  - id: continuous-0014
+    explanation: They are working. With "they", use "are" followed by the -ing form "working".
+    status: draft
+  - id: continuous-0015
+    explanation: I am cooking. Use "am" + "cooking" with "I" for an action happening now.
+    status: draft
+  - id: continuous-0016
+    explanation: The bus is coming. "The bus" is singular ("is"); "come" drops its silent final "e" before -ing.
+    status: draft
+  - id: continuous-0017
+    explanation: We are swimming. Use "are" with "we"; "swim" doubles the final "m" before adding -ing.
+    status: draft
+  - id: continuous-0018
+    explanation: The dog is barking. "The dog" takes "is" + "barking" (simply add -ing).
+    status: draft
+  - id: continuous-0019
+    explanation: 'She is dancing. "Dance" ends in a silent "e": drop it before adding -ing → "dancing".'
+    status: draft
+  - id: continuous-0020
+    explanation: He is sitting. "Sit" is a short CVC verb, so double the final "t" before -ing → "sitting".
+    status: draft
+  - id: continuous-0021
+    explanation: I am writing. "Write" drops its silent final "e" before -ing → "writing" (single "t").
+    status: draft
+  - id: continuous-0022
+    explanation: 'They are swimming. "Swim" ends in a stressed CVC pattern: double the "m" → "swimming".'
+    status: draft
+  - id: continuous-0023
+    explanation: We are reading. "Read" has two vowels before the final consonant, so just add -ing without doubling.
+    status: draft
+  - id: continuous-0024
+    explanation: You are closing the door. "Close" drops the silent final "e" before -ing → "closing".
+    status: draft

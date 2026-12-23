@@ -1,114 +1,102 @@
 item: be-positive
 questions:
-- id: be-positive-0001
-  explanation: I am from Spain. Use am with I, even before a noun.
-  status: draft
-  distractors:
-    '0': Use am with I, even before a noun.
-- id: be-positive-0002
-  explanation: I am your new teacher. Use am with I, even before a noun.
-  status: draft
-- id: be-positive-0003
-  explanation: I am hungry. Use am with I, even before a noun.
-  status: draft
-- id: be-positive-0004
-  explanation: I am at the station. Use am with I, even before a noun.
-  status: draft
-  distractors:
-    '1': Use am with I, even before a noun.
-- id: be-positive-0005
-  explanation: The water is cold. The subject is singular and can be replaced by he, she or it.
-  status: draft
-  distractors:
-    '1': The subject is singular and can be replaced by he, she or it.
-- id: be-positive-0006
-  explanation: My brother is here. The subject is singular and can be replaced by he, she or it.
-  status: draft
-- id: be-positive-0007
-  explanation: She is a nurse. The subject is singular and can be replaced by he, she or it.
-  status: draft
-- id: be-positive-0008
-  explanation: The shop is open. The subject is singular and can be replaced by he, she or it.
-  status: draft
-  distractors:
-    '0': The subject is singular and can be replaced by he, she or it.
-- id: be-positive-0009
-  explanation: We are fine. The subject refers to more than one person or thing.
-  status: draft
-  distractors:
-    '0': The subject refers to more than one person or thing.
-- id: be-positive-0010
-  explanation: The boys are tired. The subject refers to more than one person or thing.
-  status: draft
-- id: be-positive-0011
-  explanation: My glasses are on the table. The subject refers to more than one person or thing.
-  status: draft
-- id: be-positive-0012
-  explanation: Jo and Kim are at school. The subject refers to more than one person or thing.
-  status: draft
-  distractors:
-    '1': The subject refers to more than one person or thing.
-- id: be-positive-0013
-  explanation: You are early. You takes are even when you speak to one person.
-  status: draft
-  distractors:
-    '1': You takes are even when you speak to one person.
-- id: be-positive-0014
-  explanation: You are my best friend. You takes are even when you speak to one person.
-  status: draft
-- id: be-positive-0015
-  explanation: You are very kind. You takes are even when you speak to one person.
-  status: draft
-- id: be-positive-0016
-  explanation: You are next in line. You takes are even when you speak to one person.
-  status: draft
-  distractors:
-    '0': You takes are even when you speak to one person.
-- id: be-positive-0017
-  explanation: I am from Leeds. — Use be to say who you are, how you feel or where you are. Match I with am, he/she/it
-    with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
-- id: be-positive-0018
-  explanation: She is my neighbour. — Use be to say who you are, how you feel or where you are. Match I with am,
-    he/she/it with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
-- id: be-positive-0019
-  explanation: They are on holiday. — Use be to say who you are, how you feel or where you are. Match I with am,
-    he/she/it with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
-- id: be-positive-0020
-  explanation: The baby is asleep. — Use be to say who you are, how you feel or where you are. Match I with am,
-    he/she/it with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
-- id: be-positive-0021
-  explanation: We are at the beach. — Use be to say who you are, how you feel or where you are. Match I with am,
-    he/she/it with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
-- id: be-positive-0022
-  explanation: You are very helpful. — Use be to say who you are, how you feel or where you are. Match I with am,
-    he/she/it with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
-- id: be-positive-0023
-  explanation: I am a cook. — Use be to say who you are, how you feel or where you are. Match I with am, he/she/it
-    with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
-- id: be-positive-0024
-  explanation: Leo is from Milan. — Use be to say who you are, how you feel or where you are. Match I with am, he/she/it
-    with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
-- id: be-positive-0025
-  explanation: Two boys are outside. — Use be to say who you are, how you feel or where you are. Match I with am,
-    he/she/it with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
-- id: be-positive-0026
-  explanation: You are a good friend. — Use be to say who you are, how you feel or where you are. Match I with am,
-    he/she/it with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
-- id: be-positive-0027
-  explanation: We are twins. — Use be to say who you are, how you feel or where you are. Match I with am, he/she/it
-    with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
-- id: be-positive-0028
-  explanation: The soup is hot. — Use be to say who you are, how you feel or where you are. Match I with am, he/she/it
-    with is and you/we/they with are. Try replacing a name with a pronoun.
-  status: draft
+  - id: be-positive-0001
+    explanation: I am from Spain. I takes am. The verb stays the same before a place, a job or an adjective.
+    status: draft
+    distractors:
+      "0": I takes am. The verb stays the same before a place, a job or an adjective.
+  - id: be-positive-0002
+    explanation: I am your new teacher. I takes am. The verb stays the same before a place, a job or an adjective.
+    status: draft
+  - id: be-positive-0003
+    explanation: I am hungry. I takes am. The verb stays the same before a place, a job or an adjective.
+    status: draft
+  - id: be-positive-0004
+    explanation: I am at the station. I takes am. The verb stays the same before a place, a job or an adjective.
+    status: draft
+    distractors:
+      "1": I takes am. The verb stays the same before a place, a job or an adjective.
+  - id: be-positive-0005
+    explanation: The water is cold. The subject is third-person singular. Try he, she or it followed by is.
+    status: draft
+    distractors:
+      "1": The subject is third-person singular. Try he, she or it followed by is.
+  - id: be-positive-0006
+    explanation: My brother is here. The subject is third-person singular. Try he, she or it followed by is.
+    status: draft
+  - id: be-positive-0007
+    explanation: She is a nurse. The subject is third-person singular. Try he, she or it followed by is.
+    status: draft
+  - id: be-positive-0008
+    explanation: The shop is open. The subject is third-person singular. Try he, she or it followed by is.
+    status: draft
+    distractors:
+      "0": The subject is third-person singular. Try he, she or it followed by is.
+  - id: be-positive-0009
+    explanation: We are fine. The subject is plural. Use are, as in we are and they are.
+    status: draft
+    distractors:
+      "0": The subject is plural. Use are, as in we are and they are.
+  - id: be-positive-0010
+    explanation: The boys are tired. The subject is plural. Use are, as in we are and they are.
+    status: draft
+  - id: be-positive-0011
+    explanation: My glasses are on the table. The subject is plural. Use are, as in we are and they are.
+    status: draft
+  - id: be-positive-0012
+    explanation: Jo and Kim are at school. The subject is plural. Use are, as in we are and they are.
+    status: draft
+    distractors:
+      "1": The subject is plural. Use are, as in we are and they are.
+  - id: be-positive-0013
+    explanation: You are early. You takes are even when you speak to one person.
+    status: draft
+    distractors:
+      "1": You takes are even when you speak to one person.
+  - id: be-positive-0014
+    explanation: You are my best friend. You takes are even when you speak to one person.
+    status: draft
+  - id: be-positive-0015
+    explanation: You are very kind. You takes are even when you speak to one person.
+    status: draft
+  - id: be-positive-0016
+    explanation: You are next in line. You takes are even when you speak to one person.
+    status: draft
+    distractors:
+      "0": You takes are even when you speak to one person.
+  - id: be-positive-0017
+    explanation: I am from Leeds. The pronoun "I" always takes "am".
+    status: draft
+  - id: be-positive-0018
+    explanation: She is my neighbour. The third-person singular subject "she" takes "is".
+    status: draft
+  - id: be-positive-0019
+    explanation: They are on holiday. The plural subject "they" requires "are".
+    status: draft
+  - id: be-positive-0020
+    explanation: The baby is asleep. "The baby" is a singular subject (third person), so use "is".
+    status: draft
+  - id: be-positive-0021
+    explanation: We are at the beach. The plural subject "we" takes "are".
+    status: draft
+  - id: be-positive-0022
+    explanation: You are very helpful. "You" always takes "are", whether singular or plural.
+    status: draft
+  - id: be-positive-0023
+    explanation: I am a cook. With "I", the present form of "be" is "am".
+    status: draft
+  - id: be-positive-0024
+    explanation: Leo is from Milan. "Leo" can be replaced by "he", so it takes "is".
+    status: draft
+  - id: be-positive-0025
+    explanation: Two boys are outside. "Two boys" is plural (like "they"), so it requires "are".
+    status: draft
+  - id: be-positive-0026
+    explanation: You are a good friend. Even when talking to one person, "you" always takes "are".
+    status: draft
+  - id: be-positive-0027
+    explanation: We are twins. "We" is plural, so the correct form is "are".
+    status: draft
+  - id: be-positive-0028
+    explanation: The soup is hot. "The soup" is singular/uncountable (like "it"), so use "is".
+    status: draft

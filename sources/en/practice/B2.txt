@@ -94,7 +94,7 @@ The # is thought [to be/being] very old.
 The * is understood [to contain/containing] errors.
 It is [believed/believe] that the % will return.
 !He is said [to be/being] rich.|They are thought [to own/own] it.|It is [reported/report] that he left.|She is believed [to live/living] nearby.
-causative|For a service use have or get plus the affected object and a participle. A person after have takes a base verb when doing the work.
+causative|For a service use have or get plus the affected object and a participle. When a person does the work, use have + person + base verb; when the object receives the work, use have/get + object + past participle.
 @ had the car [repaired/repair] by a mechanic.
 The % got their badges [printed/print] yesterday.
 We had the # [painted/paint] by a local firm.

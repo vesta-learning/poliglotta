@@ -15,7 +15,15 @@ it('builds a private review index covering every lesson and draft question',()=>
   for(const code of ['a1','a2','b1','b2','c1','c2'])expect(directory).toContain(code+'/index.html')
   const html=readFileSync(privateDir+'/index.html','utf8')
   const json=html.split('<script type="application/json" id="data">')[1]!.split('</script>')[0]!
-  const {records,pilot,curriculum,packets}=JSON.parse(json)
+  const {records,pilot,curriculum,packets,german}=JSON.parse(json)
+  expect(german.records).toHaveLength(10)
+  expect(german.curriculum).toHaveLength(5)
+  for(const card of german.records){
+    expect(card.id).toMatch(/^de-/)
+    expect(card.es).toContain('>')
+    expect(card.en).toBeTruthy()
+    expect(card.it).toBeTruthy()
+  }
   expect(packets).toHaveLength(36)
   const distributed=new Set<string>()
   const byId=new Map(records.map((r:{id:string})=>[r.id,r]))
@@ -49,7 +57,7 @@ it('builds a private review index covering every lesson and draft question',()=>
     expect(Object.keys(data.feedback).length).toBeGreaterThanOrEqual(data.chapterNames.length * 2)
     for(const id of Object.keys(data.feedback)){
       const record=records.find((r:{id:string})=>r.id===id)
-      expect(record).toMatchObject({type:'Finale',...data.feedback[id]})
+      expect(record).toMatchObject({type: Number(id.split('-').at(-1)) < 2 ? 'Capitolo' : 'Finale',...data.feedback[id]})
     }
     expect(Object.keys(data.applications)).toHaveLength(data.path.length)
     for(const {slug} of data.path){
@@ -120,6 +128,10 @@ it('builds a private review index covering every lesson and draft question',()=>
   }
   expect(Object.keys(pilot)).toHaveLength(146)
   expect(records).toHaveLength(6952)
+  for(const card of records){
+    expect(card.it?.trim(),card.id).toBeTruthy()
+    expect(card.en?.trim(),card.id).toBeTruthy()
+  }
   expect(new Set(records.map((r:{id:string})=>r.id)).size).toBe(records.length)
   for(const row of curriculum){
     const cards=records.filter((r:{slug:string})=>r.slug===row.slug)

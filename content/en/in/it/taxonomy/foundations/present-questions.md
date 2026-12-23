@@ -20,6 +20,6 @@ Does precede il soggetto e il verbo resta alla forma base.
 
 > Where does the bus go after this stop?
 
-Il verbo dopo soggetto e does non prende -es.
+Parti da The bus goes. Nella domanda la desinenza passa a does e goes torna alla forma base go.
 
-Parti dalla frase affermativa. Mia goes home → Does Mia go home? La desinenza passa all’ausiliare.
+Se who è il soggetto, di solito non aggiungi does. Confronta Who calls Mia? (chi telefona a Mia?) e Who does Mia call? (a chi telefona Mia?).

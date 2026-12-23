@@ -416,7 +416,7 @@ function buildRoadmapTasks(contentStats, trStats) {
       title: 'Local admin server with Email + Password + RFC 6238 TOTP and SQLite/D1 sync scripts',
       status: 'done',
       priority: 'high',
-      notes: 'Runs locally via ./0_admin.sh with db:export / db:import snapshot tooling.',
+      notes: 'Runs locally via ./0_start.sh --admin with db:export / db:import snapshot tooling.',
     },
     {
       id: 'llm-reviewer-api',

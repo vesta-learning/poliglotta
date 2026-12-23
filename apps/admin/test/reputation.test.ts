@@ -294,13 +294,28 @@ test('teacher ground-truth verdicts settle aligned/misaligned voters and clamp c
     votes_misaligned: 1,
   })
 
-  // Case 3: verdicts_count updated in priority queue
+  // Case 3: verdicts_count and reliability_score updated in priority queue
   const qRes = await call('/api/review/queue', { token: 'tok-admin-1' })
-  const qBody = (await qRes.json()) as { queue: Array<{ record_id: string; verdicts_count: number }> }
+  const qBody = (await qRes.json()) as {
+    queue: Array<{
+      record_id: string
+      verdicts_count: number
+      correct_verdicts: number
+      wrong_verdicts: number
+      reliability_score: number
+    }>
+  }
   const qc = qBody.queue.find((x) => x.record_id === 'q-c')
   const qe = qBody.queue.find((x) => x.record_id === 'q-e')
   expect(qc?.verdicts_count).toBe(1)
+  expect(qc?.correct_verdicts).toBe(1)
+  expect(qc?.wrong_verdicts).toBe(0)
+  expect(qc!.reliability_score).toBeGreaterThan(55)
   expect(qe?.verdicts_count).toBe(1)
+  expect(qe?.correct_verdicts).toBe(0)
+  expect(qe?.wrong_verdicts).toBe(1)
+  expect(qe!.reliability_score).toBeGreaterThanOrEqual(0)
+  expect(qe!.reliability_score).toBeLessThan(qc!.reliability_score)
 
   sql.close()
 })
@@ -356,19 +371,16 @@ test('multi-teacher consensus bonus rewards agreeing teachers and stacks with vo
     teacher_agreements: 1,
   })
 
-  // teacher-2 got settled for 3 wrong verdicts (+0.15/+30 each? Wait: 3 prior verdicts settled?
-  // Note: 2 'wrong' verdicts (+0.15, +30 each) + 1 'correct' verdict (-0.10, +0) + consensus (+0.10, +40)
-  // plus this verdict 'wrong' (+0.15, +30).
-  // Cred: 1.0 + 0.15 + 0.15 - 0.10 + 0.15 + 0.10 = 1.45, XP: 30 + 30 + 0 + 30 + 40 = 130, agreements: 1
+  // One settlement (+30) and one agreement (+40), regardless of repeated verdicts.
   const t2Rep = (await (await call('/api/reputation/me', { token: 'tok-teacher-2' })).json()) as {
     reputation: { credibility: number; xp: number; teacher_agreements: number; level: number; badge: string }
   }
   expect(t2Rep.reputation).toMatchObject({
-    credibility: 1.45,
-    xp: 130,
+    credibility: 1.25,
+    xp: 70,
     teacher_agreements: 1,
-    level: 2,
-    badge: 'Esploratore',
+    level: 1,
+    badge: 'Apprendista',
   })
 
   // teacher-3 got no agreement bonus
@@ -384,7 +396,7 @@ test('multi-teacher consensus bonus rewards agreeing teachers and stacks with vo
   sql.close()
 })
 
-test('RBAC enforces 401 unauthenticated and 403 for non-reviewers, and admin HTML has Revisione Professori without innerHTML', async () => {
+test('RBAC enforces 401 unauthenticated and 403 for non-reviewers, and admin HTML has Revisione linguistica without innerHTML', async () => {
   const { call, sql } = fixture()
 
   // Unauthenticated -> 401 on all 4 endpoints
@@ -408,7 +420,7 @@ test('RBAC enforces 401 unauthenticated and 403 for non-reviewers, and admin HTM
 
   // Admin HTML tab + buttons + zero innerHTML
   const html = await (await call('/admin')).text()
-  expect(html).toContain('Revisione Professori')
+  expect(html).toContain('Revisione linguistica')
   expect(html).toContain('Conferma: è giusto')
   expect(html).toContain('È sbagliato')
   expect(html).toContain('Modifica')
@@ -505,5 +517,23 @@ test('GET /api/me and GET /api/leaderboard include reputation, rank by contribut
     credibility: 1.0,
   })
 
+  sql.close()
+})
+
+test('extreme ratings, course isolation and neutral withdrawal', async () => {
+  const { call, sql } = fixture()
+  const token = 'tok-teacher-1'
+  const cast = (vote: string, rating: number) => call('/api/votes', {
+    token, body: { record_id: 'de-sein', vote, rating },
+  })
+  const queue = async (course: string) => (await call('/api/review/queue?course=' + course, { token })).json()
+  expect((await cast('bad', 5)).status).toBe(400)
+  expect((await cast('bad', 1)).status).toBe(200)
+  expect(await queue('de')).toMatchObject({queue: [{ priority_score: 4 }]})
+  expect(await queue('en')).toMatchObject({queue: []})
+  await cast('good', 5)
+  expect(await queue('de')).toMatchObject({queue: [{ priority_score: -0.6 }]})
+  await cast('neutral', 3)
+  expect(await queue('de')).toMatchObject({queue: []})
   sql.close()
 })

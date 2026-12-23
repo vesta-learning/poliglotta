@@ -9,7 +9,7 @@ Not until ^ [did the % respond/the % responded].
 conditional-inversion|In formal conditions replace if by moving had, were or should before the subject. Keep a past participle after had.
 Had @ [known/knew], we would have waited.
 Should the % [refuse/refused] our request, we would reconsider.
-Should the # [close/closes], call @.
+Should the # [close/closes], call @ if you need help.
 Had we [read/reading] the *, we might have objected.
 Should @ [need/needs] help, call us.
 Were it not [for/of] the %, we would fail.

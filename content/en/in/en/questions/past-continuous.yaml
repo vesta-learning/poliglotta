@@ -2,6 +2,9 @@ item: past-continuous
 questions:
   - id: pastcont-0001
     explanation: "Use the Past Continuous for an action in progress in the past."
+    distractors:
+      "1": "Have had is present perfect. Yesterday places the scene at a finished past time."
+      "2": "Had had would place the meal before another past event. Here we picture the meal in progress at eight."
     status: reviewed
     reviewed_by: [team]
   - id: pastcont-0002

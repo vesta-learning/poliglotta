@@ -2,6 +2,9 @@ item: used-to-vs-would
 questions:
   - id: usedwould-0001
     explanation: "For past states with stative verbs, only 'used to' can be used."
+    distractors:
+      "1": "Would often describes repeated actions. Living in London here is a continuing state."
+      "2": "Am used to means accustomed to. It would take living, not live."
     status: reviewed
     reviewed_by: [team]
   - id: usedwould-0002
@@ -9,6 +12,6 @@ questions:
     status: reviewed
     reviewed_by: [team]
   - id: usedwould-0003
-    explanation: "The verb 'have' is a stative verb so 'used to' is required instead of 'would'."
+    explanation: "Here have means own. Use used to have for past possession."
     status: reviewed
     reviewed_by: [team]

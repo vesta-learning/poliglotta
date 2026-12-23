@@ -13,7 +13,8 @@ Poliglotta uses a transparent, teacher-anchored reputation system to keep lesson
    - Formula per item:
 
      ```text
-     priority = SUM(bad_votes × weight × 2.0) - SUM(good_votes × weight × 0.4) + count(bad_votes)
+     priority = SUM(weight × factor) + count(bad_votes)
+     rating 1 → 3.0, 2 → 2.0, 3 → withdraw vote, 4 → −0.4, 5 → −0.6
      ```
 
 3. **Teacher verdicts settle scores**
@@ -21,7 +22,7 @@ Poliglotta uses a transparent, teacher-anchored reputation system to keep lesson
      - **Confirm: correct (`correct`)**
      - **Needs fix / wrong (`wrong`)**
      - **Edited (`edited`)**
-   - When a verdict is recorded, every learner who voted on that item has their reputation updated automatically:
+   - The first verdict after each vote settles it. Repeating the verdict does not settle the same vote again. Each teacher receives one agreement bonus per item and matching verdict.
 
      | Teacher verdict | Learner vote | Credibility change | XP gained |
      |---|---|---:|---:|

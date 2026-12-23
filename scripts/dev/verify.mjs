@@ -8,6 +8,7 @@ function run(label, cmd, args) {
 }
 
 run('Build local studio preview', 'npm', ['run', 'studio'])
+run('Audit English review records','node',['scripts/dev/review-english.mjs'])
 run('Validate content catalog', 'npm', ['run', 'validate'])
 run('Typecheck all workspaces', 'npm', ['run', 'typecheck'])
 run('Test i18n tooling', 'python3', ['-B', 'scripts/test_i18n.py'])

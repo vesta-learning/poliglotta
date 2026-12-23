@@ -1,8 +1,11 @@
+import {codePreview} from '../ui/code-preview.mjs'
+import {LESSONS} from '../landing/german-preview.mjs'
 import { createHash, randomBytes } from 'node:crypto'
 import { mkdir, readdir, readFile, rename, stat, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { fileURLToPath } from 'node:url'
+import { LOGO_INNER } from '../ui/brand.mjs'
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 const A1_CHAPTER_NAMES_EN = [
@@ -426,9 +429,11 @@ function renderDownloadsPage({ css, themeInit, manifest, allStats }) {
           <div class="dl-card-head">
             <div class="dl-card-head-left">
               <span class="dl-badge">${escapeHtml(badge)}</span>
-              <button type="button" class="dl-flip-btn" data-flip-toggle aria-expanded="false">Schema ↻</button>
             </div>
-            <span class="dl-size">${escapeHtml(formatBytes(entry.size_bytes))}</span>
+            <div class="dl-card-head-left">
+              <button type="button" class="dl-flip-btn" data-flip-toggle aria-expanded="false">Schema ↻</button>
+              <span class="dl-size">${escapeHtml(formatBytes(entry.size_bytes))}</span>
+            </div>
           </div>
           <h3>${escapeHtml(title)}</h3>
           <p>${escapeHtml(desc)}</p>
@@ -439,13 +444,15 @@ function renderDownloadsPage({ css, themeInit, manifest, allStats }) {
           </dl>
           <a class="dl-btn dl-btn-primary" href="${escapeHtml(entry.filename)}" download="${escapeHtml(entry.filename)}">${downloadSvg}<span>Download ${escapeHtml(entry.filename)}</span></a>
         </article>
-        <article class="dl-card dl-card-featured dl-flip-face dl-flip-back" aria-hidden="true">
+        <article class="dl-card dl-card-featured dl-flip-face dl-flip-back" inert aria-hidden="true">
           <div class="dl-card-head">
             <div class="dl-card-head-left">
               <span class="dl-badge">${escapeHtml(schemaTitle)}</span>
-              <button type="button" class="dl-flip-btn" data-flip-toggle aria-expanded="true">← Back</button>
             </div>
-            <span class="dl-size">${escapeHtml(formatBytes(entry.size_bytes))}</span>
+            <div class="dl-card-head-left">
+              <button type="button" class="dl-flip-btn" data-flip-toggle aria-expanded="true">← Back</button>
+              <span class="dl-size">${escapeHtml(formatBytes(entry.size_bytes))}</span>
+            </div>
           </div>
           <div class="dl-schema-body">${schemaBodyHtml}</div>
         </article>
@@ -463,19 +470,14 @@ function renderDownloadsPage({ css, themeInit, manifest, allStats }) {
       <a class="dl-btn" href="${escapeHtml(entry.filename)}" download="${escapeHtml(entry.filename)}">${downloadSvg}<span>Download ${escapeHtml(entry.scope)} JSON</span></a>
     </article>`
 
-  const jsonSnippet = `{
-  "schema_version": 1,
-  "language": "en",
-  "level": "A1",
-  "stats": { "lessons_count": 34, "questions_count": 864, "records_count": 1042 },
-  "lessons": [{ "slug": "subject-pronouns", "title_it": "...", "title_en": "...", "body_it": "...", "body_en": "...", "questions": [...] }],
-  "exam": [{ "id": "subject-pronouns-exam-0", "scope": "chapter", "prompt": "...", "answer": "He", "alternative": "Him" }],
-  "scenarios": [{ "chapter_it": "Presentarsi", "prompt": "...", "answer": "We", "alternative": "They" }],
-  "applications": []
-}`
-
-  const sqliteSnippet = `sqlite3 poliglotta-all.sqlite \\
-  "SELECT level, COUNT(*) AS lessons FROM lessons GROUP BY level ORDER BY level;"`
+  const jsonSnippet = JSON.stringify({
+    schema_version:1,language:'en',generated_at:manifest.generated_at,
+    stats:allStats,curriculum:[],locales:{},levels:{A1:{lessons:[],exam:[],scenarios:[],applications:[]}}
+  },null,2)
+  const sqliteSnippet = `SELECT level, COUNT(*) AS lessons
+FROM lessons
+GROUP BY level
+ORDER BY level;`
 
   const pageCss = `
 .dl-hero {
@@ -558,6 +560,7 @@ function renderDownloadsPage({ css, themeInit, manifest, allStats }) {
 }
 .dl-flip {
   display: grid;
+  align-self:start;
   perspective: 1400px;
   cursor: pointer;
 }
@@ -572,6 +575,8 @@ function renderDownloadsPage({ css, themeInit, manifest, allStats }) {
 .dl-flip-reverse.is-flipped .dl-flip-inner {
   transform: rotateY(-180deg);
 }
+.dl-flip-front {min-height:26rem}
+.dl-flip:not(.is-flipped) .dl-flip-back {height:0;min-height:0;overflow:hidden;padding-block:0;border:0}
 .dl-flip-face {
   grid-area: 1 / 1;
   backface-visibility: hidden;
@@ -611,8 +616,9 @@ function renderDownloadsPage({ css, themeInit, manifest, allStats }) {
   display: grid;
   gap: 0.5rem;
   font-size: 0.84rem;
-  overflow: auto;
-  max-height: 14.5rem;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+  overflow-wrap:anywhere;
 }
 .dl-card-level.is-highlighted {
   border-color: var(--accent);
@@ -636,9 +642,11 @@ function renderDownloadsPage({ css, themeInit, manifest, allStats }) {
 }
 .dl-card-featured {
   padding: 1.25rem 1.35rem;
-  gap: 0.6rem;
+  gap: 1.1rem;
+  justify-content:space-between;
 }
 .dl-card-head {
+  flex-wrap:wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -906,6 +914,9 @@ pre code {
     var back = card.querySelector('.dl-flip-back')
     function toggle() {
       var flipped = card.classList.toggle('is-flipped')
+      front.inert=flipped
+      back.inert=!flipped
+      ;(flipped?back:front).querySelector('button').focus({preventScroll:true})
       if (front) front.setAttribute('aria-hidden', String(flipped))
       if (back) back.setAttribute('aria-hidden', String(!flipped))
       card.querySelectorAll('[data-flip-toggle]').forEach(function (b) {
@@ -942,7 +953,7 @@ pre code {
   } catch (e) {}
 })()`
 
-  const jsonSchemaHtml = `<p>Every level file exposes <code>lessons</code> (with nested <code>questions</code>), <code>exam</code>, <code>scenarios</code>, and <code>applications</code>. The complete JSON wraps all six under <code>levels</code> plus <code>curriculum</code> and <code>locales</code>.</p><pre><code>${escapeHtml(jsonSnippet)}</code></pre>`
+  const jsonSchemaHtml = `<p>Illustrative structure with abbreviated collections. Every level file exposes <code>lessons</code> (with nested <code>questions</code>), <code>exam</code>, <code>scenarios</code>, and <code>applications</code>. The complete JSON wraps all six under <code>levels</code> plus <code>curriculum</code> and <code>locales</code>.</p>${codePreview(jsonSnippet,'json')}`
 
   const sqliteSchemaHtml = `<div class="dl-table-wrap"><table class="dl-table"><thead><tr><th>Table</th><th>Key columns</th></tr></thead><tbody>
     <tr><td><code>meta</code></td><td><code>key</code>, <code>value</code></td></tr>
@@ -952,7 +963,7 @@ pre code {
     <tr><td><code>exams</code></td><td><code>id</code>, <code>slug</code>, <code>level</code>, <code>scope</code>, <code>prompt</code>, <code>answer</code>, <code>alternative</code></td></tr>
     <tr><td><code>scenarios</code></td><td><code>id</code>, <code>level</code>, <code>slug</code>, <code>chapter_it</code>, <code>prompt</code>, <code>answer</code></td></tr>
     <tr><td><code>locales</code></td><td><code>lang</code>, <code>key</code>, <code>value</code></td></tr>
-  </tbody></table></div><pre><code>${escapeHtml(sqliteSnippet)}</code></pre>`
+  </tbody></table></div><p>Open with <code>sqlite3 poliglotta-all.sqlite</code>, then run</p>${codePreview(sqliteSnippet,'sql')}`
 
   return `<!doctype html>
 <html lang="en">
@@ -966,7 +977,7 @@ pre code {
 </head>
 <body>
   <header>
-    <a class="logo" href="../index.html">Poliglotta</a>
+    <a class="logo" href="../index.html">${LOGO_INNER}</a>
     <span class="crumb" aria-hidden="true">/</span>
     <span class="crumb-current" aria-current="page">Downloads</span>
     <div class="header-controls"></div>
@@ -978,7 +989,8 @@ pre code {
   <main>
     <section class="dl-hero">
       <div class="dl-eyebrow">Open Dataset · Schema v1</div>
-      <h1>Downloads</h1>
+      <h1>English · Downloads</h1>
+      <p>All files here cover English only. Lesson explanations are in Italian and English. The other locales translate interface labels. <a href="de/index.html">German A1 dataset →</a></p>
       <div class="dl-stats-strip">
         <span class="dl-pill">6 CEFR levels (A1–C2)</span>
         <span class="dl-pill">${formatNumber(allStats.lessons_count)} lessons</span>
@@ -1144,11 +1156,22 @@ export async function exportDatasets(root = '.') {
   await writeFile(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8')
 
   const readUi = (file) => readFile(join(baseDir, 'scripts/ui', file), 'utf8')
-  const css = [await readUi('tokens.css'), await readUi('shell.css'), await readUi('controls.css')].join('\n')
+  const css = [await readUi('tokens.css'), await readUi('shell.css'), await readUi('controls.css'), await readUi('components.css'), await readUi('code-preview.css')].join('\n')
   const themeInit = (await readUi('theme-init.js')).trim()
   const html = renderDownloadsPage({ css, themeInit, manifest, allStats: allBundle.stats })
   await writeFile(join(outDir, 'index.html'), html, 'utf8')
 
+  const germanDir=join(outDir,'de')
+  await mkdir(germanDir,{recursive:true})
+  const file='poliglotta-de-a1.json'
+  const german=JSON.stringify({schema_version:1,language:'de',level:'A1',lessons:LESSONS},null,2)
+  await writeFile(join(germanDir,file),german)
+  await writeFile(join(germanDir,'index.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>German · Downloads</title><style>${css}</style><script>${themeInit}</script></head><body>
+    <header><a href="../../de/index.html">← German</a></header><main><h1>German · Downloads</h1>
+    <p>A1 preview · ${LESSONS.length} German lessons and exercises with English and Italian explanations.</p>
+    <a href="${file}" download>↓ ${file} · ${formatBytes(Buffer.byteLength(german))}</a>
+    <details><summary>JSON · First lesson</summary>${codePreview(JSON.stringify(LESSONS[0],null,2),'json')}</details>
+    <p><a href="../index.html">English dataset →</a></p></main></body></html>`)
   return manifest
 }
 

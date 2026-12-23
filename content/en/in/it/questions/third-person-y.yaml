@@ -1,116 +1,106 @@
 item: third-person-y
 questions:
-- id: third-person-y-0001
-  explanation: Eva studies English. In study la d è una consonante. Sostituisci solo la y con ies. Study diventa studies.
-  status: draft
-  distractors:
-    '0': In study la d è una consonante. Sostituisci solo la y con ies. Study diventa studies.
-- id: third-person-y-0002
-  explanation: My friend studies at night. In study la d è una consonante. Sostituisci solo la y con ies. Study diventa studies.
-  status: draft
-- id: third-person-y-0003
-  explanation: She studies music. In study la d è una consonante. Sostituisci solo la y con ies. Study diventa studies.
-  status: draft
-- id: third-person-y-0004
-  explanation: Tom studies in London. In study la d è una consonante. Sostituisci solo la y con ies. Study diventa studies.
-  status: draft
-  distractors:
-    '1': In study la d è una consonante. Sostituisci solo la y con ies. Study diventa studies.
-- id: third-person-y-0005
-  explanation: He plays tennis. In play la a è una vocale. Conserva y e aggiungi -s.
-  status: draft
-  distractors:
-    '1': In play la a è una vocale. Conserva y e aggiungi -s.
-- id: third-person-y-0006
-  explanation: My cousin plays the guitar. In play la a è una vocale. Conserva y e aggiungi -s.
-  status: draft
-- id: third-person-y-0007
-  explanation: The child plays outside. In play la a è una vocale. Conserva y e aggiungi -s.
-  status: draft
-- id: third-person-y-0008
-  explanation: She plays chess on Fridays. In play la a è una vocale. Conserva y e aggiungi -s.
-  status: draft
-  distractors:
-    '0': In play la a è una vocale. Conserva y e aggiungi -s.
-- id: third-person-y-0009
-  explanation: She tries a new dish. In try la r è una consonante. Sostituisci y con -ies.
-  status: draft
-  distractors:
-    '0': In try la r è una consonante. Sostituisci y con -ies.
-- id: third-person-y-0010
-  explanation: He tries to help. In try la r è una consonante. Sostituisci y con -ies.
-  status: draft
-- id: third-person-y-0011
-  explanation: The baby tries to walk. In try la r è una consonante. Sostituisci y con -ies.
-  status: draft
-- id: third-person-y-0012
-  explanation: Ana tries again. In try la r è una consonante. Sostituisci y con -ies.
-  status: draft
-  distractors:
-    '1': In try la r è una consonante. Sostituisci y con -ies.
-- id: third-person-y-0013
-  explanation: Dad stays at home on Mondays. La a di stay precede y. Non trasformare y in i.
-  status: draft
-  distractors:
-    '1': La a di stay precede y. Non trasformare y in i.
-- id: third-person-y-0014
-  explanation: She stays with friends. La a di stay precede y. Non trasformare y in i.
-  status: draft
-- id: third-person-y-0015
-  explanation: He stays after class. La a di stay precede y. Non trasformare y in i.
-  status: draft
-- id: third-person-y-0016
-  explanation: The dog stays near me. La a di stay precede y. Non trasformare y in i.
-  status: draft
-  distractors:
-    '0': La a di stay precede y. Non trasformare y in i.
-- id: third-person-y-0017
-  explanation: She flies a kite. — Guarda la lettera prima della y finale. Dopo una consonante togli y e aggiungi
-    -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona singolare.
-  status: draft
-- id: third-person-y-0018
-  explanation: Tom tidies his room. — Guarda la lettera prima della y finale. Dopo una consonante togli y e aggiungi
-    -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona singolare.
-  status: draft
-- id: third-person-y-0019
-  explanation: My uncle enjoys sailing. — Guarda la lettera prima della y finale. Dopo una consonante togli y e
-    aggiungi -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona
-    singolare.
-  status: draft
-- id: third-person-y-0020
-  explanation: The boy carries a box. — Guarda la lettera prima della y finale. Dopo una consonante togli y e aggiungi
-    -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona singolare.
-  status: draft
-- id: third-person-y-0021
-  explanation: The baby cries at night. — Guarda la lettera prima della y finale. Dopo una consonante togli y e
-    aggiungi -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona
-    singolare.
-  status: draft
-- id: third-person-y-0022
-  explanation: He buys a ticket. — Guarda la lettera prima della y finale. Dopo una consonante togli y e aggiungi
-    -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona singolare.
-  status: draft
-- id: third-person-y-0023
-  explanation: She copies words. — Guarda la lettera prima della y finale. Dopo una consonante togli y e aggiungi
-    -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona singolare.
-  status: draft
-- id: third-person-y-0024
-  explanation: Mia stays late. — Guarda la lettera prima della y finale. Dopo una consonante togli y e aggiungi
-    -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona singolare.
-  status: draft
-- id: third-person-y-0025
-  explanation: He hurries home. — Guarda la lettera prima della y finale. Dopo una consonante togli y e aggiungi
-    -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona singolare.
-  status: draft
-- id: third-person-y-0026
-  explanation: Max pays by card. — Guarda la lettera prima della y finale. Dopo una consonante togli y e aggiungi
-    -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona singolare.
-  status: draft
-- id: third-person-y-0027
-  explanation: Ella studies art. — Guarda la lettera prima della y finale. Dopo una consonante togli y e aggiungi
-    -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona singolare.
-  status: draft
-- id: third-person-y-0028
-  explanation: The girl plays outside. — Guarda la lettera prima della y finale. Dopo una consonante togli y e aggiungi
-    -ies. Dopo una vocale conserva y e aggiungi -s. Controlla prima che il soggetto sia una terza persona singolare.
-  status: draft
+  - id: third-person-y-0001
+    explanation: Eva studies English. In study la d è una consonante. Sostituisci solo la y con ies. Study diventa
+      studies.
+    status: draft
+    distractors:
+      "0": In study la d è una consonante. Sostituisci solo la y con ies. Study diventa studies.
+  - id: third-person-y-0002
+    explanation: My friend studies at night. In study la d è una consonante. Sostituisci solo la y con ies. Study
+      diventa studies.
+    status: draft
+  - id: third-person-y-0003
+    explanation: She studies music. In study la d è una consonante. Sostituisci solo la y con ies. Study diventa studies.
+    status: draft
+  - id: third-person-y-0004
+    explanation: Tom studies in London. In study la d è una consonante. Sostituisci solo la y con ies. Study
+      diventa studies.
+    status: draft
+    distractors:
+      "1": In study la d è una consonante. Sostituisci solo la y con ies. Study diventa studies.
+  - id: third-person-y-0005
+    explanation: He plays tennis. In play la a è una vocale. Conserva y e aggiungi -s.
+    status: draft
+    distractors:
+      "1": In play la a è una vocale. Conserva y e aggiungi -s.
+  - id: third-person-y-0006
+    explanation: My cousin plays the guitar. In play la a è una vocale. Conserva y e aggiungi -s.
+    status: draft
+  - id: third-person-y-0007
+    explanation: The child plays outside. In play la a è una vocale. Conserva y e aggiungi -s.
+    status: draft
+  - id: third-person-y-0008
+    explanation: She plays chess on Fridays. In play la a è una vocale. Conserva y e aggiungi -s.
+    status: draft
+    distractors:
+      "0": In play la a è una vocale. Conserva y e aggiungi -s.
+  - id: third-person-y-0009
+    explanation: She tries a new dish. In try la r è una consonante. Sostituisci y con -ies.
+    status: draft
+    distractors:
+      "0": In try la r è una consonante. Sostituisci y con -ies.
+  - id: third-person-y-0010
+    explanation: He tries to help. In try la r è una consonante. Sostituisci y con -ies.
+    status: draft
+  - id: third-person-y-0011
+    explanation: The baby tries to walk. In try la r è una consonante. Sostituisci y con -ies.
+    status: draft
+  - id: third-person-y-0012
+    explanation: Ana tries again. In try la r è una consonante. Sostituisci y con -ies.
+    status: draft
+    distractors:
+      "1": In try la r è una consonante. Sostituisci y con -ies.
+  - id: third-person-y-0013
+    explanation: Dad stays at home on Mondays. La a di stay precede y. Non trasformare y in i.
+    status: draft
+    distractors:
+      "1": La a di stay precede y. Non trasformare y in i.
+  - id: third-person-y-0014
+    explanation: She stays with friends. La a di stay precede y. Non trasformare y in i.
+    status: draft
+  - id: third-person-y-0015
+    explanation: He stays after class. La a di stay precede y. Non trasformare y in i.
+    status: draft
+  - id: third-person-y-0016
+    explanation: The dog stays near me. La a di stay precede y. Non trasformare y in i.
+    status: draft
+    distractors:
+      "0": La a di stay precede y. Non trasformare y in i.
+  - id: third-person-y-0017
+    explanation: "She flies a kite. «Fly» finisce in consonante + y: con «she» diventa «flies»."
+    status: draft
+  - id: third-person-y-0018
+    explanation: "Tom tidies his room. «Tidy» termina in consonante + y: con «Tom» diventa «tidies»."
+    status: draft
+  - id: third-person-y-0019
+    explanation: "My uncle enjoys sailing. In «enjoy» prima della «y» c’è una vocale («o»): si aggiunge solo -s →
+      «enjoys»."
+    status: draft
+  - id: third-person-y-0020
+    explanation: "The boy carries a box. «Carry» termina in consonante + y: cambia «y» in «ies» → «carries»."
+    status: draft
+  - id: third-person-y-0021
+    explanation: "The baby cries at night. «Cry» finisce in consonante + y: diventa «cries» con «the baby»."
+    status: draft
+  - id: third-person-y-0022
+    explanation: "He buys a ticket. In «buy» la vocale «u» precede la «y»: resta la «y» e si aggiunge solo -s → «buys»."
+    status: draft
+  - id: third-person-y-0023
+    explanation: "She copies words. «Copy» ha consonante «p» prima di «y»: cambia in «copies»."
+    status: draft
+  - id: third-person-y-0024
+    explanation: "Mia stays late. «Stay» ha la vocale «a» prima di «y»: aggiungi solo -s → «stays»."
+    status: draft
+  - id: third-person-y-0025
+    explanation: "He hurries home. «Hurry» termina in consonante («r») + y: diventa «hurries»."
+    status: draft
+  - id: third-person-y-0026
+    explanation: "Max pays by card. «Pay» ha la vocale «a» prima di «y»: non cambia la y → «pays»."
+    status: draft
+  - id: third-person-y-0027
+    explanation: "Ella studies art. «Study» termina in consonante («d») + y: cambia in «studies»."
+    status: draft
+  - id: third-person-y-0028
+    explanation: "The girl plays outside. «Play» ha vocale («a») prima di «y»: si aggiunge solo -s → «plays»."
+    status: draft

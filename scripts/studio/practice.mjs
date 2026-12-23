@@ -1,3 +1,4 @@
+import {itemFeedback} from './item-feedback.js'
 // Fixed ordered lists keep an exercise ID associated with its original variant.
 // Append or version a list instead of reordering existing entries.
 const words = {
@@ -38,8 +39,9 @@ function parse(line) {
 function expand(text,n) {
   return text.replace(/[@%#&^*]/g,s=>words[s][n])
 }
-function makeQuestion(slug,level,line,i,n,rule) {
+function makeQuestion(slug,level,line,i,n,rule,lang,cue) {
   const [stem,correct,wrong]=parse(expand(line,n))
+  rule=cue?cue[lang]:itemFeedback(slug,stem,correct,wrong,rule,lang)
   const full=stem.replace('___',correct)
   const family=slug+'-f'+(i+1)
   const q={id:family+'-'+(n+1),family,tests:slug,status:'draft',explanation:full+' — '+rule}
@@ -77,7 +79,7 @@ function makeQuestion(slug,level,line,i,n,rule) {
   }
   return {...q,type:'mcq',prompt:stem,options:opts,answer:opts.indexOf(correct),distractors:{[opts.indexOf(wrong)]:rule}}
 }
-export function makeLevel(level, curriculum, pilot, source, contrasts) {
+export function makeLevel(level, curriculum, pilot, source, contrasts, notes, cues) {
   const rows=curriculum.filter(row=>row.level===level)
   const path=rows.map(({slug,chapter})=>({slug,chapter}))
   const chapterNames=chapters[level]
@@ -90,6 +92,8 @@ export function makeLevel(level, curriculum, pilot, source, contrasts) {
     const {slug,objective,example,prerequisites}=row
     const [id,english]=lines[k*size].split('|')
     if(id!==slug||!english||!lines[k*size+size-1].startsWith('!'))throw Error(slug)
+    const targeted=cues?.get(slug)
+    if(level==="C2" && targeted?.length!==size-2)throw Error("Missing practice cues for "+slug)
     const frames=lines.slice(k*size+1,k*size+size-1)
     const exam=lines[k*size+size-1].slice(1).split('|').map(parse)
     if(exam.length!==4)throw Error(slug)
@@ -107,11 +111,11 @@ export function makeLevel(level, curriculum, pilot, source, contrasts) {
     }
     for(const lang of ['it','en']){
       const rule=lang==='it'?pilot[slug].rule:english
-      const questions=frames.flatMap((f,i)=>Array.from({length:variants[level]},(_,n)=>makeQuestion(slug,level,f,i,n,rule)))
+      const questions=frames.flatMap((f,i)=>Array.from({length:variants[level]},(_,n)=>makeQuestion(slug,level,f,i,n,rule,lang,targeted?.[i])))
       const title=lang==='it'?objective:titles[slug] ?? slug.replaceAll('-',' ').replace(/^./,s=>s.toUpperCase())
       result[lang][slug]={slug,title,status:'draft',prerequisites:prerequisites.split(' ').filter(Boolean),
         corpo:rule+'\n\n> '+example+'\n\n> '+pilot[slug].model+'\n\n'+
-          (lang==='it'?'Osserva la forma nel contesto':'Notice the form in context')+'\n\n> '+contrasts[slug],questions}
+          '> '+contrasts[slug]+'\n\n'+notes.get(slug)[lang],questions}
     }
   }
   return result

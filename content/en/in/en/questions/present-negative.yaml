@@ -1,114 +1,103 @@
 item: present-negative
 questions:
-- id: present-negative-0001
-  explanation: My father doesn't swim. A third-person singular subject takes does not.
-  status: draft
-  distractors:
-    '0': A third-person singular subject takes does not.
-- id: present-negative-0002
-  explanation: She doesn't eat fish. A third-person singular subject takes does not.
-  status: draft
-- id: present-negative-0003
-  explanation: He doesn't play cards. A third-person singular subject takes does not.
-  status: draft
-- id: present-negative-0004
-  explanation: This phone doesn't work. A third-person singular subject takes does not.
-  status: draft
-  distractors:
-    '1': A third-person singular subject takes does not.
-- id: present-negative-0005
-  explanation: I don't drink tea. Use do not with I, you and plural subjects.
-  status: draft
-  distractors:
-    '1': Use do not with I, you and plural subjects.
-- id: present-negative-0006
-  explanation: We don't drive at night. Use do not with I, you and plural subjects.
-  status: draft
-- id: present-negative-0007
-  explanation: They don't know my name. Use do not with I, you and plural subjects.
-  status: draft
-- id: present-negative-0008
-  explanation: You don't need a ticket. Use do not with I, you and plural subjects.
-  status: draft
-  distractors:
-    '0': Use do not with I, you and plural subjects.
-- id: present-negative-0009
-  explanation: He doesn't like milk. Doesn't already carries the third-person ending.
-  status: draft
-  distractors:
-    '0': Doesn't already carries the third-person ending.
-- id: present-negative-0010
-  explanation: Mum doesn't like coffee. Doesn't already carries the third-person ending.
-  status: draft
-- id: present-negative-0011
-  explanation: She doesn't like snow. Doesn't already carries the third-person ending.
-  status: draft
-- id: present-negative-0012
-  explanation: My dog doesn't like water. Doesn't already carries the third-person ending.
-  status: draft
-  distractors:
-    '1': Doesn't already carries the third-person ending.
-- id: present-negative-0013
-  explanation: He does not study French. After does not restore the y in study.
-  status: draft
-  distractors:
-    '1': After does not restore the y in study.
-- id: present-negative-0014
-  explanation: She does not study here. After does not restore the y in study.
-  status: draft
-- id: present-negative-0015
-  explanation: Lily does not study at night. After does not restore the y in study.
-  status: draft
-- id: present-negative-0016
-  explanation: My son does not study music. After does not restore the y in study.
-  status: draft
-  distractors:
-    '0': After does not restore the y in study.
-- id: present-negative-0017
-  explanation: They do not like fish. — To make an ordinary verb negative use do not or does not, often shortened
-    to don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
-- id: present-negative-0018
-  explanation: My mum does not drive. — To make an ordinary verb negative use do not or does not, often shortened
-    to don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
-- id: present-negative-0019
-  explanation: I do not know him. — To make an ordinary verb negative use do not or does not, often shortened to
-    don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
-- id: present-negative-0020
-  explanation: She does not eat cheese. — To make an ordinary verb negative use do not or does not, often shortened
-    to don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
-- id: present-negative-0021
-  explanation: Ben does not watch TV. — To make an ordinary verb negative use do not or does not, often shortened
-    to don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
-- id: present-negative-0022
-  explanation: You do not need help. — To make an ordinary verb negative use do not or does not, often shortened
-    to don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
-- id: present-negative-0023
-  explanation: Ben does not speak French. (−) — To make an ordinary verb negative use do not or does not, often
-    shortened to don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
-- id: present-negative-0024
-  explanation: I do not like soup. (−) — To make an ordinary verb negative use do not or does not, often shortened
-    to don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
-- id: present-negative-0025
-  explanation: My aunt does not travel. (−) — To make an ordinary verb negative use do not or does not, often shortened
-    to don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
-- id: present-negative-0026
-  explanation: We do not work here. (−) — To make an ordinary verb negative use do not or does not, often shortened
-    to don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
-- id: present-negative-0027
-  explanation: It does not cost a lot. (−) — To make an ordinary verb negative use do not or does not, often shortened
-    to don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
-- id: present-negative-0028
-  explanation: You do not play chess. (−) — To make an ordinary verb negative use do not or does not, often shortened
-    to don't or doesn't. The auxiliary agrees with the subject. The next verb goes back to its base form.
-  status: draft
+  - id: present-negative-0001
+    explanation: My father doesn't swim. A third-person singular subject takes does not.
+    status: draft
+    distractors:
+      "0": A third-person singular subject takes does not.
+  - id: present-negative-0002
+    explanation: She doesn't eat fish. A third-person singular subject takes does not.
+    status: draft
+  - id: present-negative-0003
+    explanation: He doesn't play cards. A third-person singular subject takes does not.
+    status: draft
+  - id: present-negative-0004
+    explanation: This phone doesn't work. A third-person singular subject takes does not.
+    status: draft
+    distractors:
+      "1": A third-person singular subject takes does not.
+  - id: present-negative-0005
+    explanation: I don't drink tea. Use do not with I, you and plural subjects.
+    status: draft
+    distractors:
+      "1": Use do not with I, you and plural subjects.
+  - id: present-negative-0006
+    explanation: We don't drive at night. Use do not with I, you and plural subjects.
+    status: draft
+  - id: present-negative-0007
+    explanation: They don't know my name. Use do not with I, you and plural subjects.
+    status: draft
+  - id: present-negative-0008
+    explanation: You don't need a ticket. Use do not with I, you and plural subjects.
+    status: draft
+    distractors:
+      "0": Use do not with I, you and plural subjects.
+  - id: present-negative-0009
+    explanation: He doesn't like milk. Doesn't already carries the third-person ending.
+    status: draft
+    distractors:
+      "0": Doesn't already carries the third-person ending.
+  - id: present-negative-0010
+    explanation: Mum doesn't like coffee. Doesn't already carries the third-person ending.
+    status: draft
+  - id: present-negative-0011
+    explanation: She doesn't like snow. Doesn't already carries the third-person ending.
+    status: draft
+  - id: present-negative-0012
+    explanation: My dog doesn't like water. Doesn't already carries the third-person ending.
+    status: draft
+    distractors:
+      "1": Doesn't already carries the third-person ending.
+  - id: present-negative-0013
+    explanation: He does not study French. After does not restore the y in study.
+    status: draft
+    distractors:
+      "1": After does not restore the y in study.
+  - id: present-negative-0014
+    explanation: She does not study here. After does not restore the y in study.
+    status: draft
+  - id: present-negative-0015
+    explanation: Lily does not study at night. After does not restore the y in study.
+    status: draft
+  - id: present-negative-0016
+    explanation: My son does not study music. After does not restore the y in study.
+    status: draft
+    distractors:
+      "0": After does not restore the y in study.
+  - id: present-negative-0017
+    explanation: They do not like fish. With plural "they", negate with "do not" + base verb "like".
+    status: draft
+  - id: present-negative-0018
+    explanation: 'My mum does not drive. "My mum" is third-person singular: use "does not" + base verb "drive" (no -s).'
+    status: draft
+  - id: present-negative-0019
+    explanation: I do not know him. With "I", negate with "do not" + base verb "know".
+    status: draft
+  - id: present-negative-0020
+    explanation: She does not eat cheese. Use "does not" with "she"; the -s is already on "does", so keep "eat" bare.
+    status: draft
+  - id: present-negative-0021
+    explanation: 'Ben does not watch TV. "Ben" is third-person singular: use "does not" + base verb "watch".'
+    status: draft
+  - id: present-negative-0022
+    explanation: You do not need help. With "you", use "do not" followed by the base verb "need".
+    status: draft
+  - id: present-negative-0023
+    explanation: 'Ben does not speak French. The -s moves to "does": after "does not", keep the base form "speak".'
+    status: draft
+  - id: present-negative-0024
+    explanation: I do not like soup. With "I", insert "do not" before "like".
+    status: draft
+  - id: present-negative-0025
+    explanation: 'My aunt does not travel. "My aunt" is third-person singular: use "does not" and drop -s → "travel".'
+    status: draft
+  - id: present-negative-0026
+    explanation: We do not work here. With "we", form the negative with "do not work".
+    status: draft
+  - id: present-negative-0027
+    explanation: It does not cost a lot. With "it", use "does not" and keep "cost" in its base form (never *does
+      not costs).
+    status: draft
+  - id: present-negative-0028
+    explanation: You do not play chess. With "you", add "do not" before the base verb "play".
+    status: draft

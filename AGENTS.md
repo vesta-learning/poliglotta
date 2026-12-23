@@ -5,10 +5,11 @@ This repository is **public** (`vesta-learning/poliglotta`). Never commit creden
 ## Read First
 
 1. `README.md` — public product mission and documentation index.
-2. `docs/DEVELOPMENT.md` — local scripts, architecture map, API endpoints, and deployment guide.
-3. `docs/PROJECT.md` — architectural decisions and roadmap history.
-4. `docs/REPUTATION.md` — XP, credibility, weighted voting, teacher verdicts, and 5-tier avatar rings.
-5. `docs/SCORECARD.md` — live translation coverage, curriculum status, and roadmap tasks (generated from `docs/tracker.sqlite`).
+2. `docs/ARCHITECTURE.md` — canonical page names, 5 decoupled layers, hard invariants, role/agent matrix, API contracts, and remaining milestones.
+3. `docs/DEVELOPMENT.md` — local scripts, architecture map, API endpoints, and deployment guide.
+4. `docs/PROJECT.md` — architectural decisions and roadmap history.
+5. `docs/REPUTATION.md` — XP, credibility, weighted voting, teacher verdicts, and 5-tier avatar rings.
+6. `docs/SCORECARD.md` — live translation coverage, curriculum status, and roadmap tasks (generated from `docs/tracker.sqlite`).
 
 When behavior or requirements change, update the relevant doc section in place rather than duplicating status reports. Record linguistic sources under `sources/common/` or `sources/<language>/`.
 
@@ -34,7 +35,7 @@ When behavior or requirements change, update the relevant doc section in place r
 | Account & sharing UI | `scripts/ui/account.js` | Email-free signup/login (`username` + `password` + one-time `PG-...` recovery code), 30-day session, cloud progress sync, avatar level rings, `window.poliglottaOpenAccount()` |
 | Landing & previews | `scripts/landing/` | Home catalog (`render.mjs`), German CEFR A1–C2 course preview (`german-preview.mjs`) with strict missing-translation markers |
 | Study studio (A1–C2) | `scripts/studio/client.js`, `studio.css`, `en.json`, `it.json`, `build.mjs` | Learning path, lesson reader, big tall prev/next arrows, 5-level rating bar (`Very useful` … `Very confusing`), auto-scrolling feedback drawer, Anki TSV & backup tools, scorecard |
-| Local Admin / Teacher Console | `scripts/studio/admin-server.mjs`, `portal.js`, `portal.css` | TOTP-protected local console (with `LOCAL_AUTO_LOGIN=1` in `./0_admin.sh`), 4 tabs (`Revisione`, `Corsi`, `Coda & Report`, `Strumenti`), `1/2/3/←/→` keyboard triage |
+| Local Admin / Teacher Console | `scripts/studio/admin-server.mjs`, `portal.js`, `portal.css`, `versions.js` | Role-gated console (with `LOCAL_AUTO_LOGIN=1` in `./0_start.sh`), 5 tabs (`Revisione`, `Corsi`, `Coda & Report`, `Strumenti`, admin-only `Utenti`), Word-like WYSIWYG editor with inline title & quick look-back, 2-column A1–C2 `Corsi` grid, `303` logout redirect, `G/X/E/1–5/0/Esc/←/→` keyboard shortcuts |
 | Cloud Admin Worker & D1 | `apps/admin/` | Scoped agent API (`/api/agent/*`), auth/recovery (`/api/auth/*`), progress sync, opt-in leaderboard, weighted voting, teacher verdicts, `content_revisions` + rollback |
 | Static Astro site | `apps/site/` | Static theory pages and Vitest test suite (`apps/site/test/`) |
 | Tracker & Scorecard | `scripts/dev/tracker.mjs`, `docs/tracker.sqlite`, `docs/SCORECARD.md` | Zero-dependency `node:sqlite` tracker covering 180 lessons, 2,700 item-translation rows, and planned frameworks (`CEFR A1–C2`, `JLPT N5–N1`, `HSK 1–6`) |
@@ -45,8 +46,7 @@ Do not duplicate palette hex values or header/footer shell CSS across landing an
 ## Reusable Scripts & Verification
 
 ```bash
-./0_admin.sh                                # Local admin console (127.0.0.1:8791)
-./1_preview.sh                              # Full learner preview (127.0.0.1:4173)
+./0_start.sh                                # Start both home (4173) and admin (8791) — optional: --home / --admin
 npm run verify                              # Full gate: studio + validate + typecheck + i18n + Vitest + audit:public + CSS parity
 npm run tracker:sync                        # Rebuild docs/tracker.sqlite and docs/SCORECARD.md
 npm run tracker:status                      # Print translation coverage and open roadmap tasks

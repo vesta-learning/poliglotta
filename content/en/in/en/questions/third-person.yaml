@@ -1,114 +1,108 @@
 item: third-person
 questions:
-- id: third-person-0001
-  explanation: She works at a bank. One person does the action. Add -s to work.
-  status: draft
-  distractors:
-    '0': One person does the action. Add -s to work.
-- id: third-person-0002
-  explanation: My uncle works from home. One person does the action. Add -s to work.
-  status: draft
-- id: third-person-0003
-  explanation: Leo works on Saturdays. One person does the action. Add -s to work.
-  status: draft
-- id: third-person-0004
-  explanation: He works in a garden. One person does the action. Add -s to work.
-  status: draft
-  distractors:
-    '1': One person does the action. Add -s to work.
-- id: third-person-0005
-  explanation: Mia watches a film every Friday. Add -es after the final sound in watch.
-  status: draft
-  distractors:
-    '1': Add -es after the final sound in watch.
-- id: third-person-0006
-  explanation: My dad watches the news. Add -es after the final sound in watch.
-  status: draft
-- id: third-person-0007
-  explanation: She watches the birds. Add -es after the final sound in watch.
-  status: draft
-- id: third-person-0008
-  explanation: He watches TV at night. Add -es after the final sound in watch.
-  status: draft
-  distractors:
-    '0': Add -es after the final sound in watch.
-- id: third-person-0009
-  explanation: My son goes to school. Use goes for third-person singular go.
-  status: draft
-  distractors:
-    '0': Use goes for third-person singular go.
-- id: third-person-0010
-  explanation: She goes home at four. Use goes for third-person singular go.
-  status: draft
-- id: third-person-0011
-  explanation: The bus goes to town. Use goes for third-person singular go.
-  status: draft
-- id: third-person-0012
-  explanation: Ben goes swimming on Sundays. Use goes for third-person singular go.
-  status: draft
-  distractors:
-    '1': Use goes for third-person singular go.
-- id: third-person-0013
-  explanation: My parents cook together. The subject is plural. Do not add a singular ending.
-  status: draft
-  distractors:
-    '1': The subject is plural. Do not add a singular ending.
-- id: third-person-0014
-  explanation: The boys cook dinner. The subject is plural. Do not add a singular ending.
-  status: draft
-- id: third-person-0015
-  explanation: Sam and Jo cook on Mondays. The subject is plural. Do not add a singular ending.
-  status: draft
-- id: third-person-0016
-  explanation: They cook rice every day. The subject is plural. Do not add a singular ending.
-  status: draft
-  distractors:
-    '0': The subject is plural. Do not add a singular ending.
-- id: third-person-0017
-  explanation: The shop opens at nine. — With he, she, it or a single name or thing, usually add -s. After sh, ch,
-    s or x the ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
-- id: third-person-0018
-  explanation: She washes the dishes. — With he, she, it or a single name or thing, usually add -s. After sh, ch,
-    s or x the ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
-- id: third-person-0019
-  explanation: He fixes bikes. — With he, she, it or a single name or thing, usually add -s. After sh, ch, s or
-    x the ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
-- id: third-person-0020
-  explanation: My aunt sells flowers. — With he, she, it or a single name or thing, usually add -s. After sh, ch,
-    s or x the ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
-- id: third-person-0021
-  explanation: The train leaves at ten. — With he, she, it or a single name or thing, usually add -s. After sh,
-    ch, s or x the ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
-- id: third-person-0022
-  explanation: My brother runs every day. — With he, she, it or a single name or thing, usually add -s. After sh,
-    ch, s or x the ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
-- id: third-person-0023
-  explanation: She watches films. — With he, she, it or a single name or thing, usually add -s. After sh, ch, s
-    or x the ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
-- id: third-person-0024
-  explanation: He reads poems. — With he, she, it or a single name or thing, usually add -s. After sh, ch, s or
-    x the ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
-- id: third-person-0025
-  explanation: Jo goes out. — With he, she, it or a single name or thing, usually add -s. After sh, ch, s or x the
-    ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
-- id: third-person-0026
-  explanation: Mia mixes the eggs. — With he, she, it or a single name or thing, usually add -s. After sh, ch, s
-    or x the ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
-- id: third-person-0027
-  explanation: The bus passes the station. — With he, she, it or a single name or thing, usually add -s. After sh,
-    ch, s or x the ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
-- id: third-person-0028
-  explanation: He finishes early. — With he, she, it or a single name or thing, usually add -s. After sh, ch, s
-    or x the ending is often -es. Go becomes goes. Check whether the subject could be they before deciding.
-  status: draft
+  - id: third-person-0001
+    explanation: She works at a bank. The subject can be replaced by he or she. Add -s to work in the present
+      simple. Compare I work and she works.
+    status: draft
+    distractors:
+      "0": The subject can be replaced by he or she. Add -s to work in the present simple. Compare I work and she
+        works.
+  - id: third-person-0002
+    explanation: My uncle works from home. The subject can be replaced by he or she. Add -s to work in the present
+      simple. Compare I work and she works.
+    status: draft
+  - id: third-person-0003
+    explanation: Leo works on Saturdays. The subject can be replaced by he or she. Add -s to work in the present
+      simple. Compare I work and she works.
+    status: draft
+  - id: third-person-0004
+    explanation: He works in a garden. The subject can be replaced by he or she. Add -s to work in the present
+      simple. Compare I work and she works.
+    status: draft
+    distractors:
+      "1": The subject can be replaced by he or she. Add -s to work in the present simple. Compare I work and she
+        works.
+  - id: third-person-0005
+    explanation: Mia watches a film every Friday. Add -es after the final sound in watch.
+    status: draft
+    distractors:
+      "1": Add -es after the final sound in watch.
+  - id: third-person-0006
+    explanation: My dad watches the news. Add -es after the final sound in watch.
+    status: draft
+  - id: third-person-0007
+    explanation: She watches the birds. Add -es after the final sound in watch.
+    status: draft
+  - id: third-person-0008
+    explanation: He watches TV at night. Add -es after the final sound in watch.
+    status: draft
+    distractors:
+      "0": Add -es after the final sound in watch.
+  - id: third-person-0009
+    explanation: My son goes to school. Use goes for third-person singular go.
+    status: draft
+    distractors:
+      "0": Use goes for third-person singular go.
+  - id: third-person-0010
+    explanation: She goes home at four. Use goes for third-person singular go.
+    status: draft
+  - id: third-person-0011
+    explanation: The bus goes to town. Use goes for third-person singular go.
+    status: draft
+  - id: third-person-0012
+    explanation: Ben goes swimming on Sundays. Use goes for third-person singular go.
+    status: draft
+    distractors:
+      "1": Use goes for third-person singular go.
+  - id: third-person-0013
+    explanation: My parents cook together. The subject is plural. Do not add a singular ending.
+    status: draft
+    distractors:
+      "1": The subject is plural. Do not add a singular ending.
+  - id: third-person-0014
+    explanation: The boys cook dinner. The subject is plural. Do not add a singular ending.
+    status: draft
+  - id: third-person-0015
+    explanation: Sam and Jo cook on Mondays. The subject is plural. Do not add a singular ending.
+    status: draft
+  - id: third-person-0016
+    explanation: They cook rice every day. The subject is plural. Do not add a singular ending.
+    status: draft
+    distractors:
+      "0": The subject is plural. Do not add a singular ending.
+  - id: third-person-0017
+    explanation: 'The shop opens at nine. "The shop" is third-person singular: add -s to "open" → "opens".'
+    status: draft
+  - id: third-person-0018
+    explanation: She washes the dishes. "Wash" ends in -sh, so add -es in the third person → "washes".
+    status: draft
+  - id: third-person-0019
+    explanation: He fixes bikes. "Fix" ends in -x, so it adds -es → "fixes".
+    status: draft
+  - id: third-person-0020
+    explanation: My aunt sells flowers. "My aunt" is third-person singular ("she"), so "sell" takes -s → "sells".
+    status: draft
+  - id: third-person-0021
+    explanation: 'The train leaves at ten. "The train" is singular: add -s to "leave" → "leaves".'
+    status: draft
+  - id: third-person-0022
+    explanation: 'My brother runs every day. "My brother" matches "he": add -s to "run" → "runs".'
+    status: draft
+  - id: third-person-0023
+    explanation: 'She watches films. "Watch" ends in -ch: add -es for third-person singular → "watches".'
+    status: draft
+  - id: third-person-0024
+    explanation: 'He reads poems. Regular verb: with "he", just add -s → "reads".'
+    status: draft
+  - id: third-person-0025
+    explanation: Jo goes out. "Go" ends in -o and adds -es in the third person → "goes".
+    status: draft
+  - id: third-person-0026
+    explanation: 'Mia mixes the eggs. "Mix" ends in -x: add -es → "mixes".'
+    status: draft
+  - id: third-person-0027
+    explanation: 'The bus passes the station. "Pass" ends in -ss: add -es → "passes".'
+    status: draft
+  - id: third-person-0028
+    explanation: 'He finishes early. "Finish" ends in -sh: add -es → "finishes".'
+    status: draft

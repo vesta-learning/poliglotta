@@ -1,8 +1,10 @@
 // German (Deutsch) A1–C2 CEFR course preview with strict missing-translation markers and clickable suggestions.
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
+import { LOGO_INNER } from '../ui/brand.mjs'
 
-const LEVELS = [
+import {levelNav} from '../ui/level-nav.mjs'
+export const LEVELS = [
   { code: 'A1', titleEn: 'Foundations · Introductions', titleIt: 'Basi · Presentarsi', prereq: [], ready: true, planned: 5 },
   { code: 'A2', titleEn: 'Everyday situations · Past tenses', titleIt: 'Vita quotidiana · Passato', prereq: ['A1'], ready: false, planned: 18 },
   { code: 'B1', titleEn: 'Independent use · Subordinate clauses', titleIt: 'Autonomia · Subordinate', prereq: ['A2'], ready: false, planned: 20 },
@@ -11,7 +13,7 @@ const LEVELS = [
   { code: 'C2', titleEn: 'Mastery · Precision & idiomatic control', titleIt: 'Padronanza · Precisione e registro', prereq: ['C1'], ready: false, planned: 14 },
 ]
 
-const LESSONS = [
+export const LESSONS = [
   {
     id: 'de-pronouns',
     order: 1,
@@ -99,12 +101,13 @@ const LESSONS = [
   },
 ]
 
-export async function renderGermanPreview(root = '.') {
+export async function renderGermanPreview(root = '.', level = 'A1') {
   const read = (f) => readFile(join(root, f), 'utf8')
   const css = [
     await read('scripts/ui/tokens.css'),
     await read('scripts/ui/shell.css'),
     await read('scripts/ui/controls.css'),
+    await read('scripts/ui/components.css'),
   ].join('\n')
   const themeInit = (await read('scripts/ui/theme-init.js')).trim()
   const accountJs = (await read('scripts/ui/account.js')).trim()
@@ -182,7 +185,7 @@ export async function renderGermanPreview(root = '.') {
 .de-suggest-actions button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 @media(max-width:52rem){.de-levels,.de-pager{grid-template-columns:1fr}.de-pager-next{grid-column:1}}
 `
-  const payload = JSON.stringify({ levels: LEVELS, lessons: LESSONS, locales }).replaceAll('<', '\\u003c')
+  const payload = JSON.stringify({ level: LEVELS.find(l=>l.code===level), lessons: level==="A1"?LESSONS:[], locales }).replaceAll('<', '\\u003c')
   const client = `(function(){
 var d=JSON.parse(document.getElementById('de-data').textContent)
 var flags={ar:'🇸🇦',de:'🇩🇪',en:'🇬🇧',es:'🇪🇸',fr:'🇫🇷',hi:'🇮🇳',it:'🇮🇹',ja:'🇯🇵',ko:'🇰🇷',nl:'🇳🇱',pl:'🇵🇱',pt:'🇵🇹',ru:'🇷🇺',tr:'🇹🇷',zh:'🇨🇳'}
@@ -191,8 +194,9 @@ var supported={en:true,it:true}
 function readUi(){try{return localStorage.getItem('polyglotta.ui')||''}catch(e){return ''}}
 var ui=readUi()||(navigator.language||'en').split('-')[0]
 if(!d.locales[ui])ui='en'
-var view='levels'
-var activeId=''
+var view='path'
+var activeId=location.hash.slice(1)
+if(d.lessons.some(function(lesson){return lesson.id===activeId}))view='lesson'
 var doneKey='polyglotta.de.done.v1'
 var voteKey='polyglotta.votes.v1'
 var suggKey='polyglotta.de.suggestions.v1'
@@ -258,36 +262,14 @@ function render(){
  var totalCount=d.lessons.length
  var pct=totalCount?Math.round((doneCount/totalCount)*100):0
  maybeMissingBanner(root)
- if(view==='levels'){
-  var hero=mk(root,'section','','de-hero')
-  mk(hero,'div','CEFR · A1–C2','de-eyebrow')
-  mk(hero,'h1',isMissing()?'Deutsch ['+ui.toUpperCase()+' missing]':locText('German','Tedesco'))
-  mk(hero,'p',isMissing()?'Course description missing in '+ui.toUpperCase()+'.':locText('Structured CEFR A1–C2 learning path with ordered prerequisites.','Percorso strutturato QCER A1–C2 con prerequisiti in ordine.'))
-  var prow=mk(hero,'div','','de-progress-row')
-  var play=mk(prow,'button','▶','de-play');play.type='button';play.setAttribute('aria-label','Study German A1')
-  play.onclick=function(){view='path';render()}
-  var track=mk(prow,'div','','de-track')
-  var fill=mk(track,'div','','de-fill');fill.style.width=pct+'%'
-  mk(prow,'span',doneCount+' / '+totalCount,'de-count')
-  var grid=mk(root,'div','','de-levels')
-  d.levels.forEach(function(lv){
-   var card=mk(grid,'button','','de-level-card');card.type='button'
-   if(!lv.ready)card.disabled=true
-   else card.onclick=function(){view='path';render()}
-   var head=mk(card,'div','','de-level-head')
-   var left=mk(head,'div','','de-level-left')
-   mk(left,'span',lv.code,'de-level-code')
-   mk(left,'span',isMissing()?'['+lv.code+'.title missing]':locText(lv.titleEn,lv.titleIt),'de-level-title')
-   if(!lv.ready)mk(head,'span',locText('Planned','In arrivo'),'de-badge-soon')
-   else mk(head,'span','→','')
-   var meta=mk(card,'div','','de-level-meta')
-   mk(meta,'span',lv.planned+(lv.ready?' / '+lv.planned+' A1':' planned'))
-   if(lv.prereq.length)mk(meta,'span',locText('After: ','Dopo: ')+lv.prereq.join(', '))
-  })
+ if(d.level.code!=='A1'){
+  mk(root,'h1',d.level.code+' · '+locText(d.level.titleEn,d.level.titleIt))
+  mk(root,'p',locText('Lessons are being prepared for this level.','Le lezioni di questo livello sono in preparazione.'))
+  mk(root,'a',locText('All levels','Tutti i livelli')).href='../index.html'
  } else if(view==='path'){
   var tb=mk(root,'div','','de-topbar')
   var back=mk(tb,'button','← '+locText('German · Levels','Tedesco · Livelli'),'de-back');back.type='button'
-  back.onclick=function(){view='levels';render()}
+  back.onclick=function(){location.href='../index.html'}
   mk(tb,'span',doneCount+' / '+totalCount+' · '+pct+'%','de-count')
   var hero2=mk(root,'section','','de-hero')
   mk(hero2,'div','A1 · '+locText('Learning path','Percorso'),'de-eyebrow')
@@ -417,5 +399,5 @@ th.onclick=function(){var s=readS();var n=s.theme==='night'||(s.theme!=='light'&
 dock.append(picker,th);document.body.append(dock)
 applyT();fill();render()
 })()`
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Poliglotta · Deutsch</title><link rel="icon" type="image/svg+xml" href="../favicon.svg"><style>${css}\n${pageCss}</style><script>${themeInit}</script></head><body><header><a class="logo" href="../index.html">Poliglotta</a><span class="crumb" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">🇩🇪 Deutsch</span><div class="header-controls"></div></header><main id="de-root"></main><footer class="site-footer"><div class="footer-links"><a class="footer-link" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">Poliglotta · GitHub</a><a class="footer-link" href="../downloads/index.html">Download &amp; Dataset</a></div></footer><script type="application/json" id="de-data">${payload}</script><script>${client}</script><script>${accountJs}</script></body></html>`
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Poliglotta · Deutsch</title><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><style>${css}\n${pageCss}</style><script>${themeInit}</script></head><body><header><a class="logo" href="../../index.html">${LOGO_INNER}</a><span class="crumb" aria-hidden="true">/</span><span class="crumb-current" aria-current="page"><a href="../index.html">🇩🇪 Deutsch</a> / ${level}</span><div class="header-controls"></div></header>${levelNav(level,LEVELS.map(l=>l.code))}<main id="de-root"></main><footer class="site-footer"><div class="footer-links"><a class="footer-link" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">Poliglotta · GitHub</a><a class="footer-link" href="../../downloads/de/index.html">Download &amp; Dataset</a></div></footer><script type="application/json" id="de-data">${payload}</script><script>${client}</script><script>${accountJs}</script></body></html>`
 }

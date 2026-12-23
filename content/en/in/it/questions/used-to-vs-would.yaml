@@ -2,6 +2,9 @@ item: used-to-vs-would
 questions:
   - id: usedwould-0001
     explanation: "Per gli stati passati con verbi di stato si usa solo 'used to'."
+    distractors:
+      "1": "Would descrive spesso azioni ripetute. Qui live indica uno stato che durava nel tempo."
+      "2": "Am used to significa essere abituato a qualcosa e richiederebbe living."
     status: reviewed
     reviewed_by: [team]
   - id: usedwould-0002
@@ -9,6 +12,6 @@ questions:
     status: reviewed
     reviewed_by: [team]
   - id: usedwould-0003
-    explanation: "Il verbo 'have' è uno stato: occorre 'used to' invece di 'would'."
+    explanation: "Qui have significa possedere. Per una situazione stabile nel passato usa used to have."
     status: reviewed
     reviewed_by: [team]

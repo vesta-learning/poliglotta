@@ -1,102 +1,91 @@
 item: frequency
 questions:
-- id: frequency-0001
-  explanation: I never eat meat. Never already expresses the negative in standard English.
-  status: draft
-  distractors:
-    '0': Never already expresses the negative in standard English.
-- id: frequency-0002
-  explanation: They never drive at night. Never already expresses the negative in standard English.
-  status: draft
-  distractors:
-    '1': Never already expresses the negative in standard English.
-- id: frequency-0003
-  explanation: We never drink coffee. Never already expresses the negative in standard English.
-  status: draft
-- id: frequency-0004
-  explanation: You never call me. Never already expresses the negative in standard English.
-  status: draft
-  distractors:
-    '1': Never already expresses the negative in standard English.
-- id: frequency-0005
-  explanation: My friends never walk here. Never already expresses the negative in standard English.
-  status: draft
-  distractors:
-    '0': Never already expresses the negative in standard English.
-- id: frequency-0006
-  explanation: The boys never watch TV. Never already expresses the negative in standard English.
-  status: draft
-- id: frequency-0007
-  explanation: We are always early. Are is already present. The adverb follows be without repeating it.
-  status: draft
-  distractors:
-    '1': Are is already present. The adverb follows be without repeating it.
-- id: frequency-0008
-  explanation: The shops are always busy. Are is already present. The adverb follows be without repeating it.
-  status: draft
-  distractors:
-    '0': Are is already present. The adverb follows be without repeating it.
-- id: frequency-0009
-  explanation: They are always kind. Are is already present. The adverb follows be without repeating it.
-  status: draft
-- id: frequency-0010
-  explanation: You are always welcome. Are is already present. The adverb follows be without repeating it.
-  status: draft
-  distractors:
-    '0': Are is already present. The adverb follows be without repeating it.
-- id: frequency-0011
-  explanation: The buses are always full. Are is already present. The adverb follows be without repeating it.
-  status: draft
-  distractors:
-    '1': Are is already present. The adverb follows be without repeating it.
-- id: frequency-0012
-  explanation: My hands are always cold. Are is already present. The adverb follows be without repeating it.
-  status: draft
-- id: frequency-0013
-  explanation: We always walk home. — Usually put always, often and never before an ordinary verb but after be.
-    Never is already negative. Do not add don't to mean never.
-  status: draft
-- id: frequency-0014
-  explanation: He is often tired. — Usually put always, often and never before an ordinary verb but after be. Never
-    is already negative. Do not add don't to mean never.
-  status: draft
-- id: frequency-0015
-  explanation: They never buy meat. — Usually put always, often and never before an ordinary verb but after be.
-    Never is already negative. Do not add don't to mean never.
-  status: draft
-- id: frequency-0016
-  explanation: I am usually early. — Usually put always, often and never before an ordinary verb but after be. Never
-    is already negative. Do not add don't to mean never.
-  status: draft
-- id: frequency-0017
-  explanation: She often reads here. — Usually put always, often and never before an ordinary verb but after be.
-    Never is already negative. Do not add don't to mean never.
-  status: draft
-- id: frequency-0018
-  explanation: Our cat is always hungry. — Usually put always, often and never before an ordinary verb but after
-    be. Never is already negative. Do not add don't to mean never.
-  status: draft
-- id: frequency-0019
-  explanation: I often swim. — Usually put always, often and never before an ordinary verb but after be. Never is
-    already negative. Do not add don't to mean never.
-  status: draft
-- id: frequency-0020
-  explanation: He is always busy. — Usually put always, often and never before an ordinary verb but after be. Never
-    is already negative. Do not add don't to mean never.
-  status: draft
-- id: frequency-0021
-  explanation: We never go out. — Usually put always, often and never before an ordinary verb but after be. Never
-    is already negative. Do not add don't to mean never.
-  status: draft
-- id: frequency-0022
-  explanation: I am often tired. — Usually put always, often and never before an ordinary verb but after be. Never
-    is already negative. Do not add don't to mean never.
-  status: draft
-- id: frequency-0023
-  explanation: They usually cook. — Usually put always, often and never before an ordinary verb but after be. Never
-    is already negative. Do not add don't to mean never.
-  status: draft
-- id: frequency-0024
-  explanation: She is never late. — Usually put always, often and never before an ordinary verb but after be. Never
-    is already negative. Do not add don't to mean never.
-  status: draft
+  - id: frequency-0001
+    explanation: I never eat meat. Never already expresses the negative in standard English.
+    status: draft
+    distractors:
+      "0": Never already expresses the negative in standard English.
+  - id: frequency-0002
+    explanation: They never drive at night. Never already expresses the negative in standard English.
+    status: draft
+    distractors:
+      "1": Never already expresses the negative in standard English.
+  - id: frequency-0003
+    explanation: We never drink coffee. Never already expresses the negative in standard English.
+    status: draft
+  - id: frequency-0004
+    explanation: You never call me. Never already expresses the negative in standard English.
+    status: draft
+    distractors:
+      "1": Never already expresses the negative in standard English.
+  - id: frequency-0005
+    explanation: My friends never walk here. Never already expresses the negative in standard English.
+    status: draft
+    distractors:
+      "0": Never already expresses the negative in standard English.
+  - id: frequency-0006
+    explanation: The boys never watch TV. Never already expresses the negative in standard English.
+    status: draft
+  - id: frequency-0007
+    explanation: We are always early. Are is already present. The adverb follows be without repeating it.
+    status: draft
+    distractors:
+      "1": Are is already present. The adverb follows be without repeating it.
+  - id: frequency-0008
+    explanation: The shops are always busy. Are is already present. The adverb follows be without repeating it.
+    status: draft
+    distractors:
+      "0": Are is already present. The adverb follows be without repeating it.
+  - id: frequency-0009
+    explanation: They are always kind. Are is already present. The adverb follows be without repeating it.
+    status: draft
+  - id: frequency-0010
+    explanation: You are always welcome. Are is already present. The adverb follows be without repeating it.
+    status: draft
+    distractors:
+      "0": Are is already present. The adverb follows be without repeating it.
+  - id: frequency-0011
+    explanation: The buses are always full. Are is already present. The adverb follows be without repeating it.
+    status: draft
+    distractors:
+      "1": Are is already present. The adverb follows be without repeating it.
+  - id: frequency-0012
+    explanation: My hands are always cold. Are is already present. The adverb follows be without repeating it.
+    status: draft
+  - id: frequency-0013
+    explanation: We always walk home. With a main verb like "walk", place "always" right before the verb.
+    status: draft
+  - id: frequency-0014
+    explanation: He is often tired. With the verb "be", place "often" after "is".
+    status: draft
+  - id: frequency-0015
+    explanation: They never buy meat. "Never" comes before "buy" and already makes the sentence negative (no
+      *don't never).
+    status: draft
+  - id: frequency-0016
+    explanation: I am usually early. "Usually" follows the verb "be" ("am").
+    status: draft
+  - id: frequency-0017
+    explanation: She often reads here. With the ordinary verb "reads", put "often" right before the verb.
+    status: draft
+  - id: frequency-0018
+    explanation: Our cat is always hungry. After "is", place the frequency adverb "always".
+    status: draft
+  - id: frequency-0019
+    explanation: 'I often swim. Put "often" between the subject and the ordinary verb: "I often swim".'
+    status: draft
+  - id: frequency-0020
+    explanation: 'He is always busy. With "be", the natural position is after the verb: "is always".'
+    status: draft
+  - id: frequency-0021
+    explanation: We never go out. Place "never" before "go", without adding "don't".
+    status: draft
+  - id: frequency-0022
+    explanation: 'I am often tired. With "am", place "often" directly after the verb: "am often".'
+    status: draft
+  - id: frequency-0023
+    explanation: They usually cook. Before an ordinary verb like "cook", place "usually" before the verb.
+    status: draft
+  - id: frequency-0024
+    explanation: She is never late. With "be", "never" comes after "is" ("is never").
+    status: draft

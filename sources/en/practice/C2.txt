@@ -21,7 +21,7 @@ Not one of the % [was/have] present.
 Neither of the two claims in the * [is/have] true.
 By no means [did/does] every visitor agree with @ yesterday.
 Hardly any evidence from & [was/were] available.
-!Not everyone left. [At least one stayed/Nobody left] necessarily follows.|Neither won. [Both failed to win/One won].|No appeal was dismissed solely for lateness. Which possibility remains open? [An appeal was dismissed for lateness combined with another breach/An appeal was dismissed for lateness alone].|The minutes say “Not all the motions were defeated.” The only guaranteed conclusion is that [at least one motion escaped defeat/no motion was defeated].
+!Not everyone left. [At least one stayed/Nobody left] necessarily follows.|Neither won. [Both failed to win/One won].|No appeal was dismissed solely for lateness. Which possibility remains open? [An appeal was dismissed for lateness together with another ground/An appeal was dismissed for lateness alone].|The minutes say “Not all the motions were defeated.” The only guaranteed conclusion is that [at least one motion escaped defeat/no motion was defeated].
 focus-scope|Place only close to the restricted constituent. Decide whether the contrast concerns an agent, an object or a circumstance.
 Exclude all other signers: [Only @ signed the form/@ signed only the form].
 Restrict the destination: [We travelled only to &/Only we travelled to &].
@@ -61,7 +61,7 @@ Might it [be/is] premature to draw conclusions about &?
 agent-recovery|Restore an agent only when the text identifies one. Keep responsibility open if a passive clause leaves it unspecified.
 The * was withdrawn. The wording [leaves the agent unspecified/identifies the author as the agent].
 Approval was delayed by @. [@ delayed approval/@ requested approval].
-The % were consulted. [Someone consulted the %/The % initiated the consultation].
+The % were consulted. The wording identifies [the % as consultees/the % as the initiators of consultation].
 The # was closed overnight. The decision maker [is not named/was the mayor].
 The audit in & was led by @. [@ led the audit/@ merely attended the audit].
 The * was sent to @. This identifies [the recipient/the sender].
@@ -180,7 +180,7 @@ Would it be possible [to/for] revise the *?
 !At dinner, “Could you pass the salt?” requests [the salt/a skills test].|“Might we pause?” suggests [a break/a faster pace].|“Would you mind waiting?” requests [patience/immediate departure].|“Perhaps check the totals” asks for [verification/approval without checking].
 information-flow|Link sentences by starting with an idea already introduced before adding a new point. Keep the chain of reference visible.
 @ found a fault. Refer explicitly to the fault: [That fault affected delivery/Other matters arose].
-The % uncovered a gap. [This gap/These gaps] was costly.
+The % uncovered a gap. [This gap was/These gaps were] costly.
 The # needs funding. Make funding the next topic: [That funding may come from donations/The roof is blue].
 The * raises two issues. [These issues/This issue] require attention.
 A storm hit &. Refer explicitly to the storm: [The storm damaged roads/Traffic exists].

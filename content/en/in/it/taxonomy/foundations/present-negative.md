@@ -16,7 +16,7 @@ Con I, you e i soggetti plurali usa do not.
 
 > It doesn't cost much.
 
-Doesn't porta già la marca della terza persona.
+Confronta It costs a lot e It doesn't cost much. La s di costs scompare perché la terza persona è già indicata da does.
 
 > Lily does not study Spanish.
 

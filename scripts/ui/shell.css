@@ -44,7 +44,9 @@ header {
 header strong {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+  gap: 0.02em;
   font: bold 2rem/1 var(--font-serif);
   letter-spacing: -0.05em;
   text-decoration: none;
@@ -55,11 +57,25 @@ header strong {
   margin: 0;
 }
 
-.logo::before,
-header strong::before {
-  content: '¶';
+.logo-p {
+  height: .94em;
+  width: auto;
   color: var(--accent);
-  font-weight: 400;
+  flex-shrink: 0;
+  transform: translateY(.015em);
+  margin-inline-end: -0.02em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .logo:hover,

@@ -2,6 +2,9 @@ item: past-continuous
 questions:
   - id: pastcont-0001
     explanation: "Si usa il Past Continuous per un'azione in corso in un momento preciso del passato."
+    distractors:
+      "1": "Have had è un present perfect. Yesterday colloca la scena in un momento passato e concluso."
+      "2": "Had had indicherebbe una cena già terminata prima di un altro momento passato. Qui la cena è in corso alle otto."
     status: reviewed
     reviewed_by: [team]
   - id: pastcont-0002
@@ -9,6 +12,6 @@ questions:
     status: reviewed
     reviewed_by: [team]
   - id: pastcont-0003
-    explanation: "Con azioni simultanee nel passato si usa il gerundio (-ing)."
+    explanation: "Dopo was serve la forma in -ing. Was cooking descrive ciò che John stava facendo mentre Mary studiava."
     status: reviewed
     reviewed_by: [team]

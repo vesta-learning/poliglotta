@@ -12,7 +12,7 @@ Use am with I, even before a noun.
 
 > The door is open.
 
-The subject is singular and can be replaced by he, she or it.
+Replace the door with it. For one door say It is open. For two doors say They are open.
 
 > We are neighbours.
 

@@ -12,6 +12,6 @@ La scena mostra un’azione in corso proprio ora.
 
 > They usually walk to the beach.
 
-La routine richiede un verbo finito. Walking da solo non basta.
+Usually indica un’abitudine. Se li vedi adesso per strada, puoi dire They are walking to the beach.
 
-Confronta lo stesso verbo in due frasi. She takes the bus every day. Today she is taking the train.
+Anche con now alcuni verbi descrivono uno stato. Per dire «Adesso capisco» usa Now I understand.

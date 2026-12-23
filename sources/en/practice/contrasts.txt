@@ -4,7 +4,7 @@ past-questions|She took a taxi. Did she take a taxi?
 past-continuous|I was making lunch when the phone rang. I answered it.
 time-order|First I packed my bag. Then I booked a taxi. Finally, I left for the airport.
 going-to|Look at those clouds! It's going to rain. I'll get an umbrella.
-arrangements|I want to see a doctor. I have an appointment now, so I'm seeing her at four.
+arrangements|I want to see a doctor. I’ve booked an appointment, so I’m seeing her at four.
 will|The doorbell's ringing. I'll get it!
 future-choice|I'm meeting Jo at six. Oh, you're coming too? I'll book a bigger table.
 first-conditional|If the shop opens early tomorrow, I'll buy some bread.
@@ -125,7 +125,7 @@ linker-register|It was late, so we left. It was late. We therefore departed.
 advanced-modals|She will arrive at noon tomorrow. She WILL keep interrupting me, despite my requests.
 advanced-comparison|Last year we had ten applicants. This year we have twice as many, twenty in all.
 stance-qualification|We cannot confirm that it works. We can confirm that it does not work.
-scope|Not all ten guests arrived. Perhaps nine came. None arrived means the room stayed empty of guests.
+scope|Not all ten guests arrived. Perhaps nine came. Compare this with “None of the ten guests arrived.”
 focus-scope|Only Sam lent Ana money. Sam lent only Ana money. Sam lent Ana only money.
 counterfactual-chain|Had we missed the ferry, we would have slept ashore and would still be waiting now.
 modal-distance|I disagree with that estimate. I would be inclined to question that estimate.
@@ -141,6 +141,6 @@ ironic-understatement|After twelve hours stranded at sea, he called the trip “
 polite-implication|Could you close the door? In a chilly room, closing it may be more helpful than answering “Yes”.
 information-flow|We found a key in the cellar. The key opened a box. Inside the box lay a map.
 compression-loss|Leaving the building, she noticed smoke. As she left, she noticed smoke. No cause is specified.
-cohesion-rewrite|I ordered tea and Lee coffee. I ordered tea and Lee ordered coffee.
+cohesion-rewrite|I ordered tea and Lee, coffee. I ordered tea and Lee ordered coffee.
 precision-edit|Sleep duration correlated with test scores. The study did not establish that more sleep improved scores.
 integrated-rewrite|The team reports that costs may fall. In plain terms, the team thinks we might spend less.

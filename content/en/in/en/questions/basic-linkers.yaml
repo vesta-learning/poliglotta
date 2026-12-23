@@ -1,108 +1,96 @@
 item: basic-linkers
 questions:
-- id: basic-linkers-0001
-  explanation: We stay in because it is cold. A clause with a subject and verb follows. Use because. Because of
-    takes a noun phrase.
-  status: draft
-  distractors:
-    '0': A clause with a subject and verb follows. Use because. Because of takes a noun phrase.
-- id: basic-linkers-0002
-  explanation: I eat because I am hungry. A clause with a subject and verb follows. Use because. Because of takes
-    a noun phrase.
-  status: draft
-  distractors:
-    '1': A clause with a subject and verb follows. Use because. Because of takes a noun phrase.
-- id: basic-linkers-0003
-  explanation: She runs because she is late. A clause with a subject and verb follows. Use because. Because of takes
-    a noun phrase.
-  status: draft
-- id: basic-linkers-0004
-  explanation: They smile because they are happy. A clause with a subject and verb follows. Use because. Because
-    of takes a noun phrase.
-  status: draft
-  distractors:
-    '1': A clause with a subject and verb follows. Use because. Because of takes a noun phrase.
-- id: basic-linkers-0005
-  explanation: He sleeps because he is tired. A clause with a subject and verb follows. Use because. Because of
-    takes a noun phrase.
-  status: draft
-  distractors:
-    '0': A clause with a subject and verb follows. Use because. Because of takes a noun phrase.
-- id: basic-linkers-0006
-  explanation: I walk because the bus is full. A clause with a subject and verb follows. Use because. Because of
-    takes a noun phrase.
-  status: draft
-- id: basic-linkers-0007
-  explanation: I like tea but I don't like coffee. The two clauses contrast. But introduces the contrast.
-  status: draft
-  distractors:
-    '1': The two clauses contrast. But introduces the contrast.
-- id: basic-linkers-0008
-  explanation: He is tired but he can't sleep. The two clauses contrast. But introduces the contrast.
-  status: draft
-  distractors:
-    '0': The two clauses contrast. But introduces the contrast.
-- id: basic-linkers-0009
-  explanation: She can swim but she can't dive. The two clauses contrast. But introduces the contrast.
-  status: draft
-- id: basic-linkers-0010
-  explanation: It is sunny but it is cold. The two clauses contrast. But introduces the contrast.
-  status: draft
-  distractors:
-    '0': The two clauses contrast. But introduces the contrast.
-- id: basic-linkers-0011
-  explanation: They are small but they are strong. The two clauses contrast. But introduces the contrast.
-  status: draft
-  distractors:
-    '1': The two clauses contrast. But introduces the contrast.
-- id: basic-linkers-0012
-  explanation: We are late but we are happy. The two clauses contrast. But introduces the contrast.
-  status: draft
-- id: basic-linkers-0013
-  explanation: I stay home because it is late. — Use and to add information, but to mark a contrast and because
-    to answer why. After because give a reason with a subject and verb.
-  status: draft
-- id: basic-linkers-0014
-  explanation: It is warm but windy. — Use and to add information, but to mark a contrast and because to answer
-    why. After because give a reason with a subject and verb.
-  status: draft
-- id: basic-linkers-0015
-  explanation: She cooks and he cleans. — Use and to add information, but to mark a contrast and because to answer
-    why. After because give a reason with a subject and verb.
-  status: draft
-- id: basic-linkers-0016
-  explanation: I smile because I am happy. — Use and to add information, but to mark a contrast and because to answer
-    why. After because give a reason with a subject and verb.
-  status: draft
-- id: basic-linkers-0017
-  explanation: He is small but strong. — Use and to add information, but to mark a contrast and because to answer
-    why. After because give a reason with a subject and verb.
-  status: draft
-- id: basic-linkers-0018
-  explanation: We stop because the light is red. — Use and to add information, but to mark a contrast and because
-    to answer why. After because give a reason with a subject and verb.
-  status: draft
-- id: basic-linkers-0019
-  explanation: I wear a coat because I'm cold. — Use and to add information, but to mark a contrast and because
-    to answer why. After because give a reason with a subject and verb.
-  status: draft
-- id: basic-linkers-0020
-  explanation: I turn on the light because it's dark. — Use and to add information, but to mark a contrast and because
-    to answer why. After because give a reason with a subject and verb.
-  status: draft
-- id: basic-linkers-0021
-  explanation: I wear a hat because it's sunny. — Use and to add information, but to mark a contrast and because
-    to answer why. After because give a reason with a subject and verb.
-  status: draft
-- id: basic-linkers-0022
-  explanation: We open the window because it's hot. — Use and to add information, but to mark a contrast and because
-    to answer why. After because give a reason with a subject and verb.
-  status: draft
-- id: basic-linkers-0023
-  explanation: I drink water because I'm thirsty. — Use and to add information, but to mark a contrast and because
-    to answer why. After because give a reason with a subject and verb.
-  status: draft
-- id: basic-linkers-0024
-  explanation: We go home because it's late. — Use and to add information, but to mark a contrast and because to
-    answer why. After because give a reason with a subject and verb.
-  status: draft
+  - id: basic-linkers-0001
+    explanation: We stay in because it is cold. A clause with a subject and verb follows. Use because. Because of
+      takes a noun phrase.
+    status: draft
+    distractors:
+      "0": A clause with a subject and verb follows. Use because. Because of takes a noun phrase.
+  - id: basic-linkers-0002
+    explanation: I eat because I am hungry. A clause with a subject and verb follows. Use because. Because of
+      takes a noun phrase.
+    status: draft
+    distractors:
+      "1": A clause with a subject and verb follows. Use because. Because of takes a noun phrase.
+  - id: basic-linkers-0003
+    explanation: She runs because she is late. A clause with a subject and verb follows. Use because. Because of
+      takes a noun phrase.
+    status: draft
+  - id: basic-linkers-0004
+    explanation: They smile because they are happy. A clause with a subject and verb follows. Use because. Because
+      of takes a noun phrase.
+    status: draft
+    distractors:
+      "1": A clause with a subject and verb follows. Use because. Because of takes a noun phrase.
+  - id: basic-linkers-0005
+    explanation: He sleeps because he is tired. A clause with a subject and verb follows. Use because. Because of
+      takes a noun phrase.
+    status: draft
+    distractors:
+      "0": A clause with a subject and verb follows. Use because. Because of takes a noun phrase.
+  - id: basic-linkers-0006
+    explanation: I walk because the bus is full. A clause with a subject and verb follows. Use because. Because of
+      takes a noun phrase.
+    status: draft
+  - id: basic-linkers-0007
+    explanation: I like tea but I don't like coffee. The two clauses contrast. But introduces the contrast.
+    status: draft
+    distractors:
+      "1": The two clauses contrast. But introduces the contrast.
+  - id: basic-linkers-0008
+    explanation: He is tired but he can't sleep. The two clauses contrast. But introduces the contrast.
+    status: draft
+    distractors:
+      "0": The two clauses contrast. But introduces the contrast.
+  - id: basic-linkers-0009
+    explanation: She can swim but she can't dive. The two clauses contrast. But introduces the contrast.
+    status: draft
+  - id: basic-linkers-0010
+    explanation: It is sunny but it is cold. The two clauses contrast. But introduces the contrast.
+    status: draft
+    distractors:
+      "0": The two clauses contrast. But introduces the contrast.
+  - id: basic-linkers-0011
+    explanation: They are small but they are strong. The two clauses contrast. But introduces the contrast.
+    status: draft
+    distractors:
+      "1": The two clauses contrast. But introduces the contrast.
+  - id: basic-linkers-0012
+    explanation: We are late but we are happy. The two clauses contrast. But introduces the contrast.
+    status: draft
+  - id: basic-linkers-0013
+    explanation: I stay home because it is late. "Because" introduces the reason why I stay home.
+    status: draft
+  - id: basic-linkers-0014
+    explanation: 'It is warm but windy. "But" contrasts two ideas: warm on one hand, windy on the other.'
+    status: draft
+  - id: basic-linkers-0015
+    explanation: She cooks and he cleans. "And" joins two actions that go together.
+    status: draft
+  - id: basic-linkers-0016
+    explanation: I smile because I am happy. "Because" links the result ("I smile") to its cause ("I am happy").
+    status: draft
+  - id: basic-linkers-0017
+    explanation: He is small but strong. "But" marks a contrast between being small and being strong.
+    status: draft
+  - id: basic-linkers-0018
+    explanation: We stop because the light is red. "Because" explains the reason for "we stop".
+    status: draft
+  - id: basic-linkers-0019
+    explanation: I wear a coat because I'm cold. Use "because" before the clause that gives the reason.
+    status: draft
+  - id: basic-linkers-0020
+    explanation: "I turn on the light because it's dark. \"Because\" introduces the cause: it is dark."
+    status: draft
+  - id: basic-linkers-0021
+    explanation: I wear a hat because it's sunny. "Because" gives the reason for wearing a hat.
+    status: draft
+  - id: basic-linkers-0022
+    explanation: We open the window because it's hot. "Because" links opening the window to its reason ("it's hot").
+    status: draft
+  - id: basic-linkers-0023
+    explanation: "I drink water because I'm thirsty. \"Because\" introduces the reason: I am thirsty."
+    status: draft
+  - id: basic-linkers-0024
+    explanation: We go home because it's late. "Because" introduces the reason for going home.
+    status: draft

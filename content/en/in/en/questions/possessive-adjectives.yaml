@@ -1,106 +1,102 @@
 item: possessive-adjectives
 questions:
-- id: possessive-adjectives-0001
-  explanation: This bag belongs to my mother. It is her bag. The owner is female. The object does not determine
-    the form.
-  status: draft
-  distractors:
-    '0': The owner is female. The object does not determine the form.
-- id: possessive-adjectives-0002
-  explanation: My sister owns this bike. It is her bike. The owner is female. The object does not determine the
-    form.
-  status: draft
-  distractors:
-    '1': The owner is female. The object does not determine the form.
-- id: possessive-adjectives-0003
-  explanation: The car belongs to my aunt. It is her car. The owner is female. The object does not determine the
-    form.
-  status: draft
-- id: possessive-adjectives-0004
-  explanation: The coat is hers. It is her coat. The owner is female. The object does not determine the form.
-  status: draft
-  distractors:
-    '1': The owner is female. The object does not determine the form.
-- id: possessive-adjectives-0005
-  explanation: My grandmother owns this house. It is her house. The owner is female. The object does not determine
-    the form.
-  status: draft
-  distractors:
-    '0': The owner is female. The object does not determine the form.
-- id: possessive-adjectives-0006
-  explanation: The ticket is hers. It is her ticket. The owner is female. The object does not determine the form.
-  status: draft
-- id: possessive-adjectives-0007
-  explanation: The boys open their books. Use possessive their before a noun. They is a subject.
-  status: draft
-  distractors:
-    '1': Use possessive their before a noun. They is a subject.
-- id: possessive-adjectives-0008
-  explanation: My parents love their garden. Use possessive their before a noun. They is a subject.
-  status: draft
-  distractors:
-    '0': Use possessive their before a noun. They is a subject.
-- id: possessive-adjectives-0009
-  explanation: The cats eat their food. Use possessive their before a noun. They is a subject.
-  status: draft
-- id: possessive-adjectives-0010
-  explanation: They wash their hands. Use possessive their before a noun. They is a subject.
-  status: draft
-  distractors:
-    '0': Use possessive their before a noun. They is a subject.
-- id: possessive-adjectives-0011
-  explanation: The children pack their bags. Use possessive their before a noun. They is a subject.
-  status: draft
-  distractors:
-    '1': Use possessive their before a noun. They is a subject.
-- id: possessive-adjectives-0012
-  explanation: My friends ride their bikes. Use possessive their before a noun. They is a subject.
-  status: draft
-- id: possessive-adjectives-0013
-  explanation: My shoes are clean. — Choose the word before the noun according to the owner. I → my, you → your,
-    he → his, she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
-- id: possessive-adjectives-0014
-  explanation: Her brother is here. — Choose the word before the noun according to the owner. I → my, you → your,
-    he → his, she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
-- id: possessive-adjectives-0015
-  explanation: Our cat is white. — Choose the word before the noun according to the owner. I → my, you → your, he
-    → his, she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
-- id: possessive-adjectives-0016
-  explanation: Their house is big. — Choose the word before the noun according to the owner. I → my, you → your,
-    he → his, she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
-- id: possessive-adjectives-0017
-  explanation: Your coat is wet. — Choose the word before the noun according to the owner. I → my, you → your, he
-    → his, she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
-- id: possessive-adjectives-0018
-  explanation: His bike is new. — Choose the word before the noun according to the owner. I → my, you → your, he
-    → his, she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
-- id: possessive-adjectives-0019
-  explanation: my friend — Choose the word before the noun according to the owner. I → my, you → your, he → his,
-    she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
-- id: possessive-adjectives-0020
-  explanation: our kitchen — Choose the word before the noun according to the owner. I → my, you → your, he → his,
-    she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
-- id: possessive-adjectives-0021
-  explanation: your address — Choose the word before the noun according to the owner. I → my, you → your, he → his,
-    she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
-- id: possessive-adjectives-0022
-  explanation: her desk — Choose the word before the noun according to the owner. I → my, you → your, he → his,
-    she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
-- id: possessive-adjectives-0023
-  explanation: its tail — Choose the word before the noun according to the owner. I → my, you → your, he → his,
-    she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
-- id: possessive-adjectives-0024
-  explanation: their homework — Choose the word before the noun according to the owner. I → my, you → your, he →
-    his, she → her, it → its, we → our, they → their. Do not add an article.
-  status: draft
+  - id: possessive-adjectives-0001
+    explanation: This bag belongs to my mother. It is her bag. The owner is female. The object does not determine
+      the form.
+    status: draft
+    distractors:
+      "0": The owner is female. The object does not determine the form.
+  - id: possessive-adjectives-0002
+    explanation: My sister owns this bike. It is her bike. The owner is female. The object does not determine the form.
+    status: draft
+    distractors:
+      "1": The owner is female. The object does not determine the form.
+  - id: possessive-adjectives-0003
+    explanation: The car belongs to my aunt. It is her car. The owner is female. The object does not determine the form.
+    status: draft
+  - id: possessive-adjectives-0004
+    explanation: The coat is hers. It is her coat. The owner is female. The object does not determine the form.
+    status: draft
+    distractors:
+      "1": The owner is female. The object does not determine the form.
+  - id: possessive-adjectives-0005
+    explanation: My grandmother owns this house. It is her house. The owner is female. The object does not
+      determine the form.
+    status: draft
+    distractors:
+      "0": The owner is female. The object does not determine the form.
+  - id: possessive-adjectives-0006
+    explanation: The ticket is hers. It is her ticket. The owner is female. The object does not determine the form.
+    status: draft
+  - id: possessive-adjectives-0007
+    explanation: The boys open their books. The group corresponds to they. Before the noun use the possessive
+      their. Compare They read and their books.
+    status: draft
+    distractors:
+      "1": The group corresponds to they. Before the noun use the possessive their. Compare They read and their
+        books.
+  - id: possessive-adjectives-0008
+    explanation: My parents love their garden. The group corresponds to they. Before the noun use the possessive
+      their. Compare They read and their books.
+    status: draft
+    distractors:
+      "0": The group corresponds to they. Before the noun use the possessive their. Compare They read and their
+        books.
+  - id: possessive-adjectives-0009
+    explanation: The cats eat their food. The group corresponds to they. Before the noun use the possessive their.
+      Compare They read and their books.
+    status: draft
+  - id: possessive-adjectives-0010
+    explanation: They wash their hands. The group corresponds to they. Before the noun use the possessive their.
+      Compare They read and their books.
+    status: draft
+    distractors:
+      "0": The group corresponds to they. Before the noun use the possessive their. Compare They read and their
+        books.
+  - id: possessive-adjectives-0011
+    explanation: The children pack their bags. The group corresponds to they. Before the noun use the possessive
+      their. Compare They read and their books.
+    status: draft
+    distractors:
+      "1": The group corresponds to they. Before the noun use the possessive their. Compare They read and their
+        books.
+  - id: possessive-adjectives-0012
+    explanation: My friends ride their bikes. The group corresponds to they. Before the noun use the possessive
+      their. Compare They read and their books.
+    status: draft
+  - id: possessive-adjectives-0013
+    explanation: My shoes are clean. "My" goes before "shoes" and never takes a plural -s.
+    status: draft
+  - id: possessive-adjectives-0014
+    explanation: Her brother is here. English possessives match the owner (she → "Her"), not the noun "brother".
+    status: draft
+  - id: possessive-adjectives-0015
+    explanation: Our cat is white. "Our" matches "we" and sits right before "cat" with no "the".
+    status: draft
+  - id: possessive-adjectives-0016
+    explanation: Their house is big. For something belonging to "they", use "Their" (not "there").
+    status: draft
+  - id: possessive-adjectives-0017
+    explanation: Your coat is wet. The possessive of "you" is "Your" (no apostrophe; "you're" means "you are").
+    status: draft
+  - id: possessive-adjectives-0018
+    explanation: His bike is new. "His" points to a male owner ("he") and goes before "bike".
+    status: draft
+  - id: possessive-adjectives-0019
+    explanation: my friend. The possessive adjective for "I" is "my".
+    status: draft
+  - id: possessive-adjectives-0020
+    explanation: our kitchen. The possessive adjective for "we" is "our".
+    status: draft
+  - id: possessive-adjectives-0021
+    explanation: your address. The possessive adjective for "you" is "your".
+    status: draft
+  - id: possessive-adjectives-0022
+    explanation: her desk. The possessive adjective for "she" is "her".
+    status: draft
+  - id: possessive-adjectives-0023
+    explanation: its tail. For "it", write "its" without an apostrophe ("it's" means "it is").
+    status: draft
+  - id: possessive-adjectives-0024
+    explanation: their homework. The possessive adjective for "they" is "their".
+    status: draft

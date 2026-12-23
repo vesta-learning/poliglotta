@@ -1,102 +1,92 @@
 item: wh-questions
 questions:
-- id: wh-questions-0001
-  explanation: Where do you live? In Rome. La risposta indica un luogo.
-  status: draft
-  distractors:
-    '0': La risposta indica un luogo.
-- id: wh-questions-0002
-  explanation: Where is your bag? On the bed. La risposta indica un luogo.
-  status: draft
-  distractors:
-    '1': La risposta indica un luogo.
-- id: wh-questions-0003
-  explanation: Where does she work? At a bank. La risposta indica un luogo.
-  status: draft
-- id: wh-questions-0004
-  explanation: Where are the keys? In my pocket. La risposta indica un luogo.
-  status: draft
-  distractors:
-    '1': La risposta indica un luogo.
-- id: wh-questions-0005
-  explanation: Where do they play? In the park. La risposta indica un luogo.
-  status: draft
-  distractors:
-    '0': La risposta indica un luogo.
-- id: wh-questions-0006
-  explanation: Where is the bus? Outside. La risposta indica un luogo.
-  status: draft
-- id: wh-questions-0007
-  explanation: When does it start? At six. La risposta dà un momento, non una causa.
-  status: draft
-  distractors:
-    '1': La risposta dà un momento, non una causa.
-- id: wh-questions-0008
-  explanation: When is the match? On Friday. La risposta dà un momento, non una causa.
-  status: draft
-  distractors:
-    '0': La risposta dà un momento, non una causa.
-- id: wh-questions-0009
-  explanation: When do you travel? In June. La risposta dà un momento, non una causa.
-  status: draft
-- id: wh-questions-0010
-  explanation: When is lunch? At noon. La risposta dà un momento, non una causa.
-  status: draft
-  distractors:
-    '0': La risposta dà un momento, non una causa.
-- id: wh-questions-0011
-  explanation: When do we leave? Tomorrow. La risposta dà un momento, non una causa.
-  status: draft
-  distractors:
-    '1': La risposta dà un momento, non una causa.
-- id: wh-questions-0012
-  explanation: When is your birthday? In May. La risposta dà un momento, non una causa.
-  status: draft
-- id: wh-questions-0013
-  explanation: Where is your phone? — Usa where per un luogo, when per un momento e why per un motivo. Metti la
-    parola interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
-- id: wh-questions-0014
-  explanation: Why are you here? — Usa where per un luogo, when per un momento e why per un motivo. Metti la parola
-    interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
-- id: wh-questions-0015
-  explanation: When does school start? — Usa where per un luogo, when per un momento e why per un motivo. Metti
-    la parola interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
-- id: wh-questions-0016
-  explanation: Where do they work? — Usa where per un luogo, when per un momento e why per un motivo. Metti la parola
-    interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
-- id: wh-questions-0017
-  explanation: Why is she sad? — Usa where per un luogo, when per un momento e why per un motivo. Metti la parola
-    interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
-- id: wh-questions-0018
-  explanation: When do you study? — Usa where per un luogo, when per un momento e why per un motivo. Metti la parola
-    interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
-- id: wh-questions-0019
-  explanation: Where do you meet? — Usa where per un luogo, when per un momento e why per un motivo. Metti la parola
-    interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
-- id: wh-questions-0020
-  explanation: Why do you dance? — Usa where per un luogo, when per un momento e why per un motivo. Metti la parola
-    interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
-- id: wh-questions-0021
-  explanation: When does school start? — Usa where per un luogo, when per un momento e why per un motivo. Metti
-    la parola interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
-- id: wh-questions-0022
-  explanation: Where is your dog? — Usa where per un luogo, when per un momento e why per un motivo. Metti la parola
-    interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
-- id: wh-questions-0023
-  explanation: Why are we eating? — Usa where per un luogo, when per un momento e why per un motivo. Metti la parola
-    interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
-- id: wh-questions-0024
-  explanation: When do you leave? — Usa where per un luogo, when per un momento e why per un motivo. Metti la parola
-    interrogativa davanti a do/does o a be. Leggi la risposta per capire quale informazione manca.
-  status: draft
+  - id: wh-questions-0001
+    explanation: Where do you live? In Rome. La risposta indica un luogo.
+    status: draft
+    distractors:
+      "0": La risposta indica un luogo.
+  - id: wh-questions-0002
+    explanation: Where is your bag? On the bed. La risposta indica un luogo.
+    status: draft
+    distractors:
+      "1": La risposta indica un luogo.
+  - id: wh-questions-0003
+    explanation: Where does she work? At a bank. La risposta indica un luogo.
+    status: draft
+  - id: wh-questions-0004
+    explanation: Where are the keys? In my pocket. La risposta indica un luogo.
+    status: draft
+    distractors:
+      "1": La risposta indica un luogo.
+  - id: wh-questions-0005
+    explanation: Where do they play? In the park. La risposta indica un luogo.
+    status: draft
+    distractors:
+      "0": La risposta indica un luogo.
+  - id: wh-questions-0006
+    explanation: Where is the bus? Outside. La risposta indica un luogo.
+    status: draft
+  - id: wh-questions-0007
+    explanation: When does it start? At six. La risposta dà un momento, non una causa.
+    status: draft
+    distractors:
+      "1": La risposta dà un momento, non una causa.
+  - id: wh-questions-0008
+    explanation: When is the match? On Friday. La risposta dà un momento, non una causa.
+    status: draft
+    distractors:
+      "0": La risposta dà un momento, non una causa.
+  - id: wh-questions-0009
+    explanation: When do you travel? In June. La risposta dà un momento, non una causa.
+    status: draft
+  - id: wh-questions-0010
+    explanation: When is lunch? At noon. La risposta dà un momento, non una causa.
+    status: draft
+    distractors:
+      "0": La risposta dà un momento, non una causa.
+  - id: wh-questions-0011
+    explanation: When do we leave? Tomorrow. La risposta dà un momento, non una causa.
+    status: draft
+    distractors:
+      "1": La risposta dà un momento, non una causa.
+  - id: wh-questions-0012
+    explanation: When is your birthday? In May. La risposta dà un momento, non una causa.
+    status: draft
+  - id: wh-questions-0013
+    explanation: Where is your phone? La parola interrogativa «Where» apre la domanda, seguita da «is» e dal
+      soggetto «your phone».
+    status: draft
+  - id: wh-questions-0014
+    explanation: Why are you here? Dopo «Why» inverti «you are» in «are you».
+    status: draft
+  - id: wh-questions-0015
+    explanation: "When does school start? Con un verbo ordinario e «school» (singolare): «When» + «does» +
+      soggetto + «start»."
+    status: draft
+  - id: wh-questions-0016
+    explanation: "Where do they work? Con «they» e un verbo comune: «Where» + «do» + «they» + «work»."
+    status: draft
+  - id: wh-questions-0017
+    explanation: Why is she sad? Dopo «Why» il verbo «is» precede il soggetto «she».
+    status: draft
+  - id: wh-questions-0018
+    explanation: When do you study? «When» + ausiliare «do» + soggetto «you» + verbo base «study».
+    status: draft
+  - id: wh-questions-0019
+    explanation: "Where do you meet? «At the station» indica un luogo: la domanda si apre con «Where»."
+    status: draft
+  - id: wh-questions-0020
+    explanation: "Why do you dance? «Because I like it» esprime un motivo: la parola interrogativa è «Why»."
+    status: draft
+  - id: wh-questions-0021
+    explanation: "When does school start? «At nine o’clock» indica un momento nel tempo: usa «When» (o «What time»)."
+    status: draft
+  - id: wh-questions-0022
+    explanation: "Where is your dog? «In the garden» risponde a una domanda di luogo: serve «Where»."
+    status: draft
+  - id: wh-questions-0023
+    explanation: "Why are we eating? «Because we are hungry» dà una causa: chiedi con «Why»."
+    status: draft
+  - id: wh-questions-0024
+    explanation: "When do you leave? «On Monday» specifica il giorno/momento: usa «When» (o «What day»)."
+    status: draft

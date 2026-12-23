@@ -1,98 +1,86 @@
 item: can
 questions:
-- id: can-0001
-  explanation: She can swim. Can takes no s with he, she or it.
-  status: draft
-  distractors:
-    '0': Can takes no s with he, she or it.
-- id: can-0002
-  explanation: He can drive. Can takes no s with he, she or it.
-  status: draft
-- id: can-0003
-  explanation: My sister can sing. Can takes no s with he, she or it.
-  status: draft
-- id: can-0004
-  explanation: The bird can fly. Can takes no s with he, she or it.
-  status: draft
-  distractors:
-    '1': Can takes no s with he, she or it.
-- id: can-0005
-  explanation: My son can read. Can takes no s with he, she or it.
-  status: draft
-- id: can-0006
-  explanation: Ana can dance. Can takes no s with he, she or it.
-  status: draft
-- id: can-0007
-  explanation: Can I play here? Use a base verb without to after can.
-  status: draft
-  distractors:
-    '1': Use a base verb without to after can.
-- id: can-0008
-  explanation: We can play outside. Use a base verb without to after can.
-  status: draft
-  distractors:
-    '0': Use a base verb without to after can.
-- id: can-0009
-  explanation: Can she play tennis? Use a base verb without to after can.
-  status: draft
-- id: can-0010
-  explanation: I can play chess. Use a base verb without to after can.
-  status: draft
-  distractors:
-    '0': Use a base verb without to after can.
-- id: can-0011
-  explanation: He can't play today. Use a base verb without to after can.
-  status: draft
-  distractors:
-    '1': Use a base verb without to after can.
-- id: can-0012
-  explanation: Can they play music? Use a base verb without to after can.
-  status: draft
-- id: can-0013
-  explanation: I can sing. — Can stays the same for every person. Follow it with the base verb without to. Use Can
-    I…? to ask permission. The negative is cannot or can't.
-  status: draft
-- id: can-0014
-  explanation: Can you swim? — Can stays the same for every person. Follow it with the base verb without to. Use
-    Can I…? to ask permission. The negative is cannot or can't.
-  status: draft
-- id: can-0015
-  explanation: She can ride a bike. — Can stays the same for every person. Follow it with the base verb without
-    to. Use Can I…? to ask permission. The negative is cannot or can't.
-  status: draft
-- id: can-0016
-  explanation: They cannot come today. — Can stays the same for every person. Follow it with the base verb without
-    to. Use Can I…? to ask permission. The negative is cannot or can't.
-  status: draft
-- id: can-0017
-  explanation: Can we sit here? — Can stays the same for every person. Follow it with the base verb without to.
-    Use Can I…? to ask permission. The negative is cannot or can't.
-  status: draft
-- id: can-0018
-  explanation: The baby can crawl. — Can stays the same for every person. Follow it with the base verb without to.
-    Use Can I…? to ask permission. The negative is cannot or can't.
-  status: draft
-- id: can-0019
-  explanation: Can I cook? — Can stays the same for every person. Follow it with the base verb without to. Use Can
-    I…? to ask permission. The negative is cannot or can't.
-  status: draft
-- id: can-0020
-  explanation: She cannot walk. (−) — Can stays the same for every person. Follow it with the base verb without
-    to. Use Can I…? to ask permission. The negative is cannot or can't.
-  status: draft
-- id: can-0021
-  explanation: Can we help? — Can stays the same for every person. Follow it with the base verb without to. Use
-    Can I…? to ask permission. The negative is cannot or can't.
-  status: draft
-- id: can-0022
-  explanation: Can Ben read? — Can stays the same for every person. Follow it with the base verb without to. Use
-    Can I…? to ask permission. The negative is cannot or can't.
-  status: draft
-- id: can-0023
-  explanation: They cannot come. (−) — Can stays the same for every person. Follow it with the base verb without
-    to. Use Can I…? to ask permission. The negative is cannot or can't.
-  status: draft
-- id: can-0024
-  explanation: He can drive. — Can stays the same for every person. Follow it with the base verb without to. Use
-    Can I…? to ask permission. The negative is cannot or can't.
-  status: draft
+  - id: can-0001
+    explanation: She can swim. Can takes no s with he, she or it.
+    status: draft
+    distractors:
+      "0": Can takes no s with he, she or it.
+  - id: can-0002
+    explanation: He can drive. Can takes no s with he, she or it.
+    status: draft
+  - id: can-0003
+    explanation: My sister can sing. Can takes no s with he, she or it.
+    status: draft
+  - id: can-0004
+    explanation: The bird can fly. Can takes no s with he, she or it.
+    status: draft
+    distractors:
+      "1": Can takes no s with he, she or it.
+  - id: can-0005
+    explanation: My son can read. Can takes no s with he, she or it.
+    status: draft
+  - id: can-0006
+    explanation: Ana can dance. Can takes no s with he, she or it.
+    status: draft
+  - id: can-0007
+    explanation: Can I play here? Use a base verb without to after can.
+    status: draft
+    distractors:
+      "1": Use a base verb without to after can.
+  - id: can-0008
+    explanation: We can play outside. Use a base verb without to after can.
+    status: draft
+    distractors:
+      "0": Use a base verb without to after can.
+  - id: can-0009
+    explanation: Can she play tennis? Use a base verb without to after can.
+    status: draft
+  - id: can-0010
+    explanation: I can play chess. Use a base verb without to after can.
+    status: draft
+    distractors:
+      "0": Use a base verb without to after can.
+  - id: can-0011
+    explanation: He can't play today. Use a base verb without to after can.
+    status: draft
+    distractors:
+      "1": Use a base verb without to after can.
+  - id: can-0012
+    explanation: Can they play music? Use a base verb without to after can.
+    status: draft
+  - id: can-0013
+    explanation: I can sing. After "can", the main verb "sing" stays in the bare infinitive without "to".
+    status: draft
+  - id: can-0014
+    explanation: 'Can you swim? Questions with "can" do not use "do": simply move "Can" before "you".'
+    status: draft
+  - id: can-0015
+    explanation: She can ride a bike. Even with "she", "can" never takes -s.
+    status: draft
+  - id: can-0016
+    explanation: They cannot come today. The negative of "can" is "cannot" (or "can't"), followed by the base verb.
+    status: draft
+  - id: can-0017
+    explanation: Can we sit here? Place "Can" before "we" to ask for permission.
+    status: draft
+  - id: can-0018
+    explanation: The baby can crawl. "Can" stays unchanged with "the baby" and is followed by the base verb "crawl".
+    status: draft
+  - id: can-0019
+    explanation: Can I cook? To make a question with "can", invert "I can" to "Can I".
+    status: draft
+  - id: can-0020
+    explanation: "She cannot walk. Never use \"doesn't\" with \"can\": use \"cannot\" (or \"can not\" / \"can't\")."
+    status: draft
+  - id: can-0021
+    explanation: Can we help? Move "can" before "we" to form the question.
+    status: draft
+  - id: can-0022
+    explanation: Can Ben read? Put "Can" before "Ben" and keep "read" in its base form.
+    status: draft
+  - id: can-0023
+    explanation: They cannot come. Make the negative with "cannot" (or "can not" / "can't") and no "do" auxiliary.
+    status: draft
+  - id: can-0024
+    explanation: He can drive. Unlike ordinary verbs, "can" has the same form for "I" and "he" (never *cans).
+    status: draft

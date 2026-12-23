@@ -1,0 +1,220 @@
+stance-qualification
+no proof|Manca una prova del danno. Potrebbe comunque esserci.|Lack of proof leaves open the possibility of harm.
+could not rule out|Escludere un beneficio è impossibile. Dimostrarlo è un altro passo.|A benefit is still possible. It has not been demonstrated.
+fails to establish|La verifica non conferma la sicurezza e non dimostra il contrario.|The test leaves safety unresolved in either direction.
+no clear effect|Un effetto piccolo potrebbe essere sfuggito alla misurazione.|A small effect might have escaped detection.
+proved … false|Qui c’è una confutazione esplicita, più forte di una semplice mancanza di prove.|A disproof is stronger than a lack of support.
+evidence against|Gli elementi raccolti vanno in direzione contraria alla tesi.|There is evidence pointing away from the claim.
+do not|Do porta già l’accordo. Dopo not resta la forma base.|Do carries agreement, leaving the following verb in its base form.
+possibility of|Of introduce ciò che potrebbe verificarsi.|Of introduces the possible outcome.
+fall short of|Of introduce il traguardo non raggiunto, qui la prova.|Of introduces the unmet standard, here proof.
+stopped short of|Of è una preposizione e regge la forma in -ing.|The preposition of takes the -ing form.
+scope
+not all|Basta un assente. Gli altri potrebbero aver partecipato.|One absence suffices. Others may have attended.
+none|Il numero di persone d’accordo è zero.|The number who agreed is zero.
+not … every|Una pagina senza firma basta a rendere vera la frase.|One unsigned page makes the statement true.
+not every|È esclusa l’apertura di tutti. Alcuni potrebbero essere aperti.|Universal opening is ruled out. Some may be open.
+twice|È escluso il doppio voto. Un solo voto è compatibile con la frase.|Voting once remains possible. Only a second vote is excluded.
+rejects both|Il rifiuto si applica a ciascuna delle due proposte.|Rejection applies to each of the two proposals.
+not one|Il soggetto è one. Present è un aggettivo e richiede be.|One is the head. Present is an adjective and needs be.
+neither|True richiede una copula. Have da solo non collega il soggetto all’aggettivo.|True needs a linking verb. Have cannot link it to the subject here.
+yesterday|L’inversione richiede un ausiliare al passato.|Inversion requires a past auxiliary here.
+evidence|Il nome non numerabile regge il singolare anche dopo hardly any.|This uncountable noun takes singular agreement even after hardly any.
+focus-scope
+signers|Only precede il nome del firmatario. Davanti a the form limiterebbe i documenti firmati.|Only goes before the signer. Before the form it would restrict the documents instead.
+destination|Only precede to e la destinazione. Only we escluderebbe gli altri viaggiatori.|Place only before the destination phrase. Only we would exclude other travellers.
+day|Il gruppo limitato comincia con on. La persona che lavora resta fuori dal contrasto.|The restricted phrase begins with on. The worker is outside the contrast.
+objects|Only restringe il documento copiato. Only we restringerebbe chi fa la copia.|Restrict what was copied. Only we would restrict who did the copying.
+visitors|Il gruppo che visita deve seguire only. Only us limiterebbe i destinatari.|The visiting group follows only. Only us would restrict the people visited.
+venues|At introduce il luogo da limitare. Only we cambierebbe il gruppo di persone.|At introduces the location in focus. Only we would change the group in focus.
+only after|Yesterday colloca l’obiezione nel passato. Usa did davanti al soggetto.|Yesterday places the objection in the past. Invert did and the subject.
+not until|Appeared fissa il passato. Anche la reggente invertita usa did.|Appeared sets the past time frame. The inverted main clause also needs did.
+only when|La subordinata ha già un soggetto e richiede un verbo finito al passato.|The time clause has a subject and needs a finite past verb.
+signed|Il relativo compie l’azione di firmare, quindi ha funzione di soggetto.|The relative pronoun performs the signing, so it is a subject.
+counterfactual-chain
+now|L’accettazione era possibile l’anno scorso. La presenza immaginata riguarda oggi.|Acceptance belonged to last year. The imagined presence belongs to today.
+still|Il finanziamento continuerebbe fino a oggi. Only then lo confinerebbe al passato.|Funding would continue to the present. Only then confines it to the past.
+today|Dopo would usa be per lo stato ipotetico attuale.|Use be after would for the imagined present state.
+living|La conseguenza è in corso adesso. Dopo would la progressiva comincia con be.|The result is ongoing now. After would the progressive starts with be.
+would know|Il sapere è una conseguenza presente. Would regge la forma base.|Knowing is the present consequence. Would takes the base form.
+yesterday|L’arrivo immaginato è passato. Might richiede have e participio.|The imagined arrival is past. Follow might with have and a participle.
+had|L’inversione equivale a if + soggetto + had acted.|Undo the inversion to get if + subject + had acted.
+might have|Il participio di choose è chosen. Chose è il passato semplice.|Chosen is the past participle of choose. Chose is simple past.
+would stand|La permanenza dell’edificio riguarda oggi. Usa la forma base dopo would.|The building would still be there today. Would takes a base verb.
+have known|Il modale perfetto richiede il participio known. Knew è passato semplice.|A perfect modal needs the participle known. Knew is simple past.
+modal-distance
+hesitate|L’esitazione segnala dissenso senza un rifiuto brusco. Without reservation esprime pieno accordo.|Hesitation signals dissent tactfully. Without reservation expresses complete agreement.
+might|Una domanda sulla necessità di verificare le cifre solleva un dubbio senza accusare.|Asking whether the figures need checking raises doubt without making an accusation.
+could we|La domanda invita a riesaminare la decisione. Settled chiuderebbe il confronto.|The question invites reconsideration. Settled would close the discussion.
+with safeguards|L’appoggio dipende da misure di tutela. Outright eliminerebbe ogni apertura.|Support depends on safeguards. Outright rejection leaves no opening.
+but|Si riconosce il ragionamento pur mantenendo il dissenso.|Acknowledging the reasoning still leaves room for disagreement.
+generalising|La cautela riguarda l’estensione dei risultati oltre il campione osservato.|The caution concerns extending the results beyond the observed sample.
+reluctant|L’aggettivo introduce l’azione con to + infinito.|The adjective introduces the action with a to-infinitive.
+might question|Il modale non ammette la desinenza -s sul verbo successivo.|A modal rules out the third-person -s on the next verb.
+prefer it if|Il passato esprime distanza e rende la richiesta meno diretta.|Past tense marks distance and softens the request.
+might it|L’inversione non cambia la reggenza di might. Serve be.|Inversion does not change the pattern. Might still takes be.
+agent-recovery
+was withdrawn|Il passivo descrive il ritiro senza dire chi lo abbia disposto.|The passive reports withdrawal without identifying who ordered it.
+delayed by|By indica chi ha causato il ritardo. Non sappiamo chi abbia chiesto l’approvazione.|By identifies who caused the delay. The applicant is unknown.
+were consulted|Il soggetto riceve la richiesta di parere.|The subject is the group whose views were sought.
+was closed|Non c’è un complemento d’agente che attribuisca al sindaco la decisione.|No agent phrase attributes the decision to the mayor.
+led by|Led assegna la direzione dell’indagine, più della semplice partecipazione.|Led assigns responsibility for running the audit, beyond attendance.
+sent to|To introduce la destinazione del documento. Per il mittente servirebbe by.|To introduces the recipient. By would introduce the sender.
+approved by|By introduce chi compie l’azione nel passivo.|By introduces the person performing the passive action.
+lies with|Per assegnare la responsabilità usa responsibility lies with.|Responsibility lies with identifies the responsible party.
+yesterday|La relativa ha bisogno di un verbo finito e l’avverbio indica il passato.|The relative clause needs a finite verb and the adverb sets past time.
+attributed to|To introduce il soggetto a cui si attribuisce la decisione.|To introduces the party credited with the decision.
+attachment
+used a lens|Il soggetto di used usa la lente per osservare l’uccello.|The subject of used operates the lens to see the bird.
+a man carrying|Carrying modifica man. La fotocamera è dell’uomo osservato.|Carrying modifies man. The man being observed has the camera.
+from|La frase iniziale indica il punto di osservazione di chi parla.|The opening phrase gives the speaker’s vantage point.
+on the desk|Il complemento è interno al gruppo nominale che identifica il documento.|The phrase belongs to the noun phrase identifying the document.
+using a drone|Il soggetto di filmed è anche il soggetto implicito di using.|The subject of filmed also supplies the understood subject of using.
+directly|Il disegno è nella cartella. La borsa contiene direttamente la cartella.|The picture goes into the folder. The bag directly contains the folder.
+using a camera|La forma in -ing introduce la circostanza. La principale richiede un verbo finito.|The -ing phrase gives background. The main clause needs a finite verb.
+containing|Il plurale photographs è interno al modificatore. Il documento è uno solo.|Photographs belongs inside the modifier. There is only one document.
+carrying|Il soggetto è il gruppo di persone al plurale. Carrying cameras è un inciso descrittivo.|The people form the plural subject. Carrying cameras describes them.
+seen from above|Il luogo osservato è singolare e richiede -s al presente.|The place being viewed is singular and takes present-tense -s.
+reference-repair
+Jo smiled|Ripetere Jo conserva l’identità della persona che sorride.|Repeating Jo preserves the identity of the person smiling.
+they|Entrambi i gruppi sono plurali e potrebbero essersi persi.|Both groups are plural and either could have been lost.
+Kim landed|Kim è il soggetto esplicito di landed. Chi scrive il messaggio è un’altra persona.|Kim is the explicit subject of landed. The sender is someone else.
+the latter|Latter seleziona il secondo elemento menzionato, la versione precedente.|Latter selects the second item mentioned, the previous version.
+the former|Former rimanda al primo dei due luoghi, quello citato prima della stazione.|Former refers to the first place, the one named before the station.
+won|Il nome ripetuto prima di won identifica il vincitore. Lee riceve la telefonata.|The repeated name before won identifies the winner. Lee receives the call.
+nor|Il soggetto più vicino al verbo è plurale. Qui l’accordo segue il termine vicino.|The nearer subject is plural. Agreement here follows that nearer term.
+the former|Si riprende solo il documento, quindi il verbo prende -s.|Only the document is picked up, so the verb takes -s.
+the names|Il nucleo plurale names determina l’accordo, anche con un documento singolare vicino.|The plural head names controls agreement despite the nearby singular document.
+those|Il pronome plurale those regge have. Who applied delimita il gruppo.|Plural those takes have. Who applied narrows the group.
+parallelism
+both to recruit|Il secondo infinito ripete la struttura del primo. Training of introdurrebbe un nome.|The second infinitive mirrors the first. Training of would introduce a noun.
+either revise|Il modale must regge entrambi i verbi. Dopo or riparti dalla forma base.|Must governs both verbs. Start the second alternative with a bare infinitive.
+both repairs|Repairs è un nome. Funding coordina due cose necessarie.|Repairs is a noun. Funding makes the second requirement a noun too.
+accuracy, clarity|La lista elenca qualità con nomi astratti. Brevity mantiene lo schema.|The list uses abstract nouns for qualities. Brevity maintains that pattern.
+to listen|La seconda finalità riprende la forma to + verbo.|The second purpose repeats the to-infinitive pattern.
+to reduce|To regge reduce e increase. Un gruppo nominale interromperebbe la sequenza.|To governs both reduce and increase. A noun phrase would break the sequence.
+committed to|To è una preposizione. Improving si coordina con reducing.|To is a preposition. Improving runs parallel to reducing.
+to review and to|Il secondo to introduce un altro infinito, quindi segue la forma base.|The second to introduces another infinitive and takes a base verb.
+openness|Dopo and serve un altro nome astratto. Accountable è un aggettivo.|Another abstract noun follows and. Accountable is an adjective.
+rather than to|Come in to observe, dopo to serve un verbo alla forma base.|As in to observe, to must be followed by a base verb.
+conditional-scope
+only if registered|Senza iscrizione l’ingresso è escluso. Potrebbero esserci altri requisiti.|Without registration entry is impossible. Other requirements may still apply.
+if … approve|L’approvazione fa partire il lavoro. Non si escludono altre condizioni sufficienti.|Approval triggers the work. Other sufficient triggers are not excluded.
+only if funds arrive|Servono i fondi per aprire. Riceverli non assicura l’apertura.|Funds are required to open. Receiving them does not ensure opening.
+only if signed|La firma è necessaria. Se manca, la condizione di validità fallisce.|A signature is required. Without it the validity condition fails.
+both|Servono due assensi. Un solo parere favorevole non soddisfa il requisito.|Two approvals are required. One falls short of that condition.
+unless|In assenza di obiezioni vale la principale we proceed.|With no objection, the main clause we proceed applies.
+only if|La condizione iniziale provoca inversione. Can precede il soggetto plurale the talks.|The fronted condition triggers inversion. Can precedes the plural subject the talks.
+provided that|La congiunzione composta introduce la condizione per partecipare.|This compound conjunction introduces the condition for attending.
+under no circumstances|L’espressione negativa richiede inversione. May regge be used.|The fronted negative triggers inversion. May takes be used.
+it|Il pronome singolare richiede -s al presente anche dopo la condizione.|The singular pronoun takes present-tense -s even after a condition.
+register-shift
+should … require|La forma colloquiale con if conserva la condizione. Must aggiungerebbe un obbligo.|The informal if-clause keeps the condition. Must would add an obligation.
+not obliged|L’assenza di obbligo lascia la partecipazione facoltativa. Il divieto cambierebbe il senso.|Absence of obligation makes attendance optional. A ban would change the meaning.
+by|Submit rende formale send. By conserva la scadenza, after la sposterebbe.|Submit formalises send. By keeps the deadline, while after moves it.
+prohibited|Il divieto diventa can’t. Don’t need to lascerebbe libertà di scelta.|A ban becomes can’t. Don’t need to would leave a choice.
+can ask|May request alza il registro conservando il permesso. Must imporrebbe l’azione.|May request raises the register while retaining permission. Must would impose a duty.
+optional|Il viaggio è una scelta. Cannot escluderebbe la possibilità di partire.|Travel is a choice. Cannot would rule out going.
+should|Nella condizione invertita should regge la forma base, anche con una sola persona.|In the inverted condition should takes the base form even with one person.
+obligation|Il contenuto dell’obbligo si esprime con to + infinito.|A to-infinitive specifies the obligation.
+are requested|La richiesta passiva mantiene to prima del verbo wait.|The passive request retains to before wait.
+refrain|La costruzione è refrain from + verbo in -ing.|The pattern is refrain from followed by an -ing form.
+narrative-viewpoint
+what now|La domanda rende il pensiero del personaggio senza introdurlo con said o thought.|The question voices the character’s thought without said or thought.
+said|Il verbo dichiarativo introduce esplicitamente le parole riferite.|The reporting verb explicitly introduces indirect speech.
+tomorrow|Il giorno successivo è calcolato dal presente narrativo del personaggio.|The next day is counted from the character’s narrative present.
+I need time|Virgolette e prima persona riportano le parole direttamente.|Quotation marks and first person present the speaker’s words directly.
+at last|L’esclamazione comunica sollievo senza la cornice they thought.|The exclamation conveys relief without the frame they thought.
+what rotten luck|Il giudizio emotivo segnala la reazione del personaggio. L’orario è un dato esterno.|The emotional judgement conveys a reaction. The schedule gives external information.
+previous day|L’azione precede wondered. Il past perfect è had gone.|The action precedes wondered. The past perfect is had gone.
+would|Il futuro visto dal passato usa would + forma base.|Future viewed from the past takes would plus a base verb.
+had been warned|Il passivo al past perfect richiede been tra had e warned.|The past perfect passive needs been between had and warned.
+could … have|Dopo have la forma è il participio missed.|The perfect auxiliary have takes the participle missed.
+evidential-distance
+claims|According to attribuisce la tesi alla fonte. Non c’è conferma indipendente.|According to attributes the claim to its source. There is no independent confirmation.
+allege|L’accusa è riferita e resta da dimostrare.|The allegation is reported and remains unproved.
+suggests|L’aumento è una possibilità. Certain cancellerebbe la riserva.|A rise is possible. Certain would erase the qualification.
+reportedly|La notizia è di seconda mano. I witnessed implicherebbe osservazione diretta.|The information is second-hand. I witnessed would imply first-hand observation.
+denies|La smentita descrive la posizione di chi parla e non decide la verità dei fatti.|A denial records the speaker’s position and does not settle what happened.
+suspect|Il collegamento è ipotizzato. Mancano sia la conferma sia la prova di causalità.|The link is tentative. Neither confirmation nor causality is established.
+to have|L’occultamento precede l’accusa. Serve il participio dopo have.|Concealment predates the allegation. Have requires a participle.
+is said to|To introduce l’infinito contain, senza desinenza di terza persona.|To introduces the infinitive contain, without a third-person ending.
+according|La locuzione according to introduce la fonte.|According to introduces the source.
+has been claimed|Il passivo al present perfect richiede il participio been.|A present perfect passive requires the participle been.
+ironic-understatement
+minor setback|Minor contrasta con la perdita totale. Il divario produce l’ironia.|Minor clashes with total loss. The mismatch creates the irony.
+a little late|Dodici ore superano di molto il ritardo suggerito da a little.|Twelve hours far exceeds the delay implied by a little.
+small repair|Il crollo richiederebbe ben più di una piccola riparazione.|A collapse would require far more than a small repair.
+one or two|La cifra volutamente bassa contrasta con le centinaia di errori.|The deliberately low count contrasts with hundreds of errors.
+less than ideal|La formula attenuata esprime un giudizio negativo sul disastro.|The mild phrase conveys a negative judgement about the disaster.
+narrow|Cinquanta punti sono un ampio margine. Narrow finge che sia minimo.|Fifty points is a wide margin. Narrow treats it as tiny.
+calling|L’intera frase in -ing funge da soggetto singolare di does.|The whole -ing clause is the singular subject of does.
+to describe|L’infinito con i suoi complementi vale come un unico soggetto.|The infinitive and its complements form one subject.
+less|La comparazione è less than. As richiederebbe un’altra costruzione.|Less pairs with than. As belongs to a different construction.
+could scarcely have|Il modale perfetto richiede chosen. Chose è il passato semplice.|The perfect modal requires chosen. Chose is simple past.
+polite-implication
+check|L’errore indicato motiva una seconda verifica. La domanda non presume che sia tutto corretto.|The visible error motivates a second check. The question does not assume correctness.
+would you mind|La forma è cortese e l’azione richiesta è chiudere la porta.|The question softens a request to close the door.
+lower|Il verbo indica una riduzione del volume. Perhaps attenua la proposta.|The verb indicates a reduction in volume. Perhaps softens the suggestion.
+trying to sleep|Il bisogno di dormire è un indizio contestuale per chiedere silenzio.|The need to sleep is a contextual cue for requesting quiet.
+shorter|L’editor chiede implicitamente di ridurre il testo.|The editor indirectly requests a shorter version.
+extension|Una proroga sposta la scadenza in avanti.|An extension moves the deadline later.
+mind|La richiesta con mind regge una forma in -ing.|Mind takes an -ing form in this request.
+might|Il modale regge consider senza -s anche nella domanda.|The modal takes consider without -s in questions too.
+wondering|Whether introduce una domanda indiretta con risposta sì o no.|Whether introduces an embedded yes-or-no question.
+possible|La costruzione impersonale è it would be possible to + infinito.|The impersonal construction is it would be possible followed by a to-infinitive.
+information-flow
+a fault|That fault riprende lo stesso difetto e lo rende tema della seconda frase.|That fault picks up the same fault and makes it the next topic.
+a gap|Il riferimento è singolare. This e was devono concordare con gap.|The reference is singular. Both this and was agree with gap.
+funding|Ripetere funding all’inizio lega il nuovo commento al bisogno appena espresso.|Repeating funding first ties the new comment to the need just mentioned.
+two issues|Il dimostrativo plurale these mantiene entrambi i problemi come tema.|The plural demonstrative these keeps both issues in focus.
+a storm|The storm trasforma l’evento già introdotto nel soggetto della frase successiva.|The storm makes the previously introduced event the next subject.
+a change|This proposal riassume l’unica modifica proposta.|This proposal summarises the single proposed change.
+both|Both riprende due difetti e regge un verbo al plurale.|Both refers to two flaws and takes a plural verb.
+that solution|Il soggetto è la singola soluzione e non il gruppo che l’ha offerta.|The subject is one solution rather than the group that offered it.
+this omission|Il riferimento singolare richiede -s al presente.|The singular reference takes present-tense -s.
+these losses|Le due perdite richiedono il plurale di be.|The two losses take plural be.
+compression-loss
+having read|La lettura precede la partenza. Non conosciamo né il motivo né il giudizio sul testo.|Reading precedes departure. Neither the reason nor an opinion of the text is stated.
+having visited|Il participio perfetto colloca la visita prima delle dimissioni senza spiegarne la causa.|The perfect participle dates the visit before the resignation without specifying a cause.
+after meeting|After conserva la sequenza. Because of aggiungerebbe una causa.|After preserves sequence. Because of would add a cause.
+having checked|La verifica è già conclusa quando inizia il ritorno.|The check is complete when the return begins.
+while|La stesura e l’ascolto occupano almeno parte dello stesso intervallo.|Drafting and listening overlap for at least part of the time.
+because|Il testo dà una causa. After da solo direbbe soltanto quando.|The source supplies a cause. After alone would tell us only when.
+having|Il participio perfetto si forma con having + participio passato.|A perfect participle combines having and a past participle.
+after|Senza soggetto esplicito, dopo questa preposizione usa la forma in -ing.|With no explicit subject, use an -ing form after this preposition.
+had|Il past perfect colloca la chiusura prima della partenza del personale.|The past perfect places the closure before the staff left.
+while|Nella temporale ridotta usa visiting. Il soggetto implicito è quello di kept.|Use visiting in the reduced time clause. Its understood subject is the subject of kept.
+cohesion-rewrite
+coffee|Recupera like e aggiungi -s per la terza persona. Il secondo oggetto è coffee.|Restore like with third-person -s. The second object is coffee.
+chose|Il secondo gruppo condivide il verbo chose e cambia solo il colore.|The second group shares the verb chose. Only the colour changes.
+to Rome|Il verbo sottinteso è went. La destinazione cambia e il movimento rimane.|The omitted verb is went. The destination changes while the movement remains.
+there|Il soggetto plurale richiede work senza la -s del primo verbo.|The plural subject requires work without the first verb’s -s.
+at ten|Recupera opens dalla prima proposizione. Cambia l’orario di apertura.|Recover opens from the first clause. The opening time changes.
+salad|Il secondo ordine è diverso. Si recupera ordered, non il suo oggetto.|The second order differs. Restore ordered without copying its object.
+has finished|Sottintendi finished e accorda have con il nuovo soggetto plurale.|Omit finished and make have agree with the new plural subject.
+yesterday|Did sostituisce objected e ne conserva il passato.|Did stands for objected and retains its past tense.
+would sign|Could mantiene la distanza dell’ipotesi espressa con would.|Could preserves the hypothetical distance signalled by would.
+were ready|Riprendi be al passato singolare. Ready si può omettere.|Repeat past singular be. Ready may be omitted.
+precision-edit
+links|Il collegamento osservato non dice quale variabile determini l’altra.|The observed link does not establish which variable determines the other.
+correlated|Una terza variabile potrebbe spiegare l’associazione osservata.|A third variable could account for the observed association.
+survey|Il sondaggio registra una relazione. Non dimostra che viaggiare aumenti il reddito.|The survey records a relationship. It does not show that travelling raises income.
+after|La successione temporale stabilisce l’ordine, senza isolare una causa.|Temporal sequence establishes order without isolating a cause.
+this week|Conserva il periodo e il gruppo che ha riferito il calo. Permanently li oltrepassa.|Keep the time window and reporting group. Permanently exceeds that evidence.
+correlation|La correlazione da sola lascia aperta anche la direzione opposta.|Correlation alone leaves the reverse direction open.
+an association|Il nucleo singolare association regge does, anche con due complementi successivi.|The singular head association takes does despite the intervening phrases.
+distinguishes|Per separare due concetti usa distinguish A from B.|To separate two concepts, use distinguish A from B.
+nothing|Il soggetto è nothing, singolare. Findings è dentro il complemento.|Nothing is the singular subject. Findings is inside a prepositional phrase.
+evidence|Of introduce il fenomeno per cui si cercano prove.|Of introduces the phenomenon for which evidence is sought.
+integrated-rewrite
+may|Could conserva l’incertezza e il riferimento alla stessa città. Everywhere estende il risultato.|Could preserves uncertainty and the same location. Everywhere broadens the result.
+possible|May conserva la possibilità. Va mantenuto anche il giorno preciso.|May preserves possibility. The specific day must stay in the claim too.
+temporary|Short-lived conserva la durata limitata. Proves e lasting rafforzerebbero entrambe le affermazioni.|Short-lived retains limited duration. Proves and lasting would strengthen both claims.
+one|Conserva l’attribuzione e il singolo luogo. All sites estenderebbe il risultato.|Retain attribution and the single location. All sites would broaden the result.
+may not generalise|L’applicabilità altrove resta incerta. Everywhere elimina questo limite.|Applicability elsewhere remains uncertain. Everywhere removes the limitation.
+modest|Small riprende l’entità del risparmio e possible conserva la cautela.|Small preserves the size of the saving and possible keeps the caution.
+authors|Il verbo concorda con gli autori, al plurale, e non con il documento.|The verb agrees with the plural authors rather than the document.
+uncertainty|Might mantiene la possibilità. Definitely la trasformerebbe in certezza.|Might retains possibility. Definitely would turn it into certainty.
+caution|La costruzione è caution against + forma in -ing per sconsigliare un’azione.|Use caution against with an -ing form to advise against an action.
+apply|Apply to introduce il gruppo interessato. Only limita il risultato agli adulti.|Apply to introduces the affected group. Only limits the finding to adults.

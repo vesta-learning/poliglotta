@@ -1,114 +1,109 @@
 item: be-positive
 questions:
-- id: be-positive-0001
-  explanation: I am from Spain. Con I la forma è am, anche davanti a un nome.
-  status: draft
-  distractors:
-    '0': Con I la forma è am, anche davanti a un nome.
-- id: be-positive-0002
-  explanation: I am your new teacher. Con I la forma è am, anche davanti a un nome.
-  status: draft
-- id: be-positive-0003
-  explanation: I am hungry. Con I la forma è am, anche davanti a un nome.
-  status: draft
-- id: be-positive-0004
-  explanation: I am at the station. Con I la forma è am, anche davanti a un nome.
-  status: draft
-  distractors:
-    '1': Con I la forma è am, anche davanti a un nome.
-- id: be-positive-0005
-  explanation: The water is cold. Il soggetto è singolare e si può sostituire con he, she o it.
-  status: draft
-  distractors:
-    '1': Il soggetto è singolare e si può sostituire con he, she o it.
-- id: be-positive-0006
-  explanation: My brother is here. Il soggetto è singolare e si può sostituire con he, she o it.
-  status: draft
-- id: be-positive-0007
-  explanation: She is a nurse. Il soggetto è singolare e si può sostituire con he, she o it.
-  status: draft
-- id: be-positive-0008
-  explanation: The shop is open. Il soggetto è singolare e si può sostituire con he, she o it.
-  status: draft
-  distractors:
-    '0': Il soggetto è singolare e si può sostituire con he, she o it.
-- id: be-positive-0009
-  explanation: We are fine. Il soggetto indica più persone o cose.
-  status: draft
-  distractors:
-    '0': Il soggetto indica più persone o cose.
-- id: be-positive-0010
-  explanation: The boys are tired. Il soggetto indica più persone o cose.
-  status: draft
-- id: be-positive-0011
-  explanation: My glasses are on the table. Il soggetto indica più persone o cose.
-  status: draft
-- id: be-positive-0012
-  explanation: Jo and Kim are at school. Il soggetto indica più persone o cose.
-  status: draft
-  distractors:
-    '1': Il soggetto indica più persone o cose.
-- id: be-positive-0013
-  explanation: You are early. You richiede are anche se ci rivolgiamo a una sola persona.
-  status: draft
-  distractors:
-    '1': You richiede are anche se ci rivolgiamo a una sola persona.
-- id: be-positive-0014
-  explanation: You are my best friend. You richiede are anche se ci rivolgiamo a una sola persona.
-  status: draft
-- id: be-positive-0015
-  explanation: You are very kind. You richiede are anche se ci rivolgiamo a una sola persona.
-  status: draft
-- id: be-positive-0016
-  explanation: You are next in line. You richiede are anche se ci rivolgiamo a una sola persona.
-  status: draft
-  distractors:
-    '0': You richiede are anche se ci rivolgiamo a una sola persona.
-- id: be-positive-0017
-  explanation: I am from Leeds. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it
-    a is e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
-- id: be-positive-0018
-  explanation: She is my neighbour. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it
-    a is e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
-- id: be-positive-0019
-  explanation: They are on holiday. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it
-    a is e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
-- id: be-positive-0020
-  explanation: The baby is asleep. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it
-    a is e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
-- id: be-positive-0021
-  explanation: We are at the beach. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it
-    a is e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
-- id: be-positive-0022
-  explanation: You are very helpful. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it
-    a is e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
-- id: be-positive-0023
-  explanation: I am a cook. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it a is
-    e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
-- id: be-positive-0024
-  explanation: Leo is from Milan. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it
-    a is e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
-- id: be-positive-0025
-  explanation: Two boys are outside. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it
-    a is e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
-- id: be-positive-0026
-  explanation: You are a good friend. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it
-    a is e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
-- id: be-positive-0027
-  explanation: We are twins. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it a is
-    e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
-- id: be-positive-0028
-  explanation: The soup is hot. — Per dire chi sei, come stai o dove ti trovi usa be. Abbina I ad am, he/she/it
-    a is e you/we/they ad are. Con un nome chiediti quale pronome lo sostituirebbe.
-  status: draft
+  - id: be-positive-0001
+    explanation: I am from Spain. Con I usa am. La forma resta identica se aggiungi un luogo, una professione o un
+      aggettivo.
+    status: draft
+    distractors:
+      "0": Con I usa am. La forma resta identica se aggiungi un luogo, una professione o un aggettivo.
+  - id: be-positive-0002
+    explanation: I am your new teacher. Con I usa am. La forma resta identica se aggiungi un luogo, una
+      professione o un aggettivo.
+    status: draft
+  - id: be-positive-0003
+    explanation: I am hungry. Con I usa am. La forma resta identica se aggiungi un luogo, una professione o un aggettivo.
+    status: draft
+  - id: be-positive-0004
+    explanation: I am at the station. Con I usa am. La forma resta identica se aggiungi un luogo, una professione
+      o un aggettivo.
+    status: draft
+    distractors:
+      "1": Con I usa am. La forma resta identica se aggiungi un luogo, una professione o un aggettivo.
+  - id: be-positive-0005
+    explanation: The water is cold. Il soggetto è una terza persona singolare. Puoi provare con he, she o it e poi
+      aggiungere is.
+    status: draft
+    distractors:
+      "1": Il soggetto è una terza persona singolare. Puoi provare con he, she o it e poi aggiungere is.
+  - id: be-positive-0006
+    explanation: My brother is here. Il soggetto è una terza persona singolare. Puoi provare con he, she o it e
+      poi aggiungere is.
+    status: draft
+  - id: be-positive-0007
+    explanation: She is a nurse. Il soggetto è una terza persona singolare. Puoi provare con he, she o it e poi
+      aggiungere is.
+    status: draft
+  - id: be-positive-0008
+    explanation: The shop is open. Il soggetto è una terza persona singolare. Puoi provare con he, she o it e poi
+      aggiungere is.
+    status: draft
+    distractors:
+      "0": Il soggetto è una terza persona singolare. Puoi provare con he, she o it e poi aggiungere is.
+  - id: be-positive-0009
+    explanation: We are fine. Il soggetto è plurale. Come in we are e they are, serve are.
+    status: draft
+    distractors:
+      "0": Il soggetto è plurale. Come in we are e they are, serve are.
+  - id: be-positive-0010
+    explanation: The boys are tired. Il soggetto è plurale. Come in we are e they are, serve are.
+    status: draft
+  - id: be-positive-0011
+    explanation: My glasses are on the table. Il soggetto è plurale. Come in we are e they are, serve are.
+    status: draft
+  - id: be-positive-0012
+    explanation: Jo and Kim are at school. Il soggetto è plurale. Come in we are e they are, serve are.
+    status: draft
+    distractors:
+      "1": Il soggetto è plurale. Come in we are e they are, serve are.
+  - id: be-positive-0013
+    explanation: You are early. You richiede are anche se ci rivolgiamo a una sola persona.
+    status: draft
+    distractors:
+      "1": You richiede are anche se ci rivolgiamo a una sola persona.
+  - id: be-positive-0014
+    explanation: You are my best friend. You richiede are anche se ci rivolgiamo a una sola persona.
+    status: draft
+  - id: be-positive-0015
+    explanation: You are very kind. You richiede are anche se ci rivolgiamo a una sola persona.
+    status: draft
+  - id: be-positive-0016
+    explanation: You are next in line. You richiede are anche se ci rivolgiamo a una sola persona.
+    status: draft
+    distractors:
+      "0": You richiede are anche se ci rivolgiamo a una sola persona.
+  - id: be-positive-0017
+    explanation: I am from Leeds. Il pronome «I» si abbina sempre alla forma «am».
+    status: draft
+  - id: be-positive-0018
+    explanation: She is my neighbour. Con la terza persona singolare «she» si usa «is».
+    status: draft
+  - id: be-positive-0019
+    explanation: They are on holiday. Il soggetto plurale «they» richiede «are».
+    status: draft
+  - id: be-positive-0020
+    explanation: The baby is asleep. «The baby» indica una sola persona (terza singolare), quindi usa «is».
+    status: draft
+  - id: be-positive-0021
+    explanation: We are at the beach. Con il soggetto plurale «we» si usa «are».
+    status: draft
+  - id: be-positive-0022
+    explanation: You are very helpful. «You» usa sempre «are», sia per una sia per più persone.
+    status: draft
+  - id: be-positive-0023
+    explanation: I am a cook. Con «I» la forma del presente di «be» è «am».
+    status: draft
+  - id: be-positive-0024
+    explanation: Leo is from Milan. «Leo» corrisponde a «he» (terza singolare), quindi serve «is».
+    status: draft
+  - id: be-positive-0025
+    explanation: Two boys are outside. «Two boys» è plurale (equivale a «they»), quindi richiede «are».
+    status: draft
+  - id: be-positive-0026
+    explanation: You are a good friend. Anche riferito a un solo amico, «you» vuole sempre «are».
+    status: draft
+  - id: be-positive-0027
+    explanation: We are twins. «We» è plurale, quindi la forma corretta è «are».
+    status: draft
+  - id: be-positive-0028
+    explanation: The soup is hot. «The soup» è singolare e non numerabile (equivale a «it»), quindi si usa «is».
+    status: draft

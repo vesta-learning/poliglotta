@@ -1,101 +1,83 @@
 item: have-got
 questions:
-- id: have-got-0001
-  explanation: She has got a car. Il possessore è una terza persona singolare.
-  status: draft
-  distractors:
-    '0': Il possessore è una terza persona singolare.
-- id: have-got-0002
-  explanation: He has got blue eyes. Il possessore è una terza persona singolare.
-  status: draft
-- id: have-got-0003
-  explanation: My dad has got a bike. Il possessore è una terza persona singolare.
-  status: draft
-- id: have-got-0004
-  explanation: The house has got a garden. Il possessore è una terza persona singolare.
-  status: draft
-  distractors:
-    '1': Il possessore è una terza persona singolare.
-- id: have-got-0005
-  explanation: Lily has got a dog. Il possessore è una terza persona singolare.
-  status: draft
-- id: have-got-0006
-  explanation: My brother has got a cold. Il possessore è una terza persona singolare.
-  status: draft
-- id: have-got-0007
-  explanation: Have you got a pen? Con you, we o un soggetto plurale anteponi have.
-  status: draft
-  distractors:
-    '1': Con you, we o un soggetto plurale anteponi have.
-- id: have-got-0008
-  explanation: Have they got a cat? Con you, we o un soggetto plurale anteponi have.
-  status: draft
-- id: have-got-0009
-  explanation: Have we got time? Con you, we o un soggetto plurale anteponi have.
-  status: draft
-- id: have-got-0010
-  explanation: Have the boys got tickets? Con you, we o un soggetto plurale anteponi have.
-  status: draft
-  distractors:
-    '0': Con you, we o un soggetto plurale anteponi have.
-- id: have-got-0011
-  explanation: Have your friends got bikes? Con you, we o un soggetto plurale anteponi have.
-  status: draft
-- id: have-got-0012
-  explanation: Have you got my keys? Con you, we o un soggetto plurale anteponi have.
-  status: draft
-- id: have-got-0013
-  explanation: She has got a brother. — In inglese britannico have got indica spesso possesso. Con he, she e it
-    usa has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have o
-    has.
-  status: draft
-- id: have-got-0014
-  explanation: I have got a question. — In inglese britannico have got indica spesso possesso. Con he, she e it
-    usa has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have o
-    has.
-  status: draft
-- id: have-got-0015
-  explanation: Have you got a map? — In inglese britannico have got indica spesso possesso. Con he, she e it usa
-    has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have o has.
-  status: draft
-- id: have-got-0016
-  explanation: He hasn't got a phone. — In inglese britannico have got indica spesso possesso. Con he, she e it
-    usa has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have o
-    has.
-  status: draft
-- id: have-got-0017
-  explanation: Has Anna got a ticket? — In inglese britannico have got indica spesso possesso. Con he, she e it
-    usa has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have o
-    has.
-  status: draft
-- id: have-got-0018
-  explanation: They have got a garden. — In inglese britannico have got indica spesso possesso. Con he, she e it
-    usa has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have o
-    has.
-  status: draft
-- id: have-got-0019
-  explanation: She has got a bike. — In inglese britannico have got indica spesso possesso. Con he, she e it usa
-    has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have o has.
-  status: draft
-- id: have-got-0020
-  explanation: They have got a cat. — In inglese britannico have got indica spesso possesso. Con he, she e it usa
-    has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have o has.
-  status: draft
-- id: have-got-0021
-  explanation: Have I got a car? — In inglese britannico have got indica spesso possesso. Con he, she e it usa has
-    got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have o has.
-  status: draft
-- id: have-got-0022
-  explanation: Has Ben got a dog? — In inglese britannico have got indica spesso possesso. Con he, she e it usa
-    has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have o has.
-  status: draft
-- id: have-got-0023
-  explanation: She has not got time. (−) — In inglese britannico have got indica spesso possesso. Con he, she e
-    it usa has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have
-    o has.
-  status: draft
-- id: have-got-0024
-  explanation: We have not got money. (−) — In inglese britannico have got indica spesso possesso. Con he, she e
-    it usa has got. Per chiedere qualcosa porta have o has prima del soggetto. Per negare aggiungi not dopo have
-    o has.
-  status: draft
+  - id: have-got-0001
+    explanation: She has got a car. Il possessore è una terza persona singolare.
+    status: draft
+    distractors:
+      "0": Il possessore è una terza persona singolare.
+  - id: have-got-0002
+    explanation: He has got blue eyes. Il possessore è una terza persona singolare.
+    status: draft
+  - id: have-got-0003
+    explanation: My dad has got a bike. Il possessore è una terza persona singolare.
+    status: draft
+  - id: have-got-0004
+    explanation: The house has got a garden. Il possessore è una terza persona singolare.
+    status: draft
+    distractors:
+      "1": Il possessore è una terza persona singolare.
+  - id: have-got-0005
+    explanation: Lily has got a dog. Il possessore è una terza persona singolare.
+    status: draft
+  - id: have-got-0006
+    explanation: My brother has got a cold. Il possessore è una terza persona singolare.
+    status: draft
+  - id: have-got-0007
+    explanation: Have you got a pen? Con you, we o un soggetto plurale anteponi have.
+    status: draft
+    distractors:
+      "1": Con you, we o un soggetto plurale anteponi have.
+  - id: have-got-0008
+    explanation: Have they got a cat? Con you, we o un soggetto plurale anteponi have.
+    status: draft
+  - id: have-got-0009
+    explanation: Have we got time? Con you, we o un soggetto plurale anteponi have.
+    status: draft
+  - id: have-got-0010
+    explanation: Have the boys got tickets? Con you, we o un soggetto plurale anteponi have.
+    status: draft
+    distractors:
+      "0": Con you, we o un soggetto plurale anteponi have.
+  - id: have-got-0011
+    explanation: Have your friends got bikes? Con you, we o un soggetto plurale anteponi have.
+    status: draft
+  - id: have-got-0012
+    explanation: Have you got my keys? Con you, we o un soggetto plurale anteponi have.
+    status: draft
+  - id: have-got-0013
+    explanation: She has got a brother. Con «she» (terza singolare) si usa «has got».
+    status: draft
+  - id: have-got-0014
+    explanation: I have got a question. Con «I» la forma corretta è «have got».
+    status: draft
+  - id: have-got-0015
+    explanation: "Have you got a map? Nelle domande non serve «do»: si mette «Have» davanti a «you», lasciando
+      «got» dopo il soggetto."
+    status: draft
+  - id: have-got-0016
+    explanation: "He hasn’t got a phone. Con «he», si nega aggiungendo «not» a «has»: «hasn’t got»."
+    status: draft
+  - id: have-got-0017
+    explanation: "Has Anna got a ticket? «Anna» è singolare: la domanda si apre con «Has Anna got...»."
+    status: draft
+  - id: have-got-0018
+    explanation: They have got a garden. Con il soggetto plurale «they» si usa «have got».
+    status: draft
+  - id: have-got-0019
+    explanation: She has got a bike. Cambiando soggetto da «we» a «she», «have got» diventa «has got».
+    status: draft
+  - id: have-got-0020
+    explanation: They have got a cat. Cambiando soggetto da «he» a «they», «has got» diventa «have got».
+    status: draft
+  - id: have-got-0021
+    explanation: Have I got a car? Inverti «I have» in «Have I» e lascia «got» dopo il soggetto.
+    status: draft
+  - id: have-got-0022
+    explanation: Has Ben got a dog? Inverti «Ben has» in «Has Ben» per formare la domanda.
+    status: draft
+  - id: have-got-0023
+    explanation: She has not got time. Aggiungi «not» subito dopo «has» («has not got»).
+    status: draft
+  - id: have-got-0024
+    explanation: We have not got money. Aggiungi «not» subito dopo «have» («have not got»).
+    status: draft

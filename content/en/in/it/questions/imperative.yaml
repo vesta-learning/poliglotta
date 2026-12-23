@@ -1,94 +1,82 @@
 item: imperative
 questions:
-- id: imperative-0001
-  explanation: Turn left here. L’istruzione inizia con il verbo base, senza desinenza.
-  status: draft
-  distractors:
-    '0': L’istruzione inizia con il verbo base, senza desinenza.
-- id: imperative-0002
-  explanation: Turn right at the shop. L’istruzione inizia con il verbo base, senza desinenza.
-  status: draft
-- id: imperative-0003
-  explanation: Turn the page, please. L’istruzione inizia con il verbo base, senza desinenza.
-  status: draft
-- id: imperative-0004
-  explanation: Turn off the light. L’istruzione inizia con il verbo base, senza desinenza.
-  status: draft
-  distractors:
-    '1': L’istruzione inizia con il verbo base, senza desinenza.
-- id: imperative-0005
-  explanation: Turn on the radio. L’istruzione inizia con il verbo base, senza desinenza.
-  status: draft
-- id: imperative-0006
-  explanation: Turn around slowly. L’istruzione inizia con il verbo base, senza desinenza.
-  status: draft
-- id: imperative-0007
-  explanation: Don't touch the glass. Per vietare un’azione usa don't anche se parli a una sola persona.
-  status: draft
-  distractors:
-    '1': Per vietare un’azione usa don't anche se parli a una sola persona.
-- id: imperative-0008
-  explanation: Don't run inside. Per vietare un’azione usa don't anche se parli a una sola persona.
-  status: draft
-- id: imperative-0009
-  explanation: Don't open the box. Per vietare un’azione usa don't anche se parli a una sola persona.
-  status: draft
-- id: imperative-0010
-  explanation: Don't forget your bag. Per vietare un’azione usa don't anche se parli a una sola persona.
-  status: draft
-  distractors:
-    '0': Per vietare un’azione usa don't anche se parli a una sola persona.
-- id: imperative-0011
-  explanation: Don't sit there. Per vietare un’azione usa don't anche se parli a una sola persona.
-  status: draft
-- id: imperative-0012
-  explanation: Don't eat in class. Per vietare un’azione usa don't anche se parli a una sola persona.
-  status: draft
-- id: imperative-0013
-  explanation: Close the door please. — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto
-    you è sottinteso. Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
-- id: imperative-0014
-  explanation: Don't touch the stove. — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto
-    you è sottinteso. Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
-- id: imperative-0015
-  explanation: Open your books please. — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto
-    you è sottinteso. Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
-- id: imperative-0016
-  explanation: Don't cross the road. — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto
-    you è sottinteso. Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
-- id: imperative-0017
-  explanation: Put the cup here. — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto you
-    è sottinteso. Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
-- id: imperative-0018
-  explanation: Take your bag please. — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto
-    you è sottinteso. Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
-- id: imperative-0019
-  explanation: Do not come in. (−) — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto you
-    è sottinteso. Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
-- id: imperative-0020
-  explanation: Do not sit down. (−) — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto
-    you è sottinteso. Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
-- id: imperative-0021
-  explanation: Turn left. (+) — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto you è
-    sottinteso. Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
-- id: imperative-0022
-  explanation: Open it. (+) — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto you è sottinteso.
-    Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
-- id: imperative-0023
-  explanation: Do not wait here. (−) — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto
-    you è sottinteso. Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
-- id: imperative-0024
-  explanation: Look up. (+) — Inizia direttamente con il verbo base per dare un’istruzione. Il soggetto you è sottinteso.
-    Per un divieto metti don't prima del verbo base. Please rende la richiesta più cortese.
-  status: draft
+  - id: imperative-0001
+    explanation: Turn left here. L’istruzione inizia con il verbo base, senza desinenza.
+    status: draft
+    distractors:
+      "0": L’istruzione inizia con il verbo base, senza desinenza.
+  - id: imperative-0002
+    explanation: Turn right at the shop. L’istruzione inizia con il verbo base, senza desinenza.
+    status: draft
+  - id: imperative-0003
+    explanation: Turn the page, please. L’istruzione inizia con il verbo base, senza desinenza.
+    status: draft
+  - id: imperative-0004
+    explanation: Turn off the light. L’istruzione inizia con il verbo base, senza desinenza.
+    status: draft
+    distractors:
+      "1": L’istruzione inizia con il verbo base, senza desinenza.
+  - id: imperative-0005
+    explanation: Turn on the radio. L’istruzione inizia con il verbo base, senza desinenza.
+    status: draft
+  - id: imperative-0006
+    explanation: Turn around slowly. L’istruzione inizia con il verbo base, senza desinenza.
+    status: draft
+  - id: imperative-0007
+    explanation: Don't touch the glass. Per vietare un’azione usa don't anche se parli a una sola persona.
+    status: draft
+    distractors:
+      "1": Per vietare un’azione usa don't anche se parli a una sola persona.
+  - id: imperative-0008
+    explanation: Don't run inside. Per vietare un’azione usa don't anche se parli a una sola persona.
+    status: draft
+  - id: imperative-0009
+    explanation: Don't open the box. Per vietare un’azione usa don't anche se parli a una sola persona.
+    status: draft
+  - id: imperative-0010
+    explanation: Don't forget your bag. Per vietare un’azione usa don't anche se parli a una sola persona.
+    status: draft
+    distractors:
+      "0": Per vietare un’azione usa don't anche se parli a una sola persona.
+  - id: imperative-0011
+    explanation: Don't sit there. Per vietare un’azione usa don't anche se parli a una sola persona.
+    status: draft
+  - id: imperative-0012
+    explanation: Don't eat in class. Per vietare un’azione usa don't anche se parli a una sola persona.
+    status: draft
+  - id: imperative-0013
+    explanation: Close the door please. L’imperativo parte subito dal verbo base «Close», senza soggetto «you».
+    status: draft
+  - id: imperative-0014
+    explanation: Don’t touch the stove. L’imperativo negativo usa «Don’t» + verbo base «touch».
+    status: draft
+  - id: imperative-0015
+    explanation: Open your books please. Per un invito cortese usa la forma base «Open» con «please».
+    status: draft
+  - id: imperative-0016
+    explanation: Don’t cross the road. Per vietare un’azione si apre sempre con «Don’t» + forma base «cross».
+    status: draft
+  - id: imperative-0017
+    explanation: Put the cup here. L’istruzione inizia con il verbo base «Put», seguito da oggetto e luogo.
+    status: draft
+  - id: imperative-0018
+    explanation: Take your bag please. Usa «Take» senza soggetto e aggiungi «please» per gentilezza.
+    status: draft
+  - id: imperative-0019
+    explanation: Do not come in. Per trasformare l’imperativo in negativo, metti «Do not» davanti a «come».
+    status: draft
+  - id: imperative-0020
+    explanation: Do not sit down. Metti «Do not» prima del verbo base «sit» (minuscolo dopo «Do not»).
+    status: draft
+  - id: imperative-0021
+    explanation: Turn left. Togli «Don’t» e inizia con la forma base «Turn» con lettera maiuscola.
+    status: draft
+  - id: imperative-0022
+    explanation: Open it. Per l’imperativo affermativo rimuovi «Don’t» e usa solo «Open».
+    status: draft
+  - id: imperative-0023
+    explanation: Do not wait here. Inserisci «Do not» davanti a «wait» per esprimere un divieto.
+    status: draft
+  - id: imperative-0024
+    explanation: Look up. Togli «Don’t» e usa direttamente il verbo base «Look».
+    status: draft

@@ -1,122 +1,114 @@
 item: articles-basic
 questions:
-- id: articles-basic-0001
-  explanation: I have an apple. La parola successiva inizia con un suono vocalico.
-  status: draft
-  distractors:
-    '0': La parola successiva inizia con un suono vocalico.
-- id: articles-basic-0002
-  explanation: We need an umbrella. La parola successiva inizia con un suono vocalico.
-  status: draft
-  distractors:
-    '1': La parola successiva inizia con un suono vocalico.
-- id: articles-basic-0003
-  explanation: It is an orange. La parola successiva inizia con un suono vocalico.
-  status: draft
-- id: articles-basic-0004
-  explanation: She eats an egg. La parola successiva inizia con un suono vocalico.
-  status: draft
-  distractors:
-    '1': La parola successiva inizia con un suono vocalico.
-- id: articles-basic-0005
-  explanation: He has a dog. La parola successiva inizia con un suono consonantico.
-  status: draft
-  distractors:
-    '1': La parola successiva inizia con un suono consonantico.
-- id: articles-basic-0006
-  explanation: I want a sandwich. La parola successiva inizia con un suono consonantico.
-  status: draft
-  distractors:
-    '0': La parola successiva inizia con un suono consonantico.
-- id: articles-basic-0007
-  explanation: We see a bird. La parola successiva inizia con un suono consonantico.
-  status: draft
-- id: articles-basic-0008
-  explanation: She buys a pen. La parola successiva inizia con un suono consonantico.
-  status: draft
-  distractors:
-    '0': La parola successiva inizia con un suono consonantico.
-- id: articles-basic-0009
-  explanation: It's an old car. Ascolta la vocale iniziale dell’aggettivo.
-  status: draft
-  distractors:
-    '0': Ascolta la vocale iniziale dell’aggettivo.
-- id: articles-basic-0010
-  explanation: He wears an orange hat. Ascolta la vocale iniziale dell’aggettivo.
-  status: draft
-  distractors:
-    '1': Ascolta la vocale iniziale dell’aggettivo.
-- id: articles-basic-0011
-  explanation: We have an empty box. Ascolta la vocale iniziale dell’aggettivo.
-  status: draft
-- id: articles-basic-0012
-  explanation: That's an interesting idea. Ascolta la vocale iniziale dell’aggettivo.
-  status: draft
-  distractors:
-    '1': Ascolta la vocale iniziale dell’aggettivo.
-- id: articles-basic-0013
-  explanation: She wears a uniform. La u qui inizia con il suono di y in yes.
-  status: draft
-  distractors:
-    '1': La u qui inizia con il suono di y in yes.
-- id: articles-basic-0014
-  explanation: It is a useful bag. La u qui inizia con il suono di y in yes.
-  status: draft
-  distractors:
-    '0': La u qui inizia con il suono di y in yes.
-- id: articles-basic-0015
-  explanation: He works at a university. La u qui inizia con il suono di y in yes.
-  status: draft
-- id: articles-basic-0016
-  explanation: I see a unicorn in the picture. La u qui inizia con il suono di y in yes.
-  status: draft
-  distractors:
-    '0': La u qui inizia con il suono di y in yes.
-- id: articles-basic-0017
-  explanation: It is an office. — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola
-    che segue subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
-- id: articles-basic-0018
-  explanation: We need a taxi. — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola
-    che segue subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
-- id: articles-basic-0019
-  explanation: She has an idea. — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola
-    che segue subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
-- id: articles-basic-0020
-  explanation: I buy a tomato. — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola
-    che segue subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
-- id: articles-basic-0021
-  explanation: He is an actor. — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola
-    che segue subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
-- id: articles-basic-0022
-  explanation: They share a desk. — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola
-    che segue subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
-- id: articles-basic-0023
-  explanation: an ice cream cone — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola
-    che segue subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
-- id: articles-basic-0024
-  explanation: a new car — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola che segue
-    subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
-- id: articles-basic-0025
-  explanation: an orange bag — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola che
-    segue subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
-- id: articles-basic-0026
-  explanation: a hotel — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola che segue
-    subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
-- id: articles-basic-0027
-  explanation: an artist — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola che segue
-    subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
-- id: articles-basic-0028
-  explanation: a university student — Per introdurre una cosa numerabile al singolare usa a o an. Pronuncia la parola
-    che segue subito l’articolo, anche se è un aggettivo. Conta il primo suono, non la lettera.
-  status: draft
+  - id: articles-basic-0001
+    explanation: I have an apple. La parola successiva inizia con un suono vocalico.
+    status: draft
+    distractors:
+      "0": La parola successiva inizia con un suono vocalico.
+  - id: articles-basic-0002
+    explanation: We need an umbrella. La parola successiva inizia con un suono vocalico.
+    status: draft
+    distractors:
+      "1": La parola successiva inizia con un suono vocalico.
+  - id: articles-basic-0003
+    explanation: It is an orange. La parola successiva inizia con un suono vocalico.
+    status: draft
+  - id: articles-basic-0004
+    explanation: She eats an egg. La parola successiva inizia con un suono vocalico.
+    status: draft
+    distractors:
+      "1": La parola successiva inizia con un suono vocalico.
+  - id: articles-basic-0005
+    explanation: He has a dog. La parola successiva inizia con un suono consonantico.
+    status: draft
+    distractors:
+      "1": La parola successiva inizia con un suono consonantico.
+  - id: articles-basic-0006
+    explanation: I want a sandwich. La parola successiva inizia con un suono consonantico.
+    status: draft
+    distractors:
+      "0": La parola successiva inizia con un suono consonantico.
+  - id: articles-basic-0007
+    explanation: We see a bird. La parola successiva inizia con un suono consonantico.
+    status: draft
+  - id: articles-basic-0008
+    explanation: She buys a pen. La parola successiva inizia con un suono consonantico.
+    status: draft
+    distractors:
+      "0": La parola successiva inizia con un suono consonantico.
+  - id: articles-basic-0009
+    explanation: It's an old car. Ascolta la vocale iniziale dell’aggettivo.
+    status: draft
+    distractors:
+      "0": Ascolta la vocale iniziale dell’aggettivo.
+  - id: articles-basic-0010
+    explanation: He wears an orange hat. Ascolta la vocale iniziale dell’aggettivo.
+    status: draft
+    distractors:
+      "1": Ascolta la vocale iniziale dell’aggettivo.
+  - id: articles-basic-0011
+    explanation: We have an empty box. Ascolta la vocale iniziale dell’aggettivo.
+    status: draft
+  - id: articles-basic-0012
+    explanation: That's an interesting idea. Ascolta la vocale iniziale dell’aggettivo.
+    status: draft
+    distractors:
+      "1": Ascolta la vocale iniziale dell’aggettivo.
+  - id: articles-basic-0013
+    explanation: She wears a uniform. La u qui inizia con il suono di y in yes.
+    status: draft
+    distractors:
+      "1": La u qui inizia con il suono di y in yes.
+  - id: articles-basic-0014
+    explanation: It is a useful bag. La u qui inizia con il suono di y in yes.
+    status: draft
+    distractors:
+      "0": La u qui inizia con il suono di y in yes.
+  - id: articles-basic-0015
+    explanation: He works at a university. La u qui inizia con il suono di y in yes.
+    status: draft
+  - id: articles-basic-0016
+    explanation: I see a unicorn in the picture. La u qui inizia con il suono di y in yes.
+    status: draft
+    distractors:
+      "0": La u qui inizia con il suono di y in yes.
+  - id: articles-basic-0017
+    explanation: It is an office. «Office» inizia con suono vocalico (/ˈɒf/), quindi si usa «an».
+    status: draft
+  - id: articles-basic-0018
+    explanation: We need a taxi. «Taxi» inizia con suono consonantico (/t/), quindi si usa «a».
+    status: draft
+  - id: articles-basic-0019
+    explanation: She has an idea. «Idea» comincia con suono vocalico (/aɪ/), quindi serve «an».
+    status: draft
+  - id: articles-basic-0020
+    explanation: I buy a tomato. «Tomato» comincia con suono consonantico (/t/), quindi si sceglie «a».
+    status: draft
+  - id: articles-basic-0021
+    explanation: He is an actor. Davanti alle professioni al singolare in inglese serve l’articolo; con il suono
+      vocalico di «actor» si usa «an».
+    status: draft
+  - id: articles-basic-0022
+    explanation: "They share a desk. «Desk» è un nome singolare numerabile che inizia per consonante: serve «a»."
+    status: draft
+  - id: articles-basic-0023
+    explanation: an ice cream cone. La parola subito dopo l’articolo è «ice», che inizia con suono vocalico (/aɪ/).
+    status: draft
+  - id: articles-basic-0024
+    explanation: "a new car. Si guarda il suono della parola subito dopo l’articolo: «new» inizia per /n/, quindi
+      si usa «a»."
+    status: draft
+  - id: articles-basic-0025
+    explanation: an orange bag. «Orange» inizia con suono vocalico, perciò l’articolo è «an» anche se il nome
+      «bag» inizia per consonante.
+    status: draft
+  - id: articles-basic-0026
+    explanation: a hotel. In «hotel» la «h» è aspirata (suono consonantico /h/), quindi si usa «a».
+    status: draft
+  - id: articles-basic-0027
+    explanation: an artist. «Artist» inizia con suono vocalico (/ɑː/), quindi richiede «an».
+    status: draft
+  - id: articles-basic-0028
+    explanation: "a university student. Attenzione al suono, non alla lettera: «university» si pronuncia
+      /ˌjuːn.../ con suono /j/ iniziale (consonante), quindi serve «a»."
+    status: draft

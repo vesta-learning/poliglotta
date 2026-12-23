@@ -75,3 +75,74 @@ scope-exam-2|Solely limita la negazione ai rigetti motivati dal solo ritardo. Il
 conditional-scope-exam-2|La regola garantisce il voto in assenza di obiezioni. Quando arriva l’obiezione, manca una regola che imponga di annullare il voto.|The rule guarantees a vote in the absence of an objection. Once the chair objects, no rule here requires cancellation.
 evidential-distance-exam-2|Il revisore riferisce la smentita del direttore. Attribuire al revisore la smentita stessa cambierebbe la responsabilità dell’affermazione.|The auditor reports the director’s denial. Making the auditor the source of the denial would shift responsibility for the claim.
 integrated-rewrite-exam-2|Largely lascia spazio a un residuo e younger participants limita la popolazione. Eliminated e all age groups rafforzerebbero entrambe le affermazioni.|Largely allows a residual difference and younger participants restricts the population. Eliminated and all age groups would strengthen both claims.
+stance-qualification-exam-0|Non rilevare un danno non prova che sia impossibile. Il limite riguarda la rilevazione.|Failure to detect harm leaves open the possibility of harm below the detection limit.
+stance-qualification-exam-1|La negazione riguarda disproved. Senza una confutazione l’ipotesi rimane aperta.|The negative applies to disproved. Without a disproof the hypothesis remains open.
+stance-qualification-exam-3|Inconclusive lascia la questione aperta. Settled richiederebbe una risposta definitiva.|Inconclusive leaves the issue open. Settled would require a definite answer.
+scope-exam-0|Not everyone esclude la partenza di tutti. Basta che una persona sia rimasta.|Not everyone excludes universal departure. One person staying is enough.
+scope-exam-1|Neither nega la vittoria a entrambi. Anche un pareggio soddisfa la frase.|Neither denies victory to each of the two. A draw is compatible with the statement.
+focus-scope-exam-0|Only prima di Kim limita chi paga. Prima di rent limiterebbe la spesa.|Only before Kim limits who pays. Before rent it would limit what was paid.
+focus-scope-exam-1|Metti only davanti alla cifra per limitare l’importo. Only I escluderebbe gli altri pagatori.|Only before the figure restricts the amount. Only I would rule out other payers.
+focus-scope-exam-2|On Fridays indica il giorno e deve seguire only. Only we metterebbe a fuoco le persone.|Place only before on Fridays to restrict the day. Only we would focus on the people.
+focus-scope-exam-3|Tea è l’oggetto da limitare. Only he cambierebbe il soggetto del contrasto.|Tea is the restricted object. Only he would shift the contrast to the person.
+counterfactual-chain-exam-0|Now richiede uno stato presente. Dopo would usa be senza participio.|Now requires a present state. Would takes bare be here.
+counterfactual-chain-exam-1|Yesterday colloca la telefonata nel passato. Usa would have called anche se la condizione è al presente ipotetico.|Yesterday dates the call in the past. Use would have called despite the present hypothetical condition.
+counterfactual-chain-exam-2|By now indica dove si troverebbero adesso. Would regge be.|By now points to their current imagined location. Would takes be.
+counterfactual-chain-exam-3|Last night data l’aiuto mancato. Could have helped lo presenta come possibilità passata.|Last night dates the missed opportunity. Could have helped marks a past possibility.
+modal-distance-exam-0|Might e la forma interrogativa attenuano il dubbio. Certain lo eliminerebbe.|Might and the question form soften the doubt. Certain would erase it.
+modal-distance-exam-1|Not entirely attenua il dissenso senza trasformarlo in pieno accordo.|Not entirely softens dissent while stopping short of full agreement.
+modal-distance-exam-2|Might consider lascia la proposta aperta. Must la trasformerebbe in obbligo.|Might consider leaves the proposal open. Must would impose a duty.
+modal-distance-exam-3|I’m afraid prepara il rifiuto espresso da can’t. Absolutely esprimerebbe consenso.|I’m afraid prepares the refusal expressed by can’t. Absolutely would signal agreement.
+agent-recovery-exam-0|Someone conferma che qualcuno ha chiuso la porta senza identificarlo come proprietario.|Someone confirms an agent without identifying that person as the owner.
+agent-recovery-exam-1|By Jo attribuisce il ritardo a Jo. Il motivo potrebbe non essere un’opposizione al voto.|By Jo attributes the delay to Jo. Opposition to the vote is not established.
+agent-recovery-exam-2|To Sue indica la destinazione della lettera. By Sue indicherebbe il mittente.|To Sue identifies the recipient. By Sue would identify the sender.
+agent-recovery-exam-3|Was rejected è un passivo senza complemento d’agente. Il testo non nomina il presidente.|Was rejected is passive with no agent phrase. The chair is never mentioned.
+attachment-exam-0|Il soggetto di saw è I. È quindi chi parla a usare lo specchio.|The subject of saw is I. The speaker therefore uses the mirror.
+attachment-exam-1|Wearing glasses segue e modifica the girl. L’osservatore non è descritto.|Wearing glasses modifies the girl. The observer is not described.
+attachment-exam-2|From home indica da dove osservavo. Il fumo potrebbe provenire da fuori casa.|From home gives my vantage point. The smoke might come from elsewhere.
+attachment-exam-3|In the box identifica la lettera letta. Il passivo non specifica dove si trovi il lettore.|In the box identifies the letter. The passive leaves the reader’s location unspecified.
+reference-repair-exam-0|Latter seleziona il secondo nome della coppia Ana e Bea.|Latter selects the second name in the pair Ana and Bea.
+reference-repair-exam-1|Former rimanda al libro perché è il primo dei due oggetti citati.|Former points to the book because it was mentioned first.
+reference-repair-exam-2|Il nome ripetuto Pat è soggetto esplicito di needed.|The repeated name Pat is the explicit subject of needed.
+reference-repair-exam-3|La frase non identifica chi sia arrivata. She potrebbe riferirsi a Jo oppure a Kim.|The sentence leaves the arrival unresolved. She could refer to Jo or Kim.
+parallelism-exam-0|Either e or coordinano due verbi all’imperativo. Decline corrisponde ad accept.|Either and or coordinate two imperatives. Decline matches accept.
+parallelism-exam-1|Swimming mantiene la forma in -ing di hiking e indica un’altra attività.|Swimming matches the -ing form of hiking and names another activity.
+parallelism-exam-2|Clarity è un nome astratto. Precision offre un secondo nome della stessa categoria.|Clarity is an abstract noun. Precision supplies a second noun of the same kind.
+parallelism-exam-3|To assess riprende la forma di to teach. Assessment of richiederebbe un complemento nominale.|To assess matches to teach. Assessment of would need a noun complement.
+conditional-scope-exam-0|Only if esclude l’ingresso senza invito. Non esclude altri requisiti.|Only if rules out entry without an invitation. Other requirements may still exist.
+conditional-scope-exam-1|If paid promette la spedizione in caso di pagamento. Non esclude che si possa spedire anche a credito.|If paid promises shipment upon payment. It does not exclude shipping on credit.
+register-shift-exam-0|May esprime permesso. Permitted conserva il valore modale mentre compulsory lo cambia.|May grants permission. Permitted keeps that meaning whereas compulsory changes it.
+register-shift-exam-1|Mandatory indica obbligo. Must come rende l’obbligo in forma diretta.|Mandatory imposes an obligation. Must come states it directly.
+register-shift-exam-2|Should it rain è una condizione invertita. If it rains mantiene il dubbio sul tempo.|Should it rain is an inverted condition. If it rains keeps the weather uncertain.
+register-shift-exam-3|Needn’t esclude l’obbligo di pagare. Rimane possibile pagare volontariamente.|Needn’t removes the duty to pay. Voluntary payment remains possible.
+narrative-viewpoint-exam-0|Said introduce il resoconto in modo esplicito. Why now darebbe voce al pensiero.|Said explicitly introduces the report. Why now would voice an inner thought.
+narrative-viewpoint-exam-1|Go tra virgolette conserva l’imperativo originale. To go lo riferisce indirettamente.|Quoted Go preserves the original imperative. To go reports it indirectly.
+narrative-viewpoint-exam-2|La domanda emerge senza un verbo introduttivo. She asked introdurrebbe un resoconto esplicito.|The question emerges without a reporting verb. She asked would frame an explicit report.
+narrative-viewpoint-exam-3|L’esclamazione unfair esprime il giudizio del personaggio. Registrare la data è un fatto narrato.|The exclamation unfair conveys the character’s judgement. Recording a date is a narrated fact.
+evidential-distance-exam-0|Claims attribuisce la vittoria alla dichiarazione della persona. Una certificazione richiederebbe una verifica.|Claims attributes victory to her own statement. Certification would require verification.
+evidential-distance-exam-1|Reportedly segnala una notizia riferita senza confermarne l’esattezza.|Reportedly marks second-hand information without confirming its accuracy.
+ironic-understatement-exam-0|A bit damp riduce ironicamente un’alluvione a un po’ di umidità.|A bit damp reduces a flood to a little moisture for ironic effect.
+ironic-understatement-exam-1|Slight suggerisce pochi minuti e contrasta con un’intera giornata.|Slight suggests a small delay and clashes with a full day.
+ironic-understatement-exam-2|Not perfect ammette una piccola imperfezione per descrivere ironicamente un fallimento totale.|Not perfect suggests a small flaw while describing a complete failure.
+ironic-understatement-exam-3|La spesa è enorme. Tiny viene interpretato al contrario grazie al contesto ironico.|The expense is enormous. The ironic context reverses the literal sense of tiny.
+polite-implication-exam-0|A tavola could you introduce una richiesta di passare il sale.|At dinner could you introduces a request to pass the salt.
+polite-implication-exam-1|Pause indica un’interruzione. Might we rende la proposta meno diretta.|Pause means a break. Might we softens the suggestion.
+polite-implication-exam-2|Waiting è l’azione richiesta. Would you mind attenua l’imposizione.|Waiting is the requested action. Would you mind softens the imposition.
+polite-implication-exam-3|Perhaps attenua la richiesta senza eliminare l’azione di verificare i totali.|Perhaps softens the request while retaining the instruction to verify the totals.
+information-flow-exam-0|The leak riprende esattamente il referente introdotto da a leak.|The leak explicitly recalls the referent introduced by a leak.
+information-flow-exam-1|Two risks richiede il plurale these e il verbo plurale remain.|Two risks takes plural these and the plural verb remain.
+information-flow-exam-2|That rule riprende la regola modificata. Il tempo atmosferico aprirebbe un altro tema.|That rule picks up the changed rule. Weather would introduce a new topic.
+information-flow-exam-3|Il referente è three changes, quindi occorre il plurale they.|The antecedent is three changes, requiring plural they.
+compression-loss-exam-0|Having arrived colloca l’arrivo prima della telefonata.|Having arrived places arrival before the call.
+compression-loss-exam-1|After ordina i due eventi senza dire perché sia partita.|After orders the events without explaining why she left.
+compression-loss-exam-2|While indica che almeno parte della lettura avviene durante l’attesa.|While places at least part of the reading during the wait.
+compression-loss-exam-3|Because presenta il dolore come motivo della partenza. La sola successione perde questa informazione.|Because gives pain as the reason for leaving. Sequence alone loses that information.
+cohesion-rewrite-exam-0|Recupera analyse e accordalo con Priya. Il suo oggetto è the interviews.|Restore analyse with singular agreement for Priya. Her object is the interviews.
+cohesion-rewrite-exam-1|Il verbo bought si applica anche a we. Cambia il prodotto acquistato.|Bought applies to we as well. Only the item purchased changes.
+cohesion-rewrite-exam-2|Lou è una terza persona singolare. Live diventa lives.|Lou is third-person singular. Live becomes lives.
+cohesion-rewrite-exam-3|Recupera ate dal primo membro. Cooked introdurrebbe un’azione nuova.|Recover ate from the first clause. Cooked would introduce a new action.
+precision-edit-exam-0|Link descrive una relazione. Da solo non prova cosa abbia causato cosa.|Link describes a relationship. It cannot establish what caused what.
+precision-edit-exam-1|After stabilisce anteriorità e posteriorità. Because of aggiunge una causa.|After establishes temporal order. Because of adds a cause.
+precision-edit-exam-2|Our sample limita il risultato ai partecipanti selezionati.|Our sample restricts the finding to the selected participants.
+precision-edit-exam-3|Short-term limita l’intervallo osservato. Il beneficio potrebbe ridursi successivamente.|Short-term limits the observation window. The gain might diminish later.
+integrated-rewrite-exam-0|May conserva il dubbio di suspects. Here conserva il limite geografico di local.|May retains the uncertainty of suspects. Here preserves the geographic limit of local.
+integrated-rewrite-exam-1|Might conserva possible. For a while rende la durata limitata di brief.|Might retains possible. For a while conveys the limited duration of brief.

@@ -12,7 +12,7 @@ Con I la forma è am, anche davanti a un nome.
 
 > The door is open.
 
-Il soggetto è singolare e si può sostituire con he, she o it.
+The door si può sostituire con it. Confronta It is open e They are open se le porte sono due.
 
 > We are neighbours.
 

@@ -1,12 +1,12 @@
-past-be|Match was with I and singular nouns. Use were with you and plural subjects, even in questions.
+past-be|Use was with I and singular subjects, and were with you and plural subjects. The same agreement applies in questions.
 @ [was/were] at the # yesterday.
 The % [were/was] late on ^.
 [Was/Were] the # open on ^?
 [Were/Was] you in & with @?
 I [wasn't/weren't] at the # last night.
 Why [were/was] the % in &?
-!The rooms [were/was] cold.|[Was/Were] the baby asleep?|It [was/are] sunny yesterday.|Where [were/was] your keys?
-past-simple|Use a past form for a completed event. Regular verbs take -ed but frequent verbs like go and see have special forms.
+!The rooms [were/was] cold.|[Was/Were] the baby asleep?|It [was/were] sunny yesterday.|Where [were/was] your keys?
+past-simple|Use the past simple for an event at a finished time. Regular verbs usually add -ed, while many common verbs have irregular past forms.
 @ [visited/visit] the # yesterday.
 The % [went/go] to & last year.
 We [met/meet] @ on ^ last week.
@@ -22,17 +22,17 @@ Why didn't the % [come/came] on ^?
 I did not [see/saw] @ at the #.
 Did the % [take/took] the train to &?
 !Did he [sleep/slept] well?|We didn't [eat/ate] lunch.|Where did you [sit/sat]?|Did the dog [run/ran] away?
-past-continuous|Use was or were with the -ing form for an action already in progress when another event happened.
+past-continuous|Use was or were plus the -ing form for an action in progress at a past moment, often when another event occurred.
 @ [was/were] reading when the % arrived.
 The % were [talking/talk] when @ came in.
 I was [walking/walk] past the # when it began to rain.
 [Were/Was] the % waiting for @ at noon yesterday?
 @ was [driving/drive] to & when it started to snow.
 We [were/was] eating when @ called on ^.
-!They were [playing/play] at noon.|She [was/were] sleeping when I arrived.|Was he [working/work] at six?|Halfway through my shower, the water stopped. I [was having/have] a shower when it stopped.
+!They were [playing/play] at noon.|She [was/were] sleeping when I arrived.|Was he [working/work] at six?|Halfway through my shower, the water stopped. I [was having/had] a shower when it stopped.
 time-order|Use first, then and finally to order events. Keep a past narrative in the past unless the time frame changes.
 Yesterday @ paid first. Then we [entered/enter] the #.
-The % checked in and then [went/go] to bed last night.
+The % checked in last night and then [went/go] to bed.
 Last week we visited & and finally [returned/return] home.
 Yesterday I saw @ first and then [called/call] the %.
 Yesterday we ate, rested and [took/take] a bus to &.
@@ -90,11 +90,11 @@ comparatives|Compare two things with -er or more and use than before the second 
 The # is [bigger than/more bigger than] our house.
 @ is [taller than/taller that] my brother.
 A trip to & is [more expensive/expensiver] than a day here.
-The % are [faster/fastest] than us.
+The % are [faster/fastest] than we are.
 Our # is [older than/older as] theirs.
-@ is [better/gooder] at chess than I am.
+@ is [better/good] at chess than I am.
 !This car is [faster/fastest] than mine.|Tea is cheaper [than/that] juice.|This chair is [more comfortable/comfortabler] than that one.|Today is [hotter/hoter] than yesterday.
-superlatives|Use the superlative to pick an extreme in a group. Look for the and a group of three or more.
+superlatives|Use a superlative to identify the extreme member of a group, usually of three or more. It is commonly preceded by the.
 Of the six buildings on this street in &, the # is the [oldest/older].
 Of the ten %, @ is the [youngest/younger].
 That was the [best/goodest] day of our trip to &.
@@ -110,14 +110,14 @@ Our trip to & was as [long/longer] as yours.
 Is the # as [quiet/quieter] as the park?
 @ isn't as tired [as/than] I am.
 !It's as [light/lighter] as air.|We are as tall [as/than] Sam.|Is it as [good/better] as mine?|They are as late [as/that] us.
-too-enough|Put too before an adjective to mark excess. Enough goes after an adjective but before a noun.
+too-enough|Put too before an adjective to indicate excess. Place enough after an adjective but before a noun.
 The # isn't [big enough/enough big] for everyone.
 @ is [too tired/tired too much] to walk home.
 We have [enough time/enough of time] for a day trip to &.
 The % aren't [warm enough/enough warm] in these coats.
 Is the # [close enough/enough close] to walk to?
 The bag is [too heavy/too much heavy] for @ to lift.
-!It's [too dark/too much dark] to read.|Is he [old enough/enough old]?|We have [enough money/enough of money] for lunch.|The box weighs 30 kilos. I can only lift 20. It is [too heavy/light enough] for me to lift.
+!It's [too dark/too much dark] to read.|Is he [old enough/enough old]?|We have [enough money/enough of money] for lunch.|The box weighs 30 kilos. I can lift only 20. It is [too heavy/light enough] for me to lift.
 manner|In standard written English, use a manner adverb to describe an action. Many end in -ly. Good becomes well and fast stays fast.
 @ spoke [quietly/quietness] in the #.
 The % completed the task [carefully/carefulness].
@@ -158,7 +158,7 @@ The % are free to stay or go. They [don't have to/mustn't] leave.
 The rules forbid it. @ [mustn't/doesn't have to] smoke at the #.
 Attendance on ^ is optional. The % [don't have to/mustn't] attend.
 !No parking. You [mustn't/don't have to] park here.|Tickets are optional. You [needn't/mustn't] get one.|Silence required. You [mustn't/needn't] talk.|The museum allows visitors to take notes but bans photography. You [mustn't/don't have to] take photos inside.
-purpose|Use to and the base form to explain why the same person performs an action.
+purpose|Use to plus the base form to explain the purpose of an action. The understood subject of the purpose clause is usually the person performing the main action.
 @ went to & [to meet/for meet] a friend.
 We called the # [to ask/for ask] about prices.
 The % stopped [to buy/to buying] a map of &.
@@ -190,7 +190,7 @@ The # has just [opened/opening] for the day.
 We've just [heard/hear] from the %.
 @ has just [sent/send] a postcard from &.
 !He's just [won/win].|We've just [finished/finish].|I've just [broken/broke] a cup.|They've just [come/came] home.
-duration|Use since for a starting point and for for an interval. The present perfect connects the period to now.
+duration|Use since with a starting point and for with a duration. The present perfect connects the period to the present.
 @ has lived in & [since/for] 2020.
 The % have worked here [for/since] six months.
 I've known @ [since/for] last winter.
@@ -214,8 +214,8 @@ Everybody here [likes/like] @.
 Something in the # [smells/smell] strange.
 Does anyone [know/knows] the way to &?
 !Everybody [is/are] busy.|Someone [needs/need] help.|Nobody [was/were] hurt.|Everything [looks/look] fine.
-movement|Go through a tunnel, across a road, into a room or along a path. Decide whether you cross, enter or follow something.
-@ walked [through/onto] a tunnel under the #.
+movement|Use through for movement inside and out the other side, across for movement from one side to another, into for entry and along for movement following a route.
+@ walked [through/alongside] the tunnel under the #, entering at one end and leaving at the other.
 The % went [across/inside] the road to the other side.
 A train to & passed [through/above] a tunnel from end to end.
 @ swam [across/onto] the river from bank to bank.

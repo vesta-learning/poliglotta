@@ -1,99 +1,102 @@
 item: now-vs-usually
 questions:
-- id: now-vs-usually-0001
-  explanation: Look! Tom is reading your letter right now. The scene shows an action in progress right now.
-  status: draft
-  distractors:
-    '0': The scene shows an action in progress right now.
-- id: now-vs-usually-0002
-  explanation: Be quiet! She is reading a story to the baby now. The scene shows an action in progress right now.
-  status: draft
-  distractors:
-    '1': The scene shows an action in progress right now.
-- id: now-vs-usually-0003
-  explanation: Look! My dad is reading the paper at this very moment. The scene shows an action in progress right
-    now.
-  status: draft
-- id: now-vs-usually-0004
-  explanation: I can see Liz. She is reading a book right now. The scene shows an action in progress right now.
-  status: draft
-  distractors:
-    '1': The scene shows an action in progress right now.
-- id: now-vs-usually-0005
-  explanation: Look at Ben! He is reading our menu right now. The scene shows an action in progress right now.
-  status: draft
-  distractors:
-    '0': The scene shows an action in progress right now.
-- id: now-vs-usually-0006
-  explanation: Please wait. Sam is reading your note right now. The scene shows an action in progress right now.
-  status: draft
-- id: now-vs-usually-0007
-  explanation: We usually walk home. A routine needs a finite verb. Walking alone is incomplete.
-  status: draft
-  distractors:
-    '1': A routine needs a finite verb. Walking alone is incomplete.
-- id: now-vs-usually-0008
-  explanation: They walk to school every day. A routine needs a finite verb. Walking alone is incomplete.
-  status: draft
-- id: now-vs-usually-0009
-  explanation: I always walk to work. A routine needs a finite verb. Walking alone is incomplete.
-  status: draft
-- id: now-vs-usually-0010
-  explanation: You often walk here. A routine needs a finite verb. Walking alone is incomplete.
-  status: draft
-  distractors:
-    '0': A routine needs a finite verb. Walking alone is incomplete.
-- id: now-vs-usually-0011
-  explanation: My friends walk every morning. A routine needs a finite verb. Walking alone is incomplete.
-  status: draft
-- id: now-vs-usually-0012
-  explanation: We walk together on Sundays. A routine needs a finite verb. Walking alone is incomplete.
-  status: draft
-- id: now-vs-usually-0013
-  explanation: I usually walk to school. — Use the present simple for a routine. For an action you can see happening
-    now, normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
-- id: now-vs-usually-0014
-  explanation: Look! They are dancing. — Use the present simple for a routine. For an action you can see happening
-    now, normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
-- id: now-vs-usually-0015
-  explanation: We often play tennis. — Use the present simple for a routine. For an action you can see happening
-    now, normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
-- id: now-vs-usually-0016
-  explanation: Listen! She is singing. — Use the present simple for a routine. For an action you can see happening
-    now, normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
-- id: now-vs-usually-0017
-  explanation: He usually takes the bus. — Use the present simple for a routine. For an action you can see happening
-    now, normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
-- id: now-vs-usually-0018
-  explanation: Look! It is raining. — Use the present simple for a routine. For an action you can see happening
-    now, normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
-- id: now-vs-usually-0019
-  explanation: I am walking right now. — Use the present simple for a routine. For an action you can see happening
-    now, normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
-- id: now-vs-usually-0020
-  explanation: She is running right now. — Use the present simple for a routine. For an action you can see happening
-    now, normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
-- id: now-vs-usually-0021
-  explanation: We cook every day. — Use the present simple for a routine. For an action you can see happening now,
-    normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
-- id: now-vs-usually-0022
-  explanation: Ben works every Monday. — Use the present simple for a routine. For an action you can see happening
-    now, normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
-- id: now-vs-usually-0023
-  explanation: They are playing right now. — Use the present simple for a routine. For an action you can see happening
-    now, normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
-- id: now-vs-usually-0024
-  explanation: I read every evening. — Use the present simple for a routine. For an action you can see happening
-    now, normally use be plus -ing. Time words help, but the meaning of the scene matters most.
-  status: draft
+  - id: now-vs-usually-0001
+    explanation: Look! Tom is reading your letter right now. The reading is happening as you speak. With a
+      third-person singular subject use is reading.
+    status: draft
+    distractors:
+      "0": The reading is happening as you speak. With a third-person singular subject use is reading.
+  - id: now-vs-usually-0002
+    explanation: Be quiet! She is reading a story to the baby now. The reading is happening as you speak. With a
+      third-person singular subject use is reading.
+    status: draft
+    distractors:
+      "1": The reading is happening as you speak. With a third-person singular subject use is reading.
+  - id: now-vs-usually-0003
+    explanation: Look! My dad is reading the paper at this very moment. The reading is happening as you speak.
+      With a third-person singular subject use is reading.
+    status: draft
+  - id: now-vs-usually-0004
+    explanation: I can see Liz. She is reading a book right now. The reading is happening as you speak. With a
+      third-person singular subject use is reading.
+    status: draft
+    distractors:
+      "1": The reading is happening as you speak. With a third-person singular subject use is reading.
+  - id: now-vs-usually-0005
+    explanation: Look at Ben! He is reading our menu right now. The reading is happening as you speak. With a
+      third-person singular subject use is reading.
+    status: draft
+    distractors:
+      "0": The reading is happening as you speak. With a third-person singular subject use is reading.
+  - id: now-vs-usually-0006
+    explanation: Please wait. Sam is reading your note right now. The reading is happening as you speak. With a
+      third-person singular subject use is reading.
+    status: draft
+  - id: now-vs-usually-0007
+    explanation: We usually walk home. This is a habit. Use walk with I, you or a plural subject. For an action in
+      progress you would need a form of be before walking.
+    status: draft
+    distractors:
+      "1": This is a habit. Use walk with I, you or a plural subject. For an action in progress you would need a
+        form of be before walking.
+  - id: now-vs-usually-0008
+    explanation: They walk to school every day. This is a habit. Use walk with I, you or a plural subject. For an
+      action in progress you would need a form of be before walking.
+    status: draft
+  - id: now-vs-usually-0009
+    explanation: I always walk to work. This is a habit. Use walk with I, you or a plural subject. For an action
+      in progress you would need a form of be before walking.
+    status: draft
+  - id: now-vs-usually-0010
+    explanation: You often walk here. This is a habit. Use walk with I, you or a plural subject. For an action in
+      progress you would need a form of be before walking.
+    status: draft
+    distractors:
+      "0": This is a habit. Use walk with I, you or a plural subject. For an action in progress you would need a
+        form of be before walking.
+  - id: now-vs-usually-0011
+    explanation: My friends walk every morning. This is a habit. Use walk with I, you or a plural subject. For an
+      action in progress you would need a form of be before walking.
+    status: draft
+  - id: now-vs-usually-0012
+    explanation: We walk together on Sundays. This is a habit. Use walk with I, you or a plural subject. For an
+      action in progress you would need a form of be before walking.
+    status: draft
+  - id: now-vs-usually-0013
+    explanation: I usually walk to school. "Usually" signals a habit, so use the present simple "walk".
+    status: draft
+  - id: now-vs-usually-0014
+    explanation: Look! They are dancing. "Look!" points to an action happening right now, so use "are dancing".
+    status: draft
+  - id: now-vs-usually-0015
+    explanation: We often play tennis. With "often" (habit/routine), choose the present simple "play".
+    status: draft
+  - id: now-vs-usually-0016
+    explanation: Listen! She is singing. "Listen!" shows it is happening at this moment, so use "is singing".
+    status: draft
+  - id: now-vs-usually-0017
+    explanation: 'He usually takes the bus. With "usually" and "he", use the present simple with -s: "takes".'
+    status: draft
+  - id: now-vs-usually-0018
+    explanation: Look! It is raining. "Look!" tells you it is happening right now, so use "is raining".
+    status: draft
+  - id: now-vs-usually-0019
+    explanation: "I am walking right now. \"Right now\" requires the present continuous: \"am walking\" (or \"'m
+      walking\")."
+    status: draft
+  - id: now-vs-usually-0020
+    explanation: 'She is running right now. Action happening now with "she": use "is running" (double the "n").'
+    status: draft
+  - id: now-vs-usually-0021
+    explanation: We cook every day. "Every day" expresses a routine, so switch to the present simple "cook".
+    status: draft
+  - id: now-vs-usually-0022
+    explanation: 'Ben works every Monday. "Every Monday" is a habit for third-person "Ben": add -s → "works".'
+    status: draft
+  - id: now-vs-usually-0023
+    explanation: "They are playing right now. \"Right now\" needs the continuous with \"they\": \"are playing\"
+      (or \"'re playing\")."
+    status: draft
+  - id: now-vs-usually-0024
+    explanation: I read every evening. "Every evening" signals a habit, so use the present simple "read".
+    status: draft

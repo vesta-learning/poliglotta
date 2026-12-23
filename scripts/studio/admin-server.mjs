@@ -4,6 +4,43 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { privateDir } from './private.mjs'
+import { LOGO_INNER } from '../ui/brand.mjs'
+import worker from '../../apps/admin/src/index.ts'
+
+function createD1Adapter(sql) {
+  return {
+    prepare(query) {
+      const stmt = sql.prepare(query)
+      let args = []
+      return {
+        bind(...values) {
+          args = values
+          return this
+        },
+        async first() {
+          return stmt.get(...args) ?? null
+        },
+        async all() {
+          return { results: stmt.all(...args) }
+        },
+        run() {
+          return { meta: stmt.run(...args) }
+        },
+      }
+    },
+    async batch(statements) {
+      sql.exec('BEGIN')
+      try {
+        const results = statements.map((s) => s.run())
+        sql.exec('COMMIT')
+        return results
+      } catch (error) {
+        sql.exec('ROLLBACK')
+        throw error
+      }
+    },
+  }
+}
 import {
   generateBase32Secret,
   generatePassword,
@@ -84,7 +121,7 @@ function loginPageHtml(tokensCss, shellCss, themeInit, errorMessage = '') {
 <script>${themeInit}</script>
 </head>
 <body>
-<header><span class="logo">Poliglotta</span><span class="crumb" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">Admin</span></header>
+<header><span class="logo">${LOGO_INNER}</span><span class="crumb" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">Admin</span></header>
 <div class="login-shell">
   <div class="login-card">
     <h1>Accesso console</h1>
@@ -145,7 +182,8 @@ export function studioServer(
   const themeInit = readFileSync(new URL('../ui/theme-init.js', import.meta.url), 'utf8').trim()
 
   const html = readFileSync(join(dir, 'index.html'), 'utf8')
-  const { packets, records } = JSON.parse(html.split('id="data">')[1].split('</script>')[0])
+  const { packets, records, german } = JSON.parse(html.split('id="data">')[1].split('</script>')[0])
+  records.push(...(german?.records ?? []))
   const recordsById = new Map(records.map((r) => [r.id, r]))
   const pages = new Set([
     ...packets.map((x) => '/review/' + x.id + '.html'),
@@ -178,6 +216,7 @@ export function studioServer(
     return row
   }
 
+  const d1 = createD1Adapter(db)
   const localAutoLogin = Boolean(options.localAutoLogin)
   let code = secret(),
     expires = Date.now() + 10 * 60000,
@@ -195,7 +234,7 @@ export function studioServer(
       'Content-Security-Policy':
         "default-src 'none'; script-src 'nonce-" +
         nonce +
-        "'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://admin.poliglotta.org; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
     }
     function send(status, text = '', type = 'text/plain') {
       res.writeHead(status, { ...headers, 'Content-Type': type + '; charset=utf-8' })
@@ -216,6 +255,65 @@ export function studioServer(
     try {
       const parsedUrl = new URL(req.url || '/', origin)
       const path = parsedUrl.pathname
+      // Local Cloudflare D1 simulator: delegate learner/account/sync/reputation API routes to apps/admin Worker.
+      if (
+        path.startsWith('/api/auth/') ||
+        path === '/api/me' ||
+        path.startsWith('/api/me/') ||
+        path === '/api/leaderboard' ||
+        path === '/api/reports' ||
+        path === '/api/votes' ||
+        path === '/api/reputation/me' ||
+        path.startsWith('/api/review/')
+      ) {
+        const reqOrigin = req.headers.origin || ''
+        const corsHeaders = {
+          'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+          ...( /^http:\/\/(localhost|127\.0\.0\.1):[0-9]+$/.test(reqOrigin)
+            ? { 'Access-Control-Allow-Origin': reqOrigin, Vary: 'Origin' }
+            : {}),
+        }
+        if (req.method === 'OPTIONS') {
+          res.writeHead(204, corsHeaders)
+          res.end()
+          return
+        }
+        const chunks = []
+        let totalBytes = 0
+        if (!['GET', 'HEAD'].includes(req.method || 'GET')) {
+          for await (const chunk of req) {
+            totalBytes += chunk.length
+            if (totalBytes > 600 * 1024) {
+              res.writeHead(413, { ...corsHeaders, 'Content-Type': 'application/json; charset=utf-8' })
+              res.end(JSON.stringify({ error: 'Payload too large' }))
+              return
+            }
+            chunks.push(chunk)
+          }
+        }
+        const fwdHeaders = new Headers()
+        for (const [k, v] of Object.entries(req.headers)) {
+          if (typeof v === 'string') fwdHeaders.set(k, v)
+        }
+        const workerReq = new Request(origin + (req.url || path), {
+          method: req.method,
+          headers: fwdHeaders,
+          body: chunks.length ? Buffer.concat(chunks) : undefined,
+        })
+        const workerRes = await worker.fetch(workerReq, { DB: d1 })
+        const outHeaders = {}
+        workerRes.headers.forEach((v, k) => {
+          outHeaders[k.toLowerCase()] = v
+        })
+        for (const [k, v] of Object.entries(corsHeaders)) {
+          const lk = k.toLowerCase()
+          if (!outHeaders[lk]) outHeaders[lk] = v
+        }
+        res.writeHead(workerRes.status, outHeaders)
+        res.end(Buffer.from(await workerRes.arrayBuffer()))
+        return
+      }
       if (req.headers.host !== origin.slice(7) || !['GET', 'POST'].includes(req.method)) return send(403)
       const post = req.method === 'POST'
       if (path === '/favicon.svg' && !post) {
@@ -343,7 +441,31 @@ export function studioServer(
         session = null
         sessionUser = null
         headers['Set-Cookie'] = 'pgstudio=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'
-        return send(200, 'Sessione chiusa. Riavvia il server per un nuovo accesso.')
+        const homeUrl =
+          process.env.HOME_URL ||
+          'http://127.0.0.1:' + (process.env.PREVIEW_PORT || '4173') + '/'
+        headers['Location'] = homeUrl
+        return send(303)
+      }
+      if (path === '/verdicts' && post) {
+        const parsed = JSON.parse(body || '{}')
+        const recordId = typeof parsed.record_id === 'string' ? parsed.record_id.trim() : ''
+        const verdict = typeof parsed.verdict === 'string' ? parsed.verdict.trim() : ''
+        if (!ids.has(recordId) || !['correct', 'wrong', 'edited'].includes(verdict)) {
+          return json({ error: 'Invalid record_id or verdict' }, 400)
+        }
+        const note = typeof parsed.note === 'string' ? parsed.note.trim().slice(0, 2000) : null
+        const editedRaw = parsed.edited_payload
+        const editedPayload =
+          editedRaw === undefined || editedRaw === null
+            ? null
+            : (typeof editedRaw === 'string' ? editedRaw : JSON.stringify(editedRaw)).slice(0, 20000)
+        const verdictId = crypto.randomUUID()
+        const now = new Date().toISOString()
+        db.prepare(
+          'INSERT INTO teacher_verdicts (id, record_id, teacher_id, verdict, edited_payload, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        ).run(verdictId, recordId, String(sessionUser || 'local-admin'), verdict, editedPayload, note || null, now)
+        return json({ verdict_id: verdictId, record_id: recordId, verdict, created_at: now }, 201)
       }
       if (path === '/reports') {
         if (post) {
@@ -394,15 +516,14 @@ if (import.meta.filename === process.argv[1]) {
     if (err.code === 'EADDRINUSE') {
       console.error(`\nPorta ${port} già occupata (admin server già avviato?).`)
       console.error(`Chiudi l'istanza precedente oppure avvia su un'altra porta:`)
-      console.error(`  PORT=${port + 1} ADMIN_EMAIL=${adminEmail || 'admin@example.org'} ./0_admin.sh\n`)
+      console.error(`  PORT=${port + 1} ADMIN_EMAIL=${adminEmail || 'admin@example.org'} ./0_start.sh --admin\n`)
       process.exit(1)
     }
     throw err
   })
   server.listen(port, '127.0.0.1', () => {
     if (localAutoLogin) {
-      console.log(`Poliglotta Admin locale (accesso diretto 127.0.0.1) → http://127.0.0.1:${port}/`)
-      console.log('Per testare la schermata login/TOTP: LOCAL_AUTO_LOGIN=0 ./0_admin.sh')
+      console.log(`admin: http://127.0.0.1:${port}/`)
     } else {
       console.log(`Poliglotta Admin locale → http://127.0.0.1:${port}/`)
       if (createdAccount) {
@@ -414,10 +535,9 @@ if (import.meta.filename === process.argv[1]) {
       } else if (adminEmail) {
         console.log('\nAccount admin esistente per ' + adminEmail + ' (usa ADMIN_RESET=1 per rigenerare credenziali e TOTP).')
       } else {
-        console.log('\nPer configurare Email + Password + TOTP: ADMIN_EMAIL=admin@example.org ./0_admin.sh')
+        console.log('\nPer configurare Email + Password + TOTP: ADMIN_EMAIL=admin@example.org ./0_start.sh --admin')
       }
       console.log('\nCodice monouso alternativo (valido 10 min):\n' + code)
     }
-    console.log('\nAPI revisore LLM (Bearer token): http://127.0.0.1:' + port + '/api/agent/manifest')
   })
 }

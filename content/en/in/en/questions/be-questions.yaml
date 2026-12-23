@@ -1,114 +1,108 @@
 item: be-questions
 questions:
-- id: be-questions-0001
-  explanation: Is your dad at home? The following subject is third-person singular.
-  status: draft
-  distractors:
-    '0': The following subject is third-person singular.
-- id: be-questions-0002
-  explanation: Is the library open? The following subject is third-person singular.
-  status: draft
-- id: be-questions-0003
-  explanation: Is she your friend? The following subject is third-person singular.
-  status: draft
-- id: be-questions-0004
-  explanation: Is this your seat? The following subject is third-person singular.
-  status: draft
-  distractors:
-    '1': The following subject is third-person singular.
-- id: be-questions-0005
-  explanation: Are we late? The subject after the verb is plural.
-  status: draft
-  distractors:
-    '1': The subject after the verb is plural.
-- id: be-questions-0006
-  explanation: Are the children asleep? The subject after the verb is plural.
-  status: draft
-- id: be-questions-0007
-  explanation: Are they in London? The subject after the verb is plural.
-  status: draft
-- id: be-questions-0008
-  explanation: Are your bags heavy? The subject after the verb is plural.
-  status: draft
-  distractors:
-    '0': The subject after the verb is plural.
-- id: be-questions-0009
-  explanation: Am I right? I still takes am after inversion.
-  status: draft
-  distractors:
-    '0': I still takes am after inversion.
-- id: be-questions-0010
-  explanation: Am I on time? I still takes am after inversion.
-  status: draft
-- id: be-questions-0011
-  explanation: Am I next? I still takes am after inversion.
-  status: draft
-- id: be-questions-0012
-  explanation: Am I in the photo? I still takes am after inversion.
-  status: draft
-  distractors:
-    '1': I still takes am after inversion.
-- id: be-questions-0013
-  explanation: Are you hungry? Ask about a state with be. Put are before you.
-  status: draft
-  distractors:
-    '1': Ask about a state with be. Put are before you.
-- id: be-questions-0014
-  explanation: Are you a student? Ask about a state with be. Put are before you.
-  status: draft
-- id: be-questions-0015
-  explanation: Are you ready now? Ask about a state with be. Put are before you.
-  status: draft
-- id: be-questions-0016
-  explanation: Are you at the park? Ask about a state with be. Put are before you.
-  status: draft
-  distractors:
-    '0': Ask about a state with be. Put are before you.
-- id: be-questions-0017
-  explanation: Is the dog in bed? — For a yes/no question move am, is or are before the subject. Keep the rest of
-    the sentence in order. Do not add do.
-  status: draft
-- id: be-questions-0018
-  explanation: Are the shops closed? — For a yes/no question move am, is or are before the subject. Keep the rest
-    of the sentence in order. Do not add do.
-  status: draft
-- id: be-questions-0019
-  explanation: Am I first? — For a yes/no question move am, is or are before the subject. Keep the rest of the sentence
-    in order. Do not add do.
-  status: draft
-- id: be-questions-0020
-  explanation: Is your sister a pilot? — For a yes/no question move am, is or are before the subject. Keep the rest
-    of the sentence in order. Do not add do.
-  status: draft
-- id: be-questions-0021
-  explanation: Are you at the airport? — For a yes/no question move am, is or are before the subject. Keep the rest
-    of the sentence in order. Do not add do.
-  status: draft
-- id: be-questions-0022
-  explanation: Are we on the right train? — For a yes/no question move am, is or are before the subject. Keep the
-    rest of the sentence in order. Do not add do.
-  status: draft
-- id: be-questions-0023
-  explanation: Is she busy? — For a yes/no question move am, is or are before the subject. Keep the rest of the
-    sentence in order. Do not add do.
-  status: draft
-- id: be-questions-0024
-  explanation: Am I early? — For a yes/no question move am, is or are before the subject. Keep the rest of the sentence
-    in order. Do not add do.
-  status: draft
-- id: be-questions-0025
-  explanation: Are the bags ready? — For a yes/no question move am, is or are before the subject. Keep the rest
-    of the sentence in order. Do not add do.
-  status: draft
-- id: be-questions-0026
-  explanation: Is the milk warm? — For a yes/no question move am, is or are before the subject. Keep the rest of
-    the sentence in order. Do not add do.
-  status: draft
-- id: be-questions-0027
-  explanation: Are you free? — For a yes/no question move am, is or are before the subject. Keep the rest of the
-    sentence in order. Do not add do.
-  status: draft
-- id: be-questions-0028
-  explanation: Are they safe? — For a yes/no question move am, is or are before the subject. Keep the rest of the
-    sentence in order. Do not add do.
-  status: draft
+  - id: be-questions-0001
+    explanation: Is your dad at home? The singular subject comes just after the verb. Try changing the question
+      back to a statement, as in The library is open.
+    status: draft
+    distractors:
+      "0": The singular subject comes just after the verb. Try changing the question back to a statement, as in The
+        library is open.
+  - id: be-questions-0002
+    explanation: Is the library open? The singular subject comes just after the verb. Try changing the question
+      back to a statement, as in The library is open.
+    status: draft
+  - id: be-questions-0003
+    explanation: Is she your friend? The singular subject comes just after the verb. Try changing the question
+      back to a statement, as in The library is open.
+    status: draft
+  - id: be-questions-0004
+    explanation: Is this your seat? The singular subject comes just after the verb. Try changing the question back
+      to a statement, as in The library is open.
+    status: draft
+    distractors:
+      "1": The singular subject comes just after the verb. Try changing the question back to a statement, as in The
+        library is open.
+  - id: be-questions-0005
+    explanation: Are we late? The subject after the verb is plural.
+    status: draft
+    distractors:
+      "1": The subject after the verb is plural.
+  - id: be-questions-0006
+    explanation: Are the children asleep? The subject after the verb is plural.
+    status: draft
+  - id: be-questions-0007
+    explanation: Are they in London? The subject after the verb is plural.
+    status: draft
+  - id: be-questions-0008
+    explanation: Are your bags heavy? The subject after the verb is plural.
+    status: draft
+    distractors:
+      "0": The subject after the verb is plural.
+  - id: be-questions-0009
+    explanation: Am I right? I still takes am after inversion.
+    status: draft
+    distractors:
+      "0": I still takes am after inversion.
+  - id: be-questions-0010
+    explanation: Am I on time? I still takes am after inversion.
+    status: draft
+  - id: be-questions-0011
+    explanation: Am I next? I still takes am after inversion.
+    status: draft
+  - id: be-questions-0012
+    explanation: Am I in the photo? I still takes am after inversion.
+    status: draft
+    distractors:
+      "1": I still takes am after inversion.
+  - id: be-questions-0013
+    explanation: Are you hungry? Ask about a state with be. Put are before you.
+    status: draft
+    distractors:
+      "1": Ask about a state with be. Put are before you.
+  - id: be-questions-0014
+    explanation: Are you a student? Ask about a state with be. Put are before you.
+    status: draft
+  - id: be-questions-0015
+    explanation: Are you ready now? Ask about a state with be. Put are before you.
+    status: draft
+  - id: be-questions-0016
+    explanation: Are you at the park? Ask about a state with be. Put are before you.
+    status: draft
+    distractors:
+      "0": Ask about a state with be. Put are before you.
+  - id: be-questions-0017
+    explanation: Is the dog in bed? To form a question with "be", move "Is" before the subject "the dog".
+    status: draft
+  - id: be-questions-0018
+    explanation: Are the shops closed? "The shops" is plural, so the question begins with "Are".
+    status: draft
+  - id: be-questions-0019
+    explanation: Am I first? With "I", invert "I am" into "Am I".
+    status: draft
+  - id: be-questions-0020
+    explanation: Is your sister a pilot? "Your sister" is singular, so start the question with "Is".
+    status: draft
+  - id: be-questions-0021
+    explanation: Are you at the airport? With "you", place "Are" before the pronoun.
+    status: draft
+  - id: be-questions-0022
+    explanation: Are we on the right train? With "we", invert to "Are we".
+    status: draft
+  - id: be-questions-0023
+    explanation: Is she busy? Move "is" in front of "she" to turn the statement into a question.
+    status: draft
+  - id: be-questions-0024
+    explanation: Am I early? Invert "I am" to "Am I" to form the question.
+    status: draft
+  - id: be-questions-0025
+    explanation: Are the bags ready? Move "are" before the entire subject "the bags".
+    status: draft
+  - id: be-questions-0026
+    explanation: 'Is the milk warm? "The milk" is singular: put "is" before "the milk".'
+    status: draft
+  - id: be-questions-0027
+    explanation: 'Are you free? Swap subject and verb: "You are" becomes "Are you".'
+    status: draft
+  - id: be-questions-0028
+    explanation: Are they safe? Swap "They are" to "Are they" at the start of the question.
+    status: draft

@@ -1,0 +1,260 @@
+/* Shared Poliglotta Design System primitives.
+ * Consumed by Landing, Portal, Learning Path, Review/Admin Console, and Downloads.
+ * Uses only tokens from scripts/ui/tokens.css so theme changes propagate uniformly.
+ */
+
+:root {
+  --radius-sm: 0.45rem;
+  --radius-md: 0.75rem;
+  --radius-pill: 999px;
+  --focus-ring: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+/* --- Cards --- */
+.pg-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.2rem;
+}
+
+/* --- Pills & Badges --- */
+.pg-pill,
+.review-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font: 600 0.76rem/1.2 var(--font-sans);
+  letter-spacing: 0.01em;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.sc-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 550;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sc-badge-good {
+  color: var(--good);
+  border-color: var(--good);
+}
+
+.sc-badge-bad {
+  color: var(--bad);
+  border-color: var(--bad);
+  background: transparent;
+  cursor: pointer;
+}
+
+.pg-pill.is-good,
+.review-pill-verdict.is-good {
+  color: #165e36;
+  background: color-mix(in srgb, #1d7a46 13%, var(--card));
+  border-color: color-mix(in srgb, #1d7a46 42%, var(--rule));
+}
+
+.pg-pill.is-bad,
+.review-pill-verdict.is-bad {
+  color: #96281f;
+  background: color-mix(in srgb, #b83227 12%, var(--card));
+  border-color: color-mix(in srgb, #b83227 42%, var(--rule));
+}
+
+.pg-pill.is-warn,
+.review-pill-verdict.is-warn {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--card));
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--rule));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='paper']) .pg-pill.is-good,
+  :root:not([data-theme='light']):not([data-theme='paper']) .review-pill-verdict.is-good {
+    color: #6ee09e;
+    background: color-mix(in srgb, #34a866 18%, var(--card));
+    border-color: color-mix(in srgb, #34a866 48%, var(--rule));
+  }
+  :root:not([data-theme='light']):not([data-theme='paper']) .pg-pill.is-bad,
+  :root:not([data-theme='light']):not([data-theme='paper']) .review-pill-verdict.is-bad {
+    color: #ff9c92;
+    background: color-mix(in srgb, #e05a4d 18%, var(--card));
+    border-color: color-mix(in srgb, #e05a4d 48%, var(--rule));
+  }
+}
+
+:root[data-theme='night'] .pg-pill.is-good,
+:root[data-theme='night'] .review-pill-verdict.is-good {
+  color: #6ee09e;
+  background: color-mix(in srgb, #34a866 18%, var(--card));
+  border-color: color-mix(in srgb, #34a866 48%, var(--rule));
+}
+
+:root[data-theme='night'] .pg-pill.is-bad,
+:root[data-theme='night'] .review-pill-verdict.is-bad {
+  color: #ff9c92;
+  background: color-mix(in srgb, #e05a4d 18%, var(--card));
+  border-color: color-mix(in srgb, #e05a4d 48%, var(--rule));
+}
+
+/* --- Keyboard Hints --- */
+.pg-kbd,
+.review-actions kbd,
+.review-edit-toggle kbd,
+.review-verdict-pill kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.28rem;
+  font: 700 0.7rem/1 var(--font-mono);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  color: inherit;
+  flex-shrink: 0;
+}
+
+/* --- Progress Bars --- */
+.pg-progress-track,
+.sc-bar-track {
+  width: 100%;
+  height: 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.pg-progress-fill,
+.sc-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+/* --- Toast Notifications --- */
+.pg-toast,
+.portal-toast {
+  position: fixed;
+  inset-block-end: 1.5rem;
+  inset-inline-start: 50%;
+  transform: translate(-50%, 1rem);
+  z-index: 60;
+  padding: 0.68rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 0.9rem/1.2 var(--font-sans);
+  box-shadow: 0 10px 28px color-mix(in srgb, #000 22%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  max-width: calc(100vw - 2rem);
+  white-space: nowrap;
+}
+
+.pg-toast.is-visible,
+.portal-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.pg-toast.is-good,
+.portal-toast.is-good {
+  background: #1d7a46;
+  color: #ffffff;
+}
+
+.pg-toast.is-bad,
+.portal-toast.is-bad {
+  background: #b83227;
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='paper']) .pg-toast.is-good,
+  :root:not([data-theme='light']):not([data-theme='paper']) .portal-toast.is-good {
+    background: #34a866;
+    color: #081a10;
+  }
+  :root:not([data-theme='light']):not([data-theme='paper']) .pg-toast.is-bad,
+  :root:not([data-theme='light']):not([data-theme='paper']) .portal-toast.is-bad {
+    background: #e05a4d;
+    color: #1f0806;
+  }
+}
+
+:root[data-theme='night'] .pg-toast.is-good,
+:root[data-theme='night'] .portal-toast.is-good {
+  background: #34a866;
+  color: #081a10;
+}
+
+:root[data-theme='night'] .pg-toast.is-bad,
+:root[data-theme='night'] .portal-toast.is-bad {
+  background: #e05a4d;
+  color: #1f0806;
+}
+
+/* --- Buttons & Inputs --- */
+.pg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.35rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 0.88rem/1.2 var(--font-sans);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.pg-btn:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+.pg-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.pg-btn-danger {
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 45%, var(--rule));
+}
+
+.pg-input,
+.pg-select {
+  min-height: 2.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+.pg-input:focus,
+.pg-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}

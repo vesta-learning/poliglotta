@@ -1,103 +1,96 @@
 item: definite-article
 questions:
-- id: definite-article-0001
-  explanation: I have one dog. The dog is brown. Stai riprendendo proprio l’oggetto già introdotto.
-  status: draft
-  distractors:
-    '0': Stai riprendendo proprio l’oggetto già introdotto.
-- id: definite-article-0002
-  explanation: We rent one flat. The flat is tiny. Stai riprendendo proprio l’oggetto già introdotto.
-  status: draft
-  distractors:
-    '1': Stai riprendendo proprio l’oggetto già introdotto.
-- id: definite-article-0003
-  explanation: I buy a book. The book costs five pounds. Stai riprendendo proprio l’oggetto già introdotto.
-  status: draft
-- id: definite-article-0004
-  explanation: He opens a box. The box is empty. Stai riprendendo proprio l’oggetto già introdotto.
-  status: draft
-  distractors:
-    '1': Stai riprendendo proprio l’oggetto già introdotto.
-- id: definite-article-0005
-  explanation: We see a ship. The ship is white. Stai riprendendo proprio l’oggetto già introdotto.
-  status: draft
-  distractors:
-    '0': Stai riprendendo proprio l’oggetto già introdotto.
-- id: definite-article-0006
-  explanation: I find a key. The key is old. Stai riprendendo proprio l’oggetto già introdotto.
-  status: draft
-- id: definite-article-0007
-  explanation: I buy three apples and wash the apples. Il gruppo è già identificato e plurale. This è singolare.
-  status: draft
-  distractors:
-    '1': Il gruppo è già identificato e plurale. This è singolare.
-- id: definite-article-0008
-  explanation: She finds two eggs and cooks the eggs. Il gruppo è già identificato e plurale. This è singolare.
-  status: draft
-  distractors:
-    '0': Il gruppo è già identificato e plurale. This è singolare.
-- id: definite-article-0009
-  explanation: He sees two owls and draws the owls. Il gruppo è già identificato e plurale. This è singolare.
-  status: draft
-- id: definite-article-0010
-  explanation: I get four oranges and peel the oranges. Il gruppo è già identificato e plurale. This è singolare.
-  status: draft
-  distractors:
-    '0': Il gruppo è già identificato e plurale. This è singolare.
-- id: definite-article-0011
-  explanation: We see two islands and visit the islands. Il gruppo è già identificato e plurale. This è singolare.
-  status: draft
-  distractors:
-    '1': Il gruppo è già identificato e plurale. This è singolare.
-- id: definite-article-0012
-  explanation: She finds two old photos and keeps the old photos. Il gruppo è già identificato e plurale. This è
-    singolare.
-  status: draft
-- id: definite-article-0013
-  explanation: I open the window. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di quello,
-    chi ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
-- id: definite-article-0014
-  explanation: She closes the gate. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di quello,
-    chi ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
-- id: definite-article-0015
-  explanation: We find the key. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di quello, chi
-    ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
-- id: definite-article-0016
-  explanation: He washes the car. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di quello,
-    chi ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
-- id: definite-article-0017
-  explanation: They paint the wall. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di quello,
-    chi ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
-- id: definite-article-0018
-  explanation: You know the answer. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di quello,
-    chi ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
-- id: definite-article-0019
-  explanation: The same bird sings. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di quello,
-    chi ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
-- id: definite-article-0020
-  explanation: The same woman sits down. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di
-    quello, chi ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
-- id: definite-article-0021
-  explanation: I open the same gift. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di quello,
-    chi ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
-- id: definite-article-0022
-  explanation: We use the same address. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di quello,
-    chi ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
-- id: definite-article-0023
-  explanation: He keeps the same map. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di quello,
-    chi ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
-- id: definite-article-0024
-  explanation: The same cat follows her. — Quando presenti un oggetto nuovo usa a o an. Se poi parli proprio di
-    quello, chi ascolta può identificarlo e usi the. The funziona anche al plurale.
-  status: draft
+  - id: definite-article-0001
+    explanation: I have one dog. The dog is brown. «The dog» riprende «one dog». Il lettore sa già di quale dog si parla.
+    status: draft
+    distractors:
+      "0": These richiede un nome plurale. Qui dog è singolare.
+  - id: definite-article-0002
+    explanation: We rent one flat. The flat is tiny. «The flat» riprende «one flat». Il lettore sa già di quale flat si parla.
+    status: draft
+    distractors:
+      "1": These richiede un nome plurale. Qui flat è singolare.
+  - id: definite-article-0003
+    explanation: I buy a book. The book costs five pounds. «The book» riprende «a book». Il lettore sa già di quale book si parla.
+    status: draft
+  - id: definite-article-0004
+    explanation: He opens a box. The box is empty. «The box» riprende «a box». Il lettore sa già di quale box si parla.
+    status: draft
+    distractors:
+      "1": These richiede un nome plurale. Qui box è singolare.
+  - id: definite-article-0005
+    explanation: We see a ship. The ship is white. «The ship» riprende «a ship». Il lettore sa già di quale ship si parla.
+    status: draft
+    distractors:
+      "0": These richiede un nome plurale. Qui ship è singolare.
+  - id: definite-article-0006
+    explanation: I find a key. The key is old. «The key» riprende «a key». Il lettore sa già di quale key si parla.
+    status: draft
+  - id: definite-article-0007
+    explanation: I buy three apples and wash the apples. Sai già di quale gruppo si parla. The vale anche al
+      plurale. A e an richiedono un nome singolare.
+    status: draft
+    distractors:
+      "1": Sai già di quale gruppo si parla. The vale anche al plurale. A e an richiedono un nome singolare.
+  - id: definite-article-0008
+    explanation: She finds two eggs and cooks the eggs. Sai già di quale gruppo si parla. The vale anche al
+      plurale. A e an richiedono un nome singolare.
+    status: draft
+    distractors:
+      "0": Sai già di quale gruppo si parla. The vale anche al plurale. A e an richiedono un nome singolare.
+  - id: definite-article-0009
+    explanation: He sees two owls and draws the owls. Sai già di quale gruppo si parla. The vale anche al plurale.
+      A e an richiedono un nome singolare.
+    status: draft
+  - id: definite-article-0010
+    explanation: I get four oranges and peel the oranges. Sai già di quale gruppo si parla. The vale anche al
+      plurale. A e an richiedono un nome singolare.
+    status: draft
+    distractors:
+      "0": Sai già di quale gruppo si parla. The vale anche al plurale. A e an richiedono un nome singolare.
+  - id: definite-article-0011
+    explanation: We see two islands and visit the islands. Sai già di quale gruppo si parla. The vale anche al
+      plurale. A e an richiedono un nome singolare.
+    status: draft
+    distractors:
+      "1": Sai già di quale gruppo si parla. The vale anche al plurale. A e an richiedono un nome singolare.
+  - id: definite-article-0012
+    explanation: She finds two old photos and keeps the old photos. Sai già di quale gruppo si parla. The vale
+      anche al plurale. A e an richiedono un nome singolare.
+    status: draft
+  - id: definite-article-0013
+    explanation: I open the window. «The» indica una finestra precisa, che chi parla e chi ascolta conoscono.
+    status: draft
+  - id: definite-article-0014
+    explanation: She closes the gate. Si usa «the» perché si riferisce al cancello specifico di cui si parla.
+    status: draft
+  - id: definite-article-0015
+    explanation: We find the key. «The key» identifica la chiave precisa che stavamo cercando.
+    status: draft
+  - id: definite-article-0016
+    explanation: He washes the car. Con «the» ci si riferisce a un’auto precisa (per esempio quella di famiglia).
+    status: draft
+  - id: definite-article-0017
+    explanation: They paint the wall. «The wall» indica il muro determinato della stanza o casa di cui si tratta.
+    status: draft
+  - id: definite-article-0018
+    explanation: "You know the answer. «The answer» è specifica: la risposta a questa domanda precisa."
+    status: draft
+  - id: definite-article-0019
+    explanation: The same bird sings. La prima volta si dice «a bird»; quando se ne riparla (e con «same») si usa «The».
+    status: draft
+  - id: definite-article-0020
+    explanation: The same woman sits down. L’articolo diventa «The» perché la donna è già stata nominata.
+    status: draft
+  - id: definite-article-0021
+    explanation: I open the same gift. Si usa «the» per richiamare un oggetto appena menzionato («a gift»).
+    status: draft
+  - id: definite-article-0022
+    explanation: "We use the same address. L’indirizzo è ormai noto dalla frase precedente: serve «the»."
+    status: draft
+  - id: definite-article-0023
+    explanation: He keeps the same map. La mappa non è più generica ma specifica («the same map»).
+    status: draft
+  - id: definite-article-0024
+    explanation: The same cat follows her. Dopo «a cat», il secondo riferimento richiede sempre «The».
+    status: draft

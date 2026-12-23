@@ -1,106 +1,90 @@
 item: some-any
 questions:
-- id: some-any-0001
-  explanation: The fridge is empty. We don't have any milk. The negative means zero here. Use any for that meaning.
-  status: draft
-  distractors:
-    '0': The negative means zero here. Use any for that meaning.
-- id: some-any-0002
-  explanation: There isn't any bread left at all. The negative means zero here. Use any for that meaning.
-  status: draft
-  distractors:
-    '1': The negative means zero here. Use any for that meaning.
-- id: some-any-0003
-  explanation: We haven't got any eggs at all. The negative means zero here. Use any for that meaning.
-  status: draft
-- id: some-any-0004
-  explanation: I don't have any money at all. The negative means zero here. Use any for that meaning.
-  status: draft
-  distractors:
-    '1': The negative means zero here. Use any for that meaning.
-- id: some-any-0005
-  explanation: There aren't any chairs here at all. The negative means zero here. Use any for that meaning.
-  status: draft
-  distractors:
-    '0': The negative means zero here. Use any for that meaning.
-- id: some-any-0006
-  explanation: She hasn't got any bags at all. The negative means zero here. Use any for that meaning.
-  status: draft
-- id: some-any-0007
-  explanation: We have some oranges. The quantity is unspecified and the noun is plural. A is singular.
-  status: draft
-  distractors:
-    '1': The quantity is unspecified and the noun is plural. A is singular.
-- id: some-any-0008
-  explanation: She buys some apples. The quantity is unspecified and the noun is plural. A is singular.
-  status: draft
-  distractors:
-    '0': The quantity is unspecified and the noun is plural. A is singular.
-- id: some-any-0009
-  explanation: I see some birds. The quantity is unspecified and the noun is plural. A is singular.
-  status: draft
-- id: some-any-0010
-  explanation: There are some cups here. The quantity is unspecified and the noun is plural. A is singular.
-  status: draft
-  distractors:
-    '0': The quantity is unspecified and the noun is plural. A is singular.
-- id: some-any-0011
-  explanation: He brings some flowers. The quantity is unspecified and the noun is plural. A is singular.
-  status: draft
-  distractors:
-    '1': The quantity is unspecified and the noun is plural. A is singular.
-- id: some-any-0012
-  explanation: They need some plates. The quantity is unspecified and the noun is plural. A is singular.
-  status: draft
-- id: some-any-0013
-  explanation: There is some rice. — Use some for an unspecified amount in positive statements and usually any in
-    negatives and neutral questions. Offers and requests can take some, as in Would you like some tea?
-  status: draft
-- id: some-any-0014
-  explanation: Are there any pears? — Use some for an unspecified amount in positive statements and usually any
-    in negatives and neutral questions. Offers and requests can take some, as in Would you like some tea?
-  status: draft
-- id: some-any-0015
-  explanation: We have some cheese. — Use some for an unspecified amount in positive statements and usually any
-    in negatives and neutral questions. Offers and requests can take some, as in Would you like some tea?
-  status: draft
-- id: some-any-0016
-  explanation: She needs some help. — Use some for an unspecified amount in positive statements and usually any
-    in negatives and neutral questions. Offers and requests can take some, as in Would you like some tea?
-  status: draft
-- id: some-any-0017
-  explanation: They don't have any pets. — Use some for an unspecified amount in positive statements and usually
-    any in negatives and neutral questions. Offers and requests can take some, as in Would you like some tea?
-  status: draft
-- id: some-any-0018
-  explanation: Is there any salt? — Use some for an unspecified amount in positive statements and usually any in
-    negatives and neutral questions. Offers and requests can take some, as in Would you like some tea?
-  status: draft
-- id: some-any-0019
-  explanation: We don't have any fruit at all. — Use some for an unspecified amount in positive statements and usually
-    any in negatives and neutral questions. Offers and requests can take some, as in Would you like some tea?
-  status: draft
-- id: some-any-0020
-  explanation: There aren't any carrots at all. — Use some for an unspecified amount in positive statements and
-    usually any in negatives and neutral questions. Offers and requests can take some, as in Would you like some
-    tea?
-  status: draft
-- id: some-any-0021
-  explanation: I don't need any help at all. — Use some for an unspecified amount in positive statements and usually
-    any in negatives and neutral questions. Offers and requests can take some, as in Would you like some tea?
-  status: draft
-- id: some-any-0022
-  explanation: I have some pens. (+ some or any) — Use some for an unspecified amount in positive statements and
-    usually any in negatives and neutral questions. Offers and requests can take some, as in Would you like some
-    tea?
-  status: draft
-- id: some-any-0023
-  explanation: There is some rice. (+ some or any) — Use some for an unspecified amount in positive statements and
-    usually any in negatives and neutral questions. Offers and requests can take some, as in Would you like some
-    tea?
-  status: draft
-- id: some-any-0024
-  explanation: They own some bikes. (+ some or any) — Use some for an unspecified amount in positive statements
-    and usually any in negatives and neutral questions. Offers and requests can take some, as in Would you like
-    some tea?
-  status: draft
+  - id: some-any-0001
+    explanation: The fridge is empty. We don't have any milk. The negative means zero here. Use any for that meaning.
+    status: draft
+    distractors:
+      "0": The negative means zero here. Use any for that meaning.
+  - id: some-any-0002
+    explanation: There isn't any bread left at all. The negative means zero here. Use any for that meaning.
+    status: draft
+    distractors:
+      "1": The negative means zero here. Use any for that meaning.
+  - id: some-any-0003
+    explanation: We haven't got any eggs at all. The negative means zero here. Use any for that meaning.
+    status: draft
+  - id: some-any-0004
+    explanation: I don't have any money at all. The negative means zero here. Use any for that meaning.
+    status: draft
+    distractors:
+      "1": The negative means zero here. Use any for that meaning.
+  - id: some-any-0005
+    explanation: There aren't any chairs here at all. The negative means zero here. Use any for that meaning.
+    status: draft
+    distractors:
+      "0": The negative means zero here. Use any for that meaning.
+  - id: some-any-0006
+    explanation: She hasn't got any bags at all. The negative means zero here. Use any for that meaning.
+    status: draft
+  - id: some-any-0007
+    explanation: We have some oranges. The quantity is unspecified and the noun is plural. A is singular.
+    status: draft
+    distractors:
+      "1": The quantity is unspecified and the noun is plural. A is singular.
+  - id: some-any-0008
+    explanation: She buys some apples. The quantity is unspecified and the noun is plural. A is singular.
+    status: draft
+    distractors:
+      "0": The quantity is unspecified and the noun is plural. A is singular.
+  - id: some-any-0009
+    explanation: I see some birds. The quantity is unspecified and the noun is plural. A is singular.
+    status: draft
+  - id: some-any-0010
+    explanation: There are some cups here. The quantity is unspecified and the noun is plural. A is singular.
+    status: draft
+    distractors:
+      "0": The quantity is unspecified and the noun is plural. A is singular.
+  - id: some-any-0011
+    explanation: He brings some flowers. The quantity is unspecified and the noun is plural. A is singular.
+    status: draft
+    distractors:
+      "1": The quantity is unspecified and the noun is plural. A is singular.
+  - id: some-any-0012
+    explanation: They need some plates. The quantity is unspecified and the noun is plural. A is singular.
+    status: draft
+  - id: some-any-0013
+    explanation: There is some rice. In an affirmative sentence with an uncountable noun ("rice"), use "some".
+    status: draft
+  - id: some-any-0014
+    explanation: Are there any pears? In ordinary plural questions ("pears"), use "any".
+    status: draft
+  - id: some-any-0015
+    explanation: We have some cheese. The sentence is positive, so use "some" with uncountable "cheese".
+    status: draft
+  - id: some-any-0016
+    explanation: She needs some help. In a positive sentence with uncountable "help", choose "some".
+    status: draft
+  - id: some-any-0017
+    explanation: They don't have any pets. After the negative "don't have", use "any" with plural "pets".
+    status: draft
+  - id: some-any-0018
+    explanation: Is there any salt? In a question asking whether salt exists, use "any".
+    status: draft
+  - id: some-any-0019
+    explanation: We don't have any fruit at all. When the sentence turns negative ("don't have"), "some" changes to "any".
+    status: draft
+  - id: some-any-0020
+    explanation: There aren't any carrots at all. With the negative "aren't", "some" becomes "any".
+    status: draft
+  - id: some-any-0021
+    explanation: I don't need any help at all. After "don't need", replace "some" with "any".
+    status: draft
+  - id: some-any-0022
+    explanation: I have some pens. In a positive sentence, switch "any" back to "some".
+    status: draft
+  - id: some-any-0023
+    explanation: There is some rice. In the positive sentence with "rice", use "some".
+    status: draft
+  - id: some-any-0024
+    explanation: They own some bikes. In a positive sentence with plural "bikes", use "some".
+    status: draft

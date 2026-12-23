@@ -17,13 +17,12 @@ npm ci
 
 | Command | What it opens |
 |---|---|
-| `./0_admin.sh` | Local Admin & Teacher Review Console (`LOCAL_AUTO_LOGIN=1` direct access) → `http://127.0.0.1:8791/` |
-| `./1_preview.sh` | Full learner preview (180 English A1–C2 topics, German A1–C2 preview, `/downloads/`) → `http://127.0.0.1:4173/` |
+| `./0_start.sh` | Starts both learner preview (`http://127.0.0.1:4173/`) and local Admin & Teacher Review Console (`http://127.0.0.1:8791/`, `LOCAL_AUTO_LOGIN=1`). Optional flags: `--home` or `--admin`. |
 
 Set up a persistent local admin password + TOTP secret when testing authenticated login:
 
 ```bash
-ADMIN_EMAIL=admin@example.org ./0_admin.sh
+ADMIN_EMAIL=admin@example.org ./0_start.sh --admin
 # Save the printed password, TOTP secret, and otpauth:// URI in your password manager.
 # Optional env vars: PORT=8792 (if 8791 is busy), ADMIN_RESET=1 (rotate credentials).
 ```
@@ -47,7 +46,8 @@ ADMIN_EMAIL=admin@example.org ./0_admin.sh
 | `npm run audit:public` | Scans all tracked files for local paths, emails, API keys, or secret files |
 | `npm run admin:agent-token create` | Mints a scoped advisory-only Bearer token (`pg_agent_...`) |
 | `npm run db:export` / `npm run db:import` | Exports or imports D1 database snapshots between online and local |
-| `npm run cf:setup -- --dry-run` | Previews Cloudflare Pages custom domains, DNS CNAMEs, and Zero Trust Access setup |
+| `npm run cf:setup -- --dry-run` | Previews Cloudflare Pages custom domains, DNS CNAMEs, and Zero Trust Access setup (`/admin` only) |
+| `npm run cf:deploy-admin -- --dry-run` | Previews provisioning of D1 (`poliglotta-admin-db`) and deploy of `poliglotta-admin` Worker (`admin.poliglotta.org`) |
 
 ## Repository Map
 
@@ -71,6 +71,12 @@ ADMIN_EMAIL=admin@example.org ./0_admin.sh
 - **Strict missing-translation markers**: Missing translations on multi-language previews render explicit clickable red badges (`⚠ Missing <LOCALE> · Click to suggest`). Submitting requires sign-in.
 - **Email-free accounts**: Registration uses `username` + `password` + confirmation and displays a one-time `PG-...` recovery code (`POST /api/auth/recover`).
 - **5-level lesson rating**: `Very useful (5)` · `Useful (4)` · `Neutral (3)` · `Confusing (2)` · `Very confusing (1)`, stored locally in `polyglotta.votes.v1` and synced to `/api/votes` when signed in.
+
+### Review and ranking
+
+Apply the idempotent `apps/admin/schema.sql` before updating the Worker to create `vote_ratings` and `profile_languages`. Both the leaderboard and review queue accept `?course=en` or `?course=de`. German IDs start with `de-`. Other existing IDs belong to English. Course rankings use accepted contributions, global rankings add XP. Language lists are self-reported and visible only on public profiles.
+
+The local console ranks open reports (+3 each) and current verdicts (suspend +12, error +9, ambiguous +6, level +3, confirmed −1). Export up to 50 weighted results from the Worker queue and import the JSON in Filters to add those scores until reload. No votes, drafts or local decisions are uploaded. Edit opens a private draft in the card with live formatting for *bold*, _italics_, inline code and quoted examples. German A1 uses the five preview lessons and their questions. Spanish explanations are partial.
 
 ## API Overview (`apps/admin` & local server)
 
@@ -103,3 +109,20 @@ cp .env.cloudflare.example .env.cloudflare
 npm run cf:setup -- --dry-run
 npm run cf:setup
 ```
+
+[Guida alla redazione e agli agenti di traduzione](REDAZIONE.md)
+
+## Course order, assessment and feedback
+
+The study map, contents, scorecard and lesson pager share the order computed in [stages.js](../scripts/studio/stages.js). Prerequisites between chapters determine stages. Larger parallel chapters appear first unless explicit chapter priorities apply. The original course array still identifies saved progress. The portal derives its totals from the generated courses.
+
+[Assessment rules](../scripts/studio/assessment.js) are shared with the placement page and final exams. The English placement test draws 30 questions per level, including 10 written corrections. It rotates through distinct topics before repeating topics within a format. Sampling favours less represented chapters among unused topics. The first English level below 26/30 overall, 8/10 written or 16/20 choices is the suggested starting point. These fixed thresholds are provisional. A perfect chapter with three or more sampled questions including a written correction gives map credit only for sampled topics. The practice ring remains independent. A retake replaces placement evidence.
+
+For calibration, pilot alternate forms with consenting learners independently assessed by teachers. Split by learner into development and validation sets. Record anonymous item IDs, form revision, response correctness, skips and reference band. Compare overplacement and underplacement per band, item difficulty, repeated families and agreement across forms. Review ambiguous prompts and accepted answers first. Select thresholds on the development sample with a higher penalty for overplacement and check them on the untouched sample before releasing a new version.
+ Yellow dots indicate topics missed in the last placement attempt. A placement result never completes lessons. German has a short A1 diagnostic until further levels are populated. These are uncalibrated grammar exercises and cannot certify a CEFR level.
+
+The placement pages load separately under each course's placement directory. Configure the sample sizes in [build.mjs](../scripts/studio/build.mjs). Sessions store references and results in browser storage under polyglotta.placement. A changed bank revision invalidates an unfinished placement attempt. Completed placement reports are separate from course progress backups.
+
+Final exams retain two dedicated items per lesson and draw additional items from the practice bank to reach 100. Extra items rotate across lessons and families. The larger score is accepted alongside legacy final scores. Since practice and assessment share some items, use a separate held-out bank before interpreting scores as independent evidence of mastery.
+
+For English editing, add bilingual check and model commentary in sources/en/practice/check-notes.txt and writing-notes.txt, keyed by lesson slug. Keep the ten C2 cues per lesson in c2-cues.txt aligned with the corresponding C2 frame order. English and Italian cues for other practice families are generated by [item-feedback.js](../scripts/studio/item-feedback.js). Specific overrides in sources/en/feedback.txt use indices 0 and 1 for chapter questions and 2 and 3 for final questions. Run `npm run verify` after edits. The private audit flags missing text, verbatim rule fallbacks, stale revisions and key mismatches. Passing it does not constitute a manual linguistic review.

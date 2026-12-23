@@ -4,7 +4,7 @@ title: I pronomi soggetto
 status: draft
 ---
 
-Il soggetto indica chi compie l’azione. In inglese di solito va espresso anche se in italiano lo sottintendi. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
+Il soggetto indica di chi o di che cosa parli. In italiano basta «Sono a casa». In inglese devi dire chi è a casa, per esempio I am at home oppure They are at home. I si scrive sempre maiuscolo. You vale sia per una persona sia per più persone.
 
 > Sara and I are friends. We share a desk.
 
@@ -22,4 +22,4 @@ Un singolo oggetto si riprende con it.
 
 Prima del verbo serve la forma soggetto she. Her può essere complemento.
 
-My father and I → we. My father and my aunt → they. Quando nel gruppo c’è chi parla, usa we. Per un solo uomo usa he.
+Confronta She calls me e I call her. Nella prima frase è lei a telefonare. Nella seconda sono io e her indica chi riceve la telefonata.

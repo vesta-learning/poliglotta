@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
+import { LOGO_INNER } from '../ui/brand.mjs'
 
 const paths = {
   globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20',
@@ -20,7 +21,8 @@ const datasetSvg =
 const downloadSvg =
   '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg>'
 
-export async function landing(root, section = false, counts = null) {
+export async function landing(root, section = false, counts = null, course = 'en') {
+  const courseKey = course === 'de' ? 'german' : 'english'
   const read = (file) => readFile(join(root, file), 'utf8')
   const locales = {}
   for (const file of (await readdir(join(root, 'locales'))).sort()) {
@@ -36,6 +38,7 @@ export async function landing(root, section = false, counts = null) {
           ([level, n]) =>
             '<a class="row" data-level="' +
             level.toLowerCase() +
+            '" data-total="' + n.lessons +
             '" href="' +
             level.toLowerCase() +
             '/index.html?view=map"><i class="level">' +
@@ -66,9 +69,9 @@ export async function landing(root, section = false, counts = null) {
         )
         .join('')
   const body = section
-    ? '<section><div><h1>' +
-      tr('english') +
-      '</h1></div></section><nav class="volumes">' +
+    ? '<section><div class="placement-heading"><h1>' +
+      tr(courseKey) +
+      '</h1><a class="placement-link" href="placement/index.html">Placement test</a></div></section><nav class="volumes" data-course="' + course + '">' +
       courses +
       '</nav>'
     : '<section><div><h1>' +
@@ -86,7 +89,7 @@ export async function landing(root, section = false, counts = null) {
       icon('book') +
       '<span><span class="name">' +
       '🇬🇧 ' +
-      tr('english') +
+      tr(courseKey) +
       '</span><small>English · ' +
       (counts ? 'A1–C2' : 'IT / EN') +
       '</small></span>' +
@@ -121,12 +124,13 @@ export async function landing(root, section = false, counts = null) {
     await read('scripts/ui/tokens.css'),
     await read('scripts/ui/shell.css'),
     await read('scripts/ui/controls.css'),
+    await read('scripts/ui/components.css'),
     await read('scripts/landing/home.css'),
   ].join('\n')
   const themeInit = '<script>' + (await read('scripts/ui/theme-init.js')).trim() + '</script>'
   const downloadsHref = counts
     ? section
-      ? '../downloads/index.html'
+      ? (course === 'de' ? '../downloads/de/index.html' : '../downloads/index.html')
       : 'downloads/index.html'
     : 'https://github.com/vesta-learning/poliglotta/tree/main/content'
   const downloadsTarget = counts ? '' : ' target="_blank" rel="noopener noreferrer"'
@@ -180,8 +184,10 @@ export async function landing(root, section = false, counts = null) {
     themeInit +
     '</head><body><header><a class="logo" href="' +
     (section ? '../index.html' : counts ? 'index.html' : './') +
-    '">Poliglotta</a>' +
-    (section ? '<span class="crumb" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">' + tr('english') + '</span>' : '') +
+    '">' +
+    LOGO_INNER +
+    '</a>' +
+    (section ? '<span class="crumb" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">' + tr(courseKey) + '</span>' : '') +
     '<div class="header-controls"><label>' +
     icon('globe') +
     '<select aria-label="Lingua" id="ui">' +

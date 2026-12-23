@@ -1,94 +1,84 @@
 item: adjectives
 questions:
-- id: adjectives-0001
-  explanation: I have two red bags. Red describes the noun. Only the noun takes a plural ending.
-  status: draft
-  distractors:
-    '0': Red describes the noun. Only the noun takes a plural ending.
-- id: adjectives-0002
-  explanation: Look at the red buses. Red describes the noun. Only the noun takes a plural ending.
-  status: draft
-- id: adjectives-0003
-  explanation: She likes red flowers. Red describes the noun. Only the noun takes a plural ending.
-  status: draft
-- id: adjectives-0004
-  explanation: He has red shoes. Red describes the noun. Only the noun takes a plural ending.
-  status: draft
-  distractors:
-    '1': Red describes the noun. Only the noun takes a plural ending.
-- id: adjectives-0005
-  explanation: They sell red apples. Red describes the noun. Only the noun takes a plural ending.
-  status: draft
-- id: adjectives-0006
-  explanation: We need four red pens. Red describes the noun. Only the noun takes a plural ending.
-  status: draft
-- id: adjectives-0007
-  explanation: The rooms are small. The adjective stays the same after are.
-  status: draft
-  distractors:
-    '1': The adjective stays the same after are.
-- id: adjectives-0008
-  explanation: These cups are small. The adjective stays the same after are.
-  status: draft
-- id: adjectives-0009
-  explanation: My hands are small. The adjective stays the same after are.
-  status: draft
-- id: adjectives-0010
-  explanation: Their dogs are small. The adjective stays the same after are.
-  status: draft
-  distractors:
-    '0': The adjective stays the same after are.
-- id: adjectives-0011
-  explanation: The windows are small. The adjective stays the same after are.
-  status: draft
-- id: adjectives-0012
-  explanation: Those cars are small. The adjective stays the same after are.
-  status: draft
-- id: adjectives-0013
-  explanation: This is a green bag. — An adjective usually comes before a noun or after be. It does not change for
-    gender or number. Compare a cold day and two cold days.
-  status: draft
-- id: adjectives-0014
-  explanation: She buys black shoes. — An adjective usually comes before a noun or after be. It does not change
-    for gender or number. Compare a cold day and two cold days.
-  status: draft
-- id: adjectives-0015
-  explanation: The sky is blue. — An adjective usually comes before a noun or after be. It does not change for gender
-    or number. Compare a cold day and two cold days.
-  status: draft
-- id: adjectives-0016
-  explanation: He has short hair. — An adjective usually comes before a noun or after be. It does not change for
-    gender or number. Compare a cold day and two cold days.
-  status: draft
-- id: adjectives-0017
-  explanation: We see a tall boy. — An adjective usually comes before a noun or after be. It does not change for
-    gender or number. Compare a cold day and two cold days.
-  status: draft
-- id: adjectives-0018
-  explanation: My green keys are small. — An adjective usually comes before a noun or after be. It does not change
-    for gender or number. Compare a cold day and two cold days.
-  status: draft
-- id: adjectives-0019
-  explanation: two nice days — An adjective usually comes before a noun or after be. It does not change for gender
-    or number. Compare a cold day and two cold days.
-  status: draft
-- id: adjectives-0020
-  explanation: three red dresses — An adjective usually comes before a noun or after be. It does not change for
-    gender or number. Compare a cold day and two cold days.
-  status: draft
-- id: adjectives-0021
-  explanation: two fast cars — An adjective usually comes before a noun or after be. It does not change for gender
-    or number. Compare a cold day and two cold days.
-  status: draft
-- id: adjectives-0022
-  explanation: many big cities — An adjective usually comes before a noun or after be. It does not change for gender
-    or number. Compare a cold day and two cold days.
-  status: draft
-- id: adjectives-0023
-  explanation: two cold drinks — An adjective usually comes before a noun or after be. It does not change for gender
-    or number. Compare a cold day and two cold days.
-  status: draft
-- id: adjectives-0024
-  explanation: four happy children — An adjective usually comes before a noun or after be. It does not change for
-    gender or number. Compare a cold day and two cold days.
-  status: draft
+  - id: adjectives-0001
+    explanation: I have two red bags. Red describes the noun. Only the noun takes a plural ending.
+    status: draft
+    distractors:
+      "0": Red describes the noun. Only the noun takes a plural ending.
+  - id: adjectives-0002
+    explanation: Look at the red buses. Red describes the noun. Only the noun takes a plural ending.
+    status: draft
+  - id: adjectives-0003
+    explanation: She likes red flowers. Red describes the noun. Only the noun takes a plural ending.
+    status: draft
+  - id: adjectives-0004
+    explanation: He has red shoes. Red describes the noun. Only the noun takes a plural ending.
+    status: draft
+    distractors:
+      "1": Red describes the noun. Only the noun takes a plural ending.
+  - id: adjectives-0005
+    explanation: They sell red apples. Red describes the noun. Only the noun takes a plural ending.
+    status: draft
+  - id: adjectives-0006
+    explanation: We need four red pens. Red describes the noun. Only the noun takes a plural ending.
+    status: draft
+  - id: adjectives-0007
+    explanation: The rooms are small. The adjective stays the same after are.
+    status: draft
+    distractors:
+      "1": The adjective stays the same after are.
+  - id: adjectives-0008
+    explanation: These cups are small. The adjective stays the same after are.
+    status: draft
+  - id: adjectives-0009
+    explanation: My hands are small. The adjective stays the same after are.
+    status: draft
+  - id: adjectives-0010
+    explanation: Their dogs are small. The adjective stays the same after are.
+    status: draft
+    distractors:
+      "0": The adjective stays the same after are.
+  - id: adjectives-0011
+    explanation: The windows are small. The adjective stays the same after are.
+    status: draft
+  - id: adjectives-0012
+    explanation: Those cars are small. The adjective stays the same after are.
+    status: draft
+  - id: adjectives-0013
+    explanation: This is a green bag. The adjective "green" comes directly before the noun "bag" and does not change form.
+    status: draft
+  - id: adjectives-0014
+    explanation: She buys black shoes. Even before a plural noun ("shoes"), the adjective "black" stays unchanged
+      and comes before the noun.
+    status: draft
+  - id: adjectives-0015
+    explanation: The sky is blue. After the linking verb "be", the adjective "blue" describes the subject "the sky".
+    status: draft
+  - id: adjectives-0016
+    explanation: He has short hair. "Short" goes before the noun "hair", following the English adjective + noun order.
+    status: draft
+  - id: adjectives-0017
+    explanation: We see a tall boy. The correct order is article ("a") + adjective ("tall") + noun ("boy").
+    status: draft
+  - id: adjectives-0018
+    explanation: My green keys are small. "Green" sits before "keys" with no -s, and "small" follows "are" to
+      describe the subject.
+    status: draft
+  - id: adjectives-0019
+    explanation: two nice days. Only the noun becomes plural ("day" → "days"); the adjective "nice" stays invariable.
+    status: draft
+  - id: adjectives-0020
+    explanation: three red dresses. "Red" does not take a plural ending; only "dress" adds -es because it ends in -ss.
+    status: draft
+  - id: adjectives-0021
+    explanation: two fast cars. In English only the noun "cars" takes -s, never the adjective "fast".
+    status: draft
+  - id: adjectives-0022
+    explanation: many big cities. "Big" stays unchanged while "city" changes -y to -ies after a consonant.
+    status: draft
+  - id: adjectives-0023
+    explanation: two cold drinks. Only the noun "drink" becomes "drinks"; "cold" never adds -s.
+    status: draft
+  - id: adjectives-0024
+    explanation: four happy children. "Happy" stays unchanged and "child" uses the irregular plural "children".
+    status: draft

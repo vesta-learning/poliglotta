@@ -152,6 +152,16 @@ export async function handleCastVote(
   if (!recordId || recordId.length > 200) {
     return Response.json({ error: 'record_id non valido' }, { status: 400 })
   }
+  const rating = body.rating ?? (vote === 'good' ? 4 : vote === 'bad' ? 2 : 3)
+  if (typeof rating !== 'number' || !Number.isInteger(rating) || rating < 1 || rating > 5 ||
+      vote !== (rating > 3 ? 'good' : rating < 3 ? 'bad' : 'neutral')) {
+    return Response.json({ error: 'Valutazione incoerente' }, { status: 400 })
+  }
+  if (vote === 'neutral') {
+    await db.prepare('DELETE FROM question_votes WHERE record_id = ? AND user_id = ?')
+      .bind(recordId, utente.id).run()
+    return Response.json({ record_id: recordId, vote, weight: 0 })
+  }
   if (!VOTE_SET.has(vote)) {
     return Response.json({ error: "vote deve essere 'good' o 'bad'" }, { status: 400 })
   }
@@ -173,7 +183,7 @@ export async function handleCastVote(
   const id = crypto.randomUUID()
   const now = new Date().toISOString()
 
-  await db
+  const ballot = db
     .prepare(
       `INSERT INTO question_votes (id, record_id, user_id, vote, weight, reason, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -184,13 +194,15 @@ export async function handleCastVote(
          created_at = excluded.created_at`,
     )
     .bind(id, recordId, utente.id, vote, weight, reason, now)
-    .run()
+  await db.batch([ballot, db.prepare(
+    'INSERT OR REPLACE INTO vote_ratings (record_id,user_id,rating) VALUES (?,?,?)',
+  ).bind(recordId, utente.id, rating)])
 
   return Response.json({ record_id: recordId, vote, weight }, { status: 200 })
 }
 
 export async function handlePriorityQueue(
-  _req: Request,
+  req: Request,
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
@@ -198,6 +210,9 @@ export async function handlePriorityQueue(
     return Response.json({ error: 'Permessi docente/moderatore/admin richiesti' }, { status: 403 })
   }
 
+  const course = new URL(req.url).searchParams.get('course')
+  const where = course === 'de' ? "WHERE qv.record_id LIKE 'de-%'" :
+    course === 'en' ? "WHERE qv.record_id NOT LIKE 'de-%'" : ''
   const { results } = await db
     .prepare(
       `SELECT
@@ -205,13 +220,20 @@ export async function handlePriorityQueue(
          SUM(CASE WHEN qv.vote = 'bad' THEN 1 ELSE 0 END) AS bad_votes,
          SUM(CASE WHEN qv.vote = 'good' THEN 1 ELSE 0 END) AS good_votes,
          ROUND(
-           SUM(CASE WHEN qv.vote = 'bad' THEN qv.weight * 2.0 ELSE -qv.weight * 0.4 END)
+           SUM(qv.weight * CASE WHEN vr.rating = 1 THEN 3.0 WHEN vr.rating = 5 THEN -0.6
+             WHEN qv.vote = 'bad' THEN 2.0 ELSE -0.4 END)
            + SUM(CASE WHEN qv.vote = 'bad' THEN 1 ELSE 0 END),
            4
          ) AS priority_score,
          MAX(qv.created_at) AS latest_vote_at,
-         (SELECT COUNT(*) FROM teacher_verdicts tv WHERE tv.record_id = qv.record_id) AS verdicts_count
+         (SELECT COUNT(*) FROM teacher_verdicts tv WHERE tv.record_id = qv.record_id) AS verdicts_count,
+         (SELECT COUNT(*) FROM teacher_verdicts tv WHERE tv.record_id = qv.record_id AND tv.verdict = 'correct') AS correct_verdicts,
+         (SELECT COUNT(*) FROM teacher_verdicts tv WHERE tv.record_id = qv.record_id AND tv.verdict IN ('wrong', 'edited')) AS wrong_verdicts,
+         COALESCE(SUM(CASE WHEN qv.vote = 'good' THEN qv.weight ELSE 0 END), 0) AS good_weight,
+         COALESCE(SUM(CASE WHEN qv.vote = 'bad' THEN qv.weight ELSE 0 END), 0) AS bad_weight
        FROM question_votes qv
+       LEFT JOIN vote_ratings vr USING(record_id,user_id)
+       ${where}
        GROUP BY qv.record_id
        ORDER BY priority_score DESC, latest_vote_at DESC
        LIMIT 50`,
@@ -223,17 +245,34 @@ export async function handlePriorityQueue(
       priority_score: number
       latest_vote_at: string
       verdicts_count: number
+      correct_verdicts: number
+      wrong_verdicts: number
+      good_weight: number
+      bad_weight: number
     }>()
 
   return Response.json({
-    queue: (results ?? []).map((row) => ({
-      record_id: row.record_id,
-      bad_votes: Number(row.bad_votes) || 0,
-      good_votes: Number(row.good_votes) || 0,
-      priority_score: Number(row.priority_score) || 0,
-      latest_vote_at: row.latest_vote_at,
-      verdicts_count: Number(row.verdicts_count) || 0,
-    })),
+    queue: (results ?? []).map((row) => {
+      const correctVerdicts = Number(row.correct_verdicts) || 0
+      const wrongVerdicts = Number(row.wrong_verdicts) || 0
+      const goodWeight = Number(row.good_weight) || 0
+      const badWeight = Number(row.bad_weight) || 0
+      // Bayesian reliability score (0–100): prior 2/4 (50%), teacher verdicts weigh 3× each.
+      const positive = 2 + goodWeight + correctVerdicts * 3
+      const negative = 2 + badWeight + wrongVerdicts * 3
+      const reliabilityScore = Math.max(0, Math.min(100, Math.round((positive / (positive + negative)) * 100)))
+      return {
+        record_id: row.record_id,
+        bad_votes: Number(row.bad_votes) || 0,
+        good_votes: Number(row.good_votes) || 0,
+        priority_score: Number(row.priority_score) || 0,
+        latest_vote_at: row.latest_vote_at,
+        verdicts_count: Number(row.verdicts_count) || 0,
+        correct_verdicts: correctVerdicts,
+        wrong_verdicts: wrongVerdicts,
+        reliability_score: reliabilityScore,
+      }
+    }),
   })
 }
 
@@ -303,11 +342,18 @@ export async function handleTeacherVerdict(
     .all<{ teacher_id: string }>()
 
   const otherTeacherIds = (matchingTeachers ?? []).map((r) => r.teacher_id)
-  const consensusTeacherIds = otherTeacherIds.length > 0 ? [utente.id, ...otherTeacherIds] : []
+  const previous = await db.prepare(
+    'SELECT 1 FROM teacher_verdicts WHERE record_id = ? AND teacher_id = ? AND verdict = ? LIMIT 1',
+  ).bind(recordId, utente.id, verdict).first()
+  // Each teacher earns the agreement bonus once per matching group.
+  const consensusTeacherIds = previous || !otherTeacherIds.length ? [] :
+    otherTeacherIds.length === 1 ? [utente.id, ...otherTeacherIds] : [utente.id]
 
   // Load all voters on this record
   const { results: votes } = await db
-    .prepare('SELECT user_id, vote FROM question_votes WHERE record_id = ?')
+    .prepare(`SELECT user_id, vote FROM question_votes q WHERE record_id = ?
+      AND NOT EXISTS (SELECT 1 FROM teacher_verdicts v
+        WHERE v.record_id = q.record_id AND v.created_at >= q.created_at)`)
     .bind(recordId)
     .all<{ user_id: string; vote: 'good' | 'bad' }>()
 

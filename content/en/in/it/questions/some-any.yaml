@@ -1,113 +1,90 @@
 item: some-any
 questions:
-- id: some-any-0001
-  explanation: The fridge is empty. We don't have any milk. La negazione indica quantità zero. In questo senso usa
-    any.
-  status: draft
-  distractors:
-    '0': La negazione indica quantità zero. In questo senso usa any.
-- id: some-any-0002
-  explanation: There isn't any bread left at all. La negazione indica quantità zero. In questo senso usa any.
-  status: draft
-  distractors:
-    '1': La negazione indica quantità zero. In questo senso usa any.
-- id: some-any-0003
-  explanation: We haven't got any eggs at all. La negazione indica quantità zero. In questo senso usa any.
-  status: draft
-- id: some-any-0004
-  explanation: I don't have any money at all. La negazione indica quantità zero. In questo senso usa any.
-  status: draft
-  distractors:
-    '1': La negazione indica quantità zero. In questo senso usa any.
-- id: some-any-0005
-  explanation: There aren't any chairs here at all. La negazione indica quantità zero. In questo senso usa any.
-  status: draft
-  distractors:
-    '0': La negazione indica quantità zero. In questo senso usa any.
-- id: some-any-0006
-  explanation: She hasn't got any bags at all. La negazione indica quantità zero. In questo senso usa any.
-  status: draft
-- id: some-any-0007
-  explanation: We have some oranges. La quantità è indefinita e il nome è plurale. A vale per uno solo.
-  status: draft
-  distractors:
-    '1': La quantità è indefinita e il nome è plurale. A vale per uno solo.
-- id: some-any-0008
-  explanation: She buys some apples. La quantità è indefinita e il nome è plurale. A vale per uno solo.
-  status: draft
-  distractors:
-    '0': La quantità è indefinita e il nome è plurale. A vale per uno solo.
-- id: some-any-0009
-  explanation: I see some birds. La quantità è indefinita e il nome è plurale. A vale per uno solo.
-  status: draft
-- id: some-any-0010
-  explanation: There are some cups here. La quantità è indefinita e il nome è plurale. A vale per uno solo.
-  status: draft
-  distractors:
-    '0': La quantità è indefinita e il nome è plurale. A vale per uno solo.
-- id: some-any-0011
-  explanation: He brings some flowers. La quantità è indefinita e il nome è plurale. A vale per uno solo.
-  status: draft
-  distractors:
-    '1': La quantità è indefinita e il nome è plurale. A vale per uno solo.
-- id: some-any-0012
-  explanation: They need some plates. La quantità è indefinita e il nome è plurale. A vale per uno solo.
-  status: draft
-- id: some-any-0013
-  explanation: There is some rice. — Per una quantità indefinita usa normalmente some nelle affermazioni e any nelle
-    negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you like some tea?
-  status: draft
-- id: some-any-0014
-  explanation: Are there any pears? — Per una quantità indefinita usa normalmente some nelle affermazioni e any
-    nelle negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you like some
-    tea?
-  status: draft
-- id: some-any-0015
-  explanation: We have some cheese. — Per una quantità indefinita usa normalmente some nelle affermazioni e any
-    nelle negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you like some
-    tea?
-  status: draft
-- id: some-any-0016
-  explanation: She needs some help. — Per una quantità indefinita usa normalmente some nelle affermazioni e any
-    nelle negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you like some
-    tea?
-  status: draft
-- id: some-any-0017
-  explanation: They don't have any pets. — Per una quantità indefinita usa normalmente some nelle affermazioni e
-    any nelle negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you like
-    some tea?
-  status: draft
-- id: some-any-0018
-  explanation: Is there any salt? — Per una quantità indefinita usa normalmente some nelle affermazioni e any nelle
-    negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you like some tea?
-  status: draft
-- id: some-any-0019
-  explanation: We don't have any fruit at all. — Per una quantità indefinita usa normalmente some nelle affermazioni
-    e any nelle negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you
-    like some tea?
-  status: draft
-- id: some-any-0020
-  explanation: There aren't any carrots at all. — Per una quantità indefinita usa normalmente some nelle affermazioni
-    e any nelle negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you
-    like some tea?
-  status: draft
-- id: some-any-0021
-  explanation: I don't need any help at all. — Per una quantità indefinita usa normalmente some nelle affermazioni
-    e any nelle negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you
-    like some tea?
-  status: draft
-- id: some-any-0022
-  explanation: I have some pens. (+ some or any) — Per una quantità indefinita usa normalmente some nelle affermazioni
-    e any nelle negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you
-    like some tea?
-  status: draft
-- id: some-any-0023
-  explanation: There is some rice. (+ some or any) — Per una quantità indefinita usa normalmente some nelle affermazioni
-    e any nelle negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you
-    like some tea?
-  status: draft
-- id: some-any-0024
-  explanation: They own some bikes. (+ some or any) — Per una quantità indefinita usa normalmente some nelle affermazioni
-    e any nelle negative e nelle domande neutre. Nelle offerte e richieste puoi trovare some, come in Would you
-    like some tea?
-  status: draft
+  - id: some-any-0001
+    explanation: The fridge is empty. We don't have any milk. La negazione indica quantità zero. In questo senso usa any.
+    status: draft
+    distractors:
+      "0": La negazione indica quantità zero. In questo senso usa any.
+  - id: some-any-0002
+    explanation: There isn't any bread left at all. La negazione indica quantità zero. In questo senso usa any.
+    status: draft
+    distractors:
+      "1": La negazione indica quantità zero. In questo senso usa any.
+  - id: some-any-0003
+    explanation: We haven't got any eggs at all. La negazione indica quantità zero. In questo senso usa any.
+    status: draft
+  - id: some-any-0004
+    explanation: I don't have any money at all. La negazione indica quantità zero. In questo senso usa any.
+    status: draft
+    distractors:
+      "1": La negazione indica quantità zero. In questo senso usa any.
+  - id: some-any-0005
+    explanation: There aren't any chairs here at all. La negazione indica quantità zero. In questo senso usa any.
+    status: draft
+    distractors:
+      "0": La negazione indica quantità zero. In questo senso usa any.
+  - id: some-any-0006
+    explanation: She hasn't got any bags at all. La negazione indica quantità zero. In questo senso usa any.
+    status: draft
+  - id: some-any-0007
+    explanation: We have some oranges. La quantità è indefinita e il nome è plurale. A vale per uno solo.
+    status: draft
+    distractors:
+      "1": La quantità è indefinita e il nome è plurale. A vale per uno solo.
+  - id: some-any-0008
+    explanation: She buys some apples. La quantità è indefinita e il nome è plurale. A vale per uno solo.
+    status: draft
+    distractors:
+      "0": La quantità è indefinita e il nome è plurale. A vale per uno solo.
+  - id: some-any-0009
+    explanation: I see some birds. La quantità è indefinita e il nome è plurale. A vale per uno solo.
+    status: draft
+  - id: some-any-0010
+    explanation: There are some cups here. La quantità è indefinita e il nome è plurale. A vale per uno solo.
+    status: draft
+    distractors:
+      "0": La quantità è indefinita e il nome è plurale. A vale per uno solo.
+  - id: some-any-0011
+    explanation: He brings some flowers. La quantità è indefinita e il nome è plurale. A vale per uno solo.
+    status: draft
+    distractors:
+      "1": La quantità è indefinita e il nome è plurale. A vale per uno solo.
+  - id: some-any-0012
+    explanation: They need some plates. La quantità è indefinita e il nome è plurale. A vale per uno solo.
+    status: draft
+  - id: some-any-0013
+    explanation: There is some rice. In una frase affermativa con un nome non numerabile («rice») si usa «some».
+    status: draft
+  - id: some-any-0014
+    explanation: Are there any pears? Nelle domande di informazione al plurale («pears») si usa «any».
+    status: draft
+  - id: some-any-0015
+    explanation: "We have some cheese. La frase è affermativa: con «cheese» (non numerabile) si usa «some»."
+    status: draft
+  - id: some-any-0016
+    explanation: She needs some help. In una frase positiva con «help» (non numerabile), scegli «some».
+    status: draft
+  - id: some-any-0017
+    explanation: They don’t have any pets. Dopo il negativo «don’t have», si usa «any» con il plurale «pets».
+    status: draft
+  - id: some-any-0018
+    explanation: Is there any salt? In una domanda sul fatto che ci sia o meno sale, si usa «any».
+    status: draft
+  - id: some-any-0019
+    explanation: We don’t have any fruit at all. Passando al negativo («don’t have»), «some» cambia in «any».
+    status: draft
+  - id: some-any-0020
+    explanation: There aren’t any carrots at all. Con la negazione «aren’t», «some» diventa «any».
+    status: draft
+  - id: some-any-0021
+    explanation: I don’t need any help at all. Dopo «don’t need», serve «any» al posto di «some».
+    status: draft
+  - id: some-any-0022
+    explanation: I have some pens. Tornando alla frase affermativa, «any» ritorna «some».
+    status: draft
+  - id: some-any-0023
+    explanation: There is some rice. Nella forma affermativa con «rice» si usa «some».
+    status: draft
+  - id: some-any-0024
+    explanation: They own some bikes. In una frase affermativa con il plurale «bikes» si sceglie «some».
+    status: draft

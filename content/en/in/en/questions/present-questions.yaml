@@ -1,114 +1,110 @@
 item: present-questions
 questions:
-- id: present-questions-0001
-  explanation: Does he work here? The following subject is third-person singular.
-  status: draft
-  distractors:
-    '0': The following subject is third-person singular.
-- id: present-questions-0002
-  explanation: Does Anna drive? The following subject is third-person singular.
-  status: draft
-- id: present-questions-0003
-  explanation: Does the train stop here? The following subject is third-person singular.
-  status: draft
-- id: present-questions-0004
-  explanation: Does she know you? The following subject is third-person singular.
-  status: draft
-  distractors:
-    '1': The following subject is third-person singular.
-- id: present-questions-0005
-  explanation: Do they live nearby? The subject needs do in the question too.
-  status: draft
-  distractors:
-    '1': The subject needs do in the question too.
-- id: present-questions-0006
-  explanation: Do you play football? The subject needs do in the question too.
-  status: draft
-- id: present-questions-0007
-  explanation: Do we need milk? The subject needs do in the question too.
-  status: draft
-- id: present-questions-0008
-  explanation: Do your parents work? The subject needs do in the question too.
-  status: draft
-  distractors:
-    '0': The subject needs do in the question too.
-- id: present-questions-0009
-  explanation: Does Tom play chess? Does comes before the subject and the verb stays in its base form.
-  status: draft
-  distractors:
-    '0': Does comes before the subject and the verb stays in its base form.
-- id: present-questions-0010
-  explanation: Does she play the violin? Does comes before the subject and the verb stays in its base form.
-  status: draft
-- id: present-questions-0011
-  explanation: Does your sister play tennis? Does comes before the subject and the verb stays in its base form.
-  status: draft
-- id: present-questions-0012
-  explanation: Does he play cards? Does comes before the subject and the verb stays in its base form.
-  status: draft
-  distractors:
-    '1': Does comes before the subject and the verb stays in its base form.
-- id: present-questions-0013
-  explanation: Where does he go on Fridays? The verb after does and the subject takes no -es.
-  status: draft
-  distractors:
-    '1': The verb after does and the subject takes no -es.
-- id: present-questions-0014
-  explanation: Does she go by bus? The verb after does and the subject takes no -es.
-  status: draft
-- id: present-questions-0015
-  explanation: When does Jo go home? The verb after does and the subject takes no -es.
-  status: draft
-- id: present-questions-0016
-  explanation: Does this road go to the beach? The verb after does and the subject takes no -es.
-  status: draft
-  distractors:
-    '0': The verb after does and the subject takes no -es.
-- id: present-questions-0017
-  explanation: Does he live in York? — Put Do or Does before the subject and the base verb after it. She sings becomes
-    Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
-- id: present-questions-0018
-  explanation: Do your friends sing? — Put Do or Does before the subject and the base verb after it. She sings becomes
-    Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
-- id: present-questions-0019
-  explanation: Do we need a map? — Put Do or Does before the subject and the base verb after it. She sings becomes
-    Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
-- id: present-questions-0020
-  explanation: Does the bus stop here? — Put Do or Does before the subject and the base verb after it. She sings
-    becomes Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
-- id: present-questions-0021
-  explanation: Do you have a pet? — Put Do or Does before the subject and the base verb after it. She sings becomes
-    Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
-- id: present-questions-0022
-  explanation: Does Mia speak Italian? — Put Do or Does before the subject and the base verb after it. She sings
-    becomes Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
-- id: present-questions-0023
-  explanation: Do you love cats? — Put Do or Does before the subject and the base verb after it. She sings becomes
-    Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
-- id: present-questions-0024
-  explanation: Does she get up early? — Put Do or Does before the subject and the base verb after it. She sings
-    becomes Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
-- id: present-questions-0025
-  explanation: Does Max walk to school? — Put Do or Does before the subject and the base verb after it. She sings
-    becomes Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
-- id: present-questions-0026
-  explanation: Do they make coffee? — Put Do or Does before the subject and the base verb after it. She sings becomes
-    Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
-- id: present-questions-0027
-  explanation: Does your brother work here? — Put Do or Does before the subject and the base verb after it. She
-    sings becomes Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
-- id: present-questions-0028
-  explanation: Do we start now? — Put Do or Does before the subject and the base verb after it. She sings becomes
-    Does she sing? Put a question word before the auxiliary. With be, use inversion instead.
-  status: draft
+  - id: present-questions-0001
+    explanation: Does he work here? Start the question with does for he, she or it. The auxiliary carries the
+      third-person ending.
+    status: draft
+    distractors:
+      "0": Start the question with does for he, she or it. The auxiliary carries the third-person ending.
+  - id: present-questions-0002
+    explanation: Does Anna drive? Start the question with does for he, she or it. The auxiliary carries the
+      third-person ending.
+    status: draft
+  - id: present-questions-0003
+    explanation: Does the train stop here? Start the question with does for he, she or it. The auxiliary carries
+      the third-person ending.
+    status: draft
+  - id: present-questions-0004
+    explanation: Does she know you? Start the question with does for he, she or it. The auxiliary carries the
+      third-person ending.
+    status: draft
+    distractors:
+      "1": Start the question with does for he, she or it. The auxiliary carries the third-person ending.
+  - id: present-questions-0005
+    explanation: Do they live nearby? Put do before I, you, we or they. Use does for the third-person singular.
+    status: draft
+    distractors:
+      "1": Put do before I, you, we or they. Use does for the third-person singular.
+  - id: present-questions-0006
+    explanation: Do you play football? Put do before I, you, we or they. Use does for the third-person singular.
+    status: draft
+  - id: present-questions-0007
+    explanation: Do we need milk? Put do before I, you, we or they. Use does for the third-person singular.
+    status: draft
+  - id: present-questions-0008
+    explanation: Do your parents work? Put do before I, you, we or they. Use does for the third-person singular.
+    status: draft
+    distractors:
+      "0": Put do before I, you, we or they. Use does for the third-person singular.
+  - id: present-questions-0009
+    explanation: Does Tom play chess? Does already marks the third-person singular. After the subject use the base
+      form play.
+    status: draft
+    distractors:
+      "0": Does already marks the third-person singular. After the subject use the base form play.
+  - id: present-questions-0010
+    explanation: Does she play the violin? Does already marks the third-person singular. After the subject use the
+      base form play.
+    status: draft
+  - id: present-questions-0011
+    explanation: Does your sister play tennis? Does already marks the third-person singular. After the subject use
+      the base form play.
+    status: draft
+  - id: present-questions-0012
+    explanation: Does he play cards? Does already marks the third-person singular. After the subject use the base
+      form play.
+    status: draft
+    distractors:
+      "1": Does already marks the third-person singular. After the subject use the base form play.
+  - id: present-questions-0013
+    explanation: Where does he go on Fridays? The verb after does and the subject takes no -es.
+    status: draft
+    distractors:
+      "1": The verb after does and the subject takes no -es.
+  - id: present-questions-0014
+    explanation: Does she go by bus? The verb after does and the subject takes no -es.
+    status: draft
+  - id: present-questions-0015
+    explanation: When does Jo go home? The verb after does and the subject takes no -es.
+    status: draft
+  - id: present-questions-0016
+    explanation: Does this road go to the beach? The verb after does and the subject takes no -es.
+    status: draft
+    distractors:
+      "0": The verb after does and the subject takes no -es.
+  - id: present-questions-0017
+    explanation: Does he live in York? With "he", start the question with "Does" and keep "live" in its base form.
+    status: draft
+  - id: present-questions-0018
+    explanation: Do your friends sing? "Your friends" is plural, so start the question with "Do".
+    status: draft
+  - id: present-questions-0019
+    explanation: Do we need a map? With "we", use "Do" + subject + base verb "need".
+    status: draft
+  - id: present-questions-0020
+    explanation: 'Does the bus stop here? "The bus" is third-person singular: use "Does" + bare verb "stop".'
+    status: draft
+  - id: present-questions-0021
+    explanation: Do you have a pet? The question order with "you" is "Do you have...?".
+    status: draft
+  - id: present-questions-0022
+    explanation: 'Does Mia speak Italian? "Mia" is singular (like "she"): start with "Does" and keep "speak" bare.'
+    status: draft
+  - id: present-questions-0023
+    explanation: 'Do you love cats? With "you", put "Do" before the subject: "Do you love".'
+    status: draft
+  - id: present-questions-0024
+    explanation: Does she get up early? The -s moves from "gets" to "Does", leaving the base verb "get".
+    status: draft
+  - id: present-questions-0025
+    explanation: Does Max walk to school? With "Max", use "Does" and drop the -s from "walks" → "walk".
+    status: draft
+  - id: present-questions-0026
+    explanation: 'Do they make coffee? With "they", open the question with "Do": "Do they make".'
+    status: draft
+  - id: present-questions-0027
+    explanation: 'Does your brother work here? "Your brother" is singular: "Does your brother work" (no -s on "work").'
+    status: draft
+  - id: present-questions-0028
+    explanation: 'Do we start now? With "we", place "Do" before the subject: "Do we start".'
+    status: draft

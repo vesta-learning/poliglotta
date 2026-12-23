@@ -1,122 +1,112 @@
 item: articles-basic
 questions:
-- id: articles-basic-0001
-  explanation: I have an apple. The next word begins with a vowel sound.
-  status: draft
-  distractors:
-    '0': The next word begins with a vowel sound.
-- id: articles-basic-0002
-  explanation: We need an umbrella. The next word begins with a vowel sound.
-  status: draft
-  distractors:
-    '1': The next word begins with a vowel sound.
-- id: articles-basic-0003
-  explanation: It is an orange. The next word begins with a vowel sound.
-  status: draft
-- id: articles-basic-0004
-  explanation: She eats an egg. The next word begins with a vowel sound.
-  status: draft
-  distractors:
-    '1': The next word begins with a vowel sound.
-- id: articles-basic-0005
-  explanation: He has a dog. The next word starts with a consonant sound.
-  status: draft
-  distractors:
-    '1': The next word starts with a consonant sound.
-- id: articles-basic-0006
-  explanation: I want a sandwich. The next word starts with a consonant sound.
-  status: draft
-  distractors:
-    '0': The next word starts with a consonant sound.
-- id: articles-basic-0007
-  explanation: We see a bird. The next word starts with a consonant sound.
-  status: draft
-- id: articles-basic-0008
-  explanation: She buys a pen. The next word starts with a consonant sound.
-  status: draft
-  distractors:
-    '0': The next word starts with a consonant sound.
-- id: articles-basic-0009
-  explanation: It's an old car. Listen for the vowel at the start of the adjective.
-  status: draft
-  distractors:
-    '0': Listen for the vowel at the start of the adjective.
-- id: articles-basic-0010
-  explanation: He wears an orange hat. Listen for the vowel at the start of the adjective.
-  status: draft
-  distractors:
-    '1': Listen for the vowel at the start of the adjective.
-- id: articles-basic-0011
-  explanation: We have an empty box. Listen for the vowel at the start of the adjective.
-  status: draft
-- id: articles-basic-0012
-  explanation: That's an interesting idea. Listen for the vowel at the start of the adjective.
-  status: draft
-  distractors:
-    '1': Listen for the vowel at the start of the adjective.
-- id: articles-basic-0013
-  explanation: She wears a uniform. Here u begins with the sound of y in yes.
-  status: draft
-  distractors:
-    '1': Here u begins with the sound of y in yes.
-- id: articles-basic-0014
-  explanation: It is a useful bag. Here u begins with the sound of y in yes.
-  status: draft
-  distractors:
-    '0': Here u begins with the sound of y in yes.
-- id: articles-basic-0015
-  explanation: He works at a university. Here u begins with the sound of y in yes.
-  status: draft
-- id: articles-basic-0016
-  explanation: I see a unicorn in the picture. Here u begins with the sound of y in yes.
-  status: draft
-  distractors:
-    '0': Here u begins with the sound of y in yes.
-- id: articles-basic-0017
-  explanation: It is an office. — Use a or an to introduce one countable thing. Say the word immediately after the
-    article, even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
-- id: articles-basic-0018
-  explanation: We need a taxi. — Use a or an to introduce one countable thing. Say the word immediately after the
-    article, even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
-- id: articles-basic-0019
-  explanation: She has an idea. — Use a or an to introduce one countable thing. Say the word immediately after the
-    article, even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
-- id: articles-basic-0020
-  explanation: I buy a tomato. — Use a or an to introduce one countable thing. Say the word immediately after the
-    article, even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
-- id: articles-basic-0021
-  explanation: He is an actor. — Use a or an to introduce one countable thing. Say the word immediately after the
-    article, even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
-- id: articles-basic-0022
-  explanation: They share a desk. — Use a or an to introduce one countable thing. Say the word immediately after
-    the article, even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
-- id: articles-basic-0023
-  explanation: an ice cream cone — Use a or an to introduce one countable thing. Say the word immediately after
-    the article, even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
-- id: articles-basic-0024
-  explanation: a new car — Use a or an to introduce one countable thing. Say the word immediately after the article,
-    even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
-- id: articles-basic-0025
-  explanation: an orange bag — Use a or an to introduce one countable thing. Say the word immediately after the
-    article, even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
-- id: articles-basic-0026
-  explanation: a hotel — Use a or an to introduce one countable thing. Say the word immediately after the article,
-    even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
-- id: articles-basic-0027
-  explanation: an artist — Use a or an to introduce one countable thing. Say the word immediately after the article,
-    even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
-- id: articles-basic-0028
-  explanation: a university student — Use a or an to introduce one countable thing. Say the word immediately after
-    the article, even if it is an adjective. Listen to the first sound, not the letter.
-  status: draft
+  - id: articles-basic-0001
+    explanation: I have an apple. The next word begins with a vowel sound.
+    status: draft
+    distractors:
+      "0": The next word begins with a vowel sound.
+  - id: articles-basic-0002
+    explanation: We need an umbrella. The next word begins with a vowel sound.
+    status: draft
+    distractors:
+      "1": The next word begins with a vowel sound.
+  - id: articles-basic-0003
+    explanation: It is an orange. The next word begins with a vowel sound.
+    status: draft
+  - id: articles-basic-0004
+    explanation: She eats an egg. The next word begins with a vowel sound.
+    status: draft
+    distractors:
+      "1": The next word begins with a vowel sound.
+  - id: articles-basic-0005
+    explanation: He has a dog. The next word starts with a consonant sound.
+    status: draft
+    distractors:
+      "1": The next word starts with a consonant sound.
+  - id: articles-basic-0006
+    explanation: I want a sandwich. The next word starts with a consonant sound.
+    status: draft
+    distractors:
+      "0": The next word starts with a consonant sound.
+  - id: articles-basic-0007
+    explanation: We see a bird. The next word starts with a consonant sound.
+    status: draft
+  - id: articles-basic-0008
+    explanation: She buys a pen. The next word starts with a consonant sound.
+    status: draft
+    distractors:
+      "0": The next word starts with a consonant sound.
+  - id: articles-basic-0009
+    explanation: It's an old car. Listen for the vowel at the start of the adjective.
+    status: draft
+    distractors:
+      "0": Listen for the vowel at the start of the adjective.
+  - id: articles-basic-0010
+    explanation: He wears an orange hat. Listen for the vowel at the start of the adjective.
+    status: draft
+    distractors:
+      "1": Listen for the vowel at the start of the adjective.
+  - id: articles-basic-0011
+    explanation: We have an empty box. Listen for the vowel at the start of the adjective.
+    status: draft
+  - id: articles-basic-0012
+    explanation: That's an interesting idea. Listen for the vowel at the start of the adjective.
+    status: draft
+    distractors:
+      "1": Listen for the vowel at the start of the adjective.
+  - id: articles-basic-0013
+    explanation: She wears a uniform. Here u begins with the sound of y in yes.
+    status: draft
+    distractors:
+      "1": Here u begins with the sound of y in yes.
+  - id: articles-basic-0014
+    explanation: It is a useful bag. Here u begins with the sound of y in yes.
+    status: draft
+    distractors:
+      "0": Here u begins with the sound of y in yes.
+  - id: articles-basic-0015
+    explanation: He works at a university. Here u begins with the sound of y in yes.
+    status: draft
+  - id: articles-basic-0016
+    explanation: I see a unicorn in the picture. Here u begins with the sound of y in yes.
+    status: draft
+    distractors:
+      "0": Here u begins with the sound of y in yes.
+  - id: articles-basic-0017
+    explanation: It is an office. "Office" starts with a vowel sound, so it takes "an".
+    status: draft
+  - id: articles-basic-0018
+    explanation: We need a taxi. "Taxi" starts with a consonant sound, so it takes "a".
+    status: draft
+  - id: articles-basic-0019
+    explanation: She has an idea. "Idea" begins with a vowel sound, so it needs "an".
+    status: draft
+  - id: articles-basic-0020
+    explanation: I buy a tomato. "Tomato" begins with a consonant sound, so it uses "a".
+    status: draft
+  - id: articles-basic-0021
+    explanation: He is an actor. Singular jobs need an article in English; "actor" starts with a vowel sound, so use "an".
+    status: draft
+  - id: articles-basic-0022
+    explanation: They share a desk. "Desk" is a singular countable noun starting with a consonant sound, so it takes "a".
+    status: draft
+  - id: articles-basic-0023
+    explanation: an ice cream cone. The word right after the article is "ice", which begins with a vowel sound.
+    status: draft
+  - id: articles-basic-0024
+    explanation: 'a new car. Check the sound of the word right after the article: "new" starts with a consonant
+      /n/, so use "a".'
+    status: draft
+  - id: articles-basic-0025
+    explanation: an orange bag. "Orange" starts with a vowel sound, so use "an" even though "bag" starts with a consonant.
+    status: draft
+  - id: articles-basic-0026
+    explanation: a hotel. The "h" in "hotel" is pronounced (a consonant sound /h/), so use "a".
+    status: draft
+  - id: articles-basic-0027
+    explanation: an artist. "Artist" starts with a vowel sound, so it requires "an".
+    status: draft
+  - id: articles-basic-0028
+    explanation: 'a university student. Listen to the sound, not the spelling: "university" begins with the
+      consonant /j/ sound ("yoo"), so use "a".'
+    status: draft

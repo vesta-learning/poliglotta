@@ -8,10 +8,10 @@ Use an object form after a verb or a preposition. I becomes me, he becomes him, 
 
 > Please give him the key.
 
-The male pronoun is an object here.
+Him tells us who gets the key. You can also say Give the key to him. The form stays the same after to.
 
 > My cousins live nearby. We visit them on Sundays.
 
-The group receives the action or follows a preposition.
+Them stands for my cousins after visit. If the cousins come to our house, they become the subject. They visit us.
 
 Swap the roles. She calls him → He calls her. Notice how each pronoun changes form when it moves.

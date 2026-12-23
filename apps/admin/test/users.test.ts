@@ -339,6 +339,11 @@ test('profile update validates https URLs, upserts legacy accounts, and toggles 
       .run(`priv-prop-${i}`, privReg.user.id)
   }
 
+  sql.prepare("UPDATE content_revisions SET item_slug='de-sein' WHERE id='rev-4'").run()
+  for (const [course, contributions] of [['de', 1], ['en', 2]]) {
+    const result = await call('/api/leaderboard?course=' + course)
+    expect(await result.json()).toMatchObject({ leaderboard: [{ username: 'public_contrib', contributions }] })
+  }
   // PUBLIC leaderboard endpoint (no auth header)
   const lbRes = await call('/api/leaderboard')
   expect(lbRes.status).toBe(200)
@@ -363,6 +368,7 @@ test('profile update validates https URLs, upserts legacy accounts, and toggles 
       username: 'public_contrib',
       ruolo: 'student',
       contributions: 3,
+      courses: ['de','en'],
       website_url: 'https://mario.example.org',
       github_url: 'https://github.com/mario',
       linkedin_url: 'https://www.linkedin.com/in/mario',
@@ -382,6 +388,13 @@ test('profile update validates https URLs, upserts legacy accounts, and toggles 
     },
   ])
 
+  const profile = await call('/api/me/profile', {
+    token: pubReg.token, method: 'PUT', body: {languages: {studying: ['de','de'], known: ['it']}},
+  })
+  expect(profile.status).toBe(200)
+  expect(await (await call('/api/leaderboard')).json()).toMatchObject({
+    leaderboard: [{languages: {studying: ['de'],known: ['it']}}],
+  })
   sql.close()
 })
 
@@ -533,6 +546,87 @@ test('email-free registration issues a one-time recovery code that rotates on ac
     body: { username: 'privacy_user', password: 'new-password-2' },
   })
   expect(loginRes.status).toBe(200)
+
+  sql.close()
+})
+
+test('username-only registration enables submission without granting moderation access', async () => {
+  const { call, sql } = fixture()
+  const body = { domandaId: 'subject-pronouns', messaggio: 'Check the pronoun' }
+  expect((await call('/api/reports', { body })).status).toBe(401)
+  const registration = await call('/api/auth/register', { body: { username: 'student_qa', password: 'testing-only-123' } })
+  expect(registration.status).toBe(201)
+  const { token } = await registration.json() as { token: string }
+  expect((await call('/api/reports', { token, body })).status).toBe(200)
+  expect((await call('/api/reports', { token })).status).toBe(403)
+  expect(sql.prepare('SELECT messaggio FROM segnalazioni').get()?.messaggio).toBe(body.messaggio)
+})
+
+test('admin user activity, safe delete/anonymize, and contributor translator token', async () => {
+  const { call, sql } = fixture()
+  sql
+    .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES ('clean-u', 'clean@poliglotta.local', 'unused', 'student', 0, '2026-01-02T00:00:00.000Z')")
+    .run()
+  sql.prepare("INSERT INTO sessioni VALUES ('clean-tok', 'clean-u', '2099-01-01T00:00:00.000Z')").run()
+  sql
+    .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES ('contrib-u', 'contrib@poliglotta.local', 'unused', 'contributor', 0, '2026-01-02T00:00:00.000Z')")
+    .run()
+  sql.prepare("INSERT INTO sessioni VALUES ('contrib-tok', 'contrib-u', '2099-01-01T00:00:00.000Z')").run()
+  sql
+    .prepare(
+      "INSERT INTO content_revisions (id, item_slug, tipo, author_id, approved_by, proposal_id, prev_payload, next_payload, created_at) " +
+      "VALUES ('rev-u1', 'subject-pronouns', 'item', 'editor-1', 'admin-1', NULL, '{}', '{}', '2026-01-03T00:00:00.000Z')",
+    )
+    .run()
+
+  // Admin lists users with suspended/xp/level metadata
+  const listRes = await call('/api/admin/users', { token: 'admin-tok' })
+  expect(listRes.status).toBe(200)
+  const listBody = (await listRes.json()) as { users: { id: string; suspended: boolean; xp: number }[] }
+  expect(listBody.users.some((u) => u.id === 'clean-u' && u.suspended === false && u.xp === 0)).toBe(true)
+
+  // Activity endpoint is admin-only
+  expect((await call('/api/admin/users/editor-1/activity', { token: 'editor-tok' })).status).toBe(403)
+  const actRes = await call('/api/admin/users/editor-1/activity', { token: 'admin-tok' })
+  expect(actRes.status).toBe(200)
+  const actBody = (await actRes.json()) as { content_revisions: { id: string }[] }
+  expect(actBody.content_revisions).toHaveLength(1)
+
+  // Delete guards: cannot delete self or another admin
+  expect((await call('/api/admin/users/admin-1', { token: 'admin-tok', method: 'DELETE' })).status).toBe(400)
+  expect((await call('/api/admin/users/clean-u', { token: 'editor-tok', method: 'DELETE' })).status).toBe(403)
+
+  // Hard delete user with no FK history
+  const delClean = await call('/api/admin/users/clean-u', { token: 'admin-tok', method: 'DELETE' })
+  expect(delClean.status).toBe(200)
+  expect(((await delClean.json()) as { mode: string }).mode).toBe('hard')
+  expect(sql.prepare('SELECT id FROM utenti WHERE id = ?').get('clean-u')).toBeUndefined()
+
+  // Anonymize user with revision history
+  const delHist = await call('/api/admin/users/editor-1', { token: 'admin-tok', method: 'DELETE' })
+  expect(delHist.status).toBe(200)
+  expect(((await delHist.json()) as { mode: string }).mode).toBe('anonymized')
+  const anon = sql.prepare('SELECT email, ruolo FROM utenti WHERE id = ?').get('editor-1') as { email: string; ruolo: string }
+  expect(anon.email).toBe('deleted-editor-1@deleted.local')
+  expect(anon.ruolo).toBe('student')
+
+  // Contributor can self-issue a translation-only LLM token
+  const tokRes = await call('/api/me/translator-token', { token: 'contrib-tok', method: 'POST', body: { name: 'hindi-llm' } })
+  expect(tokRes.status).toBe(201)
+  const tokBody = (await tokRes.json()) as { token: string; scopes: string[] }
+  expect(tokBody.token.startsWith('pg_agent_')).toBe(true)
+  expect(tokBody.scopes).toEqual(['translations:read', 'translations:write'])
+
+  // Token works on manifest, blocked on reports
+  expect((await call('/api/agent/manifest', { token: tokBody.token })).status).toBe(200)
+  expect((await call('/api/agent/reports', { token: tokBody.token })).status).toBe(403)
+
+  // Student cannot issue a translator token
+  sql
+    .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES ('stud-u', 'stud@poliglotta.local', 'unused', 'student', 0, '2026-01-02T00:00:00.000Z')")
+    .run()
+  sql.prepare("INSERT INTO sessioni VALUES ('stud-tok', 'stud-u', '2099-01-01T00:00:00.000Z')").run()
+  expect((await call('/api/me/translator-token', { token: 'stud-tok', method: 'POST', body: {} })).status).toBe(403)
 
   sql.close()
 })

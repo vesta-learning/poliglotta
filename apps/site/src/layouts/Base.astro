@@ -1,4 +1,5 @@
 ---
+import {pilcrow} from "../../../../scripts/ui/brand.mjs"
 import '../stili/globale.css'
 import { creaT, ID_STRINGHE, infoLingua, via, type Stringhe } from '../i18n.ts'
 
@@ -30,7 +31,7 @@ const infoStudiata = studiata ? infoLingua(studiata) : null
   <body data-veicolare={veicolare} data-studiata={studiata}>
     <header class="testata">
       <a class="marchio" href={studiata ? via.mappa(veicolare, studiata) : via.corsi(veicolare)}>
-        {t('sito.nome')}
+        <svg class="logo-p" viewBox="0 0 24 30" width="24" height="30" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d={pilcrow}/></svg><span class="sr-only">{t('sito.nome')}</span><span class="logo-rest" aria-hidden="true">{t('sito.nome').slice(1)}</span>
       </a>
       {studiata && (
         <nav>

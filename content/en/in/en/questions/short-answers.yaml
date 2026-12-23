@@ -1,122 +1,110 @@
 item: short-answers
 questions:
-- id: short-answers-0001
-  explanation: Do you cook? Yes, I do. The reply has I, we or they as its subject. Repeat do.
-  status: draft
-  distractors:
-    '0': The reply has I, we or they as its subject. Repeat do.
-- id: short-answers-0002
-  explanation: Do they play? Yes, they do. The reply has I, we or they as its subject. Repeat do.
-  status: draft
-  distractors:
-    '1': The reply has I, we or they as its subject. Repeat do.
-- id: short-answers-0003
-  explanation: Do we have time? Yes, we do. The reply has I, we or they as its subject. Repeat do.
-  status: draft
-- id: short-answers-0004
-  explanation: Do your friends ski? Yes, they do. The reply has I, we or they as its subject. Repeat do.
-  status: draft
-  distractors:
-    '1': The reply has I, we or they as its subject. Repeat do.
-- id: short-answers-0005
-  explanation: Does he run? Yes, he does. An affirmative reply with he, she or it repeats does.
-  status: draft
-  distractors:
-    '1': An affirmative reply with he, she or it repeats does.
-- id: short-answers-0006
-  explanation: Does your sister swim? Yes, she does. An affirmative reply with he, she or it repeats does.
-  status: draft
-  distractors:
-    '0': An affirmative reply with he, she or it repeats does.
-- id: short-answers-0007
-  explanation: Does it work? Yes, it does. An affirmative reply with he, she or it repeats does.
-  status: draft
-- id: short-answers-0008
-  explanation: Does your dad drive? Yes, he does. An affirmative reply with he, she or it repeats does.
-  status: draft
-  distractors:
-    '0': An affirmative reply with he, she or it repeats does.
-- id: short-answers-0009
-  explanation: Does she sing? No, she doesn't. With No and third-person singular use does not.
-  status: draft
-  distractors:
-    '0': With No and third-person singular use does not.
-- id: short-answers-0010
-  explanation: Does it hurt? No, it doesn't. With No and third-person singular use does not.
-  status: draft
-  distractors:
-    '1': With No and third-person singular use does not.
-- id: short-answers-0011
-  explanation: Does he dance? No, he doesn't. With No and third-person singular use does not.
-  status: draft
-- id: short-answers-0012
-  explanation: Does your mum work? No, she doesn't. With No and third-person singular use does not.
-  status: draft
-  distractors:
-    '1': With No and third-person singular use does not.
-- id: short-answers-0013
-  explanation: Do you smoke? No, I don't. After No this subject takes do not.
-  status: draft
-  distractors:
-    '1': After No this subject takes do not.
-- id: short-answers-0014
-  explanation: Do they walk? No, they don't. After No this subject takes do not.
-  status: draft
-  distractors:
-    '0': After No this subject takes do not.
-- id: short-answers-0015
-  explanation: Do we need help? No, we don't. After No this subject takes do not.
-  status: draft
-- id: short-answers-0016
-  explanation: Do the shops open early? No, they don't. After No this subject takes do not.
-  status: draft
-  distractors:
-    '0': After No this subject takes do not.
-- id: short-answers-0017
-  explanation: Yes, we do. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses I.
-    Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
-- id: short-answers-0018
-  explanation: No, I don't. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses I.
-    Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
-- id: short-answers-0019
-  explanation: Yes, she does. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses
-    I. Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
-- id: short-answers-0020
-  explanation: No, he doesn't. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses
-    I. Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
-- id: short-answers-0021
-  explanation: Yes, they do. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses
-    I. Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
-- id: short-answers-0022
-  explanation: No, it doesn't. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses
-    I. Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
-- id: short-answers-0023
-  explanation: Yes, I do. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses I.
-    Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
-- id: short-answers-0024
-  explanation: No, it does not. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses
-    I. Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
-- id: short-answers-0025
-  explanation: Yes, they do. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses
-    I. Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
-- id: short-answers-0026
-  explanation: Yes, she does. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses
-    I. Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
-- id: short-answers-0027
-  explanation: No, we do not. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses
-    I. Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
-- id: short-answers-0028
-  explanation: No, he does not. — Repeat the auxiliary from the question. A single speaker answering Do you…? uses
-    I. Replace a name with a pronoun. You can shorten negative answers. With be, repeat the form of be.
-  status: draft
+  - id: short-answers-0001
+    explanation: Do you cook? Yes, I do. The reply has I, we or they as its subject. Repeat do.
+    status: draft
+    distractors:
+      "0": The reply has I, we or they as its subject. Repeat do.
+  - id: short-answers-0002
+    explanation: Do they play? Yes, they do. The reply has I, we or they as its subject. Repeat do.
+    status: draft
+    distractors:
+      "1": The reply has I, we or they as its subject. Repeat do.
+  - id: short-answers-0003
+    explanation: Do we have time? Yes, we do. The reply has I, we or they as its subject. Repeat do.
+    status: draft
+  - id: short-answers-0004
+    explanation: Do your friends ski? Yes, they do. The reply has I, we or they as its subject. Repeat do.
+    status: draft
+    distractors:
+      "1": The reply has I, we or they as its subject. Repeat do.
+  - id: short-answers-0005
+    explanation: Does he run? Yes, he does. An affirmative reply with he, she or it repeats does.
+    status: draft
+    distractors:
+      "1": An affirmative reply with he, she or it repeats does.
+  - id: short-answers-0006
+    explanation: Does your sister swim? Yes, she does. An affirmative reply with he, she or it repeats does.
+    status: draft
+    distractors:
+      "0": An affirmative reply with he, she or it repeats does.
+  - id: short-answers-0007
+    explanation: Does it work? Yes, it does. An affirmative reply with he, she or it repeats does.
+    status: draft
+  - id: short-answers-0008
+    explanation: Does your dad drive? Yes, he does. An affirmative reply with he, she or it repeats does.
+    status: draft
+    distractors:
+      "0": An affirmative reply with he, she or it repeats does.
+  - id: short-answers-0009
+    explanation: Does she sing? No, she doesn't. With No and third-person singular use does not.
+    status: draft
+    distractors:
+      "0": With No and third-person singular use does not.
+  - id: short-answers-0010
+    explanation: Does it hurt? No, it doesn't. With No and third-person singular use does not.
+    status: draft
+    distractors:
+      "1": With No and third-person singular use does not.
+  - id: short-answers-0011
+    explanation: Does he dance? No, he doesn't. With No and third-person singular use does not.
+    status: draft
+  - id: short-answers-0012
+    explanation: Does your mum work? No, she doesn't. With No and third-person singular use does not.
+    status: draft
+    distractors:
+      "1": With No and third-person singular use does not.
+  - id: short-answers-0013
+    explanation: Do you smoke? No, I don't. After No this subject takes do not.
+    status: draft
+    distractors:
+      "1": After No this subject takes do not.
+  - id: short-answers-0014
+    explanation: Do they walk? No, they don't. After No this subject takes do not.
+    status: draft
+    distractors:
+      "0": After No this subject takes do not.
+  - id: short-answers-0015
+    explanation: Do we need help? No, we don't. After No this subject takes do not.
+    status: draft
+  - id: short-answers-0016
+    explanation: Do the shops open early? No, they don't. After No this subject takes do not.
+    status: draft
+    distractors:
+      "0": After No this subject takes do not.
+  - id: short-answers-0017
+    explanation: Yes, we do. Repeat the auxiliary "do" with "we" in the positive short answer.
+    status: draft
+  - id: short-answers-0018
+    explanation: No, I don't. Use "don't" with "I" in the negative short answer.
+    status: draft
+  - id: short-answers-0019
+    explanation: Yes, she does. With third-person singular "she", echo "does" without repeating the main verb.
+    status: draft
+  - id: short-answers-0020
+    explanation: No, he doesn't. With "he", finish the negative short answer with "doesn't".
+    status: draft
+  - id: short-answers-0021
+    explanation: Yes, they do. Use "do" with the plural subject "they".
+    status: draft
+  - id: short-answers-0022
+    explanation: No, it doesn't. With "it", use "doesn't" in the negative short answer.
+    status: draft
+  - id: short-answers-0023
+    explanation: Yes, I do. The question begins with "Do", so answer positively with "Yes, I do".
+    status: draft
+  - id: short-answers-0024
+    explanation: No, it does not. Echo "does" from the question and add "not" → "does not".
+    status: draft
+  - id: short-answers-0025
+    explanation: Yes, they do. "The boys" becomes "they", paired with the auxiliary "do".
+    status: draft
+  - id: short-answers-0026
+    explanation: Yes, she does. Repeat "does" from the question after "Yes, she".
+    status: draft
+  - id: short-answers-0027
+    explanation: No, we do not. For "Do we...?", the full negative short answer is "No, we do not".
+    status: draft
+  - id: short-answers-0028
+    explanation: No, he does not. Replace "your uncle" with "he" and echo "does not".
+    status: draft

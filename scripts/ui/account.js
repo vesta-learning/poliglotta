@@ -23,6 +23,9 @@
       var custom = (localStorage.getItem(API_ORIGIN_KEY) || '').trim()
       if (custom && /^https?:\/\//i.test(custom)) return custom.replace(/\/+$/, '')
     } catch (e) {}
+    if (typeof location !== 'undefined' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+      return 'http://127.0.0.1:8791'
+    }
     return DEFAULT_API_ORIGIN
   }
 
@@ -55,6 +58,7 @@
       localStorage.setItem(SESSION_KEY, JSON.stringify(session))
     } catch (e) {}
     updateTrigger()
+    window.dispatchEvent(new Event('poliglotta:session'))
     return session
   }
 
@@ -127,7 +131,7 @@
 
   function isStaffRole(role) {
     var r = String(role || '').toLowerCase()
-    return r === 'teacher' || r === 'moderator' || r === 'admin'
+    return r === 'editor' || r === 'teacher' || r === 'moderator' || r === 'admin'
   }
 
   function clearSession() {
@@ -137,6 +141,7 @@
       localStorage.removeItem(SESSION_KEY)
     } catch (e) {}
     updateTrigger()
+    window.dispatchEvent(new Event('poliglotta:session'))
   }
 
   function el(parent, tag, text, cls) {
@@ -392,16 +397,6 @@
       renderDialog()
     }
 
-    var recTab = el(tabs, 'button', t('Recupera', 'Recover'), 'account-tab')
-    recTab.type = 'button'
-    recTab.setAttribute('role', 'tab')
-    recTab.setAttribute('aria-selected', String(activeTab === 'recover'))
-    if (activeTab === 'recover') recTab.classList.add('is-active')
-    recTab.onclick = function () {
-      activeTab = 'recover'
-      renderDialog()
-    }
-
     var form = el(shell, 'form', '', 'account-form')
     var status = el(shell, 'p', '', 'account-status')
     status.setAttribute('role', 'status')
@@ -421,6 +416,13 @@
       pwInput.name = 'password'
       pwInput.required = true
       pwInput.autocomplete = 'current-password'
+
+      var forgotBtn = el(form, 'button', t('Password dimenticata?', 'Forgot your password?'), 'account-link')
+      forgotBtn.type = 'button'
+      forgotBtn.onclick = function () {
+        activeTab = 'recover'
+        renderDialog()
+      }
 
       el(
         form,
@@ -530,7 +532,7 @@
       userInput.minLength = 3
       userInput.maxLength = 30
       userInput.autocomplete = 'username'
-      userInput.placeholder = 'es. giulia_en'
+      userInput.placeholder = t('es. giulia_en', 'e.g. giulia_en')
 
       var regPwLabel = el(form, 'label', 'Password')
       var regPwInput = el(regPwLabel, 'input')
@@ -660,19 +662,6 @@
       votesVal.textContent = String(rep.votesAligned)
     }
     applyReputation(initialRep)
-
-    // Teacher / Moderator / Admin review console shortcut
-    if (isStaffRole(user.ruolo || user.role)) {
-      var consoleLink = el(
-        shell,
-        'a',
-        t('Apri console editoriale →', 'Open review console →'),
-        'account-console-link'
-      )
-      consoleLink.href = getApiBase()
-      consoleLink.target = '_blank'
-      consoleLink.rel = 'noopener noreferrer'
-    }
 
     // Fetch live reputation quietly; gracefully keep Lv. 1 fallback if offline or not deployed
     apiFetch('/api/reputation/me', { method: 'GET' })
@@ -815,11 +804,84 @@
     liInput.placeholder = 'https://linkedin.com/in/username'
     liInput.value = user.linkedin || ''
 
+    var studying = el(el(profSec,'label',t('Studio · codici ISO','Studying · ISO codes')),'input')
+    var known = el(el(profSec,'label',t('Conosco · codici ISO','Known · ISO codes')),'input')
+    studying.placeholder='en, de'
+    known.placeholder='it, es'
+    function codes(input){ return input.value.toLowerCase().split(/[,\s]+/).filter(Boolean) }
     var saveProfBtn = el(profSec, 'button', t('Salva profilo', 'Save profile'), '')
     saveProfBtn.type = 'submit'
     var profStatus = el(profSec, 'p', '', 'account-status')
     profStatus.setAttribute('role', 'status')
 
+    saveProfBtn.disabled=true
+    apiFetch('/api/me').then(function(out){
+      if(!out.res.ok || !out.data.user) throw Error()
+      var me=out.data.user
+      if(isStaffRole(me.ruolo)){
+        var deskLabel=me.ruolo==='admin'?t('Apri Area Admin','Open Admin Area'):t('Apri Area Staff','Open Staff Area')
+        var openDesk=el(shell,'button',deskLabel,'account-console-link')
+        shell.insertBefore(openDesk,profSec)
+        openDesk.type='button'
+        openDesk.onclick=function(){
+          var target=new URL('/admin#desk',getApiBase())
+          var win=window.open(target.href,'_blank')
+          if(!win)return
+          function ready(event){
+            if(event.origin!==target.origin||event.source!==win||event.data!=='desk-ready')return
+            window.removeEventListener('message',ready)
+            var current=readSession()
+            if(current&&target.origin===DEFAULT_API_ORIGIN)
+              win.postMessage({type:'desk-session',token:current.token},target.origin)
+          }
+          window.addEventListener('message',ready)
+          setTimeout(function(){window.removeEventListener('message',ready)},15000)
+        }
+      }
+      if(me.ruolo==='contributor'||isStaffRole(me.ruolo)){
+        var llmSec=el(shell,'details','','account-section')
+        el(llmSec,'summary',t('Dona token LLM (Traduzioni)','Donate LLM tokens (Translations)'))
+        el(llmSec,'small',t('Genera un token personale limitato a translations:read/write per inviare traduzioni (es. Hindi, Spagnolo) con il tuo LLM. Richiedono sempre approvazione umana.','Generate a personal token scoped to translations:read/write so your LLM can submit translations for human approval.'))
+        var llmBtn=el(llmSec,'button',t('Genera token traduttore','Generate translator token'),'account-submit')
+        llmBtn.type='button'
+        var llmOut=el(llmSec,'div','','account-status')
+        llmOut.setAttribute('role','status')
+        llmBtn.onclick=async function(){
+          llmBtn.disabled=true
+          try{
+            var tokRes=await apiFetch('/api/me/translator-token',{method:'POST',body:{}})
+            if(!tokRes.res.ok||!tokRes.data||!tokRes.data.token){
+              setStatus(llmOut,(tokRes.data&&tokRes.data.error)||unreachableMessage(),'error')
+              return
+            }
+            llmOut.replaceChildren()
+            var codeEl=el(llmOut,'code',tokRes.data.token)
+            codeEl.style.display='block'
+            codeEl.style.wordBreak='break-all'
+            codeEl.style.margin='0.4rem 0'
+            var copyBtn=el(llmOut,'button',t('Copia token','Copy token'),'account-mini-btn')
+            copyBtn.type='button'
+            copyBtn.onclick=function(){
+              navigator.clipboard?.writeText(tokRes.data.token)
+              copyBtn.textContent=t('Copiato!','Copied!')
+            }
+            setStatus(el(llmOut,'small',''),t('Conservalo ora: viene mostrato una sola volta. Endpoint: /api/agent/translations','Save it now: shown only once. Endpoint: /api/agent/translations'),'ok')
+          }catch(e){
+            setStatus(llmOut,unreachableMessage(),'error')
+          }finally{
+            llmBtn.disabled=false
+          }
+        }
+        shell.insertBefore(llmSec,profSec)
+      }
+      publicCheck.checked=me.public_profile
+      webInput.value=me.website_url||''
+      ghInput.value=me.github_url||''
+      liInput.value=me.linkedin_url||''
+      studying.value=(me.languages?.studying||[]).join(', ')
+      known.value=(me.languages?.known||[]).join(', ')
+      saveProfBtn.disabled=false
+    }).catch(function(){setStatus(profStatus,unreachableMessage(),'error')})
     profSec.onsubmit = async function (e) {
       e.preventDefault()
       var website = webInput.value.trim()
@@ -838,9 +900,10 @@
       try {
         var body = {
           public_profile: publicCheck.checked,
-          website: website,
-          github: github,
-          linkedin: linkedin,
+          website_url: website || null,
+          github_url: github || null,
+          linkedin_url: linkedin || null,
+          languages: {studying:codes(studying),known:codes(known)},
         }
         var out = await apiFetch('/api/me/profile', {
           method: 'PUT',
@@ -869,6 +932,33 @@
       }
     }
 
+    var board=el(shell,'details','','account-section')
+    el(board,'summary',t('Classifiche','Leaderboards'))
+    var scope=el(board,'select')
+    scope.setAttribute('aria-label',t('Corso','Course'))
+    el(scope,'option',t('Tutte le lingue','All languages')).value=''
+    el(scope,'option','🇬🇧 English').value='en'
+    el(scope,'option','🇩🇪 Deutsch · German').value='de'
+    var ranking=el(board,'ol')
+    scope.onchange=async function(){
+      var course=scope.value
+      ranking.textContent='…'
+      try{
+        var response=await apiFetch('/api/leaderboard?course='+course,{auth:false})
+        if(course!==scope.value)return
+        ranking.replaceChildren()
+        for(var member of response.data.leaderboard){
+          var item=el(ranking,'li',member.username+' · '+member.contributions+t(' contributi',' contributions')+(course?'':' · '+member.reputation.xp+' XP'))
+          if(!course&&member.courses?.length)el(item,'div',t('Ha contribuito','Contributed')+' ('+member.courses.length+') · '+member.courses.join(', ').toUpperCase())
+          if(member.languages)for(var key of ['studying','known']){
+            var names=member.languages[key]
+            if(names.length)el(item,'div',(key==='known'?t('Conosce','Knows'):t('Studia','Studies'))+' ('+names.length+') · '+names.join(', ').toUpperCase())
+          }
+        }
+        if(!ranking.children.length)ranking.textContent=t('Nessun profilo','No profiles')
+      }catch{ranking.textContent=unreachableMessage()}
+    }
+    board.ontoggle=function(){if(board.open)scope.onchange()}
     // Sign out footer
     var foot = el(shell, 'div', '', 'account-foot')
     var signOutBtn = el(foot, 'button', t('Esci', 'Sign out'), 'account-signout')
@@ -884,7 +974,7 @@
   }
 
   function openAccount(tab) {
-    if (tab === 'login' || tab === 'register') activeTab = tab
+    if (tab === 'login' || tab === 'register' || tab === 'recover') activeTab = tab
     renderDialog()
     if (!dialog.open) dialog.showModal()
   }

@@ -1,8 +1,12 @@
+import {examFeedback} from './exam-feedback.js'
+import {spanish} from './review-ui.js'
+import {LOGO_INNER} from '../ui/brand.mjs'
 import { text } from 'node:stream/consumers'
 // Local, isolated review build. Never place this output under apps/site.
 import {privateDir} from './private.mjs'
 import {landing} from '../landing/render.mjs'
-import {renderGermanPreview} from '../landing/german-preview.mjs'
+import {levelNav} from '../ui/level-nav.mjs'
+import {renderGermanPreview,LESSONS,LEVELS} from '../landing/german-preview.mjs'
 import {exportDatasets} from '../dev/export-datasets.mjs'
 import { readFile, readdir, mkdir, writeFile, rename, rm } from 'node:fs/promises'
 import { build } from 'esbuild'
@@ -48,11 +52,35 @@ validatePilot(curriculum,pilot)
 const pairs=(await read('sources/en/practice/contrasts.txt')).trim().split(/\r?\n/).map(line=>line.split('|'))
 const contrasts=Object.fromEntries(pairs)
 if(pairs.length!==Object.keys(pilot).length || Object.keys(pilot).some(id=>!contrasts[id])) throw Error('Check lesson contrasts')
+async function loadNotes(name){
+  const notes=new Map()
+  for(const line of (await read('sources/en/practice/'+name+'-notes.txt')).trim().split(/\r?\n/)){
+    const [id,it,en,...extra]=line.split('|')
+    if(!Object.hasOwn(contrasts,id)||notes.has(id)||!it?.trim()||!en?.trim()||it===en||extra.length)throw Error('Invalid '+name+' note '+id)
+    notes.set(id,{it,en})
+  }
+  if(notes.size!==pairs.length)throw Error('Missing '+name+' notes')
+  return notes
+}
+const [notes,checks,models]=await Promise.all(['contrast','check','writing'].map(loadNotes))
 const fingerprint=body=>createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0,16)
+const cues=new Map()
+let group
+for(const line of (await read('sources/en/practice/c2-cues.txt')).trim().split(/\r?\n/)){
+  if(!line.includes('|')){
+    if(!pilot[line]||cues.has(line))throw Error('Unknown or duplicate cue group '+line)
+    group=[]
+    cues.set(line,group)
+    continue
+  }
+  const [hint,it,en,...extra]=line.split('|')
+  if(!hint||!it||!en||extra.length)throw Error('Invalid cue '+line)
+  group.push({it:'«'+hint+'» · '+it,en:'“'+hint+'” · '+en})
+}
 const courses={A1:{...data,level:'A1'}}
 for(const level of Object.keys(variants)){
   const source=await read('sources/en/practice/'+level+'.txt')
-  courses[level]={ui:data.ui,allLocales,curriculum,rules:data.rules,...makeLevel(level,curriculum,pilot,source,contrasts)}
+  courses[level]={ui:data.ui,allLocales,curriculum,rules:data.rules,...makeLevel(level,curriculum,pilot,source,contrasts,notes,cues)}
   const course=courses[level]
   course.applications=applicationBank(course.path,await read('sources/en/application/'+level+'.txt'))
   for(const item of Object.values(course.applications))item.revision=fingerprint(item)
@@ -60,6 +88,15 @@ for(const level of Object.keys(variants)){
 attachScenarios(courses,await read('sources/en/scenarios.txt'))
 attachFeedback(courses,await read('sources/en/feedback.txt'))
 validateSeparation(courses,pilot)
+for(const course of Object.values(courses)){
+  course.examNotes={}
+  for(const {slug} of course.path){
+    course.exam[slug].forEach(([,answer],i)=>{
+      const key=slug+'-exam-'+i
+      course.examNotes[key]=examFeedback(slug,i,answer,course.feedback[key],course)
+    })
+  }
+}
 await mkdir('dist', {recursive:true})
 const counts={}
 for(const [level,data] of Object.entries(courses)){
@@ -80,7 +117,20 @@ for(const [level,data] of Object.entries(courses)){
 }
 // Review notes refer to a particular text. A new revision needs a fresh verdict.
 const records=[]
+const german={curriculum:[],records:[]}
+for(const lesson of LESSONS){
+  const {id:slug,level,titleIt,exampleDe,bodyIt,bodyEn,question,options,answer}=lesson
+  german.curriculum.push({slug,level,objective:titleIt,chapter:lesson.category})
+  for(const [id,type,body] of [
+    [slug,'Lezione',{prompt:titleIt,it:bodyIt+'\n> '+exampleDe+'\n'+lesson.exampleIt,en:lesson.titleEn+'\n'+bodyEn+'\n> '+exampleDe+'\n'+lesson.exampleEn}],
+    [slug+'-quiz','Pratica',{prompt:question,answer:options[answer],alternative:options.filter((_,i)=>i!==answer).join(' · '),it:bodyIt,en:bodyEn}]
+  ]){
+    body.es=spanish[slug].join('\n')+'\n> '+exampleDe
+    german.records.push({slug,level,id,type,revision:fingerprint(body),...body})
+  }
+}
 function record(row, id, type, body) {
+  if(spanish[id])body.es=spanish[id].join('\n')
   const revision=fingerprint(body)
   records.push({slug:row.slug,level:row.level,id,type,revision,...body})
 }
@@ -93,8 +143,9 @@ for (const row of curriculum) {
     const card = pilot[slug]
     const {prompt,answer,alternative,it:explainIt,en:explainEn}=data.applications[slug]
     record(row,slug+'-apply','Applicazione',{prompt,answer,alternative,it:explainIt,en:explainEn})
-    record(row,slug+'-check','Pratica',{...card,it:card.rule})
-    record(row,slug+'-writing','Produzione',{prompt:card.task,answer:card.model,it:card.rule})
+    const checkNotes=checks.get(slug),writingNotes=models.get(slug)
+    record(row,slug+'-check','Pratica',{...card,...checkNotes})
+    record(row,slug+'-writing','Produzione',{prompt:card.task,answer:card.model,...writingNotes})
   }
   for (const q of it.questions) {
     const other=en.questions.find(x=>x.id===q.id)
@@ -110,7 +161,7 @@ for (const row of curriculum) {
     record(row,slug+'-scenario','Situazione',{prompt,answer,alternative,it,en})
   }
   data.exam[slug].forEach(([prompt,answer,alternative],i)=>
-    record(row,slug+'-exam-'+i,i<2?'Capitolo':'Finale',{prompt,answer,alternative,...data.feedback?.[slug+'-exam-'+i]}))
+    record(row,slug+'-exam-'+i,i<2?'Capitolo':'Finale',{prompt,answer,alternative,...data.examNotes[slug+'-exam-'+i]}))
 }
 if (records.length!==new Set(records.map(r=>r.id)).size) throw Error('Duplicate review ID')
 const portal = await build({entryPoints:['scripts/studio/portal.js'],bundle:true,write:false})
@@ -118,12 +169,13 @@ const studioCss = [
   await read('scripts/ui/tokens.css'),
   await read('scripts/ui/shell.css'),
   await read('scripts/ui/controls.css'),
+  await read('scripts/ui/components.css'),
   await read('scripts/studio/studio.css'),
 ].join('\n')
 const themeInit = (await read('scripts/ui/theme-init.js')).trim()
 const accountClient = await read('scripts/ui/account.js')
 const portalCss = await read('scripts/studio/portal.css')
-const pageHtml = await read('scripts/studio/page.html')
+const pageHtml = (await read('scripts/studio/page.html')).replace('<!--BRAND-->', LOGO_INNER)
 const template = pageHtml
   .replace('/*CSS*/', () => studioCss)
   .replace('/*THEME*/', () => themeInit)
@@ -132,11 +184,13 @@ const portalTemplate = pageHtml
   .replace('/*THEME*/', () => themeInit)
 for(const [level,data] of Object.entries(courses)){
   if(level!=='A1')data.writing=Object.fromEntries(data.path.map(({slug})=>{
-    const {task,model,prompt,answer,alternative,rule}=pilot[slug]
-    return [slug,{task,model,prompt,answer,alternative,rule}]
+    const {task,model,prompt,answer,alternative}=pilot[slug]
+    const checkNotes=checks.get(slug),writingNotes=models.get(slug)
+    return [slug,{task,model,prompt,answer,alternative,checkNotes,writingNotes}]
   }))
   data.revisions=Object.fromEntries(records.filter(r=>r.level===level).map(r=>[r.id,r.revision]))
   const html = template
+    .replace("</header>",()=>"</header>"+levelNav(level,Object.keys(courses)))
     .replace('/*DATA*/', () => JSON.stringify(data).replaceAll('<','\\u003c'))
     .replace('/*CLIENT*/', () => (outputFiles[0].text + '\n' + accountClient).replaceAll('</script', '<\\/script'))
     .replace('Poliglotta · English A1','Poliglotta · English '+level)
@@ -149,7 +203,7 @@ function portalPage(payload,header,iconHref='favicon.svg'){
   return portalTemplate
     .replace('Poliglotta · English A1','Poliglotta · Studio e revisione')
     .replace('href="../../favicon.svg"','href="'+iconHref+'"')
-    .replace(/<header>[\s\S]*?<\/header>/,()=>'<header class="portal-header"><strong class="logo">Poliglotta</strong>'+header+'</header>')
+    .replace(/<header>[\s\S]*?<\/header>/,()=>'<header class="portal-header"><strong class="logo">'+LOGO_INNER+'</strong>'+header+'</header>')
     .replace('/*DATA*/',()=>JSON.stringify(payload).replaceAll('<','\\u003c'))
     .replace('/*CLIENT*/',()=>portal.outputFiles[0].text.replaceAll('</script','<\\/script'))
 }
@@ -166,8 +220,43 @@ await mkdir('dist/en',{recursive:true})
 await writeFile('dist/index.html',await landing('.',false,counts))
 await writeFile('dist/en/index.html',await landing('.',true,counts))
 await mkdir('dist/de',{recursive:true})
-await writeFile('dist/de/index.html',await renderGermanPreview('.'))
+const deCounts=Object.fromEntries(LEVELS.map(l=>[l.code,{...l,lessons:l.code==='A1'?LESSONS.length:0}]))
+await writeFile('dist/de/index.html',await landing('.',true,deCounts,'de'))
+for(const {code} of LEVELS){
+  const dir='dist/de/'+code.toLowerCase()
+  await mkdir(dir,{recursive:true})
+  await writeFile(dir+'/index.html',await renderGermanPreview('.',code))
+}
 const faviconSvg = await read('apps/site/public/favicon.svg')
+// The assessment loads on its own route, keeping course home pages small.
+const placementClient=(await build({entryPoints:['scripts/landing/placement.js'],bundle:true,write:false})).outputFiles[0].text
+async function placement(course,name,bank,size,written=0,rules=[]){
+  const dir='dist/'+course+'/placement'
+  await mkdir(dir,{recursive:true})
+  const titles={}
+  for(const rows of Object.values(bank)){
+    for(const q of rows){
+      titles[q.slug]??={it:q.it,en:q.en}
+      delete q.it
+      delete q.en
+    }
+  }
+  const payload={course,bank,size,written,rules,titles,revision:fingerprint([bank,size,written,rules])}
+  const page=template.replace('<body>','<body class="placement">')
+    .replace('Poliglotta · English A1','Poliglotta · '+name)
+    .replace(/<nav class="course-path">[\s\S]*?<\/header>/,()=>'<span aria-hidden="true">/</span><a href="../index.html">'+name+'</a></header>')
+    .replace('/*DATA*/',()=>JSON.stringify(payload).replaceAll('<','\\u003c'))
+    .replace('/*CLIENT*/',()=>placementClient.replaceAll('</script','<\\/script'))
+  await writeFile(dir+'/index.html',page)
+}
+const bank={}
+for(const [level,course] of Object.entries(courses)){
+  bank[level]=course.path.flatMap(({slug,chapter})=>course.en[slug].questions
+    .filter(q=>q.type==='mcq'||q.type==='error-id')
+    .map(({id,prompt,options,answer,wrong_token,accept})=>({id,slug,chapter,prompt,options,answer:accept?true:answer,wrong_token,accept,it:course.it[slug].title,en:course.en[slug].title})))
+}
+await placement('en','English',bank,30,10,data.rules)
+await placement('de','Deutsch',{A1:LESSONS.map(q=>({id:q.id,slug:q.id,prompt:q.question,options:q.options,answer:q.answer,it:q.titleIt,en:q.titleEn}))},LESSONS.length)
 await writeFile('dist/favicon.svg', faviconSvg)
 await writeFile(privateDir+'/favicon.svg', faviconSvg, {mode:0o600})
 await writeFile('dist/llms.txt',await read('apps/site/public/llms.txt'))
@@ -184,15 +273,16 @@ for(const [level,rows] of Map.groupBy(curriculum,row=>row.level)){
     await writeFile(privateDir+'/review/'+id+'.html',page)
   }
 }
-const home=portalPage({curriculum,pilot,records,counts,packets},
+const home=portalPage({german,curriculum,pilot,records,counts,packets},
   '<nav class="portal-nav" aria-label="Console admin">'+
     '<button type="button" id="tab-review">Revisione</button>'+
     '<button type="button" id="tab-courses">Corsi</button>'+
     '<button type="button" id="tab-queue">Coda &amp; Report</button>'+
     '<button type="button" id="tab-tools">Strumenti</button>'+
+    '<button type="button" id="tab-users">Utenti</button>'+
   '</nav>'+
   '<div class="portal-header-end">'+
-    '<form class="portal-logout" action="/logout" method="post"><button type="submit">Esci</button></form>'+
+    '<form class="portal-logout" action="/logout" method="post"><button type="submit" class="portal-logout-btn" title="Esci dalla sessione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Esci</span></button></form>'+
   '</div>')
 await writeFile(privateDir+'/index.html',home,{mode:0o600})
 await exportDatasets('.')

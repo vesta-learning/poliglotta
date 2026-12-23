@@ -108,7 +108,7 @@ export function attachFeedback(courses,source){
   for(const course of Object.values(courses)){
     course.feedback={}
     for(const {slug,chapter} of course.path){
-      for(const i of [2,3])targets.set(slug+'-exam-'+i,{course,chapter})
+      for(const i of [0,1,2,3])targets.set(slug+'-exam-'+i,{course,chapter})
     }
   }
   for(const line of source.trim().split(/\r?\n/)){
@@ -120,7 +120,7 @@ export function attachFeedback(courses,source){
     course.feedback[id]={it,en}
   }
   for(const course of Object.values(courses)){
-    const covered=Map.groupBy(Object.keys(course.feedback),id=>targets.get(id).chapter)
+    const covered=Map.groupBy(Object.keys(course.feedback).filter(id=>/[23]$/.test(id)),id=>targets.get(id).chapter)
     for(const row of course.path)if((covered.get(row.chapter)?.length||0)<2)throw Error('Missing feedback '+row.chapter)
   }
 }

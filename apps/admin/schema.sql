@@ -158,3 +158,45 @@ CREATE TABLE IF NOT EXISTS teacher_verdicts (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS teacher_verdicts_record ON teacher_verdicts(record_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS profile_languages (
+  user_id TEXT PRIMARY KEY REFERENCES utenti(id) ON DELETE CASCADE,
+  studying TEXT NOT NULL,
+  known TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS vote_ratings (
+  record_id TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  rating INTEGER NOT NULL CHECK (rating IN (1,2,4,5)),
+  PRIMARY KEY (record_id,user_id),
+  FOREIGN KEY (record_id,user_id) REFERENCES question_votes(record_id,user_id) ON DELETE CASCADE
+);
+
+-- Human-authored changes are staged independently of the public course.
+CREATE TABLE IF NOT EXISTS editorial_changes (
+  id TEXT PRIMARY KEY,
+  author TEXT NOT NULL REFERENCES utenti(id),
+  record_id TEXT NOT NULL,
+  revision TEXT NOT NULL,
+  source_locale TEXT NOT NULL,
+  content TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')),
+  reviewed_by TEXT REFERENCES utenti(id),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE UNIQUE INDEX IF NOT EXISTS approved_source ON editorial_changes(record_id,source_locale)
+  WHERE status='approved';
+CREATE TABLE IF NOT EXISTS translation_drafts (
+  id TEXT PRIMARY KEY,
+  change_id TEXT NOT NULL REFERENCES editorial_changes(id),
+  locale TEXT NOT NULL,
+  agent_id TEXT NOT NULL REFERENCES agent_tokens(id),
+  content TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected')),
+  reviewed_by TEXT REFERENCES utenti(id),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE UNIQUE INDEX IF NOT EXISTS current_translation ON translation_drafts(change_id,locale)
+  WHERE status!='rejected';
