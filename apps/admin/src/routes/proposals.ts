@@ -1,9 +1,10 @@
 import type { ContentStorage } from '../backend/storage.ts'
+import { forbidden, jsonError } from '../lib/http.ts'
 import { recordRevision } from './revisions.ts'
 
 export async function handleListProposals(db: D1Database, utente: any): Promise<Response> {
   if (utente.ruolo !== 'admin') {
-    return new Response(JSON.stringify({ error: 'Accesso negato' }), { status: 403 })
+    return forbidden('Accesso negato')
   }
 
   const { results } = await db
@@ -22,7 +23,7 @@ export async function handleApproveProposal(
   utente: any,
 ): Promise<Response> {
   if (utente.ruolo !== 'admin') {
-    return new Response(JSON.stringify({ error: 'Accesso negato' }), { status: 403 })
+    return forbidden('Accesso negato')
   }
 
   const prop = await db
@@ -41,7 +42,7 @@ export async function handleApproveProposal(
     }>()
 
   if (!prop || prop.status !== 'pending') {
-    return new Response(JSON.stringify({ error: 'Proposta non trovata o già gestita' }), { status: 400 })
+    return jsonError('Proposta non trovata o già gestita', 400)
   }
 
   if (prop.user_id === utente.id || prop.held !== null) {
@@ -75,7 +76,7 @@ export async function handleApproveProposal(
 
 export async function handleRejectProposal(id: string, db: D1Database, utente: any): Promise<Response> {
   if (utente.ruolo !== 'admin') {
-    return new Response(JSON.stringify({ error: 'Accesso negato' }), { status: 403 })
+    return forbidden('Accesso negato')
   }
 
   const result = await db

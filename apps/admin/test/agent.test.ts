@@ -1,12 +1,8 @@
-import { readFileSync } from 'node:fs'
-import { DatabaseSync } from 'node:sqlite'
 import { expect, test } from 'vitest'
-import worker from '../src/index.ts'
+import { createTestDb, createWorkerCaller } from './helpers.ts'
 
 function fixture() {
-  const sql = new DatabaseSync(':memory:')
-  const schema = readFileSync('apps/admin/schema.sql', 'utf8')
-  sql.exec(schema)
+  const { sql, DB } = createTestDb({ doubleApplySchema: false })
   for (const id of ['owner', 'editor']) {
     sql
       .prepare("INSERT INTO utenti VALUES(?,?,'unused',?,1,'now')")
@@ -17,51 +13,14 @@ function fixture() {
     .prepare("INSERT INTO segnalazioni VALUES('rep-1','subject-pronouns-exam-2','Controllare il pronome','open','2026-01-01T00:00:00.000Z')")
     .run()
 
-  const DB = {
-    prepare(query: string) {
-      const stmt = sql.prepare(query)
-      let args: (number | string | null)[] = []
-      return {
-        bind(...values: (number | string | null)[]) {
-          args = values
-          return this
-        },
-        async first() {
-          return stmt.get(...args) ?? null
-        },
-        async all() {
-          return { results: stmt.all(...args) }
-        },
-        run() {
-          return { meta: stmt.run(...args) }
-        },
-      }
-    },
-    async batch(statements: { run(): unknown }[]) {
-      sql.exec('BEGIN')
-      try {
-        const results = statements.map((s) => s.run())
-        sql.exec('COMMIT')
-        return results
-      } catch (error) {
-        sql.exec('ROLLBACK')
-        throw error
-      }
-    },
-  } as unknown as D1Database
-
-  const call = (path: string, token = '', method = 'GET', data?: unknown, STORAGE?: unknown) =>
-    worker.fetch(
-      new Request('https://admin.poliglotta.org' + path, {
-        method,
-        headers: {
-          ...(token ? { Authorization: 'Bearer ' + token } : {}),
-          ...(data !== undefined ? { 'Content-Type': 'application/json' } : {}),
-        },
-        ...(data !== undefined ? { body: JSON.stringify(data) } : {}),
-      }),
-      { DB, ...(STORAGE ? { STORAGE } : {}) } as Parameters<typeof worker.fetch>[1],
-    )
+  const rawCall = createWorkerCaller(DB)
+  const call = (path: string, token = '', method = 'GET', data?: unknown, storage?: unknown) =>
+    rawCall(path, {
+      ...(token ? { token } : {}),
+      method,
+      ...(data !== undefined ? { body: data } : {}),
+      ...(storage ? { storage } : {}),
+    })
 
   return { call, sql }
 }

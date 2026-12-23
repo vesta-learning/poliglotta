@@ -1,4 +1,5 @@
 import { generaSalt, generaToken, hashPassword, verificaPassword } from '../auth.ts'
+import { jsonError } from '../lib/http.ts'
 import { SESSION_TTL_MS, type UserRole } from './users.ts'
 
 export interface Env {
@@ -12,13 +13,13 @@ export async function handleBootstrap(req: Request, env: Env): Promise<Response>
   if (!bootstrapSecret) return Response.json({ error: 'Bootstrap disabilitato' }, { status: 403 })
 
   if (!password || password !== bootstrapSecret) {
-    return new Response(JSON.stringify({ error: 'Password di bootstrap errata' }), { status: 401 })
+    return jsonError('Password di bootstrap errata', 401)
   }
 
   // Verifica se esiste già un admin
   const { results } = await env.DB.prepare('SELECT * FROM utenti WHERE ruolo = ?').bind('admin').all()
   if (results && results.length > 0) {
-    return new Response(JSON.stringify({ error: 'Bootstrap già eseguito' }), { status: 400 })
+    return jsonError('Bootstrap già eseguito', 400)
   }
 
   const salt = generaSalt()
@@ -52,7 +53,7 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
           : ''
 
   if (!rawLogin || !password) {
-    return new Response(JSON.stringify({ error: 'Email/username e password richieste' }), { status: 400 })
+    return jsonError('Email/username e password richieste', 400)
   }
 
   const lookup = rawLogin.toLowerCase()
@@ -74,12 +75,12 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
     }>()
 
   if (!user) {
-    return new Response(JSON.stringify({ error: 'Credenziali non valide' }), { status: 401 })
+    return jsonError('Credenziali non valide', 401)
   }
 
   const [salt, hash] = user.password_hash.split(':')
   if (!salt || !hash || !(await verificaPassword(password, hash, salt))) {
-    return new Response(JSON.stringify({ error: 'Credenziali non valide' }), { status: 401 })
+    return jsonError('Credenziali non valide', 401)
   }
 
   const token = generaToken()
@@ -108,7 +109,7 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
 
 export async function handleCreaInvito(req: Request, env: Env, utente: any): Promise<Response> {
   if (utente.ruolo !== 'admin') {
-    return new Response(JSON.stringify({ error: 'Solo gli admin possono creare inviti' }), { status: 403 })
+    return jsonError('Solo gli admin possono creare inviti', 403)
   }
   const { ruolo = 'editor' } = (await req.json().catch(() => ({}))) as { ruolo?: string }
   if (ruolo !== 'editor') return Response.json({ error: 'Sono ammessi solo inviti editor' }, { status: 400 })
@@ -127,7 +128,7 @@ export async function handleCreaInvito(req: Request, env: Env, utente: any): Pro
 export async function handleRiscattaInvito(req: Request, env: Env): Promise<Response> {
   const { code, email, password } = (await req.json()) as { code?: string; email?: string; password?: string }
   if (!code || !email || !password) {
-    return new Response(JSON.stringify({ error: 'Dati incompleti' }), { status: 400 })
+    return jsonError('Dati incompleti', 400)
   }
 
   const invito = await env.DB.prepare('SELECT * FROM inviti WHERE code = ? AND used = 0').bind(code).first<{
@@ -137,7 +138,7 @@ export async function handleRiscattaInvito(req: Request, env: Env): Promise<Resp
   }>()
 
   if (!invito || invito.ruolo !== 'editor' || !(Date.parse(invito.expires_at) > Date.now())) {
-    return new Response(JSON.stringify({ error: 'Invito non valido o scaduto' }), { status: 400 })
+    return jsonError('Invito non valido o scaduto', 400)
   }
 
   const salt = generaSalt()

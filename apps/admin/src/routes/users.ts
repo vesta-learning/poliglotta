@@ -1,7 +1,19 @@
 import { generaSalt, generaToken, hashPassword } from '../auth.ts'
 import type { Env } from './auth.ts'
 import { formatReputation } from './reputation.ts'
-import { sha256Hex } from './agent.ts'
+import {
+  readJsonObject,
+  sha256Hex,
+  randomHex,
+  TRANSLATOR_TOKEN_ROLES,
+  USER_ROLES,
+  type AuthUser,
+  type UserRole,
+} from '../lib/http.ts'
+import { fetchUserActivityBundle, fetchUsersWithReputation } from '../lib/user-queries.ts'
+
+export { USER_ROLES }
+export type { AuthUser, UserRole }
 
 const RECOVERY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
@@ -19,21 +31,11 @@ function normalizeRecoveryCode(code: string): string {
   return code.trim().toUpperCase().replace(/\s+/g, '')
 }
 
-export const USER_ROLES = ['student', 'contributor', 'moderator', 'teacher', 'editor', 'admin'] as const
-export type UserRole = (typeof USER_ROLES)[number]
-
 export const SESSION_TTL_MS = 30 * 24 * 3600 * 1000
 const MAX_PROGRESS_BYTES = 500 * 1024
 const USERNAME_RE = /^[a-z0-9_-]{3,30}$/
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const ROLE_SET = new Set<string>(USER_ROLES)
-
-export interface AuthUser {
-  id: string
-  email: string
-  ruolo: UserRole
-  trusted: boolean
-}
 
 function isValidHttpsUrl(value: string): boolean {
   try {
@@ -59,16 +61,6 @@ function parseOptionalUrl(
     return { ok: false, error: `${field} deve essere un URL https:// valido` }
   }
   return { ok: true, value: trimmed }
-}
-
-async function readJsonObject(req: Request): Promise<Record<string, unknown> | null> {
-  try {
-    const parsed: unknown = await req.json()
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
-    return parsed as Record<string, unknown>
-  } catch {
-    return null
-  }
 }
 
 function buildFallbackUsername(userId: string): string {
@@ -550,40 +542,11 @@ export async function handleAdminListUsers(
 
   const url = new URL(req.url)
   const q = url.searchParams.get('q')?.trim().toLowerCase() ?? ''
-
-  const selectCols =
-    `SELECT u.id, p.username, u.email, u.ruolo, u.trusted, p.public_profile, u.created_at, ` +
-    `COALESCE(r.xp, 0) AS xp, COALESCE(r.level, 1) AS level, ` +
-    `CASE WHEN s.editor IS NOT NULL THEN 1 ELSE 0 END AS suspended ` +
-    `FROM utenti u ` +
-    `LEFT JOIN user_profiles p ON p.user_id = u.id ` +
-    `LEFT JOIN user_reputation r ON r.user_id = u.id ` +
-    `LEFT JOIN suspended_editors s ON s.editor = u.id `
-
-  const stmt = q
-    ? db
-        .prepare(
-          `${selectCols} WHERE LOWER(COALESCE(p.username, '')) LIKE ? OR LOWER(u.email) LIKE ? ORDER BY u.created_at DESC LIMIT 200`,
-        )
-        .bind(`%${q}%`, `%${q}%`)
-    : db.prepare(`${selectCols} ORDER BY u.created_at DESC LIMIT 200`)
-
-  const { results } = await stmt.all<{
-    id: string
-    username: string | null
-    email: string
-    ruolo: UserRole
-    trusted: number
-    public_profile: number | null
-    created_at: string
-    xp: number
-    level: number
-    suspended: number
-  }>()
+  const results = await fetchUsersWithReputation(db, { q, limit: 200 })
 
   return Response.json(
     {
-      users: (results ?? []).map((row) => ({
+      users: results.map((row) => ({
         id: row.id,
         username: row.username ?? null,
         email: row.email,
@@ -640,42 +603,11 @@ export async function handleAdminGetUserActivity(
     return Response.json({ error: 'Permessi admin richiesti' }, { status: 403 })
   }
 
-  const userRow = await db
-    .prepare(
-      `SELECT u.id, p.username, u.email, u.ruolo, u.trusted, u.created_at,
-              CASE WHEN s.editor IS NOT NULL THEN 1 ELSE 0 END AS suspended
-       FROM utenti u
-       LEFT JOIN user_profiles p ON p.user_id = u.id
-       LEFT JOIN suspended_editors s ON s.editor = u.id
-       WHERE u.id = ?`,
-    )
-    .bind(userId)
-    .first<Record<string, unknown>>()
-
-  if (!userRow) {
+  const bundle = await fetchUserActivityBundle(db, userId)
+  if (!bundle) {
     return Response.json({ error: 'Utente non trovato' }, { status: 404 })
   }
-
-  const [revisions, verdicts, editorialChanges] = await Promise.all([
-    db
-      .prepare(
-        'SELECT id, item_slug, tipo, author_id, approved_by, proposal_id, prev_payload, next_payload, created_at, reverted_at, reverted_by, revert_reason FROM content_revisions WHERE author_id = ? ORDER BY created_at DESC LIMIT 100',
-      )
-      .bind(userId)
-      .all(),
-    db
-      .prepare(
-        'SELECT id, record_id, teacher_id, verdict, edited_payload, note, created_at FROM teacher_verdicts WHERE teacher_id = ? ORDER BY created_at DESC LIMIT 100',
-      )
-      .bind(userId)
-      .all(),
-    db
-      .prepare(
-        'SELECT id, author, record_id, revision, source_locale, content, reason, status, reviewed_by, created_at FROM editorial_changes WHERE author = ? ORDER BY created_at DESC LIMIT 100',
-      )
-      .bind(userId)
-      .all(),
-  ])
+  const { userRow, content_revisions, teacher_verdicts, editorial_changes } = bundle
 
   return Response.json(
     {
@@ -688,9 +620,9 @@ export async function handleAdminGetUserActivity(
         suspended: Boolean(userRow.suspended),
         created_at: userRow.created_at,
       },
-      content_revisions: revisions.results ?? [],
-      teacher_verdicts: verdicts.results ?? [],
-      editorial_changes: editorialChanges.results ?? [],
+      content_revisions,
+      teacher_verdicts,
+      editorial_changes,
     },
     { headers: { 'Cache-Control': 'no-store' } },
   )
@@ -757,8 +689,6 @@ export async function handleAdminDeleteUser(
   return Response.json({ deleted: userId, mode: 'hard' })
 }
 
-const TRANSLATOR_TOKEN_ROLES = new Set<string>(['contributor', 'teacher', 'moderator', 'editor', 'admin'])
-
 export async function handleCreateContributorTranslatorToken(
   req: Request,
   db: D1Database,
@@ -775,10 +705,7 @@ export async function handleCreateContributorTranslatorToken(
   const rawName = typeof body?.name === 'string' ? body.name.trim() : ''
   const name = (rawName || `contributor-${utente.id.slice(0, 8)}`).slice(0, 60)
   const id = crypto.randomUUID()
-  const bytes = new Uint8Array(32)
-  crypto.getRandomValues(bytes)
-  const rawHex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
-  const token = `pg_agent_${rawHex}`
+  const token = `pg_agent_${randomHex(32)}`
   const tokenHash = await sha256Hex(token)
   const createdAt = new Date().toISOString()
   const scopes = ['translations:read', 'translations:write']

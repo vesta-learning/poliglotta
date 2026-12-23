@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { LOGO_INNER } from '../ui/brand.mjs'
 import { buildSiteFooterLinks, escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
 import { readSharedUiCss } from '../ui/assets.mjs'
+import { THEME_TOGGLE_SCRIPT } from '../ui/page-shell.mjs'
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 const A1_CHAPTER_NAMES_EN = [
@@ -514,51 +515,8 @@ FROM lessons
 GROUP BY level
 ORDER BY level;`
 
-  const themeScript = `(function () {
-  var btn = document.getElementById('theme-toggle')
-  if (!btn) return
-  var key = 'polyglotta.reading.v1'
-  var system = matchMedia('(prefers-color-scheme: dark)')
-  function readSettings() {
-    var s = {}
-    try { s = JSON.parse(localStorage.getItem(key) || 'null') || {} } catch (e) {}
-    if (location.protocol === 'file:' && window.name.indexOf('poliglotta:') === 0) {
-      try {
-        var w = JSON.parse(window.name.slice(11)) || {}
-        if (w.theme) s.theme = w.theme
-      } catch (e) {}
-    }
-    return s
-  }
-  var settings = readSettings()
-  function isNight() {
-    var t = settings.theme || 'auto'
-    return t === 'night' || (t !== 'light' && t !== 'paper' && system.matches)
-  }
-  function apply() {
-    var night = isNight()
-    document.documentElement.dataset.theme = settings.theme === 'paper' ? 'paper' : night ? 'night' : 'light'
-    btn.textContent = night ? '☀' : '☾'
-    var label = night ? 'Light theme' : 'Dark theme'
-    btn.setAttribute('aria-label', label)
-    btn.title = label
-  }
-  apply()
-  btn.addEventListener('click', function () {
-    settings.theme = isNight() ? 'light' : 'night'
-    apply()
-    try { localStorage.setItem(key, JSON.stringify(settings)) } catch (e) {}
-    if (location.protocol === 'file:') {
-      try {
-        var prev = window.name.indexOf('poliglotta:') === 0 ? JSON.parse(window.name.slice(11)) || {} : {}
-        prev.theme = settings.theme
-        window.name = 'poliglotta:' + JSON.stringify(prev)
-      } catch (e) {}
-    }
-  })
-  window.addEventListener('storage', function () { settings = readSettings(); apply() })
-  window.addEventListener('pageshow', function () { settings = readSettings(); apply() })
-
+  const themeScript = `${THEME_TOGGLE_SCRIPT}
+(function () {
   document.querySelectorAll('[data-flip-card]').forEach(function (card) {
     var front = card.querySelector('.dl-flip-front')
     var back = card.querySelector('.dl-flip-back')

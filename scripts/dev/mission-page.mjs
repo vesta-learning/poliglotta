@@ -1,9 +1,7 @@
 // Generates the public Poliglotta Manifesto & License page (dist/mission/index.html).
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import { LOGO_INNER } from '../ui/brand.mjs'
-import { buildSiteFooterLinks, renderFooterHtml } from '../ui/html.mjs'
-import { readSharedUiCss } from '../ui/assets.mjs'
+import { renderStaticPage } from '../ui/page-shell.mjs'
 
 const PAGE_CSS = `
 .ms-hero {
@@ -131,65 +129,11 @@ const PAGE_CSS = `
 }
 `
 
-const THEME_SCRIPT = `(function () {
-  var btn = document.getElementById('theme-toggle')
-  if (!btn) return
-  var key = 'polyglotta.reading.v1'
-  var system = matchMedia('(prefers-color-scheme: dark)')
-  function readSettings() {
-    var s = {}
-    try { s = JSON.parse(localStorage.getItem(key) || 'null') || {} } catch (e) {}
-    return s
-  }
-  var settings = readSettings()
-  function isNight() {
-    var t = settings.theme || 'auto'
-    return t === 'night' || (t !== 'light' && t !== 'paper' && system.matches)
-  }
-  function apply() {
-    var night = isNight()
-    document.documentElement.dataset.theme = settings.theme === 'paper' ? 'paper' : night ? 'night' : 'light'
-    btn.textContent = night ? '☀' : '☾'
-    var label = night ? 'Tema chiaro' : 'Tema scuro'
-    btn.setAttribute('aria-label', label)
-    btn.title = label
-  }
-  apply()
-  btn.addEventListener('click', function () {
-    settings.theme = isNight() ? 'light' : 'night'
-    apply()
-    try { localStorage.setItem(key, JSON.stringify(settings)) } catch (e) {}
-  })
-})()`
-
 export async function exportMissionPage(root = '.') {
   const baseDir = resolve(root)
   const outDir = join(baseDir, 'dist', 'mission')
   await mkdir(outDir, { recursive: true })
-  const css = await readSharedUiCss(baseDir)
-  const themeInit = (await readFile(join(baseDir, 'scripts/ui/theme-init.js'), 'utf8')).trim()
-
-  const html = `<!doctype html>
-<html lang="it">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Poliglotta · Manifesto &amp; Licenze</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <style>${css}\n${PAGE_CSS}</style>
-  <script>${themeInit}</script>
-</head>
-<body>
-  <header>
-    <a class="logo" href="../index.html">${LOGO_INNER}</a>
-    <span class="crumb" aria-hidden="true">/</span>
-    <span class="crumb-current" aria-current="page">Manifesto</span>
-  </header>
-  <div class="floating-controls">
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">☾</button>
-  </div>
-  <main>
-    <section class="ms-hero">
+  const bodyHtml = `<section class="ms-hero">
       <div class="ms-eyebrow">No-profit · Open Source · Gratuito per sempre</div>
       <h1>Manifesto di Poliglotta</h1>
       <p>Rendere lo studio delle lingue libero, strutturato e accessibile a chiunque — senza pubblicità, senza paywall e senza account obbligatori.</p>
@@ -243,14 +187,14 @@ export async function exportMissionPage(root = '.') {
           <a class="ms-btn" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">Repository GitHub ↗</a>
         </div>
       </article>
-    </section>
-  </main>
-  ${renderFooterHtml({
-    links: buildSiteFooterLinks('..'),
-  })}
-  <script>${THEME_SCRIPT}</script>
-</body>
-</html>
-`
+    </section>`
+  const html = await renderStaticPage({
+    baseDir,
+    title: 'Poliglotta · Manifesto & Licenze',
+    crumb: 'Manifesto',
+    rootPrefix: '..',
+    pageCss: PAGE_CSS,
+    bodyHtml,
+  })
   await writeFile(join(outDir, 'index.html'), html)
 }

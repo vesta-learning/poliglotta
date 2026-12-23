@@ -1,6 +1,5 @@
-import type { AuthUser } from './users.ts'
+import { readJsonObject, REVIEWER_ROLES, type AuthUser } from '../lib/http.ts'
 
-const REVIEWER_ROLES = new Set<string>(['teacher', 'moderator', 'admin'])
 const VOTE_SET = new Set<string>(['good', 'bad'])
 const VERDICT_SET = new Set<string>(['correct', 'wrong', 'edited'])
 
@@ -125,16 +124,6 @@ export async function ensureReputation(db: D1Database, userId: string): Promise<
       updated_at: now,
     }
   )
-}
-
-async function readJsonObject(req: Request): Promise<Record<string, unknown> | null> {
-  try {
-    const parsed: unknown = await req.json()
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
-    return parsed as Record<string, unknown>
-  } catch {
-    return null
-  }
 }
 
 export async function handleCastVote(

@@ -1,16 +1,10 @@
-import { readFileSync } from 'node:fs'
-import { DatabaseSync } from 'node:sqlite'
 import { expect, test } from 'vitest'
-import worker from '../src/index.ts'
+import { createTestDb, createWorkerCaller } from './helpers.ts'
 
 const THIRTY_DAYS_MS = 30 * 24 * 3600 * 1000
 
 function fixture() {
-  const sql = new DatabaseSync(':memory:')
-  const schema = readFileSync('apps/admin/schema.sql', 'utf8')
-  sql.exec(schema)
-  // Confirm idempotency
-  sql.exec(schema)
+  const { sql, DB } = createTestDb()
 
   sql
     .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, 'unused', 'admin', 1, '2026-01-01T00:00:00.000Z')")
@@ -22,52 +16,7 @@ function fixture() {
     .run('editor-1', 'editor@poliglotta.local')
   sql.prepare("INSERT INTO sessioni VALUES ('editor-tok', 'editor-1', '2099-01-01T00:00:00.000Z')").run()
 
-  const DB = {
-    prepare(query: string) {
-      const stmt = sql.prepare(query)
-      let args: (number | string | null)[] = []
-      return {
-        bind(...values: (number | string | null)[]) {
-          args = values
-          return this
-        },
-        async first() {
-          return stmt.get(...args) ?? null
-        },
-        async all() {
-          return { results: stmt.all(...args) }
-        },
-        run() {
-          return { meta: stmt.run(...args) }
-        },
-      }
-    },
-    async batch(statements: { run(): unknown }[]) {
-      sql.exec('BEGIN')
-      try {
-        const results = statements.map((s) => s.run())
-        sql.exec('COMMIT')
-        return results
-      } catch (error) {
-        sql.exec('ROLLBACK')
-        throw error
-      }
-    },
-  } as unknown as D1Database
-
-  const call = (path: string, options: { token?: string; method?: string; body?: unknown } = {}) =>
-    worker.fetch(
-      new Request('https://admin.poliglotta.org' + path, {
-        method: options.method ?? (options.body !== undefined ? 'POST' : 'GET'),
-        headers: {
-          ...(options.token ? { Authorization: 'Bearer ' + options.token } : {}),
-          ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
-        },
-        ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
-      }),
-      { DB },
-    )
-
+  const call = createWorkerCaller(DB)
   return { call, sql }
 }
 

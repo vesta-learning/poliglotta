@@ -1,23 +1,20 @@
 import type {AgentIdentity, SessionUser} from './agent.ts'
 import {clampCredibility, computeLevel, ensureReputation} from './reputation.ts'
+import {forbidden, jsonError as fail, readJsonObject, STAFF_ROLES, SUPPORTED_LOCALES} from '../lib/http.ts'
 
 const TRANSLATION_XP_REWARD = 25
 const TRANSLATION_CRED_REWARD = 0.02
 
-const locales = 'ar de en es fr hi it ja ko nl pl pt ru tr zh'.split(' ')
-const fail = (error: string, status = 400) => Response.json({ error }, { status })
-const forbidden = () => fail('Permessi insufficienti', 403)
+const locales: readonly string[] = SUPPORTED_LOCALES
 const valid = (value: unknown, max = 12000): value is string =>
   typeof value === 'string' && value.trim().length > 0 && value.length <= max
 
-async function body(req: Request) {
-  const raw = await req.text()
-  if(raw.length > 100000) return {}
-  try { return JSON.parse(raw) ?? {} } catch { return {} }
+async function body(req: Request): Promise<Record<string, any>> {
+  return (await readJsonObject(req, 100_000)) ?? {}
 }
 
 export async function editorial(req: Request, db: D1Database, user: SessionUser) {
-  if(!['teacher','moderator','editor','admin'].includes(user.ruolo)) return forbidden()
+  if(!STAFF_ROLES.has(user.ruolo)) return forbidden()
   const admin = user.ruolo === 'admin'
   const path = new URL(req.url).pathname
   if(req.method === 'GET' && path === '/api/editorial') {

@@ -1,57 +1,14 @@
-import { readFileSync } from 'node:fs'
-import { DatabaseSync } from 'node:sqlite'
 import { describe, expect, it } from 'vitest'
-import worker from '../src/index.ts'
+import { createTestDb, createWorkerCaller } from './helpers.ts'
 
 function makeFixture() {
-  const sql = new DatabaseSync(':memory:')
-  sql.exec(readFileSync('apps/admin/schema.sql', 'utf8'))
+  const { sql, DB } = createTestDb({ doubleApplySchema: false })
   sql
     .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES ('u-1', 'student@example.org', 'unused', 'student', 0, '2026-01-01T00:00:00.000Z')")
     .run()
   sql.prepare("INSERT INTO sessioni VALUES ('tok-1', 'u-1', '2099-01-01T00:00:00.000Z')").run()
 
-  const DB = {
-    prepare(query: string) {
-      const stmt = sql.prepare(query)
-      let args: (number | string | null)[] = []
-      return {
-        bind(...values: (number | string | null)[]) {
-          args = values
-          return this
-        },
-        async first() {
-          return stmt.get(...args) ?? null
-        },
-        async all() {
-          return { results: stmt.all(...args) }
-        },
-        run() {
-          return { meta: stmt.run(...args) }
-        },
-      }
-    },
-    async batch(statements: { run(): unknown }[]) {
-      return statements.map((s) => s.run())
-    },
-  } as unknown as D1Database
-
-  const call = (
-    path: string,
-    opts: { method?: string; headers?: Record<string, string>; body?: unknown; rateLimitMax?: string } = {},
-  ) =>
-    worker.fetch(
-      new Request('https://admin.poliglotta.org' + path, {
-        method: opts.method ?? (opts.body !== undefined ? 'POST' : 'GET'),
-        headers: {
-          ...(opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
-          ...(opts.headers ?? {}),
-        },
-        ...(opts.body !== undefined ? { body: JSON.stringify(opts.body) } : {}),
-      }),
-      { DB, ...(opts.rateLimitMax ? { RATE_LIMIT_MAX: opts.rateLimitMax } : {}) },
-    )
-
+  const call = createWorkerCaller(DB)
   return { call, sql }
 }
 

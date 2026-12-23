@@ -1,13 +1,13 @@
 // Generates the public Contributor Kanban Roadmap (dist/roadmap/index.html) from docs/tracker.sqlite.
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
-import { LOGO_INNER } from '../ui/brand.mjs'
-import { buildSiteFooterLinks, escapeHtml, renderFooterHtml } from '../ui/html.mjs'
-import { readSharedUiCss } from '../ui/assets.mjs'
+import { escapeHtml } from '../ui/html.mjs'
+import { renderStaticPage } from '../ui/page-shell.mjs'
 
 const PAGE_CSS = `
+main {max-width: min(94rem, 100%)}
 .rm-card {overflow-wrap:anywhere;scroll-margin-top:6rem}
 .rm-card h3 a {color:inherit}
 .rm-card:target {outline:2px solid var(--accent)}
@@ -246,38 +246,6 @@ const PAGE_CSS = `
 `
 
 const PAGE_SCRIPT = `(function () {
-  var btn = document.getElementById('theme-toggle')
-  var key = 'polyglotta.reading.v1'
-  var system = matchMedia('(prefers-color-scheme: dark)')
-  function readSettings() {
-    var s = {}
-    try { s = JSON.parse(localStorage.getItem(key) || 'null') || {} } catch (e) {}
-    return s
-  }
-  var settings = readSettings()
-  function isNight() {
-    var t = settings.theme || 'auto'
-    return t === 'night' || (t !== 'light' && t !== 'paper' && system.matches)
-  }
-  function apply() {
-    var night = isNight()
-    document.documentElement.dataset.theme = settings.theme === 'paper' ? 'paper' : night ? 'night' : 'light'
-    if (btn) {
-      btn.textContent = night ? '☀' : '☾'
-      var label = night ? 'Tema chiaro' : 'Tema scuro'
-      btn.setAttribute('aria-label', label)
-      btn.title = label
-    }
-  }
-  apply()
-  if (btn) {
-    btn.addEventListener('click', function () {
-      settings.theme = isNight() ? 'light' : 'night'
-      apply()
-      try { localStorage.setItem(key, JSON.stringify(settings)) } catch (e) {}
-    })
-  }
-
   const area = document.getElementById('rm-area')
   const search = document.getElementById('rm-search')
   const batch = 4
@@ -360,8 +328,6 @@ export async function exportRoadmap(root = '.') {
   const baseDir = resolve(root)
   const outDir = join(baseDir, 'dist', 'roadmap')
   await mkdir(outDir, { recursive: true })
-  const css = await readSharedUiCss(baseDir)
-  const themeInit = (await readFile(join(baseDir, 'scripts/ui/theme-init.js'), 'utf8')).trim()
   const {tasks,updated} = loadTrackerSnapshot(baseDir)
 
   await writeFile(join(outDir, 'tasks.json'), JSON.stringify(tasks, null, 2))
@@ -411,28 +377,7 @@ export async function exportRoadmap(root = '.') {
 
   const areaOptions = areas.map(a => '<option>'+escapeHtml(a)+'</option>').join('')
   const openCount = tasks.length
-  const html = `<!doctype html>
-<html lang="it">
-<head>
-  <meta charset="utf-8">
-  <meta name="date" content="${escapeHtml(updated)}">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Poliglotta · Roadmap &amp; Kanban</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <style>${css}\n${PAGE_CSS}</style>
-  <script>${themeInit}</script>
-</head>
-<body>
-  <header>
-    <a class="logo" href="../index.html">${LOGO_INNER}</a>
-    <span class="crumb" aria-hidden="true">/</span>
-    <span class="crumb-current" aria-current="page">Roadmap</span>
-  </header>
-  <div class="floating-controls">
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Cambia tema">☾</button>
-  </div>
-  <main>
-    <section class="rm-hero">
+  const bodyHtml = `<section class="rm-hero">
       <h1>Kanban · ${openCount} attività aperte</h1>
       <p><a href="tasks.json">Attività JSON</a> · <a href="https://github.com/vesta-learning/poliglotta/blob/main/CONTRIBUTING.md">Dal clone alla PR</a> · <a href="#contribute">Prompt per LLM</a></p>
     </section>
@@ -459,14 +404,16 @@ npm run tracker:next -- --kind vocab --course en --limit 12</code></pre>
         <a href="../anki-guide/index.html">Guida Anki →</a>
         <a href="../downloads/index.html">Download &amp; Dataset →</a>
       </div>
-    </details>
-  </main>
-  ${renderFooterHtml({
-    links: buildSiteFooterLinks('..'),
-  })}
-  <script>${PAGE_SCRIPT}</script>
-</body>
-</html>
-`
+    </details>`
+  const html = await renderStaticPage({
+    baseDir,
+    title: 'Poliglotta · Roadmap & Kanban',
+    crumb: 'Roadmap',
+    rootPrefix: '..',
+    headMeta: `<meta name="date" content="${escapeHtml(updated)}">`,
+    pageCss: PAGE_CSS,
+    bodyHtml,
+    extraScript: PAGE_SCRIPT,
+  })
   await writeFile(join(outDir, 'index.html'), html)
 }

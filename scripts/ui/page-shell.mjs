@@ -1,0 +1,105 @@
+// Shared static page shell and canonical theme toggle script for generated pages
+// (Roadmap, Anki Guide, Manifesto, Downloads). Zero innerHTML anywhere.
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { LOGO_INNER } from './brand.mjs'
+import { buildSiteFooterLinks, escapeHtml, renderFooterHtml } from './html.mjs'
+import { readSharedUiCss } from './assets.mjs'
+
+export const THEME_TOGGLE_SCRIPT = `(function () {
+  var btn = document.getElementById('theme-toggle')
+  if (!btn) return
+  var key = 'polyglotta.reading.v1'
+  var system = matchMedia('(prefers-color-scheme: dark)')
+  function readSettings() {
+    var s = {}
+    try { s = JSON.parse(localStorage.getItem(key) || 'null') || {} } catch (e) {}
+    if (location.protocol === 'file:' && window.name.indexOf('poliglotta:') === 0) {
+      try {
+        var w = JSON.parse(window.name.slice(11)) || {}
+        if (w.theme) s.theme = w.theme
+      } catch (e) {}
+    }
+    return s
+  }
+  var settings = readSettings()
+  function isNight() {
+    var t = settings.theme || 'auto'
+    return t === 'night' || (t !== 'light' && t !== 'paper' && system.matches)
+  }
+  function apply() {
+    var night = isNight()
+    document.documentElement.dataset.theme = settings.theme === 'paper' ? 'paper' : night ? 'night' : 'light'
+    btn.textContent = night ? '☀' : '☾'
+    var isIt = (document.documentElement.lang || '').toLowerCase().startsWith('it')
+    var label = night ? (isIt ? 'Tema chiaro' : 'Light theme') : (isIt ? 'Tema scuro' : 'Dark theme')
+    btn.setAttribute('aria-label', label)
+    btn.title = label
+  }
+  apply()
+  btn.addEventListener('click', function () {
+    settings.theme = isNight() ? 'light' : 'night'
+    apply()
+    try { localStorage.setItem(key, JSON.stringify(settings)) } catch (e) {}
+    if (location.protocol === 'file:') {
+      try {
+        var prev = window.name.indexOf('poliglotta:') === 0 ? JSON.parse(window.name.slice(11)) || {} : {}
+        prev.theme = settings.theme
+        window.name = 'poliglotta:' + JSON.stringify(prev)
+      } catch (e) {}
+    }
+  })
+  window.addEventListener('storage', function () { settings = readSettings(); apply() })
+  window.addEventListener('pageshow', function () { settings = readSettings(); apply() })
+})()`
+
+export async function renderStaticPage({
+  baseDir,
+  lang = 'it',
+  title,
+  crumb,
+  rootPrefix = '..',
+  pageCss = '',
+  extraCssFiles = [],
+  headMeta = '',
+  bodyHtml,
+  extraScript = '',
+  footerOpts = {},
+}) {
+  const sharedCss = await readSharedUiCss(baseDir)
+  const extraCss = await Promise.all(extraCssFiles.map((rel) => readFile(join(baseDir, rel), 'utf8')))
+  const combinedCss = [sharedCss, ...extraCss, pageCss].filter(Boolean).join('\n')
+  const themeInit = (await readFile(join(baseDir, 'scripts/ui/theme-init.js'), 'utf8')).trim()
+  const p = rootPrefix ? rootPrefix.replace(/\/+$/, '') + '/' : ''
+  const scriptBody = [THEME_TOGGLE_SCRIPT, extraScript].filter(Boolean).join('\n')
+  const toggleLabel = lang.toLowerCase().startsWith('it') ? 'Cambia tema' : 'Switch theme'
+
+  return `<!doctype html>
+<html lang="${escapeHtml(lang)}">
+<head>
+  <meta charset="utf-8">
+  ${headMeta}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(title)}</title>
+  <link rel="icon" type="image/svg+xml" href="${escapeHtml(p)}favicon.svg">
+  <style>${combinedCss}</style>
+  <script>${themeInit}</script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="${escapeHtml(p)}index.html">${LOGO_INNER}</a>
+    <span class="crumb" aria-hidden="true">/</span>
+    <span class="crumb-current" aria-current="page">${escapeHtml(crumb)}</span>
+  </header>
+  <div class="floating-controls">
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="${escapeHtml(toggleLabel)}">☾</button>
+  </div>
+  <main>
+    ${bodyHtml}
+  </main>
+  ${renderFooterHtml({ links: buildSiteFooterLinks(rootPrefix, footerOpts) })}
+  <script>${scriptBody}</script>
+</body>
+</html>
+`
+}

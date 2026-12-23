@@ -1,6 +1,10 @@
 import type { ContentStorage } from '../backend/storage.ts'
 import { clampCredibility, computeLevel, ensureReputation, formatReputation } from './reputation.ts'
 import { handleRollbackRevision } from './revisions.ts'
+import { randomHex, sha256Hex, type UserRole } from '../lib/http.ts'
+import { fetchUserActivityBundle, fetchUsersWithReputation } from '../lib/user-queries.ts'
+
+export { sha256Hex }
 
 const DEFAULT_SCOPES = ['reports:read', 'records:read', 'reviews:read', 'reviews:write']
 const ALLOWED_SCOPES = [...DEFAULT_SCOPES, 'translations:read', 'translations:write', 'moderation:read', 'moderation:write']
@@ -16,24 +20,8 @@ export interface AgentIdentity {
 export interface SessionUser {
   id: string
   email: string
-  ruolo: 'student' | 'contributor' | 'moderator' | 'teacher' | 'editor' | 'admin'
+  ruolo: UserRole
   trusted: boolean
-}
-
-function toHex(bytes: Uint8Array): string {
-  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
-}
-
-export async function sha256Hex(value: string): Promise<string> {
-  const data = new TextEncoder().encode(value)
-  const digest = await crypto.subtle.digest('SHA-256', data)
-  return toHex(new Uint8Array(digest))
-}
-
-function randomHex(byteLength: number): string {
-  const bytes = new Uint8Array(byteLength)
-  crypto.getRandomValues(bytes)
-  return toHex(bytes)
 }
 
 function hasScope(agent: AgentIdentity, scope: string): boolean {
@@ -291,33 +279,8 @@ export async function handleAgentListUsers(
   const url = new URL(req.url)
   const q = (url.searchParams.get('q') || '').trim().toLowerCase()
   const role = (url.searchParams.get('role') || '').trim()
-  const clauses: string[] = []
-  const params: string[] = []
-  if (q) {
-    const like = `%${q}%`
-    clauses.push('(LOWER(u.email) LIKE ? OR LOWER(u.id) LIKE ? OR LOWER(COALESCE(p.username, \'\')) LIKE ?)')
-    params.push(like, like, like)
-  }
-  if (role) {
-    clauses.push('u.ruolo = ?')
-    params.push(role)
-  }
-  const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : ''
-  const query =
-    'SELECT u.id, u.email, u.ruolo, u.trusted, u.created_at, ' +
-    'p.username, p.public_profile, ' +
-    'COALESCE(r.credibility, 1.0) AS credibility, COALESCE(r.xp, 0) AS xp, COALESCE(r.level, 1) AS level, ' +
-    'COALESCE(r.votes_aligned, 0) AS votes_aligned, COALESCE(r.votes_misaligned, 0) AS votes_misaligned, ' +
-    'COALESCE(r.teacher_agreements, 0) AS teacher_agreements, ' +
-    'CASE WHEN s.editor IS NOT NULL THEN 1 ELSE 0 END AS suspended ' +
-    'FROM utenti u ' +
-    'LEFT JOIN user_profiles p ON p.user_id = u.id ' +
-    'LEFT JOIN user_reputation r ON r.user_id = u.id ' +
-    'LEFT JOIN suspended_editors s ON s.editor = u.id ' +
-    `${where} ORDER BY u.created_at DESC LIMIT 100`
-  const stmt = db.prepare(query)
-  const { results } = await (params.length ? stmt.bind(...params) : stmt).all<Record<string, unknown>>()
-  const users = (results ?? []).map((row) => ({
+  const results = await fetchUsersWithReputation(db, { q, role, limit: 100 })
+  const users = results.map((row) => ({
     id: row.id,
     email: row.email,
     username: row.username ?? null,
@@ -344,35 +307,12 @@ export async function handleAgentUserActivity(
   if (!hasScope(agent, 'moderation:read')) {
     return Response.json({ error: 'Scope moderation:read richiesto' }, { status: 403 })
   }
-  const userRow = await db
-    .prepare(
-      'SELECT u.id, u.email, u.ruolo, u.trusted, u.created_at, p.username, ' +
-        'CASE WHEN s.editor IS NOT NULL THEN 1 ELSE 0 END AS suspended ' +
-        'FROM utenti u ' +
-        'LEFT JOIN user_profiles p ON p.user_id = u.id ' +
-        'LEFT JOIN suspended_editors s ON s.editor = u.id ' +
-        'WHERE u.id = ?',
-    )
-    .bind(userId)
-    .first<Record<string, unknown>>()
-  if (!userRow) {
+  const bundle = await fetchUserActivityBundle(db, userId)
+  if (!bundle) {
     return Response.json({ error: 'Utente non trovato' }, { status: 404 })
   }
   const rep = await ensureReputation(db, userId)
-  const [revisions, verdicts, editorialChanges] = await Promise.all([
-    db
-      .prepare('SELECT id, item_slug, tipo, author_id, approved_by, proposal_id, prev_payload, next_payload, created_at, reverted_at, reverted_by, revert_reason FROM content_revisions WHERE author_id = ? ORDER BY created_at DESC LIMIT 100')
-      .bind(userId)
-      .all(),
-    db
-      .prepare('SELECT id, record_id, teacher_id, verdict, edited_payload, note, created_at FROM teacher_verdicts WHERE teacher_id = ? ORDER BY created_at DESC LIMIT 100')
-      .bind(userId)
-      .all(),
-    db
-      .prepare('SELECT id, author, record_id, revision, source_locale, content, reason, status, reviewed_by, created_at FROM editorial_changes WHERE author = ? ORDER BY created_at DESC LIMIT 100')
-      .bind(userId)
-      .all(),
-  ])
+  const { userRow, content_revisions, teacher_verdicts, editorial_changes } = bundle
   return Response.json({
     user: {
       id: userRow.id,
@@ -384,9 +324,9 @@ export async function handleAgentUserActivity(
       created_at: userRow.created_at,
       reputation: formatReputation(rep),
     },
-    content_revisions: revisions.results ?? [],
-    teacher_verdicts: verdicts.results ?? [],
-    editorial_changes: editorialChanges.results ?? [],
+    content_revisions,
+    teacher_verdicts,
+    editorial_changes,
   })
 }
 
