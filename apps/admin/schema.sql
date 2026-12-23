@@ -207,3 +207,86 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   count INTEGER NOT NULL,
   reset_at INTEGER NOT NULL
 );
+
+-- Companion Elo table (keeps user_reputation 8-column layout backwards-compatible).
+CREATE TABLE IF NOT EXISTS user_elo (
+  user_id TEXT PRIMARY KEY REFERENCES utenti(id) ON DELETE CASCADE,
+  rating REAL NOT NULL DEFAULT 1000.0,
+  matches INTEGER NOT NULL DEFAULT 0,
+  wins INTEGER NOT NULL DEFAULT 0,
+  losses INTEGER NOT NULL DEFAULT 0,
+  chain_bonus REAL NOT NULL DEFAULT 0.0,
+  updated_at TEXT NOT NULL
+);
+
+-- Append-only, idempotent audit ledger of XP, credibility, and Elo adjustments.
+CREATE TABLE IF NOT EXISTS reputation_events (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES utenti(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  source_id TEXT NOT NULL,
+  record_id TEXT,
+  xp_delta INTEGER NOT NULL DEFAULT 0,
+  credibility_delta REAL NOT NULL DEFAULT 0.0,
+  elo_delta INTEGER NOT NULL DEFAULT 0,
+  depth INTEGER NOT NULL DEFAULT 0,
+  note TEXT,
+  created_at TEXT NOT NULL,
+  UNIQUE(user_id, kind, source_id)
+);
+CREATE INDEX IF NOT EXISTS reputation_events_user ON reputation_events(user_id, created_at DESC);
+
+-- Personal contributor tokens (pg_pat_*) available to any registered user (student+) for LLM/Codex workflows.
+CREATE TABLE IF NOT EXISTS contributor_tokens (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES utenti(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  token_hash TEXT UNIQUE NOT NULL,
+  scopes TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  last_used_at TEXT,
+  revoked_at TEXT
+);
+CREATE INDEX IF NOT EXISTS contributor_tokens_user ON contributor_tokens(user_id, created_at DESC);
+
+-- Crowd & AI-assisted CC BY 4.0 contributions attributed directly to the submitting user account.
+CREATE TABLE IF NOT EXISTS community_contributions (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES utenti(id),
+  token_id TEXT REFERENCES contributor_tokens(id),
+  kind TEXT NOT NULL CHECK (kind IN ('translation', 'lesson', 'question', 'vocab')),
+  course TEXT NOT NULL,
+  level TEXT NOT NULL CHECK (level IN ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')),
+  target_id TEXT NOT NULL,
+  source_locale TEXT NOT NULL,
+  target_locale TEXT NOT NULL,
+  payload_json TEXT NOT NULL,
+  license TEXT NOT NULL,
+  provenance_json TEXT NOT NULL,
+  cc_status TEXT NOT NULL DEFAULT 'verified',
+  ai_assisted INTEGER NOT NULL DEFAULT 0,
+  tool_name TEXT,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'crowd_ready', 'approved', 'rejected')),
+  crowd_score REAL NOT NULL DEFAULT 0.0,
+  votes_up INTEGER NOT NULL DEFAULT 0,
+  votes_down INTEGER NOT NULL DEFAULT 0,
+  reviewed_by TEXT REFERENCES utenti(id),
+  review_note TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS community_contributions_status ON community_contributions(status, crowd_score DESC, created_at DESC);
+CREATE INDEX IF NOT EXISTS community_contributions_user ON community_contributions(user_id, created_at DESC);
+
+-- Weighted peer votes on community contributions (wisdom of the crowds).
+CREATE TABLE IF NOT EXISTS contribution_votes (
+  id TEXT PRIMARY KEY,
+  contribution_id TEXT NOT NULL REFERENCES community_contributions(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES utenti(id) ON DELETE CASCADE,
+  vote TEXT NOT NULL CHECK (vote IN ('approve', 'reject')),
+  weight REAL NOT NULL DEFAULT 1.0,
+  reason TEXT,
+  created_at TEXT NOT NULL,
+  UNIQUE(contribution_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS contribution_votes_contrib ON contribution_votes(contribution_id);

@@ -1,4 +1,20 @@
+import {
+  DEFAULT_ELO,
+  clampCredibility,
+  clampElo,
+  computeChainedTrustUpdates,
+  computeCrowdConsensus,
+  computeEloDelta,
+  computeLevel,
+  eloVoteWeight,
+  type LevelInfo,
+  type PeerAgreementEdge,
+  type TrustAnchor,
+} from '@poliglotta/core'
 import { readJsonObject, REVIEWER_ROLES, type AuthUser } from '../lib/http.ts'
+
+export { clampCredibility, computeLevel }
+export type { LevelInfo }
 
 const VOTE_SET = new Set<string>(['good', 'bad'])
 const VERDICT_SET = new Set<string>(['correct', 'wrong', 'edited'])
@@ -14,12 +30,14 @@ export interface ReputationRow {
   updated_at: string
 }
 
-export interface LevelInfo {
-  level: number
-  badge: string
-  ring: string
-  icon: string
-  next_level_xp: number | null
+export interface UserEloRow {
+  user_id: string
+  rating: number
+  matches: number
+  wins: number
+  losses: number
+  chain_bonus: number
+  updated_at: string
 }
 
 export interface FormattedReputation extends LevelInfo {
@@ -28,33 +46,6 @@ export interface FormattedReputation extends LevelInfo {
   votes_aligned: number
   votes_misaligned: number
   teacher_agreements: number
-}
-
-export function clampCredibility(val: number): number {
-  if (!Number.isFinite(val)) return 1.0
-  const rounded = Math.round(val * 100) / 100
-  if (rounded < 0.4) return 0.4
-  if (rounded > 3.0) return 3.0
-  return rounded
-}
-
-export function computeLevel(xp: number, credibility: number): LevelInfo {
-  const safeXp = Number.isFinite(xp) ? Math.max(0, Math.floor(xp)) : 0
-  const safeCred = clampCredibility(credibility)
-
-  if (safeXp >= 1500 && safeCred >= 2.0) {
-    return { level: 5, badge: 'Maestro', ring: 'royal', icon: 'crown', next_level_xp: null }
-  }
-  if (safeXp >= 700 && safeCred >= 1.5) {
-    return { level: 4, badge: 'Mentore', ring: 'gold', icon: 'star', next_level_xp: 1500 }
-  }
-  if (safeXp >= 300 && safeCred >= 1.2) {
-    return { level: 3, badge: 'Revisore', ring: 'emerald', icon: 'check', next_level_xp: 700 }
-  }
-  if (safeXp >= 100) {
-    return { level: 2, badge: 'Esploratore', ring: 'copper', icon: 'compass', next_level_xp: 300 }
-  }
-  return { level: 1, badge: 'Apprendista', ring: 'slate', icon: 'seed', next_level_xp: 100 }
 }
 
 export function formatReputation(row: {
@@ -124,6 +115,215 @@ export async function ensureReputation(db: D1Database, userId: string): Promise<
       updated_at: now,
     }
   )
+}
+
+export async function ensureUserElo(db: D1Database, userId: string): Promise<UserEloRow> {
+  const existing = await db
+    .prepare(
+      `SELECT user_id, rating, matches, wins, losses, chain_bonus, updated_at
+       FROM user_elo
+       WHERE user_id = ?`,
+    )
+    .bind(userId)
+    .first<UserEloRow>()
+
+  if (existing) return existing
+
+  const now = new Date().toISOString()
+  await db
+    .prepare(
+      `INSERT OR IGNORE INTO user_elo (user_id, rating, matches, wins, losses, chain_bonus, updated_at)
+       VALUES (?, ?, 0, 0, 0, 0.0, ?)`,
+    )
+    .bind(userId, DEFAULT_ELO, now)
+    .run()
+
+  const created = await db
+    .prepare(
+      `SELECT user_id, rating, matches, wins, losses, chain_bonus, updated_at
+       FROM user_elo
+       WHERE user_id = ?`,
+    )
+    .bind(userId)
+    .first<UserEloRow>()
+
+  return (
+    created ?? {
+      user_id: userId,
+      rating: DEFAULT_ELO,
+      matches: 0,
+      wins: 0,
+      losses: 0,
+      chain_bonus: 0,
+      updated_at: now,
+    }
+  )
+}
+
+export interface ReputationEventInput {
+  userId: string
+  kind: string
+  sourceId: string
+  recordId?: string | null
+  xpDelta?: number
+  credibilityDelta?: number
+  eloDelta?: number
+  depth?: number
+  note?: string | null
+  applyDeltas?: boolean
+  matchOutcome?: 'win' | 'loss' | null
+  votesAlignedDelta?: number
+  votesMisalignedDelta?: number
+  teacherAgreementsDelta?: number
+  createdAt?: string
+}
+
+/**
+ * Records an idempotent event in reputation_events (deduplicated by UNIQUE(user_id, kind, source_id)).
+ * When applyDeltas is true (default), atomically updates user_reputation and user_elo if newly inserted.
+ */
+export async function applyReputationEvent(
+  db: D1Database,
+  ev: ReputationEventInput,
+): Promise<{ applied: boolean }> {
+  const now = ev.createdAt ?? new Date().toISOString()
+  const xpDelta = Math.round(ev.xpDelta ?? 0)
+  const credDelta = Math.round((ev.credibilityDelta ?? 0) * 100) / 100
+  const eloDelta = Math.round(ev.eloDelta ?? 0)
+  const depth = Math.max(0, Math.floor(ev.depth ?? 0))
+  const note = ev.note ? ev.note.slice(0, 300) : null
+
+  const insertRes = await db
+    .prepare(
+      `INSERT OR IGNORE INTO reputation_events
+         (id, user_id, kind, source_id, record_id, xp_delta, credibility_delta, elo_delta, depth, note, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .bind(crypto.randomUUID(), ev.userId, ev.kind, ev.sourceId, ev.recordId ?? null, xpDelta, credDelta, eloDelta, depth, note, now)
+    .run()
+
+  if (!insertRes.meta?.changes) return { applied: false }
+  if (ev.applyDeltas === false) return { applied: true }
+
+  const rep = await ensureReputation(db, ev.userId)
+  const elo = await ensureUserElo(db, ev.userId)
+
+  const nextXp = Math.max(0, Math.floor((Number(rep.xp) || 0) + xpDelta))
+  const nextCred = clampCredibility(Number(rep.credibility) + credDelta)
+  const nextLevel = computeLevel(nextXp, nextCred).level
+  const nextAligned = Math.max(0, (Number(rep.votes_aligned) || 0) + (ev.votesAlignedDelta ?? 0))
+  const nextMisaligned = Math.max(0, (Number(rep.votes_misaligned) || 0) + (ev.votesMisalignedDelta ?? 0))
+  const nextAgreements = Math.max(0, (Number(rep.teacher_agreements) || 0) + (ev.teacherAgreementsDelta ?? 0))
+
+  const nextElo = clampElo(Number(elo.rating) + eloDelta)
+  const isMatch = ev.matchOutcome === 'win' || ev.matchOutcome === 'loss'
+  const nextMatches = (Number(elo.matches) || 0) + (isMatch ? 1 : 0)
+  const nextWins = (Number(elo.wins) || 0) + (ev.matchOutcome === 'win' ? 1 : 0)
+  const nextLosses = (Number(elo.losses) || 0) + (ev.matchOutcome === 'loss' ? 1 : 0)
+  const nextChainBonus = Math.round(((Number(elo.chain_bonus) || 0) + (depth > 0 ? credDelta : 0)) * 100) / 100
+
+  await db.batch([
+    db
+      .prepare(
+        `UPDATE user_reputation
+         SET credibility = ?, xp = ?, level = ?, votes_aligned = ?, votes_misaligned = ?, teacher_agreements = ?, updated_at = ?
+         WHERE user_id = ?`,
+      )
+      .bind(nextCred, nextXp, nextLevel, nextAligned, nextMisaligned, nextAgreements, now, ev.userId),
+    db
+      .prepare(
+        `UPDATE user_elo
+         SET rating = ?, matches = ?, wins = ?, losses = ?, chain_bonus = ?, updated_at = ?
+         WHERE user_id = ?`,
+      )
+      .bind(nextElo, nextMatches, nextWins, nextLosses, nextChainBonus, now, ev.userId),
+  ])
+
+  return { applied: true }
+}
+
+/**
+ * Loads historical peer co-vote agreement edges across question_votes and contribution_votes
+ * (excluding the currently settled record/contribution), then propagates bounded 2-hop trust updates.
+ */
+export async function propagateTrustChain(
+  db: D1Database,
+  opts: {
+    sourceId: string
+    recordId: string
+    anchors: TrustAnchor[]
+    excludeRecordId?: string
+    excludeContributionId?: string
+  },
+): Promise<number> {
+  if (!opts.anchors.length) return 0
+
+  const qExclude = opts.excludeRecordId ?? ''
+  const cExclude = opts.excludeContributionId ?? ''
+
+  const [qEdges, cEdges] = await Promise.all([
+    db
+      .prepare(
+        `SELECT a.user_id AS user_a, b.user_id AS user_b, COUNT(DISTINCT a.record_id) AS shared
+         FROM question_votes a
+         JOIN question_votes b
+           ON a.record_id = b.record_id AND a.vote = b.vote AND a.user_id < b.user_id
+         WHERE a.record_id != ?
+         GROUP BY a.user_id, b.user_id
+         LIMIT 250`,
+      )
+      .bind(qExclude)
+      .all<{ user_a: string; user_b: string; shared: number }>(),
+    db
+      .prepare(
+        `SELECT a.user_id AS user_a, b.user_id AS user_b, COUNT(DISTINCT a.contribution_id) AS shared
+         FROM contribution_votes a
+         JOIN contribution_votes b
+           ON a.contribution_id = b.contribution_id AND a.vote = b.vote AND a.user_id < b.user_id
+         WHERE a.contribution_id != ?
+         GROUP BY a.user_id, b.user_id
+         LIMIT 250`,
+      )
+      .bind(cExclude)
+      .all<{ user_a: string; user_b: string; shared: number }>(),
+  ])
+
+  const merged = new Map<string, PeerAgreementEdge>()
+  for (const row of [...(qEdges.results ?? []), ...(cEdges.results ?? [])]) {
+    const key = `${row.user_a}|${row.user_b}`
+    const prev = merged.get(key)
+    const count = Number(row.shared) || 0
+    if (prev) {
+      prev.sharedAgreements += count
+    } else {
+      merged.set(key, { userA: row.user_a, userB: row.user_b, sharedAgreements: count })
+    }
+  }
+
+  const updates = computeChainedTrustUpdates({
+    anchors: opts.anchors,
+    peerAgreements: Array.from(merged.values()),
+    maxDepth: 2,
+    maxRecipients: 25,
+  })
+
+  let appliedCount = 0
+  for (const u of updates) {
+    if (u.credibilityDelta === 0 && u.eloDelta === 0 && u.xpDelta === 0) continue
+    const res = await applyReputationEvent(db, {
+      userId: u.userId,
+      kind: u.depth === 1 ? 'chain_hop_1' : 'chain_hop_2',
+      sourceId: `${opts.sourceId}:chain`,
+      recordId: opts.recordId,
+      xpDelta: u.xpDelta,
+      credibilityDelta: u.credibilityDelta,
+      eloDelta: u.eloDelta,
+      depth: u.depth,
+      note: `Allineamento storico con revisore verificato (hop ${u.depth})`,
+    })
+    if (res.applied) appliedCount++
+  }
+  return appliedCount
 }
 
 export async function handleCastVote(
@@ -246,10 +446,18 @@ export async function handlePriorityQueue(
       const wrongVerdicts = Number(row.wrong_verdicts) || 0
       const goodWeight = Number(row.good_weight) || 0
       const badWeight = Number(row.bad_weight) || 0
-      // Bayesian reliability score (0–100): prior 2/4 (50%), teacher verdicts weigh 3× each.
+      // Bayesian reliability score (0–100) using shared core consensus model.
       const positive = 2 + goodWeight + correctVerdicts * 3
       const negative = 2 + badWeight + wrongVerdicts * 3
       const reliabilityScore = Math.max(0, Math.min(100, Math.round((positive / (positive + negative)) * 100)))
+      const crowd = computeCrowdConsensus({
+        goodWeight,
+        badWeight,
+        goodVotes: Number(row.good_votes) || 0,
+        badVotes: Number(row.bad_votes) || 0,
+        teacherApprove: correctVerdicts,
+        teacherReject: wrongVerdicts,
+      })
       return {
         record_id: row.record_id,
         bad_votes: Number(row.bad_votes) || 0,
@@ -260,6 +468,7 @@ export async function handlePriorityQueue(
         correct_verdicts: correctVerdicts,
         wrong_verdicts: wrongVerdicts,
         reliability_score: reliabilityScore,
+        crowd_status: crowd.status,
       }
     }),
   })
@@ -338,7 +547,7 @@ export async function handleTeacherVerdict(
   const consensusTeacherIds = previous || !otherTeacherIds.length ? [] :
     otherTeacherIds.length === 1 ? [utente.id, ...otherTeacherIds] : [utente.id]
 
-  // Load all voters on this record
+  // Load all unsettled votes on this record
   const { results: votes } = await db
     .prepare(`SELECT user_id, vote FROM question_votes q WHERE record_id = ?
       AND NOT EXISTS (SELECT 1 FROM teacher_verdicts v
@@ -351,48 +560,107 @@ export async function handleTeacherVerdict(
   for (const v of voterList) affectedIds.add(v.user_id)
   for (const tid of consensusTeacherIds) affectedIds.add(tid)
 
-  // Ensure and snapshot reputation rows in memory so overlapping voter/teacher updates accumulate cleanly
+  // Ensure and snapshot reputation + Elo rows in memory
   const repMap = new Map<string, ReputationRow>()
+  const eloMap = new Map<string, UserEloRow>()
   for (const uid of affectedIds) {
-    const rep = await ensureReputation(db, uid)
+    const [rep, elo] = await Promise.all([ensureReputation(db, uid), ensureUserElo(db, uid)])
     repMap.set(uid, { ...rep })
+    eloMap.set(uid, { ...elo })
   }
 
-  // Ground-truth voter settlement
+  const anchors: TrustAnchor[] = []
+  const ledgerStatements: D1PreparedStatement[] = []
+
+  // Ground-truth voter settlement (direct deltas preserved for backwards compatibility + Elo update)
   for (const v of voterList) {
     const rep = repMap.get(v.user_id)!
+    const elo = eloMap.get(v.user_id)!
+    let credDelta = 0
+    let xpDelta = 0
+    let aligned = false
+
     if (verdict === 'correct') {
       if (v.vote === 'good') {
-        rep.credibility = clampCredibility(rep.credibility + 0.12)
-        rep.xp += 25
+        credDelta = 0.12
+        xpDelta = 25
+        aligned = true
         rep.votes_aligned += 1
       } else {
-        rep.credibility = clampCredibility(rep.credibility - 0.10)
+        credDelta = -0.10
         rep.votes_misaligned += 1
       }
     } else {
-      // 'wrong' or 'edited'
       if (v.vote === 'bad') {
-        rep.credibility = clampCredibility(rep.credibility + 0.15)
-        rep.xp += 30
+        credDelta = 0.15
+        xpDelta = 30
+        aligned = true
         rep.votes_aligned += 1
       } else {
-        rep.credibility = clampCredibility(rep.credibility - 0.08)
+        credDelta = -0.08
         rep.votes_misaligned += 1
       }
     }
+
+    rep.credibility = clampCredibility(rep.credibility + credDelta)
+    rep.xp += xpDelta
     rep.level = computeLevel(rep.xp, rep.credibility).level
     rep.updated_at = now
+
+    const eloDelta = computeEloDelta(elo.rating, DEFAULT_ELO, aligned ? 1 : 0, elo.matches)
+    elo.rating = clampElo(elo.rating + eloDelta)
+    elo.matches += 1
+    if (aligned) elo.wins += 1
+    else elo.losses += 1
+    elo.updated_at = now
+
+    anchors.push({ userId: v.user_id, direction: aligned ? 1 : -1 })
+    ledgerStatements.push(
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO reputation_events
+             (id, user_id, kind, source_id, record_id, xp_delta, credibility_delta, elo_delta, depth, note, created_at)
+           VALUES (?, ?, 'teacher_direct', ?, ?, ?, ?, ?, 0, ?, ?)`,
+        )
+        .bind(
+          crypto.randomUUID(),
+          v.user_id,
+          verdictId,
+          recordId,
+          xpDelta,
+          credDelta,
+          eloDelta,
+          aligned ? 'Voto allineato al verdetto docente' : 'Voto discordante dal verdetto docente',
+          now,
+        ),
+    )
   }
 
   // Teacher consensus bonus
   for (const tid of consensusTeacherIds) {
     const rep = repMap.get(tid)!
+    const elo = eloMap.get(tid)!
     rep.credibility = clampCredibility(rep.credibility + 0.10)
     rep.xp += 40
     rep.teacher_agreements += 1
     rep.level = computeLevel(rep.xp, rep.credibility).level
     rep.updated_at = now
+
+    const eloDelta = computeEloDelta(elo.rating, DEFAULT_ELO + 100, 1, elo.matches)
+    elo.rating = clampElo(elo.rating + eloDelta)
+    elo.matches += 1
+    elo.wins += 1
+    elo.updated_at = now
+
+    ledgerStatements.push(
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO reputation_events
+             (id, user_id, kind, source_id, record_id, xp_delta, credibility_delta, elo_delta, depth, note, created_at)
+           VALUES (?, ?, 'teacher_consensus', ?, ?, 40, 0.10, ?, 0, 'Consenso tra revisori linguistici', ?)`,
+        )
+        .bind(crypto.randomUUID(), tid, verdictId, recordId, eloDelta, now),
+    )
   }
 
   const statements: D1PreparedStatement[] = [
@@ -402,6 +670,7 @@ export async function handleTeacherVerdict(
          VALUES (?, ?, ?, ?, ?, ?, ?)`,
       )
       .bind(verdictId, recordId, utente.id, verdict, editedPayload, note, now),
+    ...ledgerStatements,
   ]
 
   for (const rep of repMap.values()) {
@@ -425,7 +694,27 @@ export async function handleTeacherVerdict(
     )
   }
 
+  for (const elo of eloMap.values()) {
+    statements.push(
+      db
+        .prepare(
+          `UPDATE user_elo
+           SET rating = ?, matches = ?, wins = ?, losses = ?, chain_bonus = ?, updated_at = ?
+           WHERE user_id = ?`,
+        )
+        .bind(elo.rating, elo.matches, elo.wins, elo.losses, elo.chain_bonus, elo.updated_at, elo.user_id),
+    )
+  }
+
   await db.batch(statements)
+
+  // Teacher-anchored chained trust propagation (depth 1 & 2) to historically aligned peers
+  const chainedUpdates = await propagateTrustChain(db, {
+    sourceId: verdictId,
+    recordId,
+    anchors,
+    excludeRecordId: recordId,
+  })
 
   return Response.json(
     {
@@ -434,6 +723,7 @@ export async function handleTeacherVerdict(
       verdict,
       settled_voters: voterList.length,
       consensus_teachers: consensusTeacherIds.length,
+      chained_updates: chainedUpdates,
     },
     { status: 201 },
   )
@@ -443,6 +733,48 @@ export async function handleGetMyReputation(
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
-  const row = await ensureReputation(db, utente.id)
-  return Response.json({ reputation: formatReputation(row) })
+  const [row, elo, events] = await Promise.all([
+    ensureReputation(db, utente.id),
+    ensureUserElo(db, utente.id),
+    db
+      .prepare(
+        `SELECT id, kind, source_id, record_id, xp_delta, credibility_delta, elo_delta, depth, note, created_at
+         FROM reputation_events
+         WHERE user_id = ?
+         ORDER BY created_at DESC
+         LIMIT 15`,
+      )
+      .bind(utente.id)
+      .all(),
+  ])
+  const voteWeight = eloVoteWeight(elo.rating, row.credibility)
+  return Response.json({
+    reputation: formatReputation(row),
+    elo: {
+      rating: Math.round(Number(elo.rating) || DEFAULT_ELO),
+      matches: Number(elo.matches) || 0,
+      wins: Number(elo.wins) || 0,
+      losses: Number(elo.losses) || 0,
+      chain_bonus: Number(elo.chain_bonus) || 0,
+      vote_weight: voteWeight,
+    },
+    recent_events: events.results ?? [],
+  })
+}
+
+export async function handleGetMyLedger(
+  db: D1Database,
+  utente: AuthUser,
+): Promise<Response> {
+  const { results } = await db
+    .prepare(
+      `SELECT id, kind, source_id, record_id, xp_delta, credibility_delta, elo_delta, depth, note, created_at
+       FROM reputation_events
+       WHERE user_id = ?
+       ORDER BY created_at DESC
+       LIMIT 50`,
+    )
+    .bind(utente.id)
+    .all()
+  return Response.json({ events: results ?? [] })
 }

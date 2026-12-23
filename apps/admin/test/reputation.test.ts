@@ -486,3 +486,42 @@ test('extreme ratings, course isolation and neutral withdrawal', async () => {
   expect(await queue('de')).toMatchObject({queue: []})
   sql.close()
 })
+
+test('teacher verdict updates Elo, writes audit ledger, and propagates trust chain across historical co-voters', async () => {
+  const { call, sql } = fixture()
+  // student-hi and student-lo previously agreed on 'hist-q1'
+  await call('/api/votes', { token: 'tok-student-hi', body: { record_id: 'hist-q1', vote: 'good' } })
+  await call('/api/votes', { token: 'tok-student-lo', body: { record_id: 'hist-q1', vote: 'good' } })
+  // Only student-hi votes on 'new-q2'
+  await call('/api/votes', { token: 'tok-student-hi', body: { record_id: 'new-q2', vote: 'good' } })
+
+  const vRes = await call('/api/review/verdict', {
+    token: 'tok-teacher-1',
+    body: { record_id: 'new-q2', verdict: 'correct' },
+  })
+  expect(vRes.status).toBe(201)
+  const vBody = (await vRes.json()) as { settled_voters: number; chained_updates: number }
+  expect(vBody.settled_voters).toBe(1)
+  expect(vBody.chained_updates).toBe(1)
+
+  // student-hi gained direct Elo + win
+  const hiMe = (await (await call('/api/reputation/me', { token: 'tok-student-hi' })).json()) as {
+    elo: { rating: number; wins: number }
+    recent_events: { kind: string }[]
+  }
+  expect(hiMe.elo.rating).toBeGreaterThan(1000)
+  expect(hiMe.elo.wins).toBe(1)
+  expect(hiMe.recent_events[0]?.kind).toBe('teacher_direct')
+
+  // student-lo received bounded depth-1 chained Elo + credibility + XP
+  const loMe = (await (await call('/api/reputation/me', { token: 'tok-student-lo' })).json()) as {
+    reputation: { xp: number; credibility: number }
+    elo: { rating: number; chain_bonus: number }
+  }
+  expect(loMe.reputation.xp).toBeGreaterThan(0)
+  expect(loMe.reputation.credibility).toBeGreaterThan(1.0)
+  expect(loMe.elo.rating).toBeGreaterThan(1000)
+  expect(loMe.elo.chain_bonus).toBeGreaterThan(0)
+
+  sql.close()
+})

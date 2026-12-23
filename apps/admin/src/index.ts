@@ -23,7 +23,20 @@ import { handleApproveProposal, handleListProposals, handleRejectProposal } from
 import { handleCreaSegnalazione, handleListSegnalazioni, handleRisolviSegnalazione } from './routes/reports.ts'
 import { handleListRevisions, handleRollbackByAuthor, handleRollbackRevision } from './routes/revisions.ts'
 import {
+  authenticateContribActor,
+  handleContribGuide,
+  handleContribSubmit,
+  handleContribTasks,
+  handleCreatePersonalContribToken,
+  handleDecideContribSubmission,
+  handleListContribSubmissions,
+  handleListPersonalContribTokens,
+  handleRevokePersonalContribToken,
+  handleVoteContribSubmission,
+} from './routes/contributions.ts'
+import {
   handleCastVote,
+  handleGetMyLedger,
   handleGetMyReputation,
   handlePriorityQueue,
   handleTeacherVerdict,
@@ -105,7 +118,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     if (method === 'OPTIONS') {
       return new Response(null, {
         headers: {
-          'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+          'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
           'Access-Control-Allow-Headers': 'Content-Type, Authorization',
           'Access-Control-Max-Age': '86400',
         },
@@ -231,6 +244,49 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
         return await handleCreateContributorTranslatorToken(req, env.DB, utente)
       }
+      // Personal LLM/Codex contributor tokens (open to all registered users, including student)
+      if (path === '/api/me/contrib-token' && method === 'POST') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleCreatePersonalContribToken(req, env.DB, utente)
+      }
+      if (path === '/api/me/contrib-tokens' && method === 'GET') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleListPersonalContribTokens(env.DB, utente)
+      }
+      const contribRevokeMatch = path.match(/^\/api\/me\/contrib-tokens\/([a-z0-9-]+)\/revoke$/)
+      if (contribRevokeMatch && method === 'POST') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleRevokePersonalContribToken(contribRevokeMatch[1]!, env.DB, utente)
+      }
+      // Open Community & AI Contribution Pipeline (/api/contrib/*)
+      if (path === '/api/contrib/guide' && method === 'GET') {
+        return handleContribGuide(req)
+      }
+      if (path.startsWith('/api/contrib/')) {
+        const contribActor = await authenticateContribActor(req, env.DB, utente)
+        if (!contribActor) return Response.json({ error: 'Autenticazione richiesta (sessione o token pg_pat_*)' }, { status: 401 })
+        if (path === '/api/contrib/tasks' && method === 'GET') {
+          return await handleContribTasks(req, env.DB)
+        }
+        if (path === '/api/contrib/submit' && method === 'POST') {
+          const rl = await checkRateLimit(env.DB, 'contrib-submit', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX)
+          if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
+          return await handleContribSubmit(req, env.DB, contribActor)
+        }
+        if (path === '/api/contrib/submissions' && method === 'GET') {
+          return await handleListContribSubmissions(req, env.DB, contribActor)
+        }
+        const contribVoteMatch = path.match(/^\/api\/contrib\/submissions\/([a-z0-9-]+)\/vote$/)
+        if (contribVoteMatch && method === 'POST') {
+          return await handleVoteContribSubmission(contribVoteMatch[1]!, req, env.DB, contribActor)
+        }
+        const contribDecideMatch = path.match(/^\/api\/contrib\/submissions\/([a-z0-9-]+)\/decision$/)
+        if (contribDecideMatch && method === 'POST') {
+          if (!utente) return Response.json({ error: 'Per decidere serve una sessione docente/moderatore/admin' }, { status: 401 })
+          return await handleDecideContribSubmission(contribDecideMatch[1]!, req, env.DB, utente)
+        }
+        return Response.json({ error: 'Endpoint contrib non trovato' }, { status: 404 })
+      }
       if (path === '/api/admin/users' && method === 'GET') {
         if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
         return await handleAdminListUsers(req, env.DB, utente)
@@ -334,8 +390,14 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         return await handleCastVote(req, env.DB, utente)
       }
       if (path === '/api/reputation/me' && method === 'GET') {
-        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
-        return await handleGetMyReputation(env.DB, utente)
+        const repActor = await authenticateContribActor(req, env.DB, utente)
+        if (!repActor) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleGetMyReputation(env.DB, repActor.user)
+      }
+      if (path === '/api/reputation/ledger' && method === 'GET') {
+        const repActor = await authenticateContribActor(req, env.DB, utente)
+        if (!repActor) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleGetMyLedger(env.DB, repActor.user)
       }
       if (path === '/api/review/queue' && method === 'GET') {
         if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })

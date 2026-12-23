@@ -657,6 +657,10 @@ export async function handleAdminDeleteUser(
     db.prepare('DELETE FROM user_profiles WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM user_progress WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM user_reputation WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM user_elo WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM reputation_events WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM contributor_tokens WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM contribution_votes WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM question_votes WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM profile_languages WHERE user_id = ?').bind(userId),
   ])
@@ -666,6 +670,7 @@ export async function handleAdminDeleteUser(
     db.prepare('SELECT 1 AS x FROM proposte WHERE user_id = ? LIMIT 1').bind(userId).first(),
     db.prepare('SELECT 1 AS x FROM teacher_verdicts WHERE teacher_id = ? LIMIT 1').bind(userId).first(),
     db.prepare('SELECT 1 AS x FROM editorial_changes WHERE author = ? OR reviewed_by = ? LIMIT 1').bind(userId, userId).first(),
+    db.prepare('SELECT 1 AS x FROM community_contributions WHERE user_id = ? OR reviewed_by = ? LIMIT 1').bind(userId, userId).first(),
     db.prepare('SELECT 1 AS x FROM editor_events WHERE actor = ? OR editor = ? LIMIT 1').bind(userId, userId).first(),
     db.prepare('SELECT 1 AS x FROM agent_tokens WHERE created_by = ? LIMIT 1').bind(userId).first(),
     db.prepare('SELECT 1 AS x FROM inviti WHERE created_by = ? LIMIT 1').bind(userId).first(),

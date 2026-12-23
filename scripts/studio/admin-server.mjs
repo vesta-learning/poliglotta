@@ -267,12 +267,13 @@ export function studioServer(
         path === '/api/leaderboard' ||
         path === '/api/reports' ||
         path === '/api/votes' ||
-        path === '/api/reputation/me' ||
+        path.startsWith('/api/reputation/') ||
+        path.startsWith('/api/contrib/') ||
         path.startsWith('/api/review/')
       ) {
         const reqOrigin = req.headers.origin || ''
         const corsHeaders = {
-          'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+          'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
           'Access-Control-Allow-Headers': 'Content-Type, Authorization',
           ...( /^http:\/\/(localhost|127\.0\.0\.1):[0-9]+$/.test(reqOrigin)
             ? { 'Access-Control-Allow-Origin': reqOrigin, Vary: 'Origin' }
