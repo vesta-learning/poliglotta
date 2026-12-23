@@ -1,10 +1,5 @@
 import './select-menu.js'
-const langFlags={ar:'🇸🇦',de:'🇩🇪',en:'🇬🇧',es:'🇪🇸',fr:'🇫🇷',hi:'🇮🇳',it:'🇮🇹',ja:'🇯🇵',ko:'🇰🇷',nl:'🇳🇱',pl:'🇵🇱',pt:'🇵🇹',ru:'🇷🇺',tr:'🇹🇷',zh:'🇨🇳'}
-const langEnNames={ar:'Arabic',de:'German',en:'English',es:'Spanish',fr:'French',hi:'Hindi',it:'Italian',ja:'Japanese',ko:'Korean',nl:'Dutch',pl:'Polish',pt:'Portuguese',ru:'Russian',tr:'Turkish',zh:'Chinese'}
-function langDisplay(lcode,lname){
-  const eng=langEnNames[lcode]
-  return eng&&eng.toLowerCase()!==String(lname).toLowerCase()?lname+' · '+eng:lname
-}
+import { LANG_FLAGS, langDisplay } from './locales-meta.js'
 export function readingDock({allLocales,selected,explainReady,choose,onOpen,add,settings,persistSettings,appearance,language}){
 const systemTheme=matchMedia('(prefers-color-scheme: dark)')
 const floatingControls=document.createElement('div')
@@ -31,7 +26,7 @@ function listLangOptions(){
     b.type='button'
     b.lang=lcode
     if(lcode===selected())b.setAttribute('aria-current','true')
-    add(b,'span',(langFlags[lcode]||'🌐')+' '+display)
+    add(b,'span',(LANG_FLAGS[lcode]||'🌐')+' '+display)
     if(!explainReady.has(lcode)){
       const pill=add(b,'span','EN','lang-fallback-pill')
       pill.title='English fallback'
@@ -48,7 +43,7 @@ function renderLangPicker(){
   const rawName=allLocales[selected()]||selected().toUpperCase()
   const displayName=langDisplay(selected(),rawName)
   langSummary.replaceChildren()
-  langSummary.textContent=langFlags[selected()]||'🌐'
+  langSummary.textContent=LANG_FLAGS[selected()]||'🌐'
   const label=language()==='it'
     ?'Lingua dell’interfaccia e delle spiegazioni'
     :'Interface & explanation language'

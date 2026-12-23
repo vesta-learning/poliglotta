@@ -1,16 +1,70 @@
-// Shared course catalog & header course-switcher helper used by portals, studio, and German preview.
+// Shared course catalog, framework metadata, and header course-switcher helper.
+import { escapeHtml } from './html.mjs'
 
 export const COURSE_CATALOG = [
-  { code: 'en', flag: '🇬🇧', native: 'English', en: 'English', ready: true, readyLevels: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] },
-  { code: 'de', flag: '🇩🇪', native: 'Deutsch', en: 'German', ready: true, readyLevels: ['a1'] },
-  { code: 'it', flag: '🇮🇹', native: 'Italiano', en: 'Italian', ready: false, readyLevels: [] },
-  { code: 'es', flag: '🇪🇸', native: 'Español', en: 'Spanish', ready: false, readyLevels: [] },
-  { code: 'fr', flag: '🇫🇷', native: 'Français', en: 'French', ready: false, readyLevels: [] },
-  { code: 'pt', flag: '🇵🇹', native: 'Português', en: 'Portuguese', ready: false, readyLevels: [] },
-  { code: 'ru', flag: '🇷🇺', native: 'Русский', en: 'Russian', ready: false, readyLevels: [] },
-  { code: 'ja', flag: '🇯🇵', native: '日本語', en: 'Japanese', ready: false, readyLevels: [] },
-  { code: 'zh', flag: '🇨🇳', native: '中文', en: 'Chinese', ready: false, readyLevels: [] },
+  {
+    code: 'en',
+    localeKey: 'english',
+    flag: '🇬🇧',
+    native: 'English',
+    it: 'Inglese',
+    en: 'English',
+    introIt: 'Grammatica inglese',
+    introEn: 'English grammar',
+    framework: 'CEFR A1–C2',
+    levelSummary: 'A1–C2',
+    ready: true,
+    readyLevels: ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'],
+  },
+  {
+    code: 'de',
+    localeKey: 'german',
+    flag: '🇩🇪',
+    native: 'Deutsch',
+    it: 'Tedesco',
+    en: 'German',
+    introIt: 'Grammatica tedesca',
+    introEn: 'German grammar',
+    framework: 'CEFR A1–C2',
+    levelSummary: 'A1 Preview',
+    ready: true,
+    readyLevels: ['a1'],
+  },
+  { code: 'it', localeKey: 'italian', flag: '🇮🇹', native: 'Italiano', it: 'Italiano', en: 'Italian', introIt: 'Grammatica italiana', introEn: 'Italian grammar', framework: 'CEFR A1–C2', levelSummary: '', ready: false, readyLevels: [] },
+  { code: 'es', localeKey: 'spanish', flag: '🇪🇸', native: 'Español', it: 'Spagnolo', en: 'Spanish', introIt: 'Grammatica spagnola', introEn: 'Spanish grammar', framework: 'CEFR A1–C2', levelSummary: '', ready: false, readyLevels: [] },
+  { code: 'fr', localeKey: 'french', flag: '🇫🇷', native: 'Français', it: 'Francese', en: 'French', introIt: 'Grammatica francese', introEn: 'French grammar', framework: 'CEFR A1–C2', levelSummary: '', ready: false, readyLevels: [] },
+  { code: 'pt', localeKey: 'portuguese', flag: '🇵🇹', native: 'Português', it: 'Portoghese', en: 'Portuguese', introIt: 'Grammatica portoghese', introEn: 'Portuguese grammar', framework: 'CEFR A1–C2', levelSummary: '', ready: false, readyLevels: [] },
+  { code: 'ru', localeKey: 'russian', flag: '🇷🇺', native: 'Русский', it: 'Russo', en: 'Russian', introIt: 'Grammatica russa', introEn: 'Russian grammar', framework: 'TRKI / ТРКИ', levelSummary: '', ready: false, readyLevels: [] },
+  { code: 'ja', localeKey: 'japanese', flag: '🇯🇵', native: '日本語', it: 'Giapponese', en: 'Japanese', introIt: 'Grammatica giapponese', introEn: 'Japanese grammar', framework: 'JLPT N5–N1', levelSummary: '', ready: false, readyLevels: [] },
+  { code: 'zh', localeKey: 'chinese', flag: '🇨🇳', native: '中文', it: 'Cinese', en: 'Chinese', introIt: 'Grammatica cinese', introEn: 'Chinese grammar', framework: 'HSK 3.0 · 1–6', levelSummary: '', ready: false, readyLevels: [] },
 ]
+
+export function getCourseMeta(courseCode, level = 'A1') {
+  const c = COURSE_CATALOG.find((x) => x.code === courseCode) || COURSE_CATALOG[0]
+  const downloadsHref =
+    c.code === 'en'
+      ? `../../downloads/index.html?level=${String(level).toLowerCase()}`
+      : `../../downloads/${c.code}/index.html`
+  return {
+    code: c.code,
+    native: c.native,
+    it: c.it,
+    en: c.en,
+    introIt: c.introIt,
+    introEn: c.introEn,
+    readyLevels: c.readyLevels,
+    downloadsHref,
+  }
+}
+
+export function getPlannedCourses() {
+  return COURSE_CATALOG.filter((c) => !c.ready).map((c) => ({
+    language: c.code,
+    label: c.en,
+    framework: c.framework,
+    notes: `Planned ${c.framework} course`,
+  }))
+}
 
 export const COURSE_LABEL_I18N = {
   it: 'Corso:',
@@ -53,13 +107,6 @@ export function courseBaseLabel(course) {
     ? `${course.flag} ${course.native}`
     : `${course.flag} ${course.native} · ${course.en}`
 }
-
-const escapeHtml = (s) =>
-  String(s)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
 
 export function renderCourseSwitcherHtml(currentCourse, rootPrefix = '..', uiLang = 'it') {
   const label = COURSE_LABEL_I18N[uiLang] || COURSE_LABEL_I18N.en

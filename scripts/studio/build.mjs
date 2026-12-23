@@ -2,6 +2,9 @@ import {examFeedback} from './exam-feedback.js'
 import {spanish} from './review-ui.js'
 import {getLevelModules} from './level-modules.mjs'
 import {LOGO_INNER} from '../ui/brand.mjs'
+import {getCourseMeta} from '../ui/courses.mjs'
+import {ICONS, renderFooterHtml} from '../ui/html.mjs'
+import {readSharedUiCss} from '../ui/assets.mjs'
 import { text } from 'node:stream/consumers'
 // Local, isolated review build. Never place this output under apps/site.
 import {privateDir} from './private.mjs'
@@ -166,13 +169,7 @@ for (const row of curriculum) {
 }
 if (records.length!==new Set(records.map(r=>r.id)).size) throw Error('Duplicate review ID')
 const portal = await build({entryPoints:['scripts/studio/portal.js'],bundle:true,write:false})
-const studioCss = [
-  await read('scripts/ui/tokens.css'),
-  await read('scripts/ui/shell.css'),
-  await read('scripts/ui/controls.css'),
-  await read('scripts/ui/components.css'),
-  await read('scripts/studio/studio.css'),
-].join('\n')
+const studioCss = [await readSharedUiCss('.'), await read('scripts/studio/studio.css')].join('\n')
 const themeInit = (await read('scripts/ui/theme-init.js')).trim()
 const accountClient = await read('scripts/ui/account.js')
 const portalCss = await read('scripts/studio/portal.css')
@@ -201,12 +198,7 @@ for(const [level,data] of Object.entries(courses)){
     return [slug,{task,model,prompt,answer,alternative,checkNotes,writingNotes}]
   }))
   data.course='en'
-  data.courseMeta={
-    code:'en',native:'English',it:'Inglese',en:'English',
-    introIt:'Grammatica inglese',introEn:'English grammar',
-    readyLevels:['a1','a2','b1','b2','c1','c2'],
-    downloadsHref:'../../downloads/index.html?level='+level.toLowerCase(),
-  }
+  data.courseMeta=getCourseMeta('en',level)
   data.revisions=Object.fromEntries(records.filter(r=>r.level===level).map(r=>[r.id,r.revision]))
   const html=renderStudioPage(data,level,enLevels)
   await mkdir(privateDir+'/en/'+level.toLowerCase(),{recursive:true,mode:0o700})
@@ -215,14 +207,15 @@ for(const [level,data] of Object.entries(courses)){
   await writeFile('dist/en/'+level.toLowerCase()+'/index.html',html)
 }
 function portalPage(payload,header,iconHref='favicon.svg'){
-  const githubSvg='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>'
-  const datasetSvg='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>'
-  const bookSvg='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>'
-  const footer='<footer class="site-footer portal-footer"><div class="footer-links">'
-    +'<a class="footer-link" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">'+githubSvg+'<span>Poliglotta · GitHub</span></a>'
-    +'<a class="footer-link" href="https://github.com/vesta-learning/poliglotta/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">'+bookSvg+'<span>Architettura &amp; Contratti</span></a>'
-    +'<a class="footer-link" href="https://poliglotta.org/downloads/index.html" target="_blank" rel="noopener noreferrer">'+datasetSvg+'<span>Dataset &amp; Schema</span></a>'
-    +'</div><div class="footer-actions"><span class="portal-footer-meta">Area Staff · Console editoriale</span></div></footer>'
+  const footer=renderFooterHtml({
+    extraClass:'portal-footer',
+    links:[
+      {href:'https://github.com/vesta-learning/poliglotta',icon:ICONS.github,label:'Poliglotta · GitHub',external:true},
+      {href:'https://github.com/vesta-learning/poliglotta/blob/main/docs/ARCHITECTURE.md',icon:ICONS.book,label:'Architettura & Contratti',external:true},
+      {href:'https://poliglotta.org/downloads/index.html',icon:ICONS.dataset,label:'Dataset & Schema',external:true},
+    ],
+    actionsHtml:'<div class="footer-actions"><span class="portal-footer-meta">Area Staff · Console editoriale</span></div>',
+  })
   return portalTemplate
     .replace('Poliglotta · English A1','Poliglotta · Studio e revisione')
     .replace('href="../../favicon.svg"','href="'+iconHref+'"')

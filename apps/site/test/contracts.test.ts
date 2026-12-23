@@ -28,17 +28,25 @@ describe('architectural contracts and invariants', () => {
     for (const selector of ['.pg-card', '.pg-pill', '.pg-kbd', '.pg-progress-track', '.pg-toast']) {
       expect(components).toContain(selector)
     }
+    const htmlHelper = read('scripts/ui/html.mjs')
+    for (const file of [
+      'scripts/ui/tokens.css',
+      'scripts/ui/shell.css',
+      'scripts/ui/controls.css',
+      'scripts/ui/components.css',
+    ]) {
+      expect(htmlHelper).toContain(file)
+    }
+    expect(htmlHelper).toContain('export const escapeHtml')
+    expect(htmlHelper).toContain('export const ICONS')
+    expect(htmlHelper).toContain('export function renderFooterHtml')
     for (const builder of [
       'scripts/studio/build.mjs',
       'scripts/landing/render.mjs',
+      'scripts/dev/export-datasets.mjs',
     ]) {
-      const src = read(builder)
-      expect(src, builder).toContain('scripts/ui/tokens.css')
-      expect(src, builder).toContain('scripts/ui/shell.css')
-      expect(src, builder).toContain('scripts/ui/controls.css')
-      expect(src, builder).toContain('scripts/ui/components.css')
+      expect(read(builder), builder).toContain('readSharedUiCss')
     }
-    expect(read('scripts/dev/export-datasets.mjs')).toContain("readUi('components.css')")
   })
 
   it('sorts stage chapters before numbering displayOrder and renders triple stages as 2+1 grid', () => {
@@ -169,7 +177,7 @@ describe('architectural contracts and invariants', () => {
     expect(client).not.toContain('resumeBtn')
     expect(client).not.toContain('const nextLabel=')
     expect(client).not.toContain("prefs.className='prefs'")
-    expect(render).toContain('HSK 3.0 · 1–6')
+    expect(courses).toContain('HSK 3.0 · 1–6')
   })
 
   it('includes rate limiting, health endpoint, auto cloud sync, global search, session banner, and rich content engine', () => {
@@ -203,9 +211,16 @@ describe('architectural contracts and invariants', () => {
 
     const modules = read('scripts/studio/level-modules.mjs')
     expect(modules).toContain('export function getLevelModules(')
-    expect(client).toContain('function levelHub()')
-    expect(client).toContain('function vocabularyView()')
-    expect(client).toContain('function listeningView()')
+    const hub = read('scripts/studio/level-hub.js')
+    expect(hub).toContain('export function renderLevelHub(')
+    expect(hub).toContain('export function renderVocabularyView(')
+    expect(hub).toContain('export function renderListeningView(')
+    expect(client).toContain("from './level-hub.js'")
+    expect(client).toContain("from './ui-strings.js'")
+    expect(client).toContain("from '../ui/storage.js'")
+    expect(client).toContain("from '../ui/locales-meta.js'")
+    expect(read('scripts/ui/controls.css')).not.toContain('.prefs-pill')
+    expect(read('scripts/dev/downloads.css')).toContain('.dl-card-level[data-level]')
     expect(read('scripts/studio/page.html')).toContain('id="crumb-section"')
     expect(read('scripts/landing/render.mjs')).toContain("scripts/ui/select-menu.js")
     expect(read('scripts/landing/home.css')).not.toMatch(/^select\s*\{/m)

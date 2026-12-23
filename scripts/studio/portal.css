@@ -1305,8 +1305,7 @@ details.review-card>* {margin-block:.5rem;max-width:100%}
 .editor-grid {display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.75rem}
 .editor-grid label {display:grid;gap:.3rem;font:600 .86rem var(--font-sans);color:var(--ink)}
 .editor-grid input[type='text'],
-.editor-grid textarea:not([hidden]) {width:100%;min-height:2.55rem;padding:.45rem .7rem;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:.45rem}
-.editor-grid textarea:not([hidden]) {field-sizing:content;min-height:4rem}
+.editor-grid textarea:not([hidden]) {width:100%;min-height:4rem;field-sizing:content;padding:.45rem .7rem;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:.45rem}
 .editor-answer-row {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .editor-answer-row input {flex:1 1 12rem;min-height:2.55rem;padding:.45rem .7rem;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:.45rem}
 .editor-mini-btn,.editor-add-opt-btn {min-height:2.35rem;padding:.35rem .75rem;font:600 .82rem var(--font-sans);border-radius:.45rem;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer}
@@ -1326,10 +1325,25 @@ details.review-card>* {margin-block:.5rem;max-width:100%}
 .editor-grid textarea[hidden],.editor-other-langs textarea[hidden] {display:none}
 .editor-image-hint {display:block;margin:.5rem 0;color:var(--muted)}
 .review-text-line img,.review-quote img {display:block;max-width:100%;max-height:24rem;margin:.75rem auto;object-fit:contain}
-.edit-tools {position:sticky;top:5rem;z-index:2;display:flex;gap:.4rem;flex-wrap:wrap;background:var(--card);padding:.5rem 0;border-bottom:1px solid var(--rule)}
-.edit-tools button:nth-child(1) {font-weight:900}
-.edit-tools button:nth-child(2) {font-style:italic}
+.edit-tools {position:sticky;top:5rem;z-index:2;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;background:var(--card);padding:.5rem 0;border-bottom:1px solid var(--rule)}
+.edit-tools button[aria-label^='Grassetto'] {font-weight:900}
+.edit-tools button[aria-label^='Corsivo'] {font-style:italic}
 .edit-tools button[aria-pressed=true] {outline:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent)}
+.edit-tool-history {min-width:2.2rem;font-size:1.05rem;line-height:1}
+.edit-tool-history:disabled {opacity:.4;cursor:not-allowed}
+.edit-tools-sep {width:1px;height:1.45rem;background:var(--rule);margin:0 .15rem;flex-shrink:0}
+.editor-variant-badge {display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;flex-shrink:0;border-radius:.45rem;border:1px solid var(--rule);background:var(--surface);color:var(--muted);font:700 .85rem/1 var(--font-sans)}
+.editor-variant-badge.is-primary {border-color:color-mix(in srgb,#34a866 55%,var(--rule));background:color-mix(in srgb,#34a866 14%,var(--card));color:#2f9e5e}
+.editor-conflict-hint {display:block;margin-top:.3rem;font:600 .8rem/1.35 var(--font-sans);color:var(--bad)}
+.editor-conflict-hint[hidden] {display:none}
+.editor-options-preview {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin-top:.45rem;padding:.5rem .7rem;border:1px dashed var(--rule);border-radius:.5rem;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.editor-options-preview[hidden] {display:none}
+.editor-options-preview-label {font:700 .7rem/1 var(--font-sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.editor-options-preview-chips {display:flex;flex-wrap:wrap;gap:.35rem}
+.editor-preview-chip {padding:.2rem .55rem;border-radius:.38rem;font:600 .84rem/1.25 var(--font-sans);border:1px solid var(--rule);background:var(--card);color:var(--muted)}
+.editor-preview-chip.is-correct {border-color:color-mix(in srgb,#34a866 55%,var(--rule));background:color-mix(in srgb,#34a866 16%,var(--card));color:#2f9e5e}
+.editor-preview-chip.is-conflict {border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.review-answer-highlight.is-variant {opacity:.88;border-style:dashed}
 .portal-course-picker {
   display: inline-flex;
   align-items: center;

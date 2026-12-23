@@ -6,6 +6,8 @@ import { join, resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { fileURLToPath } from 'node:url'
 import { LOGO_INNER } from '../ui/brand.mjs'
+import { escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
+import { readSharedUiCss } from '../ui/assets.mjs'
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 const A1_CHAPTER_NAMES_EN = [
@@ -18,13 +20,6 @@ const A1_CHAPTER_NAMES_EN = [
   'A day in your life',
   'Actions',
 ]
-
-const escapeHtml = (value) =>
-  String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
 
 const formatBytes = (bytes) => {
   if (bytes < 1024) return `${bytes} B`
@@ -413,6 +408,7 @@ async function fileEntry(outDir, filename, format, scope, lessonsCount, recordsC
 
 function renderDownloadsPage({
   css,
+  pageCss = '',
   themeInit,
   manifest,
   allStats,
@@ -426,12 +422,9 @@ function renderDownloadsPage({
   allJsonName = 'poliglotta-all.json',
   allSqliteName = 'poliglotta-all.sqlite',
 }) {
-  const githubSvg =
-    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>'
-  const downloadSvg =
-    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg>'
-  const datasetSvg =
-    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>'
+  const githubSvg = ICONS.github
+  const downloadSvg = ICONS.download
+  const datasetSvg = ICONS.dataset
 
   const allJson = manifest.files.find((f) => f.filename === allJsonName)
   const allSqlite = manifest.files.find((f) => f.filename === allSqliteName)
@@ -520,421 +513,6 @@ SELECT level, COUNT(*) AS lessons
 FROM lessons
 GROUP BY level
 ORDER BY level;`
-
-  const pageCss = `
-.dl-hero {
-  padding-block: 1rem 1.75rem;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 2rem;
-}
-.dl-eyebrow {
-  font-size: 0.82rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.5rem;
-}
-.dl-hero h1 {
-  font: normal clamp(2.1rem, 4.5vw, 3.25rem)/1.08 var(--font-serif);
-  letter-spacing: -0.03em;
-  margin: 0 0 0.75rem;
-}
-.dl-hero p {
-  margin: 0;
-  max-width: 64ch;
-  color: var(--muted);
-  font-size: 1.05rem;
-}
-.dl-stats-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 1.1rem;
-}
-.dl-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 550;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 0.28rem 0.75rem;
-}
-.dl-section {
-  margin-bottom: 2.5rem;
-}
-.dl-section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-}
-.dl-section h2 {
-  font: normal 1.65rem/1.2 var(--font-serif);
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-.dl-section-sub {
-  color: var(--muted);
-  font-size: 0.92rem;
-  margin: 0;
-}
-.dl-featured-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
-}
-.dl-levels-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-.dl-card-head-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-.dl-featured-grid {
-  align-items: stretch;
-}
-.dl-flip {
-  display: grid;
-  height: 100%;
-  perspective: 1400px;
-  cursor: pointer;
-}
-.dl-flip-inner {
-  display: grid;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.25, 1);
-}
-.dl-flip.is-flipped .dl-flip-inner {
-  transform: rotateY(180deg);
-}
-.dl-flip-reverse.is-flipped .dl-flip-inner {
-  transform: rotateY(-180deg);
-}
-.dl-flip-front {min-height:26rem;height:100%}
-.dl-flip:not(.is-flipped) .dl-flip-back {height:0;min-height:0;overflow:hidden;padding-block:0;border:0}
-.dl-flip.is-flipped .dl-flip-back {min-height:31rem;height:100%}
-.dl-course-select {
-  width: auto;
-  min-height: 2.2rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--rule);
-  background: var(--card);
-  color: var(--ink);
-  font: 600 0.86rem/1.2 var(--font-sans);
-}
-.dl-flip-face {
-  grid-area: 1 / 1;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.dl-flip-back {
-  transform: rotateY(180deg);
-  pointer-events: none;
-}
-.dl-flip-reverse .dl-flip-back {
-  transform: rotateY(-180deg);
-}
-.dl-flip.is-flipped .dl-flip-front {
-  pointer-events: none;
-}
-.dl-flip.is-flipped .dl-flip-back {
-  pointer-events: auto;
-}
-.dl-flip-btn {
-  appearance: none;
-  font: 600 0.78rem var(--font-sans);
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 0.24rem 0.65rem;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
-}
-.dl-flip-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--surface-hover);
-}
-.dl-schema-body {
-  display: grid;
-  gap: 0.5rem;
-  font-size: 0.84rem;
-  min-width:0;
-  grid-template-columns:minmax(0,1fr);
-  overflow-wrap:anywhere;
-}
-.dl-card-level.is-highlighted {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
-}
-.dl-level-current {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-}
-.dl-card {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 0.75rem;
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.dl-card-featured {
-  padding: 1.25rem 1.35rem;
-  gap: 1.1rem;
-  justify-content:space-between;
-}
-.dl-card-head {
-  flex-wrap:wrap;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-.dl-badge {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 0.2rem 0.65rem;
-}
-.dl-level {
-  font: italic 1.8rem/1 var(--font-serif);
-  color: var(--accent);
-}
-.dl-size {
-  font: 600 0.85rem var(--font-mono);
-  color: var(--muted);
-}
-.dl-card h3 {
-  font: 650 1.2rem/1.25 var(--font-sans);
-  margin: 0;
-}
-.dl-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.94rem;
-}
-.dl-meta {
-  margin: 0;
-  padding: 0.75rem 0;
-  border-block: 1px solid var(--rule);
-  display: grid;
-  gap: 0.4rem;
-  font-size: 0.87rem;
-}
-.dl-meta > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-.dl-meta dt {
-  color: var(--muted);
-  font-weight: 550;
-}
-.dl-meta dd {
-  margin: 0;
-  color: var(--ink);
-  text-align: end;
-}
-.dl-level-counts {
-  font-size: 0.92rem;
-  font-weight: 550;
-  color: var(--ink);
-}
-.dl-hash {
-  font-size: 0.8rem;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-.dl-btn {
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.65rem;
-  padding: 0.55rem 0.95rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--rule);
-  background: var(--surface);
-  color: var(--ink);
-  font: 600 0.9rem var(--font-sans);
-  text-decoration: none;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-.dl-btn svg {
-  width: 1.05rem;
-  height: 1.05rem;
-  flex-shrink: 0;
-}
-.dl-btn:hover {
-  background: var(--surface-hover);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.dl-btn-primary {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-.dl-btn-primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-:root[data-theme='night'] .dl-btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #141c2a;
-}
-:root[data-theme='night'] .dl-btn-primary:hover {
-  background: #ffb9a2;
-  border-color: #ffb9a2;
-  color: #141c2a;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']):not([data-theme='paper']) .dl-btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #141c2a;
-  }
-  :root:not([data-theme='light']):not([data-theme='paper']) .dl-btn-primary:hover {
-    background: #ffb9a2;
-    border-color: #ffb9a2;
-    color: #141c2a;
-  }
-}
-.dl-guide-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
-}
-.dl-guide-card {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 0.75rem;
-  padding: 1.35rem;
-}
-.dl-guide-card h3 {
-  font: normal 1.25rem/1.25 var(--font-serif);
-  margin: 0 0 0.65rem;
-}
-.dl-guide-card p {
-  margin: 0 0 0.75rem;
-  color: var(--muted);
-  font-size: 0.93rem;
-}
-.dl-guide-card ul,
-.dl-guide-card ol {
-  margin: 0;
-  padding-inline-start: 1.25rem;
-  display: grid;
-  gap: 0.45rem;
-  font-size: 0.92rem;
-}
-.dl-guide-card a {
-  color: var(--accent);
-  text-underline-offset: 0.2em;
-}
-code {
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-  background: var(--surface);
-  padding: 0.1rem 0.35rem;
-  border-radius: 0.28rem;
-}
-pre {
-  margin: 0.75rem 0 0;
-  padding: 0.9rem 1rem;
-  border-radius: 0.55rem;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  overflow-x: auto;
-  font: 0.82rem/1.5 var(--font-mono);
-  color: var(--ink);
-}
-pre code {
-  background: transparent;
-  padding: 0;
-  font-size: inherit;
-}
-.dl-table-wrap {
-  overflow-x: auto;
-  margin-top: 0.5rem;
-}
-.dl-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-.dl-table th,
-.dl-table td {
-  text-align: start;
-  padding: 0.5rem 0.65rem;
-  border-bottom: 1px solid var(--rule);
-  vertical-align: top;
-}
-.dl-table th {
-  color: var(--muted);
-  font-weight: 600;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.dl-table td:first-child code {
-  white-space: nowrap;
-}
-.dl-card-upcoming {
-  opacity: 0.62;
-}
-.dl-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.7;
-}
-.dl-btn:disabled:hover {
-  background: var(--surface);
-  border-color: var(--rule);
-  color: var(--ink);
-}
-@media (max-width: 58rem) {
-  .dl-featured-grid,
-  .dl-guide-grid {
-    grid-template-columns: 1fr;
-  }
-  .dl-levels-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 36rem) {
-  .dl-levels-grid {
-    grid-template-columns: 1fr;
-  }
-}
-`
 
   const themeScript = `(function () {
   var btn = document.getElementById('theme-toggle')
@@ -1165,12 +743,12 @@ pre code {
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-links">
-      <a class="footer-link" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">${githubSvg}<span>Poliglotta · GitHub</span></a>
-      <a class="footer-link" href="https://github.com/vesta-learning/poliglotta/tree/main/content" target="_blank" rel="noopener noreferrer">${datasetSvg}<span>Dataset &amp; source (GitHub)</span></a>
-    </div>
-  </footer>
+  ${renderFooterHtml({
+    links: [
+      { href: 'https://github.com/vesta-learning/poliglotta', icon: githubSvg, label: 'Poliglotta · GitHub', external: true },
+      { href: 'https://github.com/vesta-learning/poliglotta/tree/main/content', icon: datasetSvg, label: 'Dataset & source (GitHub)', external: true },
+    ],
+  })}
 
   <script>${themeScript}</script>
 </body>
@@ -1258,9 +836,10 @@ export async function exportDatasets(root = '.') {
   await writeFile(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8')
 
   const readUi = (file) => readFile(join(baseDir, 'scripts/ui', file), 'utf8')
-  const css = [await readUi('tokens.css'), await readUi('shell.css'), await readUi('controls.css'), await readUi('components.css'), await readUi('code-preview.css')].join('\n')
+  const css = [await readSharedUiCss(baseDir), await readUi('code-preview.css')].join('\n')
+  const pageCss = await readFile(join(baseDir, 'scripts/dev/downloads.css'), 'utf8')
   const themeInit = (await readUi('theme-init.js')).trim()
-  const html = renderDownloadsPage({ css, themeInit, manifest, allStats: allBundle.stats })
+  const html = renderDownloadsPage({ css, pageCss, themeInit, manifest, allStats: allBundle.stats })
   await writeFile(join(outDir, 'index.html'), html, 'utf8')
 
   const germanDir = join(outDir, 'de')
@@ -1355,6 +934,7 @@ export async function exportDatasets(root = '.') {
   const deManifest = { schema_version: 1, generated_at: generatedAt, files: deFiles }
   const deHtml = renderDownloadsPage({
     css,
+    pageCss,
     themeInit,
     manifest: deManifest,
     allStats: deAllBundle.stats,

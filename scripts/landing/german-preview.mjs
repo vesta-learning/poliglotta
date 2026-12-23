@@ -1,4 +1,5 @@
 // German (Deutsch) A1–C2 CEFR course data consumed by the unified studio build and open-dataset exporter.
+import { getCourseMeta } from '../ui/courses.mjs'
 
 export const LEVELS = [
   { code: 'A1', titleEn: 'Foundations · Introductions', titleIt: 'Basi · Presentarsi', prereq: [], ready: true, planned: 5 },
@@ -116,16 +117,7 @@ const CHAPTER_IT = {
 }
 
 export function buildGermanCourses(ui, allLocales, rules, germanRecords, fingerprint) {
-  const courseMeta = {
-    code: 'de',
-    native: 'Deutsch',
-    it: 'Tedesco',
-    en: 'German',
-    introIt: 'Grammatica tedesca',
-    introEn: 'German grammar',
-    readyLevels: ['a1'],
-    downloadsHref: '../../downloads/de/index.html',
-  }
+  const courseMeta = getCourseMeta('de')
   const courses = {}
   for (const { code: level } of LEVELS) {
     const isA1 = level === 'A1'

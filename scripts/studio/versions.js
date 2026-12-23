@@ -103,7 +103,7 @@ export function revise(log, record, base, patch, reason, restored = null, meta =
   const allowedKeys = fields(record, patch)
   if (Object.keys(patch).some((k) => !allowedKeys.includes(k))) throw Error()
 
-  const before = previous?.values || record
+  const before = previous?.values ? { ...record, ...previous.values } : record
   const values = {}
   for (const k of allowedKeys) {
     const raw = Object.hasOwn(patch, k) && patch[k] !== undefined ? patch[k] : normalizeRecordValue(before[k], k)
@@ -259,6 +259,9 @@ export function latestRecordView(record) {
         merged[k] = v
       }
     }
+    if (merged.type !== 'Lezione' && !String(merged.title || '').trim() && String(record.title || '').trim()) {
+      merged.title = record.title
+    }
     return { record: merged, versionCount: log.length, latestEntry: latest }
   } catch {
     return { record, versionCount: 0, latestEntry: null }
@@ -386,8 +389,14 @@ export function versionPanel({
 
     const log = store.read()
     const base = log.length
-    const current = log.at(-1)?.values || record
+    const latestValues = log.at(-1)?.values
+    const current = latestValues ? { ...record, ...latestValues } : { ...record }
+    if (!isLesson && !String(current.title || '').trim() && String(record.title || '').trim()) {
+      current.title = record.title
+    }
     const pending = draft.read()[0]
+    const pendingVal = (k, fallback) =>
+      pending?.values && Object.hasOwn(pending.values, k) ? pending.values[k] : fallback
 
     const loadedBanner = add(root, 'div', '', 'version-loaded-banner')
     loadedBanner.hidden = true
@@ -430,6 +439,156 @@ export function versionPanel({
     let blankCounterEl = null
     let tokenPickerHost = null
     let setAltItemsFn = null
+    let setAnswerItemsFn = null
+    let updateChoiceDiagnosticsFn = null
+
+    const parseVariants = (raw) =>
+      String(raw || '')
+        .split(' / ')
+        .map((s) => s.trim())
+        .filter(Boolean)
+
+    const parseOptions = (raw) =>
+      String(raw || '')
+        .split(' · ')
+        .map((s) => s.trim())
+        .filter(Boolean)
+
+    // Undo / Redo history stack for the entire editor form (fixes Ctrl+Z across WYSIWYG, toolbar, variants & options).
+    const MAX_HISTORY = 80
+    let historyStack = []
+    let historyIndex = -1
+    let historyTimer = null
+    let isRestoringHistory = false
+    let undoBtn = null
+    let redoBtn = null
+
+    const cloneBlanks = (list) =>
+      Array.isArray(list)
+        ? list.map((b) => ({
+            accept: Array.isArray(b?.accept) ? [...b.accept] : [],
+            options: Array.isArray(b?.options) ? [...b.options] : [],
+          }))
+        : []
+
+    const updateHistoryButtons = () => {
+      if (undoBtn) {
+        const steps = Math.max(0, historyIndex)
+        undoBtn.disabled = steps === 0
+        undoBtn.title = steps ? `Annulla · Ctrl+Z (${steps})` : 'Annulla · Ctrl+Z'
+      }
+      if (redoBtn) {
+        const steps = Math.max(0, historyStack.length - 1 - historyIndex)
+        redoBtn.disabled = steps === 0
+        redoBtn.title = steps ? `Ripeti · Ctrl+Shift+Z / Ctrl+Y (${steps})` : 'Ripeti · Ctrl+Shift+Z / Ctrl+Y'
+      }
+    }
+
+    const captureSnapshot = () => {
+      const values = {}
+      for (const [k, ctrl] of Object.entries(controls)) {
+        values[k] = ctrl.value
+      }
+      return {
+        values,
+        blanks: cloneBlanks(blanksState),
+        key: JSON.stringify(values),
+      }
+    }
+
+    const commitHistory = () => {
+      if (isRestoringHistory || !Object.keys(controls).length) return
+      clearTimeout(historyTimer)
+      historyTimer = null
+      const snap = captureSnapshot()
+      if (historyIndex >= 0 && historyStack[historyIndex]?.key === snap.key) return
+      if (historyIndex < historyStack.length - 1) {
+        historyStack = historyStack.slice(0, historyIndex + 1)
+      }
+      historyStack.push(snap)
+      if (historyStack.length > MAX_HISTORY) {
+        historyStack.shift()
+      }
+      historyIndex = historyStack.length - 1
+      updateHistoryButtons()
+    }
+
+    const scheduleHistory = () => {
+      if (isRestoringHistory) return
+      clearTimeout(historyTimer)
+      historyTimer = setTimeout(() => commitHistory(), 420)
+    }
+
+    const flushHistory = () => {
+      if (historyTimer) {
+        clearTimeout(historyTimer)
+        historyTimer = null
+        commitHistory()
+      }
+    }
+
+    const restoreSnapshot = (snap) => {
+      if (!snap) return
+      isRestoringHistory = true
+      try {
+        for (const [k, val] of Object.entries(snap.values)) {
+          if (k === 'blanks') continue
+          const ctrl = controls[k]
+          if (!ctrl) continue
+          ctrl.value = val
+          if (editors[k]) {
+            markdownToWysiwyg(editors[k], val, renderRichText)
+            clearInvalidState(editors[k])
+          } else {
+            clearInvalidState(ctrl)
+          }
+          if (k === 'answer' && setAnswerItemsFn) setAnswerItemsFn(val)
+          if (k === 'alternative' && setAltItemsFn) setAltItemsFn(val)
+          trackers[k]?.()
+        }
+        if (!isLesson) {
+          blanksState = cloneBlanks(snap.blanks)
+          syncBlankDerivedFields()
+        }
+        updateChoiceDiagnosticsFn?.()
+        notifyDraft()
+      } finally {
+        isRestoringHistory = false
+        updateHistoryButtons()
+      }
+    }
+
+    const performUndo = () => {
+      flushHistory()
+      if (historyIndex <= 0) return false
+      historyIndex -= 1
+      restoreSnapshot(historyStack[historyIndex])
+      if (typeof showToast === 'function') showToast('↶ Annullato', 'is-good')
+      return true
+    }
+
+    const performRedo = () => {
+      flushHistory()
+      if (historyIndex >= historyStack.length - 1) return false
+      historyIndex += 1
+      restoreSnapshot(historyStack[historyIndex])
+      if (typeof showToast === 'function') showToast('↷ Ripristinato', 'is-good')
+      return true
+    }
+
+    const handleHistoryShortcut = (e) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return
+      const key = String(e.key || '').toLowerCase()
+      if (key === 'z' && !e.shiftKey) {
+        e.preventDefault()
+        e.stopPropagation()
+        performUndo()
+      } else if ((key === 'z' && e.shiftKey) || key === 'y') {
+        e.preventDefault()
+        e.stopPropagation()
+        performRedo()
+      }
+    }
 
     const tools = add(root, 'div', '', 'actions edit-tools')
     let activeEditor = null
@@ -439,6 +598,21 @@ export function versionPanel({
       btn.onmousedown = (e) => e.preventDefault()
       return btn
     }
+
+    undoBtn = keepSelection(
+      button(tools, '↶', () => performUndo(), 'edit-tool-history'),
+    )
+    undoBtn.setAttribute('aria-label', 'Annulla modifica (Ctrl+Z)')
+    undoBtn.disabled = true
+
+    redoBtn = keepSelection(
+      button(tools, '↷', () => performRedo(), 'edit-tool-history'),
+    )
+    redoBtn.setAttribute('aria-label', 'Ripeti modifica (Ctrl+Shift+Z)')
+    redoBtn.disabled = true
+
+    const histSep = add(tools, 'span', '', 'edit-tools-sep')
+    histSep.setAttribute('aria-hidden', 'true')
 
     const syncActiveEditor = () => {
       if (!activeEditor) return
@@ -479,15 +653,18 @@ export function versionPanel({
       if (!sel || !sel.rangeCount) return
       const existing = closestInEditor(activeEditor, tagName)
       if (existing) {
+        flushHistory()
         const frag = document.createDocumentFragment()
         while (existing.firstChild) frag.append(existing.firstChild)
         existing.replaceWith(frag)
         syncActiveEditor()
+        commitHistory()
         updateToolbarState()
         return
       }
       const range = sel.getRangeAt(0)
       if (!activeEditor.contains(range.commonAncestorContainer)) return
+      flushHistory()
       const el = document.createElement(tagName)
       if (range.collapsed) {
         el.textContent = 'codice'
@@ -507,6 +684,7 @@ export function versionPanel({
         sel.addRange(nextRange)
       }
       syncActiveEditor()
+      commitHistory()
       updateToolbarState()
     }
 
@@ -536,6 +714,7 @@ export function versionPanel({
         p.append(block)
         block = p
       }
+      flushHistory()
       const isMatch = block.tagName.toUpperCase() === tagName.toUpperCase()
       const next = document.createElement(isMatch ? fallbackTag : tagName)
       const nextCls = isMatch ? fallbackClass : className
@@ -550,15 +729,18 @@ export function versionPanel({
       sel?.removeAllRanges()
       sel?.addRange(range)
       syncActiveEditor()
+      commitHistory()
       updateToolbarState()
     }
 
     const boldBtn = keepSelection(
       button(tools, 'B', () => {
         if (!activeEditor || activePlain) return
+        flushHistory()
         activeEditor.focus()
         document.execCommand('bold')
         syncActiveEditor()
+        commitHistory()
         updateToolbarState()
       }),
     )
@@ -568,9 +750,11 @@ export function versionPanel({
     const italicBtn = keepSelection(
       button(tools, 'I', () => {
         if (!activeEditor || activePlain) return
+        flushHistory()
         activeEditor.focus()
         document.execCommand('italic')
         syncActiveEditor()
+        commitHistory()
         updateToolbarState()
       }),
     )
@@ -588,9 +772,11 @@ export function versionPanel({
     const listBtn = keepSelection(
       button(tools, '•', () => {
         if (!activeEditor || activePlain) return
+        flushHistory()
         activeEditor.focus()
         document.execCommand('insertUnorderedList')
         syncActiveEditor()
+        commitHistory()
         updateToolbarState()
       }),
     )
@@ -613,6 +799,7 @@ export function versionPanel({
           notifyWarning('Verifica la descrizione e usa un indirizzo HTTPS senza spazi o parentesi.')
           return
         }
+        flushHistory()
         activeEditor.focus()
         const img = document.createElement('img')
         img.alt = alt
@@ -632,6 +819,7 @@ export function versionPanel({
           activeEditor.append(img)
         }
         syncActiveEditor()
+        commitHistory()
       }),
     )
     imageBtn.title = 'Inserisci un’immagine da un URL HTTPS'
@@ -808,6 +996,7 @@ export function versionPanel({
           const first = blanksState[0]
           if (controls.answer && first?.accept?.length) {
             controls.answer.value = first.accept.join(' / ')
+            setAnswerItemsFn?.(controls.answer.value)
             trackers.answer?.()
           }
           if (controls.alternative && first?.options?.length) {
@@ -816,6 +1005,7 @@ export function versionPanel({
             trackers.alternative?.()
           }
           blanksState = []
+          updateChoiceDiagnosticsFn?.()
         }
         multiBlankAcceptInputs = []
         if (singleAnswerWrap) singleAnswerWrap.hidden = false
@@ -863,7 +1053,11 @@ export function versionPanel({
       tInput.type = 'text'
       tInput.maxLength = 12000
       const initialTitle = normalizeRecordValue(current[inlineTitleKey], inlineTitleKey)
-      tInput.value = pending?.values?.[inlineTitleKey] ?? initialTitle
+      const rawPendingTitle = pendingVal(inlineTitleKey, initialTitle)
+      tInput.value =
+        !isLesson && !String(rawPendingTitle || '').trim() && initialTitle.trim()
+          ? initialTitle
+          : rawPendingTitle
       tInput.dataset.initial = initialTitle
       tInput.dataset.lang = inlineTitleKey
       tInput.setAttribute('aria-label', 'Titolo')
@@ -872,7 +1066,11 @@ export function versionPanel({
         activePlain = true
         updateToolbarState()
       })
-      tInput.addEventListener('input', () => clearInvalidState(tInput))
+      tInput.addEventListener('input', () => {
+        clearInvalidState(tInput)
+        scheduleHistory()
+      })
+      tInput.addEventListener('blur', () => flushHistory())
       controls[inlineTitleKey] = tInput
       trackers[inlineTitleKey] = attachFieldTracker({
         headerEl: tHead,
@@ -881,15 +1079,18 @@ export function versionPanel({
         initialValue: initialTitle,
         isRich: false,
         onRestore: (val) => {
+          flushHistory()
           tInput.value = val
           clearInvalidState(tInput)
           tInput.focus()
           tInput.dispatchEvent(new Event('input'))
+          commitHistory()
         },
       })
     }
 
     function insertBlankAtCursor(wysiwygEl, hiddenEl) {
+      flushHistory()
       wysiwygEl.focus()
       const sel = window.getSelection()
       if (sel && sel.rangeCount && wysiwygEl.contains(sel.getRangeAt(0).commonAncestorContainer)) {
@@ -910,6 +1111,136 @@ export function versionPanel({
       clearInvalidState(wysiwygEl)
       hiddenEl.dispatchEvent(new Event('input'))
       syncBlankDerivedFields()
+      commitHistory()
+    }
+
+    function buildAnswerEditor(field, initialAns) {
+      const head = field.querySelector('.editor-field-head')
+      const hidden = add(field, 'input')
+      hidden.type = 'hidden'
+      hidden.maxLength = 12000
+      hidden.value = pendingVal('answer', initialAns)
+      hidden.dataset.initial = initialAns
+      hidden.dataset.lang = 'answer'
+      controls.answer = hidden
+
+      const list = add(field, 'div', '', 'editor-options-list editor-variants-list')
+      const diag = add(field, 'small', '', 'editor-conflict-hint')
+      diag.hidden = true
+
+      let items = parseVariants(hidden.value)
+      if (!items.length) items.push('')
+
+      const sync = (immediateHistory = false) => {
+        hidden.value = items
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .join(' / ')
+        clearInvalidState(list)
+        hidden.dispatchEvent(new Event('input'))
+        updateChoiceDiagnosticsFn?.()
+        if (immediateHistory) commitHistory()
+        else scheduleHistory()
+      }
+
+      const renderVariants = () => {
+        list.replaceChildren()
+        items.forEach((val, idx) => {
+          const row = add(list, 'div', '', 'editor-option-row editor-variant-row')
+          const badge = add(
+            row,
+            'span',
+            idx === 0 ? '✓' : '=',
+            'editor-variant-badge' + (idx === 0 ? ' is-primary' : ''),
+          )
+          badge.title = idx === 0 ? 'Risposta principale' : 'Variante accettata #' + (idx + 1)
+          badge.setAttribute('aria-hidden', 'true')
+          const inp = add(row, 'input')
+          inp.type = 'text'
+          inp.maxLength = 2000
+          inp.value = val
+          inp.placeholder = idx === 0 ? 'Risposta corretta principale' : 'Variante accettata ' + (idx + 1)
+          inp.setAttribute(
+            'aria-label',
+            idx === 0 ? 'Risposta corretta principale' : 'Variante risposta ' + (idx + 1),
+          )
+          inp.addEventListener('focus', () => {
+            activePlain = true
+            updateToolbarState()
+          })
+          inp.addEventListener('blur', () => flushHistory())
+          inp.oninput = () => {
+            items[idx] = inp.value
+            sync(false)
+          }
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+              e.preventDefault()
+              if (idx === items.length - 1 && inp.value.trim()) {
+                flushHistory()
+                items.push('')
+                renderVariants()
+                const inputs = list.querySelectorAll('input')
+                inputs[inputs.length - 1]?.focus()
+              }
+            }
+          })
+          const rm = button(
+            row,
+            '✕',
+            () => {
+              flushHistory()
+              if (items.length <= 1) {
+                items[0] = ''
+                renderVariants()
+                sync(true)
+                return
+              }
+              items.splice(idx, 1)
+              renderVariants()
+              sync(true)
+            },
+            'editor-opt-btn editor-opt-remove',
+          )
+          rm.title = 'Rimuovi variante'
+          rm.setAttribute('aria-label', 'Rimuovi variante ' + (idx + 1))
+          rm.disabled = items.length <= 1
+        })
+        const addBtn = button(
+          list,
+          '+ Aggiungi variante',
+          () => {
+            flushHistory()
+            items.push('')
+            renderVariants()
+            const inputs = list.querySelectorAll('input')
+            inputs[inputs.length - 1]?.focus()
+          },
+          'editor-add-opt-btn',
+        )
+        addBtn.title = 'Aggiungi una risposta alternativa valida (salvata separata da " / ")'
+      }
+
+      setAnswerItemsFn = (val) => {
+        items = parseVariants(val)
+        if (!items.length) items.push('')
+        renderVariants()
+      }
+
+      renderVariants()
+      trackers.answer = attachFieldTracker({
+        headerEl: head,
+        container: field,
+        control: hidden,
+        initialValue: initialAns,
+        isRich: false,
+        onRestore: (val) => {
+          flushHistory()
+          setAnswerItemsFn(val)
+          sync(true)
+        },
+      })
+      return diag
     }
 
     function buildAlternativeEditor(field, initialAlt, hasExistingAlt) {
@@ -917,24 +1248,29 @@ export function versionPanel({
       const hidden = add(field, 'textarea')
       hidden.hidden = true
       hidden.maxLength = 12000
-      hidden.value = pending?.values?.alternative ?? initialAlt
+      hidden.value = pendingVal('alternative', initialAlt)
       hidden.dataset.initial = initialAlt
       hidden.dataset.lang = 'alternative'
       controls.alternative = hidden
 
       const list = add(field, 'div', '', 'editor-options-list')
-      let items = (hidden.value || '')
-        .split(' · ')
-        .map((s) => s.trim())
-        .filter(Boolean)
+      const diag = add(field, 'small', '', 'editor-conflict-hint')
+      diag.hidden = true
+      const preview = add(field, 'div', '', 'editor-options-preview')
+      preview.hidden = true
+
+      let items = parseOptions(hidden.value)
       if (!items.length && hasExistingAlt) items.push('')
 
-      const sync = () => {
+      const sync = (immediateHistory = false) => {
         hidden.value = items
           .map((s) => s.trim())
           .filter(Boolean)
           .join(' · ')
         hidden.dispatchEvent(new Event('input'))
+        updateChoiceDiagnosticsFn?.()
+        if (immediateHistory) commitHistory()
+        else scheduleHistory()
       }
 
       const renderOptions = () => {
@@ -950,42 +1286,63 @@ export function versionPanel({
             activePlain = true
             updateToolbarState()
           })
+          inp.addEventListener('blur', () => flushHistory())
           inp.oninput = () => {
             items[idx] = inp.value
-            sync()
+            sync(false)
           }
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+              e.preventDefault()
+              if (idx === items.length - 1 && inp.value.trim()) {
+                flushHistory()
+                items.push('')
+                renderOptions()
+                const inputs = list.querySelectorAll('input')
+                inputs[inputs.length - 1]?.focus()
+              }
+            }
+          })
           const star = button(
             row,
             '★',
             () => {
               const ansInput = controls.answer
               if (!ansInput) return
-              const prevAns = ansInput.value.trim()
-              const nextAns = items[idx].trim()
-              if (!nextAns) return
-              ansInput.value = nextAns
-              items[idx] = prevAns
+              const nextPrimary = items[idx].trim()
+              if (!nextPrimary) return
+              flushHistory()
+              const currentVariants = parseVariants(ansInput.value)
+              const prevPrimary = currentVariants[0] || ''
+              const nextVariants = [nextPrimary, ...currentVariants.slice(1)]
+              ansInput.value = nextVariants.filter(Boolean).join(' / ')
+              setAnswerItemsFn?.(ansInput.value)
+              items[idx] = prevPrimary
               ansInput.dispatchEvent(new Event('input'))
-              sync()
+              sync(true)
               renderOptions()
+              if (typeof showToast === 'function') {
+                showToast(`★ "${nextPrimary}" impostata come risposta corretta`, 'is-good')
+              }
             },
             'editor-opt-btn editor-opt-star',
           )
-          star.title = 'Imposta come risposta corretta'
+          star.title = 'Scambia con la risposta corretta principale'
           star.setAttribute('aria-label', 'Imposta opzione ' + (idx + 1) + ' come risposta corretta')
           const rm = button(
             row,
             '✕',
             () => {
+              flushHistory()
               if (items.length <= 1) {
                 items[0] = ''
                 renderOptions()
-                sync()
+                sync(true)
                 return
               }
               items.splice(idx, 1)
               renderOptions()
-              sync()
+              sync(true)
             },
             'editor-opt-btn editor-opt-remove',
           )
@@ -997,6 +1354,7 @@ export function versionPanel({
           list,
           '+ Aggiungi opzione',
           () => {
+            flushHistory()
             items.push('')
             renderOptions()
             const inputs = list.querySelectorAll('input')
@@ -1007,10 +1365,7 @@ export function versionPanel({
       }
 
       setAltItemsFn = (val) => {
-        items = (val || '')
-          .split(' · ')
-          .map((s) => s.trim())
-          .filter(Boolean)
+        items = parseOptions(val)
         if (!items.length) items.push('')
         renderOptions()
       }
@@ -1023,10 +1378,93 @@ export function versionPanel({
         initialValue: initialAlt,
         isRich: false,
         onRestore: (val) => {
+          flushHistory()
           setAltItemsFn(val)
-          sync()
+          sync(true)
         },
       })
+      return { diag, preview }
+    }
+
+    let ansDiagEl = null
+    let altDiagEl = null
+    let altPreviewEl = null
+
+    updateChoiceDiagnosticsFn = () => {
+      const variants = parseVariants(controls.answer?.value || '')
+      const options = parseOptions(controls.alternative?.value || '')
+      const lowerVars = variants.map((v) => v.toLowerCase())
+      const lowerOpts = options.map((o) => o.toLowerCase())
+
+      // Check duplicate variants
+      if (ansDiagEl) {
+        const dupVars = new Set()
+        const seen = new Set()
+        for (const v of lowerVars) {
+          if (seen.has(v)) dupVars.add(v)
+          seen.add(v)
+        }
+        if (dupVars.size) {
+          ansDiagEl.textContent = '⚠ Variante duplicata: ' + [...dupVars].join(', ')
+          ansDiagEl.hidden = false
+        } else {
+          ansDiagEl.hidden = true
+          ansDiagEl.textContent = ''
+        }
+      }
+
+      // Check distractor conflicts with answer variants and duplicate distractors
+      if (altDiagEl) {
+        const warnings = []
+        const conflicts = options.filter((o) => lowerVars.includes(o.toLowerCase()))
+        if (conflicts.length) {
+          warnings.push('Uguale alla risposta corretta: ' + [...new Set(conflicts)].join(', '))
+        }
+        const dupOpts = new Set()
+        const seenOpt = new Set()
+        for (const o of lowerOpts) {
+          if (seenOpt.has(o)) dupOpts.add(o)
+          seenOpt.add(o)
+        }
+        if (dupOpts.size) {
+          warnings.push('Distrattore duplicato: ' + [...dupOpts].join(', '))
+        }
+        if (warnings.length) {
+          altDiagEl.textContent = '⚠ ' + warnings.join(' · ')
+          altDiagEl.hidden = false
+        } else {
+          altDiagEl.hidden = true
+          altDiagEl.textContent = ''
+        }
+      }
+
+      // Live student options preview
+      if (altPreviewEl) {
+        altPreviewEl.replaceChildren()
+        if (!variants.length && !options.length) {
+          altPreviewEl.hidden = true
+        } else {
+          altPreviewEl.hidden = false
+          add(altPreviewEl, 'span', 'Anteprima opzioni:', 'editor-options-preview-label')
+          const chips = add(altPreviewEl, 'div', '', 'editor-options-preview-chips')
+          const combined = [
+            ...variants.map((text, idx) => ({ text, correct: true, isPrimary: idx === 0 })),
+            ...options.map((text) => ({
+              text,
+              correct: false,
+              conflict: lowerVars.includes(text.toLowerCase()),
+            })),
+          ].sort((a, b) => a.text.localeCompare(b.text))
+          for (const item of combined) {
+            const cls =
+              'editor-preview-chip' +
+              (item.correct ? ' is-correct' : item.conflict ? ' is-conflict' : ' is-distractor')
+            const chip = add(chips, 'span', (item.correct ? '✓ ' : '') + item.text, cls)
+            if (item.correct && !item.isPrimary) chip.title = 'Variante accettata'
+            else if (item.conflict) chip.title = 'Conflitto: uguale alla risposta corretta'
+          }
+        }
+      }
     }
 
     function makeTextField(container, k) {
@@ -1037,46 +1475,7 @@ export function versionPanel({
 
       if (k === 'answer') {
         singleAnswerWrap = field
-        const row = add(field, 'div', '', 'editor-answer-row')
-        const input = add(row, 'input')
-        input.type = 'text'
-        input.maxLength = 12000
-        input.value = pending?.values?.[k] ?? initialVal
-        input.dataset.initial = initialVal
-        input.dataset.lang = k
-        input.setAttribute('aria-label', fieldLabel(record, k))
-        lbl.htmlFor = input.id = 'editor-field-' + k + '-' + record.id
-        input.addEventListener('focus', () => {
-          activePlain = true
-          updateToolbarState()
-        })
-        input.addEventListener('input', () => clearInvalidState(input))
-        const addVar = button(
-          row,
-          '+ Aggiungi variante',
-          () => {
-            const val = input.value.trimEnd()
-            input.value = val ? (val.endsWith('/') ? val + ' ' : val + ' / ') : ''
-            input.focus()
-            input.dispatchEvent(new Event('input'))
-          },
-          'editor-mini-btn',
-        )
-        addVar.title = 'Aggiungi una risposta alternativa valida separata da " / "'
-        controls[k] = input
-        trackers[k] = attachFieldTracker({
-          headerEl: head,
-          container: field,
-          control: input,
-          initialValue: initialVal,
-          isRich: false,
-          onRestore: (val) => {
-            input.value = val
-            clearInvalidState(input)
-            input.focus()
-            input.dispatchEvent(new Event('input'))
-          },
-        })
+        ansDiagEl = buildAnswerEditor(field, initialVal)
         return field
       }
 
@@ -1084,7 +1483,7 @@ export function versionPanel({
         const input = add(field, 'input')
         input.type = 'text'
         input.maxLength = 200
-        input.value = pending?.values?.[k] ?? initialVal
+        input.value = pendingVal(k, initialVal)
         input.dataset.initial = initialVal
         input.dataset.lang = k
         input.setAttribute('aria-label', fieldLabel(record, k))
@@ -1093,7 +1492,11 @@ export function versionPanel({
           activePlain = true
           updateToolbarState()
         })
-        input.addEventListener('input', () => clearInvalidState(input))
+        input.addEventListener('blur', () => flushHistory())
+        input.addEventListener('input', () => {
+          clearInvalidState(input)
+          scheduleHistory()
+        })
         controls[k] = input
         tokenPickerHost = add(field, 'div', '', 'editor-token-picker')
         trackers[k] = attachFieldTracker({
@@ -1103,10 +1506,12 @@ export function versionPanel({
           initialValue: initialVal,
           isRich: false,
           onRestore: (val) => {
+            flushHistory()
             input.value = val
             clearInvalidState(input)
             input.focus()
             input.dispatchEvent(new Event('input'))
+            commitHistory()
           },
         })
         return field
@@ -1114,7 +1519,9 @@ export function versionPanel({
 
       if (k === 'alternative') {
         singleAltWrap = field
-        buildAlternativeEditor(field, initialVal, true)
+        const built = buildAlternativeEditor(field, initialVal, true)
+        altDiagEl = built.diag
+        altPreviewEl = built.preview
         return field
       }
 
@@ -1122,7 +1529,7 @@ export function versionPanel({
       const hidden = add(field, 'textarea')
       hidden.hidden = true
       hidden.maxLength = 12000
-      hidden.value = pending?.values?.[k] ?? initialVal
+      hidden.value = pendingVal(k, initialVal)
       hidden.dataset.initial = initialVal
       hidden.dataset.lang = k
       controls[k] = hidden
@@ -1165,6 +1572,7 @@ export function versionPanel({
       })
       wysiwyg.addEventListener('keyup', updateToolbarState)
       wysiwyg.addEventListener('mouseup', updateToolbarState)
+      wysiwyg.addEventListener('blur', () => flushHistory())
       wysiwyg.addEventListener('input', () => {
         clearInvalidState(wysiwyg)
         const nextMd = wysiwygToMarkdown(wysiwyg)
@@ -1175,6 +1583,7 @@ export function versionPanel({
         hidden.value = nextMd
         hidden.dispatchEvent(new Event('input'))
         if (k === 'prompt' && !isLesson) syncBlankDerivedFields()
+        scheduleHistory()
       })
       wysiwyg.addEventListener('paste', (e) => {
         e.preventDefault()
@@ -1238,14 +1647,22 @@ export function versionPanel({
           singleAltWrap = altField
           singleAltAddTrigger.replaceWith(altField)
           singleAltAddTrigger = null
-          buildAlternativeEditor(altField, '', false)
+          const built = buildAlternativeEditor(altField, '', false)
+          altDiagEl = built.diag
+          altPreviewEl = built.preview
           controls.alternative.addEventListener('input', notifyDraft)
+          updateChoiceDiagnosticsFn?.()
+          commitHistory()
         },
         'editor-add-opt-btn',
       )
     }
 
     syncBlankDerivedFields()
+    updateChoiceDiagnosticsFn?.()
+    root.addEventListener('keydown', handleHistoryShortcut)
+    if (titleSlot) titleSlot.addEventListener('keydown', handleHistoryShortcut)
+    commitHistory()
 
     let otherDetails = null
     if (otherKeys.length) {
@@ -1325,6 +1742,7 @@ export function versionPanel({
     const submitActions = add(submitPanel, 'div', '', 'editor-submit-actions')
 
     function applyVersionValuesToForm(targetValues, sourceLabel, versionIndex) {
+      flushHistory()
       loadedFromVersion = versionIndex
       const allTargetKeys = [...new Set([...Object.keys(controls), ...Object.keys(targetValues || {})])]
       for (const k of allTargetKeys) {
@@ -1338,6 +1756,7 @@ export function versionPanel({
           } else {
             clearInvalidState(controls[k])
           }
+          if (k === 'answer' && setAnswerItemsFn) setAnswerItemsFn(nextVal)
           if (k === 'alternative' && setAltItemsFn) setAltItemsFn(nextVal)
           trackers[k]?.()
         }
@@ -1357,6 +1776,8 @@ export function versionPanel({
         }
         syncBlankDerivedFields()
       }
+      updateChoiceDiagnosticsFn?.()
+      commitHistory()
       loadedBanner.replaceChildren()
       loadedBanner.hidden = false
       add(
@@ -1396,7 +1817,11 @@ export function versionPanel({
         if (k === 'alternative') continue
         const val = String(values[k] ?? '')
         if (!val.trim()) {
-          invalidEls.push(editors[k] || ctrl)
+          const targetEl =
+            k === 'answer' && singleAnswerWrap
+              ? singleAnswerWrap.querySelector('.editor-variants-list') || ctrl
+              : editors[k] || ctrl
+          invalidEls.push(targetEl)
           msgs.push(`Compila il campo "${fieldLabel(record, k)}".`)
         } else if (!validateImages(val)) {
           invalidEls.push(editors[k] || ctrl)
@@ -1554,7 +1979,7 @@ export function versionPanel({
           '↺ Riparti da questa versione',
           () =>
             applyVersionValuesToForm(
-              row ? row.values : record,
+              row ? { ...record, ...row.values } : record,
               row ? row.reason : 'Originale',
               i,
             ),

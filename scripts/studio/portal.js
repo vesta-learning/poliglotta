@@ -1,5 +1,6 @@
 import {finalSize} from './assessment.js'
 import {readingDock} from '../ui/reading-dock.js'
+import {STORAGE_KEYS, getApiOrigin as getApiBase, readCloudSession as getCloudSession, readReadingSettings, writeReadingSettings} from '../ui/storage.js'
 import {renderRichBlocks} from './rich-content.js'
 import {simulation} from './simulation.js'
 import {versionPanel,archiveView,latestRecordView} from './versions.js'
@@ -30,29 +31,9 @@ const localeMeta={
   en:{flag:'🇬🇧',label:'🇬🇧 English'},
   es:{flag:'🇪🇸',label:'🇪🇸 Español · Spanish'},
 }
-const choiceUi=localStorage.getItem('polyglotta.ui')||localStorage.getItem('polyglotta.review.ui')
+const choiceUi=localStorage.getItem(STORAGE_KEYS.ui)||localStorage.getItem(STORAGE_KEYS.reviewUi)
 const ui=Object.hasOwn(locales,choiceUi)?choiceUi:'it'
 const t=(it,en,es)=>ui==='es'?es:ui==='en'?en:it
-const DEFAULT_API_ORIGIN='https://admin.poliglotta.org'
-function getApiBase(){
-  try{
-    const custom=(localStorage.getItem('polyglotta.apiOrigin')||'').trim()
-    if(custom&&/^https?:\/\//i.test(custom))return custom.replace(/\/+$/,'')
-  }catch{}
-  if(typeof location!=='undefined'&&(location.hostname==='127.0.0.1'||location.hostname==='localhost'))return 'http://127.0.0.1:8791'
-  return DEFAULT_API_ORIGIN
-}
-function getCloudSession(){
-  try{
-    const raw=localStorage.getItem('polyglotta.session.v1')
-    if(!raw)return null
-    const parsed=JSON.parse(raw)
-    if(!parsed||typeof parsed.token!=='string'||!parsed.token)return null
-    const exp=parsed.expiresAt||parsed.expires_at
-    if(exp&&Number.isFinite(Date.parse(exp))&&Date.parse(exp)<=Date.now())return null
-    return parsed
-  }catch{return null}
-}
 const ROLE_SECTIONS={
   admin:['review','courses','users','queue','tools'],
   moderator:['review','queue','courses','tools'],
@@ -1515,7 +1496,8 @@ function review(initial,scope={}) {
       if(!isMultiBlank&&viewRec.alternative){
         const opts=add(readBody,'div','','review-options')
         add(opts,'span','Opzioni','review-options-label')
-        const items=[viewRec.answer,...String(viewRec.alternative).split(' · ')].filter(Boolean).sort()
+        const primaryAnswer=String(viewRec.answer||'').split(' / ').map(s=>s.trim()).filter(Boolean)[0]||''
+        const items=[primaryAnswer,...String(viewRec.alternative).split(' · ').map(s=>s.trim())].filter(Boolean).sort()
         for(const item of items)add(opts,'span',item,'review-option-chip')
       }
 
@@ -1541,7 +1523,16 @@ function review(initial,scope={}) {
       }else if(viewRec.answer){
         const ansRow=add(solBody,'div','','review-solution-row')
         add(ansRow,'span',viewRec.type==='Produzione'?'Una risposta possibile':'Chiave','review-field-label')
-        add(ansRow,'span',viewRec.answer,'review-answer-highlight')
+        const ansVariants=String(viewRec.answer).split(' / ').map(s=>s.trim()).filter(Boolean)
+        if(ansVariants.length>1){
+          const ansList=add(ansRow,'div','','review-distractors')
+          ansVariants.forEach((v,vi)=>{
+            const badge=add(ansList,'span',(vi===0?'✓ ':'= ')+v,'review-answer-highlight'+(vi>0?' is-variant':''))
+            if(vi>0)badge.title=t('Variante accettata','Accepted variant','Variante aceptada')
+          })
+        }else{
+          add(ansRow,'span',viewRec.answer,'review-answer-highlight')
+        }
       }
       if(viewRec.target){
         const tRow=add(solBody,'div','','review-solution-row')
@@ -2025,17 +2016,15 @@ function picker(parent,label,options,value,key){
   }
   return field
 }
-const settingsKey='polyglotta.reading.v1'
-let settings={}
-try{settings=JSON.parse(localStorage.getItem(settingsKey))||{}}catch{}
+const settings=readReadingSettings()
 const dock=readingDock({
   allLocales:locales,selected:()=>ui,language:()=>ui,explainReady:new Set(Object.keys(locales)),add,settings,
   onOpen(){},appearance(){},
-  persistSettings(){localStorage.setItem(settingsKey,JSON.stringify(settings))},
+  persistSettings(){writeReadingSettings(settings)},
   choose(code){
     if(document.querySelector('.review-card-title'))
       sessionStorage.setItem('review-return',localStorage.getItem(storage+'.last')||'')
-    localStorage.setItem('polyglotta.ui',code)
+    localStorage.setItem(STORAGE_KEYS.ui,code)
     location.hash=currentTabHash()
     location.reload()
   }

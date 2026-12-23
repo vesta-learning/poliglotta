@@ -3,6 +3,10 @@ import {finalQueue,finalSize} from './assessment.js'
 import {readingDock} from '../ui/reading-dock.js'
 import {renderRichBlocks, createAudioButton} from './rich-content.js'
 import {COURSE_CATALOG, COURSE_LABEL_I18N, COURSE_SOON_I18N, courseBaseLabel} from '../ui/courses.mjs'
+import {STORAGE_KEYS, getApiOrigin, readSessionToken, readWindowFallback, writeWindowFallback, readReadingSettings, readUiLang, writeUiLang} from '../ui/storage.js'
+import {MISSING_LABEL_I18N} from '../ui/locales-meta.js'
+import {UI_STRINGS, CONTRIBUTE_CTA, SNACKBAR_MESSAGES} from './ui-strings.js'
+import {renderLevelHub, renderVocabularyView, renderListeningView} from './level-hub.js'
 import {journal, downloadJSON} from './contributions.js'
 import {calendar,completeSession} from './rotation.js'
 import {studyReport,observe,evidence} from './scorecard.js'
@@ -29,23 +33,8 @@ const stages=chapterStages(chapters,data.en,data.chapterMeta)
 const displayOrder=stages.flatMap(([,entries])=>entries.map(e=>e.chapter))
 const studyPath=displayOrder.flatMap(chapter=>chapters.get(chapter))
 const key = courseCode==='en' ? ('polyglotta.studio.'+code+'.v1') : ('polyglotta.studio.'+courseCode+'.'+code+'.v1')
-function readWindowFallback(){
-  if(location.protocol!=='file:'||!window.name.startsWith('poliglotta:'))return {}
-  try{return JSON.parse(window.name.slice(11))||{}}catch{return {}}
-}
-function writeWindowFallback(patch){
-  if(location.protocol!=='file:')return
-  try{
-    window.name='poliglotta:'+JSON.stringify({...readWindowFallback(),...patch})
-  }catch{}
-}
-const explainKey='polyglotta.explain.en.v1'
-function readRawUi(){
-  let u=''
-  try{u=localStorage.getItem('polyglotta.ui')||''}catch{}
-  if(!u)u=readWindowFallback().ui||''
-  return u
-}
+const explainKey=STORAGE_KEYS.explainEn
+const readRawUi=readUiLang
 function readUiPref(){
   const u=readRawUi()
   return u==='it'?'it':'en'
@@ -138,8 +127,7 @@ const ideas=journal(key+'.ideas',()=>$('#warning').textContent=t('collision'))
 function exportIdeas(){
   downloadJSON('ideas-'+code,{format:'polyglotta-ideas-1',items:ideas.read()})
 }
-const votesKey='polyglotta.votes.v1'
-const defaultApiOrigin='https://admin.poliglotta.org'
+const votesKey=STORAGE_KEYS.votes
 function readVotes(){
   try{
     const parsed=JSON.parse(localStorage.getItem(votesKey)||'{}')
@@ -148,23 +136,6 @@ function readVotes(){
 }
 function saveVotes(votes){
   try{localStorage.setItem(votesKey,JSON.stringify(votes))}catch{}
-}
-function readSessionToken(){
-  try{
-    const parsed=JSON.parse(localStorage.getItem('polyglotta.session.v1')||'null')
-    if(!parsed||typeof parsed.token!=='string'||!parsed.token)return ''
-    const exp=parsed.expiresAt||parsed.expires_at
-    if(exp&&Number.isFinite(Date.parse(exp))&&Date.parse(exp)<=Date.now())return ''
-    return parsed.token
-  }catch{return ''}
-}
-function getApiOrigin(){
-  try{
-    const custom=(localStorage.getItem('polyglotta.apiOrigin')||'').trim()
-    if(custom&&/^https?:\/\//i.test(custom))return custom.replace(/\/+$/,'')
-  }catch{}
-  if(typeof location!=='undefined'&&(location.hostname==='127.0.0.1'||location.hostname==='localhost'))return 'http://127.0.0.1:8791'
-  return defaultApiOrigin
 }
 function sendVote(recordId,vote,rating){
   const token=readSessionToken()
@@ -845,291 +816,14 @@ function cloneRailBtn(link,slot,preserveView=true){
 }
 const vocabKey='polyglotta.vocab.'+courseCode+'.'+code+'.v1'
 const listeningKey='polyglotta.listening.'+courseCode+'.'+code+'.v1'
-function readFlagMap(k){
-  try{
-    const parsed=JSON.parse(localStorage.getItem(k)||'{}')
-    return parsed&&typeof parsed==='object'&&!Array.isArray(parsed)?parsed:{}
-  }catch{return {}}
-}
-function saveFlagMap(k,map){
-  try{
-    localStorage.setItem(k,JSON.stringify(map))
-    window.dispatchEvent(new Event('poliglotta:progress'))
-  }catch{}
-}
-function levelHub(){
-  const it=state.lang==='it'
-  const modules=data.levelModules||{vocabulary:[],listening:[]}
-  const vocabItems=Array.isArray(modules.vocabulary)?modules.vocabulary:[]
-  const listenItems=Array.isArray(modules.listening)?modules.listening:[]
-  const vocabMap=readFlagMap(vocabKey)
-  const listenMap=readFlagMap(listeningKey)
-  const vocabDone=vocabItems.filter(v=>vocabMap[v.id]).length
-  const vocabPct=vocabItems.length?Math.round((vocabDone/vocabItems.length)*100):0
-  const listenDone=listenItems.filter(v=>listenMap[v.id]).length
-  const listenPct=listenItems.length?Math.round((listenDone/listenItems.length)*100):0
-
-  const placement=placementRow()
-  const credited=new Set(placement?.credited)
-  const covered=x=>state.scores[x.slug]||credited.has(x.slug)
-  const gDone=data.path.filter(covered).length
-  const gTotal=data.path.length
-  const gPct=gTotal?Math.round((gDone/gTotal)*100):0
-  const nextLesson=studyPath.find(x=>!covered(x))||studyPath[0]
-  const hasRun=Boolean(state.run&&state.run.position<state.run.queue.length)
-
-  const mast=line('div','','map-hero')
-  add(mast,'h1',(courseMeta[state.lang]||courseMeta.native)+' · '+level)
-  missingBanner(mast)
-
-  const actionBar=add(mast,'div','','map-action-bar')
-  const prevSlot=add(actionBar,'div','','map-rail-prev')
-  const rails=document.querySelector('nav.level-rails')
-  cloneRailBtn(rails?.querySelector('a[rel="prev"]'),prevSlot,false)
-
-  const buttons=add(actionBar,'div','','actions map-actions-center')
-  const studyBtn=btnIcon(
-    buttons,
-    [['polygon',{points:'6 4 20 12 6 20 6 4'}]],
-    u('study'),
-    ()=>hasRun?go('quiz'):(nextLesson?go('lesson',nextLesson.slug):go('map')),
-    'primary'
-  )
-  studyBtn.dataset.agentAction='study-next'
-  studyBtn.disabled=!hasRun&&!nextLesson
-  if(data.curriculum.length){
-    const searchBtn=btnIcon(buttons,[['circle',{cx:'11',cy:'11',r:'7'}],['line',{x1:'16.5',y1:'16.5',x2:'21',y2:'21'}]],it?'Cerca':'Search',()=>go('search'))
-    searchBtn.dataset.agentAction='open-search'
-  }
-  const progBtn=btnIcon(buttons,[['path',{d:'M18 20V10M12 20V4M6 20v-6'}]],u('myProgress'),()=>go('scorecard'))
-  progBtn.dataset.agentAction='open-progress'
-
-  const nextSlot=add(actionBar,'div','','map-rail-next')
-  cloneRailBtn(rails?.querySelector('a[rel="next"]'),nextSlot,false)
-
-  const grid=line('div','','level-hub-grid')
-
-  const makeCard=({titleText,badgeText,pct,desc,btnLabel,onOpen,iconPaths,disabled=false,extraPlay=null})=>{
-    const card=add(grid,'section','','hub-card'+(disabled?' is-disabled':''))
-    const head=add(card,'div','','hub-card-head')
-    const iconWrap=add(head,'span','','hub-card-icon')
-    iconWrap.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'},iconPaths))
-    add(head,'h2',titleText)
-    add(card,'p',desc,'hub-card-desc')
-    const meta=add(card,'div','','hub-card-meta')
-    add(meta,'span',badgeText)
-    add(meta,'strong',pct+'%')
-    const track=add(card,'div','','sc-bar-track')
-    const fill=add(track,'div','','sc-bar-fill')
-    fill.style.width=pct+'%'
-    const foot=add(card,'div','','hub-card-foot')
-    const openB=button(foot,btnLabel,onOpen,'primary')
-    openB.disabled=disabled
-    if(extraPlay)foot.append(extraPlay)
-  }
-
-  let gPlay=null
-  if(nextLesson){
-    gPlay=button(document.createElement('div'),'▶',()=>go('lesson',nextLesson.slug),'chapter-play-btn')
-    gPlay.title=u('study')+' · '+lesson(nextLesson.slug).title
-    gPlay.setAttribute('aria-label',gPlay.title)
-  }
-  makeCard({
-    titleText:it?'Grammatica':'Grammar',
-    badgeText:gDone+' / '+gTotal+(it?' lezioni':' lessons'),
-    pct:gPct,
-    desc:it?'Regole, tabelle, esempi commentati, scenari e verifiche per capitolo.':'Rules, tables, commented examples, contexts, and chapter tests.',
-    btnLabel:it?'Apri Grammatica':'Open Grammar',
-    onOpen:()=>go('map'),
-    iconPaths:[['path',{d:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15'}]],
-    extraPlay:gPlay,
-  })
-  makeCard({
-    titleText:it?'Lessico & Frequenza':'Vocabulary & Frequency',
-    badgeText:vocabDone+' / '+vocabItems.length+(it?' parole':' words'),
-    pct:vocabPct,
-    desc:it?'Parole ad alta frequenza del livello con traduzione, esempio e pronuncia.':'High-frequency words for this level with translation, examples, and audio.',
-    btnLabel:it?'Apri Lessico':'Open Vocabulary',
-    onOpen:()=>go('vocabulary'),
-    iconPaths:[['path',{d:'M4 6h16M4 12h16M4 18h10'}]],
-  })
-  makeCard({
-    titleText:it?'Ascolto immersivo':'Immersive Listening',
-    badgeText:listenDone+' / '+listenItems.length+(it?' attività':' items'),
-    pct:listenPct,
-    desc:it?'Dialoghi brevi con audio TTS, trascrizioni e risorse gratuite selezionate.':'Short TTS dialogues, transcripts, and curated free listening resources.',
-    btnLabel:it?'Apri Ascolto':'Open Listening',
-    onOpen:()=>go('listening'),
-    iconPaths:[['path',{d:'M3 18v-6a9 9 0 0 1 18 0v6'}],['path',{d:'M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z'}]],
-  })
-}
-function vocabularyView(){
-  const it=state.lang==='it'
-  const items=(data.levelModules?.vocabulary)||[]
-  const known=readFlagMap(vocabKey)
-  const done=items.filter(v=>known[v.id]).length
-  const pct=items.length?Math.round((done/items.length)*100):0
-
-  const topbar=line('div','','lesson-topbar scenario-topbar')
-  button(topbar,'← '+level,()=>go('hub'),'lesson-back')
-  add(topbar,'span',done+' / '+items.length+' · '+pct+'%','lesson-pill')
-
-  const head=line('div','','tools-head')
-  add(head,'h1',it?'Lessico & Frequenza':'Vocabulary & Frequency')
-  add(head,'p',it?'Parole chiave ad alta frequenza per il livello '+level+'.':'High-frequency core words for level '+level+'.')
-
-  if(!items.length){
-    const empty=line('section','','map-empty-card')
-    add(empty,'p',it?'La lista di frequenza per questo livello è in preparazione.':'The frequency list for this level is being prepared.')
-    button(empty,'← '+level,()=>go('hub'),'lesson-back')
-    return
-  }
-
-  const bar=line('div','','search-bar vocab-filter-bar')
-  const search=add(bar,'input')
-  search.type='search'
-  search.placeholder=it?'Filtra parole o traduzioni…':'Filter words or meanings…'
-  search.setAttribute('aria-label',search.placeholder)
-  const mode=add(bar,'select')
-  mode.setAttribute('aria-label',it?'Stato':'Status')
-  add(mode,'option',it?'Tutte':'All').value='all'
-  add(mode,'option',it?'Da imparare':'To learn').value='todo'
-  add(mode,'option',it?'Conosciute':'Known').value='done'
-
-  const grid=line('div','','vocab-grid')
-  function draw(){
-    const q=search.value.trim().toLowerCase()
-    const filter=mode.value
-    const cur=readFlagMap(vocabKey)
-    grid.replaceChildren()
-    const list=items.filter(v=>{
-      if(filter==='done'&&!cur[v.id])return false
-      if(filter==='todo'&&cur[v.id])return false
-      if(!q)return true
-      return [v.word,v.it,v.en,v.pos,v.example].join(' ').toLowerCase().includes(q)
-    })
-    if(!list.length){
-      add(grid,'p',it?'Nessuna parola trovata.':'No matching words.','search-empty')
-      return
-    }
-    for(const item of list){
-      const isKnown=!!cur[item.id]
-      const card=add(grid,'article','','vocab-card'+(isKnown?' is-known':''))
-      const top=add(card,'div','','vocab-card-head')
-      const w=add(top,'strong',item.word,'vocab-word')
-      w.lang=targetLang
-      const audio=createAudioButton(item.word,targetLang,state.lang)
-      if(audio)top.append(audio)
-      add(top,'span',item.pos,'pg-pill')
-      add(card,'div',it?item.it:item.en,'vocab-meaning')
-      if(item.example){
-        const exRow=add(card,'div','','sentence-row vocab-example-row')
-        const ex=add(exRow,'span',item.example,'vocab-example')
-        ex.lang=targetLang
-        const exAudio=createAudioButton(item.example,targetLang,state.lang)
-        if(exAudio)exRow.append(exAudio)
-      }
-      const toggle=button(card,isKnown?(it?'✓ Conosciuta':'✓ Known'):(it?'○ Segna conosciuta':'○ Mark known'),()=>{
-        const nextMap=readFlagMap(vocabKey)
-        if(nextMap[item.id])delete nextMap[item.id]
-        else nextMap[item.id]=true
-        saveFlagMap(vocabKey,nextMap)
-        render()
-      },isKnown?'vocab-toggle is-known':'vocab-toggle')
-      toggle.setAttribute('aria-pressed',String(isKnown))
-    }
-  }
-  search.oninput=mode.onchange=draw
-  draw()
-  const attr=data.levelModules?.attribution
-  if(attr?.vocabEn||attr?.vocabIt){
-    const note=line('p','','module-attribution')
-    add(note,'span',(it?attr.vocabIt:attr.vocabEn)+' ')
-    if(attr.sourcesUrl&&/^https:\/\//.test(attr.sourcesUrl)){
-      const a=add(note,'a',it?'Fonti e attribuzioni ↗':'Sources & attributions ↗')
-      a.href=attr.sourcesUrl
-      a.target='_blank'
-      a.rel='noopener noreferrer'
-    }
-  }
-}
-function listeningView(){
-  const it=state.lang==='it'
-  const items=(data.levelModules?.listening)||[]
-  const doneMap=readFlagMap(listeningKey)
-  const done=items.filter(v=>doneMap[v.id]).length
-  const pct=items.length?Math.round((done/items.length)*100):0
-
-  const topbar=line('div','','lesson-topbar scenario-topbar')
-  button(topbar,'← '+level,()=>go('hub'),'lesson-back')
-  add(topbar,'span',done+' / '+items.length+' · '+pct+'%','lesson-pill')
-
-  const head=line('div','','tools-head')
-  add(head,'h1',it?'Ascolto immersivo':'Immersive Listening')
-  add(head,'p',it?'Dialoghi brevi e risorse audio gratuite per il livello '+level+'.':'Short dialogues and curated free listening resources for level '+level+'.')
-
-  if(!items.length){
-    const empty=line('section','','map-empty-card')
-    add(empty,'p',it?'Le risorse di ascolto per questo livello sono in preparazione.':'Listening resources for this level are being prepared.')
-    button(empty,'← '+level,()=>go('hub'),'lesson-back')
-    return
-  }
-
-  const grid=line('div','','listening-grid')
-  for(const item of items){
-    const isDone=!!doneMap[item.id]
-    const card=add(grid,'article','','listening-card'+(isDone?' is-done':''))
-    const top=add(card,'div','','listening-card-head')
-    add(top,'span',item.type==='dialogue'?(it?'Dialogo TTS':'TTS Dialogue'):(item.source||(it?'Risorsa':'Resource')),'pg-pill')
-    add(card,'h2',it?item.titleIt:item.titleEn)
-    add(card,'p',it?item.descIt:item.descEn,'hub-card-desc')
-
-    if(item.type==='dialogue'&&Array.isArray(item.lines)){
-      const fullText=item.lines.join(' ')
-      const controlsRow=add(card,'div','','actions')
-      const playAudio=createAudioButton(fullText,targetLang,state.lang)
-      if(playAudio)controlsRow.append(playAudio)
-      const det=add(card,'details','','listening-transcript')
-      add(det,'summary',it?'Mostra trascrizione':'Show transcript')
-      for(const ln of item.lines){
-        const r=add(det,'div','','sentence-row listening-line')
-        const s=add(r,'span',ln)
-        s.lang=targetLang
-        const a=createAudioButton(ln,targetLang,state.lang)
-        if(a)r.append(a)
-      }
-      if(item.tipIt||item.tipEn){
-        add(card,'small',it?item.tipIt:item.tipEn,'listening-tip')
-      }
-    }else if(item.url&&/^https:\/\//.test(item.url)){
-      const link=add(card,'a',it?'Apri risorsa ↗':'Open resource ↗','lesson-back')
-      link.href=item.url
-      link.target='_blank'
-      link.rel='noopener noreferrer'
-    }
-
-    const foot=add(card,'div','','hub-card-foot')
-    const toggle=button(foot,isDone?(it?'✓ Completato':'✓ Completed'):(it?'○ Segna completato':'○ Mark completed'),()=>{
-      const nextMap=readFlagMap(listeningKey)
-      if(nextMap[item.id])delete nextMap[item.id]
-      else nextMap[item.id]=true
-      saveFlagMap(listeningKey,nextMap)
-      render()
-    },isDone?'vocab-toggle is-known':'vocab-toggle')
-    toggle.setAttribute('aria-pressed',String(isDone))
-  }
-  const attr=data.levelModules?.attribution
-  if(attr?.listeningEn||attr?.listeningIt){
-    const note=line('p','','module-attribution')
-    add(note,'span',(it?attr.listeningIt:attr.listeningEn)+' ')
-    if(attr.sourcesUrl&&/^https:\/\//.test(attr.sourcesUrl)){
-      const a=add(note,'a',it?'Fonti e attribuzioni ↗':'Sources & attributions ↗')
-      a.href=attr.sourcesUrl
-      a.target='_blank'
-      a.rel='noopener noreferrer'
-    }
-  }
-}
+const hubCtx=()=>({
+  data,state,courseMeta,level,targetLang,vocabKey,listeningKey,studyPath,
+  add,line,button,go,render,missingBanner,placementRow,cloneRailBtn,
+  btnIcon,svgIcon,u,lesson,createAudioButton,
+})
+const levelHub=()=>renderLevelHub(hubCtx())
+const vocabularyView=()=>renderVocabularyView(hubCtx())
+const listeningView=()=>renderListeningView(hubCtx())
 function map() {
   const it=state.lang==='it'
   const isUntranslated=Boolean(selectedUi&&!explainReady.has(selectedUi))
@@ -1837,18 +1531,8 @@ function exportFile(name,content,type) {
   link.remove()
   setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
-const settingsKey='polyglotta.reading.v1'
-function readSettings(){
-  let s={}
-  try{s=JSON.parse(localStorage.getItem(settingsKey))||{}}catch{}
-  if(location.protocol==='file:'){
-    const w=readWindowFallback()
-    if(w.theme)s.theme=w.theme
-    if(w.size)s.size=w.size
-  }
-  return s
-}
-let settings=readSettings()
+const settingsKey=STORAGE_KEYS.reading
+let settings=readReadingSettings()
 const nativeLang=$('#lang')
 if(nativeLang)nativeLang.remove()
 const {langPicker,renderLangPicker,applyThemeUI,effectiveTheme}=readingDock({
@@ -1856,8 +1540,7 @@ const {langPicker,renderLangPicker,applyThemeUI,effectiveTheme}=readingDock({
   onOpen:()=>{},
   choose(lcode){
       selectedUi=lcode
-      try{localStorage.setItem('polyglotta.ui',lcode)}catch{}
-      writeWindowFallback({ui:lcode})
+      writeUiLang(lcode)
       if(explainReady.has(lcode)){
         state.lang=lcode
         writeExplainPref(lcode)
@@ -1869,74 +1552,11 @@ const {langPicker,renderLangPicker,applyThemeUI,effectiveTheme}=readingDock({
       render()
   }
 })
-const uiStrings={
-  en:{learningPath:'Learning path',contents:'Contents',inContext:'In context',chapterTest:'Chapter test',resume:'Resume session',study:'Study',myProgress:'My progress',ankiBackup:'Anki & Backup',finalTest:'Final test',lessonsPractised:'lessons practised',lessonsCovered:'lessons covered',chapters:'chapters',stage:'Stage',parallelPaths:'parallel paths',foundations:'Foundations',after:'After',saveBackup:'↓ Save {level} backup (JSON)',cIntro:'Help bring Poliglotta to {lang} and more languages. Create an account and choose how you want to contribute: manual review or LLM-assisted translations.',cManualTag:'Manual',cManualTitle:'Official Contributor / Reviewer',cManualSteps:['Create a Poliglotta account with your username.','Request contributor or reviewer approval for your language.','Once approved by an admin, review and refine lessons and exercises in the Console.'],cManualCta:'Create account & request access',cLlmTag:'LLM Tokens',cLlmTitle:'Contribute with your LLM',cLlmSteps:['Create an account and get approved as a contributor.','Generate a personal token scoped strictly to translations:read/write from your account dialog.','Pull missing JSON blocks from admin.poliglotta.org/api/agent/translations and submit drafts for human approval (+25 XP each).'],cLlmCta:'Create account to donate LLM tokens'},
-  it:{learningPath:'Percorso di studio',contents:'Indice',inContext:'Nel contesto',chapterTest:'Verifica capitolo',resume:'Riprendi sessione',study:'Studia',myProgress:'I miei progressi',ankiBackup:'Anki e Backup',finalTest:'Test finale',lessonsPractised:'lezioni completate',lessonsCovered:'lezioni coperte',chapters:'capitoli',stage:'Fase',parallelPaths:'percorsi in parallelo',foundations:'Basi',after:'Dopo',saveBackup:'↓ Salva backup {level} (JSON)',cIntro:'Aiutaci a portare Poliglotta in {lang} e in nuove lingue. Crea un account e scegli come vuoi contribuire: revisione manuale o traduzioni assistite dal tuo LLM.',cManualTag:'Manuale',cManualTitle:'Contributore / Revisore',cManualSteps:['Registrati su Poliglotta con il tuo username.','Richiedi l’abilitazione come contributore o revisore per la tua lingua.','Un amministratore approva l’account e puoi revisionare o migliorare lezioni ed esercizi nella Console.'],cManualCta:'Crea account e richiedi accesso',cLlmTag:'Token LLM',cLlmTitle:'Contributore con LLM',cLlmSteps:['Crea un account e ottieni l’approvazione come contributore.','Dal profilo genera il tuo token personale limitato a translations:read/write.','Scarica i blocchi JSON mancanti da admin.poliglotta.org/api/agent/translations e invia bozze in attesa di approvazione umana (+25 XP ciascuna).'],cLlmCta:'Crea account per donare token LLM'},
-  fr:{learningPath:'Parcours d’apprentissage',contents:'Sommaire',inContext:'En contexte',chapterTest:'Test du chapitre',resume:'Reprendre la session',study:'Étudier',myProgress:'Mes progrès',ankiBackup:'Anki & Sauvegarde',finalTest:'Test final',lessonsPractised:'leçons pratiquées',lessonsCovered:'leçons couvertes',chapters:'chapitres',stage:'Étape',parallelPaths:'parcours parallèles',foundations:'Bases',after:'Après',saveBackup:'↓ Sauvegarder {level} (JSON)',cIntro:'Aidez-nous à traduire Poliglotta en {lang}. Créez un compte et choisissez comment contribuer : révision manuelle ou traductions assistées par votre LLM.',cManualTag:'Manuel',cManualTitle:'Contributeur / Réviseur officiel',cManualSteps:['Créez un compte Poliglotta avec votre nom d’utilisateur.','Demandez l’accès contributeur ou réviseur pour votre langue.','Après validation par un administrateur, révisez les leçons et exercices dans la Console.'],cManualCta:'Créer un compte et demander l’accès',cLlmTag:'Tokens LLM',cLlmTitle:'Contribuer avec votre LLM',cLlmSteps:['Créez un compte et faites-le approuver comme contributeur.','Générez un jeton personnel limité à translations:read/write depuis votre profil.','Récupérez les blocs JSON manquants via admin.poliglotta.org/api/agent/translations et soumettez vos brouillons (+25 XP par validation).'],cLlmCta:'Créer un compte pour donner des tokens LLM'},
-  es:{learningPath:'Ruta de estudio',contents:'Contenido',inContext:'En contexto',chapterTest:'Prueba de capítulo',resume:'Reanudar sesión',study:'Estudiar',myProgress:'Mi progreso',ankiBackup:'Anki y Copia',finalTest:'Prueba final',lessonsPractised:'lecciones practicadas',lessonsCovered:'lecciones cubiertas',chapters:'capítulos',stage:'Etapa',parallelPaths:'rutas paralelas',foundations:'Bases',after:'Después de',saveBackup:'↓ Guardar copia {level} (JSON)',cIntro:'Ayuda a llevar Poliglotta a {lang}. Crea una cuenta y elige cómo contribuir: revisión manual o traducciones asistidas por tu LLM.',cManualTag:'Manual',cManualTitle:'Colaborador / Revisor oficial',cManualSteps:['Crea una cuenta de Poliglotta con tu usuario.','Solicita acceso de colaborador o revisor para tu idioma.','Tras la aprobación, revisa lecciones y ejercicios en la Consola.'],cManualCta:'Crear cuenta y solicitar acceso',cLlmTag:'Tokens LLM',cLlmTitle:'Contribuir con tu LLM',cLlmSteps:['Crea una cuenta y solicita el rol de colaborador.','Genera un token personal limitado a translations:read/write en tu perfil.','Descarga los bloques JSON pendientes desde admin.poliglotta.org/api/agent/translations y envía borradores (+25 XP por aprobación).'],cLlmCta:'Crear cuenta para donar tokens LLM'},
-  de:{learningPath:'Lernpfad',contents:'Inhalt',inContext:'Im Kontext',chapterTest:'Kapiteltest',resume:'Sitzung fortsetzen',study:'Lernen',myProgress:'Mein Fortschritt',ankiBackup:'Anki & Backup',finalTest:'Abschlusstest',lessonsPractised:'Lektionen geübt',lessonsCovered:'Lektionen abgedeckt',chapters:'Kapitel',stage:'Stufe',parallelPaths:'parallele Pfade',foundations:'Grundlagen',after:'Nach',saveBackup:'↓ Backup {level} speichern (JSON)',cIntro:'Hilf mit, Poliglotta auf {lang} verfügbar zu machen. Erstelle ein Konto und wähle: manuelle Prüfung oder Übersetzungen mit deinem LLM.',cManualTag:'Manuell',cManualTitle:'Offizieller Mitwirkender / Prüfer',cManualSteps:['Erstelle ein Poliglotta-Konto mit deinem Benutzernamen.','Beantrage Zugriff als Mitwirkender oder Prüfer für deine Sprache.','Nach Freigabe prüfst du Lektionen und Übungen in der Konsole.'],cManualCta:'Konto erstellen & anfragen',cLlmTag:'LLM-Tokens',cLlmTitle:'Mit deinem LLM beitragen',cLlmSteps:['Erstelle ein Konto und lasse dich als Mitwirkender freischalten.','Erzeuge im Profil ein Token mit translations:read/write.','Lade fehlende JSON-Blöcke von admin.poliglotta.org/api/agent/translations und sende Entwürfe (+25 XP pro Freigabe).'],cLlmCta:'Konto für LLM-Tokens erstellen'},
-  pt:{learningPath:'Trilha de estudo',contents:'Conteúdo',inContext:'No contexto',chapterTest:'Teste do capítulo',resume:'Retomar sessão',study:'Estudar',myProgress:'Meu progresso',ankiBackup:'Anki e Backup',finalTest:'Teste final',lessonsPractised:'lições praticadas',lessonsCovered:'lições cobertas',chapters:'capítulos',stage:'Etapa',parallelPaths:'caminhos paralelos',foundations:'Bases',after:'Após',saveBackup:'↓ Salvar backup {level} (JSON)',cIntro:'Ajude a levar o Poliglotta para {lang}. Crie uma conta e escolha: revisão manual ou traduções com seu LLM.',cManualTag:'Manual',cManualTitle:'Contribuidor / Revisor',cManualSteps:['Crie uma conta Poliglotta.','Solicite aprovação para seu idioma.','Após aprovação, revise lições e exercícios no Console.'],cManualCta:'Criar conta e solicitar acesso',cLlmTag:'Tokens LLM',cLlmTitle:'Contribuir com seu LLM',cLlmSteps:['Crie uma conta de contribuidor.','Gere um token pessoal translations:read/write no perfil.','Baixe os blocos JSON em admin.poliglotta.org/api/agent/translations e envie rascunhos (+25 XP cada).'],cLlmCta:'Criar conta para doar tokens LLM'},
-  nl:{learningPath:'Leerpad',contents:'Inhoud',inContext:'In context',chapterTest:'Hoofdstuktest',resume:'Sessie hervatten',study:'Leren',myProgress:'Mijn voortgang',ankiBackup:'Anki & Back-up',finalTest:'Eindtoets',lessonsPractised:'lessen geoefend',lessonsCovered:'lessen gedekt',chapters:'hoofdstukken',stage:'Fase',parallelPaths:'parallelle paden',foundations:'Basis',after:'Na',saveBackup:'↓ Back-up {level} opslaan (JSON)',cIntro:'Help Poliglotta naar {lang} te brengen. Maak een account aan en kies handmatige revisie of LLM-vertalingen.',cManualTag:'Handmatig',cManualTitle:'Officiële bijdrager / reviewer',cManualSteps:['Maak een account aan.','Vraag goedkeuring aan voor jouw taal.','Na goedkeuring beoordeel je lessen in de Console.'],cManualCta:'Account aanmaken',cLlmTag:'LLM-tokens',cLlmTitle:'Bijdragen met je LLM',cLlmSteps:['Word goedgekeurd als bijdrager.','Maak een token aan met translations:read/write.','Stuur ontbrekende JSON-vertalingen in (+25 XP per goedkeuring).'],cLlmCta:'Account voor LLM-tokens'},
-  pl:{learningPath:'Ścieżka nauki',contents:'Spis treści',inContext:'W kontekście',chapterTest:'Test rozdziału',resume:'Wznów sesję',study:'Ucz się',myProgress:'Moje postępy',ankiBackup:'Anki i Kopia',finalTest:'Test końcowy',lessonsPractised:'przećwiczonych lekcji',lessonsCovered:'zaliczonych lekcji',chapters:'rozdziały',stage:'Etap',parallelPaths:'równoległe ścieżki',foundations:'Podstawy',after:'Po',saveBackup:'↓ Zapisz kopię {level} (JSON)',cIntro:'Pomóż przetłumaczyć Poliglotta na {lang}. Załóż konto i wybierz pomoc ręczną lub tłumaczenia z własnym LLM.',cManualTag:'Ręcznie',cManualTitle:'Oficjalny współtwórca / recenzent',cManualSteps:['Załóż konto Poliglotta.','Poproś o dostęp dla swojego języka.','Po zatwierdzeniu sprawdzaj lekcje w Konsoli.'],cManualCta:'Załóż konto i poproś o dostęp',cLlmTag:'Tokeny LLM',cLlmTitle:'Wspieraj własnym LLM',cLlmSteps:['Uzyskaj status współtwórcy.','Wygeneruj token translations:read/write w profilu.','Wysyłaj brakujące tłumaczenia JSON (+25 XP za akceptację).'],cLlmCta:'Załóż konto dla tokenów LLM'},
-  ru:{learningPath:'Учебный путь',contents:'Содержание',inContext:'В контексте',chapterTest:'Тест главы',resume:'Продолжить сессию',study:'Учить',myProgress:'Мой прогресс',ankiBackup:'Anki и Копия',finalTest:'Итоговый тест',lessonsPractised:'уроков пройдено',lessonsCovered:'уроков зачтено',chapters:'глав',stage:'Этап',parallelPaths:'параллельных путей',foundations:'Основы',after:'После',saveBackup:'↓ Сохранить копию {level} (JSON)',cIntro:'Помогите перевести Poliglotta на {lang}. Создайте аккаунт и выберите ручную проверку или переводы с вашим LLM.',cManualTag:'Вручную',cManualTitle:'Официальный автор / рецензент',cManualSteps:['Создайте аккаунт Poliglotta.','Запросите права для вашего языка.','После одобрения проверяйте уроки в Консоли.'],cManualCta:'Создать аккаунт',cLlmTag:'Токены LLM',cLlmTitle:'Помочь с вашим LLM',cLlmSteps:['Станьте одобренным автором.','Создайте токен translations:read/write в профиле.','Отправляйте переводы JSON (+25 XP за одобрение).'],cLlmCta:'Создать аккаунт для LLM'},
-  tr:{learningPath:'Öğrenme yolu',contents:'İçindekiler',inContext:'Bağlamda',chapterTest:'Bölüm testi',resume:'Oturuma devam et',study:'Çalış',myProgress:'İlerlemem',ankiBackup:'Anki ve Yedek',finalTest:'Final testi',lessonsPractised:'ders çalışıldı',lessonsCovered:'ders kapsandı',chapters:'bölüm',stage:'Aşama',parallelPaths:'paralel yol',foundations:'Temeller',after:'Sonrası',saveBackup:'↓ {level} yedeğini kaydet (JSON)',cIntro:'Poliglotta’yı {lang} diline taşımaya yardım et. Hesap oluştur ve manuel inceleme veya LLM çevirisi seç.',cManualTag:'Manuel',cManualTitle:'Resmi katkıda bulunan / inceleyici',cManualSteps:['Poliglotta hesabı oluştur.','Dilin için onay iste.','Onaylandıktan sonra Konsolda içerik incele.'],cManualCta:'Hesap oluştur',cLlmTag:'LLM Token',cLlmTitle:'LLM ile katkıda bulun',cLlmSteps:['Katkıda bulunan olarak onaylan.','Profilden translations:read/write tokeni oluştur.','Eksik JSON çevirilerini gönder (+25 XP).'],cLlmCta:'LLM token için hesap aç'},
-  ar:{learningPath:'مسار التعلم',contents:'المحتويات',inContext:'في السياق',chapterTest:'اختبار الفصل',resume:'استئناف الجلسة',study:'ابدأ الدراسة',myProgress:'تقدمي',ankiBackup:'Anki والنسخ الاحتياطي',finalTest:'الاختبار النهائي',lessonsPractised:'دروس تمت ممارستها',lessonsCovered:'دروس مغطاة',chapters:'فصول',stage:'المرحلة',parallelPaths:'مسارات متوازية',foundations:'الأساسيات',after:'بعد',saveBackup:'↓ حفظ نسخة {level} (JSON)',cIntro:'ساعدنا في جلب Poliglotta إلى {lang}. أنشئ حسابًا واختر المراجعة اليدوية أو الترجمة بمساعدة نموذج LLM الخاص بك.',cManualTag:'يدوي',cManualTitle:'مساهم / مراجع رسمي',cManualSteps:['أنشئ حسابًا على Poliglotta.','اطلب الموافقة للغتك.','بعد الموافقة راجع الدروس والتمارين في لوحة التحكم.'],cManualCta:'إنشاء حساب وطلب الوصول',cLlmTag:'رموز LLM',cLlmTitle:'المساهمة باستخدام LLM',cLlmSteps:['احصل على موافقة كمساهم.','أنشئ رمزًا شخصيًا بصلاحية translations:read/write من ملفك.','أرسل ملفات JSON المفقودة للمراجعة البشرية (+25 XP لكل موافقة).'],cLlmCta:'إنشاء حساب للتبرع برموز LLM'},
-  hi:{learningPath:'सीखने का मार्ग',contents:'विषय-सूची',inContext:'संदर्भ में',chapterTest:'अध्याय परीक्षण',resume:'सत्र जारी रखें',study:'अध्ययन करें',myProgress:'मेरी प्रगति',ankiBackup:'Anki और बैकअप',finalTest:'अंतिम परीक्षा',lessonsPractised:'पाठ अभ्यास किए गए',lessonsCovered:'पाठ पूरे किए गए',chapters:'अध्याय',stage:'चरण',parallelPaths:'समानांतर मार्ग',foundations:'बुनियादी बातें',after:'इसके बाद',saveBackup:'↓ {level} बैकअप सहेजें (JSON)',cIntro:'Poliglotta को {lang} में लाने में मदद करें। खाता बनाएँ और चुनें: मैन्युअल समीक्षा या अपने LLM से अनुवाद।',cManualTag:'मैन्युअल',cManualTitle:'आधिकारिक योगदानकर्ता / समीक्षक',cManualSteps:['Poliglotta खाता बनाएँ।','अपनी भाषा के लिए स्वीकृति माँगें।','स्वीकृति के बाद कंसोल में पाठों की समीक्षा करें।'],cManualCta:'खाता बनाएँ और पहुँच माँगें',cLlmTag:'LLM टोकन',cLlmTitle:'अपने LLM से योगदान दें',cLlmSteps:['योगदानकर्ता के रूप में स्वीकृत हों।','प्रोफ़ाइल से translations:read/write टोकन बनाएँ।','admin.poliglotta.org/api/agent/translations से JSON ब्लॉक लेकर अनुवाद भेजें (+25 XP प्रत्येक)।'],cLlmCta:'LLM टोकन के लिए खाता बनाएँ'},
-  ja:{learningPath:'学習パス',contents:'目次',inContext:'文脈で学ぶ',chapterTest:'章テスト',resume:'セッションを再開',study:'学習する',myProgress:'進捗',ankiBackup:'Anki・バックアップ',finalTest:'最終テスト',lessonsPractised:'レッスン完了',lessonsCovered:'レッスン網羅',chapters:'章',stage:'ステージ',parallelPaths:'並列パス',foundations:'基礎',after:'前提',saveBackup:'↓ {level} バックアップ保存 (JSON)',cIntro:'Poliglotta を {lang} に対応させるお手伝いをお願いします。アカウントを作成し、手動レビューまたは LLM 翻訳を選んでください。',cManualTag:'手動',cManualTitle:'公式コントリビューター／レビュアー',cManualSteps:['ユーザー名でアカウントを作成します。','担当言語の承認をリクエストします。','承認後、コンソールでレッスンをレビューできます。'],cManualCta:'アカウントを作成して申請',cLlmTag:'LLM トークン',cLlmTitle:'LLM で貢献する',cLlmSteps:['コントリビューターとして承認されます。','プロフィールから translations:read/write トークンを発行します。','不足分の JSON を取得して下書きを送信します（承認ごとに +25 XP）。'],cLlmCta:'LLM 貢献用アカウントを作成'},
-  ko:{learningPath:'학습 경로',contents:'목차',inContext:'문맥 학습',chapterTest:'단원 테스트',resume:'세션 계속하기',study:'학습하기',myProgress:'내 진도',ankiBackup:'Anki 및 백업',finalTest:'최종 테스트',lessonsPractised:'레슨 학습 완료',lessonsCovered:'레슨 완료',chapters:'단원',stage:'단계',parallelPaths:'병렬 경로',foundations:'기초',after:'선행',saveBackup:'↓ {level} 백업 저장 (JSON)',cIntro:'Poliglotta를 {lang}로 번역하는 데 도움을 주세요. 계정을 만들고 수동 검수 또는 LLM 번역을 선택하세요.',cManualTag:'수동',cManualTitle:'공식 기여자 / 검수자',cManualSteps:['계정을 생성합니다.','해당 언어의 권한을 요청합니다.','승인 후 콘솔에서 레슨을 검수합니다.'],cManualCta:'계정 만들기 및 신청',cLlmTag:'LLM 토큰',cLlmTitle:'LLM으로 기여하기',cLlmSteps:['기여자로 승인받습니다.','프로필에서 translations:read/write 토큰을 발급받습니다.','누락된 JSON을 가져와 번역 초안을 제출합니다(승인당 +25 XP).'],cLlmCta:'LLM 기여 계정 만들기'},
-  zh:{learningPath:'学习路径',contents:'目录',inContext:'语境练习',chapterTest:'章节测验',resume:'继续学习',study:'开始学习',myProgress:'学习进度',ankiBackup:'Anki 与备份',finalTest:'最终测试',lessonsPractised:'节课程已练习',lessonsCovered:'节课程已完成',chapters:'章',stage:'阶段',parallelPaths:'并行路径',foundations:'基础',after:'前置',saveBackup:'↓ 保存 {level} 备份 (JSON)',cIntro:'帮助我们将 Poliglotta 翻译成 {lang}。创建账号后可选择人工校对，或使用您自己的 LLM 协助翻译。',cManualTag:'人工',cManualTitle:'官方贡献者 / 校对员',cManualSteps:['使用用户名注册 Poliglotta 账号。','申请您母语的贡献者或校对员权限。','管理员批准后即可在控制台校对课程和练习。'],cManualCta:'注册账号并申请权限',cLlmTag:'LLM Token',cLlmTitle:'使用您的 LLM 贡献翻译',cLlmSteps:['注册账号并获得贡献者批准。','在个人资料中生成仅限 translations:read/write 的个人令牌。','从 admin.poliglotta.org/api/agent/translations 拉取缺失的 JSON 并提交草稿（每条通过 +25 XP）。'],cLlmCta:'注册账号以贡献 LLM Token'},
-}
+const uiStrings=UI_STRINGS
 const u=(key)=>uiStrings[selectedUi]?.[key]??uiStrings[state.lang]?.[key]??uiStrings.en[key]
-const missingLabel={
-  en:'Translation missing',
-  it:'Traduzione mancante',
-  fr:'Traduction manquante',
-  es:'Traducción faltante',
-  de:'Übersetzung fehlt',
-  pt:'Tradução ausente',
-  nl:'Vertaling ontbreekt',
-  pl:'Brak tłumaczenia',
-  ru:'Перевод отсутствует',
-  tr:'Çeviri eksik',
-  ar:'الترجمة غير متوفرة',
-  hi:'अनुवाद उपलब्ध नहीं',
-  ja:'翻訳がありません',
-  ko:'번역 없음',
-  zh:'缺少翻译'
-}
-const contributeCta={
-  en:'Want to contribute?',
-  it:'Vuoi contribuire?',
-  fr:'Envie de contribuer ?',
-  es:'¿Quieres contribuir?',
-  de:'Mithelfen?',
-  pt:'Quer contribuir?',
-  nl:'Meehelpen?',
-  pl:'Chcesz pomóc?',
-  ru:'Хотите помочь?',
-  tr:'Katkıda bulun?',
-  ar:'هل تريد المساهمة؟',
-  hi:'योगदान देना चाहते हैं?',
-  ja:'貢献しませんか？',
-  ko:'기여하시겠습니까?',
-  zh:'想参与贡献吗？'
-}
-const snackbarMessages={
-  fr:'Les explications en français arrivent bientôt — affichage temporaire en anglais.',
-  es:'Las explicaciones en español llegarán pronto — se muestra temporalmente en inglés.',
-  de:'Erklärungen auf Deutsch folgen bald — vorübergehend auf Englisch angezeigt.',
-  ar:'الشروحات بالعربية ستتوفر قريبًا — يُعرض مؤقتًا بالإنجليزية.',
-  hi:'हिन्दी में व्याख्याएँ जल्द आ रही हैं — अभी अंग्रेज़ी में दिखाया जा रहा है।',
-  ja:'日本語の解説は近日公開予定です — 一時的に英語で表示しています。',
-  zh:'中文讲解即将推出 — 暂时显示英文版。',
-  pt:'As explicações em português chegam em breve — exibindo temporariamente em inglês.',
-  ru:'Пояснения на русском скоро появятся — временно показан английский.',
-  ko:'한국어 설명은 곧 제공될 예정입니다 — 임시로 영어로 표시됩니다.',
-  nl:'Uitleg in het Nederlands komt eraan — tijdelijk weergegeven in het Engels.',
-  pl:'Wyjaśnienia po polsku wkrótce — tymczasowo wyświetlane po angielsku.',
-  tr:'Türkçe açıklamalar yakında geliyor — şimdilik İngilizce gösteriliyor.',
-  it:'Le spiegazioni in italiano arriveranno presto — visualizzazione temporanea in inglese.',
-}
+const missingLabel=MISSING_LABEL_I18N
+const contributeCta=CONTRIBUTE_CTA
+const snackbarMessages=SNACKBAR_MESSAGES
 const courseSwitcher=document.createElement('label')
 courseSwitcher.className='course-switcher'
 const courseLabelEl=add(courseSwitcher,'span','','course-switcher-label')
@@ -2026,7 +1646,7 @@ function persistSettings(){
 }
 function syncThemeFromStorage(){
   for(const key of Object.keys(settings))delete settings[key]
-  Object.assign(settings,readSettings())
+  Object.assign(settings,readReadingSettings())
   applyThemeUI()
 }
 window.addEventListener('pageshow',syncThemeFromStorage)

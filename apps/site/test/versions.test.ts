@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest'
-import { revise, replay } from '../../../scripts/studio/versions.js'
+import { revise, replay, archive, latestRecordView } from '../../../scripts/studio/versions.js'
 
 const record = { id: 'a', revision: 'r', prompt: 'Text', it: 'Spiegazione' }
 const first = revise([], record, 0, { prompt: 'New' }, 'Reason')
@@ -22,7 +22,6 @@ it('refuses obsolete bases, empty fields and administrative metadata', () => {
   expect(() => revise(first, record, 0, { it: 'Updated' }, 'change')).toThrow()
   expect(() => revise(first, record, 1, { it: 'Updated' }, ' ')).toThrow()
 })
-import { archive } from '../../../scripts/studio/versions.js'
 it('finds old drafts without mixing them with the updated text or other browser data', () => {
   const keys = ['polyglotta.drafts.v1.a@r', 'polyglotta.drafts.v1.a@r.working', 'different']
   const storage = {
@@ -73,4 +72,51 @@ it('supports exercise title, multi-blank syncing/validation, and optional revisi
 
   const mgDoc = { format: 'polyglotta-versions-1', record: ex, versions: v2, working: [] }
   expect(replay(ex, mgDoc).rows).toEqual(v2)
+})
+
+it('preserves record title when an older saved version omits it', () => {
+  const ex = {
+    id: 'sp-exam-2',
+    revision: '47842e6a',
+    type: 'Finale',
+    title: 'Sostituire il soggetto con un pronome',
+    prompt: 'My coat is blue. ___ is on the bed.',
+    answer: 'It',
+    alternative: 'They',
+    it: 'Spiegazione originale',
+  }
+  const legacyLog = [
+    {
+      sequence: 1,
+      record: ex.id,
+      revision: ex.revision,
+      at: new Date().toISOString(),
+      values: {
+        prompt: ex.prompt,
+        answer: 'It',
+        alternative: 'They',
+        it: 'Spiegazione aggiornata',
+      },
+      changes: ['it'],
+      reason: 'Vecchia versione senza campo title',
+      restored: null,
+    },
+  ]
+  const v2 = revise(legacyLog, ex, 1, { answer: 'It / That' }, 'Aggiungo variante')
+  expect(v2[1].values.title).toBe('Sostituire il soggetto con un pronome')
+  expect(v2[1].values.answer).toBe('It / That')
+
+  // latestRecordView also preserves record.title when missing or blank in localStorage
+  const key = 'polyglotta.drafts.v1.' + ex.id + '@' + ex.revision
+  const prevStorage = globalThis.localStorage
+  try {
+    globalThis.localStorage = {
+      getItem: (k: string) => (k === key ? JSON.stringify([{ ...legacyLog[0], values: { ...legacyLog[0].values, title: '' } }]) : null),
+    } as Storage
+    const view = latestRecordView(ex)
+    expect(view.record.title).toBe('Sostituire il soggetto con un pronome')
+    expect(view.versionCount).toBe(1)
+  } finally {
+    globalThis.localStorage = prevStorage
+  }
 })

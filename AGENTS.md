@@ -55,16 +55,16 @@ npm run tracker:missing -- --locale de --level A1 --limit 25
 
 | Area | Path | Responsibility |
 |---|---|---|
-| Shared tokens & components | `scripts/ui/tokens.css`, `components.css`, `shell.css`, `controls.css`, `theme-init.js` | Palette + CEFR tokens, `[data-level]` mapping, sticky shell, unified `<select>` styles, floating bottom-left dock, `.account-btn` |
-| Course catalog & switcher | `scripts/ui/courses.mjs` | Canonical list of target courses, native frameworks, `readyLevels`, and header `Corso:` switcher |
+| Shared tokens & components | `scripts/ui/tokens.css`, `components.css`, `shell.css`, `controls.css`, `html.mjs`, `assets.mjs`, `storage.js`, `locales-meta.js`, `theme-init.js` | Palette + CEFR tokens, `[data-level]` mapping, sticky shell, unified `<select>` styles, shared browser-safe HTML/SVG/footer + Node CSS loader, storage/API/session primitives, locale flags & missing badges |
+| Course catalog & switcher | `scripts/ui/courses.mjs` | Canonical list of target courses, native frameworks, `readyLevels`, `getCourseMeta`, `getPlannedCourses`, and header `Corso:` switcher |
 | Account & sharing UI | `scripts/ui/account.js` | Email-free signup/login (`username` + `password` + `PG-...` recovery code), cloud auto-sync, avatar level rings |
 | Landing & course data | `scripts/landing/` | Home catalog (`render.mjs`), German course data (`german-preview.mjs`) feeding the unified Studio engine |
-| Study studio & level hub | `scripts/studio/client.js`, `rich-content.js`, `level-modules.mjs`, `studio.css`, `build.mjs` | 3-card Level Hub (Grammar, Vocabulary, Immersive Listening), rich Markdown renderer + Web Speech TTS, search, Anki TSV, backup |
+| Study studio & level hub | `scripts/studio/client.js`, `level-hub.js`, `ui-strings.js`, `rich-content.js`, `level-modules.mjs`, `studio.css`, `build.mjs` | 3-card Level Hub (Grammar, Vocabulary, Immersive Listening), localized studio copy, rich Markdown renderer + Web Speech TTS, search, Anki TSV, backup |
 | Local Admin / Teacher Console | `scripts/studio/admin-server.mjs`, `portal.js`, `portal.css`, `versions.js` | Role-gated 5-tab console (`LOCAL_AUTO_LOGIN=1` in `./0_start.sh`), WYSIWYG editor, version timeline, `303` logout |
 | Cloud Admin Worker & D1 | `apps/admin/` | Auth/recovery, rate limiting, `/api/health`, progress sync, leaderboard, weighted voting, verdicts, revisions, `/api/agent/*` |
 | Static Astro site | `apps/site/` | Zero-JS static theory pages and Vitest test suite (`apps/site/test/`) |
 | Tracker & Scorecard | `scripts/dev/tracker.mjs`, `docs/tracker.sqlite`, `docs/SCORECARD.md` | Zero-dependency `node:sqlite` tracker covering lessons, translations, `lesson_enrichment`, and `level_modules` |
-| Dataset Exporter | `scripts/dev/export-datasets.mjs` | Generates `dist/downloads/` JSON, SQLite, manifest, and flip-card schema guide |
+| Dataset Exporter | `scripts/dev/export-datasets.mjs`, `scripts/dev/downloads.css` | Generates `dist/downloads/` JSON, SQLite, manifest, and flip-card schema guide |
 | Provenance & Licenses | `LICENSE`, `docs/LICENSE.md`, `docs/LICENSE-CONTENT.md`, `sources/common/ATTRIBUTIONS.md`, `sources/<iso>/SOURCES.md` | Dual MIT + CC BY 4.0 licensing and linguistic/frequency-list attributions |
 
 ## Reusable Scripts & Verification
