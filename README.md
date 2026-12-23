@@ -1,45 +1,42 @@
 # <img src="docs/logo.svg" alt="Poliglotta" height="42" align="absmiddle"> Poliglotta
 
-[![CI](https://github.com/vesta-learning/poliglotta/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vesta-learning/poliglotta/actions/workflows/ci.yml) [![Release & Deploy](https://github.com/vesta-learning/poliglotta/actions/workflows/release.yml/badge.svg)](https://github.com/vesta-learning/poliglotta/actions/workflows/release.yml) [![Release](https://img.shields.io/github/v/release/vesta-learning/poliglotta?label=release&sort=semver&cacheSeconds=300)](https://github.com/vesta-learning/poliglotta/releases/latest) [![Site](https://img.shields.io/badge/site-poliglotta.org-152c53)](https://poliglotta.org)
+[![CI](https://github.com/vesta-learning/poliglotta/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vesta-learning/poliglotta/actions/workflows/ci.yml) [![Release & Deploy](https://github.com/vesta-learning/poliglotta/actions/workflows/release.yml/badge.svg)](https://github.com/vesta-learning/poliglotta/actions/workflows/release.yml) [![Release](https://img.shields.io/github/v/release/vesta-learning/poliglotta?label=release&sort=semver&cacheSeconds=300)](https://github.com/vesta-learning/poliglotta/releases/latest) [![Site](https://img.shields.io/badge/site-poliglotta.org-152c53)](https://poliglotta.org) [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-176b4f)](docs/LICENSE.md)
 
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=github&style=flat)](https://github.com/sponsors/pierspad) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-yellow?logo=buymeacoffee)](https://buymeacoffee.com/pierspad) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi)](https://ko-fi.com/pierspad)
 
-**Poliglotta** is a free, open platform to **learn languages** ([poliglotta.org](https://poliglotta.org)), built for calm, focused study and practice—without ads, paywalls, or mandatory accounts.
-
-English (**CEFR A1–C2**) is the first full course (180 topics). German (**A1 preview** inside a CEFR **A1–C2** structure) is live for testing, and Italian, Spanish, Japanese (**JLPT N5–N1**), Chinese (**HSK 1–6**), and more languages are planned next as the community grows.
+**Poliglotta** is a free, open-source platform to **learn languages** ([poliglotta.org](https://poliglotta.org)). Study calmly and at your own pace—with zero ads, zero paywalls, and no account required.
 
 ## What you can do
 
-- **Learn step by step by certification level:** ordered learning paths with prerequisites, clear explanations, commented examples, interactive practice, chapter checks, final tests, and large lesson navigation cards.
-- **No account required (privacy-first):** your progress, votes, and theme stay right in your browser, with one-click JSON backup and Anki TSV exports. Optional accounts use **username + password + one-time recovery code**—no email required.
-- **Comfortable reading:** switch smoothly between light, paper, and dark themes, adjust typography size, and toggle focus mode on desktop or mobile.
-- **Rate & help translate:** rate any lesson with the 5-level bar, suggest corrections directly from the study view, or click explicit missing-translation badges to propose translations for your language.
-- **Open downloads:** grab the entire corpus or individual CEFR levels as clean **JSON** or **SQLite** dumps (with interactive schema previews) from the site's **Downloads** page.
-
-Follow translation coverage and upcoming language frameworks in the [Scorecard & Roadmap](docs/SCORECARD.md).
+- **Structured courses by proficiency level:** follow ordered learning paths organized with each language's official framework (`CEFR`, `JLPT`, `HSK 3.0`, `TRKI`), with prerequisites, clear explanations, examples, and tests.
+- **Grammar, Vocabulary & Immersive Listening:** every level hub combines grammar lessons, high-frequency core word lists with pronunciation audio, and short dialogues plus curated free listening resources.
+- **Privacy-first study:** progress, ratings, and theme stay locally in your browser. Export or restore a JSON backup, generate Anki TSV decks, or create an optional **email-free** account (`username` + `password` + one-time recovery code) to sync across devices.
+- **Comfortable interface:** switch freely between light, paper, and dark themes, RTL-ready layouts, and 15 interface languages while keeping your UI language, explanation language, and studied language independent.
+- **Open datasets:** download structured **JSON** and **SQLite** dumps (with schema guides) directly from the **Downloads** page.
 
 ## Want to help?
 
-Spotted a typo, a confusing explanation, or want to translate Poliglotta into your language?
-
-- **Report an issue:** open a note on [GitHub Issues](https://github.com/vesta-learning/poliglotta/issues).
-- **Suggest edits or translations:** browse [`content/`](content) and [`locales/`](locales), then open a Pull Request.
-- **Run or develop locally:** see the [Development & Contributing Guide](docs/DEVELOPMENT.md).
+- **Report a bug or content issue:** open an issue on [GitHub Issues](https://github.com/vesta-learning/poliglotta/issues).
+- **Improve lessons or translations:** browse [`content/`](content) and [`locales/`](locales), then open a Pull Request.
+- **Add or expand a language:** follow the standardized [New Language & Sourcing Guide](docs/NEW_LANGUAGE_GUIDE.md).
+- **Run locally:** `./0_start.sh` starts both the learner site (`127.0.0.1:4173`) and local teacher console (`127.0.0.1:8791`).
 
 ## Documentation
 
-- [Development & Contributing Guide](docs/DEVELOPMENT.md) — local scripts, architecture map, dataset exports, API reference, and deployment.
-- [Agent Instructions](AGENTS.md) — invariants, verification gates, and workflow rules for automated contributors.
-- [Reputation System](docs/REPUTATION.md) — how weighted voting, teacher verdicts, credibility, XP, and level rings work.
-- [Credits](docs/CREDITS.md) — thank-you list for teachers, translators, and contributors.
-- [Scorecard & Roadmap](docs/SCORECARD.md) — live translation coverage, curriculum status, and next milestones.
-- [Project Notes](docs/PROJECT.md) — design history and architectural decisions.
-- [Handoff Notes](docs/handoff-notes.md) — earlier architecture notes and checklist.
-
-## LLM Disclosure
-
-This project was developed with the assistance of Large Language Models, used to support code writing, UI polish, testing, and documentation. Editorial content undergoes review before public release.
+| Document | Description |
+| --- | --- |
+| [Development & Contributing Guide](docs/DEVELOPMENT.md) | Local setup, scripts, repository map, API endpoints, and deployment. |
+| [Architecture](docs/ARCHITECTURE.md) | Canonical pages, decoupled layers, invariants, and API contracts. |
+| [New Language & Sourcing Guide](docs/NEW_LANGUAGE_GUIDE.md) | Step-by-step blueprint for humans and LLMs to add or expand any language. |
+| [Sources & Attributions](sources/common/ATTRIBUTIONS.md) | Provenance, frequency-list credits, and external listening links. |
+| [Scorecard & Roadmap](docs/SCORECARD.md) | Auto-generated translation coverage, rich-content progress, and open tasks. |
+| [Reputation System](docs/REPUTATION.md) | Weighted voting, teacher verdicts, XP, credibility, and avatar rings. |
+| [Licensing Guide](docs/LICENSE.md) | Full dual-license terms (**MIT** for code, **CC BY 4.0** for content & datasets). |
+| [Credits](docs/CREDITS.md) | Teachers, translators, and contributors who help build Poliglotta. |
+| [Agent Instructions](AGENTS.md) | Token-saving tracker workflow, design-token rules, and safety gates. |
 
 ## License
 
-Source attribution and licensing notes are maintained in the repository docs while public redistribution terms are finalized.
+- **Software & tooling** (`apps/`, `packages/`, `scripts/`): [**MIT License**](LICENSE).
+- **Educational content, curricula, translations & datasets** (`content/`, `locales/`, `sources/`, `dist/downloads/`): [**Creative Commons Attribution 4.0 International (CC BY 4.0)**](docs/LICENSE-CONTENT.md).
+- **Third-party references:** documented with upstream licenses in [`sources/common/ATTRIBUTIONS.md`](sources/common/ATTRIBUTIONS.md).

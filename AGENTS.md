@@ -4,53 +4,79 @@ This repository is **public** (`vesta-learning/poliglotta`). Never commit creden
 
 ## Read First
 
-1. `README.md` — public product mission and documentation index.
+1. `README.md` — user-facing mission, documentation index, and license summary.
 2. `docs/ARCHITECTURE.md` — canonical page names, 5 decoupled layers, hard invariants, role/agent matrix, API contracts, and remaining milestones.
-3. `docs/DEVELOPMENT.md` — local scripts, architecture map, API endpoints, and deployment guide.
-4. `docs/PROJECT.md` — architectural decisions and roadmap history.
-5. `docs/REPUTATION.md` — XP, credibility, weighted voting, teacher verdicts, and 5-tier avatar rings.
-6. `docs/SCORECARD.md` — live translation coverage, curriculum status, and roadmap tasks (generated from `docs/tracker.sqlite`).
+3. `docs/NEW_LANGUAGE_GUIDE.md` — end-to-end standardized blueprint for adding or expanding any language course.
+4. `docs/DEVELOPMENT.md` — local scripts, architecture map, API endpoints, and deployment guide.
+5. `docs/SCORECARD.md` — live translation coverage, rich-content enrichment, level modules, and roadmap tasks (generated from `docs/tracker.sqlite`).
+6. `sources/common/ATTRIBUTIONS.md` — master provenance register for frameworks, frequency lists, and listening links.
 
-When behavior or requirements change, update the relevant doc section in place rather than duplicating status reports. Record linguistic sources under `sources/common/` or `sources/<language>/`.
+When behavior or requirements change, update the relevant doc section in place rather than duplicating status reports.
 
-## Core Product & Safety Invariants
+## Token-Saving Workflow (Query SQLite First)
 
-- **Brand & legacy keys**: User-facing brand and domain are **Poliglotta** (`poliglotta.org`). Keep legacy package names (`@poliglotta/*`) and browser storage keys (`polyglotta.*`) untouched for learner progress compatibility.
+Never scan hundreds of files to discover what work remains. Query `docs/tracker.sqlite` first:
+
+```bash
+npm run tracker:sync                                    # Rebuild tracker & SCORECARD.md
+npm run tracker:status                                  # Compact KPI summary
+npm run tracker:next -- --kind rich --level A1 --limit 15
+npm run tracker:next -- --kind vocab --course en --limit 12
+npm run tracker:next -- --kind listening --course de --limit 12
+npm run tracker:next -- --kind tasks --limit 10
+npm run tracker:missing -- --locale de --level A1 --limit 25
+```
+
+## Core Product, Design-Token & Safety Invariants
+
+- **Single source of truth for CSS & components**:
+  - Palette tokens AND the 6 CEFR level colors (`--cefr-a1`..`--cefr-c2`, light & dark) live **only** in `scripts/ui/tokens.css` (mirrored in `apps/site/src/stili/globale.css`).
+  - `[data-level='a1' i]`..`[data-level='c2' i]` → `--cefr-color` mapping lives **only** in `scripts/ui/components.css`. Never write `--cefr-color: #...` in `home.css`, `portal.css`, or `studio.css`.
+  - `<select>` styling lives **only** in `scripts/ui/controls.css`. Never declare bare `select {` or `select:hover` in `home.css` or `studio.css`.
+  - All courses marked `ready: true` in `scripts/ui/courses.mjs` must render through the unified Studio engine (`renderStudioPage` in `scripts/studio/build.mjs`) and ship a `sources/<iso>/SOURCES.md`.
+- **Rich Content authoring (`scripts/studio/rich-content.js`)**:
+  - Supported Markdown blocks: `##`/`###`, tables (`| ... |`), lists (`-`/`1.`), standalone callouts (`[!TIP]`, `[!NOTE]`, `[!WARNING]`, `[!COMPARE]`), safe-URL images, inline `**bold**`/`*italic*`/`` `code` ``.
+  - For English A1 (`content/en/in/{it,en}/taxonomy/**`): **preserve line 1** and **never add, remove, or edit lines starting with `> `** (`apps/site/test/portal.test.ts` enforces `examples.size === 92` and `quotes('it') === quotes('en')`). Always use **standalone** `[!TIP]`/`[!WARNING]`/`[!NOTE]`/`[!COMPARE]` callouts without a leading `> `.
+- **Mandatory provenance & licensing**:
+  - Software/code is **MIT** (`LICENSE`); educational content & datasets are **CC BY 4.0** (`docs/LICENSE-CONTENT.md`).
+  - Record every source URL, license, and reuse scope in `sources/<iso>/SOURCES.md` and `sources/common/ATTRIBUTIONS.md`. Never copy copyrighted textbooks or exam banks.
+- **Brand & legacy keys**: User-facing brand and domain are **Poliglotta** (`poliglotta.org`). Keep legacy package names (`@poliglotta/*`) and browser storage keys (`polyglotta.*`) untouched.
 - **Language separation & strict missing markers**:
   - Keep **student UI language** (`polyglotta.ui`), **explanation language** (`polyglotta.explain.en.v1`), and **studied language** independent and persisted across pages.
-  - All language selectors show flags and dual `Native · English` labels searchable by both names and ISO code.
-  - On multi-language preview courses (e.g. `/de/`), **never silently fall back to English as if translated** — show explicit clickable missing-translation badges (`⚠ Missing <LOCALE> · Click to suggest`). Clicking requires a signed-in session (opens `window.poliglottaOpenAccount('login')` when signed out).
+  - Never silently fall back to English as if translated — show explicit clickable missing-translation badges (`⚠ Missing <LOCALE> · Click to suggest`).
 - **Guest-first study**: Keep guest study, local JSON progress backup, Anki TSV export, and `/downloads/` open-dataset access working with zero account required.
 - **Append-only IDs**: Never rewrite or delete existing IDs in `content/en/ids.log`.
 - **No `innerHTML`**: Never render user or editorial content as HTML anywhere in `scripts/ui/`, `scripts/studio/`, `scripts/landing/`, or `apps/admin/`. Always use DOM APIs (`createElement`, `textContent`, `replaceChildren`).
 - **Astro zero-JS theory pages**: Keep static theory pages generated by `apps/site` (`Base.astro`) free of non-JSON `<script>` tags (enforced by `apps/site/test/build.test.ts`).
-- **Landing isolation invariant**: `dist/index.html` (which inlines `scripts/ui/account.js`) must **not** contain private admin strings (`/Guida admin|Revisione|Proposte|Scorecard|bozz|polyglotta-editor|<script[^>]*id="data"/i`, enforced by `apps/site/test/portal.test.ts`).
-- **Atomic dataset exports**: Write generated SQLite/JSON files in `scripts/dev/export-datasets.mjs` atomically via temp file + rename so parallel Vitest suites never race on `dist/downloads/`.
+- **Landing isolation invariant**: `dist/index.html` must **not** contain private admin strings (`/Guida admin|Revisione|Proposte|Scorecard|bozz|polyglotta-editor|<script[^>]*id="data"/i`).
+- **Atomic dataset exports**: Write generated SQLite/JSON files in `scripts/dev/export-datasets.mjs` atomically via temp file + rename.
 
 ## Architecture & Shared UI Map
 
 | Area | Path | Responsibility |
 |---|---|---|
-| Shared tokens & shell | `scripts/ui/tokens.css`, `shell.css`, `controls.css`, `theme-init.js` | Palette tokens, sticky header/footer, floating bottom-left dock (circular flag picker + circular theme toggle), reading prefs, `.account-btn` |
-| Account & sharing UI | `scripts/ui/account.js` | Email-free signup/login (`username` + `password` + one-time `PG-...` recovery code), 30-day session, cloud progress sync, avatar level rings, `window.poliglottaOpenAccount()` |
-| Landing & previews | `scripts/landing/` | Home catalog (`render.mjs`), German CEFR A1–C2 course preview (`german-preview.mjs`) with strict missing-translation markers |
-| Study studio (A1–C2) | `scripts/studio/client.js`, `studio.css`, `en.json`, `it.json`, `build.mjs` | Learning path, lesson reader, big tall prev/next arrows, 5-level rating bar (`Very useful` … `Very confusing`), auto-scrolling feedback drawer, Anki TSV & backup tools, scorecard |
-| Local Admin / Teacher Console | `scripts/studio/admin-server.mjs`, `portal.js`, `portal.css`, `versions.js` | Role-gated console (with `LOCAL_AUTO_LOGIN=1` in `./0_start.sh`), 5 tabs (`Revisione`, `Corsi`, `Coda & Report`, `Strumenti`, admin-only `Utenti`), Word-like WYSIWYG editor with inline title & quick look-back, 2-column A1–C2 `Corsi` grid, `303` logout redirect, `G/X/E/1–5/0/Esc/←/→` keyboard shortcuts |
-| Cloud Admin Worker & D1 | `apps/admin/` | Scoped agent API (`/api/agent/*`), auth/recovery (`/api/auth/*`), progress sync, opt-in leaderboard, weighted voting, teacher verdicts, `content_revisions` + rollback |
-| Static Astro site | `apps/site/` | Static theory pages and Vitest test suite (`apps/site/test/`) |
-| Tracker & Scorecard | `scripts/dev/tracker.mjs`, `docs/tracker.sqlite`, `docs/SCORECARD.md` | Zero-dependency `node:sqlite` tracker covering 180 lessons, 2,700 item-translation rows, and planned frameworks (`CEFR A1–C2`, `JLPT N5–N1`, `HSK 1–6`) |
-| Dataset Exporter | `scripts/dev/export-datasets.mjs` | Generates `dist/downloads/` (`poliglotta-all.json`, `poliglotta-all.sqlite`, per-level JSONs, flip-card schema guide) |
-
-Do not duplicate palette hex values or header/footer shell CSS across landing and studio; keep `apps/site/src/stili/globale.css` synchronized with `scripts/ui/tokens.css` (checked by `npm run verify`).
+| Shared tokens & components | `scripts/ui/tokens.css`, `components.css`, `shell.css`, `controls.css`, `theme-init.js` | Palette + CEFR tokens, `[data-level]` mapping, sticky shell, unified `<select>` styles, floating bottom-left dock, `.account-btn` |
+| Course catalog & switcher | `scripts/ui/courses.mjs` | Canonical list of target courses, native frameworks, `readyLevels`, and header `Corso:` switcher |
+| Account & sharing UI | `scripts/ui/account.js` | Email-free signup/login (`username` + `password` + `PG-...` recovery code), cloud auto-sync, avatar level rings |
+| Landing & course data | `scripts/landing/` | Home catalog (`render.mjs`), German course data (`german-preview.mjs`) feeding the unified Studio engine |
+| Study studio & level hub | `scripts/studio/client.js`, `rich-content.js`, `level-modules.mjs`, `studio.css`, `build.mjs` | 3-card Level Hub (Grammar, Vocabulary, Immersive Listening), rich Markdown renderer + Web Speech TTS, search, Anki TSV, backup |
+| Local Admin / Teacher Console | `scripts/studio/admin-server.mjs`, `portal.js`, `portal.css`, `versions.js` | Role-gated 5-tab console (`LOCAL_AUTO_LOGIN=1` in `./0_start.sh`), WYSIWYG editor, version timeline, `303` logout |
+| Cloud Admin Worker & D1 | `apps/admin/` | Auth/recovery, rate limiting, `/api/health`, progress sync, leaderboard, weighted voting, verdicts, revisions, `/api/agent/*` |
+| Static Astro site | `apps/site/` | Zero-JS static theory pages and Vitest test suite (`apps/site/test/`) |
+| Tracker & Scorecard | `scripts/dev/tracker.mjs`, `docs/tracker.sqlite`, `docs/SCORECARD.md` | Zero-dependency `node:sqlite` tracker covering lessons, translations, `lesson_enrichment`, and `level_modules` |
+| Dataset Exporter | `scripts/dev/export-datasets.mjs` | Generates `dist/downloads/` JSON, SQLite, manifest, and flip-card schema guide |
+| Provenance & Licenses | `LICENSE`, `docs/LICENSE.md`, `docs/LICENSE-CONTENT.md`, `sources/common/ATTRIBUTIONS.md`, `sources/<iso>/SOURCES.md` | Dual MIT + CC BY 4.0 licensing and linguistic/frequency-list attributions |
 
 ## Reusable Scripts & Verification
 
 ```bash
 ./0_start.sh                                # Start both home (4173) and admin (8791) — optional: --home / --admin
-npm run verify                              # Full gate: studio + validate + typecheck + i18n + Vitest + audit:public + CSS parity
+npm run verify                              # Full gate: studio + audit + validate + typecheck + i18n + Vitest + audit:public + CSS drift checks
 npm run tracker:sync                        # Rebuild docs/tracker.sqlite and docs/SCORECARD.md
-npm run tracker:status                      # Print translation coverage and open roadmap tasks
+npm run tracker:status                      # Print compact KPI summary
+npm run tracker:next -- --kind rich         # Query next un-enriched lessons, vocab/listening gaps, or open tasks
 npm run tracker:missing -- --locale de      # Query missing/stale lesson translations in docs/tracker.sqlite
+npm run admin:seed-demo                     # Seed local demo learner/admin accounts for testing
 npm run export:datasets                     # Regenerate dist/downloads/ JSON, SQLite, manifest, and guide page
 npm run release:sync-tags -- --dry-run      # Preview semantic-release tag alignment after history rewrites
 npm run screenshots -- --out <dir>          # Headless Chromium desktop (light/dark) and mobile screenshots

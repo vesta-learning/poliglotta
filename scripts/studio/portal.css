@@ -1938,31 +1938,7 @@ details.review-card>* {margin-block:.5rem;max-width:100%}
 .wysiwyg-editor:focus {border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}
 .wysiwyg-editor img {display:block;max-width:100%;max-height:24rem;margin:.75rem auto;object-fit:contain}
 
-/* --- Progressive CEFR Color Coding (A1–C2) --- */
-[data-level='A1'] { --cefr-color: #ca8a04; }
-[data-level='A2'] { --cefr-color: #d97706; }
-[data-level='B1'] { --cefr-color: #0284c7; }
-[data-level='B2'] { --cefr-color: #2563eb; }
-[data-level='C1'] { --cefr-color: #e11d48; }
-[data-level='C2'] { --cefr-color: #b91c1c; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']):not([data-theme='paper']) [data-level='A1'] { --cefr-color: #facc15; }
-  :root:not([data-theme='light']):not([data-theme='paper']) [data-level='A2'] { --cefr-color: #fb923c; }
-  :root:not([data-theme='light']):not([data-theme='paper']) [data-level='B1'] { --cefr-color: #38bdf8; }
-  :root:not([data-theme='light']):not([data-theme='paper']) [data-level='B2'] { --cefr-color: #60a5fa; }
-  :root:not([data-theme='light']):not([data-theme='paper']) [data-level='C1'] { --cefr-color: #fb7185; }
-  :root:not([data-theme='light']):not([data-theme='paper']) [data-level='C2'] { --cefr-color: #f87171; }
-}
-
-:root[data-theme='night'] [data-level='A1'] { --cefr-color: #facc15; }
-:root[data-theme='night'] [data-level='A2'] { --cefr-color: #fb923c; }
-:root[data-theme='night'] [data-level='B1'] { --cefr-color: #38bdf8; }
-:root[data-theme='night'] [data-level='B2'] { --cefr-color: #60a5fa; }
-:root[data-theme='night'] [data-level='C1'] { --cefr-color: #fb7185; }
-:root[data-theme='night'] [data-level='C2'] { --cefr-color: #f87171; }
-
-/* --- Admin Hub Head Bar & Role Pill --- */
+/* --- Admin Hub Head Bar & Role Pill (CEFR colors come from scripts/ui/tokens.css + components.css) --- */
 .admin-hub-head-bar {
   display: flex;
   flex-wrap: wrap;

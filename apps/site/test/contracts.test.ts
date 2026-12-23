@@ -210,4 +210,30 @@ describe('architectural contracts and invariants', () => {
     expect(read('scripts/landing/render.mjs')).toContain("scripts/ui/select-menu.js")
     expect(read('scripts/landing/home.css')).not.toMatch(/^select\s*\{/m)
   })
+
+  it('enforces single-source CEFR tokens, unified select CSS, licensing, and course provenance docs', () => {
+    const tokens = read('scripts/ui/tokens.css')
+    const astro = read('apps/site/src/stili/globale.css')
+    const components = read('scripts/ui/components.css')
+    for (const lvl of ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']) {
+      expect(tokens).toContain(`--cefr-${lvl}:`)
+      expect(astro).toContain(`--cefr-${lvl}:`)
+      expect(components).toContain(`[data-level='${lvl}' i] { --cefr-color: var(--cefr-${lvl}); }`)
+    }
+    expect(read('scripts/landing/home.css')).not.toMatch(/--cefr-color\s*:\s*#/i)
+    expect(read('scripts/studio/portal.css')).not.toMatch(/--cefr-color\s*:\s*#/i)
+    expect(read('scripts/landing/home.css')).not.toMatch(/(^|,)\s*select(?::hover)?\s*[,{]/m)
+    expect(read('scripts/studio/studio.css')).not.toMatch(/(^|,)\s*select(?::hover)?\s*[,{]/m)
+
+    for (const docPath of [
+      'LICENSE',
+      'docs/LICENSE.md',
+      'docs/LICENSE-CONTENT.md',
+      'sources/common/ATTRIBUTIONS.md',
+      'sources/en/SOURCES.md',
+      'sources/de/SOURCES.md',
+    ]) {
+      expect(read(docPath).trim().length, docPath).toBeGreaterThan(100)
+    }
+  })
 })

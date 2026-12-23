@@ -472,30 +472,7 @@ section > .placement-heading {width:100%;max-width:none}
 :is(.volumes,.study-progress) progress::-webkit-progress-value {background:var(--accent);border-radius:1rem}
 :is(.volumes,.study-progress) progress::-moz-progress-bar {background:var(--accent);border-radius:1rem}
 
-/* Progressive CEFR color coding (A1-A2 amber/yellow, B1-B2 blue, C1-C2 coral/crimson) */
-.volumes .row[data-level='a1'] { --cefr-color: #ca8a04; }
-.volumes .row[data-level='a2'] { --cefr-color: #d97706; }
-.volumes .row[data-level='b1'] { --cefr-color: #0284c7; }
-.volumes .row[data-level='b2'] { --cefr-color: #2563eb; }
-.volumes .row[data-level='c1'] { --cefr-color: #e11d48; }
-.volumes .row[data-level='c2'] { --cefr-color: #b91c1c; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']):not([data-theme='paper']) .volumes .row[data-level='a1'] { --cefr-color: #facc15; }
-  :root:not([data-theme='light']):not([data-theme='paper']) .volumes .row[data-level='a2'] { --cefr-color: #fb923c; }
-  :root:not([data-theme='light']):not([data-theme='paper']) .volumes .row[data-level='b1'] { --cefr-color: #38bdf8; }
-  :root:not([data-theme='light']):not([data-theme='paper']) .volumes .row[data-level='b2'] { --cefr-color: #60a5fa; }
-  :root:not([data-theme='light']):not([data-theme='paper']) .volumes .row[data-level='c1'] { --cefr-color: #fb7185; }
-  :root:not([data-theme='light']):not([data-theme='paper']) .volumes .row[data-level='c2'] { --cefr-color: #f87171; }
-}
-
-:root[data-theme='night'] .volumes .row[data-level='a1'] { --cefr-color: #facc15; }
-:root[data-theme='night'] .volumes .row[data-level='a2'] { --cefr-color: #fb923c; }
-:root[data-theme='night'] .volumes .row[data-level='b1'] { --cefr-color: #38bdf8; }
-:root[data-theme='night'] .volumes .row[data-level='b2'] { --cefr-color: #60a5fa; }
-:root[data-theme='night'] .volumes .row[data-level='c1'] { --cefr-color: #fb7185; }
-:root[data-theme='night'] .volumes .row[data-level='c2'] { --cefr-color: #f87171; }
-
+/* Progressive CEFR accent styles (colors come from scripts/ui/tokens.css + components.css) */
 .volumes .row[data-level] {
   border-inline-start: 4px solid var(--cefr-color);
 }

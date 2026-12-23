@@ -21,6 +21,12 @@
   --superficie: #e8edf4;
   --corretto: #176b4f;
   --sbagliato: #a43f25;
+  --cefr-a1: #ca8a04;
+  --cefr-a2: #d97706;
+  --cefr-b1: #0284c7;
+  --cefr-b2: #2563eb;
+  --cefr-c1: #e11d48;
+  --cefr-c2: #b91c1c;
 
   --grazie: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --bastone: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
@@ -42,6 +48,12 @@
     --superficie: #263751;
     --corretto: #4cc79b;
     --sbagliato: #ff9e7d;
+    --cefr-a1: #facc15;
+    --cefr-a2: #fb923c;
+    --cefr-b1: #38bdf8;
+    --cefr-b2: #60a5fa;
+    --cefr-c1: #fb7185;
+    --cefr-c2: #f87171;
     color-scheme: dark;
   }
 }

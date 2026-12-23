@@ -1,104 +1,112 @@
-# Guide: Adding a New Study Language & Sourcing Standards
+# Guide: Adding or Expanding a Study Language (Humans & LLMs)
 
-This guide is for contributors and AI/LLM agents who want to add a **brand-new study language** (from scratch) or expand an existing course in Poliglotta.
+This guide is the standardized blueprint for adding a **new study language** or expanding an existing course in Poliglotta so every language shares the exact same UI, design tokens, licensing, provenance, and SQLite tracking.
 
 ## 1. Official Target Languages & Proficiency Frameworks
 
-Poliglotta focuses on a curated catalog of **9 target study languages**, each using its **native internationally recognized proficiency framework**:
+Each target language uses its **native internationally recognized proficiency framework**:
 
 | Code | Language | Framework | Levels |
 | --- | --- | --- | --- |
-| `en` | English | CEFR | `A1`, `A2`, `B1`, `B2`, `C1`, `C2` *(live)* |
-| `de` | Deutsch (German) | CEFR | `A1` *(preview)*, `A2`–`C2` |
+| `en` | English | CEFR | `A1`, `A2`, `B1`, `B2`, `C1`, `C2` |
+| `de` | Deutsch (German) | CEFR | `A1`–`C2` |
 | `it` | Italiano (Italian) | CEFR | `A1`–`C2` |
 | `es` | Español (Spanish) | CEFR | `A1`–`C2` |
 | `fr` | Français (French) | CEFR | `A1`–`C2` |
 | `pt` | Português (Portuguese) | CEFR | `A1`–`C2` |
-| `ru` | Русский (Russian) | TRKI (ТРКИ) | `Элементарный (A1)`, `Базовый (A2)`, `ТРКИ-1 (B1)`, `ТРКИ-2 (B2)`, `ТРКИ-3 (C1)`, `ТРКИ-4 (C2)` |
+| `ru` | Русский (Russian) | TRKI (ТРКИ) | `Элементарный (A1)` – `ТРКИ-4 (C2)` |
 | `ja` | 日本語 (Japanese) | JLPT | `N5`, `N4`, `N3`, `N2`, `N1` |
-| `zh` | 中文 (Chinese) | HSK | `HSK 1`–`HSK 6` (or HSK 3.0 mapping) |
+| `zh` | 中文 (Chinese) | HSK 3.0 | `HSK 3.0 · 1–6` |
 
-> **Important:** Never force European CEFR labels (`A1`–`C2`) onto non-European frameworks without documenting the official mapping. For Russian (`TRKI`), Japanese (`JLPT`), and Chinese (`HSK`), display the native level code prominently and note the approximate CEFR equivalence only as secondary metadata.
+> **Important:** Display the native level code prominently for non-European frameworks (`TRKI`, `JLPT`, `HSK 3.0`) and keep any CEFR equivalence as secondary metadata only.
 
 ---
 
-## 2. Mandatory Source Attribution (`SOURCES.md`)
+## 2. Mandatory Provenance (`sources/<iso>/SOURCES.md`)
 
-Every new language **must** include a `content/<iso>/SOURCES.md` file documenting where the syllabus order, grammar scope, and level assignments come from. **Do not copy copyrighted textbook prose or exam banks verbatim.** Use open reference standards and write original explanations and example sentences.
+Before writing lessons or vocabulary lists, document every reference in `sources/<iso>/SOURCES.md` and register shared corpora/publishers in [`sources/common/ATTRIBUTIONS.md`](../sources/common/ATTRIBUTIONS.md).
 
-### Template for `content/<iso>/SOURCES.md`
+**Rules:**
+- Never copy copyrighted textbooks, exam banks, or third-party transcripts.
+- Use open frequency references (e.g., **NGSL 1.2** or **FrequencyWords / OpenSubtitles** — both **CC BY-SA 4.0**) for lemma selection, then author **original** glosses, definitions, and example sentences under Poliglotta's [**CC BY 4.0**](LICENSE-CONTENT.md) license.
+- External listening resources are **linked out only** (never mirrored).
+
+### Template for `sources/<iso>/SOURCES.md`
 
 ```markdown
-# <Language> Curriculum Sources & Provenance
+# <Language> (`<iso>`) — Sources & Provenance
 
 - **Language code (ISO 639-1):** `<iso>`
-- **Framework:** `CEFR` | `TRKI` | `JLPT` | `HSK`
+- **Framework:** `CEFR` | `TRKI` | `JLPT` | `HSK 3.0`
 - **Last updated:** `YYYY-MM-DD`
-- **License of authored content:** Same as repository license (original text only)
+- **License of original Poliglotta content:** [CC BY 4.0](../../docs/LICENSE-CONTENT.md)
+- **Master attribution register:** [`sources/common/ATTRIBUTIONS.md`](../common/ATTRIBUTIONS.md)
 
-## Primary Syllabus References
-- **Level descriptors & can-do statements:** <Title, Organization, URL>
-  - Example (English CEFR): Council of Europe — *Common European Framework of Reference for Languages (CEFR) Companion Volume*
-  - Example (English syllabus): *English Grammar Profile* (Cambridge, reference for level placement)
-- **Grammar order & prerequisites:** <Reference grammar / university syllabus / official exam blueprint>
+## 1. Grammar Curriculum Provenance
+- Official descriptors / syllabus benchmarks consulted (URL, organization, date).
 
-## Level-by-Level Provenance
-- **Level 1 (`A1` / `N5` / `HSK 1` / `Элементарный`):**
-  - Topics covered: ...
-  - Reference used: ...
-- **Level 2 (...):**
-  - ...
+## 2. Vocabulary & Frequency List Provenance
+- Exact frequency list URL(s), authors, upstream license, and note confirming original glosses/examples.
 
-## Verification Notes
-- What has been reviewed by a human fluent speaker?
-- Which parts are AI-drafted and awaiting native/teacher review?
-```
+## 3. Immersive Listening Resources
+- Level-by-level table of original TTS dialogues and linked free external publishers.
 
-### Reference Standards by Language (Recommended Starting Points)
-- **English (`en`) / German (`de`) / Italian (`it`) / Spanish (`es`) / French (`fr`) / Portuguese (`pt`):**
-  - Council of Europe CEFR Companion Volume (official descriptors)
-  - Language-specific open inventories (e.g., *Profile Deutsch*, *Plan Curricular del Instituto Cervantes*, *Referentiel FLE*, *Quadro di riferimento per la lingua italiana*)
-- **Russian (`ru`):**
-  - Official TRKI (Test of Russian as a Foreign Language / ТРКИ) standards (Ministry of Science and Higher Education / St. Petersburg State University / Pushkin Institute)
-- **Japanese (`ja`):**
-  - Official JLPT (Japan Foundation / JEES) test specifications + open grammar references
-- **Chinese (`zh`):**
-  - Official HSK (Chinese Testing International / Center for Language Education and Cooperation) vocabulary and grammar syllabus
-
----
-
-## 3. Repository Structure for a New Language
-
-Keep all language data normalized and compatible with **dataset schema v1** (`schema_version: 1`):
-
-```text
-content/<iso>/
-  SOURCES.md              # Mandatory provenance & framework mapping
-  <level>/                # e.g., a1/, n5/, hsk1/
-    ...                   # Original lessons, explanations, exercise pools
-sources/<iso>/            # Optional split banks for upper levels (pilot/, practice/, application/)
-locales/<iso>.json        # Interface strings (must contain ZERO "⚑" placeholders)
+## 4. Verification Notes
+- Status of human native/teacher review vs. AI-assisted drafts (`status: preview` / `draft`).
 ```
 
 ---
 
-## 4. Workflow for Local Contributors & AI Agents
+## 3. Standardized Architecture (Never Fork Templates or CSS)
 
-1. **Research & Document First:**
-   - Choose one target language from Section 1.
-   - Create `content/<iso>/SOURCES.md` listing the official framework and syllabus references.
-2. **Start Small (Minimum Viable Level):**
-   - Build **Level 1** first (`A1`, `N5`, `HSK 1`, or `ТРКИ Элементарный`) with at least 5–10 well-structured lessons, bilingual explanations (`en` + one native/interface language), and MCQ exercises.
-3. **Keep Output Normalized (`schema_version: 1`):**
-   - Ensure every lesson has: `slug`, `chapter_it`/`chapter_en`, `order`, `status` (`preview` or `draft`), `title_*`, `body_*`, `prerequisites`, and `questions[]`.
-   - Ensure dataset exports (`scripts/dev/export-datasets.mjs`) include `schema_version: 1` in both JSON and SQLite `meta` table.
-4. **Update UI Locales:**
-   - Make sure `locales/<iso>.json` exists and passes `python3 scripts/i18n.py check`.
-   - Never commit `"⚑ XX"` placeholder strings in `locales/*.json`.
-5. **Verify Locally:**
-   ```bash
-   npm run verify
-   ```
-   All checks (`studio`, `validate`, `typecheck`, `vitest`, `audit:public`, and CSS token parity) must pass before opening a Pull Request.
-6. **Human Review Disclaimer:**
-   - Clearly mark AI-generated drafts with `status: "preview"` or `status: "draft"` in your PR description. Only human editorial review promotes items to verified public content.
+Every ready course **must** reuse the shared engine and single-source design tokens:
+
+1. **Course catalog (`scripts/ui/courses.mjs`):** register `code`, `ready: true`, and `readyLevels: ['a1', ...]`. Empty levels stay visible in the Portal grid as disabled cards.
+2. **Unified Studio engine (`scripts/studio/build.mjs`):** feed every course through `renderStudioPage` — never create a standalone HTML/CSS template per language.
+3. **Single-source CSS tokens:**
+   - Palette & CEFR level colors (`--cefr-a1`..`--cefr-c2`): `scripts/ui/tokens.css` (+ synced `apps/site/src/stili/globale.css`).
+   - `[data-level='a1' i]`..`[data-level='c2' i]` → `--cefr-color`: `scripts/ui/components.css`.
+   - All `<select>` controls: `scripts/ui/controls.css` (never add bare `select` overrides in feature stylesheets).
+4. **3-Card Level Hub (`scripts/studio/level-modules.mjs`):** populate `vocabulary` (high-frequency words with original `it`, `en`, `example`), `listening` (TTS dialogues + curated `https://` links), and `attribution` metadata pointing to `sources/<iso>/SOURCES.md`.
+5. **UI Locales (`locales/<iso>.json`):** ensure zero missing keys and zero placeholder flags (`python3 scripts/i18n.py check`).
+
+---
+
+## 4. Rich Content Markdown Standard
+
+Lessons are rendered safely via DOM APIs by `scripts/studio/rich-content.js` (zero raw HTML injection):
+
+- **Subheadings:** `### Pattern overview`
+- **Tables:** standard Markdown pipe tables (`| Col A | Col B |` + `|---|---|`)
+- **Lists:** `- item` or `1. step`
+- **Inline styling:** `**bold**`, `*italic*`, `` `code` ``
+- **Callouts (standalone lines):**
+  ```markdown
+  [!TIP] Helpful learner memory trick.
+  [!WARNING] Common mistake or false friend.
+  [!NOTE] Additional grammar context.
+  [!COMPARE] Contrast with the learner's native language.
+  ```
+- **English A1 invariant:** keep line 1 intact and **never add, edit, or delete lines starting with `> `** (`examples.size === 92`).
+
+---
+
+## 5. Token-Saving Workflow for LLMs & Contributors
+
+Use `docs/tracker.sqlite` so you never have to scan the repository manually:
+
+```bash
+# 1. Rebuild tracker from repository sources
+npm run tracker:sync
+
+# 2. Query only the next items that need work
+npm run tracker:next -- --kind rich --course en --level A1 --limit 15
+npm run tracker:next -- --kind vocab --course en --limit 12
+npm run tracker:next -- --kind listening --course de --limit 12
+npm run tracker:missing -- --locale de --level A1 --limit 25
+
+# 3. After making edits, sync tracker and run the full verification gate
+npm run tracker:sync && npm run verify
+```
+
+All checks (`studio`, `review-english`, `validate`, `typecheck`, Python `i18n`, Vitest, `audit:public`, and CSS token/select drift checks) must pass before committing.

@@ -22,6 +22,7 @@
     "tracker:sync": "node scripts/dev/tracker.mjs sync",
     "tracker:status": "node scripts/dev/tracker.mjs status",
     "tracker:missing": "node scripts/dev/tracker.mjs missing",
+    "tracker:next": "node scripts/dev/tracker.mjs next",
     "release:sync-tags": "node scripts/dev/sync-release-tags.mjs",
     "admin:agent-token": "node scripts/studio/agent-token.mjs",
     "db:export": "node scripts/dev/sync-db.mjs export",

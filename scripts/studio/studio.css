@@ -8,7 +8,6 @@
 }
 
 button,
-select,
 input {
   font: inherit;
   color: inherit;
@@ -40,8 +39,7 @@ details p {
   max-width: 60ch;
 }
 
-button:hover:not(:disabled),
-select:hover {
+button:hover:not(:disabled) {
   border-color: var(--brand);
 }
 
@@ -2775,6 +2773,21 @@ main[data-page='scenario'] .lesson-pager {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
+}
+
+.module-attribution {
+  margin: 1.75rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font: 450 0.84rem/1.5 var(--font-sans);
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.module-attribution a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 @media (max-width: 44rem) {

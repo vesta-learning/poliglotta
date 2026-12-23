@@ -37,9 +37,11 @@ ADMIN_EMAIL=admin@example.org ./0_start.sh --admin
 | `npm run validate` | Runs content validator CLI on `content/` |
 | `npm run typecheck` | Runs `tsc` across all packages, `scripts/`, `apps/admin/`, and `astro check` on `apps/site/` |
 | `npm test` / `npm run test:watch` | Runs Vitest across all 41 test suites |
-| `npm run tracker:sync` | Rebuilds `docs/tracker.sqlite` and `docs/SCORECARD.md` (lessons, records, 2,700 item-translation rows, frameworks) |
-| `npm run tracker:status` | Prints current translation coverage and open roadmap tasks |
+| `npm run tracker:sync` | Rebuilds `docs/tracker.sqlite` and `docs/SCORECARD.md` (lessons, translations, `lesson_enrichment`, `level_modules`) |
+| `npm run tracker:status` | Prints compact KPI summary, translation coverage, rich-content counts, and open roadmap tasks |
+| `npm run tracker:next -- --kind rich --level A1` | Token-saving work queue for next un-enriched lessons (`rich`), `vocab`, `listening`, or `tasks` |
 | `npm run tracker:missing -- --locale es` | Lists missing or stale lesson translations for a specific ISO 639-1 locale |
+| `npm run admin:seed-demo` | Seeds local demo learner/admin accounts for testing auth and review flows |
 | `npm run export:datasets` | Regenerates `dist/downloads/` (`poliglotta-all.json`, `poliglotta-all.sqlite`, per-level JSONs, schema flip-card guide) atomically |
 | `npm run release:sync-tags -- --dry-run` | Previews `semantic-release` tag alignment after a history rewrite (add `--apply --push` to execute) |
 | `npm run screenshots -- --out <dir>` | Captures headless Chromium desktop (light/dark) and mobile screenshots |
@@ -56,9 +58,10 @@ ADMIN_EMAIL=admin@example.org ./0_start.sh --admin
 | A1 lessons & question pools | [`content/en/`](../content/en) | Canonical reviewed YAML/Markdown content and append-only `ids.log` |
 | A2–C2 pilot & practice sources | [`sources/en/`](../sources/en) | Structured JSON sources and `rules.csv` |
 | UI translations (ISO 639-1) | [`locales/`](../locales) | 15 locale files (`ar`, `de`, `en`, `es`, `fr`, `hi`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `tr`, `zh`) |
-| Shared design tokens & shell | [`scripts/ui/`](../scripts/ui) | `tokens.css`, `shell.css`, `controls.css`, `theme-init.js`, `account.js` |
-| Landing & language previews | [`scripts/landing/`](../scripts/landing) | Home catalog (`render.mjs`) and German A1–C2 preview (`german-preview.mjs`) |
-| Study studio | [`scripts/studio/`](../scripts/studio) | Reader, 5-level rating bar, auto-scrolling feedback drawer, big prev/next arrows, Anki TSV & backup, scorecard |
+| Shared design tokens & shell | [`scripts/ui/`](../scripts/ui) | `tokens.css` (palette + `--cefr-a1`..`--cefr-c2`), `components.css` (`[data-level]` + rich blocks), `shell.css`, `controls.css` (single-source `<select>`), `courses.mjs`, `account.js` |
+| Landing & course data | [`scripts/landing/`](../scripts/landing) | Home catalog (`render.mjs`) and German course data (`german-preview.mjs`) feeding the unified Studio engine |
+| Study studio & level hub | [`scripts/studio/`](../scripts/studio) | 3-card Level Hub (Grammar, Vocabulary, Immersive Listening), `rich-content.js` Markdown renderer + TTS, `level-modules.mjs`, search, Anki TSV, backup |
+| Provenance & licenses | [`sources/`](../sources), [`LICENSE`](../LICENSE) | `sources/common/ATTRIBUTIONS.md`, per-course `SOURCES.md`, dual MIT + CC BY 4.0 licensing (`docs/LICENSE.md`) |
 | Local Admin Console | [`scripts/studio/admin-server.mjs`](../scripts/studio/admin-server.mjs) | Local server + `portal.js`/`portal.css` (4 tabs: `Revisione`, `Corsi`, `Coda & Report`, `Strumenti`) |
 | Cloud Admin Worker (D1) | [`apps/admin/`](../apps/admin) | Cloudflare Worker API with revisions, rollback, auth, votes, verdicts, leaderboard |
 | Static Astro site | [`apps/site/`](../apps/site) | Zero-JS static theory pages and Vitest suite |

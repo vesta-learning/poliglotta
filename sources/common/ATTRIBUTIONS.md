@@ -1,0 +1,61 @@
+# Sources, Provenance & Attributions
+
+This document is the master register of linguistic standards, frequency-list references, grammar scope benchmarks, and external listening links used across **Poliglotta**.
+
+Poliglotta's original content is released under [CC BY 4.0](../../docs/LICENSE-CONTENT.md). Third-party references listed below keep their own upstream terms.
+
+## 1. Core Proficiency Frameworks (Editorial Reference Only)
+
+| ID | Reference | Organization / Authors | URL | Reuse Scope |
+| --- | --- | --- | --- | --- |
+| `cefr` | *Common European Framework of Reference for Languages (CEFR) & Companion Volume* | Council of Europe | https://www.coe.int/en/web/common-european-framework-reference-languages | Editorial reference for level can-do descriptors (`A1`–`C2`). No copyrighted prose copied. |
+| `rld` | *Reference Level Descriptions (RLD)* | Council of Europe | https://www.coe.int/en/web/common-european-framework-reference-languages/reference-level-descriptions | Orientation for language-specific grammar/lexical inventories. |
+| `jlpt` | *Japanese-Language Proficiency Test (JLPT) Specifications* | Japan Foundation / JEES | https://www.jlpt.jp/e/ | Planned framework reference for Japanese (`N5`–`N1`). |
+| `hsk` | *HSK 3.0 Syllabus* | Center for Language Education and Cooperation / CTI | https://www.chinesetest.cn/ | Planned framework reference for Chinese (`HSK 3.0 · 1–6`). |
+| `trki` | *TRKI (ТРКИ) Standards* | St. Petersburg State University / Pushkin Institute | https://www.coe.int/en/web/common-european-framework-reference-languages | Planned framework reference for Russian (`TRKI`). |
+
+## 2. Open Frequency Lists (Vocabulary References)
+
+| ID | Dataset | Authors | URL | Upstream License | How Poliglotta Uses It |
+| --- | --- | --- | --- | --- | --- |
+| `ngsl-1.2` | *New General Service List (NGSL) 1.2* | Charles Browne, Brent Culligan, Joseph Phillips (2013–2023) | https://www.newgeneralservicelist.com | **CC BY-SA 4.0** | Corpus-frequency reference for selecting high-utility English A1–A2 core lemmas. Definitions, Italian glosses, and example sentences in Poliglotta are authored originally. |
+| `freqwords` | *FrequencyWords (OpenSubtitles 2018)* | Hermit Dave | https://github.com/hermitdave/FrequencyWords | MIT (code) / **CC BY-SA 4.0** (wordlists) | Cross-language spoken-frequency reference for English and German core vocabulary selection. |
+| `goethe-a1` | *Start Deutsch 1 / A1 Wortliste* | Goethe-Institut | https://www.goethe.de/en/spr/kup/prf/prf/sd1/inf.html | Reference only (copyrighted document) | Editorial scope check for German A1 starter vocabulary. Zero excerpts copied. |
+
+Recommended APA citation for NGSL 1.2:
+
+> Browne, C., Culligan, B., & Phillips, J. (2013). *The New General Service List*. Retrieved from https://www.newgeneralservicelist.com
+
+## 3. Grammar Scope Benchmarks (Comparison Only)
+
+| ID | Source | URL | Purpose |
+| --- | --- | --- | --- |
+| `en-egp` | Cambridge — *Introducing English Grammar Profile* | https://www.cambridge.org/elt/blog/2015/11/11/introducing-english-grammar-profile-1-building-profile/ | Distinguish grammatical form vs. communicative function across CEFR bands. |
+| `en-bc` | British Council — *LearnEnglish Grammar* | https://learnenglish.britishcouncil.org/grammar | Topic benchmark (especially C1 emphasis/inversion). |
+| `en-te` | Test-English — *Grammar Points (A1–C1)* | https://test-english.com/grammar-points/ | Cross-check lesson sequencing and granularity. |
+| `en-track` | TrackTest — *English Grammar CEFR Requirements* | https://tracktest.eu/english-grammar-cef-level-requirements/ | Gap check per CEFR level. |
+
+## 4. Curated External Listening Resources (Linked Only)
+
+Poliglotta **links out** to these free public resources and never mirrors, scrapes, or redistributes their audio or transcripts:
+
+| Language | Publisher | Resource | URL |
+| --- | --- | --- | --- |
+| `en` | BBC | BBC Learning English & 6 Minute English | https://www.bbc.co.uk/learningenglish/ |
+| `en` | BBC | BBC Radio 4 Podcasts | https://www.bbc.co.uk/sounds/podcasts |
+| `en` | Voice of America | VOA Learning English | https://learningenglish.voanews.com/ |
+| `en` | British Council | LearnEnglish Listening (A2–C1) | https://learnenglish.britishcouncil.org/skills/listening |
+| `en` | NPR | Short Wave & Planet Money | https://www.npr.org/podcasts/510351/short-wave |
+| `en` | TED-Ed | TED-Ed Lessons | https://ed.ted.com/ |
+| `en` | TED | TED Talks | https://www.ted.com/talks |
+| `de` | Deutsche Welle | Nicos Weg (A1) | https://learngerman.dw.com/en/nicos-weg/c-36519789 |
+| `de` | Slow German | Slow German Podcast | https://slowgerman.com/ |
+
+## 5. Policy for Contributors & LLMs
+
+Every time you add a language course, vocabulary list, or listening module:
+
+1. Create or update `sources/<iso>/SOURCES.md` with exact URLs, access date, license, and reuse scope.
+2. Add any new shared corpus or publisher to this file (`sources/common/ATTRIBUTIONS.md`).
+3. Write **original** learner explanations, glosses, dialogues, and exercises — never paste copyrighted textbook text or exam banks.
+4. Keep verbatim imports from **CC BY-SA 4.0** corpora explicitly labeled so ShareAlike obligations remain transparent.

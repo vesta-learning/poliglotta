@@ -10,6 +10,14 @@
   --focus-ring: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
+/* --- CEFR Level Accent Mapping (Single Source of Truth) --- */
+[data-level='a1' i] { --cefr-color: var(--cefr-a1); }
+[data-level='a2' i] { --cefr-color: var(--cefr-a2); }
+[data-level='b1' i] { --cefr-color: var(--cefr-b1); }
+[data-level='b2' i] { --cefr-color: var(--cefr-b2); }
+[data-level='c1' i] { --cefr-color: var(--cefr-c1); }
+[data-level='c2' i] { --cefr-color: var(--cefr-c2); }
+
 /* --- Cards --- */
 .pg-card {
   background: var(--card);
