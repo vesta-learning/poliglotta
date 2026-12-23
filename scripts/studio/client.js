@@ -1,6 +1,8 @@
 import {chapterStages} from './stages.js'
 import {finalQueue,finalSize} from './assessment.js'
 import {readingDock} from '../ui/reading-dock.js'
+import {renderRichBlocks, createAudioButton} from './rich-content.js'
+import {COURSE_CATALOG, COURSE_LABEL_I18N, COURSE_SOON_I18N, courseBaseLabel} from '../ui/courses.mjs'
 import {journal, downloadJSON} from './contributions.js'
 import {calendar,completeSession} from './rotation.js'
 import {studyReport,observe,evidence} from './scorecard.js'
@@ -10,15 +12,23 @@ import {correggi} from '@poliglotta/core'
 const $ = selector => document.querySelector(selector)
 const main = $('main')
 const data = JSON.parse($('#data').textContent)
-const chapters = Map.groupBy(data.path, item => item.chapter)
+const courseCode = data.course || 'en'
+const targetLang = courseCode
 const level=data.level
 const code=level.toLowerCase()
+const courseMeta = data.courseMeta || {
+  code: 'en', native: 'English', it: 'Inglese', en: 'English',
+  introIt: 'Grammatica inglese', introEn: 'English grammar',
+  readyLevels: ['a1','a2','b1','b2','c1','c2'],
+  downloadsHref: '../../downloads/index.html?level='+code,
+}
+const chapters = Map.groupBy(data.path, item => item.chapter)
 const chapterNames = data.chapterNames || ['Introductions','Objects','Habits','Conversation','People and things','Home and shopping','A day in your life','Actions']
 const names = Object.fromEntries([...chapters.keys()].map((name,i) => [name,chapterNames[i]]))
 const stages=chapterStages(chapters,data.en,data.chapterMeta)
 const displayOrder=stages.flatMap(([,entries])=>entries.map(e=>e.chapter))
 const studyPath=displayOrder.flatMap(chapter=>chapters.get(chapter))
-const key = 'polyglotta.studio.'+code+'.v1'
+const key = courseCode==='en' ? ('polyglotta.studio.'+code+'.v1') : ('polyglotta.studio.'+courseCode+'.'+code+'.v1')
 function readWindowFallback(){
   if(location.protocol!=='file:'||!window.name.startsWith('poliglotta:'))return {}
   try{return JSON.parse(window.name.slice(11))||{}}catch{return {}}
@@ -63,7 +73,7 @@ let selectedUi = initialRawUi && Object.hasOwn(allLocales, initialRawUi)
     ? browserLang
     : 'en'
 const resolvedExplain = explainReady.has(selectedUi) ? selectedUi : 'en'
-let state = {lang:resolvedExplain, page:'map', scores:{}, attempts:{}, tests:{}}
+let state = {lang:resolvedExplain, page:'hub', scores:{}, attempts:{}, tests:{}}
 let raw,blocked=false
 try {
   raw=localStorage.getItem(key)
@@ -82,7 +92,12 @@ if(resetSession){
   delete state.run
   state.page='map'
 }
-const t = key => data.ui[state.lang][key].replace('{level}',level).replace('{chapters}',chapters.size)
+const t = key => {
+  if(key==='intro')return state.lang==='it'?courseMeta.introIt:courseMeta.introEn
+  if(key==='level')return (courseMeta[state.lang]||courseMeta.native).toUpperCase()+'   /   '+(state.lang==='it'?'LIVELLO ':'LEVEL ')+level
+  if(key==='result')return (state.lang==='it'?'RISULTATO   /   ':'RESULT   /   ')+(courseMeta[state.lang]||courseMeta.native).toUpperCase()+' '+level
+  return data.ui[state.lang][key].replace('{level}',level).replace('{chapters}',chapters.size)
+}
 const title = chapter => state.lang==='it'?chapter:(names[chapter]||chapter)
 const lesson = slug => data[state.lang][slug]
 function save() {
@@ -92,7 +107,9 @@ function save() {
     const next=JSON.stringify(state)
     localStorage.setItem(key,next)
     raw=next
-    localStorage.setItem('polyglotta.last.v1',JSON.stringify({level:code}))
+    const lastKey=courseCode==='en'?'polyglotta.last.v1':'polyglotta.last.'+courseCode+'.v1'
+    localStorage.setItem(lastKey,JSON.stringify({level:code}))
+    window.dispatchEvent(new Event('poliglotta:progress'))
   }
   catch { $('#warning').textContent = t('storage') }
 }
@@ -319,7 +336,7 @@ function suggest(id){
     try{
       const response=await fetch(getApiOrigin()+'/api/reports',{
         method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
-        body:JSON.stringify({domandaId:id,messaggio:'[EN · '+state.lang+' · '+revision+'] '+text})
+        body:JSON.stringify({domandaId:id,messaggio:'['+courseCode.toUpperCase()+' · '+state.lang+' · '+revision+'] '+text})
       })
       if(response.status===401)window.poliglottaOpenAccount('login')
       if(!response.ok||!(await response.json()).success)throw Error()
@@ -362,11 +379,12 @@ ghLink.target='_blank';ghLink.rel='noopener noreferrer'
 ghLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'currentColor'},[['path',{d:'M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z'}]]))
 add(ghLink,'span','Poliglotta · GitHub')
 const dlLink=add(footerLinks,'a','','footer-link')
-dlLink.href='../../downloads/index.html?level='+code
+dlLink.href=courseMeta.downloadsHref
 dlLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}]]))
 add(dlLink,'span','Download & Dataset')
 const footerActions=add(downloads,'div','','footer-actions')
-const snapshot=button(footerActions,'',()=>exportFile('polyglotta-'+code+'.json',backup(state,code),'application/json'))
+const snapshotName='poliglotta-'+(courseCode==='en'?'':courseCode+'-')+code+'.json'
+const snapshot=button(footerActions,'',()=>exportFile(snapshotName,backup(state,code,courseCode),'application/json'))
 snapshot.className='download'
 
 function go(page,slug=state.slug) {
@@ -382,46 +400,78 @@ function shuffle(items) {
   }
   return copy
 }
-function syllabus() {
-  const panel = line('details')
-  panel.lang = 'it'
-  add(panel,'summary','Curriculum A1–C2 · Italiano')
-  add(panel,'p','Piano editoriale di grammatica. Gli esempi illustrano gli obiettivi. Apri una lezione per studiarla nel suo livello.')
-  const filters = add(panel,'div','','actions')
-  const select = add(filters,'select')
-  select.setAttribute('aria-label','Livello')
-  add(select,'option','Tutti i livelli').value=''
-  for (const level of new Set(data.curriculum.map(row=>row.level))) add(select,'option',level)
-  const search = add(filters,'input')
+function nextReadyLevel(){
+  const list=Array.isArray(courseMeta.readyLevels)?courseMeta.readyLevels:[]
+  const order=['a1','a2','b1','b2','c1','c2']
+  const idx=order.indexOf(code)
+  if(idx<0)return ''
+  for(let i=idx+1;i<order.length;i++){
+    if(list.includes(order[i]))return order[i]
+  }
+  return ''
+}
+function levelFinalQuestionCount(){
+  return data.path.length&&data.exam[data.path[0].slug]?.length>=4
+    ? finalSize(data.path.length)
+    : data.path.reduce((s,r)=>s+(data.en[r.slug]?.questions?.length||0),0)
+}
+function searchView() {
+  const it=state.lang==='it'
+  const topbar=line('div','','lesson-topbar scenario-topbar')
+  button(topbar,'← '+u('learningPath'),()=>go('map'),'lesson-back')
+  add(topbar,'span',(it?'Ricerca':'Search')+' · '+data.curriculum.length,'lesson-pill')
+
+  const panel=line('section','','search-panel')
+  add(panel,'h1',it?'Cerca nel curriculum':'Search curriculum')
+  add(panel,'p',it?'Trova rapidamente una regola, un capitolo o un esempio in tutti i livelli.':'Quickly find a grammar rule, chapter, or example across all levels.','scenario-lead')
+
+  const filters=add(panel,'div','','search-bar')
+  const search=add(filters,'input')
   search.type='search'
-  search.placeholder='Cerca una regola, un esempio o un prerequisito'
-  search.setAttribute('aria-label','Cerca nel curriculum')
-  const summary=add(panel,'p')
+  search.placeholder=it?'Cerca una regola, un esempio o un prerequisito…':'Search a rule, example, or prerequisite…'
+  search.setAttribute('aria-label',it?'Cerca nel curriculum':'Search curriculum')
+  const select=add(filters,'select')
+  select.setAttribute('aria-label',it?'Livello':'Level')
+  add(select,'option',it?'Tutti i livelli':'All levels').value=''
+  for(const lvl of new Set(data.curriculum.map(row=>row.level))) add(select,'option',lvl)
+
+  const summary=add(panel,'p','','search-summary')
   summary.setAttribute('role','status')
-  const results=add(panel,'div')
+  const results=add(panel,'div','','search-results')
   const catalog=new Map(data.curriculum.map(row=>[row.slug,row]))
-  function filter() {
-    const term = search.value.trim().toLowerCase()
-    const matches=data.curriculum.filter(r=>(!select.value||r.level===select.value) &&
+
+  function filter(){
+    const term=search.value.trim().toLowerCase()
+    const matches=data.curriculum.filter(r=>(!select.value||r.level===select.value)&&
       [r.chapter,r.objective,r.example,r.slug,r.prerequisites].join(' ').toLowerCase().includes(term))
-    summary.textContent=matches.length+' / '+data.curriculum.length+' obiettivi'
+    summary.textContent=matches.length+' / '+data.curriculum.length+(it?' obiettivi':' objectives')
     results.replaceChildren()
-    for (const [chapter, rows] of Map.groupBy(matches,r=>r.level+' · '+r.chapter)) {
-      const group=add(results,'details')
-      group.open=!!term || !!select.value
+    if(!matches.length){
+      add(results,'p',it?'Nessun risultato trovato.':'No matching results.','search-empty')
+      return
+    }
+    for(const [chapter,rows] of Map.groupBy(matches,r=>r.level+' · '+r.chapter)){
+      const group=add(results,'details','','search-group')
+      group.open=!!term||!!select.value||matches.length<=12
       add(group,'summary',chapter+' ('+rows.length+')')
-      for (const row of rows) {
-        const card=add(group,'section')
-        if (row.level===level) button(card,row.objective,()=>go('lesson',row.slug),'link')
-        else add(card,'a',row.objective).href=lessonUrl(row)
-        add(card,'p',row.example).lang='en'
-        if (row.prerequisites) add(card,'div','Prima · '+row.prerequisites.split(' ').map(id=>catalog.get(id).objective).join(' · '))
-        add(card,'small','Confronto · '+row.evidence)
+      for(const row of rows){
+        const card=add(group,'article','','search-card')
+        if(row.level===level) button(card,row.objective,()=>go('lesson',row.slug),'link search-card-title')
+        else{
+          const a=add(card,'a',row.objective,'search-card-title')
+          a.href=lessonUrl(row)
+        }
+        if(row.example)add(card,'p',row.example,'search-card-example').lang=targetLang
+        if(row.prerequisites){
+          const reqs=row.prerequisites.split(' ').map(id=>catalog.get(id)?.objective).filter(Boolean)
+          if(reqs.length)add(card,'small',(it?'Prima: ':'Prerequisites: ')+reqs.join(' · '))
+        }
       }
     }
   }
-  panel.ontoggle=()=>{if (panel.open && !summary.textContent) filter()}
   search.oninput=select.onchange=filter
+  filter()
+  requestAnimationFrame(()=>search.focus({preventScroll:true}))
 }
 
 function scorecard() {
@@ -439,7 +489,7 @@ function scorecard() {
   const topbarMeta=add(topbar,'div','','lesson-topbar-meta')
   topbarMeta.append(shareButton(
     'Poliglotta · '+level+' · '+t('scorecard'),
-    it?done+' su '+total+' lezioni completate in Inglese '+level+'.':done+' of '+total+' lessons completed in English '+level+'.'
+    it?done+' su '+total+' lezioni completate in '+(courseMeta.it||courseMeta.native)+' '+level+'.':done+' of '+total+' lessons completed in '+(courseMeta.en||courseMeta.native)+' '+level+'.'
   ))
   add(topbarMeta,'span',t('scorecard'),'lesson-pill')
 
@@ -472,13 +522,21 @@ function scorecard() {
     ?done+' su '+total+' lezioni praticate in '+stats.chapters.length+' capitoli.'
     :done+' of '+total+' lessons practised across '+stats.chapters.length+' chapters.')
   const heroActions=add(heroBody,'div','','actions')
-  if(stats.action==='resume') button(heroActions,t('resume'),()=>go('quiz'),'primary')
+  if(stats.action==='resume'){
+    const rBtn=button(heroActions,t('study'),()=>go('quiz'),'primary')
+    rBtn.title=t('resume')
+    rBtn.setAttribute('aria-label',t('study')+' · '+t('resume'))
+  }
   if(stats.action==='review') button(heroActions,t('retry'),()=>start('review'),'primary')
   if(stats.action==='scheduled')button(heroActions,t('due')+' · '+stats.rotation.due.length,()=>start('scheduled'),'primary')
   if(stats.action==='chapter') button(heroActions,t('chapter')+' · '+title(stats.ready),()=>start('chapter',stats.ready),'primary')
-  if(stats.action==='lesson') button(heroActions,t('study')+' · '+lesson(stats.next).title,()=>go('lesson',stats.next),'primary')
-  if(stats.action==='final') button(heroActions,t('final'),()=>start('final'),'primary')
-  if(stats.action==='done') add(heroActions,'span',t('done'),'sc-badge sc-badge-good')
+  if(stats.action==='lesson'&&stats.next){
+    const sBtn=button(heroActions,t('study'),()=>go('lesson',stats.next),'primary')
+    sBtn.title=t('study')+' · '+lesson(stats.next).title
+    sBtn.setAttribute('aria-label',sBtn.title)
+  }
+  if(stats.action==='final'&&total>0) button(heroActions,t('final'),()=>start('final'),'primary')
+  if(stats.action==='done'&&total>0) add(heroActions,'span',t('done'),'sc-badge sc-badge-good')
   if(state.tests.final) add(heroActions,'span',t('last')+' · '+state.tests.final,'sc-badge')
 
   // 4 KPI summary cards with inline SVG icons
@@ -639,29 +697,33 @@ function tools(){
     'tools-id-note')
 
   const ankiActions=add(front,'div','','actions')
-  btnIcon(ankiActions,[['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}]],
+  const dlAnki=btnIcon(ankiActions,[['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}]],
     it?'Scarica mazzo Anki · '+level+' (TSV)':'Download Anki deck · '+level+' (TSV)',
     ()=>download(),'primary')
-  button(ankiActions,it?'Anteprima Note Type ↻':'Preview Note Type ↻',()=>setFlipped(true),'anki-flip-btn')
+  dlAnki.disabled=!data.path.length
+  const flipBtn=button(ankiActions,it?'Anteprima Note Type ↻':'Preview Note Type ↻',()=>setFlipped(true),'anki-flip-btn')
+  flipBtn.disabled=!data.path.length
 
-  const sampleSlug=data.path[0].slug
-  const sampleInfo=lesson(sampleSlug)
+  const sampleSlug=data.path[0]?.slug
   const previewHead=add(back,'div','','anki-preview-head anki-back-head')
   add(previewHead,'strong',it?'Tipo di nota · Esempio':'Note type · Example')
   button(previewHead,it?'← Torna all’export':'← Back to export',()=>setFlipped(false),'anki-flip-btn')
-  const sampleBack=sampleInfo.corpo.replace(/^>\s*/gm,'').replace(/\s+/g,' ').trim()
-  const truncatedBack=sampleBack.length>200?sampleBack.slice(0,200).trimEnd()+'…':sampleBack
-  const previewFields=[
-    ['Field 1 · ID','en-'+code+'-'+sampleSlug+'-'+state.lang,'is-meta'],
-    ['Field 2 · '+(it?'Fronte':'Front'),sampleInfo.title,'is-body'],
-    ['Field 3 · '+(it?'Retro':'Back'),truncatedBack,'is-body'],
-    ['Field 4 · '+(it?'Tag':'Tags'),'Poliglotta::English::'+level+'::'+sampleSlug,'is-meta'],
-  ]
-  const fieldGrid=add(back,'div','','anki-field-grid')
-  for(const [label,val,valCls] of previewFields){
-    const row=add(fieldGrid,'div','','anki-field')
-    add(row,'span',label,'anki-field-label')
-    add(row,'div',val,'anki-field-val '+valCls)
+  if(sampleSlug){
+    const sampleInfo=lesson(sampleSlug)
+    const sampleBack=sampleInfo.corpo.replace(/^>\s*/gm,'').replace(/\s+/g,' ').trim()
+    const truncatedBack=sampleBack.length>200?sampleBack.slice(0,200).trimEnd()+'…':sampleBack
+    const previewFields=[
+      ['Field 1 · ID',courseCode+'-'+code+'-'+sampleSlug+'-'+state.lang,'is-meta'],
+      ['Field 2 · '+(it?'Fronte':'Front'),sampleInfo.title,'is-body'],
+      ['Field 3 · '+(it?'Retro':'Back'),truncatedBack,'is-body'],
+      ['Field 4 · '+(it?'Tag':'Tags'),'Poliglotta::'+(courseMeta.en||courseMeta.native)+'::'+level+'::'+sampleSlug,'is-meta'],
+    ]
+    const fieldGrid=add(back,'div','','anki-field-grid')
+    for(const [label,val,valCls] of previewFields){
+      const row=add(fieldGrid,'div','','anki-field')
+      add(row,'span',label,'anki-field-label')
+      add(row,'div',val,'anki-field-val '+valCls)
+    }
   }
 
   // Card 2: Personal progress backup & cloud sync (structured in 2 clean subsections)
@@ -676,7 +738,7 @@ function tools(){
   const bakActions=add(localSub,'div','','actions')
   btnIcon(bakActions,[['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}]],
     it?'Esporta backup '+level+' (JSON)':'Export '+level+' backup (JSON)',
-    ()=>exportFile('poliglotta-'+code+'.json',backup(state,code),'application/json'),'primary')
+    ()=>exportFile(snapshotName,backup(state,code,courseCode),'application/json'),'primary')
   const input=add(bakActions,'input')
   input.type='file';input.accept='.json';input.hidden=true
   btnIcon(bakActions,[['path',{d:'M12 21V9m-5 5 5-5 5 5M4 5h16'}]],t('import'),()=>input.click())
@@ -695,7 +757,7 @@ function tools(){
     try{
       if(file.size>4000000)throw Error()
       const progress=await file.text()
-      state=mergeProgress(state,progress,data.path,data.en,code)
+      state=mergeProgress(state,progress,data.path,data.en,code,courseCode)
       render()
       go('tools')
       const s=main.querySelector('.tools-status')
@@ -718,7 +780,7 @@ function tools(){
 }
 
 function placementRow(){
-  try{return JSON.parse(localStorage.getItem('polyglotta.placement.en.v1'))?.results.find(r=>r.level===level)}catch{}
+  try{return JSON.parse(localStorage.getItem('polyglotta.placement.'+courseCode+'.v1'))?.results.find(r=>r.level===level)}catch{}
 }
 function contribute(){
   const langName=allLocales[selectedUi]||selectedUi.toUpperCase()
@@ -747,56 +809,367 @@ function contribute(){
   button(llm,u('cLlmCta'),openAuth,'primary')
 }
 
+function missingBanner(parent){
+  if(!selectedUi||explainReady.has(selectedUi))return
+  const uiCode=selectedUi.toUpperCase()
+  const ban=add(parent,'div','','missing-banner')
+  const msg=state.lang==='it'
+    ?('Traduzioni mancanti in '+uiCode+'. Clicca per proporne una'+(readSessionToken()?'':' (accesso richiesto)')+'.')
+    :('Missing '+uiCode+' translations. Click to suggest one'+(readSessionToken()?'':' (sign in required)')+'.')
+  add(ban,'span','⚠ '+msg)
+  const btn=button(ban,'⚠ Missing '+uiCode+' · Click to suggest',()=>{
+    if(!readSessionToken()){
+      if(typeof window.poliglottaOpenAccount==='function')window.poliglottaOpenAccount('login')
+      return
+    }
+    go('contribute')
+  },'missing-suggest-btn')
+  btn.title=readSessionToken()?'Suggest a '+uiCode+' translation':'Sign in to suggest a '+uiCode+' translation'
+}
+function cloneRailBtn(link,slot,preserveView=true){
+  if(!link)return
+  const m=(link.getAttribute('href')||'').match(/\.\.\/([a-z0-9]+)\//i)
+  const targetLvl=m?m[1].toLowerCase():''
+  const ready=!courseMeta.readyLevels||!targetLvl||courseMeta.readyLevels.includes(targetLvl)
+  if(ready){
+    const c=link.cloneNode(true)
+    c.className='map-rail-btn'
+    if(!preserveView)c.setAttribute('href',(link.getAttribute('href')||'').split('?')[0])
+    slot.append(c)
+  }else{
+    const disabled=add(slot,'span','','map-rail-btn is-disabled')
+    disabled.setAttribute('aria-disabled','true')
+    if(link.getAttribute('rel'))disabled.setAttribute('rel',link.getAttribute('rel'))
+    for(const child of link.childNodes)disabled.append(child.cloneNode(true))
+  }
+}
+const vocabKey='polyglotta.vocab.'+courseCode+'.'+code+'.v1'
+const listeningKey='polyglotta.listening.'+courseCode+'.'+code+'.v1'
+function readFlagMap(k){
+  try{
+    const parsed=JSON.parse(localStorage.getItem(k)||'{}')
+    return parsed&&typeof parsed==='object'&&!Array.isArray(parsed)?parsed:{}
+  }catch{return {}}
+}
+function saveFlagMap(k,map){
+  try{
+    localStorage.setItem(k,JSON.stringify(map))
+    window.dispatchEvent(new Event('poliglotta:progress'))
+  }catch{}
+}
+function levelHub(){
+  const it=state.lang==='it'
+  const modules=data.levelModules||{vocabulary:[],listening:[]}
+  const vocabItems=Array.isArray(modules.vocabulary)?modules.vocabulary:[]
+  const listenItems=Array.isArray(modules.listening)?modules.listening:[]
+  const vocabMap=readFlagMap(vocabKey)
+  const listenMap=readFlagMap(listeningKey)
+  const vocabDone=vocabItems.filter(v=>vocabMap[v.id]).length
+  const vocabPct=vocabItems.length?Math.round((vocabDone/vocabItems.length)*100):0
+  const listenDone=listenItems.filter(v=>listenMap[v.id]).length
+  const listenPct=listenItems.length?Math.round((listenDone/listenItems.length)*100):0
+
+  const placement=placementRow()
+  const credited=new Set(placement?.credited)
+  const covered=x=>state.scores[x.slug]||credited.has(x.slug)
+  const gDone=data.path.filter(covered).length
+  const gTotal=data.path.length
+  const gPct=gTotal?Math.round((gDone/gTotal)*100):0
+  const nextLesson=studyPath.find(x=>!covered(x))||studyPath[0]
+  const hasRun=Boolean(state.run&&state.run.position<state.run.queue.length)
+
+  const mast=line('div','','map-hero')
+  add(mast,'h1',(courseMeta[state.lang]||courseMeta.native)+' · '+level)
+  missingBanner(mast)
+
+  const actionBar=add(mast,'div','','map-action-bar')
+  const prevSlot=add(actionBar,'div','','map-rail-prev')
+  const rails=document.querySelector('nav.level-rails')
+  cloneRailBtn(rails?.querySelector('a[rel="prev"]'),prevSlot,false)
+
+  const buttons=add(actionBar,'div','','actions map-actions-center')
+  const studyBtn=btnIcon(
+    buttons,
+    [['polygon',{points:'6 4 20 12 6 20 6 4'}]],
+    u('study'),
+    ()=>hasRun?go('quiz'):(nextLesson?go('lesson',nextLesson.slug):go('map')),
+    'primary'
+  )
+  studyBtn.dataset.agentAction='study-next'
+  studyBtn.disabled=!hasRun&&!nextLesson
+  if(data.curriculum.length){
+    const searchBtn=btnIcon(buttons,[['circle',{cx:'11',cy:'11',r:'7'}],['line',{x1:'16.5',y1:'16.5',x2:'21',y2:'21'}]],it?'Cerca':'Search',()=>go('search'))
+    searchBtn.dataset.agentAction='open-search'
+  }
+  const progBtn=btnIcon(buttons,[['path',{d:'M18 20V10M12 20V4M6 20v-6'}]],u('myProgress'),()=>go('scorecard'))
+  progBtn.dataset.agentAction='open-progress'
+
+  const nextSlot=add(actionBar,'div','','map-rail-next')
+  cloneRailBtn(rails?.querySelector('a[rel="next"]'),nextSlot,false)
+
+  const grid=line('div','','level-hub-grid')
+
+  const makeCard=({titleText,badgeText,pct,desc,btnLabel,onOpen,iconPaths,disabled=false,extraPlay=null})=>{
+    const card=add(grid,'section','','hub-card'+(disabled?' is-disabled':''))
+    const head=add(card,'div','','hub-card-head')
+    const iconWrap=add(head,'span','','hub-card-icon')
+    iconWrap.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'},iconPaths))
+    add(head,'h2',titleText)
+    add(card,'p',desc,'hub-card-desc')
+    const meta=add(card,'div','','hub-card-meta')
+    add(meta,'span',badgeText)
+    add(meta,'strong',pct+'%')
+    const track=add(card,'div','','sc-bar-track')
+    const fill=add(track,'div','','sc-bar-fill')
+    fill.style.width=pct+'%'
+    const foot=add(card,'div','','hub-card-foot')
+    const openB=button(foot,btnLabel,onOpen,'primary')
+    openB.disabled=disabled
+    if(extraPlay)foot.append(extraPlay)
+  }
+
+  let gPlay=null
+  if(nextLesson){
+    gPlay=button(document.createElement('div'),'▶',()=>go('lesson',nextLesson.slug),'chapter-play-btn')
+    gPlay.title=u('study')+' · '+lesson(nextLesson.slug).title
+    gPlay.setAttribute('aria-label',gPlay.title)
+  }
+  makeCard({
+    titleText:it?'Grammatica':'Grammar',
+    badgeText:gDone+' / '+gTotal+(it?' lezioni':' lessons'),
+    pct:gPct,
+    desc:it?'Regole, tabelle, esempi commentati, scenari e verifiche per capitolo.':'Rules, tables, commented examples, contexts, and chapter tests.',
+    btnLabel:it?'Apri Grammatica':'Open Grammar',
+    onOpen:()=>go('map'),
+    iconPaths:[['path',{d:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15'}]],
+    extraPlay:gPlay,
+  })
+  makeCard({
+    titleText:it?'Lessico & Frequenza':'Vocabulary & Frequency',
+    badgeText:vocabDone+' / '+vocabItems.length+(it?' parole':' words'),
+    pct:vocabPct,
+    desc:it?'Parole ad alta frequenza del livello con traduzione, esempio e pronuncia.':'High-frequency words for this level with translation, examples, and audio.',
+    btnLabel:it?'Apri Lessico':'Open Vocabulary',
+    onOpen:()=>go('vocabulary'),
+    iconPaths:[['path',{d:'M4 6h16M4 12h16M4 18h10'}]],
+  })
+  makeCard({
+    titleText:it?'Ascolto immersivo':'Immersive Listening',
+    badgeText:listenDone+' / '+listenItems.length+(it?' attività':' items'),
+    pct:listenPct,
+    desc:it?'Dialoghi brevi con audio TTS, trascrizioni e risorse gratuite selezionate.':'Short TTS dialogues, transcripts, and curated free listening resources.',
+    btnLabel:it?'Apri Ascolto':'Open Listening',
+    onOpen:()=>go('listening'),
+    iconPaths:[['path',{d:'M3 18v-6a9 9 0 0 1 18 0v6'}],['path',{d:'M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z'}]],
+  })
+}
+function vocabularyView(){
+  const it=state.lang==='it'
+  const items=(data.levelModules?.vocabulary)||[]
+  const known=readFlagMap(vocabKey)
+  const done=items.filter(v=>known[v.id]).length
+  const pct=items.length?Math.round((done/items.length)*100):0
+
+  const topbar=line('div','','lesson-topbar scenario-topbar')
+  button(topbar,'← '+level,()=>go('hub'),'lesson-back')
+  add(topbar,'span',done+' / '+items.length+' · '+pct+'%','lesson-pill')
+
+  const head=line('div','','tools-head')
+  add(head,'h1',it?'Lessico & Frequenza':'Vocabulary & Frequency')
+  add(head,'p',it?'Parole chiave ad alta frequenza per il livello '+level+'.':'High-frequency core words for level '+level+'.')
+
+  if(!items.length){
+    const empty=line('section','','map-empty-card')
+    add(empty,'p',it?'La lista di frequenza per questo livello è in preparazione.':'The frequency list for this level is being prepared.')
+    button(empty,'← '+level,()=>go('hub'),'lesson-back')
+    return
+  }
+
+  const bar=line('div','','search-bar vocab-filter-bar')
+  const search=add(bar,'input')
+  search.type='search'
+  search.placeholder=it?'Filtra parole o traduzioni…':'Filter words or meanings…'
+  search.setAttribute('aria-label',search.placeholder)
+  const mode=add(bar,'select')
+  mode.setAttribute('aria-label',it?'Stato':'Status')
+  add(mode,'option',it?'Tutte':'All').value='all'
+  add(mode,'option',it?'Da imparare':'To learn').value='todo'
+  add(mode,'option',it?'Conosciute':'Known').value='done'
+
+  const grid=line('div','','vocab-grid')
+  function draw(){
+    const q=search.value.trim().toLowerCase()
+    const filter=mode.value
+    const cur=readFlagMap(vocabKey)
+    grid.replaceChildren()
+    const list=items.filter(v=>{
+      if(filter==='done'&&!cur[v.id])return false
+      if(filter==='todo'&&cur[v.id])return false
+      if(!q)return true
+      return [v.word,v.it,v.en,v.pos,v.example].join(' ').toLowerCase().includes(q)
+    })
+    if(!list.length){
+      add(grid,'p',it?'Nessuna parola trovata.':'No matching words.','search-empty')
+      return
+    }
+    for(const item of list){
+      const isKnown=!!cur[item.id]
+      const card=add(grid,'article','','vocab-card'+(isKnown?' is-known':''))
+      const top=add(card,'div','','vocab-card-head')
+      const w=add(top,'strong',item.word,'vocab-word')
+      w.lang=targetLang
+      const audio=createAudioButton(item.word,targetLang,state.lang)
+      if(audio)top.append(audio)
+      add(top,'span',item.pos,'pg-pill')
+      add(card,'div',it?item.it:item.en,'vocab-meaning')
+      if(item.example){
+        const exRow=add(card,'div','','sentence-row vocab-example-row')
+        const ex=add(exRow,'span',item.example,'vocab-example')
+        ex.lang=targetLang
+        const exAudio=createAudioButton(item.example,targetLang,state.lang)
+        if(exAudio)exRow.append(exAudio)
+      }
+      const toggle=button(card,isKnown?(it?'✓ Conosciuta':'✓ Known'):(it?'○ Segna conosciuta':'○ Mark known'),()=>{
+        const nextMap=readFlagMap(vocabKey)
+        if(nextMap[item.id])delete nextMap[item.id]
+        else nextMap[item.id]=true
+        saveFlagMap(vocabKey,nextMap)
+        render()
+      },isKnown?'vocab-toggle is-known':'vocab-toggle')
+      toggle.setAttribute('aria-pressed',String(isKnown))
+    }
+  }
+  search.oninput=mode.onchange=draw
+  draw()
+}
+function listeningView(){
+  const it=state.lang==='it'
+  const items=(data.levelModules?.listening)||[]
+  const doneMap=readFlagMap(listeningKey)
+  const done=items.filter(v=>doneMap[v.id]).length
+  const pct=items.length?Math.round((done/items.length)*100):0
+
+  const topbar=line('div','','lesson-topbar scenario-topbar')
+  button(topbar,'← '+level,()=>go('hub'),'lesson-back')
+  add(topbar,'span',done+' / '+items.length+' · '+pct+'%','lesson-pill')
+
+  const head=line('div','','tools-head')
+  add(head,'h1',it?'Ascolto immersivo':'Immersive Listening')
+  add(head,'p',it?'Dialoghi brevi e risorse audio gratuite per il livello '+level+'.':'Short dialogues and curated free listening resources for level '+level+'.')
+
+  if(!items.length){
+    const empty=line('section','','map-empty-card')
+    add(empty,'p',it?'Le risorse di ascolto per questo livello sono in preparazione.':'Listening resources for this level are being prepared.')
+    button(empty,'← '+level,()=>go('hub'),'lesson-back')
+    return
+  }
+
+  const grid=line('div','','listening-grid')
+  for(const item of items){
+    const isDone=!!doneMap[item.id]
+    const card=add(grid,'article','','listening-card'+(isDone?' is-done':''))
+    const top=add(card,'div','','listening-card-head')
+    add(top,'span',item.type==='dialogue'?(it?'Dialogo TTS':'TTS Dialogue'):(item.source||(it?'Risorsa':'Resource')),'pg-pill')
+    add(card,'h2',it?item.titleIt:item.titleEn)
+    add(card,'p',it?item.descIt:item.descEn,'hub-card-desc')
+
+    if(item.type==='dialogue'&&Array.isArray(item.lines)){
+      const fullText=item.lines.join(' ')
+      const controlsRow=add(card,'div','','actions')
+      const playAudio=createAudioButton(fullText,targetLang,state.lang)
+      if(playAudio)controlsRow.append(playAudio)
+      const det=add(card,'details','','listening-transcript')
+      add(det,'summary',it?'Mostra trascrizione':'Show transcript')
+      for(const ln of item.lines){
+        const r=add(det,'div','','sentence-row listening-line')
+        const s=add(r,'span',ln)
+        s.lang=targetLang
+        const a=createAudioButton(ln,targetLang,state.lang)
+        if(a)r.append(a)
+      }
+      if(item.tipIt||item.tipEn){
+        add(card,'small',it?item.tipIt:item.tipEn,'listening-tip')
+      }
+    }else if(item.url&&/^https:\/\//.test(item.url)){
+      const link=add(card,'a',it?'Apri risorsa ↗':'Open resource ↗','lesson-back')
+      link.href=item.url
+      link.target='_blank'
+      link.rel='noopener noreferrer'
+    }
+
+    const foot=add(card,'div','','hub-card-foot')
+    const toggle=button(foot,isDone?(it?'✓ Completato':'✓ Completed'):(it?'○ Segna completato':'○ Mark completed'),()=>{
+      const nextMap=readFlagMap(listeningKey)
+      if(nextMap[item.id])delete nextMap[item.id]
+      else nextMap[item.id]=true
+      saveFlagMap(listeningKey,nextMap)
+      render()
+    },isDone?'vocab-toggle is-known':'vocab-toggle')
+    toggle.setAttribute('aria-pressed',String(isDone))
+  }
+}
 function map() {
   const it=state.lang==='it'
   const isUntranslated=Boolean(selectedUi&&!explainReady.has(selectedUi))
   const missText=missingLabel[selectedUi]||'Translation missing'
+  if(state.run&&state.run.position>=state.run.queue.length)delete state.run
   const placement=placementRow()
   const credited=new Set(placement?.credited)
   const covered=x=>state.scores[x.slug]||credited.has(x.slug)
   const done = data.path.filter(covered).length
   const total = data.path.length
   const pct = total?Math.round((done/total)*100):0
+  const levelFinalSize=data.path.length&&data.exam[data.path[0].slug]?.length>=4
+    ? finalSize(data.path.length)
+    : data.path.reduce((s,r)=>s+(data.en[r.slug]?.questions?.length||0),0)
 
   const mast=line('div','','map-hero')
   add(mast,'h1',t('intro'))
+  missingBanner(mast)
 
   const actionBar=add(mast,'div','','map-action-bar')
   const prevSlot=add(actionBar,'div','','map-rail-prev')
   const rails=document.querySelector('nav.level-rails')
-  const prevLink=rails?.querySelector('a[rel="prev"]')
-  if(prevLink){
-    const c=prevLink.cloneNode(true)
-    c.className='map-rail-btn'
-    prevSlot.append(c)
-  }
+  cloneRailBtn(rails?.querySelector('a[rel="prev"]'),prevSlot)
 
   const buttons = add(actionBar,'div','','actions map-actions-center')
-  const next=studyPath.find(x=>!covered(x))
-  if (state.run){
-    const b=btnIcon(buttons,[['polygon',{points:'6 4 20 12 6 20 6 4'}]],u('resume'),()=>go('quiz'),'primary')
-    b.dataset.agentAction='resume'
-  } else if (next){
-    const nextLabel=isUntranslated?('⚑ '+missText):(u('study')+' · '+lesson(next.slug).title)
-    const b=btnIcon(buttons,[['polygon',{points:'6 4 20 12 6 20 6 4'}]],nextLabel,()=>go('lesson',next.slug),'primary')
-    b.dataset.agentAction='study-next'
+  const firstTarget=list=>list.find(x=>!covered(x))||list[0]
+  const next=firstTarget(studyPath)
+  const hasRun=Boolean(state.run&&state.run.position<state.run.queue.length)
+  const studyBtn=btnIcon(
+    buttons,
+    [['polygon',{points:'6 4 20 12 6 20 6 4'}]],
+    u('study'),
+    ()=>hasRun?go('quiz'):(next?go('lesson',next.slug):null),
+    'primary'
+  )
+  studyBtn.dataset.agentAction='study-next'
+  studyBtn.disabled=!hasRun&&!next
+  if(hasRun){
+    studyBtn.title=u('resume')
+    studyBtn.setAttribute('aria-label',u('study')+' · '+u('resume'))
+  }else if(next){
+    studyBtn.title=u('study')+' · '+lesson(next.slug).title
+    studyBtn.setAttribute('aria-label',studyBtn.title)
   }
   const progBtn=btnIcon(buttons,[['path',{d:'M18 20V10M12 20V4M6 20v-6'}]],u('myProgress'),()=>go('scorecard'))
   progBtn.dataset.agentAction='open-progress'
   const toolsBtn=btnIcon(buttons,[['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}]],u('ankiBackup'),()=>go('tools'))
   toolsBtn.dataset.agentAction='open-tools'
-  btnIcon(buttons,[['circle',{cx:'12',cy:'12',r:'9'}],['path',{d:'M9 12l2 2 4-4'}]],u('finalTest')+' · '+finalSize(total),()=>start('final'))
+  const finalLabel=levelFinalSize?(u('finalTest')+' · '+levelFinalSize):u('finalTest')
+  const finalBtn=btnIcon(buttons,[['circle',{cx:'12',cy:'12',r:'9'}],['path',{d:'M9 12l2 2 4-4'}]],finalLabel,()=>start('final'))
+  finalBtn.disabled=!levelFinalSize
+  if(data.curriculum.length){
+    const searchBtn=btnIcon(buttons,[['circle',{cx:'11',cy:'11',r:'7'}],['line',{x1:'16.5',y1:'16.5',x2:'21',y2:'21'}]],it?'Cerca':'Search',()=>go('search'))
+    searchBtn.dataset.agentAction='open-search'
+    searchBtn.title=(it?'Cerca nel curriculum':'Search curriculum')+' (Ctrl+K)'
+  }
   if (state.pending.length) button(buttons,t('retry')+' · '+state.pending.length,()=>start('review'))
   const due=calendar(state.schedule,state.pending).due
   if(due.length)button(buttons,t('due')+' · '+due.length,()=>start('scheduled'))
 
   const nextSlot=add(actionBar,'div','','map-rail-next')
-  const nextLink=rails?.querySelector('a[rel="next"]')
-  if(nextLink){
-    const c=nextLink.cloneNode(true)
-    c.className='map-rail-btn'
-    nextSlot.append(c)
-  }
+  cloneRailBtn(rails?.querySelector('a[rel="next"]'),nextSlot)
 
   // Prominent full-width progress bar card
   const barCard=add(mast,'div','','map-progress-card')
@@ -806,6 +1179,24 @@ function map() {
   const track=add(barCard,'div','','sc-bar-track map-bar-track')
   const fill=add(track,'div','','sc-bar-fill')
   fill.style.width=pct+'%'
+
+  if(hasRun){
+    const r=state.run
+    const runLabel=r.mode==='final'?t('final'):r.mode==='chapter'?title(r.scope):(lesson(r.scope)?.title||u('practice'))
+    const banner=add(mast,'div','','session-banner')
+    add(banner,'span',(it?'Sessione in sospeso · ':'Paused session · ')+runLabel+' ('+(r.position+1)+' / '+r.queue.length+')')
+    const bActs=add(banner,'div','','session-banner-actions')
+    button(bActs,it?'Riprendi':'Resume',()=>go('quiz'),'primary')
+    button(bActs,it?'Scarta':'Discard',()=>{delete state.run;render()})
+  }
+
+  if(total===0){
+    const empty=line('section','','map-empty-card')
+    add(empty,'p',it?'Lezioni in preparazione per questo livello.':'Lessons are being prepared for this level.')
+    const backLink=add(empty,'a',it?'← Torna ai livelli':'← Back to levels','lesson-back')
+    backLink.href='../index.html'
+    return
+  }
 
   // Main layout: stage-grouped 2-column chapter cards on LEFT, sticky Contents on RIGHT
   const book=line('div','','book-right')
@@ -827,6 +1218,11 @@ function map() {
     } else if(sIdx===0){
       add(sHead,'span',u('foundations'),'stage-note')
     }
+    const stageItems=entries.flatMap(e=>chapters.get(e.chapter))
+    const stageTarget=firstTarget(stageItems)
+    const sPlay=btnIcon(sHead,[['polygon',{points:'6 4 20 12 6 20 6 4'}]],u('study'),()=>go('lesson',stageTarget.slug),'stage-play-btn')
+    sPlay.title=u('study')+' · '+u('stage')+' '+(sIdx+1)+' ('+lesson(stageTarget.slug).title+')'
+    sPlay.setAttribute('aria-label',sPlay.title)
     const isTriple=entries.length===3
     const grid=add(stage,'div','','chapters-grid'+(entries.length===1?' single':isTriple?' triple':''))
     entries.forEach(({chapter,deps}, idx)=>{
@@ -846,7 +1242,12 @@ function map() {
       heading.id='chapter-'+items[0].slug
       heading.tabIndex=-1
       headings.set(chapter,heading)
-      add(cHead,'span',chDone+' / '+items.length+' · '+chPct+'%','chapter-count')
+      const cMeta=add(cHead,'div','','chapter-card-meta')
+      add(cMeta,'span',chDone+' / '+items.length+' · '+chPct+'%','chapter-count')
+      const chTarget=firstTarget(items)
+      const chPlay=button(cMeta,'▶',()=>go('lesson',chTarget.slug),'chapter-play-btn')
+      chPlay.title=u('study')+' · '+title(chapter)+' ('+lesson(chTarget.slug).title+')'
+      chPlay.setAttribute('aria-label',chPlay.title)
 
       const cTrack=add(card,'div','','sc-bar-track chapter-bar')
       const cFill=add(cTrack,'div','','sc-bar-fill')
@@ -874,11 +1275,16 @@ function map() {
       }
 
       const foot=add(card,'div','','chapter-card-foot')
-      button(foot,u('inContext'),()=>{
-        state.scenario={chapter,flip:Math.random()<0.5}
-        go('scenario')
-      },'chapter-foot-btn')
-      button(foot,u('chapterTest')+' · '+(items.length*2),()=>start('chapter',chapter),'chapter-foot-btn')
+      if(data.scenarios?.[chapter]){
+        button(foot,u('inContext'),()=>{
+          state.scenario={chapter,flip:Math.random()<0.5}
+          go('scenario')
+        },'chapter-foot-btn')
+      }
+      const chTestCount=items.reduce((s,r)=>s+Math.min(2,(data.exam[r.slug]||[]).length),0)
+      if(chTestCount>0){
+        button(foot,u('chapterTest')+' · '+chTestCount,()=>start('chapter',chapter),'chapter-foot-btn')
+      }
       if(state.tests[chapter])add(foot,'span',state.tests[chapter],'sc-badge sc-badge-good')
     })
   })
@@ -907,41 +1313,125 @@ function apply(slug){
   go('scenario',slug)
 }
 function scenario(){
+  const it=state.lang==='it'
   const target=state.scenario.application
-  const item=target?data.applications[target]:data.scenarios[state.scenario.chapter]
+  const chapter=state.scenario.chapter
+  const item=target?data.applications[target]:data.scenarios[chapter]
   if(target&&state.scenario.revision!==item.revision){
     state.scenario.revision=item.revision
     delete state.scenario.choice
   }
   const {slug,prompt,answer,alternative}=item
   const options=state.scenario.flip?[alternative,answer]:[answer,alternative]
-  line('div',level+' · '+title(state.scenario.chapter),'meta')
-  line('h1',t(target?'application':'scenario'))
-  line('p',t(target?'applyInfo':'unscored'))
-  line('p',prompt,'sentence').lang='en'
-  const choices=actions()
+  const chIdx=displayOrder.indexOf(chapter)
+  const chNum=String(chIdx+1).padStart(2,'0')
+  const totalCh=String(displayOrder.length).padStart(2,'0')
+  const chapterItems=chapters.get(chapter)||[]
+  const placement=placementRow()
+  const credited=new Set(placement?.credited)
+  const covered=x=>state.scores[x.slug]||credited.has(x.slug)
+  const chTarget=chapterItems.find(x=>!covered(x))||chapterItems[0]
+
+  const topbar=line('div','','lesson-topbar scenario-topbar')
+  const backBtn=button(topbar,target?('← '+lesson(slug).title):('← '+u('learningPath')),()=>target?go('lesson',slug):go('map'),'lesson-back')
+  backBtn.dataset.agentAction='scenario-back'
+  add(topbar,'span',target?t('application'):(t('scenario')+' · '+chNum+' / '+totalCh),'lesson-pill')
+
+  const card=line('section','','scenario-card')
+  add(card,'div',level+' · '+chNum+' · '+title(chapter),'meta')
+  add(card,'h1',target?(t('application')+' · '+lesson(slug).title):(title(chapter)+' — '+t('scenario')))
+  add(card,'p',t(target?'applyInfo':'unscored'),'scenario-lead')
+  const promptRow=add(card,'div','','sentence-row')
+  add(promptRow,'p',prompt,'sentence').lang=targetLang
+  const sAudio=createAudioButton(prompt.replace(/___/g,'…'),targetLang,state.lang)
+  if(sAudio)promptRow.append(sAudio)
+  const choices=add(card,'div','','actions scenario-options')
   const selected=state.scenario.choice
   for(const option of options){
+    const cls='option'+(selected?(option===answer?' is-correct':(option===selected?' is-wrong':'')):'')
     const b=button(choices,option,()=>{
       state.scenario.choice=option
       if(target)state.applications[slug]={revision:item.revision,ok:option===answer}
       render()
-    },'option')
-    b.lang='en'
+    },cls)
+    b.lang=targetLang
     b.disabled=!!selected
   }
   if(selected){
-    line('p',(selected===answer?t('correct'):t('review'))+' · '+selected,selected===answer?'good':'bad')
-    line('blockquote',prompt.replace('___',answer)).lang='en'
-    line('p',item[state.lang])
-    button(main,lesson(slug).title,()=>go('lesson',slug),'link')
+    const ok=selected===answer
+    const fb=add(card,'div','','scenario-feedback '+(ok?'is-good':'is-bad'))
+    add(fb,'strong',(ok?t('correct'):t('review'))+' · '+selected,ok?'good':'bad')
+    add(fb,'blockquote',prompt.replace('___',answer)).lang=targetLang
+    add(fb,'p',item[state.lang])
+    const fbActions=add(fb,'div','','actions scenario-feedback-actions')
+    button(fbActions,(it?'Ripassa la regola: ':'Review rule: ')+lesson(slug).title,()=>go('lesson',slug),'link')
+    button(fbActions,it?'Riprova':'Try again',()=>{
+      delete state.scenario.choice
+      state.scenario.flip=Math.random()<0.5
+      render()
+    })
   }
-  const nav=actions()
+  voteBar(target?(slug+'-apply'):(item.slug+'-scenario'),card)
+
+  const nav=line('div','','actions scenario-actions')
   if(target){
-    if(!selected)button(nav,lesson(slug).title,()=>go('lesson',slug))
+    button(nav,'← '+lesson(slug).title,()=>go('lesson',slug),'primary')
     button(nav,t('scorecard'),()=>go('scorecard'))
+    button(nav,'← '+u('learningPath'),()=>go('map'))
+  }else{
+    if(chTarget){
+      button(nav,'▶ '+u('study')+' · '+title(chapter),()=>go('lesson',chTarget.slug),'primary')
+    }
+    button(nav,u('chapterTest')+' · '+(chapterItems.length*2),()=>start('chapter',chapter))
+    button(nav,'← '+u('learningPath'),()=>go('map'))
   }
-  button(nav,t('map'),()=>go('map'))
+
+  if(target){
+    const pos=studyPath.findIndex(x=>x.slug===slug)
+    if(studyPath[pos-1]||studyPath[pos+1]){
+      const pager=line('nav','','lesson-pager')
+      pager.setAttribute('aria-label',it?'Navigazione tra lezioni':'Lesson navigation')
+      if(studyPath[pos-1]){
+        const prevBtn=button(pager,'',()=>go('lesson',studyPath[pos-1].slug),'lesson-pager-card lesson-pager-prev')
+        prevBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M19 12H5m6 6-6-6 6-6'}]]))
+        const txt=add(prevBtn,'span','','lesson-pager-text')
+        add(txt,'small',it?'Lezione precedente':'Previous lesson')
+        add(txt,'strong',lesson(studyPath[pos-1].slug).title)
+      }
+      if(studyPath[pos+1]){
+        const nextBtn=button(pager,'',()=>go('lesson',studyPath[pos+1].slug),'lesson-pager-card lesson-pager-next')
+        const txt=add(nextBtn,'span','','lesson-pager-text')
+        add(txt,'small',it?'Lezione successiva':'Next lesson')
+        add(txt,'strong',lesson(studyPath[pos+1].slug).title)
+        nextBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M5 12h14m-6-6 6 6-6 6'}]]))
+      }
+    }
+  }else if(chIdx>0||(chIdx>=0&&chIdx<displayOrder.length-1)){
+    const pager=line('nav','','lesson-pager')
+    pager.setAttribute('aria-label',it?'Situazioni del livello':'Level contexts')
+    if(chIdx>0){
+      const prevCh=displayOrder[chIdx-1]
+      const prevBtn=button(pager,'',()=>{
+        state.scenario={chapter:prevCh,flip:Math.random()<0.5}
+        go('scenario')
+      },'lesson-pager-card lesson-pager-prev')
+      prevBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M19 12H5m6 6-6-6 6-6'}]]))
+      const txt=add(prevBtn,'span','','lesson-pager-text')
+      add(txt,'small',it?'Situazione precedente':'Previous context')
+      add(txt,'strong',String(chIdx).padStart(2,'0')+' · '+title(prevCh))
+    }
+    if(chIdx>=0&&chIdx<displayOrder.length-1){
+      const nextCh=displayOrder[chIdx+1]
+      const nextBtn=button(pager,'',()=>{
+        state.scenario={chapter:nextCh,flip:Math.random()<0.5}
+        go('scenario')
+      },'lesson-pager-card lesson-pager-next')
+      const txt=add(nextBtn,'span','','lesson-pager-text')
+      add(txt,'small',it?'Situazione successiva':'Next context')
+      add(txt,'strong',String(chIdx+2).padStart(2,'0')+' · '+title(nextCh))
+      nextBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M5 12h14m-6-6 6 6-6 6'}]]))
+    }
+  }
 }
 
 function writing(slug,card){
@@ -987,7 +1477,7 @@ function writing(slug,card){
   }
   const solution=add(panel,'details')
   add(solution,'summary','Confronta con una possibile risposta')
-  add(solution,'blockquote',card.model).lang='en'
+  add(solution,'blockquote',card.model).lang=targetLang
   add(solution,'p',card.writingNotes[state.lang]).lang=state.lang
 }
 function read() {
@@ -1002,7 +1492,7 @@ function read() {
   const topbarMeta = add(topbar,'div','','lesson-topbar-meta')
   topbarMeta.append(shareButton(
     'Poliglotta · '+level+' · '+info.title,
-    state.lang==='it'?'Studia "'+info.title+'" in Inglese '+level+' su Poliglotta.':'Study "'+info.title+'" in English '+level+' on Poliglotta.'
+    state.lang==='it'?'Studia "'+info.title+'" in '+(courseMeta.it||courseMeta.native)+' '+level+' su Poliglotta.':'Study "'+info.title+'" in '+(courseMeta.en||courseMeta.native)+' '+level+' on Poliglotta.'
   ))
   const countText = state.lang==='it'
     ? 'Lezione '+(pos+1)+' di '+data.path.length
@@ -1026,6 +1516,7 @@ function read() {
   })
 
   const article = add(layout,'article','','lesson-article')
+  missingBanner(article)
   add(article,'h1',info.title)
 
   if(info.prerequisites.length){
@@ -1042,44 +1533,12 @@ function read() {
     }
   }
 
-  const blocks = info.corpo.trim().split(/\n\n+/).map(p=>p.trim()).filter(Boolean)
-  let sawLead = false
-  let sawExampleHeading = false
-  for(let i=0;i<blocks.length;i++){
-    const block = blocks[i]
-    if(block.startsWith('> ')){
-      if(!sawExampleHeading){
-        add(article,'div',state.lang==='it'?'Esempi commentati':'Examples','lesson-examples-heading')
-        sawExampleHeading=true
-      }
-      const card = add(article,'div','','example-card')
-      const row = add(card,'div','','example-card-en')
-      add(row,'span',block.slice(2)).lang='en'
-      add(row,'span','EN','example-card-badge')
-      if(blocks[i+1] && !blocks[i+1].startsWith('> ')){
-        const note=add(card,'p',blocks[i+1],'example-card-note')
-        const hide=state.lang==='it'?'Nascondi spiegazione':'Hide explanation'
-        const show=state.lang==='it'?'Perché?':'Why?'
-        const toggle=button(row,hide,()=>{
-          note.hidden=!note.hidden
-          toggle.textContent=note.hidden?show:hide
-          toggle.setAttribute('aria-expanded',String(!note.hidden))
-        })
-        toggle.setAttribute('aria-expanded','true')
-        i++
-      }
-    }else if(!sawLead){
-      add(article,'p',block,'lesson-lead')
-      sawLead=true
-    }else{
-      add(article,'p',block,'lesson-paragraph')
-    }
-  }
+  renderRichBlocks(article,info.corpo,{targetLang,uiLang:state.lang,isLesson:true})
 
   const cta = add(article,'div','','lesson-cta-card')
   add(cta,'h2',state.lang==='it'?'Metti in pratica':'Practise this rule')
   const bar = add(cta,'div','','actions')
-  button(bar,t('practice')+' · 10',()=>start('practice',slug),'primary')
+  button(bar,t('practice')+' · '+Math.min(10,info.questions.length),()=>start('practice',slug),'primary')
   if(data.applications)button(bar,t('application'),()=>apply(slug))
   if(state.run)button(bar,t('continueSession'),()=>go('quiz'))
   button(bar,t('singleDeck'),()=>download(slug),'link')
@@ -1088,7 +1547,9 @@ function read() {
 
   voteBar(slug,article)
 
-  if(studyPath[pos-1] || studyPath[pos+1]){
+  const nextLvl=nextReadyLevel()
+  const finalCount=levelFinalQuestionCount()
+  if(studyPath[pos-1] || studyPath[pos+1] || nextLvl || finalCount>0){
     const pager = add(article,'nav','','lesson-pager')
     pager.setAttribute('aria-label',state.lang==='it'?'Navigazione tra lezioni':'Lesson navigation')
     if(studyPath[pos-1]){
@@ -1103,6 +1564,19 @@ function read() {
       const txt=add(nextBtn,'span','','lesson-pager-text')
       add(txt,'small',state.lang==='it'?'Lezione successiva':'Next lesson')
       add(txt,'strong',lesson(studyPath[pos+1].slug).title)
+      nextBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M5 12h14m-6-6 6 6-6 6'}]]))
+    }else if(nextLvl){
+      const nextLink=add(pager,'a','','lesson-pager-card lesson-pager-next')
+      nextLink.href='../'+nextLvl+'/index.html?view=map'
+      const txt=add(nextLink,'span','','lesson-pager-text')
+      add(txt,'small',state.lang==='it'?'Prossimo livello':'Next level')
+      add(txt,'strong',nextLvl.toUpperCase())
+      nextLink.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M5 12h14m-6-6 6 6-6 6'}]]))
+    }else if(finalCount>0){
+      const nextBtn=button(pager,'',()=>start('final'),'lesson-pager-card lesson-pager-next')
+      const txt=add(nextBtn,'span','','lesson-pager-text')
+      add(txt,'small',state.lang==='it'?'Completamento livello':'Finish level')
+      add(txt,'strong',u('finalTest'))
       nextBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M5 12h14m-6-6 6 6-6 6'}]]))
     }
   }
@@ -1120,11 +1594,20 @@ function start(mode,scope='final') {
     const candidates = shuffle(lesson(scope).questions)
     for (const q of practice(candidates,state.attempts)) queue.push({slug:scope,id:q.id})
   } else if(mode==='final'){
-    queue.push(...finalQueue(data.path,data.en,shuffle))
+    if(data.path.length&&data.exam[data.path[0].slug]?.length>=4){
+      queue.push(...finalQueue(data.path,data.en,shuffle))
+    }else{
+      for(const {slug} of shuffle(data.path)){
+        for(const q of data.en[slug].questions)queue.push({slug,id:q.id})
+      }
+    }
+    if(!queue.length)return go('map')
   } else {
     for (const {slug} of chapters.get(scope)) {
-      for (const index of [0,1]) queue.push({slug,index,flip:Math.random()<0.5})
+      const n=Math.min(2,(data.exam[slug]||[]).length)
+      for (let index=0;index<n;index++) queue.push({slug,index,flip:Math.random()<0.5})
     }
+    if(!queue.length)return go('map')
   }
   state.run = {revision:data.quizRevision,mode,scope,queue:shuffle(queue),answers:[],position:0}
   go('quiz')
@@ -1162,14 +1645,19 @@ function quiz() {
   const response = r.answers[r.position]
   if (q.type==='error-id') line('p',t('correctWord'))
   if (q.task) line('p',t(q.task))
-  if (q.task!=='order' || response) line('p',q.prompt,'sentence').lang='en'
+  if (q.task!=='order' || response){
+    const promptRow=line('div','','sentence-row')
+    add(promptRow,'p',q.prompt,'sentence').lang=targetLang
+    const qAudio=createAudioButton(q.prompt.replace(/___/g,'…'),targetLang,state.lang)
+    if(qAudio)promptRow.append(qAudio)
+  }
   if (response) {
     const value = q.type==='mcq'?q.options[response.value]:response.value.replace(/^\d+:/,'')
     line('p',(response.ok?t('correct'):t('review'))+' · '+value,response.ok?'good':'bad')
     if(!response.ok&&q.type==='mcq'){
       const correct=line('div','','example-card')
       add(correct,'strong',state.lang==='it'?'Risposta corretta':'Correct answer')
-      add(correct,'p',q.options[q.answer],'example-card-en').lang='en'
+      add(correct,'p',q.options[q.answer],'example-card-en').lang=targetLang
       const why=q.distractors?.[response.value]
       if(why&&!q.explanation.includes(why))add(correct,'p',why,'example-card-note')
     }
@@ -1182,7 +1670,7 @@ function quiz() {
       if(!q.explanation.includes(blocks[0]))add(recap,'p',blocks[0])
       const example=blocks.findIndex(block=>block.startsWith('> '))
       if(example>=0){
-        add(recap,'blockquote',blocks[example].slice(2)).lang='en'
+        add(recap,'blockquote',blocks[example].slice(2)).lang=targetLang
         if(blocks[example+1]&&!blocks[example+1].startsWith('> '))add(recap,'p',blocks[example+1])
       }
     }
@@ -1190,7 +1678,7 @@ function quiz() {
     button(main,t('next'),()=>{r.position++;render()},'primary').focus()
   } else if (q.task==='order') {
     const assembled = line('p','…','sentence')
-    assembled.lang='en'
+    assembled.lang=targetLang
     assembled.setAttribute('aria-live','polite')
     const pieces = actions()
     const history = []
@@ -1207,7 +1695,7 @@ function quiz() {
         tile.disabled=true
         refresh()
       })
-      tile.lang='en'
+      tile.lang=targetLang
     }
     const bar = actions()
     const undo = button(bar,t('undo'),()=>{
@@ -1278,6 +1766,23 @@ function report(r) {
     if (next?.chapter===chapter) button(nav,t('continue'),()=>{delete state.run;go('lesson',next.slug)})
     else button(nav,t('chapterTest'),()=>{delete state.run;start('chapter',chapter)})
   }
+  if (r.mode==='chapter') {
+    const chIdx=displayOrder.indexOf(r.scope)
+    if(chIdx>=0&&chIdx<displayOrder.length-1){
+      const nextCh=displayOrder[chIdx+1]
+      const firstInNext=chapters.get(nextCh)?.[0]
+      if(firstInNext){
+        button(nav,(state.lang==='it'?'Capitolo successivo · ':'Next chapter · ')+title(nextCh),()=>{delete state.run;go('lesson',firstInNext.slug)})
+      }
+    }
+  }
+  if (r.mode==='final') {
+    const nextLvl=nextReadyLevel()
+    if(nextLvl){
+      const nextLink=add(nav,'a',(state.lang==='it'?'Prossimo livello · ':'Next level · ')+nextLvl.toUpperCase()+' →','lesson-back')
+      nextLink.href='../'+nextLvl+'/index.html?view=map'
+    }
+  }
   if (state.pending.length) button(nav,t('retry'),()=>{delete state.run;start('review')})
   const showCorrect=r.mode==='final'||r.mode==='chapter'
   const solved=showCorrect&&r.answers.some(a=>a.ok)?document.createElement('details'):null
@@ -1298,9 +1803,9 @@ function download(only) {
   for (const {slug} of data.path) {
     if(only&&only!==slug)continue
     const info=lesson(slug)
-    lines.push(['en-'+code+'-'+slug+'-'+state.lang,info.title,info.corpo.replace(/\s+/g,' '),'Polyglotta::English::'+level+'::'+slug].join('\t'))
+    lines.push([courseCode+'-'+code+'-'+slug+'-'+state.lang,info.title,info.corpo.replace(/\s+/g,' '),'Poliglotta::'+(courseMeta.en||courseMeta.native)+'::'+level+'::'+slug].join('\t'))
   }
-  exportFile('polyglotta-'+code+'-'+(only?only+'-':'')+state.lang+'.tsv',lines.join('\n')+'\n','text/tab-separated-values')
+  exportFile('polyglotta-'+(courseCode==='en'?'':courseCode+'-')+code+'-'+(only?only+'-':'')+state.lang+'.tsv',lines.join('\n')+'\n','text/tab-separated-values')
 }
 function exportFile(name,content,type) {
   const link=add(document.body,'a')
@@ -1325,8 +1830,8 @@ let settings=readSettings()
 const nativeLang=$('#lang')
 if(nativeLang)nativeLang.remove()
 const {langPicker,renderLangPicker,applyThemeUI,effectiveTheme}=readingDock({
-  allLocales,selected:()=>selectedUi,language:()=>state.lang,explainReady,add,settings,persistSettings,appearance,
-  onOpen:()=>{prefs.open=false},
+  allLocales,selected:()=>selectedUi,language:()=>state.lang,explainReady,add,settings,persistSettings,appearance:()=>{},
+  onOpen:()=>{},
   choose(lcode){
       selectedUi=lcode
       try{localStorage.setItem('polyglotta.ui',lcode)}catch{}
@@ -1410,6 +1915,39 @@ const snackbarMessages={
   tr:'Türkçe açıklamalar yakında geliyor — şimdilik İngilizce gösteriliyor.',
   it:'Le spiegazioni in italiano arriveranno presto — visualizzazione temporanea in inglese.',
 }
+const courseSwitcher=document.createElement('label')
+courseSwitcher.className='course-switcher'
+const courseLabelEl=add(courseSwitcher,'span','','course-switcher-label')
+const courseSelectEl=add(courseSwitcher,'select','','course-switcher-select')
+courseSelectEl.dataset.currentCourse=courseCode
+for(const c of COURSE_CATALOG){
+  const base=courseBaseLabel(c)
+  const opt=add(courseSelectEl,'option',base)
+  opt.value=c.code
+  if(c.code===courseCode)opt.selected=true
+  if(!c.ready){opt.disabled=true;opt.dataset.soonBase=base}
+}
+courseSelectEl.onchange=()=>{
+  const next=courseSelectEl.value
+  if(!next||next===courseCode)return
+  const targetCourse=COURSE_CATALOG.find(c=>c.code===next)
+  if(targetCourse?.readyLevels?.includes(code)){
+    const viewSuffix=state.page==='hub'?'':state.page==='vocabulary'?'?view=vocabulary':state.page==='listening'?'?view=listening':'?view=grammar'
+    location.href='../../'+next+'/'+code+'/index.html'+viewSuffix
+  }else{
+    location.href='../../'+next+'/index.html'
+  }
+}
+function syncCourseSwitcher(){
+  const lbl=COURSE_LABEL_I18N[selectedUi]||COURSE_LABEL_I18N.en
+  const soon=COURSE_SOON_I18N[selectedUi]||COURSE_SOON_I18N.en
+  courseLabelEl.textContent=lbl
+  courseSelectEl.setAttribute('aria-label',lbl.replace(/[:：\s]+$/,''))
+  courseSelectEl.querySelectorAll('option[data-soon-base]').forEach(opt=>{
+    opt.textContent=opt.dataset.soonBase+' · '+soon
+  })
+}
+controls.prepend(courseSwitcher)
 const contributeNavBtn=document.createElement('button')
 contributeNavBtn.type='button'
 contributeNavBtn.className='contribute-nav-btn'
@@ -1460,130 +1998,87 @@ function renderLangNotice(){
     snackbarTimer=null
   },7000)
 }
-const prefs=document.createElement('details')
-prefs.className='prefs'
-controls.append(prefs)
-prefs.ontoggle=()=>{if(prefs.open)langPicker.open=false}
-prefs.onkeydown=e=>{
-  if(e.key==='Escape'){prefs.open=false;prefs.querySelector('summary')?.focus()}
-}
-document.addEventListener('click',e=>{
-  if(!prefs.contains(e.target))prefs.open=false
-})
 function persistSettings(){
   try{localStorage.setItem(settingsKey,JSON.stringify(settings))}catch{$('#warning').textContent=t('storage')}
   writeWindowFallback({theme:settings.theme})
 }
-function appearance(){
-  prefs.replaceChildren()
-  const s=add(prefs,'summary','Aa')
-  s.setAttribute('aria-label',t('appearance'))
-  s.title=t('appearance')
-  const panel=add(prefs,'div','','prefs-panel')
-
-  const activeTheme=settings.theme||'auto'
-  const activeSize=String(settings.size||100)
-
-  const themeGroup=add(panel,'div','','prefs-group')
-  add(themeGroup,'span',t('appearance'),'prefs-kicker')
-  const themeGrid=add(themeGroup,'div','','prefs-pills prefs-pills-2')
-  themeGrid.setAttribute('role','group')
-  themeGrid.setAttribute('aria-label',t('appearance'))
-  const themeBtns=[]
-  for(const name of ['auto','paper','light','night']){
-    const b=button(themeGrid,'',()=>{
-      settings.theme=name
-      persistSettings()
-      syncUI()
-    },'prefs-pill')
-    add(b,'span','','prefs-swatch swatch-'+name).setAttribute('aria-hidden','true')
-    add(b,'span',t(name+'Theme'))
-    themeBtns.push([name,b])
-  }
-
-  const sizeGroup=add(panel,'div','','prefs-group')
-  add(sizeGroup,'span',t('fontSize'),'prefs-kicker')
-  const sizeRow=add(sizeGroup,'div','','prefs-pills prefs-pills-4')
-  sizeRow.setAttribute('role','group')
-  sizeRow.setAttribute('aria-label',t('fontSize'))
-  const sizeBtns=[]
-  for(const n of [100,112,125,150]){
-    const val=String(n)
-    const b=button(sizeRow,n+'%',()=>{
-      settings.size=val
-      persistSettings()
-      syncUI()
-    },'prefs-pill prefs-pill-center')
-    sizeBtns.push([val,b])
-  }
-
-  const focus=button(panel,t('quiet'),()=>{
-    settings.focus=!settings.focus
-    persistSettings()
-    syncUI()
-  },'prefs-focus-btn')
-
-  function syncUI(){
-    const curTheme=settings.theme||'auto'
-    const curSize=String(settings.size||100)
-    for(const [val,b] of themeBtns)b.setAttribute('aria-pressed',String(val===curTheme))
-    for(const [val,b] of sizeBtns)b.setAttribute('aria-pressed',String(val===curSize))
-    focus.setAttribute('aria-pressed',String(!!settings.focus))
-    applyThemeUI()
-  }
-  syncUI()
-}
 function syncThemeFromStorage(){
   for(const key of Object.keys(settings))delete settings[key]
   Object.assign(settings,readSettings())
-  appearance()
+  applyThemeUI()
 }
 window.addEventListener('pageshow',syncThemeFromStorage)
 window.addEventListener('storage',syncThemeFromStorage)
 function render() {
-  prefs.open=false
   langPicker.open=false
-  appearance()
+  applyThemeUI()
   renderLangPicker()
   renderLangNotice()
+  syncCourseSwitcher()
   main.dataset.page=state.page
   main.dataset.agentPage=state.page
   document.documentElement.lang = state.lang
   window.dispatchEvent(new CustomEvent('poliglotta:lang',{detail:selectedUi}))
+  const onHub=state.page==='hub'
   const onMap=state.page==='map'
+  const crumbCourse=$('.course-path a.languages')
+  if(crumbCourse)crumbCourse.textContent=courseMeta[state.lang]||courseMeta.native
   const crumbLevel=$('#crumb-level')
   if(crumbLevel){
     crumbLevel.textContent=level
-    crumbLevel.disabled=onMap
-    if(onMap)crumbLevel.setAttribute('aria-current','page')
+    crumbLevel.disabled=onHub
+    if(onHub)crumbLevel.setAttribute('aria-current','page')
     else crumbLevel.removeAttribute('aria-current')
-    crumbLevel.title=t('map')
+    crumbLevel.title=level
     crumbLevel.onclick=()=>{
       if(state.run && state.run.position===state.run.queue.length)delete state.run
-      go('map')
+      go('hub')
+    }
+    const secSep=$('#section-separator')
+    const secBtn=$('#crumb-section')
+    if(secSep&&secBtn){
+      const showSection=!onHub&&state.page!=='contribute'
+      secSep.hidden=secBtn.hidden=!showSection
+      if(showSection){
+        const isVocab=state.page==='vocabulary'
+        const isListen=state.page==='listening'
+        secBtn.textContent=isVocab?(state.lang==='it'?'Lessico':'Vocabulary'):isListen?(state.lang==='it'?'Ascolto':'Listening'):(state.lang==='it'?'Grammatica':'Grammar')
+        const atSectionRoot=onMap||isVocab||isListen
+        secBtn.disabled=atSectionRoot
+        if(atSectionRoot)secBtn.setAttribute('aria-current','page')
+        else secBtn.removeAttribute('aria-current')
+        secBtn.onclick=()=>go(isVocab?'vocabulary':isListen?'listening':'map')
+      }
     }
     const trail=$('#crumb-chapter')
-    trail.hidden=$('#chapter-separator').hidden=state.page!=='lesson'
+    trail.hidden=$('#chapter-separator').hidden=(state.page!=='lesson'&&state.page!=='scenario')
     if(!trail.hidden){
-      const chapter=data.path.find(x=>x.slug===state.slug).chapter
-      trail.textContent=title(chapter)
-      trail.onclick=()=>{
-        crumbLevel.click()
-        const target=document.getElementById('chapter-'+chapters.get(chapter)[0].slug)
-        target?.focus()
-        target?.scrollIntoView({block:'center'})
+      const chapter=state.page==='scenario'?state.scenario?.chapter:data.path.find(x=>x.slug===state.slug)?.chapter
+      if(chapter&&chapters.has(chapter)){
+        trail.textContent=title(chapter)
+        trail.onclick=()=>{
+          if(state.run && state.run.position===state.run.queue.length)delete state.run
+          go('map')
+          const target=document.getElementById('chapter-'+chapters.get(chapter)[0].slug)
+          target?.focus()
+          target?.scrollIntoView({block:'center'})
+        }
       }
     }
   }
   main.replaceChildren()
-  main.className=['map','scorecard','tools','contribute'].includes(state.page)?'':'reading'
+  main.className=['hub','map','vocabulary','listening','scorecard','tools','contribute','search'].includes(state.page)?'':'reading'
   if (state.page==='lesson') read()
   else if (state.page==='quiz') quiz()
   else if(state.page==='scenario'&&data.scenarios[state.scenario?.chapter]) scenario()
   else if(state.page==='scorecard') scorecard()
   else if(state.page==='tools') tools()
   else if(state.page==='contribute') contribute()
-  else map()
+  else if(state.page==='search') searchView()
+  else if(state.page==='vocabulary') vocabularyView()
+  else if(state.page==='listening') listeningView()
+  else if(state.page==='map') map()
+  else levelHub()
   snapshot.textContent=u('saveBackup').replace('{level}',level)
   snapshot.setAttribute('aria-label',snapshot.textContent)
   if(state.page==='lesson')suggest(state.slug)
@@ -1596,16 +2091,49 @@ function render() {
     suggest(slug?slug+'-apply':data.scenarios[state.scenario.chapter].slug+'-scenario')
   }
   const h = $('h1')
-  h.tabIndex=-1
-  if (!main.contains(document.activeElement)) h.focus({preventScroll:true})
+  if(h){
+    h.tabIndex=-1
+    if (!main.contains(document.activeElement)) h.focus({preventScroll:true})
+  }
   window.scrollTo(0,0)
   save()
 }
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+    if(data.curriculum.length){e.preventDefault();go('search')}
+    return
+  }
+  const tag=(e.target&&e.target.tagName)||''
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||e.target?.isContentEditable)return
+  if(e.key==='/'&&data.curriculum.length){
+    e.preventDefault()
+    go('search')
+  }
+})
 if(resetSession)$('#warning').textContent=t('updated')
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 const params=new URLSearchParams(location.search)
 const target=location.hash.slice(1)
-if(params.get('view')==='map'||target==='map'){
+if(params.get('start')==='1'){
+  try{history.replaceState(null,'',location.pathname)}catch{}
+  const credited=new Set(placementRow()?.credited)
+  const first=studyPath.find(x=>!state.scores[x.slug]&&!credited.has(x.slug))||studyPath[0]
+  if(first)go('lesson',first.slug)
+  else go('map')
+}
+else if(params.get('view')==='hub'||target==='hub'){
+  try{history.replaceState(null,'',location.pathname)}catch{}
+  go('hub')
+}
+else if(params.get('view')==='vocabulary'||target==='vocabulary'){
+  try{history.replaceState(null,'',location.pathname)}catch{}
+  go('vocabulary')
+}
+else if(params.get('view')==='listening'||target==='listening'){
+  try{history.replaceState(null,'',location.pathname)}catch{}
+  go('listening')
+}
+else if(params.get('view')==='map'||params.get('view')==='grammar'||target==='map'||target==='grammar'){
   try{history.replaceState(null,'',location.pathname)}catch{}
   go('map')
 }

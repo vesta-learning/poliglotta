@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { LOGO_INNER } from '../ui/brand.mjs'
+import { renderCourseSwitcherHtml } from '../ui/courses.mjs'
 
 const paths = {
   globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20',
@@ -34,26 +35,54 @@ export async function landing(root, section = false, counts = null, course = 'en
     .join('')
   const courses = counts
     ? Object.entries(counts)
-        .map(
-          ([level, n]) =>
-            '<a class="row" data-level="' +
-            level.toLowerCase() +
-            '" data-total="' + n.lessons +
-            '" href="' +
-            level.toLowerCase() +
-            '/index.html?view=map"><i class="level">' +
-            level +
-            '</i><span>' +
-            '<span data-course-title' +
+        .map(([level, n]) => {
+          const code = level.toLowerCase()
+          const titleAttrs =
+            'data-course-title' +
             (n.titleIt ? ' data-title-it="' + escape(n.titleIt) + '"' : '') +
-            (n.titleEn ? ' data-title-en="' + escape(n.titleEn) + '"' : '') +
+            (n.titleEn ? ' data-title-en="' + escape(n.titleEn) + '"' : '')
+          const titleText = escape(n.titleIt || n.title)
+          if (n.lessons > 0) {
+            return (
+              '<article class="row level-card" data-level="' +
+              code +
+              '" data-total="' +
+              n.lessons +
+              '"><a class="level-open" href="' +
+              code +
+              '/index.html"><i class="level">' +
+              level +
+              '</i><span><span ' +
+              titleAttrs +
+              '>' +
+              titleText +
+              '</span></span></a><a class="level-play" href="' +
+              code +
+              '/index.html?start=1" data-level-play="' +
+              level +
+              '" aria-label="Studia ' +
+              level +
+              '" title="Studia ' +
+              level +
+              '">▶</a></article>'
+            )
+          }
+          return (
+            '<article class="row level-card is-disabled" data-level="' +
+            code +
+            '" data-total="0" aria-disabled="true"><div class="level-open"><i class="level">' +
+            level +
+            '</i><span><span ' +
+            titleAttrs +
             '>' +
-            escape(n.titleIt || n.title) +
-            '</span>' +
-            '</span>' +
-            icon('arrow') +
-            '</a>',
-        )
+            titleText +
+            '</span></span></div><button type="button" class="level-play" disabled aria-disabled="true" data-level-play="' +
+            level +
+            '" data-level-soon="1" aria-label="' +
+            level +
+            '" title="Prossimamente">▶</button></article>'
+          )
+        })
         .join('')
     : ['it', 'en']
         .map(
@@ -104,17 +133,27 @@ export async function landing(root, section = false, counts = null, course = 'en
       '</span><small>Deutsch · A1 Preview</small></span>' +
       icon('arrow') +
       '</a>' +
-      ['italian', 'spanish', 'japanese', 'chinese']
+      [
+        ['italian', '🇮🇹', 'CEFR A1–C2'],
+        ['spanish', '🇪🇸', 'CEFR A1–C2'],
+        ['french', '🇫🇷', 'CEFR A1–C2'],
+        ['portuguese', '🇵🇹', 'CEFR A1–C2'],
+        ['russian', '🇷🇺', 'TRKI / ТРКИ'],
+        ['japanese', '🇯🇵', 'JLPT N5–N1'],
+        ['chinese', '🇨🇳', 'HSK 3.0 · 1–6'],
+      ]
         .map(
-          (key) =>
+          ([key, flag, framework]) =>
             '<div class="row">' +
             icon('clock') +
             '<span><span class="name">' +
-            ({ italian: '🇮🇹', german: '🇩🇪', spanish: '🇪🇸', japanese: '🇯🇵', chinese: '🇨🇳' }[key] || '') +
+            flag +
             ' ' +
             tr(key) +
             '</span><small>' +
             tr('soon') +
+            ' · ' +
+            framework +
             '</small></span></div>',
         )
         .join('') +
@@ -153,7 +192,7 @@ export async function landing(root, section = false, counts = null, course = 'en
     downloadsTarget +
     '>' +
     downloadSvg +
-    '<span>Download &amp; Dataset</span></a>' +
+    '<span data-key="downloads">' + escape(locales.it.downloads || 'Download & Dataset') + '</span></a>' +
     '</div>' +
     '<div class="footer-actions" id="footer-actions"></div>' +
     '</footer>'
@@ -188,7 +227,9 @@ export async function landing(root, section = false, counts = null, course = 'en
     LOGO_INNER +
     '</a>' +
     (section ? '<span class="crumb" aria-hidden="true">/</span><span class="crumb-current" aria-current="page">' + tr(courseKey) + '</span>' : '') +
-    '<div class="header-controls"><label>' +
+    '<div class="header-controls">' +
+    (section && counts ? renderCourseSwitcherHtml(course, '..') : '') +
+    '<label>' +
     icon('globe') +
     '<select aria-label="Lingua" id="ui">' +
     options +
@@ -202,7 +243,7 @@ export async function landing(root, section = false, counts = null, course = 'en
     (await read('scripts/landing/language.js')) +
     '\n' +
     (await read('scripts/landing/progress.js')) +
-    (counts ? '\n' + (await read('scripts/ui/account.js')) : '') +
+    (counts ? '\n' + (await read('scripts/ui/select-menu.js')) + '\n' + (await read('scripts/ui/account.js')) : '') +
     '</script></body></html>'
   )
 }

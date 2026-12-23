@@ -10,5 +10,5 @@ export function codePreview(source, language) {
     html+=escape(source.slice(cursor,match.index))+'<span class="code-'+kind+'">'+escape(match[0])+'</span>'
     cursor=end
   }
-  return '<pre class="code-preview"><code>'+html+escape(source.slice(cursor))+'</code></pre>'
+  return '<div class="code-copy-wrap"><button type="button" class="code-copy-btn" data-copy-code aria-label="Copy code">Copy</button><pre class="code-preview"><code>'+html+escape(source.slice(cursor))+'</code></pre></div>'
 }

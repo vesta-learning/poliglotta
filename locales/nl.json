@@ -14,5 +14,11 @@
   "german": "Duits",
   "spanish": "Spaans",
   "japanese": "Japans",
-  "chinese": "Chinees"
+  "chinese": "Chinees",
+  "french": "Frans",
+  "portuguese": "Portugees",
+  "russian": "Russisch",
+  "signin": "Inloggen",
+  "downloads": "Downloads & Dataset",
+  "backup": "Voortgang opslaan (JSON)"
 }

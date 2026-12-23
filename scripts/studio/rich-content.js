@@ -1,0 +1,362 @@
+// Safe DOM-based rich content renderer + optional Web Speech pronunciation button.
+// Uses only createElement and createTextNode (never raw HTML string injection).
+
+export const SPEECH_LOCALE = {
+  en: 'en-GB',
+  de: 'de-DE',
+  es: 'es-ES',
+  fr: 'fr-FR',
+  it: 'it-IT',
+  pt: 'pt-PT',
+  ru: 'ru-RU',
+  ja: 'ja-JP',
+  zh: 'zh-CN',
+}
+
+const CALLOUT_LABELS = {
+  tip: { it: 'Consiglio', en: 'Tip' },
+  note: { it: 'Nota', en: 'Note' },
+  warning: { it: 'Attenzione', en: 'Warning' },
+  compare: { it: 'Confronto', en: 'Comparison' },
+}
+
+export function isSafeMediaUrl(url) {
+  if (typeof url !== 'string') return false
+  const trimmed = url.trim()
+  if (!trimmed) return false
+  if (trimmed.startsWith('https://')) return true
+  if (trimmed.startsWith('./') || trimmed.startsWith('../')) return true
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true
+  return false
+}
+
+export function renderInline(parent, text) {
+  const input = String(text ?? '')
+  const pattern = /(\*\*[^*\n]+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g
+  let last = 0
+  let match
+  while ((match = pattern.exec(input)) !== null) {
+    if (match.index > last) {
+      parent.append(document.createTextNode(input.slice(last, match.index)))
+    }
+    const token = match[0]
+    let el
+    if (token.startsWith('**') && token.endsWith('**')) {
+      el = document.createElement('strong')
+      el.textContent = token.slice(2, -2)
+    } else if (token.startsWith('*') && token.endsWith('*')) {
+      el = document.createElement('em')
+      el.textContent = token.slice(1, -1)
+    } else {
+      el = document.createElement('code')
+      el.textContent = token.slice(1, -1)
+    }
+    parent.append(el)
+    last = pattern.lastIndex
+  }
+  if (last < input.length) {
+    parent.append(document.createTextNode(input.slice(last)))
+  }
+}
+
+export function canSpeak() {
+  return (
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    typeof SpeechSynthesisUtterance === 'function'
+  )
+}
+
+export function speakText(text, lang, onEnd) {
+  if (!canSpeak()) return false
+  const clean = String(text ?? '').trim()
+  if (!clean) return false
+  try {
+    window.speechSynthesis.cancel()
+    const utter = new SpeechSynthesisUtterance(clean)
+    utter.lang = SPEECH_LOCALE[lang] || lang || 'en-GB'
+    utter.rate = 0.96
+    if (typeof onEnd === 'function') {
+      utter.onend = onEnd
+      utter.onerror = onEnd
+    }
+    window.speechSynthesis.speak(utter)
+    return true
+  } catch {
+    if (typeof onEnd === 'function') onEnd()
+    return false
+  }
+}
+
+function makeSpeakerSvg() {
+  const ns = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(ns, 'svg')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('fill', 'none')
+  svg.setAttribute('stroke', 'currentColor')
+  svg.setAttribute('stroke-width', '2')
+  svg.setAttribute('stroke-linecap', 'round')
+  svg.setAttribute('stroke-linejoin', 'round')
+  svg.setAttribute('aria-hidden', 'true')
+  const poly = document.createElementNS(ns, 'polygon')
+  poly.setAttribute('points', '11 5 6 9 2 9 2 15 6 15 11 19 11 5')
+  const p1 = document.createElementNS(ns, 'path')
+  p1.setAttribute('d', 'M15.54 8.46a5 5 0 0 1 0 7.07')
+  const p2 = document.createElementNS(ns, 'path')
+  p2.setAttribute('d', 'M19.07 4.93a10 10 0 0 1 0 14.14')
+  svg.append(poly, p1, p2)
+  return svg
+}
+
+export function createAudioButton(text, lang, uiLang = 'it') {
+  if (!canSpeak()) return null
+  const clean = String(text ?? '').trim()
+  if (!clean) return null
+  const btn = document.createElement('button')
+  btn.type = 'button'
+  btn.className = 'audio-btn'
+  const label = uiLang === 'it' ? 'Ascolta pronuncia' : 'Listen'
+  btn.title = label
+  btn.setAttribute('aria-label', label)
+  btn.append(makeSpeakerSvg())
+  btn.onclick = (e) => {
+    e.stopPropagation()
+    btn.classList.add('is-speaking')
+    speakText(clean, lang, () => btn.classList.remove('is-speaking'))
+  }
+  return btn
+}
+
+function splitTableRow(line) {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim())
+}
+
+function isTableSeparator(line) {
+  return /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line.trim())
+}
+
+function appendCallout(container, type, bodyLines, uiLang) {
+  const safeType = Object.hasOwn(CALLOUT_LABELS, type) ? type : 'note'
+  const aside = document.createElement('aside')
+  aside.className = 'rich-callout rich-callout-' + safeType
+  const title = document.createElement('strong')
+  title.className = 'rich-callout-title'
+  title.textContent = CALLOUT_LABELS[safeType][uiLang === 'it' ? 'it' : 'en']
+  aside.append(title)
+  for (const line of bodyLines) {
+    if (!line.trim()) continue
+    const p = document.createElement('p')
+    renderInline(p, line)
+    aside.append(p)
+  }
+  container.append(aside)
+}
+
+function appendTable(container, headerLine, bodyLines) {
+  const wrap = document.createElement('div')
+  wrap.className = 'rich-table-wrap'
+  const table = document.createElement('table')
+  table.className = 'rich-table'
+  const thead = document.createElement('thead')
+  const hRow = document.createElement('tr')
+  for (const cell of splitTableRow(headerLine)) {
+    const th = document.createElement('th')
+    renderInline(th, cell)
+    hRow.append(th)
+  }
+  thead.append(hRow)
+  table.append(thead)
+  const tbody = document.createElement('tbody')
+  for (const line of bodyLines) {
+    if (!line.trim()) continue
+    const tr = document.createElement('tr')
+    for (const cell of splitTableRow(line)) {
+      const td = document.createElement('td')
+      renderInline(td, cell)
+      tr.append(td)
+    }
+    tbody.append(tr)
+  }
+  table.append(tbody)
+  wrap.append(table)
+  container.append(wrap)
+}
+
+function appendList(container, lines, ordered) {
+  const list = document.createElement(ordered ? 'ol' : 'ul')
+  list.className = 'rich-list'
+  const strip = ordered ? /^\d+\.\s+/ : /^[-*+]\s+/
+  for (const line of lines) {
+    const li = document.createElement('li')
+    renderInline(li, line.trim().replace(strip, ''))
+    list.append(li)
+  }
+  container.append(list)
+}
+
+function isPlainParagraphBlock(block) {
+  if (!block) return false
+  const first = block.split('\n')[0].trim()
+  if (!first) return false
+  if (/^>\s?/.test(first)) return false
+  if (/^\[!(TIP|NOTE|WARNING|COMPARE)\]/i.test(first)) return false
+  if (/^#{1,3}\s+/.test(first)) return false
+  if (/^[-*+]\s+/.test(first)) return false
+  if (/^\d+\.\s+/.test(first)) return false
+  if (/^!\[[^\]]*\]\([^)]+\)$/.test(first)) return false
+  const lines = block.split('\n')
+  if (lines.length >= 2 && lines[0].includes('|') && isTableSeparator(lines[1])) return false
+  return true
+}
+
+export function renderRichBlocks(container, markdown, options = {}) {
+  const { targetLang = 'en', uiLang = 'it', isLesson = true } = options
+  const raw = String(markdown ?? '').trim()
+  if (!raw) return
+  const blocks = raw.split(/\n\n+/).map((b) => b.trim()).filter(Boolean)
+  let sawLead = false
+  let sawExampleHeading = false
+
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i]
+    const lines = block.split(/\r?\n/)
+    const first = lines[0].trim()
+
+    // 1. Callout block: > [!TIP|NOTE|WARNING|COMPARE] or standalone [!TIP|NOTE|WARNING|COMPARE]
+    const calloutMatch = first.match(/^(?:>\s*)?\[!(TIP|NOTE|WARNING|COMPARE)\]\s*(.*)$/i)
+    if (calloutMatch) {
+      const type = calloutMatch[1].toLowerCase()
+      const rest = []
+      if (calloutMatch[2]) rest.push(calloutMatch[2])
+      for (const l of lines.slice(1)) rest.push(l.replace(/^\s*>\s?/, ''))
+      appendCallout(container, type, rest, uiLang)
+      continue
+    }
+
+    // 2. Markdown table
+    if (lines.length >= 2 && lines[0].includes('|') && isTableSeparator(lines[1])) {
+      appendTable(container, lines[0], lines.slice(2))
+      continue
+    }
+
+    // 3. Heading
+    const headingMatch = first.match(/^(#{1,3})\s+(.+)$/)
+    if (headingMatch && lines.length === 1) {
+      const level = headingMatch[1].length
+      const h = document.createElement(level === 3 ? 'h3' : 'h2')
+      h.className = level === 3 ? 'rich-subheading' : 'rich-heading'
+      renderInline(h, headingMatch[2])
+      container.append(h)
+      continue
+    }
+
+    // 4. Image / Figure
+    const imgMatch = first.match(/^!\[([^\]]*)\]\(([^)]+)\)$/)
+    if (imgMatch && lines.length === 1) {
+      const alt = imgMatch[1]
+      const url = imgMatch[2].trim()
+      if (isSafeMediaUrl(url)) {
+        const fig = document.createElement('figure')
+        fig.className = 'rich-figure'
+        const img = document.createElement('img')
+        img.src = url
+        img.alt = alt
+        img.loading = 'lazy'
+        fig.append(img)
+        if (alt) {
+          const cap = document.createElement('figcaption')
+          cap.textContent = alt
+          fig.append(cap)
+        }
+        container.append(fig)
+      } else {
+        const p = document.createElement('p')
+        p.className = isLesson ? 'lesson-paragraph' : 'review-text-line'
+        p.textContent = alt || url
+        container.append(p)
+      }
+      continue
+    }
+
+    // 5. Lists
+    if (lines.every((l) => /^[-*+]\s+/.test(l.trim()))) {
+      appendList(container, lines, false)
+      continue
+    }
+    if (lines.every((l) => /^\d+\.\s+/.test(l.trim()))) {
+      appendList(container, lines, true)
+      continue
+    }
+
+    // 6. Quote / Target-language Example card
+    if (lines.every((l) => /^\s*>\s?/.test(l))) {
+      const quoteText = lines.map((l) => l.replace(/^\s*>\s?/, '')).join('\n')
+      if (isLesson) {
+        if (!sawExampleHeading) {
+          const h = document.createElement('div')
+          h.className = 'lesson-examples-heading'
+          h.textContent = uiLang === 'it' ? 'Esempi commentati' : 'Examples'
+          container.append(h)
+          sawExampleHeading = true
+        }
+        const card = document.createElement('div')
+        card.className = 'example-card'
+        const row = document.createElement('div')
+        row.className = 'example-card-en'
+        const sentence = document.createElement('span')
+        sentence.textContent = quoteText
+        sentence.lang = targetLang
+        row.append(sentence)
+        const audioBtn = createAudioButton(quoteText, targetLang, uiLang)
+        if (audioBtn) row.append(audioBtn)
+        const badge = document.createElement('span')
+        badge.className = 'example-card-badge'
+        badge.textContent = targetLang.toUpperCase()
+        row.append(badge)
+        card.append(row)
+        if (blocks[i + 1] && isPlainParagraphBlock(blocks[i + 1])) {
+          const note = document.createElement('p')
+          note.className = 'example-card-note'
+          renderInline(note, blocks[i + 1])
+          const hide = uiLang === 'it' ? 'Nascondi spiegazione' : 'Hide explanation'
+          const show = uiLang === 'it' ? 'Perché?' : 'Why?'
+          const toggle = document.createElement('button')
+          toggle.type = 'button'
+          toggle.textContent = hide
+          toggle.setAttribute('aria-expanded', 'true')
+          toggle.onclick = () => {
+            note.hidden = !note.hidden
+            toggle.textContent = note.hidden ? show : hide
+            toggle.setAttribute('aria-expanded', String(!note.hidden))
+          }
+          row.append(toggle)
+          card.append(note)
+          i++
+        }
+        container.append(card)
+      } else {
+        const bq = document.createElement('blockquote')
+        bq.className = 'review-quote'
+        renderInline(bq, quoteText)
+        container.append(bq)
+      }
+      continue
+    }
+
+    // 7. Plain paragraph
+    const p = document.createElement('p')
+    if (isLesson) {
+      p.className = !sawLead ? 'lesson-lead' : 'lesson-paragraph'
+      sawLead = true
+    } else {
+      p.className = 'review-text-line'
+    }
+    renderInline(p, block)
+    container.append(p)
+  }
+}

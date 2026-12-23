@@ -200,3 +200,10 @@ CREATE TABLE IF NOT EXISTS translation_drafts (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS current_translation ON translation_drafts(change_id,locale)
   WHERE status!='rejected';
+
+-- Fixed-window request throttling for auth and report endpoints.
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key TEXT PRIMARY KEY,
+  count INTEGER NOT NULL,
+  reset_at INTEGER NOT NULL
+);

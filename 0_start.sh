@@ -29,7 +29,7 @@ trap cleanup EXIT
 trap 'exit 130' INT TERM
 
 if [[ "$mode" == "all" || "$mode" == "--home" ]]; then
-  PORT="$preview" node scripts/dev/preview.mjs >/dev/null &
+  PORT="$preview" node --watch scripts/dev/preview.mjs >/dev/null &
   children+=("$!")
   printf '  Studio      http://127.0.0.1:%s/\n' "$preview"
 fi
@@ -38,13 +38,19 @@ if [[ "$mode" == "all" || "$mode" == "--admin" ]]; then
 
   auto_login="${LOCAL_AUTO_LOGIN:-1}"
   if [[ "$auto_login" == "1" ]]; then
-    PORT="$admin" LOCAL_AUTO_LOGIN=1 node scripts/studio/admin-server.mjs >/dev/null &
+    PORT="$admin" LOCAL_AUTO_LOGIN=1 node --watch scripts/studio/admin-server.mjs >/dev/null &
   else
-    PORT="$admin" LOCAL_AUTO_LOGIN="$auto_login" node scripts/studio/admin-server.mjs &
+    PORT="$admin" LOCAL_AUTO_LOGIN="$auto_login" node --watch scripts/studio/admin-server.mjs &
   fi
   children+=("$!")
   printf '  Redazione   http://127.0.0.1:%s/\n' "$admin"
 fi
 
-printf '\n  Ctrl + clic per aprire · Ctrl + C per chiudere\n\n'
+if [[ "${NO_WATCH:-0}" != "1" ]]; then
+  node scripts/dev/watch.mjs &
+  children+=("$!")
+fi
+
+printf '\n  Auto-rebuild attivo (modifiche a scripts/, locales/, content/, sources/)\n'
+printf '  Ctrl + clic per aprire · Ctrl + C per chiudere\n\n'
 wait -n

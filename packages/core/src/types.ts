@@ -61,26 +61,38 @@ export interface DomandaErrore extends DomandaBase {
   accept: string[]
 }
 
-export type Domanda = DomandaScelta | DomandaCompletamento | DomandaErrore
+export interface BlankSpec {
+  accept: string[]
+  options?: string[]
+}
+
+export interface DomandaMultiGap extends DomandaBase {
+  type: 'multi-gap'
+  blanks: BlankSpec[]
+}
+
+export type Domanda = DomandaScelta | DomandaCompletamento | DomandaErrore | DomandaMultiGap
 
 /** La parte di domanda che il mascheramento nasconde al client. */
 export type Soluzione =
   | { type: 'mcq'; answer: number; distractors: Record<string, string>; explanation: string }
   | { type: 'gap'; accept: string[]; explanation: string }
   | { type: 'error-id'; wrong_token: number; accept: string[]; explanation: string }
+  | { type: 'multi-gap'; blanks: BlankSpec[]; explanation: string }
 
 /**
  * I campi che finiscono nella soluzione mascherata. Enumerati a mano perché
  * `keyof Soluzione` su un'unione dà solo le chiavi comuni, e toglierebbe
  * `type`, che invece serve per discriminare la domanda.
  */
-type ChiaviSoluzione = 'answer' | 'distractors' | 'accept' | 'wrong_token' | 'explanation'
+type ChiaviSoluzione = 'answer' | 'distractors' | 'accept' | 'wrong_token' | 'explanation' | 'blanks'
 
 /** Domanda come la vede lo studente: senza risposta e senza spiegazione. */
 export type DomandaVisibile =
   | Omit<DomandaScelta, ChiaviSoluzione>
   | Omit<DomandaCompletamento, ChiaviSoluzione>
   | Omit<DomandaErrore, ChiaviSoluzione>
+  | (Omit<DomandaMultiGap, ChiaviSoluzione> & { blank_options?: Array<string[] | null> })
 
 /** Domanda come viaggia nel pack: la soluzione c'è, ma mascherata. */
 export type DomandaMascherata = DomandaVisibile & { sol: string }

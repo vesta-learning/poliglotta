@@ -12,7 +12,13 @@
   "english": "Английский",
   "italian": "Итальянский",
   "german": "Немецкий",
-  "spanish": "⚑ RU",
-  "japanese": "⚑ RU",
-  "chinese": "⚑ RU"
+  "spanish": "Испанский",
+  "japanese": "Японский",
+  "chinese": "Китайский",
+  "french": "Французский",
+  "portuguese": "Португальский",
+  "russian": "Русский",
+  "signin": "Войти",
+  "downloads": "Загрузки и датасет",
+  "backup": "Сохранить прогресс (JSON)"
 }

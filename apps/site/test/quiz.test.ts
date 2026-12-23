@@ -22,10 +22,11 @@ async function nuovoQuiz(lunghezza = 4, progresso = vuoto(), seme = 'test') {
 }
 
 /** La risposta giusta, ricavata smascherando la soluzione. */
-function rispostaGiusta(q: DomandaMascherata): string | number {
+function rispostaGiusta(q: DomandaMascherata): string | number | string[] {
   const sol = smaschera(q.id, q.sol)
   if (sol.type === 'mcq') return sol.answer
   if (sol.type === 'gap') return sol.accept[0]!
+  if (sol.type === 'multi-gap') return sol.blanks.map(b => b.accept[0] ?? '')
   return `${sol.wrong_token}:${sol.accept[0]!}`
 }
 

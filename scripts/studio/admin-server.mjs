@@ -167,6 +167,10 @@ export function studioServer(
     id TEXT PRIMARY KEY, record_id TEXT NOT NULL, agent_label TEXT NOT NULL,
     opinion TEXT NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS local_draft_items(
+    id TEXT PRIMARY KEY, slug TEXT NOT NULL, level TEXT NOT NULL, type TEXT NOT NULL,
+    payload TEXT NOT NULL, reason TEXT NOT NULL, author TEXT NOT NULL, created_at TEXT NOT NULL
+  );
   CREATE TRIGGER IF NOT EXISTS simulation_history AFTER UPDATE OF status ON segnalazioni
   BEGIN
     INSERT INTO simulation_events(report,actor,status,at) VALUES (NEW.id,'admin',NEW.status,datetime('now'));
@@ -391,10 +395,11 @@ export function studioServer(
       let body = ''
       if (post) {
         if (req.headers.origin !== origin) return send(403)
+        const maxBytes = path === '/verdicts' || path === '/items/new' ? 64000 : 8000
         req.setEncoding('utf8')
         for await (const chunk of req) {
           body += chunk
-          if (body.length > 8000) return send(413)
+          if (body.length > maxBytes) return send(413)
         }
       }
       if (path === '/login' && post) {
@@ -447,11 +452,160 @@ export function studioServer(
         headers['Location'] = homeUrl
         return send(303)
       }
+      if (path === '/local-users') {
+        if (!post) {
+          const q = (parsedUrl.searchParams.get('q') || '').trim().toLowerCase()
+          const selectCols =
+            "SELECT u.id, p.username, u.email, u.ruolo, u.trusted, p.public_profile, u.created_at, " +
+            "COALESCE(r.xp, 0) AS xp, COALESCE(r.level, 1) AS level, " +
+            "CASE WHEN s.editor IS NOT NULL THEN 1 ELSE 0 END AS suspended " +
+            "FROM utenti u " +
+            "LEFT JOIN user_profiles p ON p.user_id = u.id " +
+            "LEFT JOIN user_reputation r ON r.user_id = u.id " +
+            "LEFT JOIN suspended_editors s ON s.editor = u.id "
+          const rows = q
+            ? db.prepare(selectCols + "WHERE LOWER(COALESCE(p.username, '')) LIKE ? OR LOWER(u.email) LIKE ? ORDER BY u.created_at DESC LIMIT 200").all(`%${q}%`, `%${q}%`)
+            : db.prepare(selectCols + 'ORDER BY u.created_at DESC LIMIT 200').all()
+          return json({
+            users: rows.map((row) => ({
+              id: row.id,
+              username: row.username ?? null,
+              email: row.email,
+              ruolo: row.ruolo,
+              trusted: Boolean(row.trusted),
+              suspended: Boolean(row.suspended),
+              xp: Number(row.xp) || 0,
+              level: Number(row.level) || 1,
+              created_at: row.created_at,
+            })),
+          })
+        }
+        const parsed = JSON.parse(body || '{}')
+        const rawUser = String(parsed.username || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '')
+        const username = rawUser.length >= 3 ? rawUser.slice(0, 30) : 'test_' + crypto.randomUUID().slice(0, 6)
+        const email = String(parsed.email || `${username}@local.test`).trim().toLowerCase()
+        const allowed = new Set(['student', 'contributor', 'moderator', 'teacher', 'editor', 'admin'])
+        const ruolo = allowed.has(parsed.ruolo) ? parsed.ruolo : 'student'
+        const id = crypto.randomUUID()
+        const now = new Date().toISOString()
+        db.prepare('INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, ?, ?, 0, ?)').run(
+          id,
+          email,
+          'local-test',
+          ruolo,
+          now,
+        )
+        db.prepare('INSERT INTO user_profiles (user_id, username, public_profile, updated_at) VALUES (?, ?, 0, ?)').run(
+          id,
+          username,
+          now,
+        )
+        return json({ id, username, email, ruolo, created_at: now }, 201)
+      }
+      const localUserRoleMatch = path.match(/^\/local-users\/([a-zA-Z0-9_-]+)\/role$/)
+      if (localUserRoleMatch && post) {
+        const parsed = JSON.parse(body || '{}')
+        const allowed = new Set(['student', 'contributor', 'moderator', 'teacher', 'editor', 'admin'])
+        if (!allowed.has(parsed.ruolo)) return json({ error: 'Ruolo non valido' }, 400)
+        const resUpd = db.prepare('UPDATE utenti SET ruolo = ? WHERE id = ?').run(parsed.ruolo, localUserRoleMatch[1])
+        if (!resUpd.changes) return json({ error: 'Utente non trovato' }, 404)
+        return json({ id: localUserRoleMatch[1], ruolo: parsed.ruolo })
+      }
+      const localUserActMatch = path.match(/^\/local-users\/([a-zA-Z0-9_-]+)\/activity$/)
+      if (localUserActMatch && !post) {
+        const uid = localUserActMatch[1]
+        const u = db.prepare('SELECT id, email, ruolo, trusted, created_at FROM utenti WHERE id = ?').get(uid)
+        if (!u) return json({ error: 'Utente non trovato' }, 404)
+        return json({
+          user: u,
+          content_revisions: db.prepare('SELECT * FROM content_revisions WHERE author_id = ? ORDER BY created_at DESC LIMIT 100').all(uid),
+          teacher_verdicts: db.prepare('SELECT * FROM teacher_verdicts WHERE teacher_id = ? ORDER BY created_at DESC LIMIT 100').all(uid),
+          editorial_changes: db.prepare('SELECT * FROM editorial_changes WHERE author = ? ORDER BY created_at DESC LIMIT 100').all(uid),
+        })
+      }
+      const localUserSuspMatch = path.match(/^\/local-users\/([a-zA-Z0-9_-]+)\/suspend$/)
+      if (localUserSuspMatch && post) {
+        const uid = localUserSuspMatch[1]
+        const parsed = JSON.parse(body || '{}')
+        const action = parsed.action === 'reinstate' ? 'reinstate' : 'suspend'
+        const reason = String(parsed.reason || 'Azione locale').trim().slice(0, 500)
+        const actor = db.prepare("SELECT id FROM utenti WHERE ruolo = 'admin' LIMIT 1").get()?.id || uid
+        db.prepare('INSERT INTO editor_events (actor, editor, action, reason, created_at) VALUES (?, ?, ?, ?, ?)').run(
+          actor,
+          uid,
+          action,
+          reason,
+          new Date().toISOString(),
+        )
+        return json({ ok: true, id: uid, action })
+      }
+      const localUserDelMatch = path.match(/^\/local-users\/([a-zA-Z0-9_-]+)$/)
+      if (localUserDelMatch && req.method === 'DELETE') {
+        const uid = localUserDelMatch[1]
+        const target = db.prepare('SELECT id, ruolo FROM utenti WHERE id = ?').get(uid)
+        if (!target) return json({ error: 'Utente non trovato' }, 404)
+        if (target.ruolo === 'admin') return json({ error: 'Non puoi eliminare un account admin' }, 403)
+        for (const tbl of ['sessioni', 'user_profiles', 'user_progress', 'user_reputation', 'question_votes', 'profile_languages']) {
+          db.prepare(`DELETE FROM ${tbl} WHERE user_id = ?`).run(uid)
+        }
+        const hasHistory =
+          db.prepare('SELECT 1 FROM content_revisions WHERE author_id = ? OR approved_by = ? OR reverted_by = ? LIMIT 1').get(uid, uid, uid) ||
+          db.prepare('SELECT 1 FROM teacher_verdicts WHERE teacher_id = ? LIMIT 1').get(uid) ||
+          db.prepare('SELECT 1 FROM editorial_changes WHERE author = ? OR reviewed_by = ? LIMIT 1').get(uid, uid) ||
+          db.prepare('SELECT 1 FROM editor_events WHERE actor = ? OR editor = ? LIMIT 1').get(uid, uid)
+        if (hasHistory) {
+          db.prepare("UPDATE utenti SET email = ?, password_hash = 'deleted', ruolo = 'student', trusted = 0 WHERE id = ?").run(
+            `deleted-${uid}@deleted.local`,
+            uid,
+          )
+          return json({ deleted: uid, mode: 'anonymized' })
+        }
+        db.prepare('DELETE FROM utenti WHERE id = ?').run(uid)
+        return json({ deleted: uid, mode: 'hard' })
+      }
+      if (path === '/items/new') {
+        if (!post) {
+          const rows = db
+            .prepare('SELECT id, slug, level, type, payload, reason, author, created_at FROM local_draft_items ORDER BY created_at DESC LIMIT 500')
+            .all()
+          const items = []
+          for (const row of rows) {
+            try {
+              const parsed = JSON.parse(row.payload)
+              items.push({ ...parsed, id: row.id, slug: row.slug, level: row.level, type: row.type, createdReason: row.reason, author: row.author, createdAt: row.created_at, isCustomDraft: true })
+            } catch {}
+          }
+          return json({ items })
+        }
+        const parsed = JSON.parse(body || '{}')
+        const itemId = typeof parsed.id === 'string' ? parsed.id.trim() : ''
+        const slug = typeof parsed.slug === 'string' ? parsed.slug.trim() : ''
+        const level = typeof parsed.level === 'string' ? parsed.level.trim() : ''
+        const type = typeof parsed.type === 'string' ? parsed.type.trim() : ''
+        const reason = typeof parsed.reason === 'string' ? parsed.reason.trim().slice(0, 500) : ''
+        const titleOrPrompt = String(parsed.title || parsed.prompt || '').trim()
+        if (!itemId || itemId.length > 160 || !/^[a-zA-Z0-9_-]+$/.test(itemId)) {
+          return json({ error: 'ID non valido' }, 400)
+        }
+        if (!slug || !level || !type || !titleOrPrompt || !reason) {
+          return json({ error: 'Compila slug, livello, tipo, titolo/traccia e motivo di creazione' }, 400)
+        }
+        const now = new Date().toISOString()
+        const payloadObj = { ...parsed, id: itemId, slug, level, type, isCustomDraft: true, createdReason: reason, createdAt: parsed.createdAt || now }
+        const serialized = JSON.stringify(payloadObj)
+        if (serialized.length > 60000) return json({ error: 'Elemento troppo grande' }, 413)
+        db.prepare(
+          'INSERT INTO local_draft_items (id, slug, level, type, payload, reason, author, created_at) VALUES (?,?,?,?,?,?,?,?) ' +
+            'ON CONFLICT(id) DO UPDATE SET slug=excluded.slug, level=excluded.level, type=excluded.type, payload=excluded.payload, reason=excluded.reason, author=excluded.author',
+        ).run(itemId, slug, level, type, serialized, reason, String(sessionUser || 'local-admin'), now)
+        return json({ item: payloadObj }, 201)
+      }
       if (path === '/verdicts' && post) {
         const parsed = JSON.parse(body || '{}')
         const recordId = typeof parsed.record_id === 'string' ? parsed.record_id.trim() : ''
         const verdict = typeof parsed.verdict === 'string' ? parsed.verdict.trim() : ''
-        if (!ids.has(recordId) || !['correct', 'wrong', 'edited'].includes(verdict)) {
+        const existsDraft = !ids.has(recordId) && Boolean(db.prepare('SELECT 1 FROM local_draft_items WHERE id = ? LIMIT 1').get(recordId))
+        if ((!ids.has(recordId) && !existsDraft) || !['correct', 'wrong', 'edited'].includes(verdict)) {
           return json({ error: 'Invalid record_id or verdict' }, 400)
         }
         const note = typeof parsed.note === 'string' ? parsed.note.trim().slice(0, 2000) : null
@@ -460,11 +614,15 @@ export function studioServer(
           editedRaw === undefined || editedRaw === null
             ? null
             : (typeof editedRaw === 'string' ? editedRaw : JSON.stringify(editedRaw)).slice(0, 20000)
+        const teacherId = String(sessionUser || 'local-admin')
+        db.prepare(
+          "INSERT OR IGNORE INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, 'local-only', 'admin', 1, ?)",
+        ).run(teacherId, teacherId.includes('@') ? teacherId : `${teacherId}@local.test`, new Date().toISOString())
         const verdictId = crypto.randomUUID()
         const now = new Date().toISOString()
         db.prepare(
           'INSERT INTO teacher_verdicts (id, record_id, teacher_id, verdict, edited_payload, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        ).run(verdictId, recordId, String(sessionUser || 'local-admin'), verdict, editedPayload, note || null, now)
+        ).run(verdictId, recordId, teacherId, verdict, editedPayload, note || null, now)
         return json({ verdict_id: verdictId, record_id: recordId, verdict, created_at: now }, 201)
       }
       if (path === '/reports') {

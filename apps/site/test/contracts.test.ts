@@ -31,7 +31,6 @@ describe('architectural contracts and invariants', () => {
     for (const builder of [
       'scripts/studio/build.mjs',
       'scripts/landing/render.mjs',
-      'scripts/landing/german-preview.mjs',
     ]) {
       const src = read(builder)
       expect(src, builder).toContain('scripts/ui/tokens.css')
@@ -57,20 +56,37 @@ describe('architectural contracts and invariants', () => {
     expect(studioCss).toMatch(/\.chapters-grid\.triple\s*>\s*\.span-two\s*\{[^}]*grid-column:\s*span 2/)
   })
 
-  it('enforces Word-like WYSIWYG editor, quick look-back, mandatory reason, and no backup/draft banner', () => {
+  it('enforces Word-like WYSIWYG editor, quick look-back, mandatory reason, unified submit, and no backup/draft banner', () => {
     const versions = read('scripts/studio/versions.js')
     expect(versions).toContain('function wysiwygToMarkdown(')
     expect(versions).toContain('function attachFieldTracker(')
     expect(versions).toContain('reason.required = true')
     expect(versions).toContain('editor-inline-title')
+    expect(versions).toContain("title: 'Titolo'")
+    expect(versions).toContain("prompt: 'Traccia'")
+    expect(versions).toContain('↺ Riparti da questa versione')
     expect(versions).not.toContain('La bozza si salva nel browser')
     expect(versions).not.toContain('Backup e ripristino')
+
+    const portal = read('scripts/studio/portal.js')
+    expect(portal).toContain('+ Nuovo elemento')
+    expect(portal).toContain('editor-fields.js')
+    expect(portal).toContain('/items/new')
+
+    const portalCss = read('scripts/studio/portal.css')
+    expect(portalCss).toContain('@keyframes pg-border-flash')
+    expect(portalCss.match(/^\.editor-grid\s*\{/gm) || []).toHaveLength(1)
+    expect(portalCss.match(/^\.review-secondary\s*\{/gm) || []).toHaveLength(1)
+
+    const schema = read('packages/schema/src/index.ts')
+    expect(schema).toContain("type: z.literal('multi-gap')")
   })
 
   it('preserves active tab on language switch, gates Utenti to admin, renders 6 CEFR cards, and uses safe shortcuts', () => {
     const portal = read('scripts/studio/portal.js')
     expect(portal).toContain('function currentTabHash()')
-    expect(portal).toContain("usersTabBtn.hidden=true")
+    expect(portal).toContain('const ROLE_SECTIONS=')
+    expect(portal).toContain('allTiles.filter(tile=>canAccess(tile.key))')
     expect(portal).toContain("const courseLevels=['A1','A2','B1','B2','C1','C2']")
     expect(portal).toContain("if(k==='g'&&currentConfirm)")
     expect(portal).toContain("else if(k==='x'&&currentWrong)")
@@ -106,5 +122,92 @@ describe('architectural contracts and invariants', () => {
     expect(client).toContain("contribute-nav-btn")
     expect(client).toContain("function contribute()")
     expect(client).toContain("anki-flip-card")
+  })
+
+  it('unifies German and English on the same studio engine, preserves level on course switch, disables empty levels, and merges Studia/Riprendi', () => {
+    const courses = read('scripts/ui/courses.mjs')
+    expect(courses).toContain('COURSE_CATALOG')
+    for (const code of ['en', 'de', 'it', 'es', 'fr', 'pt', 'ru', 'ja', 'zh']) {
+      expect(courses).toContain(`code: '${code}'`)
+    }
+    expect(courses).toMatch(/code:\s*'en'[^}]*readyLevels:\s*\['a1',\s*'a2',\s*'b1',\s*'b2',\s*'c1',\s*'c2'\]/)
+    expect(courses).toMatch(/code:\s*'de'[^}]*readyLevels:\s*\['a1'\]/)
+    expect((courses.match(/ready:\s*false/g) || []).length).toBe(7)
+
+    const render = read('scripts/landing/render.mjs')
+    expect(render).toContain('renderCourseSwitcherHtml')
+    expect(render).toContain('class="level-play"')
+    expect(render).toContain('level-card is-disabled')
+    expect(render).toContain('<button type="button" class="level-play" disabled')
+    expect(render).toContain('?start=1')
+
+    const progress = read('scripts/landing/progress.js')
+    expect(progress).toContain("polyglotta.studio.de.")
+    expect(progress).toContain("(totals[i]?Math.round(100*count/bar.max):0)+'%'")
+
+    const build = read('scripts/studio/build.mjs')
+    expect(build).toContain('buildGermanCourses')
+    expect(build).toContain('renderStudioPage')
+
+    const german = read('scripts/landing/german-preview.mjs')
+    expect(german).toContain('export function buildGermanCourses(')
+    expect(german).not.toContain('renderGermanPreview')
+
+    const controls = read('scripts/ui/controls.css')
+    expect(controls).toContain('body:has(main[data-page]:not([data-page=path])) .level-rails {display:none}')
+
+    const client = read('scripts/studio/client.js')
+    expect(client).toContain('course-switcher')
+    expect(client).toContain('targetCourse?.readyLevels?.includes(code)')
+    expect(client).toContain("stage-play-btn")
+    expect(client).toContain("chapter-play-btn")
+    expect(client).toContain("params.get('start')==='1'")
+    expect(client).toContain("scenario-card")
+    expect(client).toContain("map-empty-card")
+    expect(client).toContain("Situazione precedente")
+    expect(client).toContain("Situazione successiva")
+    expect(client).not.toContain('resumeBtn')
+    expect(client).not.toContain('const nextLabel=')
+    expect(client).not.toContain("prefs.className='prefs'")
+    expect(render).toContain('HSK 3.0 · 1–6')
+  })
+
+  it('includes rate limiting, health endpoint, auto cloud sync, global search, session banner, and rich content engine', () => {
+    const rateLimit = read('apps/admin/src/rate-limit.ts')
+    expect(rateLimit).toContain('checkRateLimit')
+    expect(rateLimit).toContain('429')
+
+    const adminIndex = read('apps/admin/src/index.ts')
+    expect(adminIndex).toContain("path === '/api/health'")
+    expect(adminIndex).toContain('X-Content-Type-Options')
+    expect(adminIndex).toContain('checkRateLimit(')
+
+    const account = read('scripts/ui/account.js')
+    expect(account).toContain('poliglotta:progress')
+    expect(account).toContain('mergeMissingCloudKeys')
+    expect(account).toContain('lastSyncAt')
+
+    const rich = read('scripts/studio/rich-content.js')
+    expect(rich).not.toContain('innerHTML')
+    expect(rich).toContain('renderRichBlocks')
+    expect(rich).toContain('createAudioButton')
+
+    const client = read('scripts/studio/client.js')
+    expect(client).toContain("import {renderRichBlocks, createAudioButton} from './rich-content.js'")
+    expect(client).toContain('function searchView()')
+    expect(client).toContain('session-banner')
+    expect(client).toContain("dispatchEvent(new Event('poliglotta:progress'))")
+
+    const portal = read('scripts/studio/portal.js')
+    expect(portal).toContain("import {renderRichBlocks} from './rich-content.js'")
+
+    const modules = read('scripts/studio/level-modules.mjs')
+    expect(modules).toContain('export function getLevelModules(')
+    expect(client).toContain('function levelHub()')
+    expect(client).toContain('function vocabularyView()')
+    expect(client).toContain('function listeningView()')
+    expect(read('scripts/studio/page.html')).toContain('id="crumb-section"')
+    expect(read('scripts/landing/render.mjs')).toContain("scripts/ui/select-menu.js")
+    expect(read('scripts/landing/home.css')).not.toMatch(/^select\s*\{/m)
   })
 })

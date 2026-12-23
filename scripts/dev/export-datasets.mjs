@@ -291,6 +291,7 @@ async function buildSqlite(dbPath, allBundle) {
 
       for (const level of LEVELS) {
         const pkg = allBundle.levels[level]
+        if (!pkg) continue
         const s = pkg.stats
         insertLevel.run(
           level,
@@ -410,7 +411,21 @@ async function fileEntry(outDir, filename, format, scope, lessonsCount, recordsC
   }
 }
 
-function renderDownloadsPage({ css, themeInit, manifest, allStats }) {
+function renderDownloadsPage({
+  css,
+  themeInit,
+  manifest,
+  allStats,
+  course = 'en',
+  courseTitle = 'English',
+  rootPrefix = '..',
+  courseOptions = [
+    { value: 'index.html', label: '🇬🇧 English', selected: true },
+    { value: 'de/index.html', label: '🇩🇪 Deutsch · German', selected: false },
+  ],
+  allJsonName = 'poliglotta-all.json',
+  allSqliteName = 'poliglotta-all.sqlite',
+}) {
   const githubSvg =
     '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>'
   const downloadSvg =
@@ -418,12 +433,16 @@ function renderDownloadsPage({ css, themeInit, manifest, allStats }) {
   const datasetSvg =
     '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>'
 
-  const allJson = manifest.files.find((f) => f.filename === 'poliglotta-all.json')
-  const allSqlite = manifest.files.find((f) => f.filename === 'poliglotta-all.sqlite')
+  const allJson = manifest.files.find((f) => f.filename === allJsonName)
+  const allSqlite = manifest.files.find((f) => f.filename === allSqliteName)
   const levelFiles = manifest.files.filter((f) => f.scope !== 'all')
 
-  const featuredFlipCard = (entry, title, desc, badge, schemaTitle, schemaBodyHtml, reverse = false) =>
-    `<div class="dl-flip${reverse ? ' dl-flip-reverse' : ''}" data-flip-card>
+  const dateTag = String(manifest.generated_at || new Date().toISOString()).slice(0, 10)
+  const datedName = (filename) => filename.replace(/(\.(?:json|sqlite))$/i, `-${dateTag}$1`)
+
+  const featuredFlipCard = (entry, title, desc, badge, schemaTitle, schemaBodyHtml, reverse = false) => {
+    const dlName = datedName(entry.filename)
+    return `<div class="dl-flip${reverse ? ' dl-flip-reverse' : ''}" data-flip-card>
       <div class="dl-flip-inner">
         <article class="dl-card dl-card-featured dl-flip-face dl-flip-front">
           <div class="dl-card-head">
@@ -438,11 +457,11 @@ function renderDownloadsPage({ css, themeInit, manifest, allStats }) {
           <h3>${escapeHtml(title)}</h3>
           <p>${escapeHtml(desc)}</p>
           <dl class="dl-meta">
-            <div><dt>File</dt><dd><code>${escapeHtml(entry.filename)}</code></dd></div>
+            <div><dt>File</dt><dd><code>${escapeHtml(dlName)}</code></dd></div>
             <div><dt>Coverage</dt><dd>${formatNumber(entry.lessons_count)} lessons · ${formatNumber(entry.records_count)} records</dd></div>
             <div><dt>SHA-256</dt><dd><code>${escapeHtml(entry.sha256.slice(0, 12))}</code></dd></div>
           </dl>
-          <a class="dl-btn dl-btn-primary" href="${escapeHtml(entry.filename)}" download="${escapeHtml(entry.filename)}">${downloadSvg}<span>Download ${escapeHtml(entry.filename)}</span></a>
+          <a class="dl-btn dl-btn-primary" href="${escapeHtml(entry.filename)}" download="${escapeHtml(dlName)}">${downloadSvg}<span>Download ${escapeHtml(dlName)}</span></a>
         </article>
         <article class="dl-card dl-card-featured dl-flip-face dl-flip-back" inert aria-hidden="true">
           <div class="dl-card-head">
@@ -458,23 +477,46 @@ function renderDownloadsPage({ css, themeInit, manifest, allStats }) {
         </article>
       </div>
     </div>`
+  }
 
-  const levelCard = (entry) =>
-    `<article class="dl-card dl-card-level" data-level="${escapeHtml(entry.scope.toLowerCase())}">
+  const levelCard = (entry) => {
+    if (entry.upcoming) {
+      return `<article class="dl-card dl-card-level dl-card-upcoming" data-level="${escapeHtml(entry.scope.toLowerCase())}">
+        <div class="dl-card-head">
+          <span class="dl-level">${escapeHtml(entry.scope)}</span>
+          <span class="dl-size">Coming soon</span>
+        </div>
+        <div class="dl-level-counts">0 lessons · 0 records</div>
+        <div class="dl-hash">Dataset not yet available for ${escapeHtml(courseTitle)}.</div>
+        <button type="button" class="dl-btn" disabled>Coming soon</button>
+      </article>`
+    }
+    const dlFile = datedName(entry.filename)
+    return `<article class="dl-card dl-card-level" data-level="${escapeHtml(entry.scope.toLowerCase())}">
       <div class="dl-card-head">
         <span class="dl-level">${escapeHtml(entry.scope)}</span>
         <span class="dl-size">${escapeHtml(formatBytes(entry.size_bytes))}</span>
       </div>
       <div class="dl-level-counts">${formatNumber(entry.lessons_count)} lessons · ${formatNumber(entry.records_count)} records</div>
-      <div class="dl-hash"><code>${escapeHtml(entry.filename)}</code> · sha256 <code>${escapeHtml(entry.sha256.slice(0, 12))}</code></div>
-      <a class="dl-btn" href="${escapeHtml(entry.filename)}" download="${escapeHtml(entry.filename)}">${downloadSvg}<span>Download ${escapeHtml(entry.scope)} JSON</span></a>
+      <div class="dl-hash"><code>${escapeHtml(dlFile)}</code> · sha256 <code>${escapeHtml(entry.sha256.slice(0, 12))}</code></div>
+      <a class="dl-btn" href="${escapeHtml(entry.filename)}" download="${escapeHtml(dlFile)}">${downloadSvg}<span>Download ${escapeHtml(entry.scope)} JSON</span></a>
     </article>`
+  }
 
   const jsonSnippet = JSON.stringify({
-    schema_version:1,language:'en',generated_at:manifest.generated_at,
-    stats:allStats,curriculum:[],locales:{},levels:{A1:{lessons:[],exam:[],scenarios:[],applications:[]}}
-  },null,2)
-  const sqliteSnippet = `SELECT level, COUNT(*) AS lessons
+    schema_version: 1,
+    language: course,
+    generated_at: manifest.generated_at,
+    stats: allStats,
+    curriculum: [],
+    locales: {},
+    levels: { A1: { lessons: [], exam: [], scenarios: [], applications: [] } },
+  }, null, 2)
+  const sqliteSnippet = `SELECT value AS schema_version
+FROM meta
+WHERE key = 'schema_version';
+
+SELECT level, COUNT(*) AS lessons
 FROM lessons
 GROUP BY level
 ORDER BY level;`
@@ -558,14 +600,18 @@ ORDER BY level;`
   align-items: center;
   gap: 0.55rem;
 }
+.dl-featured-grid {
+  align-items: stretch;
+}
 .dl-flip {
   display: grid;
-  align-self:start;
+  height: 100%;
   perspective: 1400px;
   cursor: pointer;
 }
 .dl-flip-inner {
   display: grid;
+  height: 100%;
   transform-style: preserve-3d;
   transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.25, 1);
 }
@@ -575,8 +621,19 @@ ORDER BY level;`
 .dl-flip-reverse.is-flipped .dl-flip-inner {
   transform: rotateY(-180deg);
 }
-.dl-flip-front {min-height:26rem}
+.dl-flip-front {min-height:26rem;height:100%}
 .dl-flip:not(.is-flipped) .dl-flip-back {height:0;min-height:0;overflow:hidden;padding-block:0;border:0}
+.dl-flip.is-flipped .dl-flip-back {min-height:31rem;height:100%}
+.dl-course-select {
+  width: auto;
+  min-height: 2.2rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 0.86rem/1.2 var(--font-sans);
+}
 .dl-flip-face {
   grid-area: 1 / 1;
   backface-visibility: hidden;
@@ -848,6 +905,21 @@ pre code {
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+.dl-table td:first-child code {
+  white-space: nowrap;
+}
+.dl-card-upcoming {
+  opacity: 0.62;
+}
+.dl-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.dl-btn:disabled:hover {
+  background: var(--surface);
+  border-color: var(--rule);
+  color: var(--ink);
+}
 @media (max-width: 58rem) {
   .dl-featured-grid,
   .dl-guide-grid {
@@ -936,6 +1008,27 @@ pre code {
     })
   })
 
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy-code]')
+    if (!btn) return
+    e.stopPropagation()
+    var wrap = btn.closest('.code-copy-wrap')
+    var codeEl = wrap && wrap.querySelector('pre code')
+    if (!codeEl) return
+    var text = codeEl.textContent || ''
+    var done = function () {
+      btn.textContent = 'Copied!'
+      btn.classList.add('is-copied')
+      setTimeout(function () {
+        btn.textContent = 'Copy'
+        btn.classList.remove('is-copied')
+      }, 1500)
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {})
+    }
+  })
+
   try {
     var levelParam = (new URLSearchParams(location.search).get('level') || '').toLowerCase()
     if (levelParam) {
@@ -953,34 +1046,44 @@ pre code {
   } catch (e) {}
 })()`
 
-  const jsonSchemaHtml = `<p>Illustrative structure with abbreviated collections. Every level file exposes <code>lessons</code> (with nested <code>questions</code>), <code>exam</code>, <code>scenarios</code>, and <code>applications</code>. The complete JSON wraps all six under <code>levels</code> plus <code>curriculum</code> and <code>locales</code>.</p>${codePreview(jsonSnippet,'json')}`
+  const jsonSchemaHtml = `${codePreview(jsonSnippet, 'json')}`
 
   const sqliteSchemaHtml = `<div class="dl-table-wrap"><table class="dl-table"><thead><tr><th>Table</th><th>Key columns</th></tr></thead><tbody>
-    <tr><td><code>meta</code></td><td><code>key</code>, <code>value</code></td></tr>
+    <tr><td><code>meta</code></td><td><code>key</code>, <code>value</code> (includes <code>schema_version</code>)</td></tr>
     <tr><td><code>levels</code></td><td><code>level</code>, <code>lessons_count</code>, <code>questions_count</code>, <code>records_count</code></td></tr>
     <tr><td><code>lessons</code></td><td><code>slug</code>, <code>level</code>, <code>chapter_it</code>, <code>title_it</code>, <code>title_en</code>, <code>body_it</code>, <code>body_en</code></td></tr>
     <tr><td><code>questions</code></td><td><code>id</code>, <code>slug</code>, <code>level</code>, <code>type</code>, <code>prompt</code>, <code>options_json</code>, <code>accept_json</code></td></tr>
     <tr><td><code>exams</code></td><td><code>id</code>, <code>slug</code>, <code>level</code>, <code>scope</code>, <code>prompt</code>, <code>answer</code>, <code>alternative</code></td></tr>
     <tr><td><code>scenarios</code></td><td><code>id</code>, <code>level</code>, <code>slug</code>, <code>chapter_it</code>, <code>prompt</code>, <code>answer</code></td></tr>
     <tr><td><code>locales</code></td><td><code>lang</code>, <code>key</code>, <code>value</code></td></tr>
-  </tbody></table></div><p>Open with <code>sqlite3 poliglotta-all.sqlite</code>, then run</p>${codePreview(sqliteSnippet,'sql')}`
+  </tbody></table></div><p>Open with <code>sqlite3 ${escapeHtml(datedName(allSqliteName))}</code>, then run</p>${codePreview(sqliteSnippet, 'sql')}`
+
+  const selectOptsHtml = courseOptions
+    .map((o) => `<option value="${escapeHtml(o.value)}"${o.selected ? ' selected' : ''}>${escapeHtml(o.label)}</option>`)
+    .join('\n        ')
+
+  const activeLevelsCount = levelFiles.filter((f) => !f.upcoming).length
 
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Poliglotta · Downloads &amp; Open Dataset</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <title>Poliglotta · ${escapeHtml(courseTitle)} Downloads &amp; Open Dataset</title>
+  <link rel="icon" type="image/svg+xml" href="${escapeHtml(rootPrefix)}/favicon.svg">
   <style>${css}\n${pageCss}</style>
   <script>${themeInit}</script>
 </head>
 <body>
   <header>
-    <a class="logo" href="../index.html">${LOGO_INNER}</a>
+    <a class="logo" href="${escapeHtml(rootPrefix)}/index.html">${LOGO_INNER}</a>
     <span class="crumb" aria-hidden="true">/</span>
     <span class="crumb-current" aria-current="page">Downloads</span>
-    <div class="header-controls"></div>
+    <div class="header-controls">
+      <select class="dl-course-select" aria-label="Select course dataset" onchange="location.href=this.value">
+        ${selectOptsHtml}
+      </select>
+    </div>
   </header>
   <div class="floating-controls">
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">☾</button>
@@ -989,10 +1092,9 @@ pre code {
   <main>
     <section class="dl-hero">
       <div class="dl-eyebrow">Open Dataset · Schema v1</div>
-      <h1>English · Downloads</h1>
-      <p>All files here cover English only. Lesson explanations are in Italian and English. The other locales translate interface labels. <a href="de/index.html">German A1 dataset →</a></p>
+      <h1>${escapeHtml(courseTitle)} · Downloads</h1>
       <div class="dl-stats-strip">
-        <span class="dl-pill">6 CEFR levels (A1–C2)</span>
+        <span class="dl-pill">${activeLevelsCount} of 6 CEFR levels</span>
         <span class="dl-pill">${formatNumber(allStats.lessons_count)} lessons</span>
         <span class="dl-pill">${formatNumber(allStats.questions_count)} practice questions</span>
         <span class="dl-pill">${formatNumber(allStats.records_count)} reviewable records</span>
@@ -1008,7 +1110,7 @@ pre code {
         ${featuredFlipCard(
           allJson,
           'Full Corpus JSON',
-          'All six levels (A1–C2), bilingual lessons, practice pools, exams, scenarios, applications, curriculum index, and UI locales in one JSON file.',
+          `All available ${courseTitle} levels, lessons, exercises, and UI locales in one versioned JSON file.`,
           'JSON',
           'JSON Schema',
           jsonSchemaHtml,
@@ -1016,7 +1118,7 @@ pre code {
         ${featuredFlipCard(
           allSqlite,
           'Full SQLite Dump',
-          'Normalized SQLite 3 database ready for sqlite3, DB Browser, Python, or Datasette with indexed tables for lessons, questions, exams, scenarios, and locales.',
+          'Normalized SQLite 3 database with meta.schema_version = 1, ready for sqlite3, DB Browser, Python, or Datasette.',
           'SQLite 3',
           'SQLite Table Schema',
           sqliteSchemaHtml,
@@ -1044,8 +1146,8 @@ pre code {
           <h3>Repository Organization</h3>
           <p>Source content is plain text and JSON so every edit can be reviewed cleanly in Git:</p>
           <ul>
-            <li><code>content/en/</code> — A1 lessons, bilingual explanations (<code>it</code> / <code>en</code>), and exercise pools.</li>
-            <li><code>sources/en/</code> — A2–C2 curriculum cards (<code>pilot/</code>), practice banks (<code>practice/</code>), applications (<code>application/</code>), exams, scenarios, and feedback.</li>
+            <li><code>content/${escapeHtml(course)}/</code> — lessons, explanations, and exercise pools.</li>
+            <li><code>sources/${escapeHtml(course)}/</code> — curriculum cards, practice banks, applications, exams, and scenarios.</li>
             <li><code>locales/</code> — Interface strings for all ${formatNumber(allStats.locales_count)} supported UI languages.</li>
           </ul>
         </article>
@@ -1055,7 +1157,7 @@ pre code {
           <p>Found a typo, an unclear explanation, or want to add a translation?</p>
           <ol>
             <li>Fork <a href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">github.com/vesta-learning/poliglotta</a> and create a branch.</li>
-            <li>Edit the source files under <code>content/en/</code>, <code>sources/en/</code>, or <code>locales/</code>.</li>
+            <li>Edit the source files under <code>content/${escapeHtml(course)}/</code>, <code>sources/${escapeHtml(course)}/</code>, or <code>locales/</code>.</li>
             <li>Run <code>npm run studio</code> and the test suite, then open a PR with a clear description.</li>
           </ol>
         </article>
@@ -1161,17 +1263,112 @@ export async function exportDatasets(root = '.') {
   const html = renderDownloadsPage({ css, themeInit, manifest, allStats: allBundle.stats })
   await writeFile(join(outDir, 'index.html'), html, 'utf8')
 
-  const germanDir=join(outDir,'de')
-  await mkdir(germanDir,{recursive:true})
-  const file='poliglotta-de-a1.json'
-  const german=JSON.stringify({schema_version:1,language:'de',level:'A1',lessons:LESSONS},null,2)
-  await writeFile(join(germanDir,file),german)
-  await writeFile(join(germanDir,'index.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>German · Downloads</title><style>${css}</style><script>${themeInit}</script></head><body>
-    <header><a href="../../de/index.html">← German</a></header><main><h1>German · Downloads</h1>
-    <p>A1 preview · ${LESSONS.length} German lessons and exercises with English and Italian explanations.</p>
-    <a href="${file}" download>↓ ${file} · ${formatBytes(Buffer.byteLength(german))}</a>
-    <details><summary>JSON · First lesson</summary>${codePreview(JSON.stringify(LESSONS[0],null,2),'json')}</details>
-    <p><a href="../index.html">English dataset →</a></p></main></body></html>`)
+  const germanDir = join(outDir, 'de')
+  await mkdir(germanDir, { recursive: true })
+  const deLessons = LESSONS.map((l, idx) => ({
+    slug: l.id,
+    chapter_it: l.titleIt || l.titleEn || l.id,
+    chapter_en: l.titleEn || l.titleIt || l.id,
+    order: idx + 1,
+    status: 'preview',
+    title_it: l.titleIt || '',
+    title_en: l.titleEn || '',
+    body_it: l.explanationIt || '',
+    body_en: l.explanationEn || '',
+    prerequisites: [],
+    writing: null,
+    questions: [
+      {
+        id: `${l.id}-q1`,
+        family: l.id,
+        type: 'mcq',
+        task: 'choice',
+        difficulty: 1,
+        status: 'preview',
+        prompt: l.question || '',
+        options: Array.isArray(l.options) ? l.options : [],
+        answer: l.answer ?? '',
+        accept: null,
+        wrong_token: null,
+        explanation_it: l.explanationIt || '',
+        explanation_en: l.explanationEn || '',
+      },
+    ],
+  }))
+  const deA1Payload = {
+    schema_version: 1,
+    language: 'de',
+    level: 'A1',
+    generated_at: generatedAt,
+    stats: {
+      lessons_count: deLessons.length,
+      chapters_count: deLessons.length,
+      questions_count: deLessons.length,
+      exam_questions_count: 0,
+      scenarios_count: 0,
+      applications_count: 0,
+      records_count: deLessons.length * 2,
+    },
+    lessons: deLessons,
+    exam: [],
+    scenarios: [],
+    applications: [],
+  }
+  const deA1File = 'poliglotta-de-a1.json'
+  await writeFile(join(germanDir, deA1File), JSON.stringify(deA1Payload, null, 2) + '\n', 'utf8')
+  const deAllBundle = {
+    schema_version: 1,
+    language: 'de',
+    generated_at: generatedAt,
+    stats: {
+      levels_count: 1,
+      lessons_count: deLessons.length,
+      questions_count: deLessons.length,
+      exam_questions_count: 0,
+      scenarios_count: 0,
+      applications_count: 0,
+      records_count: deLessons.length * 2,
+      locales_count: Object.keys(locales).length,
+    },
+    curriculum: deLessons.map((l, idx) => ({ level: 'A1', order: idx + 1, slug: l.slug, chapter: l.chapter_it })),
+    locales,
+    levels: { A1: deA1Payload },
+  }
+  await writeFile(join(germanDir, 'poliglotta-de-all.json'), JSON.stringify(deAllBundle, null, 2) + '\n', 'utf8')
+  await buildSqlite(join(germanDir, 'poliglotta-de-all.sqlite'), deAllBundle)
+  const deFiles = [
+    await fileEntry(germanDir, 'poliglotta-de-all.json', 'json', 'all', deLessons.length, deLessons.length * 2, generatedAt),
+    await fileEntry(germanDir, 'poliglotta-de-all.sqlite', 'sqlite', 'all', deLessons.length, deLessons.length * 2, generatedAt),
+    await fileEntry(germanDir, deA1File, 'json', 'A1', deLessons.length, deLessons.length * 2, generatedAt),
+    ...LEVELS.slice(1).map((lvl) => ({
+      filename: `poliglotta-de-${lvl.toLowerCase()}.json`,
+      format: 'json',
+      scope: lvl,
+      size_bytes: 0,
+      sha256: '',
+      lessons_count: 0,
+      records_count: 0,
+      generated_at: generatedAt,
+      upcoming: true,
+    })),
+  ]
+  const deManifest = { schema_version: 1, generated_at: generatedAt, files: deFiles }
+  const deHtml = renderDownloadsPage({
+    css,
+    themeInit,
+    manifest: deManifest,
+    allStats: deAllBundle.stats,
+    course: 'de',
+    courseTitle: 'German',
+    rootPrefix: '../..',
+    courseOptions: [
+      { value: '../index.html', label: '🇬🇧 English', selected: false },
+      { value: 'index.html', label: '🇩🇪 Deutsch · German', selected: true },
+    ],
+    allJsonName: 'poliglotta-de-all.json',
+    allSqliteName: 'poliglotta-de-all.sqlite',
+  })
+  await writeFile(join(germanDir, 'index.html'), deHtml, 'utf8')
   return manifest
 }
 

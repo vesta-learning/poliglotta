@@ -31,6 +31,8 @@ export function estraiSoluzione(d: Domanda): Soluzione {
       return { type: 'gap', accept: d.accept, explanation: d.explanation }
     case 'error-id':
       return { type: 'error-id', wrong_token: d.wrong_token, accept: d.accept, explanation: d.explanation }
+    case 'multi-gap':
+      return { type: 'multi-gap', blanks: d.blanks, explanation: d.explanation }
   }
 }
 
@@ -58,9 +60,13 @@ export async function scriviPack(pool: Pool): Promise<Uint8Array> {
     .filter(q => q.status === 'reviewed')
     .map(q => {
       const {
-        answer: _a, distractors: _d, accept: _c, wrong_token: _w, explanation: _e, ...visibile
-      } = q as Domanda & Partial<Record<'answer' | 'distractors' | 'accept' | 'wrong_token', unknown>>
-      return { ...visibile, sol: maschera(q.id, estraiSoluzione(q)) } as DomandaMascherata
+        answer: _a, distractors: _d, accept: _c, wrong_token: _w, explanation: _e, blanks: _b, ...visibile
+      } = q as Domanda & Partial<Record<'answer' | 'distractors' | 'accept' | 'wrong_token' | 'blanks', unknown>>
+      const extra =
+        q.type === 'multi-gap' && q.blanks.some(b => b.options && b.options.length > 0)
+          ? { blank_options: q.blanks.map(b => b.options ?? null) }
+          : {}
+      return { ...visibile, ...extra, sol: maschera(q.id, estraiSoluzione(q)) } as DomandaMascherata
     })
   const json = JSON.stringify({ item: pool.item, questions } satisfies Pack)
   return deflate(new TextEncoder().encode(json))

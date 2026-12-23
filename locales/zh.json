@@ -12,7 +12,13 @@
   "english": "英语",
   "italian": "意大利语",
   "german": "德语",
-  "spanish": "⚑ ZH",
-  "japanese": "⚑ ZH",
-  "chinese": "⚑ ZH"
+  "spanish": "西班牙语",
+  "japanese": "日语",
+  "chinese": "中文",
+  "french": "法语",
+  "portuguese": "葡萄牙语",
+  "russian": "俄语",
+  "signin": "登录",
+  "downloads": "下载与数据集",
+  "backup": "保存进度备份 (JSON)"
 }

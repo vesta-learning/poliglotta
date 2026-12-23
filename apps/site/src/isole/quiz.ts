@@ -20,7 +20,7 @@ export interface StatoQuiz {
   indice: number
   totale: number
   corrente?: DomandaComposta<DomandaMascherata>
-  ultimoEsito?: Esito & { rispostaData: string | number }
+  ultimoEsito?: Esito & { rispostaData: string | number | string[] }
   finito: boolean
   giuste: number
 }
@@ -35,7 +35,7 @@ export class Quiz {
   readonly #regole: readonly RegolaNormalizzazione[]
   #indice = 0
   #giuste = 0
-  #esito: (Esito & { rispostaData: string | number }) | undefined
+  #esito: (Esito & { rispostaData: string | number | string[] }) | undefined
   #progresso: Progresso
 
   private constructor(
@@ -102,7 +102,7 @@ export class Quiz {
     return this.#progresso
   }
 
-  rispondi(risposta: string | number): Esito {
+  rispondi(risposta: string | number | string[]): Esito {
     if (this.#esito) throw new Error('hai già risposto a questa domanda')
     const corrente = this.#domande[this.#indice]
     if (!corrente) throw new Error('il test è finito')

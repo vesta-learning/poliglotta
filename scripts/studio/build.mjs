@@ -1,12 +1,13 @@
 import {examFeedback} from './exam-feedback.js'
 import {spanish} from './review-ui.js'
+import {getLevelModules} from './level-modules.mjs'
 import {LOGO_INNER} from '../ui/brand.mjs'
 import { text } from 'node:stream/consumers'
 // Local, isolated review build. Never place this output under apps/site.
 import {privateDir} from './private.mjs'
 import {landing} from '../landing/render.mjs'
 import {levelNav} from '../ui/level-nav.mjs'
-import {renderGermanPreview,LESSONS,LEVELS} from '../landing/german-preview.mjs'
+import {buildGermanCourses,LESSONS,LEVELS} from '../landing/german-preview.mjs'
 import {exportDatasets} from '../dev/export-datasets.mjs'
 import { readFile, readdir, mkdir, writeFile, rename, rm } from 'node:fs/promises'
 import { build } from 'esbuild'
@@ -182,28 +183,51 @@ const template = pageHtml
 const portalTemplate = pageHtml
   .replace('/*CSS*/', () => studioCss + '\n' + portalCss)
   .replace('/*THEME*/', () => themeInit)
+function renderStudioPage(courseData,level,levelCodes){
+  const courseTitle=courseData.courseMeta?.native||'English'
+  const enriched={...courseData,levelModules:getLevelModules(courseData.course||'en',level)}
+  return template
+    .replace('</header>',()=>'</header>'+levelNav(level,levelCodes))
+    .replace('<a class="languages" href="../index.html">English</a>',()=>'<a class="languages" href="../index.html">'+courseTitle+'</a>')
+    .replace('/*DATA*/',()=>JSON.stringify(enriched).replaceAll('<','\\u003c'))
+    .replace('/*CLIENT*/',()=>(outputFiles[0].text+'\n'+accountClient).replaceAll('</script','<\\/script'))
+    .replace('Poliglotta · English A1','Poliglotta · '+courseTitle+' '+level)
+}
+const enLevels=Object.keys(courses)
 for(const [level,data] of Object.entries(courses)){
   if(level!=='A1')data.writing=Object.fromEntries(data.path.map(({slug})=>{
     const {task,model,prompt,answer,alternative}=pilot[slug]
     const checkNotes=checks.get(slug),writingNotes=models.get(slug)
     return [slug,{task,model,prompt,answer,alternative,checkNotes,writingNotes}]
   }))
+  data.course='en'
+  data.courseMeta={
+    code:'en',native:'English',it:'Inglese',en:'English',
+    introIt:'Grammatica inglese',introEn:'English grammar',
+    readyLevels:['a1','a2','b1','b2','c1','c2'],
+    downloadsHref:'../../downloads/index.html?level='+level.toLowerCase(),
+  }
   data.revisions=Object.fromEntries(records.filter(r=>r.level===level).map(r=>[r.id,r.revision]))
-  const html = template
-    .replace("</header>",()=>"</header>"+levelNav(level,Object.keys(courses)))
-    .replace('/*DATA*/', () => JSON.stringify(data).replaceAll('<','\\u003c'))
-    .replace('/*CLIENT*/', () => (outputFiles[0].text + '\n' + accountClient).replaceAll('</script', '<\\/script'))
-    .replace('Poliglotta · English A1','Poliglotta · English '+level)
+  const html=renderStudioPage(data,level,enLevels)
   await mkdir(privateDir+'/en/'+level.toLowerCase(),{recursive:true,mode:0o700})
   await writeFile(privateDir+'/en/'+level.toLowerCase()+'/index.html',html,{mode:0o600})
   await mkdir('dist/en/'+level.toLowerCase(),{recursive:true})
   await writeFile('dist/en/'+level.toLowerCase()+'/index.html',html)
 }
 function portalPage(payload,header,iconHref='favicon.svg'){
+  const githubSvg='<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>'
+  const datasetSvg='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>'
+  const bookSvg='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>'
+  const footer='<footer class="site-footer portal-footer"><div class="footer-links">'
+    +'<a class="footer-link" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">'+githubSvg+'<span>Poliglotta · GitHub</span></a>'
+    +'<a class="footer-link" href="https://github.com/vesta-learning/poliglotta/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">'+bookSvg+'<span>Architettura &amp; Contratti</span></a>'
+    +'<a class="footer-link" href="https://poliglotta.org/downloads/index.html" target="_blank" rel="noopener noreferrer">'+datasetSvg+'<span>Dataset &amp; Schema</span></a>'
+    +'</div><div class="footer-actions"><span class="portal-footer-meta">Area Staff · Console editoriale</span></div></footer>'
   return portalTemplate
     .replace('Poliglotta · English A1','Poliglotta · Studio e revisione')
     .replace('href="../../favicon.svg"','href="'+iconHref+'"')
     .replace(/<header>[\s\S]*?<\/header>/,()=>'<header class="portal-header"><strong class="logo">'+LOGO_INNER+'</strong>'+header+'</header>')
+    .replace('<script type="application/json" id="data">',()=>footer+'\n<script type="application/json" id="data">')
     .replace('/*DATA*/',()=>JSON.stringify(payload).replaceAll('<','\\u003c'))
     .replace('/*CLIENT*/',()=>portal.outputFiles[0].text.replaceAll('</script','<\\/script'))
 }
@@ -222,10 +246,12 @@ await writeFile('dist/en/index.html',await landing('.',true,counts))
 await mkdir('dist/de',{recursive:true})
 const deCounts=Object.fromEntries(LEVELS.map(l=>[l.code,{...l,lessons:l.code==='A1'?LESSONS.length:0}]))
 await writeFile('dist/de/index.html',await landing('.',true,deCounts,'de'))
+const germanCourses=buildGermanCourses(data.ui,allLocales,data.rules,german.records,fingerprint)
+const deLevels=LEVELS.map(l=>l.code)
 for(const {code} of LEVELS){
   const dir='dist/de/'+code.toLowerCase()
   await mkdir(dir,{recursive:true})
-  await writeFile(dir+'/index.html',await renderGermanPreview('.',code))
+  await writeFile(dir+'/index.html',renderStudioPage(germanCourses[code],code,deLevels))
 }
 const faviconSvg = await read('apps/site/public/favicon.svg')
 // The assessment loads on its own route, keeping course home pages small.
@@ -274,13 +300,6 @@ for(const [level,rows] of Map.groupBy(curriculum,row=>row.level)){
   }
 }
 const home=portalPage({german,curriculum,pilot,records,counts,packets},
-  '<nav class="portal-nav" aria-label="Console admin">'+
-    '<button type="button" id="tab-review">Revisione</button>'+
-    '<button type="button" id="tab-courses">Corsi</button>'+
-    '<button type="button" id="tab-queue">Coda &amp; Report</button>'+
-    '<button type="button" id="tab-tools">Strumenti</button>'+
-    '<button type="button" id="tab-users">Utenti</button>'+
-  '</nav>'+
   '<div class="portal-header-end">'+
     '<form class="portal-logout" action="/logout" method="post"><button type="submit" class="portal-logout-btn" title="Esci dalla sessione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Esci</span></button></form>'+
   '</div>')

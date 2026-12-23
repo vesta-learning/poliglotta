@@ -1,11 +1,28 @@
 export function simulation({add,button,main,view,review,byId,openCounts,score,de,t}) {
-  view(t('Segnalazioni','Reports','Avisos')+' · '+(de?'Deutsch':'English'))
-  add(main,'p',t('Prova locale. Apri la scheda per verificare il problema. Risolvi chiude solo la segnalazione e lascia invariato il corso.','Local test. Review the card first. Resolving a report leaves the course unchanged.','Prueba local. Revisa la ficha antes de cerrar el aviso. El curso no cambia.'))
-  const form=add(main,'details','','review-card')
-  add(form,'summary',t('+ Nuova segnalazione','+ New report','+ Nuevo aviso'))
-  const search=add(form,'input')
-  search.placeholder=t('Cerca per frase o ID','Find by text or ID','Buscar por frase o ID')
-  const record=add(form,'select')
+  view('')
+  const head=add(main,'div','','portal-page-head')
+  const titleWrap=add(head,'div','','portal-page-title')
+  const h=add(titleWrap,'h1',t('Segnalazioni','Reports','Avisos')+' · '+(de?'Deutsch':'English'))
+  h.tabIndex=-1
+  h.focus({preventScroll:true})
+  add(titleWrap,'p',t('Verifica il problema e risolvi: il corso resta invariato.','Review the card first. Resolving leaves the course unchanged.','Revisa la ficha primero. El curso no cambia.'),'portal-page-sub')
+  const toggleBtn=button(head,t('+ Nuova segnalazione','+ New report','+ Nuevo aviso'),()=>{
+    const open=formPanel.hidden
+    formPanel.hidden=!open
+    toggleBtn.setAttribute('aria-expanded',String(open))
+    if(open)search.focus()
+  },'primary')
+  toggleBtn.setAttribute('aria-expanded','false')
+
+  const formPanel=add(main,'section','','portal-panel')
+  formPanel.hidden=true
+  add(formPanel,'h2',t('Nuova segnalazione','New report','Nuevo aviso'),'portal-panel-title')
+  const formGrid=add(formPanel,'div','','portal-form-grid')
+  const search=add(formGrid,'input')
+  search.type='search'
+  search.placeholder=t('Cerca per frase o ID…','Find by text or ID…','Buscar por frase o ID…')
+  search.setAttribute('aria-label',search.placeholder)
+  const record=add(formGrid,'select')
   record.setAttribute('aria-label','Scheda')
   function find(){
     record.replaceChildren()
@@ -18,16 +35,36 @@ export function simulation({add,button,main,view,review,byId,openCounts,score,de
   }
   search.oninput=find
   find()
-  const text=add(form,'textarea')
+  const text=add(formPanel,'textarea')
+  text.rows=3
   text.placeholder=t('Quale passaggio è poco chiaro? Come lo correggeresti?','Which part is unclear? How would you change it?','¿Qué parte no queda clara? ¿Cómo la corregirías?')
   text.maxLength=1000
-  button(form,t('Registra segnalazione','Save report','Guardar aviso'),()=>load({record:record.value,text:text.value}),'primary')
-  const message=add(main,'p')
+  const formActs=add(formPanel,'div','','portal-panel-actions')
+  button(formActs,t('Annulla','Cancel','Cancelar'),()=>{
+    formPanel.hidden=true
+    toggleBtn.setAttribute('aria-expanded','false')
+  },'portal-btn-secondary')
+  button(formActs,t('Invia segnalazione','Save report','Guardar aviso'),()=>load({record:record.value,text:text.value}),'primary')
+
+  const toolbar=add(main,'div','','portal-toolbar')
+  const segGroup=add(toolbar,'div','','portal-segmented')
+  segGroup.setAttribute('role','group')
+  segGroup.setAttribute('aria-label',t('Filtra per stato','Filter by status','Filtrar por estado'))
+  let activeFilter='open'
+  const filterBtns=[]
+  for(const [val,lbl] of [['open',t('Aperte','Open','Abiertos')],['resolved',t('Risolte','Resolved','Resueltos')],['all',t('Tutte','All','Todos')]]){
+    const b=button(segGroup,lbl,()=>{
+      activeFilter=val
+      for(const x of filterBtns)x.setAttribute('aria-pressed',String(x.dataset.filter===val))
+      load()
+    },'portal-seg-btn')
+    b.dataset.filter=val
+    b.setAttribute('aria-pressed',String(val===activeFilter))
+    filterBtns.push(b)
+  }
+  const message=add(toolbar,'span','','portal-count-pill')
   message.role='status'
-  const filter=add(main,'select')
-  filter.setAttribute('aria-label','Stato')
-  for(const name of [t('Aperte','Open','Abiertos'),t('Risolte','Resolved','Resueltos'),t('Tutte','All','Todos')])add(filter,'option',name)
-  filter.onchange=()=>load()
+
   const list=add(main,'div','','report-list')
   async function load(data) {
     try {
@@ -42,26 +79,36 @@ export function simulation({add,button,main,view,review,byId,openCounts,score,de
       for(const x of reports)if(x.status==='open')openCounts.set(x.domanda_id,(openCounts.get(x.domanda_id)||0)+1)
       const rank=x=>score(byId.get(x.domanda_id))
       reports.sort((a,b)=>rank(b)-rank(a))
-      if(data?.text)form.open=false
-      if (data?.text) text.value = ''
-      message.textContent = reports.filter((x) => x.status === 'open').length + t(' aperte su ',' open out of ',' abiertos de ') + reports.length
+      if(data?.text){
+        formPanel.hidden=true
+        toggleBtn.setAttribute('aria-expanded','false')
+        text.value=''
+      }
+      const openCount=reports.filter((x) => x.status === 'open').length
+      message.textContent = openCount + t(' aperte · ',' open · ',' abiertos · ') + reports.length + t(' totali',' total',' totales')
       list.replaceChildren()
       for (const row of reports) {
-        if(filter.selectedIndex<2&&row.status!==['open','resolved'][filter.selectedIndex])continue
-        const box = add(list, 'section','','review-card')
+        if(activeFilter!=='all'&&row.status!==activeFilter)continue
+        const box = add(list, 'section','','portal-item-card')
         const r=byId.get(row.domanda_id)
-        add(box,'small',r.level+' · '+r.type+t(' · Priorità ',' · Priority ',' · Prioridad ')+rank(row))
-        add(box,'h3',r.prompt)
         const open = row.status === 'open'
-        add(box, 'small', row.domanda_id + ' · ' + (open ? t('Aperta','Open','Abierto') : t('Risolta','Resolved','Resuelto')))
-        add(box, 'p', row.messaggio)
-        const actions=add(box,'div','','actions')
-        button(actions, t('Apri in revisione','Review card','Revisar ficha'), () => review(row.domanda_id))
+        const meta=add(box,'div','','portal-item-meta')
+        const lvlPill=add(meta,'span',r.level,'portal-level-pill')
+        lvlPill.dataset.level=r.level
+        add(meta,'span',r.type,'review-pill')
+        add(meta,'span',t('Priorità ','Priority ','Prioridad ')+rank(row),'review-pill')
+        add(meta,'span',open ? t('Aperta','Open','Abierto') : t('Risolta','Resolved','Resuelto'),'review-pill review-pill-verdict '+(open?'is-warn':'is-good'))
+        add(box,'h3',r.prompt,'portal-item-title')
+        add(box,'small',row.domanda_id,'portal-item-id')
+        add(box,'p',row.messaggio,'portal-item-note')
+        const actions=add(box,'div','','portal-item-actions')
+        button(actions, t('Apri in revisione','Review card','Revisar ficha'), () => review(row.domanda_id),'primary')
         button(actions, open ? t('Risolvi','Resolve','Resolver') : t('Riapri','Reopen','Reabrir'), () =>
-          load({ id: row.id, status: open ? 'resolved' : 'open' }),
-        )
+          load({ id: row.id, status: open ? 'resolved' : 'open' }),'portal-btn-secondary')
       }
-      if(!list.childElementCount)add(list,'p',t('Nessuna segnalazione in questa vista.','No reports in this view.','No hay avisos en esta vista.'))
+      if(!list.childElementCount){
+        add(list,'div',t('Nessuna segnalazione in questa vista.','No reports in this view.','No hay avisos en esta vista.'),'portal-empty')
+      }
     } catch {
       message.textContent = 'Database locale non raggiungibile.'
     }

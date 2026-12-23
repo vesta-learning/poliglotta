@@ -39,10 +39,11 @@ describe('mascheramento', () => {
     expect(diverso).not.toEqual(estraiSoluzione(scelta))
   })
 
-  it('funziona su tutti e tre i tipi di domanda', () => {
+  it('funziona su tutti e quattro i tipi di domanda', () => {
     const gap: Domanda = { id: 'x-0001', type: 'gap', difficulty: 1, tests: 't', prompt: 'p', accept: ['saw'], explanation: 'e', status: 'reviewed', reviewed_by: ['a'] }
     const err: Domanda = { id: 'x-0002', type: 'error-id', difficulty: 1, tests: 't', prompt: 'a b c', wrong_token: 1, accept: ['saw'], explanation: 'e', status: 'reviewed', reviewed_by: ['a'] }
-    for (const d of [gap, err]) {
+    const mg: Domanda = { id: 'x-0003', type: 'multi-gap', difficulty: 1, tests: 't', prompt: 'a ___ b ___', blanks: [{ accept: ['x'], options: ['x', 'y'] }, { accept: ['z'] }], explanation: 'e', status: 'reviewed', reviewed_by: ['a'] }
+    for (const d of [gap, err, mg]) {
       expect(smaschera(d.id, maschera(d.id, estraiSoluzione(d)))).toEqual(estraiSoluzione(d))
     }
   })
@@ -79,5 +80,22 @@ describe('pack', () => {
   it('è più piccolo del JSON equivalente', async () => {
     const dati = await scriviPack(pool)
     expect(dati.length).toBeLessThan(JSON.stringify(pool).length)
+  })
+
+  it('maschera blanks in multi-gap ed espone solo blank_options', async () => {
+    const mg: Domanda = {
+      id: 'mg-0001', type: 'multi-gap', difficulty: 2, tests: 't',
+      prompt: 'I ___ here and she ___ there.',
+      blanks: [
+        { accept: ['am'], options: ['am', 'is'] },
+        { accept: ['stays'] },
+      ],
+      explanation: 'spiegazione', status: 'reviewed', reviewed_by: ['alice'],
+    }
+    const letto = await leggiPack(await scriviPack({ item: 'test', next_id: 2, questions: [mg] }))
+    const q = letto.questions[0]! as unknown as Record<string, unknown>
+    expect(q['blanks']).toBeUndefined()
+    expect(q['blank_options']).toEqual([['am', 'is'], null])
+    expect(smaschera(mg.id, String(q['sol']))).toEqual(estraiSoluzione(mg))
   })
 })

@@ -1,7 +1,21 @@
 import {finalSize} from './assessment.js'
 import {readingDock} from '../ui/reading-dock.js'
+import {renderRichBlocks} from './rich-content.js'
 import {simulation} from './simulation.js'
-import {versionPanel,archiveView} from './versions.js'
+import {versionPanel,archiveView,latestRecordView} from './versions.js'
+import {
+  blankBadge,
+  clearInvalidState,
+  countBlanks,
+  flashInvalidFields,
+  makeSvgIcon,
+  parseBlanksJson,
+  renderBlanksPreview,
+  renderErrorIdTokenPicker,
+  renderMultiBlankEditor,
+  renderVerdictPills,
+  syncBlanksToCount,
+} from './editor-fields.js'
 import {inbox} from './contributions.js'
 import {packetScope,planReviews,undoReviews,editorialReport,verdicts,verdict,token} from './scorecard.js'
 
@@ -38,6 +52,30 @@ function getCloudSession(){
     if(exp&&Number.isFinite(Date.parse(exp))&&Date.parse(exp)<=Date.now())return null
     return parsed
   }catch{return null}
+}
+const ROLE_SECTIONS={
+  admin:['review','courses','users','queue','tools'],
+  moderator:['review','queue','courses','tools'],
+  teacher:['review','courses','tools'],
+  editor:['review','courses','tools'],
+}
+const ROLE_LABELS={
+  admin:'Admin',
+  moderator:'Moderator',
+  teacher:'Teacher',
+  editor:'Editor',
+  student:'Student',
+  contributor:'Contributor',
+}
+function getActiveRole(){
+  const session=getCloudSession()
+  const isLocalDev=!session&&(location.hostname==='127.0.0.1'||location.hostname==='localhost')
+  const role=session?.user?.ruolo||session?.user?.role||(isLocalDev?'admin':'')
+  return {role,isLocalDev,session}
+}
+function canAccess(sectionKey){
+  const {role}=getActiveRole()
+  return Array.isArray(ROLE_SECTIONS[role])&&ROLE_SECTIONS[role].includes(sectionKey)
 }
 function mapApiVerdict(status,editedPayload){
   if(editedPayload)return 'edited'
@@ -82,6 +120,40 @@ const score=r=>Number((priority(r,notes,openCounts)+(weighted.get(r.id)||0)).toF
 const main=document.querySelector('main')
 const levels=[...new Set(curriculum.map(r=>r.level))]
 const byId=new Map(records.map(r=>[r.id,r]))
+const customItemsKey='polyglotta.custom_items.v1'+(de?'.de':'')
+function loadCustomDrafts(){
+  try{
+    const list=JSON.parse(localStorage.getItem(customItemsKey)||'[]')
+    return Array.isArray(list)?list:[]
+  }catch{return []}
+}
+function saveCustomDrafts(list){
+  try{localStorage.setItem(customItemsKey,JSON.stringify(list))}catch{}
+}
+function registerCustomDraft(item){
+  if(!item||!item.id||byId.has(item.id))return false
+  const next={...item,isCustomDraft:true}
+  records.unshift(next)
+  byId.set(next.id,next)
+  return true
+}
+function upsertCustomDraftLocal(item){
+  const list=loadCustomDrafts().filter(x=>x.id!==item.id)
+  list.unshift(item)
+  saveCustomDrafts(list)
+}
+function draftRevisionHash(seed){
+  let h=0x811c9dc5
+  const s=String(seed||'')
+  for(let i=0;i<s.length;i++){
+    h^=s.charCodeAt(i)
+    h=Math.imul(h,0x01000193)>>>0
+  }
+  return (h.toString(16).padStart(8,'0')+(Date.now().toString(16))).slice(0,16)
+}
+if(!packet){
+  for(const item of loadCustomDrafts())registerCustomDraft(item)
+}
 const storage='polyglotta.editor.v1'+(de?'.de':'')+(packet?'.'+packet.id:'')
 
 let notes={}, progress={}, batch={}, conflicts=[]
@@ -194,6 +266,9 @@ function view(title,reading=false) {
   detachShortcuts()
   main.replaceChildren()
   main.className=reading?'reading':''
+  if(!packet&&activeNavId){
+    button(main,t('← Area Admin','← Admin Hub','← Panel Admin'),openHub,'portal-back-hub')
+  }
   if(title){
     const h=add(main,'h1',title)
     h.tabIndex=-1
@@ -205,27 +280,7 @@ function view(title,reading=false) {
 // Renders text cleanly, turning lines starting with `> ` into styled callout blockquotes (no raw `> `).
 function renderRichText(parent,text){
   if(!text)return
-  const lines=String(text).split(/\r?\n/)
-  let quoteLines=[]
-  function flushQuote(){
-    if(!quoteLines.length)return
-    format(add(parent,'blockquote','','review-quote'),quoteLines.join('\n'))
-    quoteLines=[]
-  }
-  for(const raw of lines){
-    const line=raw.trimEnd()
-    if(/^\s*>\s?/.test(line)){
-      quoteLines.push(line.replace(/^\s*>\s?/,''))
-    }else{
-      flushQuote()
-      if(/^#{1,3} /.test(line))format(add(parent,'h4'),line.replace(/^#+ /,''))
-      else if(/^[-+] /.test(line)){
-        const list=parent.lastElementChild?.tagName==='UL'?parent.lastElementChild:add(parent,'ul')
-        format(add(list,'li'),line.slice(2))
-      }else if(line.trim())format(add(parent,'p','','review-text-line'),line)
-    }
-  }
-  flushQuote()
+  renderRichBlocks(parent,text,{targetLang:de?'de':'en',uiLang:ui==='it'?'it':'en',isLesson:false})
 }
 
 function extractLocaleText(record,langCode,options={}){
@@ -332,16 +387,34 @@ function toolsSubtabs(){
 }
 
 function openReports(){
+  if(!packet&&!canAccess('queue')){
+    setNav('')
+    view(t('Accesso limitato','Restricted access','Acceso restringido'))
+    add(main,'div',t('Questa sezione è riservata a moderatori e amministratori.','This section is restricted to moderators and administrators.','Esta sección es solo para moderadores y administradores.'),'portal-empty')
+    return
+  }
   setNav('tab-queue',queueSubtabs(),'reports')
   simulation({add,button,main,view,review,byId,openCounts,score,de,t})
 }
 
 function openProposals(){
+  if(!packet&&!canAccess('queue')){
+    setNav('')
+    view(t('Accesso limitato','Restricted access','Acceso restringido'))
+    add(main,'div',t('Questa sezione è riservata a moderatori e amministratori.','This section is restricted to moderators and administrators.','Esta sección es solo para moderadores y administradores.'),'portal-empty')
+    return
+  }
   setNav('tab-queue',queueSubtabs(),'proposals')
   inbox({main,records,byId,add,button,review,view})
 }
 
 function openScorecard(){
+  if(!packet&&!canAccess('queue')){
+    setNav('')
+    view(t('Accesso limitato','Restricted access','Acceso restringido'))
+    add(main,'div',t('Questa sezione è riservata a moderatori e amministratori.','This section is restricted to moderators and administrators.','Esta sección es solo para moderadores y administradores.'),'portal-empty')
+    return
+  }
   setNav('tab-queue',queueSubtabs(),'scorecard')
   scorecard()
 }
@@ -383,6 +456,7 @@ function home() {
   for(const level of courseLevels){
     const rows=curriculum.filter(r=>r.level===level)
     const box=add(grid,'section','','portal-course-card'+(rows.length?'':' is-upcoming'))
+    box.dataset.level=level
     add(box,'span',level,'volume')
     const heading=add(box,'h2')
     if(!rows.length){
@@ -406,27 +480,51 @@ function home() {
   add(main,'small','Le banche includono varianti delle stesse frasi. Le verifiche non certificano il livello QCER.')
 }
 
+function makeHubIcon(paths){
+  return makeSvgIcon(paths,'admin-hub-icon',{strokeWidth:'1.9'})
+}
+
 function openHub(){
   if(!packet)setNav('')
-  view(t('Area Admin & Staff','Admin & Staff Hub','Panel Admin y Staff'))
-  const cloudRole=getCloudSession()?.user?.ruolo||getCloudSession()?.user?.role||''
-  const isAdmin=!cloudRole||cloudRole==='admin'
+  view('')
+  const {role,isLocalDev}=getActiveRole()
+  const headBar=add(main,'div','','admin-hub-head-bar')
+  const h=add(headBar,'h1',t('Area Admin & Staff','Admin & Staff Hub','Panel Admin y Staff'))
+  h.tabIndex=-1
+  h.focus({preventScroll:true})
+  if(role||isLocalDev){
+    const badgeLabel=isLocalDev
+      ? t('Locale · Admin','Local · Admin','Local · Admin')
+      : t('Ruolo: ','Role: ','Rol: ')+(ROLE_LABELS[role]||role)
+    add(headBar,'span',badgeLabel,'admin-role-pill')
+  }
   add(main,'p',t(
     'Scegli una sezione per revisionare contenuti, gestire i corsi o amministrare gli utenti.',
     'Choose a section to review content, browse courses, or manage users.',
     'Elige una sección para revisar contenidos, explorar cursos o gestionar usuarios.',
   ))
-  const grid=add(main,'div','','admin-hub-grid')
-  const tiles=[
-    {title:t('Revisione','Review','Revisión'),desc:t('Revisiona lezioni e domande con editor WYSIWYG e scorciatoie da tastiera.','Review lessons and questions with the WYSIWYG editor and keyboard shortcuts.','Revisa lecciones y preguntas con el editor visual.'),action:()=>review()},
-    {title:t('Corsi','Courses','Cursos'),desc:t('Panoramica CEFR A1–C2 per tutte le lingue disponibili.','CEFR A1–C2 overview for all available languages.','Vista general MCER A1–C2 para todos los idiomas.'),action:home},
-    ...(isAdmin?[{title:t('Utenti','Users','Usuarios'),desc:t('Elenco utenti registrati, ruoli, sospensioni, cronologia modifiche e rollback.','Registered users, roles, suspensions, edit history, and rollbacks.','Usuarios registrados, roles, suspensiones e historial.'),action:openUsers}]:[]),
-    {title:t('Coda & Report','Reports & Queue','Informes y Cola'),desc:t('Segnalazioni studenti, proposte comunitarie e scorecard.','Student reports, community proposals, and scorecard.','Avisos, propuestas y scorecard.'),action:openReports},
-    {title:t('Strumenti','Tools','Herramientas'),desc:t('Archivio bozze locali e guida editoriale completa.','Local draft archive and editorial guide.','Archivo de borradores y guía editorial.'),action:openArchive},
+  const allTiles=[
+    {key:'review',icon:['M12 20h9','M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z'],title:t('Revisione','Review','Revisión'),desc:t('Revisiona lezioni e domande con editor WYSIWYG e scorciatoie da tastiera.','Review lessons and questions with the WYSIWYG editor and keyboard shortcuts.','Revisa lecciones y preguntas con el editor visual.'),action:()=>review()},
+    {key:'courses',icon:['M4 19.5A2.5 2.5 0 0 1 6.5 17H20','M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'],title:t('Corsi','Courses','Cursos'),desc:t('Panoramica CEFR A1–C2 per tutte le lingue disponibili.','CEFR A1–C2 overview for all available languages.','Vista general MCER A1–C2 para todos los idiomas.'),action:home},
+    {key:'users',icon:['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z','M22 21v-2a4 4 0 0 0-3-3.87','M16 3.13a4 4 0 0 1 0 7.75'],title:t('Utenti','Users','Usuarios'),desc:t('Elenco utenti registrati, ruoli, sospensioni, cronologia modifiche e rollback.','Registered users, roles, suspensions, edit history, and rollbacks.','Usuarios registrados, roles, suspensiones e historial.'),action:openUsers},
+    {key:'queue',icon:['M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z','M4 22v-7'],title:t('Coda & Report','Reports & Queue','Informes y Cola'),desc:t('Segnalazioni studenti, proposte comunitarie e scorecard.','Student reports, community proposals, and scorecard.','Avisos, propuestas y scorecard.'),action:openReports},
+    {key:'tools',icon:['M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'],title:t('Strumenti','Tools','Herramientas'),desc:t('Archivio bozze locali e guida editoriale completa.','Local draft archive and editorial guide.','Archivo de borradores y guía editorial.'),action:openArchive},
   ]
+  const tiles=allTiles.filter(tile=>canAccess(tile.key))
+  if(!tiles.length){
+    add(main,'div',t(
+      'Questa area richiede permessi staff (teacher, moderator, editor o admin). Chiedi a un amministratore di aggiornare il tuo ruolo.',
+      'This area requires staff permissions (teacher, moderator, editor, or admin). Ask an administrator to update your role.',
+      'Esta área requiere permisos de staff. Pide a un administrador que actualice tu rol.',
+    ),'portal-empty')
+    return
+  }
+  const grid=add(main,'div','','admin-hub-grid')
   for(const tile of tiles){
     const card=button(grid,'',tile.action,'admin-hub-card')
-    add(card,'h2',tile.title)
+    const head=add(card,'div','','admin-hub-head')
+    head.append(makeHubIcon(tile.icon))
+    add(head,'h2',tile.title)
     add(card,'p',tile.desc)
     add(card,'span','→','admin-hub-arrow')
   }
@@ -435,18 +533,17 @@ function openHub(){
 function openUsers(){
   if(!packet)setNav('tab-users')
   view(t('Gestione Utenti','User Management','Gestión de Usuarios'))
-  const session=getCloudSession()
-  const cloudRole=session?.user?.ruolo||session?.user?.role||''
-  if(!session){
-    add(main,'p',t(
-      'Accedi con un account amministratore (es. admin@poliglotta.org) per visualizzare gli utenti registrati sul database cloud, cambiare ruoli, sospendere o eliminare account.',
-      'Sign in with an administrator account (e.g. admin@poliglotta.org) to view registered cloud users, change roles, suspend, or delete accounts.',
+  const {session,isLocalDev:isLocal}=getActiveRole()
+  if(!session&&!isLocal){
+    add(main,'div',t(
+      'Accedi con un account amministratore per visualizzare gli utenti registrati sul database cloud, cambiare ruoli, sospendere o eliminare account.',
+      'Sign in with an administrator account to view registered cloud users, change roles, suspend, or delete accounts.',
       'Inicia sesión con una cuenta de administrador para gestionar los usuarios registrados.',
-    ))
+    ),'portal-empty')
     return
   }
-  if(cloudRole&&cloudRole!=='admin'){
-    add(main,'p',t('Sezione riservata agli amministratori.','Administrator access required.','Sección solo para administradores.'))
+  if(!canAccess('users')){
+    add(main,'div',t('Sezione riservata agli amministratori.','Administrator access required.','Sección solo para administradores.'),'portal-empty')
     return
   }
   const bar=add(main,'div','','admin-users-bar')
@@ -459,15 +556,24 @@ function openUsers(){
   const roleOpts=[['','Tutti i ruoli'],['student','Student'],['contributor','Contributor'],['moderator','Moderator'],['teacher','Teacher'],['editor','Editor'],['admin','Admin']]
   for(const [val,lbl] of roleOpts){const o=add(roleFilter,'option',lbl);o.value=val}
   const refreshBtn=button(bar,t('Aggiorna','Refresh','Actualizar'),()=>loadUsers())
+  if(isLocal){
+    button(bar,t('+ Utente di test','+ Test user','+ Usuario de prueba'),async()=>{
+      const uname=prompt(t('Username (es. marco_test):','Username (e.g. marco_test):','Usuario:'),'marco_test')
+      if(!uname)return
+      const res=await api('/local-users',{method:'POST',body:JSON.stringify({username:uname,ruolo:'student'})})
+      if(!res.ok){showToast(res.data?.error||'Errore creazione utente','is-bad');return}
+      showToast(t('Utente di test creato','Test user created','Usuario de prueba creado'),'is-good')
+      loadUsers()
+    },'primary')
+  }
   const status=add(main,'p','','review-status-msg')
   status.setAttribute('role','status')
   const list=add(main,'div','','admin-users-list')
 
   async function api(path,opts={}){
-    const res=await fetch(getApiBase()+path,{
-      ...opts,
-      headers:{Authorization:'Bearer '+session.token,...(opts.body?{'Content-Type':'application/json'}:{}),...(opts.headers||{})},
-    })
+    const url=isLocal?path:(getApiBase()+path)
+    const headers={...(isLocal?{}:{Authorization:'Bearer '+session.token}),...(opts.body?{'Content-Type':'application/json'}:{}),...(opts.headers||{})}
+    const res=await fetch(url,{...opts,headers})
     const data=await res.json().catch(()=>({}))
     return {ok:res.ok,status:res.status,data}
   }
@@ -476,7 +582,8 @@ function openUsers(){
     status.textContent=t('Caricamento…','Loading…','Cargando…')
     list.replaceChildren()
     const q=qInput.value.trim()
-    const out=await api('/api/admin/users'+(q?'?q='+encodeURIComponent(q):''))
+    const basePath=isLocal?'/local-users':'/api/admin/users'
+    const out=await api(basePath+(q?'?q='+encodeURIComponent(q):''))
     if(!out.ok){
       status.textContent=out.data?.error||('Errore HTTP '+out.status)
       return
@@ -485,7 +592,9 @@ function openUsers(){
     const users=(out.data?.users||[]).filter(u=>!wantRole||u.ruolo===wantRole)
     status.textContent=users.length+' '+t('utenti trovati','users found','usuarios encontrados')
     if(!users.length){
-      add(list,'p',t('Nessun utente corrisponde ai filtri.','No users match filters.','Ningún usuario coincide.'))
+      add(list,'p',isLocal
+        ? t('Nessun utente nel DB locale. Usa "+ Utente di test" per provare la gestione utenti.','No users in local DB yet. Click "+ Test user" to try user management.','No hay usuarios locales todavía.')
+        : t('Nessun utente corrisponde ai filtri.','No users match filters.','Ningún usuario coincide.'))
       return
     }
     for(const u of users){
@@ -505,7 +614,7 @@ function openUsers(){
       roleSel.value=u.ruolo
       roleSel.onchange=async()=>{
         const prev=u.ruolo
-        const res=await api('/api/admin/users/'+encodeURIComponent(u.id)+'/role',{method:'POST',body:JSON.stringify({ruolo:roleSel.value})})
+        const res=await api(basePath+'/'+encodeURIComponent(u.id)+'/role',{method:'POST',body:JSON.stringify({ruolo:roleSel.value})})
         if(!res.ok){roleSel.value=prev;showToast(res.data?.error||'Errore aggiornamento ruolo','is-bad');return}
         u.ruolo=roleSel.value
         showToast(t('Ruolo aggiornato: ','Role updated: ','Rol actualizado: ')+u.ruolo,'is-good')
@@ -516,7 +625,7 @@ function openUsers(){
         if(!activityBox.hidden){activityBox.hidden=true;return}
         activityBox.hidden=false
         activityBox.replaceChildren(document.createTextNode(t('Caricamento attività…','Loading activity…','Cargando actividad…')))
-        const res=await api('/api/admin/users/'+encodeURIComponent(u.id)+'/activity')
+        const res=await api(basePath+'/'+encodeURIComponent(u.id)+'/activity')
         if(!res.ok){activityBox.textContent=res.data?.error||'Errore';return}
         activityBox.replaceChildren()
         const revs=res.data?.content_revisions||[]
@@ -526,7 +635,7 @@ function openUsers(){
         for(const rev of revs){
           const row=add(activityBox,'div','','admin-activity-row')
           add(row,'span',rev.item_slug+' ('+rev.tipo+') · '+rev.created_at+(rev.reverted_at?' · [annullata]':''))
-          if(!rev.reverted_at){
+          if(!rev.reverted_at&&!isLocal){
             button(row,'Rollback',async()=>{
               const reason=prompt(t('Motivo del rollback:','Rollback reason:','Motivo del rollback:'),'Rollback da console admin')
               if(!reason)return
@@ -551,7 +660,8 @@ function openUsers(){
           const action=u.suspended?'reinstate':'suspend'
           const reason=prompt(t('Motivo:','Reason:','Motivo:'),action==='suspend'?'Sospensione da console admin':'Riattivazione')
           if(!reason?.trim())return
-          const res=await api('/api/editors/'+encodeURIComponent(u.id),{method:'POST',body:JSON.stringify({action,reason:reason.trim()})})
+          const suspPath=isLocal?(basePath+'/'+encodeURIComponent(u.id)+'/suspend'):('/api/editors/'+encodeURIComponent(u.id))
+          const res=await api(suspPath,{method:'POST',body:JSON.stringify({action,reason:reason.trim()})})
           if(!res.ok){showToast(res.data?.error||'Errore','is-bad');return}
           showToast(action==='suspend'?'Utente sospeso':'Utente riattivato','is-good')
           loadUsers()
@@ -559,7 +669,7 @@ function openUsers(){
         if(!u.suspended)suspBtn.classList.add('admin-user-danger')
         button(acts,t('Elimina','Delete','Eliminar'),async()=>{
           if(!confirm(t('Eliminare definitivamente o anonimizzare questo account?','Delete or anonymize this account?','¿Eliminar o anonimizar esta cuenta?')))return
-          const res=await api('/api/admin/users/'+encodeURIComponent(u.id),{method:'DELETE'})
+          const res=await api(basePath+'/'+encodeURIComponent(u.id),{method:'DELETE'})
           if(!res.ok){showToast(res.data?.error||'Errore eliminazione','is-bad');return}
           showToast(res.data?.mode==='anonymized'?'Account anonimizzato (storico preservato)':'Account eliminato','is-good')
           loadUsers()
@@ -656,79 +766,172 @@ function packetGuide(){
 }
 
 function guide() {
-  view('Guida admin',true)
-  add(main,'p','Questa è la copia di lavoro. Nessun accesso, nessun invio al server. Un parere non modifica i corsi né autorizza una pubblicazione.')
-  for (const [title,body] of [
-    ['1 · Prova come studente','Apri Corsi, entra in A1, scegli Studies oppure plays? nel capitolo Abitudini e completa dieci domande. Fai anche la verifica di capitolo. Controlla se capisci perché hai sbagliato e dove tornare.'],
-    ['Scorecard · Scegli il lavoro','Apri Coda & Report → Scorecard, scegli un livello e un capitolo. Parti dalle sospensioni, poi esamina le ambiguità e le correzioni. Esporta i conteggi per confrontare due sessioni. Per conservare le note usa Esporta pareri nei filtri di Revisione.'],
-    ['Lotti offline','Da Scorecard espandi un livello e scarica il file del capitolo. Contiene anche le soluzioni. Consegnalo solo al revisore scelto. Per acquisire i pareri importa il JSON in Revisione e controlla i conflitti. Il file non prova chi lo ha compilato.'],
-    ['2 · Assegna un lotto','Un docente competente nella lingua può controllare un solo capitolo. Concordate chi esamina quali ID. Per ogni livello distinguete testo inglese e spiegazione italiana. Non inviare CV, documenti o credenziali assieme ai pareri.'],
-    ['3 · Revisione rapida e scorciatoie','In Revisione usa i pulsanti rapidi o la tastiera: G conferma la voce e avanza, X apre il motivo rapido per segnalare un errore, E attiva o annulla la modifica in cima alla scheda, 1–5 impostano lo stato di revisione (0 azzera), Esc chiude il pannello o esce dalla modifica. Le frecce sinistra e destra scorrono le voci.'],
-    ['4 · Scrivi una modifica concreta','Esempio: “Accettare anche traveling per l’inglese americano. Verificare che travelling rimanga valido.” Se manca contesto, proponi la frase completa. Sospendere segnala un problema grave ma non oscura nulla online.'],
-    ['5 · Conserva i giudizi','Le modifiche alle note si salvano localmente. Esporta il JSON prima di cambiare dispositivo. Importa una copia alla volta. Apri Pareri discordanti per confrontare i testi. Resta attivo quello locale. Annulla ultimo import rimuove le aggiunte ancora invariate fino al prossimo import con aggiunte se il salvataggio locale riesce. Conserva gli originali.'],
-    ['Editor e cronologia','Apri Revisione e clicca Modifica (E) in alto a destra. Modifica il testo direttamente nella scheda con grassetto, corsivo, codice, titolo, elenchi, esempi e immagini. Indica il motivo e scegli Salva revisione. Per proporla online, apri Cronologia e scegli Scarica proposta per la redazione. Nel profilo scegli Apri redazione e carica il JSON in Redazione e traduzioni. Un ripristino aggiunge una versione. In Strumenti → Archivio bozze puoi consultare i lavori iniziati, anche su revisioni superate, ed esportare le bozze. Il backup dei pareri è separato.'],
-    ['Voti dei revisori','In Coda & Report → Proposte importa i contributi di uno studente. Condividi lo stesso JSON con i revisori autorizzati. Ciascuno può restituire un file di voti tramite Confronta i voti dei revisori. Gli alias non certificano la provenienza.'],
-    ['Lotti Codex','In Coda & Report → Proposte seleziona fino a 20 voci, apri Lotti Codex e scarica il documento privato. Affidalo a Codex con le istruzioni della roadmap. Importa il lotto compilato entro 72 ore nello stesso browser. Un incarico può essere revocato. Ogni parere resta consultivo.'],
-    ['6 · Decidi cosa rendere disponibile','Fai correggere gli elementi contestati, ripeti la prova su frasi nuove, chiedi una conferma umana sulla versione finale. La promozione nei contenuti pubblici è ancora un passaggio editoriale separato. Non caricare questa cartella sul dominio.'],
-    ['7 · Account e comunità','Il prototipo Worker /admin è separato e non condivide queste note. Non usarlo per invitare persone reali. Prima del lancio servono ruoli per lingua, revoca, storico, ripristino, gestione delle segnalazioni e regole sulla privacy.']
-  ]) {
-    add(main,'h2',title)
-    add(main,'p',body)
+  view('')
+  const head=add(main,'div','','portal-page-head')
+  const titleWrap=add(head,'div','','portal-page-title')
+  const h=add(titleWrap,'h1','Guida admin')
+  h.tabIndex=-1
+  h.focus({preventScroll:true})
+  add(titleWrap,'p','Riferimento rapido per revisione, ruoli staff e strumenti editoriali.','portal-page-sub')
+  button(head,'Inizia la revisione →',()=>review(),'primary')
+
+  const grid=add(main,'div','','portal-guide-grid')
+
+  const flowCard=add(grid,'section','','portal-guide-card')
+  add(flowCard,'h2','Flusso di revisione')
+  const flowList=add(flowCard,'ol','','portal-guide-list')
+  for(const step of [
+    'Apri Revisione e leggi la scheda prima della soluzione.',
+    'Scegli Conferma (G) oppure segnala un errore (X) con nota.',
+    'Solo la conferma umana approva modifiche nei corsi pubblici.',
+  ])add(flowList,'li',step)
+
+  const kbdCard=add(grid,'section','','portal-guide-card')
+  add(kbdCard,'h2','Scorciatoie da tastiera')
+  const kbdList=add(kbdCard,'div','','portal-kbd-list')
+  for(const [key,desc] of [
+    ['G','Conferma e avanza'],
+    ['X','Segnala errore'],
+    ['E','Modifica / Annulla'],
+    ['1–5','Stato di revisione'],
+    ['0','Azzera stato'],
+    ['Esc','Chiudi pannello'],
+    ['← / →','Voce prec. / succ.'],
+  ]){
+    const row=add(kbdList,'div','','portal-kbd-row')
+    add(row,'kbd',key,'pg-kbd')
+    add(row,'span',desc)
   }
-  button(main,'Inizia la revisione',()=>review(),'primary')
+
+  const editorCard=add(grid,'section','','portal-guide-card')
+  add(editorCard,'h2','Editor e cronologia')
+  const edList=add(editorCard,'ul','','portal-guide-list')
+  for(const item of [
+    'Editor WYSIWYG inline per grassetto, corsivo, titoli, esempi e immagini.',
+    'Indicatore ● Modificato per confrontare o ripristinare il testo originale.',
+    'Motivo della modifica obbligatorio per salvare ogni versione.',
+  ])add(edList,'li',item)
+
+  const rolesCard=add(grid,'section','','portal-guide-card')
+  add(rolesCard,'h2','Ruoli staff')
+  const rolesList=add(rolesCard,'div','','portal-kbd-list')
+  for(const [roleName,access] of [
+    ['Admin','Accesso completo incluso Utenti'],
+    ['Moderator','Revisione, Coda & Report, Corsi, Strumenti'],
+    ['Teacher','Revisione, Corsi, Strumenti'],
+    ['Editor','Revisione, Corsi, Strumenti'],
+  ]){
+    const row=add(rolesList,'div','','portal-role-row')
+    add(row,'span',roleName,'portal-role-tag')
+    add(row,'span',access)
+  }
+
+  const queueCard=add(grid,'section','','portal-guide-card')
+  add(queueCard,'h2','Coda, lotti e proposte')
+  const qList=add(queueCard,'ul','','portal-guide-list')
+  for(const item of [
+    'Segnalazioni: chiudi o riapri i problemi senza alterare il corso.',
+    'Proposte: importa contributi JSON, confronta voti e lotti IA (max 20).',
+    'Scorecard: scarica lotti di capitolo offline per revisori fidati.',
+  ])add(qList,'li',item)
+
+  const rulesCard=add(grid,'section','','portal-guide-card')
+  add(rulesCard,'h2','Regole editoriali')
+  const rList=add(rulesCard,'ul','','portal-guide-list')
+  for(const item of [
+    'Le bozze restano locali nel browser fino all’esportazione.',
+    'Non includere dati personali, CV o credenziali nei file JSON.',
+    'I pareri automatici o AI restano sempre consultivi.',
+  ])add(rList,'li',item)
 }
 
 function scorecard() {
-  view('Scorecard editoriale')
+  view('')
   const report=editorialReport(records,curriculum,notes)
-  add(main,'p','I pareri riguardano la versione corrente. Anche un parere favorevole richiede conferma editoriale. Nessun comando pubblica il materiale.')
-  add(main,'h2',report.read+' / '+report.total+' con parere · '+report.open+' da approfondire')
-  add(main,'p',report.stale+' note di altre versioni escluse dai conteggi e conservate nel backup.')
-  const controls=bar(main)
-  button(controls,'Esporta conteggi JSON',()=>{
+  const pctTotal=report.total?Math.round((report.read/report.total)*100):0
+
+  const head=add(main,'div','','portal-page-head')
+  const titleWrap=add(head,'div','','portal-page-title')
+  const h=add(titleWrap,'h1','Scorecard editoriale')
+  h.tabIndex=-1
+  h.focus({preventScroll:true})
+  add(titleWrap,'p','Copertura dei pareri sulla versione corrente. Nessun comando pubblica il materiale.','portal-page-sub')
+  button(head,'↓ Esporta JSON',()=>{
     const a=add(document.body,'a')
     a.download='polyglotta-scorecard.json'
     a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
     a.click()
     a.remove()
     setTimeout(()=>URL.revokeObjectURL(a.href),1000)
-  })
-  add(main,'p','Per iniziare scegli un capitolo e apri Da leggere. Gli approfondimenti includono correzioni, ambiguità, dubbi sul livello e sospensioni.')
+  },'portal-btn-secondary')
+
+  const kpis=add(main,'div','','portal-kpi-grid')
+  const kpiRead=add(kpis,'div','','portal-kpi-card')
+  add(kpiRead,'span','Revisionati','portal-kpi-label')
+  const kpiReadVal=add(kpiRead,'div','','portal-kpi-value')
+  add(kpiReadVal,'strong',report.read+' / '+report.total)
+  add(kpiReadVal,'span',pctTotal+'%','portal-kpi-pct')
+  const totalBar=add(kpiRead,'div','','review-progress-bar')
+  const totalFill=add(totalBar,'div','','review-progress-fill')
+  totalFill.style.width=pctTotal+'%'
+
+  const kpiOpen=add(kpis,'div','','portal-kpi-card')
+  add(kpiOpen,'span','Da approfondire','portal-kpi-label')
+  add(kpiOpen,'strong',String(report.open),'portal-kpi-num'+(report.open?' is-warn':''))
+
+  const kpiStale=add(kpis,'div','','portal-kpi-card')
+  add(kpiStale,'span','Note versioni prec.','portal-kpi-label')
+  add(kpiStale,'strong',String(report.stale),'portal-kpi-num')
+
   function panel(box,stats,level,chapter){
-    const meter=add(box,'progress')
-    meter.max=stats.total
-    meter.value=stats.read
-    meter.setAttribute('aria-label','Elementi con parere · '+level+' '+(chapter||''))
-    add(box,'div',stats.read+' / '+stats.total+' con parere · '+stats.open+' da approfondire')
-    const buttons=bar(box)
+    const pct=stats.total?Math.round((stats.read/stats.total)*100):0
+    const meta=add(box,'div','','scorecard-meter-meta')
+    add(meta,'span',stats.read+' / '+stats.total+' con parere · '+stats.open+' da approfondire')
+    add(meta,'strong',pct+'%')
+    const barWrap=add(box,'div','','review-progress-bar')
+    barWrap.setAttribute('role','progressbar')
+    barWrap.setAttribute('aria-label','Elementi con parere · '+level+' '+(chapter||''))
+    barWrap.setAttribute('aria-valuemin','0')
+    barWrap.setAttribute('aria-valuemax',String(stats.total))
+    barWrap.setAttribute('aria-valuenow',String(stats.read))
+    const fill=add(barWrap,'div','','review-progress-fill scorecard-fill')
+    fill.style.width=pct+'%'
+    const buttons=add(box,'div','','portal-chip-actions')
     for(const status of [...verdicts.slice(2).reverse(),verdicts[0],verdicts[1]]) {
       const n=stats.counts[status]
-      if(n)button(buttons,status+' · '+n,()=>review(null,{level,chapter,status}),status==='Sospendere'?'bad':'')
+      if(n)button(buttons,status+' · '+n,()=>review(null,{level,chapter,status}),'portal-chip-btn'+(status==='Sospendere'?' is-bad':''))
     }
   }
-  const grid=add(main,'div','','grid')
+
+  const grid=add(main,'div','','portal-scorecard-grid')
   for(const group of report.levels){
-    const box=add(grid,'section')
     const level=group.level
-    add(box,'h2',level+' · '+group.chapters.length+' capitoli')
+    const box=add(grid,'section','','scorecard-level-card')
+    box.dataset.level=level
+    const cardHead=add(box,'div','','scorecard-card-head')
+    add(cardHead,'span',level,'volume')
+    add(cardHead,'span',group.chapters.length+' capitoli','scorecard-chapters-count')
     panel(box,group,level)
     if(level!=='A1'){
       const items=records.filter(r=>r.level===level&&r.type==='Applicazione')
       const coverage=editorialReport(items,curriculum,notes)
-      button(box,'Applicazioni con parere · '+coverage.read+' / '+coverage.total,()=>review(null,{level,type:'Applicazione'}),'link')
+      button(box,'Applicazioni · '+coverage.read+' / '+coverage.total,()=>review(null,{level,type:'Applicazione'}),'portal-chip-btn')
     }
-    const details=add(box,'details')
-    add(details,'summary','Apri i capitoli di '+level)
+    const details=add(box,'details','','portal-chapters-disclosure')
+    add(details,'summary','Capitoli di '+level)
+    const chList=add(details,'div','','portal-chapters-list')
     for(const chapter of group.chapters){
-      add(details,'h3',chapter.chapter)
+      const chRow=add(chList,'div','','portal-chapter-row')
+      const chHead=add(chRow,'div','','portal-chapter-head')
+      add(chHead,'strong',chapter.chapter)
       const groupPacket=packets.find(p=>p.level===level&&p.chapter===chapter.chapter)
       if(groupPacket){
-      const link=add(details,'a','Scarica lotto · '+chapter.total+' elementi')
-      link.href='review/'+groupPacket.id+'.html'
-      link.download=groupPacket.id+'.html'
-      link.setAttribute('aria-label','Scarica lotto '+level+' · '+chapter.chapter)
+        const link=add(chHead,'a','↓ Lotto ('+chapter.total+')','portal-chapter-link')
+        link.href='review/'+groupPacket.id+'.html'
+        link.download=groupPacket.id+'.html'
+        link.setAttribute('aria-label','Scarica lotto '+level+' · '+chapter.chapter)
       }
-      panel(details,chapter,level,chapter.chapter)
+      panel(chRow,chapter,level,chapter.chapter)
     }
   }
 }
@@ -771,6 +974,8 @@ function review(initial,scope={}) {
     filterToggle.setAttribute('aria-expanded',String(open))
   },'review-filter-toggle')
   filterToggle.setAttribute('aria-expanded','false')
+
+  const newItemBtn=!packet?button(strip,t('+ Nuovo elemento','+ New item','+ Nuevo elemento'),()=>openNewItemAuthoring(),'primary review-new-item-btn'):null
 
   // Collapsible filters & backup drawer.
   const drawer=add(deck,'div','','portal-filters-drawer')
@@ -878,6 +1083,327 @@ function review(initial,scope={}) {
     draw()
   }
 
+  function openNewItemAuthoring(){
+    cardSlot.replaceChildren()
+    hint.hidden=true
+    currentConfirm=currentWrong=currentEdit=currentStatusSelect=currentStatusReset=null
+    currentEscape=()=>{draw();return true}
+
+    const card=add(cardSlot,'article','','review-card review-authoring-card')
+    const head=add(card,'div','','review-header-meta')
+    add(head,'span',t('Nuovo elemento in bozza','New draft item','Nuevo elemento en borrador'),'review-pill review-pill-type review-draft-pill')
+    const headRight=add(head,'div','','review-header-right')
+    button(headRight,t('← Torna alla revisione','← Back to review','← Volver a revisión'),()=>draw(),'portal-btn-secondary')
+
+    add(card,'h2',t('Crea un nuovo esercizio o lezione','Create a new exercise or lesson','Crear nuevo ejercicio o lección'),'review-card-title')
+
+    const metaGrid=add(card,'div','','editor-meta-grid')
+
+    const levelWrap=add(metaGrid,'label','','editor-field')
+    add(levelWrap,'span',t('Livello *','Level *','Nivel *'),'review-field-label')
+    const levelSel=add(levelWrap,'select')
+    for(const lv of levels)add(levelSel,'option',lv).value=lv
+    levelSel.value=level.selectedIndex?level.value:(levels[0]||'A1')
+
+    const chWrap=add(metaGrid,'label','','editor-field')
+    add(chWrap,'span',t('Capitolo *','Chapter *','Capítulo *'),'review-field-label')
+    const chSel=add(chWrap,'select')
+
+    const topicWrap=add(metaGrid,'label','','editor-field')
+    add(topicWrap,'span',t('Lezione / Argomento *','Lesson / Topic *','Lección / Tema *'),'review-field-label')
+    const topicSel=add(topicWrap,'select')
+
+    const typeWrap=add(metaGrid,'label','','editor-field')
+    add(typeWrap,'span',t('Tipo *','Type *','Tipo *'),'review-field-label')
+    const typeSel=add(typeWrap,'select')
+    for(const ty of ['Pratica','Capitolo','Finale','Applicazione','Situazione','Produzione','Lezione'])add(typeSel,'option',ty).value=ty
+
+    const fmtWrap=add(metaGrid,'label','','editor-field')
+    add(fmtWrap,'span',t('Formato *','Format *','Formato *'),'review-field-label')
+    const fmtSel=add(fmtWrap,'select')
+    for(const [val,lbl] of [
+      ['mcq','Scelta multipla'],
+      ['gap','Completamento (1 o più spazi)'],
+      ['error-id','Individua errore'],
+      ['production','Produzione libera'],
+    ])add(fmtSel,'option',lbl).value=val
+
+    const syncChapters=()=>{
+      chSel.replaceChildren()
+      const chs=[...new Set(curriculum.filter(r=>r.level===levelSel.value).map(r=>r.chapter))]
+      for(const c of chs)add(chSel,'option',c).value=c
+      syncTopics()
+    }
+    const syncTopics=()=>{
+      topicSel.replaceChildren()
+      const list=curriculum.filter(r=>r.level===levelSel.value&&r.chapter===chSel.value)
+      for(const r of list)add(topicSel,'option',r.objective+' ('+r.slug+')').value=r.slug
+    }
+    levelSel.onchange=syncChapters
+    chSel.onchange=syncTopics
+    syncChapters()
+
+    const formGrid=add(card,'div','','editor-grid')
+
+    const titleField=add(formGrid,'div','','editor-field')
+    const titleLabel=add(titleField,'label','')
+    add(titleLabel,'span','Titolo ')
+    add(titleLabel,'span','*','editor-required-mark').setAttribute('aria-hidden','true')
+    const titleInput=add(titleField,'input','','editor-inline-title')
+    titleInput.type='text'
+    titleInput.maxLength=300
+    titleInput.placeholder=t('es. Pronomi soggetto al presente','e.g. Subject pronouns in the present','ej. Pronombres sujeto')
+    titleInput.addEventListener('input',()=>clearInvalidState(titleInput))
+
+    const promptField=add(formGrid,'div','','editor-field')
+    const promptHead=add(promptField,'div','','editor-field-head')
+    const promptLabel=add(promptHead,'label','')
+    add(promptLabel,'span','Traccia ')
+    add(promptLabel,'span','*','editor-required-mark').setAttribute('aria-hidden','true')
+    const promptToolbar=add(promptField,'div','','editor-prompt-toolbar')
+    const blankCounter=add(promptToolbar,'span','Nessuno spazio','editor-blank-counter')
+    const insertBlankBtn=button(promptToolbar,'+ Inserisci spazio (___)',()=>{
+      const start=promptInput.selectionStart??promptInput.value.length
+      const end=promptInput.selectionEnd??start
+      const next=promptInput.value.slice(0,start)+' ___ '+promptInput.value.slice(end)
+      promptInput.value=next.replace(/\s{2,}/g,' ')
+      promptInput.focus()
+      clearInvalidState(promptInput)
+      syncAuthoringFormat()
+    },'editor-mini-btn editor-insert-blank-btn')
+    const promptInput=add(promptField,'textarea')
+    promptInput.rows=3
+    promptInput.maxLength=12000
+    promptInput.placeholder='es. She ___ to school while he ___ home.'
+    promptInput.addEventListener('input',()=>{
+      clearInvalidState(promptInput)
+      syncAuthoringFormat()
+    })
+    const blanksPreview=add(promptField,'div','','editor-blanks-preview')
+    blanksPreview.hidden=true
+
+    const multiBlankHost=add(formGrid,'div','','editor-blanks-wrap')
+    multiBlankHost.hidden=true
+    let blanksState=[]
+    let multiAcceptInputs=[]
+
+    const singleAnsField=add(formGrid,'div','','editor-field')
+    const singleAnsLbl=add(singleAnsField,'label','')
+    add(singleAnsLbl,'span','Risposta corretta ')
+    add(singleAnsLbl,'span','*','editor-required-mark').setAttribute('aria-hidden','true')
+    const singleAnsRow=add(singleAnsField,'div','','editor-answer-row')
+    const singleAnsInput=add(singleAnsRow,'input')
+    singleAnsInput.type='text'
+    singleAnsInput.maxLength=2000
+    singleAnsInput.placeholder='es. is (o variante1 / variante2)'
+    singleAnsInput.addEventListener('input',()=>clearInvalidState(singleAnsInput))
+    button(singleAnsRow,'+ Variante',()=>{
+      const v=singleAnsInput.value.trimEnd()
+      singleAnsInput.value=v?(v.endsWith('/')?v+' ':v+' / '):''
+      singleAnsInput.focus()
+    },'editor-mini-btn')
+
+    const targetField=add(formGrid,'div','','editor-field')
+    const targetLbl=add(targetField,'label','')
+    add(targetLbl,'span','Parola errata ')
+    add(targetLbl,'span','*','editor-required-mark').setAttribute('aria-hidden','true')
+    const targetInput=add(targetField,'input')
+    targetInput.type='text'
+    targetInput.maxLength=200
+    targetInput.placeholder='Clicca una parola nella traccia qui sotto'
+    targetInput.addEventListener('input',()=>clearInvalidState(targetInput))
+    const tokenHost=add(targetField,'div','','editor-token-picker')
+    targetField.hidden=true
+
+    const singleAltField=add(formGrid,'div','','editor-field')
+    add(singleAltField,'label','Opzioni / distrattori')
+    const altList=add(singleAltField,'div','','editor-options-list')
+    let altItems=['']
+    const renderAltRows=()=>{
+      altList.replaceChildren()
+      altItems.forEach((val,idx)=>{
+        const row=add(altList,'div','','editor-option-row')
+        const inp=add(row,'input')
+        inp.type='text'
+        inp.value=val
+        inp.placeholder='Distrattore '+(idx+1)
+        inp.oninput=()=>{altItems[idx]=inp.value}
+        const rm=button(row,'✕',()=>{
+          if(altItems.length<=1){altItems[0]='';renderAltRows();return}
+          altItems.splice(idx,1)
+          renderAltRows()
+        },'editor-opt-btn editor-opt-remove')
+        rm.disabled=altItems.length<=1
+      })
+      button(altList,'+ Aggiungi opzione',()=>{
+        altItems.push('')
+        renderAltRows()
+        const inputs=altList.querySelectorAll('input')
+        inputs[inputs.length-1]?.focus()
+      },'editor-add-opt-btn')
+    }
+    renderAltRows()
+
+    const explainItField=add(formGrid,'div','','editor-field')
+    const explainItLbl=add(explainItField,'label','')
+    add(explainItLbl,'span','🇮🇹 Spiegazione (Italiano) ')
+    add(explainItLbl,'span','*','editor-required-mark').setAttribute('aria-hidden','true')
+    const explainItInput=add(explainItField,'textarea')
+    explainItInput.rows=3
+    explainItInput.maxLength=12000
+    explainItInput.placeholder='Spiega perché la risposta è corretta e perché gli altri distrattori non lo sono.'
+    explainItInput.addEventListener('input',()=>clearInvalidState(explainItInput))
+
+    const explainEnField=add(formGrid,'div','','editor-field')
+    add(explainEnField,'label','🇬🇧 Explanation (English · opzionale)')
+    const explainEnInput=add(explainEnField,'textarea')
+    explainEnInput.rows=2
+    explainEnInput.maxLength=12000
+
+    const submitPanel=add(card,'section','','editor-submit-panel')
+    const reasonWrap=add(submitPanel,'label','','editor-reason-label')
+    const reasonTitle=add(reasonWrap,'span','Motivo di creazione ')
+    add(reasonTitle,'span','*','editor-required-mark').setAttribute('aria-hidden','true')
+    const reasonInput=add(reasonWrap,'input')
+    reasonInput.type='text'
+    reasonInput.maxLength=300
+    reasonInput.required=true
+    reasonInput.placeholder='es. Nuova domanda per rafforzare il contrasto past simple / continuous'
+    reasonInput.addEventListener('input',()=>clearInvalidState(reasonInput))
+
+    const errBanner=add(submitPanel,'p','','editor-validation-banner')
+    errBanner.role='alert'
+    errBanner.hidden=true
+
+    const submitActions=add(submitPanel,'div','','editor-submit-actions')
+
+    const syncAuthoringFormat=()=>{
+      const isLes=typeSel.value==='Lezione'
+      const fmt=isLes?'lesson':fmtSel.value
+      fmtWrap.hidden=isLes
+      promptToolbar.hidden=isLes||fmt==='production'||fmt==='error-id'
+      const bCount=isLes?0:countBlanks(promptInput.value)
+      blankCounter.textContent=bCount===0?'Nessuno spazio':bCount===1?'1 spazio':`${bCount} spazi · Multi-blank`
+      blankCounter.classList.toggle('is-multi',bCount>=2)
+
+      const isMulti=!isLes&&fmt!=='production'&&fmt!=='error-id'&&bCount>=2
+      targetField.hidden=isLes||fmt!=='error-id'
+      if(isLes){
+        promptField.hidden=true
+        singleAnsField.hidden=true
+        singleAltField.hidden=true
+        multiBlankHost.hidden=true
+        blanksPreview.hidden=true
+        return
+      }
+      promptField.hidden=false
+      if(isMulti){
+        blanksState=syncBlanksToCount(blanksState,bCount,singleAnsInput.value,altItems.filter(Boolean).join(' · '))
+        singleAnsField.hidden=true
+        singleAltField.hidden=true
+        multiBlankHost.hidden=false
+        const {acceptInputs}=renderMultiBlankEditor({
+          parent:multiBlankHost,add,button,prompt:promptInput.value,blanks:blanksState,
+          onChange:()=>renderBlanksPreview(blanksPreview,promptInput.value,blanksState),
+        })
+        multiAcceptInputs=acceptInputs
+        renderBlanksPreview(blanksPreview,promptInput.value,blanksState)
+      }else{
+        multiBlankHost.hidden=true
+        multiBlankHost.replaceChildren()
+        blanksPreview.hidden=true
+        multiAcceptInputs=[]
+        singleAnsField.hidden=false
+        singleAltField.hidden=fmt!=='mcq'
+      }
+      if(!targetField.hidden){
+        const pickTok=(tok)=>{
+          targetInput.value=tok
+          clearInvalidState(targetInput)
+          renderErrorIdTokenPicker({parent:tokenHost,add,button,prompt:promptInput.value,currentTarget:tok,onPick:pickTok})
+        }
+        renderErrorIdTokenPicker({parent:tokenHost,add,button,prompt:promptInput.value,currentTarget:targetInput.value,onPick:pickTok})
+      }
+    }
+    typeSel.onchange=syncAuthoringFormat
+    fmtSel.onchange=syncAuthoringFormat
+    syncAuthoringFormat()
+
+    button(submitActions,'✓ Crea elemento in bozza',async()=>{
+      const invalidEls=[]
+      const isLes=typeSel.value==='Lezione'
+      const fmt=isLes?'lesson':fmtSel.value
+      const promptVal=promptInput.value.trim()
+      const bCount=isLes?0:countBlanks(promptVal)
+      const isMulti=!isLes&&fmt!=='production'&&fmt!=='error-id'&&bCount>=2
+
+      if(!titleInput.value.trim())invalidEls.push(titleInput)
+      if(!isLes&&!promptVal)invalidEls.push(promptInput)
+      if(isMulti){
+        blanksState.forEach((b,idx)=>{
+          const hasAcc=(b.accept||[]).some(a=>a&&a.trim())
+          if(!hasAcc&&multiAcceptInputs[idx])invalidEls.push(multiAcceptInputs[idx])
+        })
+      }else if(!isLes&&!singleAnsInput.value.trim()){
+        invalidEls.push(singleAnsInput)
+      }
+      if(!isLes&&fmt==='error-id'&&!targetInput.value.trim())invalidEls.push(targetInput)
+      if(!explainItInput.value.trim())invalidEls.push(explainItInput)
+      if(!reasonInput.value.trim())invalidEls.push(reasonInput)
+
+      if(invalidEls.length){
+        errBanner.textContent=t('Compila tutti i campi obbligatori evidenziati in rosso.','Complete all required fields highlighted in red.','Completa todos los campos obligatorios.')
+        errBanner.hidden=false
+        showToast(errBanner.textContent,'is-bad')
+        flashInvalidFields(invalidEls)
+        return
+      }
+
+      const slug=topicSel.value
+      const id=slug+'-draft-'+Math.random().toString(36).slice(2,8)
+      const answerVal=isMulti
+        ? blanksState.map(b=>b.accept.join(' / ')).join(' | ')
+        : singleAnsInput.value.trim()
+      const altVal=isMulti
+        ? blanksState.map(b=>(b.options||[]).join(' · ')).filter(Boolean).join(' | ')
+        : (fmt==='mcq'?altItems.map(s=>s.trim()).filter(Boolean).join(' · '):'')
+      const item={
+        id,
+        slug,
+        level:levelSel.value,
+        type:typeSel.value,
+        format:fmt,
+        title:titleInput.value.trim(),
+        prompt:isLes?titleInput.value.trim():promptVal,
+        answer:isLes?'':answerVal,
+        alternative:altVal,
+        ...(isMulti?{blanks:blanksState.map(b=>({accept:[...b.accept],...(b.options?.length?{options:[...b.options]}:{})}))}:{}),
+        ...(fmt==='error-id'?{target:targetInput.value.trim()}:{}),
+        it:explainItInput.value.trim(),
+        en:explainEnInput.value.trim()||explainItInput.value.trim(),
+        revision:draftRevisionHash(id+titleInput.value+promptVal),
+        isCustomDraft:true,
+        createdReason:reasonInput.value.trim(),
+        createdAt:new Date().toISOString(),
+      }
+      upsertCustomDraftLocal(item)
+      registerCustomDraft(item)
+      if(location.protocol!=='file:'){
+        try{
+          await fetch('/items/new',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...item,reason:item.createdReason})})
+        }catch{}
+      }
+      const session=getCloudSession()
+      if(session){
+        syncVerdict(item,'Modifica',item.createdReason,item).catch(()=>{})
+      }
+      showToast(t('✓ Nuovo elemento creato in bozza','✓ New draft item created','✓ Nuevo elemento creado'),'is-good')
+      review(item.id)
+    },'primary')
+    button(submitActions,t('Annulla','Cancel','Cancelar'),()=>draw(),'portal-btn-secondary')
+    titleInput.focus({preventScroll:true})
+  }
+
   function draw() {
     count()
     cardSlot.replaceChildren()
@@ -900,7 +1426,7 @@ function review(initial,scope={}) {
       return
     }
 
-    const row=curriculum.find(x=>x.slug===r.slug)
+    const row=curriculum.find(x=>x.slug===r.slug)||{chapter:r.level,objective:r.title||r.id,evidence:''}
     const key=token(r)
     const original=notes[key]
     const currentStatus=verdict(r,notes)
@@ -913,40 +1439,30 @@ function review(initial,scope={}) {
     add(meta,'span',r.level,'review-pill review-pill-level')
     add(meta,'span',row.chapter,'review-pill')
     add(meta,'span',r.type==='Lezione'?t('Lezione','Lesson','Lección'):r.type==='Pratica'?t('Pratica','Practice','Práctica'):r.type,'review-pill review-pill-type')
+    if(r.isCustomDraft)add(meta,'span',t('Nuovo · Bozza','New · Draft','Nuevo · Borrador'),'review-pill review-draft-pill')
     add(meta,'span',r.id+' · '+r.revision.slice(0,8),'review-pill review-pill-id')
     const rank=add(meta,'span',t('Priorità','Priority','Prioridad')+' '+score(r)+' · '+(openCounts.get(r.id)||0)+' ⚑','review-pill')
     rank.title='Locale · +3 per segnalazione aperta, +12 sospensione, +9 errore, +6 ambiguità, +3 livello, −1 conferma'
     if(weighted.has(r.id))add(meta,'span','Cloud '+weighted.get(r.id),'review-pill')
+
+    const translation=r.es?[r.es.split('\n')[0],r.es.slice(r.es.indexOf('\n')+1)]:null
+    const enFirstLine=r.en?String(r.en).split('\n')[0]:''
+    const defaultHeading=ui==='es'&&translation?translation[0]:
+      ui==='en'&&r.type==='Lezione'&&enFirstLine&&!/^\s*>/.test(enFirstLine)?enFirstLine:row.objective
+    const baseRecord=r.type==='Lezione'?r:{...r,title:r.title||defaultHeading}
+    const {record:viewRec,versionCount}=latestRecordView(baseRecord)
+
     const headerRight=add(meta,'div','','review-header-right')
+    if(versionCount>0){
+      const verPill=button(headerRight,'🕒 v'+versionCount,()=>toggleEdit(false,true),'review-pill review-version-pill')
+      verPill.title=t('Apri cronologia delle versioni salvate','Open saved version history','Abrir historial de versiones')
+    }
     const editBtn=button(headerRight,'',()=>toggleEdit(),'review-edit-toggle')
     editBtn.setAttribute('aria-pressed','false')
-    const editIconSvg=()=>{
-      const ns='http://www.w3.org/2000/svg'
-      const svg=document.createElementNS(ns,'svg')
-      svg.setAttribute('viewBox','0 0 24 24')
-      svg.setAttribute('fill','none')
-      svg.setAttribute('stroke','currentColor')
-      svg.setAttribute('stroke-width','2')
-      svg.setAttribute('stroke-linecap','round')
-      svg.setAttribute('stroke-linejoin','round')
-      svg.setAttribute('aria-hidden','true')
-      return svg
-    }
     const pencilPaths=(crossed)=>{
-      const svg=editIconSvg()
-      const ns='http://www.w3.org/2000/svg'
-      const p1=document.createElementNS(ns,'path')
-      p1.setAttribute('d','M12 20h9')
-      svg.append(p1)
-      const p2=document.createElementNS(ns,'path')
-      p2.setAttribute('d','M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z')
-      svg.append(p2)
-      if(crossed){
-        const slash=document.createElementNS(ns,'path')
-        slash.setAttribute('d','M3 3l18 18')
-        svg.append(slash)
-      }
-      return svg
+      const paths=['M12 20h9','M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z']
+      if(crossed)paths.push('M3 3l18 18')
+      return makeSvgIcon(paths)
     }
     function setEditButtonState(editing){
       editBtn.replaceChildren()
@@ -960,66 +1476,94 @@ function review(initial,scope={}) {
     const badge=verdictBadgeInfo(currentStatus)
     const verdictPill=add(headerRight,'span',badge.label,'review-pill review-pill-verdict '+badge.cls)
 
-    const translation=r.es?[r.es.split('\n')[0],r.es.slice(r.es.indexOf('\n')+1)]:null
-    // Card heading aligned with the active UI language.
-    const enFirstLine=r.en?String(r.en).split('\n')[0]:''
-    const heading=ui==='es'&&translation?translation[0]:
-      ui==='en'&&r.type==='Lezione'&&enFirstLine&&!/^\s*>/.test(enFirstLine)?enFirstLine:row.objective
+    // Card heading reflects latest saved title (or objective).
+    const heading=viewRec.type==='Lezione'
+      ? (versionCount>0?viewRec.prompt:defaultHeading)
+      : (viewRec.title||defaultHeading)
     const titleEl=add(card,'h2',heading,'review-card-title')
     const titleSlot=add(card,'div','','review-inline-title-slot')
     titleSlot.hidden=true
 
+    const readBody=add(card,'div','','review-read-body')
+
     let noteInputRef=null
     const focusNote=()=>{if(noteInputRef){noteInputRef.focus();noteInputRef.scrollIntoView({behavior:'smooth',block:'nearest'})}}
 
-    if(r.type==='Lezione'){
+    if(viewRec.type==='Lezione'){
       // Single-language layout matching bottom-left UI picker, with optional collapsed compare drawer.
-      renderActiveLocale(card,r,{isLesson:true,onMissingSuggest:focusNote})
-      if(row.evidence)add(card,'p','Riferimento: '+row.evidence,'review-evidence')
+      renderActiveLocale(readBody,viewRec,{isLesson:true,onMissingSuggest:focusNote})
+      if(row.evidence)add(readBody,'p','Riferimento: '+row.evidence,'review-evidence')
     }else{
       // Questions / exams / production / scenarios: prompt front-and-center.
-      const promptEl=add(card,'p',r.prompt,'review-prompt')
-      if(r.level&&r.type!=='Produzione')promptEl.lang=de?'de':'en'
+      const parsedBlanks=Array.isArray(viewRec.blanks)?viewRec.blanks:parseBlanksJson(String(viewRec.blanks||''))
+      const isMultiBlank=parsedBlanks.length>=2&&countBlanks(viewRec.prompt)>=2
+      if(isMultiBlank){
+        const promptEl=add(readBody,'p','','review-prompt')
+        if(viewRec.level&&viewRec.type!=='Produzione')promptEl.lang=de?'de':'en'
+        const parts=String(viewRec.prompt||'').split('___')
+        for(let i=0;i<parts.length;i++){
+          if(parts[i])promptEl.append(document.createTextNode(parts[i]))
+          if(i<parts.length-1){
+            add(promptEl,'span',blankBadge(i)+' ___','editor-blank-slot-badge')
+          }
+        }
+      }else{
+        const promptEl=add(readBody,'p',viewRec.prompt,'review-prompt')
+        if(viewRec.level&&viewRec.type!=='Produzione')promptEl.lang=de?'de':'en'
+      }
 
-      if(r.alternative){
-        const opts=add(card,'div','','review-options')
+      if(!isMultiBlank&&viewRec.alternative){
+        const opts=add(readBody,'div','','review-options')
         add(opts,'span','Opzioni','review-options-label')
-        const items=[r.answer,...String(r.alternative).split(' · ')].filter(Boolean).sort()
+        const items=[viewRec.answer,...String(viewRec.alternative).split(' · ')].filter(Boolean).sort()
         for(const item of items)add(opts,'span',item,'review-option-chip')
       }
 
       // Solution & distractors box (open in Admin console for fast review; collapsed in blind offline packet).
-      const solBox=add(card,'details','','review-solution-box')
+      const solBox=add(readBody,'details','','review-solution-box')
       solBox.open=!packet
-      add(solBox,'summary',r.type==='Produzione'?'Risposta modello e spiegazioni':'Soluzione e spiegazioni')
+      add(solBox,'summary',viewRec.type==='Produzione'?'Risposta modello e spiegazioni':'Soluzione e spiegazioni')
       const solBody=add(solBox,'div','','review-solution-body')
 
-      if(r.answer){
+      if(isMultiBlank){
+        const multiRow=add(solBody,'div','','review-solution-row')
+        add(multiRow,'span',t('Spazi e soluzioni (Multi-blank)','Blanks & solutions (Multi-blank)','Espacios y soluciones'),'review-field-label')
+        const bGrid=add(multiRow,'div','','editor-blanks-grid')
+        parsedBlanks.forEach((b,bi)=>{
+          const bc=add(bGrid,'div','','editor-blank-card')
+          add(bc,'span',blankBadge(bi)+' Spazio #'+(bi+1),'editor-blank-card-title')
+          add(bc,'span',(b.accept||[]).join(' / '),'review-answer-highlight')
+          if(b.options?.length){
+            const list=add(bc,'div','','review-distractors')
+            for(const d of b.options)add(list,'span',d,'review-distractor-chip')
+          }
+        })
+      }else if(viewRec.answer){
         const ansRow=add(solBody,'div','','review-solution-row')
-        add(ansRow,'span',r.type==='Produzione'?'Una risposta possibile':'Chiave','review-field-label')
-        add(ansRow,'span',r.answer,'review-answer-highlight')
+        add(ansRow,'span',viewRec.type==='Produzione'?'Una risposta possibile':'Chiave','review-field-label')
+        add(ansRow,'span',viewRec.answer,'review-answer-highlight')
       }
-      if(r.target){
+      if(viewRec.target){
         const tRow=add(solBody,'div','','review-solution-row')
         add(tRow,'span','Errore da individuare','review-field-label')
-        add(tRow,'p',r.target,'review-text-line')
+        add(tRow,'p',viewRec.target,'review-text-line')
       }
-      if(r.example){
+      if(viewRec.example){
         const exRow=add(solBody,'div','','review-solution-row')
         add(exRow,'span','Esempio','review-field-label')
-        add(exRow,'blockquote',r.example,'review-quote')
+        add(exRow,'blockquote',viewRec.example,'review-quote')
       }
-      if(r.alternative){
+      if(!isMultiBlank&&viewRec.alternative){
         const altRow=add(solBody,'div','','review-solution-row')
         add(altRow,'span','Distrattori / alternative scartate','review-field-label')
         const list=add(altRow,'div','','review-distractors')
-        for(const d of String(r.alternative).split(' · ').filter(Boolean))add(list,'span',d,'review-distractor-chip')
+        for(const d of String(viewRec.alternative).split(' · ').filter(Boolean))add(list,'span',d,'review-distractor-chip')
       }
-      if(r.it||r.en||r.es){
-        renderActiveLocale(solBody,r,{compact:true,onMissingSuggest:focusNote})
+      if(viewRec.it||viewRec.en||viewRec.es){
+        renderActiveLocale(solBody,viewRec,{compact:true,onMissingSuggest:focusNote})
       }
-      if(!extractLocaleText(r,ui)){
-        const lesson=byId.get(r.slug)
+      if(!extractLocaleText(viewRec,ui)){
+        const lesson=byId.get(viewRec.slug)
         if(lesson){
           const rule=add(solBody,'details')
           rule.open=true
@@ -1140,13 +1684,22 @@ function review(initial,scope={}) {
 
     // Secondary status pills (horizontal) & clean optional editorial note.
     const secondary=add(cardSlot,'section','','review-secondary')
-    secondary.style.marginTop='0.65rem'
     add(secondary,'span',t('Stato revisione','Review status','Estado de revisión'),'review-section-kicker')
-    const pillsRow=add(secondary,'div','','review-verdict-pills')
-    pillsRow.setAttribute('role','group')
-    pillsRow.setAttribute('aria-label',t('Stato revisione','Review status','Estado de revisión'))
     let activeStatus=notes[key]?.status||verdicts[0]
-    const pillButtons=[]
+
+    const verdictCtrl=renderVerdictPills({
+      parent:secondary,
+      add,
+      button,
+      verdicts,
+      verdictTone,
+      selected:activeStatus,
+      showKeys:true,
+      ariaLabel:t('Stato revisione','Review status','Estado de revisión'),
+      onSelect(nextSt){
+        applyStatus(nextSt)
+      },
+    })
 
     const noteWrap=add(secondary,'label','','review-note-field')
     add(noteWrap,'span',t('Nota editoriale (facoltativa)','Editorial note (optional)','Nota editorial (opcional)'),'review-note-label')
@@ -1156,8 +1709,28 @@ function review(initial,scope={}) {
     note.maxLength=3000
     note.rows=3
     note.value=notes[key]?.note||''
+    let lastSavedNote=note.value
 
-    const resetBtn=button(secondary,t('Azzera giudizio','Clear verdict','Borrar juicio'),()=>{
+    const secondaryActions=add(secondary,'div','','review-secondary-actions')
+    const saveNoteBtn=button(secondaryActions,t('Salva nota','Save note','Guardar nota'),()=>{
+      const nextNote=note.value.trim()
+      if(activeStatus!==verdicts[0]||nextNote)notes[key]={status:activeStatus,note:nextNote}
+      else delete notes[key]
+      lastSavedNote=note.value
+      saveNoteBtn.hidden=true
+      persist()
+      updateVerdictUI(verdict(r,notes))
+      if(activeStatus!==verdicts[0]){
+        syncVerdict(r,activeStatus,nextNote).then(res=>{
+          toastSynced(t('✓ Nota editoriale salvata','✓ Editorial note saved','✓ Nota guardada'),'is-good',res)
+        })
+      }else{
+        showToast(t('✓ Nota editoriale salvata','✓ Editorial note saved','✓ Nota guardada'),'is-good')
+      }
+    },'portal-btn-secondary')
+    saveNoteBtn.hidden=true
+
+    const resetBtn=button(secondaryActions,t('Azzera giudizio','Clear verdict','Borrar juicio'),()=>{
       if(!confirm(t('Azzera il giudizio e la nota su questa scheda?','Clear the verdict and note for this card?','¿Borrar el juicio y la nota de esta ficha?')))return
       delete notes[key]
       persist()
@@ -1167,9 +1740,11 @@ function review(initial,scope={}) {
 
     function syncNoteUI(){
       activeStatus=notes[key]?.status||verdicts[0]
-      for(const [val,btn] of pillButtons)btn.setAttribute('aria-pressed',String(val===activeStatus))
+      verdictCtrl.setSelected(activeStatus)
       note.value=notes[key]?.note||''
       wrongInput.value=note.value
+      lastSavedNote=note.value
+      saveNoteBtn.hidden=true
       resetBtn.hidden=(!notes[key]||((activeStatus===verdicts[0])&&!note.value.trim()))
     }
 
@@ -1187,17 +1762,6 @@ function review(initial,scope={}) {
       }
     }
 
-    verdicts.slice(1).forEach((st,i)=>{
-      const num=i+1
-      const pb=button(pillsRow,'',()=>{
-        applyStatus(activeStatus===st?verdicts[0]:st)
-      },'review-verdict-pill '+verdictTone(st))
-      add(pb,'kbd',String(num))
-      add(pb,'span',st)
-      pb.setAttribute('aria-pressed',String(st===activeStatus))
-      pillButtons.push([st,pb])
-    })
-
     const selectStatus=(num)=>{
       const st=verdicts[num]
       if(!st)return
@@ -1211,6 +1775,7 @@ function review(initial,scope={}) {
       wrongInput.value=note.value
       persist()
       updateVerdictUI(verdict(r,notes))
+      saveNoteBtn.hidden=note.value===lastSavedNote
       resetBtn.hidden=(!notes[key]||((activeStatus===verdicts[0])&&!note.value.trim()))
     }
     syncNoteUI()
@@ -1218,26 +1783,45 @@ function review(initial,scope={}) {
     // Inline Word-like WYSIWYG draft/version editor (admin console only).
     const versionWrap=document.createElement('div')
     let isEditing=false
-    let hiddenBodyNodes=[]
 
-    function toggleEdit(){
-      if(!isEditing){
+    function toggleEdit(forceClose=false,openHistory=false){
+      if(!isEditing&&!forceClose){
         isEditing=true
-        const useTitleInline=r.type==='Lezione'&&Boolean(r.prompt&&String(r.prompt).trim())
-        if(useTitleInline){
-          titleEl.hidden=true
-          titleSlot.hidden=false
-        }
-        hiddenBodyNodes=[...card.children].slice(3)
-        for(const child of hiddenBodyNodes)child.hidden=true
+        titleEl.hidden=true
+        titleSlot.hidden=false
+        readBody.hidden=true
         versionWrap.replaceChildren()
         versionPanel({
-          parent:versionWrap,add,button,record:r,renderRichText,ui,
-          titleSlot:useTitleInline?titleSlot:null,
-          onSaveVersion(entry){
-            syncVerdict(r,'Modifica',entry.reason,entry.values).then(res=>{
-              if(res.cloud==='ok')showToast('✎ Versione v'+entry.sequence+' salvata su Cloudflare','is-good')
+          parent:versionWrap,
+          add,
+          button,
+          record:baseRecord,
+          renderRichText,
+          ui,
+          titleSlot,
+          currentVerdict:activeStatus,
+          currentNote:notes[key]?.note||'',
+          verdicts,
+          verdictTone,
+          showToast,
+          openHistory,
+          onCancel:()=>toggleEdit(),
+          onSaveVersion(entry,meta){
+            const chosenStatus=meta?.verdict||activeStatus||verdicts[1]
+            const edNote=meta?.editorialNote||''
+            notes[key]={status:chosenStatus,note:edNote}
+            persist()
+            isEditing=false
+            const syncPromise=syncVerdict(r,chosenStatus,edNote||entry.reason,{
+              ...entry.values,
+              reason:entry.reason,
+              sequence:entry.sequence,
+              verdict:chosenStatus,
             })
+            draw()
+            const baseToast=`✓ Modifica salvata (v${entry.sequence}) · ${chosenStatus}`
+            showToast(baseToast,'is-good')
+            syncPromise.then(res=>{if(res.cloud==='ok')toastSynced(baseToast,'is-good',res)})
           },
         })
         const panel=versionWrap.querySelector('details')
@@ -1248,6 +1832,7 @@ function review(initial,scope={}) {
         }
         actions.hidden=true
         wrongDrawer.hidden=true
+        secondary.hidden=true
         currentConfirm=currentWrong=null
         card.append(versionWrap)
         setEditButtonState(true)
@@ -1257,20 +1842,22 @@ function review(initial,scope={}) {
           ||versionWrap.querySelector('textarea:not([hidden])')
           ||versionWrap.querySelector('input[type="text"]')
         focusEl?.focus({preventScroll:true})
-      }else{
-        const panel=versionWrap.querySelector('details')
-        const checkNodes=[...(panel?panel.querySelectorAll('[data-initial]'):[]),...titleSlot.querySelectorAll('[data-initial]')]
-        const dirty=checkNodes.some(input=>input.dataset.initial!==input.value)
-        if(dirty&&!confirm(t('Chiudere senza salvare una revisione? Le modifiche non salvate andranno perse.','Close without saving a revision? Unsaved changes will be lost.','¿Cerrar sin guardar una revisión? Se perderán los cambios sin guardar.')))return
+      }else if(isEditing){
+        if(!forceClose){
+          const panel=versionWrap.querySelector('details')
+          const checkNodes=[...(panel?panel.querySelectorAll('[data-initial]'):[]),...titleSlot.querySelectorAll('[data-initial]')]
+          const dirty=checkNodes.some(input=>input.dataset.initial!==input.value)
+          if(dirty&&!confirm(t('Chiudere senza salvare una revisione? Le modifiche non salvate andranno perse.','Close without saving a revision? Unsaved changes will be lost.','¿Cerrar sin guardar una revisión? Se perderán los cambios sin guardar.')))return
+        }
         isEditing=false
         versionWrap.remove()
         versionWrap.replaceChildren()
         titleSlot.replaceChildren()
         titleSlot.hidden=true
         titleEl.hidden=false
-        for(const child of hiddenBodyNodes)child.hidden=false
-        hiddenBodyNodes=[]
+        readBody.hidden=false
         actions.hidden=false
+        secondary.hidden=false
         currentConfirm=confirmGood
         currentWrong=openWrong
         setEditButtonState(false)
@@ -1465,7 +2052,6 @@ if(!packet){
     'Idioma del curso en revisión (el idioma de la interfaz se cambia abajo a la izquierda)',
   )
   courseWrap.title=courseTooltip
-  add(courseWrap,'span',t('Corso:','Course:','Curso:'),'portal-course-label')
   const courseSelect=picker(courseWrap,t('Lingua del corso in revisione','Course language under review','Idioma del curso en revisión'),{en:'🇬🇧 English',de:'🇩🇪 Deutsch · German'},de?'de':'en','polyglotta.review.course')
   courseSelect.title=courseTooltip
   end.prepend(courseWrap)
@@ -1483,13 +2069,6 @@ if(!packet){
       try{localStorage.removeItem('polyglotta.session.v1')}catch{}
     })
   }
-  const cloudRole=getCloudSession()?.user?.ruolo||getCloudSession()?.user?.role||''
-  const usersTabBtn=document.querySelector('#tab-users')
-  if(usersTabBtn&&cloudRole&&cloudRole!=='admin'){
-    usersTabBtn.hidden=true
-  }
-  for(const [i,b] of document.querySelectorAll('.portal-nav button').entries())
-    b.textContent=t(b.textContent,['Review','Courses','Reports','Tools','Users'][i],['Revisión','Cursos','Informes','Herramientas','Usuarios'][i])
 }
 async function start(){
 if(!packet&&location.protocol!=='file:'){
@@ -1497,6 +2076,13 @@ if(!packet&&location.protocol!=='file:'){
     const {reports}=await (await fetch('/reports')).json()
     for(const x of reports)if(x.status==='open')openCounts.set(x.domanda_id,(openCounts.get(x.domanda_id)||0)+1)
   }catch{showToast('Segnalazioni locali non disponibili')}
+  try{
+    const res=await fetch('/items/new')
+    if(res.ok){
+      const {items=[]}=await res.json()
+      for(const item of items)registerCustomDraft(item)
+    }
+  }catch{}
 }
 
 if(packet){
@@ -1504,12 +2090,17 @@ if(packet){
   document.querySelector('#help').onclick=packetGuide
   review()
 }else{
-  document.querySelector('#tab-review').onclick=()=>review()
-  document.querySelector('#tab-courses').onclick=home
-  document.querySelector('#tab-queue').onclick=openReports
-  document.querySelector('#tab-tools').onclick=openArchive
-  const usersBtn=document.querySelector('#tab-users')
-  if(usersBtn)usersBtn.onclick=openUsers
+  const tabMap={
+    '#tab-review':()=>review(),
+    '#tab-courses':home,
+    '#tab-queue':openReports,
+    '#tab-tools':openArchive,
+    '#tab-users':openUsers,
+  }
+  for(const [sel,fn] of Object.entries(tabMap)){
+    const el=document.querySelector(sel)
+    if(el)el.onclick=fn
+  }
 
   const logoEl=document.querySelector('.portal-header .logo')
   if(logoEl){

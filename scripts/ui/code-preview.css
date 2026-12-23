@@ -2,3 +2,8 @@ pre.code-preview, pre.code-preview code {white-space:pre-wrap;overflow-wrap:anyw
 .code-preview .code-key {color:var(--accent);font-weight:600}
 .code-preview .code-string {color:color-mix(in srgb,var(--ink) 45%,#14996c)}
 .code-preview .code-literal {color:color-mix(in srgb,var(--ink) 45%,#7d7eff)}
+.code-copy-wrap {position:relative;margin-top:0.5rem}
+.code-copy-wrap > pre.code-preview {margin:0;padding-top:2.25rem}
+.code-copy-btn {position:absolute;top:0.45rem;inset-inline-end:0.45rem;z-index:1;min-height:1.65rem;padding:0.2rem 0.6rem;border-radius:0.4rem;border:1px solid var(--rule);background:var(--card);color:var(--muted);font:600 0.72rem/1 var(--font-sans);cursor:pointer;transition:border-color 0.14s,color 0.14s,background 0.14s}
+.code-copy-btn:hover {border-color:var(--accent);color:var(--accent);background:var(--surface)}
+.code-copy-btn.is-copied {border-color:var(--good);color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--card))}

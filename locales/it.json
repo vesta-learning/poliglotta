@@ -14,5 +14,11 @@
   "german": "Tedesco",
   "spanish": "Spagnolo",
   "japanese": "Giapponese",
-  "chinese": "Cinese"
+  "chinese": "Cinese",
+  "french": "Francese",
+  "portuguese": "Portoghese",
+  "russian": "Russo",
+  "signin": "Accedi",
+  "downloads": "Download & Dataset",
+  "backup": "Salva progressi (JSON)"
 }

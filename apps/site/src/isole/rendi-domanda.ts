@@ -77,7 +77,7 @@ export function rendiDomanda(
   host: HTMLElement,
   d: DomandaMascherata,
   t: Traduci,
-  alRispondere: (risposta: string | number) => void,
+  alRispondere: (risposta: string | number | string[]) => void,
 ): void {
   host.replaceChildren()
 
@@ -113,6 +113,52 @@ export function rendiDomanda(
     modulo.append(elemento('button', 'pulsante', t('test.rispondi')))
     host.append(modulo)
     queueMicrotask(() => input.focus())
+    return
+  }
+
+  if (d.type === 'multi-gap') {
+    const pezzi = d.prompt.split(IL_BUCO)
+    const numBlanks = Math.max(0, pezzi.length - 1)
+    const riga = elemento('p', 'frase frase-domanda riga-scrittura')
+    const controls: Array<HTMLInputElement | HTMLSelectElement> = []
+    for (let i = 0; i < pezzi.length; i++) {
+      if (pezzi[i]) riga.append(document.createTextNode(pezzi[i]!))
+      if (i < numBlanks) {
+        const buco = elemento('span', 'vuoto')
+        const opts = d.blank_options?.[i]
+        const label = `${t('test.tuaRisposta')} ${i + 1}`
+        if (opts && opts.length > 0) {
+          const sel = document.createElement('select')
+          sel.className = 'campo-nel-buco'
+          sel.setAttribute('aria-label', label)
+          const empty = document.createElement('option')
+          empty.value = ''
+          empty.textContent = '…'
+          sel.append(empty)
+          for (const optText of opts) {
+            const opt = document.createElement('option')
+            opt.value = optText
+            opt.textContent = optText
+            sel.append(opt)
+          }
+          controls.push(sel)
+          buco.append(sel)
+        } else {
+          const inp = campo(label)
+          inp.className = 'campo-nel-buco'
+          controls.push(inp)
+          buco.append(inp)
+        }
+        riga.append(buco)
+      }
+    }
+    modulo.addEventListener('submit', e => {
+      e.preventDefault()
+      alRispondere(controls.map(c => c.value))
+    })
+    modulo.append(riga, elemento('button', 'pulsante', t('test.rispondi')))
+    host.append(modulo)
+    queueMicrotask(() => controls[0]?.focus())
     return
   }
 

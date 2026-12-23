@@ -91,6 +91,7 @@ export function controllaQualita(cat: Catalogo, wordlist?: Map<string, string>):
           ...(q.type === 'mcq' ? q.options : []),
           ...(q.type === 'gap' ? q.accept : []),
           ...(q.type === 'error-id' ? [q.wrong_token, ...q.accept] : []),
+          ...(q.type === 'multi-gap' ? q.blanks.flatMap(b => b.accept) : []),
         ].join(' ')
 
         const parole = testo.toLowerCase().replace(/[^a-z]/g, ' ').split(/\s+/).filter(Boolean)

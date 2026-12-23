@@ -960,6 +960,392 @@ button:has(.btn-icon) {
   background: color-mix(in srgb, var(--accent) 10%, var(--panel));
 }
 
+.map-rail-btn.is-disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  pointer-events: none;
+  user-select: none;
+}
+
+.map-empty-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  background: var(--panel);
+  border: 1px dashed var(--line);
+  border-radius: 0.75rem;
+  color: var(--muted);
+}
+
+.map-empty-card p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.missing-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.65rem;
+  border: 1px dashed var(--bad);
+  background: color-mix(in srgb, var(--bad) 9%, var(--panel));
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+button.missing-suggest-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px dashed var(--bad);
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--bad) 10%, var(--panel));
+  color: var(--bad);
+  font: 600 0.78rem/1.2 var(--font-mono);
+}
+
+button.missing-suggest-btn:hover {
+  background: color-mix(in srgb, var(--bad) 18%, var(--panel));
+  border-color: var(--bad);
+}
+
+.session-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.7rem 1.05rem;
+  margin-top: 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  font-size: 0.92rem;
+  font-weight: 550;
+}
+
+.session-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.session-banner-actions button {
+  min-height: 2.15rem;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.search-panel {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.search-panel h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+}
+
+.search-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.65rem;
+}
+
+.search-summary {
+  margin: 0;
+  font: 600 0.84rem var(--font-mono);
+  color: var(--muted);
+}
+
+.search-results {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.search-group {
+  margin: 0;
+  padding: 0.25rem 1rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--panel);
+}
+
+.search-group > summary {
+  font: 650 0.95rem var(--font-sans);
+  padding: 0.65rem 0;
+}
+
+.search-card {
+  border-top: 1px solid var(--line);
+  padding: 0.65rem 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.search-card-title {
+  font: 600 1rem var(--font-serif);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.search-card-example {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.search-empty {
+  color: var(--muted);
+  margin: 0.5rem 0;
+}
+
+@media (max-width: 40rem) {
+  .search-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- 3-Card Level Hub, Vocabulary & Immersive Listening --- */
+.course-path #crumb-section {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font: 600 0.92rem/1.2 var(--font-sans);
+  padding: 0.35rem 0.15rem;
+  min-height: 0;
+  white-space: nowrap;
+}
+.course-path #crumb-section:disabled,
+.course-path #crumb-section[aria-current='page'] {
+  opacity: 1;
+  color: var(--ink);
+  cursor: default;
+}
+.course-path #crumb-section:not(:disabled):hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.level-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 1.25rem;
+}
+
+section.hub-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.hub-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hub-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.hub-card-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.hub-card-head h2 {
+  margin: 0;
+  font: 600 1.3rem/1.2 var(--font-serif);
+}
+
+.hub-card-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.hub-card-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font: 600 0.84rem var(--font-mono);
+  color: var(--muted);
+}
+
+.hub-card-meta strong {
+  color: var(--ink);
+}
+
+.hub-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.hub-card-foot .primary {
+  flex: 1;
+}
+
+.vocab-filter-bar {
+  margin-bottom: 1.15rem;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 0.9rem;
+}
+
+.vocab-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vocab-card.is-known {
+  border-color: color-mix(in srgb, var(--good) 55%, var(--line));
+}
+
+.vocab-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.vocab-word {
+  font: 600 1.3rem/1.2 var(--font-serif);
+  color: var(--ink);
+  margin-inline-end: auto;
+}
+
+.vocab-meaning {
+  font-size: 0.98rem;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.vocab-example-row {
+  background: var(--surface);
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.6rem;
+}
+
+.vocab-example {
+  font-size: 0.88rem;
+  color: var(--muted);
+  flex: 1;
+}
+
+button.vocab-toggle {
+  min-height: 2.15rem;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.82rem;
+  margin-top: auto;
+  width: fit-content;
+}
+
+button.vocab-toggle.is-known {
+  border-color: var(--good);
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 12%, var(--panel));
+}
+
+.listening-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.listening-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  padding: 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.listening-card.is-done {
+  border-color: color-mix(in srgb, var(--good) 55%, var(--line));
+}
+
+.listening-card h2 {
+  margin: 0;
+  font: 600 1.25rem/1.25 var(--font-serif);
+}
+
+.listening-transcript {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.75rem 0.65rem;
+  background: var(--surface);
+}
+
+.listening-transcript > summary {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.listening-line {
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.listening-line > span {
+  flex: 1;
+}
+
+.listening-tip {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 58rem) {
+  .level-hub-grid,
+  .listening-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 52rem) {
   .map-action-bar {
     grid-template-columns: 1fr 1fr;
@@ -1026,7 +1412,26 @@ button:has(.btn-icon) {
 .stage-head {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.65rem;
+}
+
+button.stage-play-btn {
+  margin-inline-start: auto;
+  min-height: 2rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+button.stage-play-btn:hover {
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .stage-pill {
@@ -1108,10 +1513,44 @@ section.chapter-card {
   scroll-margin-top: 6rem;
 }
 
+.chapter-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
 .chapter-count {
   font: 600 0.78rem var(--font-mono);
   color: var(--muted);
   white-space: nowrap;
+}
+
+button.chapter-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  min-height: 2.1rem;
+  padding: 0;
+  border-radius: 0.45rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 0.82rem;
+  line-height: 1;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+}
+
+button.chapter-play-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+button.chapter-play-btn:active {
+  transform: scale(0.95);
 }
 
 .chapter-bar {
@@ -2080,6 +2519,75 @@ header button:not(#map):not(.download)::before {
 .course-path #crumb-chapter:hover {text-decoration:underline;text-underline-offset:.25em}
 .course-path [hidden] {display:none}
 .lesson-topbar {justify-content:flex-end}
+.scenario-topbar {justify-content:space-between}
+section.scenario-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  padding: 1.4rem 1.6rem;
+  max-width: 52rem;
+  display: grid;
+  gap: 0.85rem;
+}
+section.scenario-card h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+}
+.scenario-lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+section.scenario-card .sentence {
+  margin: 0.35rem 0;
+}
+.scenario-options {
+  margin: 0.25rem 0 0;
+}
+.scenario-options button.option.is-correct {
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--good) 14%, var(--panel));
+  color: var(--good);
+  opacity: 1;
+  font-weight: 650;
+}
+.scenario-options button.option.is-wrong {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 14%, var(--panel));
+  color: var(--bad);
+  opacity: 1;
+}
+.scenario-feedback {
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 0.6rem;
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  display: grid;
+  gap: 0.55rem;
+}
+.scenario-feedback.is-good { border-inline-start-color: var(--good); }
+.scenario-feedback.is-bad { border-inline-start-color: var(--bad); }
+.scenario-feedback blockquote {
+  margin: 0.15rem 0;
+  padding: 0.65rem 0.9rem;
+  font-size: 1.2rem;
+  background: var(--panel);
+}
+.scenario-feedback p {
+  margin: 0;
+  font-size: 0.96rem;
+}
+.scenario-feedback-actions {
+  margin: 0.25rem 0 0;
+}
+.scenario-actions {
+  max-width: 52rem;
+  margin-top: 1.15rem;
+}
+main[data-page='scenario'] .lesson-pager {
+  max-width: 52rem;
+}
 @media(max-width:50rem){
   header:has(.course-path){flex-wrap:wrap}
   .course-path {order:3;width:100%;gap:.45rem}

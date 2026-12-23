@@ -90,7 +90,7 @@ describe('downloadable dataset packages', () => {
     expect(html).toContain('SQLite Table Schema')
     expect(html).toContain('content/en/')
     expect(html).toContain('sources/en/')
-    expect(html).toContain('sqlite3 poliglotta-all.sqlite')
+    expect(html).toMatch(/sqlite3 poliglotta-all-\d{4}-\d{2}-\d{2}\.sqlite/)
     expect(html).toContain('https://github.com/vesta-learning/poliglotta')
   })
 

@@ -40,16 +40,16 @@ export function chunks(prompt) {
   return prompt.split(' → ')[0].split(' / ')
 }
 
-export function backup(state, code='a1') {
+export function backup(state, code='a1', course='en') {
   const {scores, tests, attempts, pending, first, applications, schedule}=state
-  return JSON.stringify({format:'polyglotta-en-'+code+'-1', scores, tests, attempts, pending, first, applications, schedule})
+  return JSON.stringify({format:'polyglotta-'+course+'-'+code+'-1', scores, tests, attempts, pending, first, applications, schedule})
 }
 
 // Only merge recognised aggregate fields. A file cannot change the active quiz,
 // user answers, preferences or course material. Local scores win conflicts.
-export function mergeProgress(state, text, path, lessons, code='a1') {
+export function mergeProgress(state, text, path, lessons, code='a1', course='en') {
   const payload = JSON.parse(text)
-  const file = payload?.format==='polyglotta-progress-collection-1' ? payload.courses?.[code] : payload
+  const file = payload?.format==='polyglotta-progress-collection-1' ? payload.courses?.[course==='en'?code:(course+'-'+code)] : payload
   const chapters = Map.groupBy(path,x=>x.chapter)
   const ids = new Set(path.flatMap(({slug})=>lessons[slug].questions.map(q=>q.id)))
   const hasLesson = slug => Object.hasOwn(lessons,slug)
@@ -59,10 +59,10 @@ export function mergeProgress(state, text, path, lessons, code='a1') {
     return obj && typeof obj==='object' && !Array.isArray(obj) &&
       Object.entries(obj).every(([key,v])=>test(key,v))
   }
-  if (file?.format!=='polyglotta-en-'+code+'-1' ||
-    !valid(file.scores,(key,v)=>hasLesson(key)&&score(v,10)) ||
-    !valid(file.tests,(key,v)=>key==='final'?(score(v,path.length*2)||score(v,finalSize(path.length))):
-      chapters.has(key)&&score(v,chapters.get(key).length*2)) ||
+  if (file?.format!=='polyglotta-'+course+'-'+code+'-1' ||
+    !valid(file.scores,(key,v)=>hasLesson(key)&&score(v,course==='en'?10:Math.min(10,lessons[key].questions.length))) ||
+    !valid(file.tests,(key,v)=>key==='final'?(score(v,path.length*2)||score(v,finalSize(path.length))||score(v,path.length)):
+      chapters.has(key)&&(score(v,chapters.get(key).length*2)||score(v,chapters.get(key).length))) ||
     !valid(file.attempts,(key,v)=>ids.has(key)&&Number.isSafeInteger(v)&&v>=0&&v<1000000) ||
     (file.schedule!==undefined&&!valid(file.schedule,(slug,v)=>hasLesson(slug)&&validTiming(v))) ||
     (file.applications!==undefined&&!valid(file.applications,(slug,e)=>hasLesson(slug)&&e&&

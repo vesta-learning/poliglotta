@@ -113,6 +113,34 @@ describe('SchemaPool', () => {
     const e = { id: 'pp-0001', type: 'error-id', difficulty: 3, tests: 't', prompt: 'I have seen', wrong_token: 9, accept: ['saw'], explanation: 'x', status: 'draft', reviewed_by: [] }
     expect(pool([e]).success).toBe(false)
   })
+  it('accetta un completamento multi-gap valido', () => {
+    const mg = {
+      id: 'pp-0001', type: 'multi-gap', difficulty: 3, tests: 't',
+      prompt: 'She ___ to school while he ___ home.',
+      blanks: [
+        { accept: ['went', 'walked'], options: ['went', 'walked', 'go'] },
+        { accept: ['stayed'] },
+      ],
+      explanation: 'x', status: 'draft', reviewed_by: [],
+    }
+    expect(pool([mg]).success).toBe(true)
+  })
+  it('rifiuta un multi-gap con meno di due spazi o disallineato dal prompt', () => {
+    const one = {
+      id: 'pp-0001', type: 'multi-gap', difficulty: 3, tests: 't',
+      prompt: 'She ___ here.',
+      blanks: [{ accept: ['is'] }],
+      explanation: 'x', status: 'draft', reviewed_by: [],
+    }
+    const mismatch = {
+      id: 'pp-0001', type: 'multi-gap', difficulty: 3, tests: 't',
+      prompt: 'She ___ here and ___ there.',
+      blanks: [{ accept: ['is'] }, { accept: ['are'] }, { accept: ['was'] }],
+      explanation: 'x', status: 'draft', reviewed_by: [],
+    }
+    expect(pool([one]).success).toBe(false)
+    expect(pool([mismatch]).success).toBe(false)
+  })
   it('rifiuta un tipo di domanda inventato', () => {
     expect(pool([{ ...sceltaValida, type: 'inventato' }]).success).toBe(false)
   })

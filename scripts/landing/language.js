@@ -2,6 +2,16 @@ const languages=JSON.parse(document.getElementById('translations').textContent)
 const select=document.getElementById('ui')
 const flags={ar:'🇸🇦',de:'🇩🇪',en:'🇬🇧',es:'🇪🇸',fr:'🇫🇷',hi:'🇮🇳',it:'🇮🇹',ja:'🇯🇵',ko:'🇰🇷',nl:'🇳🇱',pl:'🇵🇱',pt:'🇵🇹',ru:'🇷🇺',tr:'🇹🇷',zh:'🇨🇳'}
 const enNames={ar:'Arabic',de:'German',en:'English',es:'Spanish',fr:'French',hi:'Hindi',it:'Italian',ja:'Japanese',ko:'Korean',nl:'Dutch',pl:'Polish',pt:'Portuguese',ru:'Russian',tr:'Turkish',zh:'Chinese'}
+const courseLabels={it:'Corso:',en:'Course:',fr:'Cours :',es:'Curso:',de:'Kurs:',pt:'Curso:',nl:'Cursus:',pl:'Kurs:',ru:'Курс:',tr:'Kurs:',ar:'الدورة:',hi:'कोर्स:',ja:'コース:',ko:'코스:',zh:'课程：'}
+const courseSelect=document.querySelector('.course-switcher-select')
+if(courseSelect){
+ courseSelect.addEventListener('change',()=>{
+  const next=courseSelect.value
+  if(!next||next===courseSelect.dataset.currentCourse)return
+  const rootPrefix=courseSelect.closest('[data-course-root]')?.dataset.courseRoot||'..'
+  location.href=rootPrefix+'/'+next+'/index.html'
+ })
+}
 function langLabel(code,native){
  const eng=enNames[code]
  return eng&&eng.toLowerCase()!==String(native).toLowerCase()?native+' · '+eng:native
@@ -122,6 +132,17 @@ function choose(code){
   }
  })
  document.title='Poliglotta · '+(document.querySelector('.volumes')?.dataset.course==='de'?t.german:document.querySelector('.volumes')?t.english:t.study)
+ const courseLbl=document.querySelector('[data-course-label]')
+ if(courseLbl){
+  const lbl=courseLabels[code]||courseLabels.en
+  courseLbl.textContent=lbl
+  if(courseSelect)courseSelect.setAttribute('aria-label',lbl.replace(/[:：\s]+$/,''))
+ }
+ if(courseSelect){
+  courseSelect.querySelectorAll('option[data-soon-base]').forEach(opt=>{
+   opt.textContent=opt.dataset.soonBase+' · '+(t.soon||'Coming soon')
+  })
+ }
  list()
  window.dispatchEvent(new CustomEvent('poliglotta:lang',{detail:code}))
 }

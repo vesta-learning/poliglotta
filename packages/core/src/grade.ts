@@ -69,16 +69,17 @@ export interface Esito {
   attese: string[]
   spiegazione: string
   motivoDistrattore?: string
+  esitiSpazi?: boolean[]
 }
 
 export function correggi(
   d: DomandaVisibile,
   sol: Soluzione,
-  risposta: string | number,
+  risposta: string | number | string[],
   regole: readonly RegolaNormalizzazione[],
 ): Esito {
   if (sol.type === 'mcq') {
-    const scelto = typeof risposta === 'number' ? risposta : Number.parseInt(risposta, 10)
+    const scelto = typeof risposta === 'number' ? risposta : Number.parseInt(String(risposta), 10)
     const corretto = scelto === sol.answer
     const opzioni = d.type === 'mcq' ? d.options : []
     return {
@@ -95,6 +96,35 @@ export function correggi(
       corretto: dato.trim().length > 0 && sol.accept.some(a => corrisponde(a, dato, regole)),
       attese: sol.accept,
       spiegazione: sol.explanation,
+    }
+  }
+
+  if (sol.type === 'multi-gap') {
+    let parts: string[]
+    if (Array.isArray(risposta)) {
+      parts = risposta.map(v => String(v ?? ''))
+    } else {
+      const raw = String(risposta ?? '')
+      if (raw.trimStart().startsWith('[')) {
+        try {
+          const parsed: unknown = JSON.parse(raw)
+          parts = Array.isArray(parsed) ? parsed.map(v => String(v ?? '')) : raw.split('|')
+        } catch {
+          parts = raw.split('|')
+        }
+      } else {
+        parts = raw.split('|')
+      }
+    }
+    const esitiSpazi = sol.blanks.map((blank, i) => {
+      const dato = String(parts[i] ?? '')
+      return dato.trim().length > 0 && blank.accept.some(a => corrisponde(a, dato, regole))
+    })
+    return {
+      corretto: parts.length === sol.blanks.length && esitiSpazi.every(Boolean),
+      attese: [sol.blanks.map(b => b.accept[0] ?? '').join(' | ')],
+      spiegazione: sol.explanation,
+      esitiSpazi,
     }
   }
 

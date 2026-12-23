@@ -8,6 +8,66 @@
   var EXCLUDED_SYNC_KEYS = {
     'polyglotta.session.v1': true,
     'polyglotta.apiOrigin': true,
+    'polyglotta.lastSyncAt': true,
+  }
+  var LAST_SYNC_KEY = 'polyglotta.lastSyncAt'
+  var autoSyncTimer = null
+
+  function recordLastSync() {
+    try { localStorage.setItem(LAST_SYNC_KEY, new Date().toISOString()) } catch (e) {}
+  }
+
+  function readLastSync() {
+    try {
+      var raw = localStorage.getItem(LAST_SYNC_KEY)
+      if (!raw) return ''
+      var d = new Date(raw)
+      if (!Number.isFinite(d.getTime())) return ''
+      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    } catch (e) {
+      return ''
+    }
+  }
+
+  function mergeMissingCloudKeys(payload) {
+    var map = payload && typeof payload.progress === 'object' && payload.progress !== null
+      ? payload.progress
+      : payload
+    if (!map || typeof map !== 'object') return 0
+    var count = 0
+    for (var k of Object.keys(map)) {
+      if (!k.startsWith('polyglotta.') || EXCLUDED_SYNC_KEYS[k]) continue
+      try {
+        if (localStorage.getItem(k) !== null) continue
+        var v = map[k]
+        localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v))
+        count++
+      } catch (e) {}
+    }
+    return count
+  }
+
+  function scheduleAutoSync() {
+    if (!readSession()) return
+    if (autoSyncTimer) clearTimeout(autoSyncTimer)
+    autoSyncTimer = setTimeout(function () {
+      autoSyncTimer = null
+      if (!readSession()) return
+      var progress = collectProgressKeys()
+      apiFetch('/api/me/progress', {
+        method: 'PUT',
+        body: { progress: progress, updatedAt: new Date().toISOString() },
+      })
+        .then(function (out) {
+          if (!out || !out.res) return
+          if (out.res.status === 401) {
+            clearSession()
+            return
+          }
+          if (out.res.ok) recordLastSync()
+        })
+        .catch(function () {})
+    }, 2500)
   }
 
   function isIt() {
@@ -297,8 +357,17 @@
       trigger.setAttribute('aria-label', label)
       trigger.title = label
     } else {
+      var code = (document.documentElement.lang || 'it').toLowerCase().slice(0, 2)
+      var signinLabel = t('Accedi', 'Sign in')
+      try {
+        var trEl = document.getElementById('translations')
+        if (trEl) {
+          var trObj = JSON.parse(trEl.textContent || 'null')
+          if (trObj && trObj[code] && trObj[code].signin) signinLabel = trObj[code].signin
+        }
+      } catch (e) {}
       trigger.append(createUserIcon())
-      el(trigger, 'span', t('Accedi', 'Sign in'))
+      el(trigger, 'span', signinLabel)
       trigger.classList.remove('signed-in')
       var guestTip = t('Accedi o sincronizza i progressi (opzionale)', 'Sign in or sync progress (optional)')
       trigger.setAttribute('aria-label', guestTip)
@@ -368,8 +437,8 @@
       shell,
       'p',
       t(
-        'Studiare come ospite resta sempre gratuito e salvato nel browser. L’account serve solo per sincronizzare i progressi tra dispositivi.',
-        'Studying as a guest is always free and saved in your browser. An account is only needed to sync progress across devices.'
+        'Ospite gratuito nel browser. L’account serve solo per sincronizzare.',
+        'Free in this browser. Sign in only to sync across devices.'
       ),
       'account-note'
     )
@@ -450,9 +519,14 @@
       return svg
     }
     var makePasswordField = function (parent, opts) {
-      var lbl = el(parent, 'label', opts.labelText)
-      var wrap = el(lbl, 'div', '', 'account-pw-wrap')
+      var group = el(parent, 'div', '', 'account-pw-group')
+      var head = el(group, 'div', '', 'account-pw-head')
+      var lbl = el(head, 'label', opts.labelText)
+      var inpId = 'account-pw-' + opts.name
+      lbl.htmlFor = inpId
+      var wrap = el(group, 'div', '', 'account-pw-wrap')
       var inp = el(wrap, 'input')
+      inp.id = inpId
       inp.type = 'password'
       inp.name = opts.name
       inp.required = true
@@ -472,7 +546,7 @@
       setShown(false)
       eye.onclick = function () { setShown(inp.type === 'password') }
       if (opts.withSuggest) {
-        var sug = el(wrap, 'button', t('Suggerisci', 'Suggest'), 'account-pw-suggest')
+        var sug = el(head, 'button', t('Suggerisci password', 'Suggest password'), 'account-pw-suggest')
         sug.type = 'button'
         sug.title = t('Genera una password sicura', 'Generate a strong password')
         sug.onclick = function () {
@@ -533,11 +607,13 @@
           })
           if (!out.res.ok) {
             var errMsg = (out.data && out.data.error) || (
-              out.res.status === 401
-                ? t('Credenziali non valide.', 'Invalid credentials.')
-                : out.res.status >= 500 || out.res.status === 404
-                  ? unreachableMessage()
-                  : t('Impossibile accedere.', 'Unable to sign in.')
+              out.res.status === 429
+                ? t('Troppe richieste. Riprova tra poco.', 'Too many requests. Please try again shortly.')
+                : out.res.status === 401
+                  ? t('Credenziali non valide.', 'Invalid credentials.')
+                  : out.res.status >= 500 || out.res.status === 404
+                    ? unreachableMessage()
+                    : t('Impossibile accedere.', 'Unable to sign in.')
             )
             setStatus(status, errMsg, 'error')
             return
@@ -547,6 +623,14 @@
             return
           }
           writeSession(out.data)
+          apiFetch('/api/me/progress', { method: 'GET' })
+            .then(function (pOut) {
+              if (pOut && pOut.res && pOut.res.ok && pOut.data) {
+                mergeMissingCloudKeys(pOut.data)
+                recordLastSync()
+              }
+            })
+            .catch(function () {})
           renderDialog()
         } catch (err) {
           setStatus(status, unreachableMessage(), 'error')
@@ -637,16 +721,23 @@
       })
 
       var rulesBar = el(form, 'div', '', 'account-pw-rules')
-      var ruleLen = el(rulesBar, 'span', '○ ' + t('8–64 caratteri', '8–64 characters'), 'account-pw-rule')
-      var ruleNum = el(rulesBar, 'span', '○ ' + t('Almeno 1 numero', 'At least 1 number'), 'account-pw-rule')
+      var ruleSpecs = [
+        [t('8–64 caratteri', '8–64 chars'), function (v) { return v.length >= 8 && v.length <= 64 }],
+        [t('Maiuscola', 'Uppercase'), function (v) { return /[A-Z]/.test(v) }],
+        [t('Minuscola', 'Lowercase'), function (v) { return /[a-z]/.test(v) }],
+        [t('Numero', 'Number'), function (v) { return /\d/.test(v) }],
+        [t('Speciale', 'Special'), function (v) { return /[^A-Za-z0-9]/.test(v) }],
+      ]
+      var ruleEls = ruleSpecs.map(function (spec) {
+        return el(rulesBar, 'span', '○ ' + spec[0], 'account-pw-rule')
+      })
       var updateRules = function () {
         var val = regPwInput.value
-        var okLen = val.length >= 8 && val.length <= 64
-        var okNum = /\d/.test(val)
-        ruleLen.classList.toggle('is-met', okLen)
-        ruleLen.textContent = (okLen ? '✓ ' : '○ ') + t('8–64 caratteri', '8–64 characters')
-        ruleNum.classList.toggle('is-met', okNum)
-        ruleNum.textContent = (okNum ? '✓ ' : '○ ') + t('Almeno 1 numero', 'At least 1 number')
+        ruleSpecs.forEach(function (spec, idx) {
+          var ok = spec[1](val)
+          ruleEls[idx].classList.toggle('is-met', ok)
+          ruleEls[idx].textContent = (ok ? '✓ ' : '○ ') + spec[0]
+        })
       }
       regPwInput.addEventListener('input', updateRules)
 
@@ -792,15 +883,15 @@
     // Cloud Sync section
     var syncSec = el(shell, 'div', '', 'account-section')
     el(syncSec, 'h3', t('Sincronizzazione cloud', 'Cloud sync'))
-    el(
-      syncSec,
-      'p',
-      t(
-        'Invia o ripristina tutte le chiavi locali polyglotta.* dei progressi.',
-        'Upload or restore your local polyglotta.* progress keys.'
-      ),
-      'account-note'
+    var syncNoteText = t(
+      'Sincronizzazione automatica attiva quando sei connesso.',
+      'Automatic cloud sync is active while signed in.'
     )
+    var lastSync = readLastSync()
+    if (lastSync) {
+      syncNoteText += ' ' + t('Ultima sincronizzazione: ' + lastSync + '.', 'Last synced: ' + lastSync + '.')
+    }
+    el(syncSec, 'p', syncNoteText, 'account-note')
     var syncActions = el(syncSec, 'div', '', 'account-actions')
     var pushBtn = el(syncActions, 'button', t('Sincronizza ora', 'Cloud Sync'), 'primary')
     pushBtn.type = 'button'
@@ -832,6 +923,7 @@
           )
           return
         }
+        recordLastSync()
         setStatus(
           syncStatus,
           t(
@@ -868,6 +960,7 @@
           return
         }
         var restored = restoreProgressKeys(out.data)
+        recordLastSync()
         setStatus(
           syncStatus,
           t(
@@ -936,7 +1029,12 @@
         shell.insertBefore(openDesk,profSec)
         openDesk.type='button'
         openDesk.onclick=function(){
-          var target=new URL('/admin#desk',getApiBase())
+          var apiBase=getApiBase()
+          if(/^http:\/\/(127\.0\.0\.1|localhost)(:[0-9]+)?$/i.test(apiBase)){
+            window.open(apiBase+'/#review','_blank')
+            return
+          }
+          var target=new URL('/admin#desk',apiBase)
           var win=window.open(target.href,'_blank')
           if(!win)return
           function ready(event){
@@ -1094,6 +1192,7 @@
   trigger.onclick = function () { openAccount() }
   window.poliglottaOpenAccount = openAccount
   window.addEventListener('poliglotta:lang', updateTrigger)
+  window.addEventListener('poliglotta:progress', scheduleAutoSync)
   window.addEventListener('storage', function (e) {
     if (e.key === SESSION_KEY || e.key === null) updateTrigger()
   })

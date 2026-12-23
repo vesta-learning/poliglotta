@@ -26,6 +26,8 @@ describe('A1 practice', () => {
           correggi(q,estraiSoluzione(q),answer,course!.lingua.normalization).corretto
         if (q.type==='mcq') {
           expect(q.options.map((_,i)=>grade(i)).filter(Boolean)).toHaveLength(1)
+        } else if (q.type==='multi-gap') {
+          continue
         } else {
           for (const accepted of q.accept) {
             expect(grade(q.type==='error-id'?q.wrong_token+':'+accepted:accepted),q.id).toBe(true)

@@ -523,6 +523,14 @@ function buildRoadmapTasks(contentStats, trStats) {
       notes: 'Consistent ISO 639-1 language selector wired across all 15 UI locales.',
     },
     {
+      id: 'editorial-authoring-studio',
+      area: 'admin',
+      title: 'Editorial authoring studio with multi-blank support, unified submit, and version timeline',
+      status: 'done',
+      priority: 'high',
+      notes: 'Adds multi-gap schema/grading/pack/UI, editable exercise Titolo/Traccia, red-flash validation, unified verdict+reason submit panel, redesigned version history with load-to-editor, + Nuovo elemento authoring backed by /items/new, and deduplicated portal.css.',
+    },
+    {
       id: 'additional-courses-it-de-es-ja-zh',
       area: 'curriculum',
       title: 'Author CEFR A1-C2 courses for Italian, German, Spanish, Japanese, and Chinese',

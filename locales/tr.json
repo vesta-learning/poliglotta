@@ -12,7 +12,13 @@
   "english": "İngilizce",
   "italian": "İtalyanca",
   "german": "Almanca",
-  "spanish": "⚑ TR",
-  "japanese": "⚑ TR",
-  "chinese": "⚑ TR"
+  "spanish": "İspanyolca",
+  "japanese": "Japonca",
+  "chinese": "Çince",
+  "french": "Fransızca",
+  "portuguese": "Portekizce",
+  "russian": "Rusça",
+  "signin": "Giriş yap",
+  "downloads": "İndirmeler ve Veri Seti",
+  "backup": "İlerlemeyi yedekle (JSON)"
 }

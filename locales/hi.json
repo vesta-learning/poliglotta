@@ -12,7 +12,13 @@
   "english": "अंग्रेज़ी",
   "italian": "इतालवी",
   "german": "जर्मन",
-  "spanish": "⚑ HI",
-  "japanese": "⚑ HI",
-  "chinese": "⚑ HI"
+  "spanish": "स्पेनिश",
+  "japanese": "जापानी",
+  "chinese": "चीनी",
+  "french": "फ़्रेंच",
+  "portuguese": "पुर्तगाली",
+  "russian": "रूसी",
+  "signin": "साइन इन",
+  "downloads": "डाउनलोड और डेटासेट",
+  "backup": "प्रगति बैकअप सहेजें (JSON)"
 }

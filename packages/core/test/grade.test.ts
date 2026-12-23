@@ -116,4 +116,29 @@ describe('correggi', () => {
   it('rifiuta una risposta malformata invece di accettarla per sbaglio', () => {
     expect(correggi(err, solErr, 'saw', regole).corretto).toBe(false)
   })
+
+  const mg: DomandaVisibile = {
+    id: 'q-0004', type: 'multi-gap', difficulty: 3, tests: 't',
+    prompt: 'She ___ there and he ___ not go.', status: 'reviewed', reviewed_by: [],
+  }
+  const solMg: Soluzione = {
+    type: 'multi-gap',
+    blanks: [{ accept: ['went'] }, { accept: ['did'] }],
+    explanation: 'due spazi',
+  }
+
+  it('corregge multi-gap tutto giusto, con normalizzazione e come stringa pipe/JSON', () => {
+    const e1 = correggi(mg, solMg, [' Went ', 'did'], regole)
+    expect(e1.corretto).toBe(true)
+    expect(e1.esitiSpazi).toEqual([true, true])
+    expect(correggi(mg, solMg, 'went|did', regole).corretto).toBe(true)
+    expect(correggi(mg, solMg, JSON.stringify(['went', 'did']), regole).corretto).toBe(true)
+  })
+
+  it('segnala gli spazi sbagliati individualmente in esitiSpazi', () => {
+    const e = correggi(mg, solMg, ['went', 'does'], regole)
+    expect(e.corretto).toBe(false)
+    expect(e.esitiSpazi).toEqual([true, false])
+    expect(e.attese).toEqual(['went | did'])
+  })
 })

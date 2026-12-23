@@ -198,3 +198,64 @@ it('opens straight into local admin when localAutoLogin is enabled', async () =>
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+it('persists newly authored draft items and accepts verdicts on them', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pg-admin-items-'))
+  writeFileSync(
+    join(dir, 'index.html'),
+    '<script id="data">{"packets":[],"records":[{"level":"A1","id":"sample"}]}</script>ItemsAdmin',
+  )
+  const { server } = studioServer(dir, join(dir, 'simulation.sqlite'), { localAutoLogin: true })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  try {
+    const address = server.address()
+    if (!address || typeof address === 'string') throw Error()
+    const origin = 'http://127.0.0.1:' + address.port
+    const headers = { origin, 'Content-Type': 'application/json' }
+
+    const bad = await fetch(origin + '/items/new', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ id: 'bad id!', slug: 's' }),
+    })
+    expect(bad.status).toBe(400)
+
+    const payload = {
+      id: 'present-be-draft-abc123',
+      slug: 'present-be',
+      level: 'A1',
+      type: 'Pratica',
+      title: 'Essere al presente',
+      prompt: 'She ___ here and I ___ there.',
+      answer: 'is | am',
+      reason: 'Nuovo esercizio multi-blank',
+    }
+    const created = await fetch(origin + '/items/new', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(payload),
+    })
+    expect(created.status).toBe(201)
+
+    const listRes = await (await fetch(origin + '/items/new')).json()
+    expect(listRes.items).toHaveLength(1)
+    expect(listRes.items[0].id).toBe('present-be-draft-abc123')
+    expect(listRes.items[0].isCustomDraft).toBe(true)
+
+    const verdictRes = await fetch(origin + '/verdicts', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        record_id: 'present-be-draft-abc123',
+        verdict: 'edited',
+        note: 'Controllato',
+      }),
+    })
+    expect(verdictRes.status).toBe(201)
+  } finally {
+    server.close()
+    await once(server, 'close')
+    rmSync(dir, { recursive: true, force: true })
+  }
+})

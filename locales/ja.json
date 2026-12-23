@@ -12,7 +12,13 @@
   "english": "英語",
   "italian": "イタリア語",
   "german": "ドイツ語",
-  "spanish": "⚑ JA",
-  "japanese": "⚑ JA",
-  "chinese": "⚑ JA"
+  "spanish": "スペイン語",
+  "japanese": "日本語",
+  "chinese": "中国語",
+  "french": "フランス語",
+  "portuguese": "ポルトガル語",
+  "russian": "ロシア語",
+  "signin": "ログイン",
+  "downloads": "ダウンロードとデータセット",
+  "backup": "進捗を保存 (JSON)"
 }

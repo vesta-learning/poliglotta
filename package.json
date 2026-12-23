@@ -15,6 +15,7 @@
     "gen:plan": "node scripts/gen-plan.ts",
     "prepare": "git config core.hooksPath .githooks",
     "admin:local": "npm run studio && node scripts/studio/admin-server.mjs",
+    "admin:seed-demo": "node scripts/dev/seed-local-users.mjs",
     "cf:setup": "node scripts/dev/setup-cloudflare.mjs",
     "cf:deploy-admin": "node scripts/dev/deploy-admin-worker.mjs",
     "export:datasets": "node scripts/dev/export-datasets.mjs",

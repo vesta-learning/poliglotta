@@ -82,11 +82,27 @@ export const SchemaErrore = z.object({
   path: ['wrong_token'],
 })
 
+const SchemaBlankSpec = z.object({
+  accept: z.array(z.string().min(1)).min(1, 'serve almeno una risposta accettata'),
+  options: z.array(z.string().min(1)).min(2, 'servono almeno due opzioni')
+    .refine(o => new Set(o).size === o.length, 'le opzioni devono essere distinte')
+    .optional(),
+})
+
+export const SchemaMultiCompletamento = z.object({
+  ...baseDomanda,
+  type: z.literal('multi-gap'),
+  blanks: z.array(SchemaBlankSpec).min(2, 'servono almeno due spazi'),
+}).refine(q => q.prompt.split('___').length - 1 === q.blanks.length, {
+  message: 'il numero di ___ nel prompt deve corrispondere a blanks',
+  path: ['blanks'],
+})
+
 /**
- * Unione semplice invece di `discriminatedUnion`: i tre schemi passano per
+ * Unione semplice invece di `discriminatedUnion`: gli schemi passano per
  * `.refine()`, e la variante discriminata non li accetta come rami.
  */
-export const SchemaDomanda = z.union([SchemaScelta, SchemaCompletamento, SchemaErrore])
+export const SchemaDomanda = z.union([SchemaScelta, SchemaCompletamento, SchemaErrore, SchemaMultiCompletamento])
 
 /** Ordinale della domanda: il suffisso numerico dell'id, usato dal save code. */
 const ordinale = (id: string) => Number.parseInt(id.slice(-4), 10)
@@ -204,7 +220,16 @@ const SchemaErroreBase = z.object({
   path: ['wrong_token'],
 })
 
-export const SchemaDomandaBase = z.union([SchemaSceltaBase, SchemaCompletamentoBase, SchemaErroreBase])
+const SchemaMultiCompletamentoBase = z.object({
+  ...baseSenzaCommento,
+  type: z.literal('multi-gap'),
+  blanks: z.array(SchemaBlankSpec).min(2, 'servono almeno due spazi'),
+}).strict().refine(q => q.prompt.split('___').length - 1 === q.blanks.length, {
+  message: 'il numero di ___ nel prompt deve corrispondere a blanks',
+  path: ['blanks'],
+})
+
+export const SchemaDomandaBase = z.union([SchemaSceltaBase, SchemaCompletamentoBase, SchemaErroreBase, SchemaMultiCompletamentoBase])
 
 export const SchemaPoolBase = z.object({
   item: slug,

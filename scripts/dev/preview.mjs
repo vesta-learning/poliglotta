@@ -32,6 +32,7 @@ const server = createServer((req, res) => {
     return
   }
   res.setHeader('Content-Type', mime[extname(filePath)] || 'application/octet-stream')
+  res.setHeader('Cache-Control', 'no-store')
   res.end(readFileSync(filePath))
 })
 

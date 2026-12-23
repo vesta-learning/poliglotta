@@ -152,9 +152,9 @@ main {
 .site-footer,
 .downloads-footer {
   width: 100%;
-  max-width: var(--max-width);
-  margin: auto auto 0;
-  padding: 1.25rem var(--pad-x) 1.5rem;
+  max-width: none;
+  margin: auto 0 0;
+  padding: 1.25rem max(var(--pad-x), calc((100% - var(--max-width)) / 2 + var(--pad-x))) 1.5rem;
   border-top: 1px solid var(--rule);
   display: flex;
   align-items: center;

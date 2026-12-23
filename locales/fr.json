@@ -14,5 +14,11 @@
   "german": "Allemand",
   "spanish": "Espagnol",
   "japanese": "Japonais",
-  "chinese": "Chinois"
+  "chinese": "Chinois",
+  "french": "Français",
+  "portuguese": "Portugais",
+  "russian": "Russe",
+  "signin": "Connexion",
+  "downloads": "Téléchargements & Dataset",
+  "backup": "Sauvegarder (JSON)"
 }

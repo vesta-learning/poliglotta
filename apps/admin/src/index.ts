@@ -1,5 +1,6 @@
 import {editorial,translate} from './routes/translations.ts'
 import {listEditors,changeEditor} from './routes/editors.ts'
+import {checkRateLimit,rateLimitResponse} from './rate-limit.ts'
 import {
   authenticateAgent,
   handleAdminCreateAgentToken,
@@ -81,10 +82,12 @@ async function autentica(req: Request, db: D1Database) {
   return { id: row.id, email: row.email, ruolo: row.ruolo, trusted: Boolean(row.trusted) }
 }
 
-type Runtime = Env & { GITHUB_TOKEN?: string; GITHUB_REPO?: string; STORAGE?: ContentStorage }
+type Runtime = Env & { GITHUB_TOKEN?: string; GITHUB_REPO?: string; STORAGE?: ContentStorage; RATE_LIMIT_MAX?: string }
 export default {
   async fetch(req: Request, env: Runtime): Promise<Response> {
     const response = await dispatch(req,env)
+    response.headers.set('X-Content-Type-Options', 'nosniff')
+    response.headers.set('Referrer-Policy', 'no-referrer')
     const origin = req.headers.get('Origin')
     if(origin && (/^https:\/\/(www\.)?poliglotta\.org$/.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1):[0-9]+$/.test(origin))) {
       response.headers.set('Access-Control-Allow-Origin',origin)
@@ -104,8 +107,18 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         headers: {
           'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
           'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+          'Access-Control-Max-Age': '86400',
         },
       })
+    }
+
+    if (path === '/api/health' && method === 'GET') {
+      try {
+        await env.DB.prepare('SELECT 1 AS ok').first()
+        return Response.json({ ok: true, service: 'poliglotta-admin', db: 'ok' })
+      } catch {
+        return Response.json({ ok: false, service: 'poliglotta-admin', db: 'error' }, { status: 503 })
+      }
     }
 
     const storage = ottieniStorage(env)
@@ -175,9 +188,13 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         return await handleBootstrap(req, env)
       }
       if (path === '/api/auth/register' && method === 'POST') {
+        const rl = await checkRateLimit(env.DB, 'register', req, 30, 15 * 60_000, env.RATE_LIMIT_MAX)
+        if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
         return await handleRegister(req, env)
       }
       if (path === '/api/auth/recover' && method === 'POST') {
+        const rl = await checkRateLimit(env.DB, 'recover', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
+        if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
         return await handleRecoverAccount(req, env)
       }
       if(path==='/api/auth/logout' && method==='POST'){
@@ -187,6 +204,8 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         return Response.json({ok:true})
       }
       if (path === '/api/auth/login' && method === 'POST') {
+        const rl = await checkRateLimit(env.DB, 'login', req, 40, 15 * 60_000, env.RATE_LIMIT_MAX)
+        if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
         return await handleLogin(req, env)
       }
       if (path === '/api/leaderboard' && method === 'GET') {
@@ -297,6 +316,8 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       // API Segnalazioni
       if (path === '/api/reports' && method === 'POST') {
         if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        const rl = await checkRateLimit(env.DB, 'reports', req, 40, 15 * 60_000, env.RATE_LIMIT_MAX)
+        if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
         return await handleCreaSegnalazione(req, env.DB)
       }
       if (path === '/api/reports' && method === 'GET') {

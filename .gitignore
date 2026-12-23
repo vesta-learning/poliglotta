@@ -9,3 +9,4 @@ dist/
 !docs/tracker.sqlite
 .astro/
 apps/site/public/packs/
+__pycache__/

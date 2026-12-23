@@ -35,3 +35,42 @@ it('finds old drafts without mixing them with the updated text or other browser 
   expect(result[0].record).toEqual({ id: 'a', revision: 'r' })
   expect(result[0].versions).toEqual(versions)
 })
+
+it('supports exercise title, multi-blank syncing/validation, and optional revision meta', () => {
+  const ex = {
+    id: 'mg-1',
+    revision: 'rev1',
+    type: 'Pratica',
+    prompt: 'She ___ here.',
+    answer: 'is',
+    alternative: 'are',
+    it: 'Spiegazione',
+  }
+  const v1 = revise([], ex, 0, { title: 'Pronome e verbo' }, 'Aggiungo titolo', null, {
+    verdict: 'Sembra corretto',
+    editorialNote: 'Nota opzionale',
+  })
+  expect(v1[0].values.title).toBe('Pronome e verbo')
+  expect(v1[0].verdict).toBe('Sembra corretto')
+  expect(v1[0].editorialNote).toBe('Nota opzionale')
+
+  // Multi-blank requires matching blanks JSON with non-empty accept arrays
+  expect(() =>
+    revise(v1, ex, 1, { prompt: 'She ___ and he ___.', blanks: '[]' }, 'Due spazi vuoti'),
+  ).toThrow()
+
+  const blanks = JSON.stringify([
+    { accept: ['went', 'walked'], options: ['went', 'go'] },
+    { accept: ['stayed'] },
+  ])
+  const v2 = revise(v1, ex, 1, { prompt: 'She ___ and he ___.', blanks }, 'Passato composto', null, {
+    verdict: 'Da correggere',
+    basedOn: 0,
+  })
+  expect(v2[1].values.answer).toBe('went / walked | stayed')
+  expect(v2[1].values.alternative).toBe('went · go')
+  expect(v2[1].basedOn).toBe(0)
+
+  const mgDoc = { format: 'polyglotta-versions-1', record: ex, versions: v2, working: [] }
+  expect(replay(ex, mgDoc).rows).toEqual(v2)
+})

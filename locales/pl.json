@@ -12,7 +12,13 @@
   "english": "Angielski",
   "italian": "Włoski",
   "german": "Niemiecki",
-  "spanish": "⚑ PL",
-  "japanese": "⚑ PL",
-  "chinese": "⚑ PL"
+  "spanish": "Hiszpański",
+  "japanese": "Japoński",
+  "chinese": "Chiński",
+  "french": "Francuski",
+  "portuguese": "Portugalski",
+  "russian": "Rosyjski",
+  "signin": "Zaloguj się",
+  "downloads": "Pobierz i Dataset",
+  "backup": "Zapisz kopię postępu (JSON)"
 }

@@ -56,7 +56,8 @@ describe('contenuti reali', () => {
         const giusta =
           sol.type === 'mcq' ? sol.answer
             : sol.type === 'gap' ? sol.accept[0]!
-              : `${sol.wrong_token}:${sol.accept[0]!}`
+              : sol.type === 'multi-gap' ? sol.blanks.map(b => b.accept[0] ?? '')
+                : `${sol.wrong_token}:${sol.accept[0]!}`
 
         expect(correggi(mascherata, sol, giusta, regole).corretto, `${mascherata.id} non accetta la sua risposta`).toBe(true)
         expect(correggi(mascherata, sol, sol.type === 'mcq' ? 99 : 'zzz', regole).corretto).toBe(false)

@@ -12,7 +12,13 @@
   "english": "영어",
   "italian": "이탈리아어",
   "german": "독일어",
-  "spanish": "⚑ KO",
-  "japanese": "⚑ KO",
-  "chinese": "⚑ KO"
+  "spanish": "스페인어",
+  "japanese": "일본어",
+  "chinese": "중국어",
+  "french": "프랑스어",
+  "portuguese": "포르투갈어",
+  "russian": "러시아어",
+  "signin": "로그인",
+  "downloads": "다운로드 및 데이터셋",
+  "backup": "진행 상황 백업 (JSON)"
 }

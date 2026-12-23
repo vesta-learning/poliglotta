@@ -12,7 +12,13 @@
   "english": "الإنجليزية",
   "italian": "الإيطالية",
   "german": "الألمانية",
-  "spanish": "⚑ AR",
-  "japanese": "⚑ AR",
-  "chinese": "⚑ AR"
+  "spanish": "الإسبانية",
+  "japanese": "اليابانية",
+  "chinese": "الصينية",
+  "french": "الفرنسية",
+  "portuguese": "البرتغالية",
+  "russian": "الروسية",
+  "signin": "تسجيل الدخول",
+  "downloads": "التنزيلات والبيانات",
+  "backup": "حفظ نسخة احتياطية (JSON)"
 }
