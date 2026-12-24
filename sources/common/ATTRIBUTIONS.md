@@ -94,3 +94,7 @@ Use this template whenever importing, adapting, or deriving structured data from
 - **Modification note:** <What Poliglotta changed, e.g. "Selected A1 subset, added original Italian glosses and example sentences" or "Unmodified">
 - **Reuse scope:** <Where used, e.g. "English A1 vocabulary lemma selection; verified compatible with Poliglotta CC BY 4.0 content license">
 ```
+
+## English A1 explanation translation drafts
+
+The German, Spanish and French drafts for `be-positive`, `be-negative` and `be-questions` adapt Poliglotta's own English explanations and preserve their English example lines. Original source: [Poliglotta English A1 explanations](https://github.com/vesta-learning/poliglotta/tree/main/content/en/in/en/taxonomy/foundations), CC BY 4.0. Reuse scope: translated explanations and adapted summary tables under `sources/en/translations/`; no third-party textbook material. These AI-assisted drafts require human linguistic review and remain unpublished as reviewed theory.

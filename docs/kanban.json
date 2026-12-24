@@ -1410,18 +1410,18 @@
   {
     "id": "grammar-a2-batch-3",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "high",
     "title": "Enrich 3 plain EN A2 lessons: equality, first-conditional, indefinite-place",
-    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone [!TIP]/[!WARNING] callouts, and self-checks for equality, first-conditional, indefinite-place. Run npm run tracker:sync && npm run verify."
+    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone [!TIP]/[!WARNING] callouts, and self-checks for equality, first-conditional, indefinite-place. Run npm run tracker:sync && npm run verify. Added bilingual tables, standalone callouts and self-checks. Exercise answers and draft review status preserved; human editorial approval remains pending."
   },
   {
     "id": "grammar-a2-batch-4",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "high",
     "title": "Enrich 3 plain EN A2 lessons: indefinites, manner, movement",
-    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for indefinites, manner, movement. Run npm run tracker:sync && npm run verify."
+    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for indefinites, manner, movement. Run npm run tracker:sync && npm run verify. Added bilingual tables, standalone callouts and self-checks. Exercise answers and draft review status preserved; human editorial approval remains pending."
   },
   {
     "id": "grammar-a2-batch-5",

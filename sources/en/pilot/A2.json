@@ -95,7 +95,9 @@
     "answer": "rains",
     "alternative": "raining",
     "task": "Prometti che chiamerai se il treno arriva in ritardo.",
-    "model": "If the train is late, I'll call you."
+    "model": "If the train is late, I'll call you.",
+    "it": "### Condizione possibile e conseguenza futura\n\n| Parte | Forma | Esempio |\n|---|---|---|\n| Condizione | if + present simple | If it rains tonight, |\n| Conseguenza prevista | will + verbo base | we'll stay home. |\n| Ordine inverso | conseguenza + if + condizione | We'll stay home if it rains tonight. |\n\n[!WARNING] Per una normale condizione futura usa il presente dopo if: If it rains, non If it will rain. Non confondere rains con la forma -ing raining.\n\n[!NOTE] Metti una virgola dopo la frase con if quando viene per prima. Di solito non serve quando la frase con if viene dopo.\n\n[!TIP] Controllo: If the train ___ (be) late, I ___ (call) you. Risposta: **is**, **will call**.",
+    "en": "### A possible condition and a future consequence\n\n| Part | Form | Example |\n|---|---|---|\n| Condition | if + present simple | If it rains tonight, |\n| Predicted consequence | will + base verb | we'll stay home. |\n| Reversed order | consequence + if + condition | We'll stay home if it rains tonight. |\n\n[!WARNING] For an ordinary future condition, use the present after if: If it rains, not If it will rain. Do not confuse rains with the -ing form raining.\n\n[!NOTE] Use a comma after an initial if-clause. A following if-clause usually does not need a comma.\n\n[!TIP] Check: If the train ___ (be) late, I ___ (call) you. Answer: **is**, **will call**."
   },
   "zero-conditional": {
     "status": "draft",
@@ -133,7 +135,9 @@
     "answer": "wide",
     "alternative": "wider",
     "task": "Di’ che una borsa pesa quanto l’altra. Usa as.",
-    "model": "This bag is as heavy as that one."
+    "model": "This bag is as heavy as that one.",
+    "it": "### Confrontare qualità uguali\n\n| Significato | Forma | Esempio |\n|---|---|---|\n| Stessa qualità | as + aggettivo base + as | This bag is as heavy as that one. |\n| Qualità inferiore | not as + aggettivo base + as | This bag isn't as heavy as that one. |\n| Qualità superiore | comparativo + than | This bag is heavier than that one. |\n\n[!WARNING] Dopo il primo as usa la forma base: as wide as, non as wider as. Ripeti il secondo as prima dell'elemento di confronto.\n\n[!COMPARE] This bag isn't as heavy as that one significa che questa borsa pesa meno dell'altra; non che le due borse hanno lo stesso peso.\n\n[!TIP] Controllo: The two roads have the same width. This road is as ___ as that one. Risposta: **wide**.",
+    "en": "### Comparing equal qualities\n\n| Meaning | Form | Example |\n|---|---|---|\n| Equal quality | as + base adjective + as | This bag is as heavy as that one. |\n| Lower degree | not as + base adjective + as | This bag isn't as heavy as that one. |\n| Higher degree | comparative + than | This bag is heavier than that one. |\n\n[!WARNING] Use a base adjective after the first as: as wide as, not as wider as. Include the second as before the comparison target.\n\n[!COMPARE] This bag isn't as heavy as that one means this bag weighs less; it does not mean the bags weigh the same.\n\n[!TIP] Check: The two roads have the same width. This road is as ___ as that one. Answer: **wide**."
   },
   "too-enough": {
     "status": "draft",
@@ -151,7 +155,9 @@
     "answer": "well",
     "alternative": "good",
     "task": "Descrivi come suona il tuo amico usando well.",
-    "model": "My friend plays the guitar well."
+    "model": "My friend plays the guitar well.",
+    "it": "### Descrivere come avviene un'azione\n\n| Aggettivo | Avverbio di modo | Esempio |\n|---|---|---|\n| careful | carefully | She drives carefully. |\n| happy | happily | They smiled happily. |\n| good | well | He plays well. |\n| fast | fast | She runs fast. |\n| hard | hard | They work hard. |\n\n[!COMPARE] Un aggettivo descrive una persona o una cosa: She is a careful driver. Un avverbio descrive qui l'azione: She drives carefully.\n\n[!WARNING] Non tutti gli avverbi finiscono in -ly. Fast e hard mantengono la stessa forma. Hardly significa quasi per niente, non con impegno. Dopo be usa normalmente un aggettivo per descrivere una qualità: The music is good.\n\n[!TIP] Controllo: He's a good musician. He plays the piano ___. Risposta: **well**.",
+    "en": "### Describing how an action happens\n\n| Adjective | Manner adverb | Example |\n|---|---|---|\n| careful | carefully | She drives carefully. |\n| happy | happily | They smiled happily. |\n| good | well | He plays well. |\n| fast | fast | She runs fast. |\n| hard | hard | They work hard. |\n\n[!COMPARE] An adjective describes a person or thing: She is a careful driver. A manner adverb describes the action here: She drives carefully.\n\n[!WARNING] Not every adverb ends in -ly. Fast and hard keep the same form. Hardly means almost not, rather than with effort. After be, normally use an adjective to describe a quality: The music is good.\n\n[!TIP] Check: He's a good musician. He plays the piano ___. Answer: **well**."
   },
   "requests": {
     "status": "draft",
@@ -256,7 +262,9 @@
     "answer": "knows",
     "alternative": "know",
     "task": "Di’ che alla festa tutti conoscono il tuo nome.",
-    "model": "Everybody knows my name at the party."
+    "model": "Everybody knows my name at the party.",
+    "it": "### Persone e cose non specificate\n\n| Significato | Persone | Cose |\n|---|---|---|\n| Qualcuno / qualcosa | someone / somebody | something |\n| Chiunque o nessuno nelle negative | anyone / anybody | anything |\n| Nessuno / niente, con verbo affermativo | no one / nobody | nothing |\n| Tutti / tutto | everyone / everybody | everything |\n\n[!WARNING] Queste forme richiedono il verbo al singolare: Everybody knows, non Everybody know. Con nobody e nothing non aggiungere una seconda negazione: Nobody knows.\n\n[!NOTE] Nelle domande e nelle frasi negative sono comuni anyone e anything: Did anyone call? / I didn't hear anything. Someone può apparire in una domanda quando ci si aspetta una risposta positiva.\n\n[!TIP] Controllo: Everyone ___ (be) here, but nobody ___ (know) the answer. Risposta: **is**, **knows**.",
+    "en": "### Unspecified people and things\n\n| Meaning | People | Things |\n|---|---|---|\n| An unspecified person or thing | someone / somebody | something |\n| Any person or thing; negative contexts | anyone / anybody | anything |\n| No person or thing, with a positive verb | no one / nobody | nothing |\n| All people or things | everyone / everybody | everything |\n\n[!WARNING] These forms take singular verbs: Everybody knows, not Everybody know. Do not add a second negative with nobody or nothing: Nobody knows.\n\n[!NOTE] Anyone and anything are common in questions and negatives: Did anyone call? / I didn't hear anything. Someone can appear in a question expecting a positive answer.\n\n[!TIP] Check: Everyone ___ (be) here, but nobody ___ (know) the answer. Answer: **is**, **knows**."
   },
   "movement": {
     "status": "draft",
@@ -265,7 +273,9 @@
     "answer": "through",
     "alternative": "onto",
     "task": "Descrivi un percorso che attraversa un ponte e una galleria.",
-    "model": "Walk across the bridge and through the tunnel."
+    "model": "Walk across the bridge and through the tunnel.",
+    "it": "### Descrivere un percorso\n\n| Preposizione | Percorso | Esempio |\n|---|---|---|\n| across | Da un lato all'altro di una superficie | Walk across the bridge. |\n| through | All'interno, fino all'altra parte | Go through the tunnel. |\n| into | Dall'esterno all'interno | Walk into the room. |\n| out of | Dall'interno all'esterno | Come out of the house. |\n| onto | Verso una superficie | The cat jumped onto the table. |\n| along | Seguendo una linea | Walk along the river. |\n\n[!COMPARE] In the room descrive una posizione. Into the room descrive un movimento verso l'interno. On the table indica la posizione; onto the table evidenzia l'arrivo sulla superficie.\n\n[!WARNING] Nel percorso descritto, il treno attraversa l'interno della galleria: through a tunnel, non onto a tunnel.\n\n[!TIP] Controllo: Walk ___ the bridge, then go ___ the tunnel to the other side. Risposta: **across**, **through**.",
+    "en": "### Describing a route\n\n| Preposition | Route | Example |\n|---|---|---|\n| across | From one side of a surface to the other | Walk across the bridge. |\n| through | Inside something and out the other side | Go through the tunnel. |\n| into | From outside to inside | Walk into the room. |\n| out of | From inside to outside | Come out of the house. |\n| onto | Towards a surface | The cat jumped onto the table. |\n| along | Following a line | Walk along the river. |\n\n[!COMPARE] In the room describes a position. Into the room describes movement inside. On the table gives a position; onto the table highlights movement to the surface.\n\n[!WARNING] In this route, the train passes inside the tunnel: through a tunnel, not onto a tunnel.\n\n[!TIP] Check: Walk ___ the bridge, then go ___ the tunnel to the other side. Answer: **across**, **through**."
   },
   "relative-basic": {
     "status": "draft",
@@ -323,7 +333,9 @@
     "answer": "anywhere",
     "alternative": "nowhere",
     "task": "Di’ che non riesci a trovare gli occhiali da nessuna parte.",
-    "model": "I can't find my glasses anywhere."
+    "model": "I can't find my glasses anywhere.",
+    "it": "### Un luogo non specificato\n\n| Contesto | Forma tipica | Esempio |\n|---|---|---|\n| Affermazione: un luogo non precisato | somewhere | Let's sit somewhere quiet. |\n| Domanda o verbo negativo | anywhere | Did you go anywhere? / I didn't go anywhere. |\n| Nessun luogo, con verbo affermativo | nowhere | There is nowhere to sit. |\n| Tutti i luoghi | everywhere | I looked everywhere. |\n\n[!WARNING] Nell'inglese standard evita la doppia negazione: I can't find it anywhere, non I can't find it nowhere.\n\n[!NOTE] Anywhere può anche significare qualsiasi luogo: You can sit anywhere. Somewhere può apparire in una domanda quando ci si aspetta una risposta positiva: Is there somewhere quiet to sit?\n\n[!TIP] Controllo: I didn't leave my bag ___; it's still here. Risposta: **anywhere**.",
+    "en": "### An unspecified place\n\n| Context | Typical form | Example |\n|---|---|---|\n| Statement: an unspecified place | somewhere | Let's sit somewhere quiet. |\n| Question or negative verb | anywhere | Did you go anywhere? / I didn't go anywhere. |\n| No place, with a positive verb | nowhere | There is nowhere to sit. |\n| All places | everywhere | I looked everywhere. |\n\n[!WARNING] Avoid double negatives in standard English: I can't find it anywhere, not I can't find it nowhere.\n\n[!NOTE] Anywhere can also mean any place at all: You can sit anywhere. Somewhere can appear in a question expecting a positive answer: Is there somewhere quiet to sit?\n\n[!TIP] Check: I didn't leave my bag ___; it's still here. Answer: **anywhere**."
   },
   "phrasal-intro": {
     "status": "draft",
