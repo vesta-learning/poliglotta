@@ -59,7 +59,9 @@
     "answer": "thinking",
     "alternative": "think",
     "task": "Usa think per esprimere un’opinione e poi una riflessione in corso.",
-    "model": "I think it's a good idea. I'm thinking about the cost."
+    "model": "I think it's a good idea. I'm thinking about the cost.",
+    "it": "### Stato o attività?\n\n| Significato | Esempio |\n|---|---|\n| think: opinione | I think it is useful. |\n| think about: riflessione | I am thinking about the cost. |\n| have: possesso | I have a car. |\n| have: attività | I am having lunch. |\n\n[!NOTE] Il significato determina spesso se usare il progressivo. Know, believe e own descrivono normalmente stati e si usano di solito nella forma semplice.\n\n[!WARNING] Non imparare soltanto una lista di verbi vietati al progressivo: think e have cambiano costruzione quando cambia il significato.\n\n[!TIP] I ___ about your offer right now. (think) Risposta: **am thinking**.",
+    "en": "### State or activity?\n\n| Meaning | Example |\n|---|---|\n| think: opinion | I think it is useful. |\n| think about: consideration | I am thinking about the cost. |\n| have: possession | I have a car. |\n| have: activity | I am having lunch. |\n\n[!NOTE] Meaning often determines whether the continuous is suitable. Know, believe and own normally describe states and usually take simple forms.\n\n[!WARNING] Do not learn only a list of verbs banned from the continuous: think and have change pattern when their meaning changes.\n\n[!TIP] I ___ about your offer right now. (think) Answer: **am thinking**."
   },
   "second-conditional": {
     "status": "draft",
@@ -119,7 +121,9 @@
     "answer": "she was",
     "alternative": "she were",
     "task": "Riporta il giorno dopo le parole di Max “I'm busy today”.",
-    "model": "Max said he was busy that day."
+    "model": "Max said he was busy that day.",
+    "it": "### Riferire parole da un punto passato\n\n| Diretto | Riportato |\n|---|---|\n| I am busy. | He said he was busy. |\n| I have finished. | She said she had finished. |\n| I will call. | He said he would call. |\n\n[!NOTE] Adatta pronomi e riferimenti alla situazione: today può diventare that day e I diventa il pronome del parlante originale. Say può reggere that; tell richiede qui un destinatario: He told me that…\n\n[!WARNING] Il cambio di tempo è comune dopo said al passato, ma non è obbligatorio se il fatto resta attuale. Non sostituire i tempi senza controllare il contesto.\n\n[!TIP] Ann said: I am ill. Nel normale resoconto passato: Ann said she ___ ill. Risposta: **was**.",
+    "en": "### Reporting words from a past viewpoint\n\n| Direct | Reported |\n|---|---|\n| I am busy. | He said he was busy. |\n| I have finished. | She said she had finished. |\n| I will call. | He said he would call. |\n\n[!NOTE] Adapt pronouns and references to the situation: today can become that day, and I becomes the pronoun for the original speaker. Say can take that; tell requires a recipient here: He told me that…\n\n[!WARNING] Backshift is common after past-tense said, but is not compulsory if the fact remains current. Do not shift tenses without checking the context.\n\n[!TIP] Ann said: I am ill. In a normal past report: Ann said she ___ ill. Answer: **was**."
   },
   "reported-questions": {
     "status": "draft",
@@ -150,7 +154,9 @@
     "answer": "haven't you",
     "alternative": "don't you",
     "task": "Chiedi conferma che la destinataria non abbia ancora pagato.",
-    "model": "You haven't paid yet, have you?"
+    "model": "You haven't paid yet, have you?",
+    "it": "### Chiedere conferma\n\n| Frase | Tag |\n|---|---|\n| You've met Alex, | haven't you? |\n| She isn't ready, | is she? |\n| He works here, | doesn't he? |\n| They left early, | didn't they? |\n\n[!NOTE] Per la normale richiesta di conferma cambia la polarità: frase positiva e tag negativo, oppure frase negativa e tag positivo. Riprendi l’ausiliare e usa un pronome soggetto.\n\n[!WARNING] Se non c’è un ausiliare nella frase, scegli do/does/did secondo il tempo. Con I am la normale tag negativa è aren’t I? Questi schemi riguardano le richieste di conferma più comuni.\n\n[!TIP] You haven't paid, ___? Risposta: **have you**.",
+    "en": "### Asking for confirmation\n\n| Statement | Tag |\n|---|---|\n| You've met Alex, | haven't you? |\n| She isn't ready, | is she? |\n| He works here, | doesn't he? |\n| They left early, | didn't they? |\n\n[!NOTE] For a normal confirmation question, reverse polarity: positive statement and negative tag, or negative statement and positive tag. Repeat the auxiliary and use a subject pronoun.\n\n[!WARNING] If the statement has no auxiliary, choose do/does/did for its tense. With I am, the normal negative tag is aren’t I? These patterns cover common confirmation questions.\n\n[!TIP] You haven't paid, ___? Answer: **have you**."
   },
   "passive": {
     "status": "draft",

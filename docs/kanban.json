@@ -1806,5 +1806,21 @@
     "priority": "medium",
     "title": "Enrich remaining A2 grammar: too-enough, verb-patterns, will, zero-conditional",
     "notes": "Tracker-confirmed plain lessons in sources/en/pilot/A2.json. Add IT/EN tables, standalone callouts and self-checks. Preserve all exercise data, remain draft pending teacher review, sync tracker and run verify. Completed and verified: bilingual rich explanations authored; exercise data and pending human review preserved."
+  },
+  {
+    "id": "grammar-b1-batch-7",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Enrich B1 reported statements, stative verbs and question tags",
+    "notes": "Tracker-confirmed plain lessons reported-statements, stative and tags in sources/en/pilot/B1.json. Add IT/EN tables, callouts and self-checks; preserve exercise fields and pending human review. Verify before completion. Verified bilingual authoring; original exercise data preserved and human linguistic review remains pending."
+  },
+  {
+    "id": "tracker-atomic-rebuild",
+    "area": "quality",
+    "status": "in_progress",
+    "priority": "high",
+    "title": "Preserve complete tracker snapshots during rebuilds",
+    "notes": "Observed tracker:sync fail with database is locked and leave a truncated public tracker after deleting the previous database. Build SQLite and scorecard in unique sibling temporary files, close SQLite before rename and clean failures. Verify rebuild while an existing reader holds a transaction; preserve old readable snapshot."
   }
 ]
