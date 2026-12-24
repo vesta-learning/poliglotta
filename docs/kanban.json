@@ -1878,5 +1878,13 @@
     "priority": "medium",
     "title": "Enrich B2 reciprocals and relative clause patterns",
     "notes": "Tracker-confirmed next plain lessons reciprocal, reduced-relative and relative-preposition in sources/en/pilot/B2.json. Add IT/EN tables, caveats and self-checks; preserve exercises and draft review status. Run tracker:sync and full verify before completion. Verified bilingual authoring with reciprocal/reflexive contrasts, active/passive reductions and formal preposition placement. Exercises and human review status preserved."
+  },
+  {
+    "id": "grammar-b2-batch-9",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Complete B2 reporting, verb meaning and wish guides",
+    "notes": "Tracker-confirmed final plain B2 lessons reporting-passive, reporting-verbs, verb-meaning and wish in sources/en/pilot/B2.json. Add IT/EN tables, caveats and self-checks; preserve exercises and pending human approval. Run tracker:sync and full verify before completion. Verified bilingual authoring. All 32 English B2 lessons now meet tracker rich-content criteria; original exercises and pending human editorial approval preserved."
   }
 ]

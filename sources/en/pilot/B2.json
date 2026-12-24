@@ -28,7 +28,9 @@
     "answer": "had applied",
     "alternative": "have applied",
     "task": "Esprimi rammarico per aver venduto la tua bici.",
-    "model": "I wish I hadn't sold my bike."
+    "model": "I wish I hadn't sold my bike.",
+    "it": "### Desideri contrari alla situazione e rimpianti\n\n| Forma | Esempio |\n|---|---|\n| wish + passato | I wish I had more time now. |\n| wish + had + participio | I wish I hadn’t sold my bike. |\n| wish + would + base | I wish they would stop shouting. |\n\n[!NOTE] Il passato dopo wish può riguardare uno stato presente indesiderato. Il past perfect riguarda invece un rimpianto passato. Would esprime spesso il desiderio di un cambiamento nel comportamento altrui o nella situazione.\n\n[!WARNING] Per il rimpianto di ieri usa had applied, non have applied. Per un risultato futuro ancora realistico usa normalmente hope: I hope you pass the exam. I wish you luck è invece una costruzione diversa, con un nome.\n\n[!TIP] Ho venduto la bici e me ne pento: I wish I ___ (not / sell) my bike. Risposta: **hadn’t sold** / **had not sold**.",
+    "en": "### Unreal wishes and regrets\n\n| Form | Example |\n|---|---|\n| wish + past form | I wish I had more time now. |\n| wish + had + participle | I wish I hadn’t sold my bike. |\n| wish + would + base | I wish they would stop shouting. |\n\n[!NOTE] The past form after wish can concern an unwanted present state. The past perfect instead concerns a past regret. Would often expresses a wish for a change in someone else’s behaviour or the situation.\n\n[!WARNING] For a regret about yesterday, use had applied, not have applied. For a still-realistic future outcome, normally use hope: I hope you pass the exam. I wish you luck is a different construction with a noun.\n\n[!TIP] I sold my bike and regret it: I wish I ___ (not / sell) my bike. Answer: **hadn’t sold** / **had not sold**."
   },
   "modal-perfect": {
     "status": "draft",
@@ -125,7 +127,9 @@
     "answer": "to belong",
     "alternative": "belong",
     "task": "Riferisci al passivo la convinzione che un castello sia infestato.",
-    "model": "The castle is believed to be haunted."
+    "model": "The castle is believed to be haunted.",
+    "it": "### Attribuire un’informazione senza nominare la fonte\n\n| Forma | Esempio |\n|---|---|\n| It + be + participio + that | It is believed that the castle is haunted. |\n| soggetto + be + participio + to | The castle is believed to be haunted. |\n| to have + participio | She is reported to have left. |\n\n[!NOTE] Il passivo di riporto presenta una convinzione o notizia senza specificarne l’autore. La formulazione attribuisce un’affermazione, ma non ne dimostra la verità.\n\n[!WARNING] In is believed to belong serve to prima del verbo base. L’infinito perfetto to have left colloca l’evento prima del punto di riferimento del riporto; non confonderlo con to leave.\n\n[!TIP] It is believed that the castle is haunted. Inizia con The castle: **The castle is believed to be haunted.**",
+    "en": "### Reporting information without naming its source\n\n| Form | Example |\n|---|---|\n| It + be + participle + that | It is believed that the castle is haunted. |\n| subject + be + participle + to | The castle is believed to be haunted. |\n| to have + participle | She is reported to have left. |\n\n[!NOTE] The reporting passive presents a belief or report without naming its author. The wording attributes a claim but does not establish that it is true.\n\n[!WARNING] In is believed to belong, keep to before the base verb. The perfect infinitive to have left places the event before the reporting reference point; distinguish it from to leave.\n\n[!TIP] It is believed that the castle is haunted. Begin with The castle: **The castle is believed to be haunted.**"
   },
   "causative": {
     "status": "draft",
@@ -145,7 +149,9 @@
     "answer": "not to enter",
     "alternative": "not enter",
     "task": "Riferisci che Jo ha accusato Pat di aver copiato.",
-    "model": "Jo accused Pat of copying."
+    "model": "Jo accused Pat of copying.",
+    "it": "### Il verbo di riporto determina la costruzione\n\n| Forma | Esempio |\n|---|---|\n| warn + persona + not to + base | They warned us not to enter. |\n| advise + persona + to + base | She advised me to wait. |\n| accuse + persona + of + -ing | Jo accused Pat of copying. |\n| suggest + -ing | He suggested taking a break. |\n| promise + to + base | She promised to call. |\n\n[!NOTE] Impara ciascun verbo insieme alla struttura e al significato. Alcuni verbi ammettono più costruzioni: suggest può anche introdurre una frase con that, come She suggested that we should leave.\n\n[!WARNING] Non trasferire automaticamente la struttura di advise a suggest: suggested taking, non suggested me to take. Dopo la preposizione of in accused Pat of copying serve la forma -ing.\n\n[!TIP] They warned us ___ enter the cave. Risposta: **not to**.",
+    "en": "### The reporting verb determines the pattern\n\n| Form | Example |\n|---|---|\n| warn + person + not to + base | They warned us not to enter. |\n| advise + person + to + base | She advised me to wait. |\n| accuse + person + of + -ing | Jo accused Pat of copying. |\n| suggest + -ing | He suggested taking a break. |\n| promise + to + base | She promised to call. |\n\n[!NOTE] Learn each verb together with its pattern and meaning. Some verbs allow more than one construction: suggest can also introduce a that-clause, as in She suggested that we should leave.\n\n[!WARNING] Do not automatically transfer the advise pattern to suggest: suggested taking, not suggested me to take. After the preposition of in accused Pat of copying, use the -ing form.\n\n[!TIP] They warned us ___ enter the cave. Answer: **not to**."
   },
   "verb-meaning": {
     "status": "draft",
@@ -154,7 +160,9 @@
     "answer": "to get",
     "alternative": "getting",
     "task": "Mostra la differenza tra smettere di fumare e fermarsi per fumare.",
-    "model": "He stopped smoking last year. Before that, he often stopped to smoke."
+    "model": "He stopped smoking last year. Before that, he often stopped to smoke.",
+    "it": "### La struttura può cambiare il significato\n\n| Forma | Esempio |\n|---|---|\n| stop + -ing | He stopped smoking last year. |\n| stop + to + base | We stopped to get petrol. |\n| remember + -ing | I remember locking the door. |\n| remember + to + base | Remember to lock the door. |\n\n[!NOTE] Stop doing interrompe l’attività nominata. Stop to do interrompe invece un’altra attività per uno scopo: ci si ferma durante il viaggio per fare rifornimento.\n\n[!WARNING] La scelta non è soltanto una preferenza di stile. Remember locking riguarda il ricordo di un fatto; remember to lock riguarda il ricordarsi di compiere un’azione. Controlla il significato prima di scegliere la forma.\n\n[!TIP] Ci fermiamo durante il viaggio per comprare acqua: We stopped ___ water. (buy) Risposta: **to buy**.",
+    "en": "### The pattern can change the meaning\n\n| Form | Example |\n|---|---|\n| stop + -ing | He stopped smoking last year. |\n| stop + to + base | We stopped to get petrol. |\n| remember + -ing | I remember locking the door. |\n| remember + to + base | Remember to lock the door. |\n\n[!NOTE] Stop doing ends the activity named. Stop to do instead interrupts another activity for a purpose: you stop during a journey to get petrol.\n\n[!WARNING] The choice is not merely stylistic. Remember locking concerns a memory of an event; remember to lock concerns remembering to perform an action. Check the meaning before choosing the form.\n\n[!TIP] We pause during a journey in order to buy water: We stopped ___ water. (buy) Answer: **to buy**."
   },
   "reduced-relative": {
     "status": "draft",
