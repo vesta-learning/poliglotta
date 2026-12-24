@@ -655,6 +655,15 @@ export function studioServer(
         const info = db.prepare('DELETE FROM teacher_verdicts').run()
         return json({ cleared: Number(info.changes) || 0 })
       }
+      if (path === '/verdicts' && req.method === 'GET') {
+        const recordId = new URL(req.url, 'http://localhost').searchParams.get('record_id')?.trim() || ''
+        const existsDraft = !ids.has(recordId) && Boolean(db.prepare('SELECT 1 FROM local_draft_items WHERE id = ? LIMIT 1').get(recordId))
+        if (!ids.has(recordId) && !existsDraft) return json({ error: 'Invalid record_id' }, 400)
+        const latest = db.prepare(
+          'SELECT id, verdict, edited_payload, note, created_at FROM teacher_verdicts WHERE record_id = ? ORDER BY rowid DESC LIMIT 1',
+        ).get(recordId) || null
+        return json({ record_id: recordId, base_verdict_id: latest?.id || 'empty', current: latest })
+      }
       if (path === '/verdicts' && post) {
         const parsed = JSON.parse(body || '{}')
         const recordId = typeof parsed.record_id === 'string' ? parsed.record_id.trim() : ''
@@ -676,14 +685,14 @@ export function studioServer(
               'SELECT id, verdict, edited_payload, note, created_at FROM teacher_verdicts WHERE record_id = ? ORDER BY rowid DESC LIMIT 1',
             )
             .get(recordId)
-          if (latest && latest.id !== parsed.base_verdict_id.trim()) {
+          if ((latest?.id || 'empty') !== parsed.base_verdict_id.trim()) {
             return json(
               {
                 error: 'Conflitto di revisione: esiste già un verdetto più recente per questa voce',
                 conflict: true,
                 base_verdict_id: parsed.base_verdict_id.trim(),
-                current_verdict_id: latest.id,
-                current: latest,
+                current_verdict_id: latest?.id || 'empty',
+                current: latest || null,
                 proposed: { verdict, edited_payload: editedPayload, note: note || null },
               },
               409,

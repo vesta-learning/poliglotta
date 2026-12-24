@@ -259,3 +259,52 @@ it('persists newly authored draft items and accepts verdicts on them', async () 
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+it('exposes an authenticated verdict baseline and rejects stale first saves and deleted baselines', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pg-verdict-baseline-'))
+  writeFileSync(join(dir, 'index.html'),
+    '<script id="data">{"packets":[],"records":[{"level":"A1","id":"sample"}]}</script>Private')
+  const { server, code } = studioServer(dir, join(dir, 'simulation.sqlite'))
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  try {
+    const address = server.address()
+    if (!address || typeof address === 'string') throw Error('Missing address')
+    const origin = 'http://127.0.0.1:' + address.port
+    const path = origin + '/verdicts?record_id=sample'
+    expect((await fetch(path)).status).toBe(401)
+    const login = await fetch(origin + '/login', {
+      method: 'POST', headers: { origin }, body: new URLSearchParams({ code }), redirect: 'manual',
+    })
+    const cookie = login.headers.get('set-cookie')!.split(';')[0]!
+    const headers = { origin, cookie, 'Content-Type': 'application/json' }
+    expect(await (await fetch(path, { headers })).json()).toMatchObject({
+      base_verdict_id: 'empty', current: null,
+    })
+    expect((await fetch(origin + '/verdicts?record_id=unknown', { headers })).status).toBe(400)
+    const save = (base: string, note: string) => fetch(origin + '/verdicts', {
+      method: 'POST', headers,
+      body: JSON.stringify({ record_id: 'sample', verdict: 'correct', base_verdict_id: base, note }),
+    })
+    const created = await save('empty', 'first')
+    expect(created.status).toBe(201)
+    const createdBody = await created.json() as { verdict_id: string }
+    const baseline = await (await fetch(path, { headers })).json() as { base_verdict_id: string }
+    expect(baseline.base_verdict_id).toBe(createdBody.verdict_id)
+    const conflict = await save('empty', 'stale proposal')
+    expect(conflict.status).toBe(409)
+    expect(await conflict.json()).toMatchObject({
+      current: { id: createdBody.verdict_id, note: 'first' },
+      proposed: { note: 'stale proposal' },
+    })
+    expect((await save(baseline.base_verdict_id, 'next')).status).toBe(201)
+    await fetch(origin + '/verdicts/reset', { method: 'POST', headers })
+    const deleted = await save(baseline.base_verdict_id, 'after deletion')
+    expect(deleted.status).toBe(409)
+    expect(await deleted.json()).toMatchObject({ current: null, current_verdict_id: 'empty' })
+  } finally {
+    server.close()
+    await once(server, 'close')
+    rmSync(dir, { recursive: true, force: true })
+  }
+})

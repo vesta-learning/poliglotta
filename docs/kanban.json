@@ -1621,7 +1621,7 @@
     "status": "todo",
     "priority": "high",
     "title": "Show diff recovery banner in portal.js on HTTP 409 revision conflict",
-    "notes": "In scripts/studio/portal.js, pass base_verdict_id on POST /verdicts (and base_revision on D1 PUT /api/items|questions) and render a pure-DOM side-by-side reload/overwrite conflict banner when the server returns 409. Verify: Vitest + screenshot check."
+    "notes": "In scripts/studio/portal.js, pass base_verdict_id on POST /verdicts (and base_revision on D1 PUT /api/items|questions) and render a pure-DOM side-by-side reload/overwrite conflict banner when the server returns 409. Verify: Vitest + screenshot check. Local baseline endpoint is tracked separately in admin-local-verdict-baseline; the portal must capture it before editing, not immediately before saving. Local and D1 UI integration remain open."
   },
   {
     "id": "contrib-e2e-smoke",
@@ -1830,5 +1830,13 @@
     "priority": "medium",
     "title": "Complete remaining B1 time, exception, habitual past and preposition guides",
     "notes": "Tracker-confirmed final plain B1 lessons time-clauses, unless, used-to-vs-would and verb-preposition in sources/en/pilot/B1.json. Add IT/EN tables, callouts and self-checks; preserve exercises and draft review status. Run tracker:sync and full verify before completion. Verified bilingual authoring. All B1 lessons now meet rich-content criteria; human editorial review remains pending."
+  },
+  {
+    "id": "admin-local-verdict-baseline",
+    "area": "admin",
+    "status": "done",
+    "priority": "high",
+    "title": "Expose local verdict baselines and protect first saves and reset conflicts",
+    "notes": "Dependency for admin-conflict-modal-ui: authenticated GET /verdicts?record_id returns latest verdict and base_verdict_id (empty sentinel before first save). Reject stale empty baselines and stale IDs after reset with HTTP 409, preserving current and proposed payloads. Add HTTP regression coverage; keep legacy clients compatible. Verified HTTP coverage for authentication, unknown IDs, baseline progression, stale first save, recovery with latest ID and stale ID after reset. Frontend recovery UI remains a separate open task."
   }
 ]
