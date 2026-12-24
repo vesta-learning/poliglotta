@@ -1,3 +1,4 @@
+import { createVerdictSync } from '../../../scripts/studio/verdict-sync.js'
 import { it, expect } from 'vitest'
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -159,6 +160,7 @@ it('scopes LLM reviewer Bearer tokens strictly to advisory API endpoints', async
       body: JSON.stringify({ record_id: 'sample', opinion: 'support', reason: 'Grammar is accurate.' }),
     })
     expect(created.status).toBe(201)
+
     const reviews = await (await fetch(origin + '/api/agent/reviews', { headers })).json()
     expect(reviews.reviews).toHaveLength(1)
     expect(reviews.reviews[0].agent_label).toBe('test-harness')
@@ -238,6 +240,7 @@ it('persists newly authored draft items and accepts verdicts on them', async () 
     })
     expect(created.status).toBe(201)
 
+
     const listRes = await (await fetch(origin + '/items/new')).json()
     expect(listRes.items).toHaveLength(1)
     expect(listRes.items[0].id).toBe('present-be-draft-abc123')
@@ -286,8 +289,16 @@ it('exposes an authenticated verdict baseline and rejects stale first saves and 
       method: 'POST', headers,
       body: JSON.stringify({ record_id: 'sample', verdict: 'correct', base_verdict_id: base, note }),
     })
+    const client = createVerdictSync((path: string, options: RequestInit = {}) =>
+      fetch(origin + path, {...options, headers: {...headers, ...(options.headers || {})}}))
+    await client.capture('sample')
     const created = await save('empty', 'first')
     expect(created.status).toBe(201)
+    const staleClientSave = await client.save({record_id:'sample',verdict:'edited',note:'client proposal'})
+    expect(staleClientSave.status).toBe(409)
+    expect(staleClientSave.data).toMatchObject({proposed:{note:'client proposal'},current:{note:'first'}})
+
+
     const createdBody = await created.json() as { verdict_id: string }
     const baseline = await (await fetch(path, { headers })).json() as { base_verdict_id: string }
     expect(baseline.base_verdict_id).toBe(createdBody.verdict_id)

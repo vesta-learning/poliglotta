@@ -94,7 +94,7 @@ Keep changes strictly inside one layer whenever possible so modifying content, s
 
 | Group | Method & Path | Auth / Scope | Behavior |
 |---|---|---|---|
-| Local review | `GET /verdicts?record_id=…`, `POST /verdicts` | Authenticated local staff | GET returns the latest verdict and `base_verdict_id` (`empty` before first save). When POST includes that baseline, stale first saves and changes after reset return 409 with current and proposed payloads. Legacy clients without a baseline remain supported; the portal recovery UI is still a separate task. |
+| Local review | `GET /verdicts?record_id=…`, `POST /verdicts` | Authenticated local staff | GET returns the latest verdict and `base_verdict_id` (`empty` before first save). When POST includes that baseline, stale first saves and changes after reset return 409 with current and proposed payloads. The main loopback console captures this baseline when a record opens, preserves both payloads on 409 and permits only explicit refresh/retry. Legacy clients remain supported; cloud D1 content recovery is a separate task. |
 | Auth | `POST /api/auth/register`, `login`, `recover`, `logout`, `invite`, `register-invite` | Public / Bearer | Email-free or email accounts, 30-day sessions, one-time recovery codes. |
 | Self | `GET /api/me`, `PUT/POST /api/me/profile`, `GET/PUT/POST /api/me/progress` | Bearer (any user) | Account details, profile links, cloud progress sync. |
 | Self LLM | `POST /api/me/translator-token` | Bearer (`contributor`+) | Issues personal `pg_agent_` token scoped to `translations:read,translations:write`. |

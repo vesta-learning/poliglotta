@@ -3216,3 +3216,23 @@ details.review-card>* {margin-block:.5rem;max-width:100%}
   line-height: 1.48;
   color: var(--muted);
 }
+
+
+.revision-conflict-dialog {
+  width:min(56rem,calc(100vw - 2rem));
+  max-height:calc(100dvh - 2rem);
+  overflow:auto;
+  color:var(--ink);
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:.85rem;
+  padding:1.25rem;
+}
+.revision-conflict-dialog::backdrop {background:rgb(0 0 0 / .55)}
+.revision-conflict-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.revision-conflict-columns section {min-width:0}
+.revision-conflict-columns pre {white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:start}
+.revision-conflict-actions {display:flex;flex-wrap:wrap;gap:.65rem}
+@media (max-width:40rem) {.revision-conflict-columns {grid-template-columns:minmax(0,1fr)}}
+
+.revision-conflict-actions > button {min-height:2.75rem}

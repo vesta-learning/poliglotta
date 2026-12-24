@@ -1620,8 +1620,8 @@
     "area": "admin",
     "status": "todo",
     "priority": "high",
-    "title": "Show diff recovery banner in portal.js on HTTP 409 revision conflict",
-    "notes": "In scripts/studio/portal.js, pass base_verdict_id on POST /verdicts (and base_revision on D1 PUT /api/items|questions) and render a pure-DOM side-by-side reload/overwrite conflict banner when the server returns 409. Verify: Vitest + screenshot check. Local baseline endpoint is tracked separately in admin-local-verdict-baseline; the portal must capture it before editing, not immediately before saving. Local and D1 UI integration remain open."
+    "title": "Connect cloud D1 content revisions to conflict recovery",
+    "notes": "Remaining scope: pass base_revision on actual D1 PUT /api/items and /api/questions and integrate explicit conflict comparison/retry, with DOM and HTTP regression coverage. Local main-console baseline capture and 409 recovery are tracked separately in admin-local-conflict-recovery. Cloud review verdict submission uses a different route and must not be assumed protected by content revision headers."
   },
   {
     "id": "contrib-e2e-smoke",
@@ -1838,5 +1838,13 @@
     "priority": "high",
     "title": "Expose local verdict baselines and protect first saves and reset conflicts",
     "notes": "Dependency for admin-conflict-modal-ui: authenticated GET /verdicts?record_id returns latest verdict and base_verdict_id (empty sentinel before first save). Reject stale empty baselines and stale IDs after reset with HTTP 409, preserving current and proposed payloads. Add HTTP regression coverage; keep legacy clients compatible. Verified HTTP coverage for authentication, unknown IDs, baseline progression, stale first save, recovery with latest ID and stale ID after reset. Frontend recovery UI remains a separate open task."
+  },
+  {
+    "id": "admin-local-conflict-recovery",
+    "area": "admin",
+    "status": "done",
+    "priority": "high",
+    "title": "Protect local review saves and provide explicit conflict recovery",
+    "notes": "Capture verdict baseline when the main local review record opens; retain it until successful save. On 409 preserve proposed and server payloads, refresh comparison or explicitly retry against the displayed revision; reject repeated conflicts without automatic overwrite. Add safe-DOM modal, 15-locale labels, mobile/RTL screenshots and regression tests. Scope: loopback main local console; cloud D1 integration remains separate. Verified baseline retention, failed-baseline refusal, empty first-save baseline, explicit retry, repeated 409, failure preservation, safe text rendering and 15 locale labels. Integrated the client with the real local HTTP server in regression coverage. Inspected Chromium light/dark desktop and Arabic mobile fixtures; standard screenshots completed. Cloud D1 integration remains open."
   }
 ]

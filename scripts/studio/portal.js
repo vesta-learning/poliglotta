@@ -1,3 +1,5 @@
+import { createVerdictSync } from './verdict-sync.js'
+import { showVerdictConflict } from './conflict-dialog.js'
 import {finalSize} from './assessment.js'
 import {readingDock} from '../ui/reading-dock.js'
 import {STORAGE_KEYS, getApiOrigin as getApiBase, readCloudSession as getCloudSession, readReadingSettings, writeReadingSettings} from '../ui/storage.js'
@@ -75,6 +77,8 @@ function mapApiVerdict(status,editedPayload){
   if(verdicts.slice(2).includes(status))return 'wrong'
   return null
 }
+const localVerdicts=createVerdictSync()
+const localReviewServer=['127.0.0.1','localhost'].includes(location.hostname)
 async function syncVerdict(record,status,noteText='',editedPayload=null){
   const apiVerdict=mapApiVerdict(status,editedPayload)
   if(!apiVerdict)return {cloud:'skipped',local:'skipped'}
@@ -86,11 +90,20 @@ async function syncVerdict(record,status,noteText='',editedPayload=null){
     ...(editedPayload!==null&&editedPayload!==undefined?{edited_payload:editedPayload}:{}),
   }
   const result={cloud:'none',local:'none'}
-  if(!packet&&location.protocol!=='file:'){
+  if(!packet&&localReviewServer){
     try{
-      const lr=await fetch('/verdicts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-      result.local=lr.ok?'ok':'error'
-    }catch{result.local='error'}
+      const lr=await localVerdicts.save(payload)
+      result.local=lr.ok?'ok':lr.status===409?'conflict':'error'
+      if(lr.status===409){
+        showVerdictConflict({
+          data:lr.data,payload,locale:ui,
+          refresh:()=>localVerdicts.read(record.id),
+          retry:baseline=>localVerdicts.save(payload,baseline),
+        })
+        return result
+      }
+      if(!lr.ok)return result
+    }catch{result.local='error';return result}
   }
   const session=getCloudSession()
   if(session){
@@ -1742,6 +1755,7 @@ function review(initial,scope={}) {
       return
     }
 
+    if(!packet&&localReviewServer)localVerdicts.capture(r.id).catch(()=>{})
     const row=curriculum.find(x=>x.slug===r.slug)||{chapter:r.level,objective:r.title||r.id,evidence:''}
     const key=token(r)
     const original=notes[key]
@@ -2526,7 +2540,7 @@ if(!packet){
   }
 }
 async function start(){
-if(!packet&&location.protocol!=='file:'){
+if(!packet&&localReviewServer){
   try{
     const {reports}=await (await fetch('/reports')).json()
     for(const x of reports)if(x.status==='open')openCounts.set(x.domanda_id,(openCounts.get(x.domanda_id)||0)+1)
