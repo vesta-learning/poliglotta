@@ -1,6 +1,17 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { createAudioButton, setPronunciations, isSafeMediaUrl, renderInline, renderRichBlocks } from '../../../scripts/studio/rich-content.js'
+import {
+  createAudioButton,
+  createAudioRateToggle,
+  getAudioRate,
+  isSafeMediaUrl,
+  renderInline,
+  renderRichBlocks,
+  setAudioRate,
+  setPronunciations,
+  speakText,
+} from '../../../scripts/studio/rich-content.js'
 
 describe('rich-content renderer', () => {
   it('renders inline bold, italic, and code safely without interpreting HTML tags', () => {
@@ -106,4 +117,93 @@ it('prefers pre-generated local MP3 clip even when browser speechSynthesis is av
     setPronunciations({})
     vi.unstubAllGlobals()
   }
+})
+
+it('applies playback rate to both MP3 clips and SpeechSynthesisUtterance', () => {
+  const createdAudios: Array<{ src: string; playbackRate?: number }> = []
+  const spokenUtterances: Array<{ text: string; rate?: number }> = []
+  vi.stubGlobal('Audio', class {
+    playbackRate = 1
+    play = vi.fn().mockResolvedValue(undefined)
+    pause = vi.fn()
+    constructor(public src: string) {
+      createdAudios.push(this)
+    }
+  })
+  vi.stubGlobal('speechSynthesis', {
+    speak: (utter: { text: string; rate?: number }) => spokenUtterances.push(utter),
+    cancel: vi.fn(),
+    getVoices: () => [{ lang: 'en-GB' }],
+  })
+  vi.stubGlobal('SpeechSynthesisUtterance', class {
+    rate?: number
+    constructor(public text: string) {}
+  })
+  try {
+    setPronunciations({ 'Slow clip': 'slow.mp3' })
+
+    expect(setAudioRate(0.75)).toBe(0.75)
+    expect(getAudioRate()).toBe(0.75)
+    speakText('Slow clip', 'en')
+    expect(createdAudios.at(-1)?.playbackRate).toBe(0.75)
+    speakText('Browser only', 'en')
+    expect(spokenUtterances.at(-1)?.rate).toBe(0.75)
+
+    expect(setAudioRate(1)).toBe(1)
+    expect(getAudioRate()).toBe(1)
+    speakText('Slow clip', 'en')
+    expect(createdAudios.at(-1)?.playbackRate).toBe(1)
+    speakText('Browser only', 'en')
+    expect(spokenUtterances.at(-1)?.rate).toBe(0.96)
+  } finally {
+    setAudioRate(1)
+    setPronunciations({})
+    vi.unstubAllGlobals()
+  }
+})
+
+it('toggles audio rate and syncs multiple createAudioRateToggle buttons', () => {
+  setAudioRate(1)
+  const first = createAudioRateToggle('it')
+  const second = createAudioRateToggle('en')
+  try {
+    expect(first.className).toBe('audio-rate-btn')
+    expect(first.textContent).toBe('1×')
+    expect(second.textContent).toBe('1×')
+    expect(first.getAttribute('aria-pressed')).toBe('false')
+    expect(first.getAttribute('aria-label')).toBeTruthy()
+    expect(first.title).toBeTruthy()
+
+    first.click()
+    expect(getAudioRate()).toBe(0.75)
+    expect(first.textContent).toBe('0.75×')
+    expect(second.textContent).toBe('0.75×')
+    expect(first.getAttribute('aria-pressed')).toBe('true')
+    expect(second.getAttribute('aria-pressed')).toBe('true')
+
+    second.click()
+    expect(getAudioRate()).toBe(1)
+    expect(first.textContent).toBe('1×')
+    expect(second.textContent).toBe('1×')
+    expect(first.getAttribute('aria-pressed')).toBe('false')
+    expect(second.getAttribute('aria-pressed')).toBe('false')
+  } finally {
+    setAudioRate(1)
+  }
+})
+
+it('keeps reduced-motion flashcard rule, responsive table wrap, and print styles in studio.css', () => {
+  const css = readFileSync('scripts/studio/studio.css', 'utf8')
+  const reducedMotionMatch = css.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\n\}/)
+  expect(reducedMotionMatch).not.toBeNull()
+  expect(reducedMotionMatch?.[0]).toContain('.anki-flip-inner')
+  expect(reducedMotionMatch?.[0]).toContain('.vocab-flashcard')
+  expect(reducedMotionMatch?.[0]).toContain('.vocab-flashcard-inner')
+  expect(css).toMatch(/\.rich-table-wrap\s*\{[^}]*max-width:\s*100%[^}]*overflow-x:\s*auto/s)
+  expect(css).toContain('@media print')
+  const printBlock = css.slice(css.indexOf('@media print'))
+  for (const selector of ['header', 'footer', '.floating-controls', '.audio-btn', '.audio-rate-btn', '.studio-actions']) {
+    expect(printBlock).toContain(selector)
+  }
+  expect(printBlock).toContain('break-inside: avoid')
 })

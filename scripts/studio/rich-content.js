@@ -83,6 +83,40 @@ function pickVoice(targetLocale) {
   }
 }
 
+const AUDIO_RATE_KEY = 'polyglotta.audioRate.v1'
+let audioRate = 1
+let audioRateLoaded = false
+const rateListeners = new Set()
+
+function loadAudioRate() {
+  if (audioRateLoaded) return audioRate
+  audioRateLoaded = true
+  try {
+    const saved = Number(globalThis.localStorage?.getItem(AUDIO_RATE_KEY))
+    if (saved === 0.75 || saved === 1) audioRate = saved
+  } catch {}
+  return audioRate
+}
+
+export function getAudioRate() {
+  return loadAudioRate()
+}
+
+export function setAudioRate(rate) {
+  const next = Number(rate) === 0.75 ? 0.75 : 1
+  audioRate = next
+  audioRateLoaded = true
+  try {
+    globalThis.localStorage?.setItem(AUDIO_RATE_KEY, String(next))
+  } catch {}
+  for (const listener of rateListeners) {
+    try {
+      listener(next)
+    } catch {}
+  }
+  return next
+}
+
 let clips = new Map()
 let stopSpeech
 export function setPronunciations(index) {
@@ -94,6 +128,7 @@ export function speakText(text, lang, onEnd) {
   const locale = SPEECH_LOCALE[lang] || lang
   const voice = canSpeak() && pickVoice(locale)
   const src = clips.get(text)
+  const rate = getAudioRate()
   let audio, timer, finished = false
   function finish(ok) {
     if (finished) return
@@ -113,7 +148,7 @@ export function speakText(text, lang, onEnd) {
       const utter = new SpeechSynthesisUtterance(text)
       utter.lang = locale
       utter.voice = voice
-      utter.rate = 0.96
+      utter.rate = rate === 1 ? 0.96 : rate
       utter.onend = () => finish(true)
       utter.onerror = () => finish(false)
       utter.onstart = () => clearTimeout(timer)
@@ -130,6 +165,9 @@ export function speakText(text, lang, onEnd) {
   if (src) {
     try {
       audio = new Audio(src)
+      try {
+        audio.playbackRate = rate
+      } catch {}
       audio.onended = () => finish(true)
       audio.onerror = () => {
         audio = null
@@ -169,6 +207,34 @@ function makeSpeakerSvg() {
   p2.setAttribute('d', 'M19.07 4.93a10 10 0 0 1 0 14.14')
   svg.append(poly, p1, p2)
   return svg
+}
+
+export function createAudioRateToggle(uiLang = 'it') {
+  const btn = document.createElement('button')
+  btn.type = 'button'
+  btn.className = 'audio-rate-btn'
+  const sync = (rate) => {
+    const slow = rate === 0.75
+    btn.textContent = slow ? '0.75×' : '1×'
+    btn.classList.toggle('is-slow', slow)
+    btn.setAttribute('aria-pressed', String(slow))
+    const label = slow
+      ? (uiLang === 'it'
+          ? 'Velocità audio lenta (0.75×). Torna a 1×.'
+          : 'Slow audio speed (0.75×). Switch back to 1×.')
+      : (uiLang === 'it'
+          ? 'Velocità audio normale (1×). Rallenta a 0.75×.'
+          : 'Normal audio speed (1×). Slow down to 0.75×.')
+    btn.title = label
+    btn.setAttribute('aria-label', label)
+  }
+  sync(getAudioRate())
+  rateListeners.add(sync)
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation()
+    setAudioRate(getAudioRate() === 0.75 ? 1 : 0.75)
+  })
+  return btn
 }
 
 export function createAudioButton(text, lang, uiLang = 'it') {
@@ -237,7 +303,7 @@ function appendTable(container, headerLine, bodyLines) {
   const hRow = document.createElement('tr')
   for (const cell of splitTableRow(headerLine)) {
     const th = document.createElement('th')
-    th.scope = 'col'
+    th.setAttribute('scope', 'col')
     renderInline(th, cell)
     hRow.append(th)
   }

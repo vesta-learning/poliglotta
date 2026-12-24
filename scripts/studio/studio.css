@@ -3130,7 +3130,9 @@ button.anki-flip-btn:hover:not(:disabled) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .anki-flip-inner {transition:none}
+  .anki-flip-inner,
+  .vocab-flashcard,
+  .vocab-flashcard-inner {transition:none}
 }
 .anki-face, .anki-flip-inner, .anki-flip-card {min-width:0;overflow-wrap:anywhere}
 .footer-actions [hidden] {display:none}
@@ -3156,5 +3158,98 @@ button.anki-flip-btn:hover:not(:disabled) {
     max-width: calc(100vw - 2rem);
     width: calc(100vw - 2rem);
     justify-content: space-between;
+  }
+}
+
+.rich-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+button.audio-rate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.2rem;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: 600 0.78rem/1 var(--font-sans);
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+
+button.audio-rate-btn:hover,
+button.audio-rate-btn.is-slow {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  button,
+  .floating-controls,
+  .audio-btn,
+  .audio-rate-btn,
+  .studio-actions,
+  .lesson-topbar,
+  .lesson-pager,
+  .lesson-sidebar,
+  .map-action-bar,
+  .contribute-nav-btn,
+  .contribution-actions,
+  .session-banner-actions,
+  .scenario-actions,
+  .scenario-feedback-actions,
+  .lang-snackbar {
+    display: none !important;
+  }
+
+  html,
+  body,
+  main,
+  .lesson-lead,
+  .lesson-paragraph,
+  .example-card,
+  .example-card-note,
+  .rich-callout,
+  .rich-table-wrap,
+  .rich-table,
+  .rich-table th,
+  .rich-table td {
+    color: #000 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .rich-table-wrap {
+    overflow: visible;
+    border-color: #000;
+  }
+
+  .rich-table th,
+  .rich-table td {
+    border-color: #999;
+  }
+
+  .rich-callout,
+  .example-card {
+    border: 1px solid #999;
+  }
+
+  .example-card,
+  .rich-callout,
+  .rich-table,
+  .rich-table tr,
+  .rich-figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
