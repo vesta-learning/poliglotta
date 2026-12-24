@@ -1482,10 +1482,10 @@
   {
     "id": "grammar-b2-batch-5",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
     "title": "Enrich 3 plain EN B2 lessons: mixed-conditionals, modal-perfect, noun-clauses",
-    "notes": "Edit sources/en/pilot/B2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for mixed-conditionals, modal-perfect, noun-clauses. Run npm run tracker:sync && npm run verify."
+    "notes": "Edit sources/en/pilot/B2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for mixed-conditionals, modal-perfect, noun-clauses. Run npm run tracker:sync && npm run verify. Verified IT/EN comparison tables, contextual caveats and self-checks for mixed timelines, past modal meanings and embedded noun clauses. Original exercise data and pending human editorial review preserved."
   },
   {
     "id": "grammar-c1-batch-3",
