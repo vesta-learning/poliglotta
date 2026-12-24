@@ -103,25 +103,85 @@ const isPlainObject = obj => Boolean(obj) && typeof obj === 'object' && !Array.i
 const isScalar = v => typeof v === 'string' || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))
 const isSafeKey = k => k !== '__proto__' && k !== 'constructor' && k !== 'prototype'
 
+const isVocabEntry = v =>
+  isScalar(v) ||
+  (isPlainObject(v) &&
+    typeof v.known === 'boolean' &&
+    typeof v.dueAt === 'number' &&
+    Number.isFinite(v.dueAt) &&
+    typeof v.intervalDays === 'number' &&
+    Number.isFinite(v.intervalDays) &&
+    v.intervalDays >= 0)
+
 function cleanVocab(raw) {
   if (!isPlainObject(raw)) return undefined
   const out = {}
   let count = 0
   for (const [k, v] of Object.entries(raw)) {
-    if (!isSafeKey(k) || !isScalar(v)) continue
-    out[k] = v
+    if (!isSafeKey(k) || !isVocabEntry(v)) continue
+    out[k] = isPlainObject(v) ? { known: v.known, dueAt: v.dueAt, intervalDays: v.intervalDays } : v
+    count++
+  }
+  return count > 0 ? out : undefined
+}
+
+const MAX_TEST_HISTORY = 20
+const ANCHOR_RE = /^b-\d{1,4}$/
+
+function cleanTestHistory(raw) {
+  if (!isPlainObject(raw)) return undefined
+  const out = {}
+  let count = 0
+  for (const [scope, list] of Object.entries(raw)) {
+    if (!isSafeKey(scope) || !Array.isArray(list)) continue
+    const clean = list
+      .filter(
+        (e) =>
+          isPlainObject(e) &&
+          typeof e.score === 'string' &&
+          Number.isSafeInteger(e.ok) &&
+          Number.isSafeInteger(e.total) &&
+          e.total > 0 &&
+          e.ok >= 0 &&
+          e.ok <= e.total &&
+          e.score === `${e.ok} / ${e.total}` &&
+          Number.isSafeInteger(e.at) &&
+          e.at > 0 &&
+          e.at <= 8640000000000000,
+      )
+      .slice(-MAX_TEST_HISTORY)
+      .map(({ score, ok, total, at }) => ({ score, ok, total, at }))
+    if (clean.length) {
+      out[scope] = clean
+      count++
+    }
+  }
+  return count > 0 ? out : undefined
+}
+
+function cleanBookmarks(raw) {
+  if (!isPlainObject(raw)) return undefined
+  const out = {}
+  let count = 0
+  for (const [slug, anchor] of Object.entries(raw)) {
+    if (!isSafeKey(slug) || typeof anchor !== 'string' || !ANCHOR_RE.test(anchor)) continue
+    out[slug] = anchor
     count++
   }
   return count > 0 ? out : undefined
 }
 
 export function backup(state, code='a1', course='en', vocab) {
-  const {scores, tests, attempts, pending, first, applications, schedule}=state
+  const {scores, tests, attempts, pending, first, applications, schedule, testHistory, bookmarks}=state
   const safeVocab = cleanVocab(vocab)
+  const safeHistory = cleanTestHistory(testHistory)
+  const safeBookmarks = cleanBookmarks(bookmarks)
   return JSON.stringify({
     format:'polyglotta-'+course+'-'+code+'-1',
     scores, tests, attempts, pending, first, applications, schedule,
     ...(safeVocab ? {vocab: safeVocab} : {}),
+    ...(safeHistory ? {testHistory: safeHistory} : {}),
+    ...(safeBookmarks ? {bookmarks: safeBookmarks} : {}),
   })
 }
 
@@ -147,7 +207,18 @@ function validateProgressFile(text, path, lessons, code='a1', course='en') {
       typeof e.revision==='string'&&/^[0-9a-f]{16}$/.test(e.revision)&&typeof e.ok==='boolean')) ||
     (file.first!==undefined&&!valid(file.first,(key,e)=>ids.has(key)&&file.attempts[key]>0&&
       e&&Number.isSafeInteger(e.at)&&e.at>0&&e.at<=8640000000000000&&typeof e.ok==='boolean')) ||
-    (file.vocab!==undefined&&!valid(file.vocab,(key,v)=>isSafeKey(key)&&isScalar(v))) ||
+    (file.vocab!==undefined&&!valid(file.vocab,(key,v)=>isSafeKey(key)&&isVocabEntry(v))) ||
+    (file.testHistory!==undefined&&!valid(file.testHistory,(key,list)=>
+      (key==='final'||chapters.has(key)) && Array.isArray(list) && list.every(e=>
+        isPlainObject(e) &&
+        Number.isSafeInteger(e.ok) && Number.isSafeInteger(e.total) &&
+        e.total>0 && e.ok>=0 && e.ok<=e.total &&
+        e.score===e.ok+' / '+e.total &&
+        (key==='final'
+          ? (score(e.score,path.length*2)||score(e.score,finalSize(path.length))||score(e.score,path.length))
+          : ((course==='en'&&score(e.score,chapterSize(chapters.get(key).length)))||score(e.score,chapters.get(key).length*2)||score(e.score,chapters.get(key).length))) &&
+        Number.isSafeInteger(e.at) && e.at>0 && e.at<=8640000000000000))) ||
+    (file.bookmarks!==undefined&&!valid(file.bookmarks,(slug,v)=>hasLesson(slug)&&typeof v==='string'&&ANCHOR_RE.test(v))) ||
     !Array.isArray(file.pending) || !file.pending.every(s=>typeof s==='string'&&hasLesson(s))) {
     throw Error('Invalid progress')
   }
@@ -210,7 +281,30 @@ export function mergeProgress(state, text, path, lessons, code='a1', course='en'
   }
   const hasVocab = file.vocab !== undefined || state.vocab !== undefined
   const vocab = hasVocab ? {...(file.vocab || {}), ...(isPlainObject(state.vocab) ? state.vocab : {})} : undefined
-  return {...state, ...(file.schedule?{schedule}:{}), ...(file.applications?{applications}:{}), ...(file.first||state.first?{first}:{}), ...(hasVocab?{vocab}:{}), attempts, scores:{...file.scores,...state.scores},tests:{...file.tests,...state.tests},
+  const hasHistory = file.testHistory !== undefined || state.testHistory !== undefined
+  let testHistory
+  if (hasHistory) {
+    testHistory = {}
+    const localH = isPlainObject(state.testHistory) ? state.testHistory : {}
+    const fileH = isPlainObject(file.testHistory) ? file.testHistory : {}
+    for (const scope of new Set([...Object.keys(localH), ...Object.keys(fileH)])) {
+      if (!isSafeKey(scope)) continue
+      const seen = new Set()
+      const merged = []
+      for (const e of [...(Array.isArray(fileH[scope]) ? fileH[scope] : []), ...(Array.isArray(localH[scope]) ? localH[scope] : [])]) {
+        if (!e) continue
+        const dedupKey = `${e.at}|${e.score}`
+        if (seen.has(dedupKey)) continue
+        seen.add(dedupKey)
+        merged.push({ score: e.score, ok: e.ok, total: e.total, at: e.at })
+      }
+      merged.sort((a, b) => a.at - b.at)
+      if (merged.length) testHistory[scope] = merged.slice(-MAX_TEST_HISTORY)
+    }
+  }
+  const hasBookmarks = file.bookmarks !== undefined || state.bookmarks !== undefined
+  const bookmarks = hasBookmarks ? {...(file.bookmarks || {}), ...(isPlainObject(state.bookmarks) ? state.bookmarks : {})} : undefined
+  return {...state, ...(file.schedule?{schedule}:{}), ...(file.applications?{applications}:{}), ...(file.first||state.first?{first}:{}), ...(hasVocab?{vocab}:{}), ...(hasHistory?{testHistory}:{}), ...(hasBookmarks?{bookmarks}:{}), attempts, scores:{...file.scores,...state.scores},tests:{...file.tests,...state.tests},
     pending:[...new Set([...state.pending,...file.pending])]}
 }
 

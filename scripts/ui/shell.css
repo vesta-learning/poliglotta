@@ -239,15 +239,15 @@ main {
 
 @media (max-width: 50rem) {
   header {
-    padding-block: 0.75rem;
-    min-height: 4.25rem;
-    gap: 0.5rem;
+    padding-block: 0.6rem;
+    min-height: 3.6rem;
+    gap: 0.45rem 0.5rem;
     flex-wrap: wrap;
     position: relative;
   }
   .logo,
   header strong {
-    font-size: 1.55rem;
+    font-size: 1.45rem;
   }
   .crumb,
   .crumb-label,
@@ -257,7 +257,9 @@ main {
   }
   .header-controls {
     gap: 0.45rem;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    min-width: 0;
+    max-width: 100%;
   }
   .site-footer,
   .downloads-footer {
@@ -271,5 +273,16 @@ main {
   }
   .footer-actions {
     margin-inline-start: 0;
+  }
+}
+
+@media (max-height: 420px) {
+  header {
+    position: relative;
+    min-height: 3.1rem;
+    padding-block: 0.35rem;
+  }
+  main {
+    padding-top: 0.85rem;
   }
 }

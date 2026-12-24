@@ -49,6 +49,8 @@ export function renderInline(parent, text) {
       el.textContent = token.slice(1, -1)
     } else {
       el = document.createElement('code')
+      el.dir = 'ltr'
+      el.style.unicodeBidi = 'isolate'
       el.textContent = token.slice(1, -1)
     }
     parent.append(el)
@@ -359,11 +361,19 @@ export function renderRichBlocks(container, markdown, options = {}) {
   const blocks = raw.split(/\n\n+/).map((b) => b.trim()).filter(Boolean)
   let sawLead = false
   let sawExampleHeading = false
+  let anchorIdx = 0
+  const tagAnchor = (el) => {
+    if (isLesson && el && el.dataset) {
+      el.dataset.lessonAnchor = 'b-' + anchorIdx++
+    }
+    return el
+  }
 
   for (let i = 0; i < blocks.length; i++) {
     const block = blocks[i]
     const lines = block.split(/\r?\n/)
     const first = lines[0].trim()
+    const beforeLen = container.children.length
 
     // 1. Callout block: > [!TIP|NOTE|WARNING|COMPARE] or standalone [!TIP|NOTE|WARNING|COMPARE]
     const calloutMatch = first.match(/^(?:>\s*)?\[!(TIP|NOTE|WARNING|COMPARE)\]\s*(.*)$/i)
@@ -373,12 +383,14 @@ export function renderRichBlocks(container, markdown, options = {}) {
       if (calloutMatch[2]) rest.push(calloutMatch[2])
       for (const l of lines.slice(1)) rest.push(l.replace(/^\s*>\s?/, ''))
       appendCallout(container, type, rest, uiLang)
+      tagAnchor(container.children[beforeLen])
       continue
     }
 
     // 2. Markdown table
     if (lines.length >= 2 && lines[0].includes('|') && isTableSeparator(lines[1])) {
       appendTable(container, lines[0], lines.slice(2))
+      tagAnchor(container.children[beforeLen])
       continue
     }
 
@@ -390,6 +402,7 @@ export function renderRichBlocks(container, markdown, options = {}) {
       h.className = level === 3 ? 'rich-subheading' : 'rich-heading'
       renderInline(h, headingMatch[2])
       container.append(h)
+      tagAnchor(h)
       continue
     }
 
@@ -412,11 +425,13 @@ export function renderRichBlocks(container, markdown, options = {}) {
           fig.append(cap)
         }
         container.append(fig)
+        tagAnchor(fig)
       } else {
         const p = document.createElement('p')
         p.className = isLesson ? 'lesson-paragraph' : 'review-text-line'
         p.textContent = alt || url
         container.append(p)
+        tagAnchor(p)
       }
       continue
     }
@@ -424,10 +439,12 @@ export function renderRichBlocks(container, markdown, options = {}) {
     // 5. Lists
     if (lines.every((l) => /^[-*+]\s+/.test(l.trim()))) {
       appendList(container, lines, false)
+      tagAnchor(container.children[beforeLen])
       continue
     }
     if (lines.every((l) => /^\d+\.\s+/.test(l.trim()))) {
       appendList(container, lines, true)
+      tagAnchor(container.children[beforeLen])
       continue
     }
 
@@ -449,6 +466,8 @@ export function renderRichBlocks(container, markdown, options = {}) {
         const sentence = document.createElement('span')
         sentence.textContent = quoteText
         sentence.lang = targetLang
+        sentence.dir = targetLang === 'ar' ? 'rtl' : 'ltr'
+        sentence.style.unicodeBidi = 'isolate'
         row.append(sentence)
         const audioBtn = createAudioButton(quoteText, targetLang, uiLang)
         if (audioBtn) row.append(audioBtn)
@@ -465,9 +484,12 @@ export function renderRichBlocks(container, markdown, options = {}) {
           i++
         }
         container.append(card)
+        tagAnchor(card)
       } else {
         const bq = document.createElement('blockquote')
         bq.className = 'review-quote'
+        bq.dir = targetLang === 'ar' ? 'rtl' : 'ltr'
+        bq.style.unicodeBidi = 'isolate'
         renderInline(bq, quoteText)
         container.append(bq)
       }
@@ -484,5 +506,6 @@ export function renderRichBlocks(container, markdown, options = {}) {
     }
     renderInline(p, block)
     container.append(p)
+    tagAnchor(p)
   }
 }

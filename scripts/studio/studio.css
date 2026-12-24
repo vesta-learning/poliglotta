@@ -2595,31 +2595,88 @@ section.tools-card {
   .header-controls .theme-toggle {
     margin-inline-start: auto;
   }
-  .book {
-    display: block;
+  .book,
+  .book-right {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
-  .contents {
+  .contents,
+  .contents-right {
     position: static;
     max-height: none;
     display: flex;
     overflow-x: auto;
-    gap: 0.6rem;
-    margin-bottom: 1rem;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    gap: 0.4rem;
+    padding: 0.5rem 0.6rem;
+    margin-bottom: 0.5rem;
   }
-  .contents h2,
-  .contents small {
+  .contents::-webkit-scrollbar,
+  .contents-right::-webkit-scrollbar {
     display: none;
   }
-  .contents button {
+  .contents h2,
+  .contents small,
+  .contents-right h2,
+  .contents-right small {
+    display: none;
+  }
+  .contents button,
+  .contents-right button {
     width: auto;
+    flex-shrink: 0;
+    scroll-snap-align: start;
     white-space: nowrap;
     grid-template-columns: auto auto;
+    border-bottom: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.35rem 0.7rem;
+    min-height: 2.2rem;
+    background: var(--paper);
   }
   .mast {
     margin-block: 0.5rem;
   }
   main[data-page='map'] > .actions {
     margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .map-hero {
+    margin: 0 0 1.05rem;
+  }
+  .map-hero h1 {
+    font-size: clamp(1.65rem, 6.8vw, 2.2rem);
+    margin-bottom: 0.45rem;
+  }
+  .map-action-bar .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .map-action-bar .actions > button {
+    width: 100%;
+    justify-content: center;
+    min-height: 2.55rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.86rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .map-action-bar .actions > button.primary {
+    grid-column: 1 / -1;
+  }
+  section.hub-card,
+  .chapter-card {
+    padding: 1.05rem 1rem;
+  }
+  .chapter-card-foot button {
+    min-height: 2.5rem;
   }
 }
 
@@ -2928,13 +2985,78 @@ main[data-page='scenario'] .lesson-pager {
 }
 @media(max-width:50rem){
   header:has(.course-path){flex-wrap:wrap}
-  .course-path {order:3;width:100%;gap:.45rem;flex-wrap:wrap}
+  .course-path {
+    order: 3;
+    width: 100%;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+    padding-top: 0.2rem;
+    border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
+    flex-wrap: wrap;
+  }
+  .course-path .crumb-current {
+    padding: 0.14rem 0.55rem;
+    font-size: 0.8rem;
+  }
   .course-path #crumb-chapter {min-width:0;max-width:100%;white-space:normal}
   .reading :is(.sentence-row,.actions,.lesson-topbar) > * {min-width:0;max-width:100%;overflow-wrap:anywhere}
   .chapter-card-foot button,.contents-right button,.lesson-back {min-height:44px}
   .lesson-lead,.example-card-note {padding:.85rem 1rem}
   .reading input:not([type=checkbox]) {font-size:1rem;max-width:100%}
   .course-path :is(.languages,.crumb,.crumb-current):not([hidden]){display:inline-flex}
+  .course-path > .crumb:first-child{display:none}
+}
+
+.reading form,
+.reading input:not([type=checkbox]) {
+  scroll-margin-bottom: 6rem;
+}
+
+.lesson-resume-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0.85rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font: 550 0.82rem/1.2 var(--font-sans);
+}
+
+.lesson-resume-banner button {
+  min-height: 0;
+  padding: 0.12rem 0.45rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: 650 0.82rem/1.2 var(--font-sans);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sc-ch-history {
+  display: block;
+  margin-top: 0.35rem;
+  font: 500 0.78rem/1.35 var(--font-mono);
+  color: var(--muted);
+}
+
+@media (max-height: 420px) {
+  .lesson-topbar {
+    margin-bottom: 0.5rem;
+    padding-block: 0.2rem;
+  }
+  .map-hero {
+    margin-bottom: 0.7rem;
+  }
+  .map-hero h1 {
+    font-size: 1.55rem;
+  }
+  .vocab-stage {
+    gap: 0.55rem;
+  }
 }
 
 @media(max-width:32rem){

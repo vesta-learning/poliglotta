@@ -901,6 +901,13 @@ function scorecard() {
     if(row.pending.length){
       add(badges,'span',t('retry')+' · '+row.pending.length,'sc-badge sc-badge-bad')
     }
+    const chHistory=Array.isArray(state.testHistory?.[row.chapter])?state.testHistory[row.chapter]:[]
+    if(chHistory.length>1){
+      const recent=chHistory.slice(-4).map(e=>String(e.score||'').replace(/\s+/g,'')).filter(Boolean)
+      if(recent.length>1){
+        add(card,'small',(it?'Storico prove: ':'Test history: ')+recent.join(' → '),'sc-ch-history')
+      }
+    }
 
     const drill=add(card,'details','','sc-ch-drill')
     add(drill,'summary',it?'Vedi lezioni del capitolo':'View chapter lessons')
@@ -1536,6 +1543,10 @@ function writing(slug,card){
   add(solution,'blockquote',card.model).lang=targetLang
   add(solution,'p',card.writingNotes[state.lang]).lang=state.lang
 }
+let activeAnchorCleanup=null
+window.addEventListener('poliglotta:viewchange',()=>{
+  if(activeAnchorCleanup){activeAnchorCleanup();activeAnchorCleanup=null}
+})
 function read() {
   const slug = state.slug
   const info = lesson(slug)
@@ -1590,6 +1601,65 @@ function read() {
   }
 
   renderRichBlocks(article,info.corpo,{targetLang,uiLang:state.lang,isLesson:true})
+
+  const savedAnchor=state.bookmarks?.[slug]
+  const targetAnchorEl=savedAnchor&&savedAnchor!=='b-0'?article.querySelector('[data-lesson-anchor="'+savedAnchor+'"]'):null
+  if(targetAnchorEl){
+    const banner=document.createElement('div')
+    banner.className='lesson-resume-banner'
+    const label=document.createElement('span')
+    label.textContent=state.lang==='it'?'Ripreso dal punto salvato':'Resumed where you left off'
+    const topBtn=document.createElement('button')
+    topBtn.type='button'
+    topBtn.textContent=state.lang==='it'?'Torna su':'Back to top'
+    topBtn.onclick=()=>{
+      if(state.bookmarks)delete state.bookmarks[slug]
+      save()
+      banner.remove()
+      window.scrollTo({top:0,behavior:'smooth'})
+    }
+    banner.append(label,topBtn)
+    const h1=article.querySelector('h1')
+    if(h1)h1.after(banner)
+    else article.prepend(banner)
+    requestAnimationFrame(()=>{targetAnchorEl.scrollIntoView?.({block:'start'})})
+  }
+  const anchorNodes=[...article.querySelectorAll('[data-lesson-anchor]')]
+  if(anchorNodes.length>1){
+    let bmTimer=null
+    const recordAnchor=anchor=>{
+      if(!anchor||!/^b-\d{1,4}$/.test(anchor))return
+      state.bookmarks??={}
+      if(anchor==='b-0'){
+        if(state.bookmarks[slug]){delete state.bookmarks[slug];save()}
+        return
+      }
+      if(state.bookmarks[slug]===anchor)return
+      state.bookmarks[slug]=anchor
+      save()
+    }
+    if(typeof IntersectionObserver==='function'){
+      const obs=new IntersectionObserver(entries=>{
+        const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)
+        if(!visible.length)return
+        const id=visible[0].target.dataset?.lessonAnchor
+        if(bmTimer)clearTimeout(bmTimer)
+        bmTimer=setTimeout(()=>recordAnchor(id),250)
+      },{rootMargin:'-10% 0px -65% 0px',threshold:0})
+      for(const node of anchorNodes)obs.observe(node)
+      activeAnchorCleanup=()=>{if(bmTimer)clearTimeout(bmTimer);obs.disconnect()}
+    }else{
+      const onScroll=()=>{
+        if(bmTimer)clearTimeout(bmTimer)
+        bmTimer=setTimeout(()=>{
+          const cur=anchorNodes.find(n=>n.getBoundingClientRect().bottom>60)
+          if(cur)recordAnchor(cur.dataset?.lessonAnchor)
+        },250)
+      }
+      window.addEventListener('scroll',onScroll,{passive:true})
+      activeAnchorCleanup=()=>{if(bmTimer)clearTimeout(bmTimer);window.removeEventListener('scroll',onScroll)}
+    }
+  }
 
   const cta = add(article,'div','','lesson-cta-card')
   add(cta,'h2',state.lang==='it'?'Metti in pratica':'Practise this rule')
@@ -1865,6 +1935,9 @@ function quiz() {
       r.draft={text:input.value,token:token?.value}
       save()
     }
+    input.addEventListener('focus',()=>{
+      setTimeout(()=>form.scrollIntoView?.({block:'nearest',behavior:'smooth'}),120)
+    })
     const submit = add(form,'button',t('check'),'primary')
     submit.type='submit'
     form.onsubmit=e=>{
@@ -1878,7 +1951,15 @@ function report(r) {
   const practice = r.mode==='practice'
   const isRetry = r.mode==='retry'
   if (practice) state.scores[r.scope]=score
-  else if (r.mode==='chapter'||r.mode==='final') state.tests[r.scope]=score
+  else if (r.mode==='chapter'||r.mode==='final') {
+    state.tests[r.scope]=score
+    if(!r.recorded){
+      state.testHistory??={}
+      const list=Array.isArray(state.testHistory[r.scope])?state.testHistory[r.scope].slice():[]
+      list.push({score,ok:r.answers.filter(a=>a.ok).length,total:r.queue.length,at:Date.now()})
+      state.testHistory[r.scope]=list.slice(-20)
+    }
+  }
   if(!r.recorded){
     if(!isRetry){
       state.pending=reviewQueue(state.pending,r)

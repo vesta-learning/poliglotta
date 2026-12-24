@@ -122,6 +122,21 @@ try {
         t.url,
       ])
       console.log('Saved', mobileShot)
+      if (['home', 'en', 'a1_hub', 'a1_map', 'a2_lesson'].includes(t.name)) {
+        const mobileDark = join(outDir, `${t.name}_mobile_dark.png`)
+        await runBrowser([
+          '--headless=new',
+          '--no-sandbox',
+          '--disable-gpu',
+          '--disable-dev-shm-usage',
+          '--window-size=360,800',
+          '--virtual-time-budget=2500',
+          '--force-dark-mode',
+          `--screenshot=${mobileDark}`,
+          t.url,
+        ])
+        console.log('Saved', mobileDark)
+      }
     }
     if (!t.skipProbe) {
       const dom = await runBrowser([

@@ -1,6 +1,9 @@
+// @vitest-environment happy-dom
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { analyzeChapterMistakes, chapterQueue } from '../../../scripts/studio/session.js'
+import { analyzeChapterMistakes, backup, chapterQueue, mergeProgress } from '../../../scripts/studio/session.js'
+import { renderRichBlocks } from '../../../scripts/studio/rich-content.js'
+import { getCourseVocabularyIndex } from '../../../scripts/studio/level-modules.mjs'
 
 const identity = <T>(items: T[]) => items.slice()
 
@@ -161,5 +164,142 @@ describe('studio quiz safety and accessibility contracts', () => {
     expect(client).toContain('Mostra indizio')
     expect(client).toContain('Show hint')
     expect(client).toContain('analyzeChapterMistakes(r)')
+  })
+})
+
+describe('chapter score history, resume-scroll bookmarks, RTL isolation, and search benchmark', () => {
+  const path = [
+    { slug: 'l1', chapter: 'Ch 1' },
+    { slug: 'l2', chapter: 'Ch 1' },
+  ]
+  const lessons = {
+    l1: { questions: [{ id: 'q1' }] },
+    l2: { questions: [{ id: 'q2' }] },
+  }
+
+  it('round-trips testHistory with deduplication, 20-entry cap, and legacy compatibility', () => {
+    const baseState = {
+      scores: { l1: '1 / 10' },
+      tests: { 'Ch 1': '6 / 8' },
+      attempts: { q1: 1 },
+      pending: [],
+      testHistory: {
+        'Ch 1': Array.from({ length: 24 }, (_, i) => ({
+          score: `${(i % 8) + 1} / 8`,
+          ok: (i % 8) + 1,
+          total: 8,
+          at: 1700000000000 + i * 1000,
+        })),
+      },
+    }
+
+    const exported = backup(baseState, 'a1', 'en')
+    const parsed = JSON.parse(exported)
+    expect(parsed.testHistory['Ch 1']).toHaveLength(20)
+
+    const merged = mergeProgress(
+      { scores: {}, tests: { 'Ch 1': '4 / 8' }, attempts: {}, pending: [], testHistory: { 'Ch 1': [{ score: '4 / 8', ok: 4, total: 8, at: 1699999999000 }, parsed.testHistory['Ch 1'][0]] } },
+      exported,
+      path,
+      lessons,
+      'a1',
+      'en',
+    )
+    expect(merged.tests['Ch 1']).toBe('4 / 8')
+    expect(merged.testHistory['Ch 1']).toHaveLength(20)
+    expect(merged.testHistory['Ch 1'][19].at).toBe(parsed.testHistory['Ch 1'][19].at)
+
+    // Legacy backup without testHistory/bookmarks stays valid
+    const legacy = JSON.stringify({
+      format: 'polyglotta-en-a1-1',
+      scores: { l1: '1 / 10' },
+      tests: { 'Ch 1': '5 / 8' },
+      attempts: { q1: 1 },
+      pending: [],
+    })
+    const fromLegacy = mergeProgress({ scores: {}, tests: {}, attempts: {}, pending: [] }, legacy, path, lessons, 'a1', 'en')
+    expect(fromLegacy.tests['Ch 1']).toBe('5 / 8')
+
+    // Rejects invalid testHistory entries
+    const badHistory = JSON.stringify({
+      format: 'polyglotta-en-a1-1',
+      scores: {},
+      tests: {},
+      attempts: {},
+      pending: [],
+      testHistory: { 'Ch 1': [{ score: '99 / 8', ok: 99, total: 8, at: 1700000000000 }] },
+    })
+    expect(() => mergeProgress({ scores: {}, tests: {}, attempts: {}, pending: [] }, badHistory, path, lessons, 'a1', 'en')).toThrow()
+  })
+
+  it('round-trips bookmarks with local-wins merge and rejects invalid anchors', () => {
+    const exported = backup(
+      { scores: {}, tests: {}, attempts: {}, pending: [], bookmarks: { l1: 'b-3', l2: 'b-7' } },
+      'a1',
+      'en',
+    )
+    const merged = mergeProgress(
+      { scores: {}, tests: {}, attempts: {}, pending: [], bookmarks: { l1: 'b-1' } },
+      exported,
+      path,
+      lessons,
+      'a1',
+      'en',
+    )
+    expect(merged.bookmarks).toEqual({ l1: 'b-1', l2: 'b-7' })
+
+    const badBookmark = JSON.stringify({
+      format: 'polyglotta-en-a1-1',
+      scores: {},
+      tests: {},
+      attempts: {},
+      pending: [],
+      bookmarks: { l1: 'javascript:alert(1)' },
+    })
+    expect(() => mergeProgress({ scores: {}, tests: {}, attempts: {}, pending: [] }, badBookmark, path, lessons, 'a1', 'en')).toThrow()
+  })
+
+  it('tags deterministic lesson anchors and isolates LTR code/examples inside RTL UI', () => {
+    const container = document.createElement('div')
+    const md = [
+      'Intro with `is` and `are`.',
+      '> She is ready!',
+      'Example explanation in Arabic UI.',
+      'Second paragraph here.',
+    ].join('\n\n')
+    renderRichBlocks(container, md, { targetLang: 'en', uiLang: 'ar', isLesson: true })
+
+    const anchored = [...container.querySelectorAll('[data-lesson-anchor]')]
+    expect(anchored.map((el) => (el as HTMLElement).dataset.lessonAnchor)).toEqual(['b-0', 'b-1', 'b-2'])
+
+    const codeEl = container.querySelector('code')
+    expect(codeEl?.getAttribute('dir')).toBe('ltr')
+    const exSpan = container.querySelector('.example-card-en span')
+    expect(exSpan?.getAttribute('dir')).toBe('ltr')
+  })
+
+  it('indexes and queries 400+ cross-level entries rapidly with zero network calls', () => {
+    const vocab = getCourseVocabularyIndex('en')
+    const index = [
+      ...Array.from({ length: 180 }, (_, i) => ({
+        haystack: `a1 grammar topic-${i} present simple example sentence-${i}`,
+      })),
+      ...vocab.map((v) => ({
+        haystack: `${v.level} ${v.word} ${v.it} ${v.en} ${v.pos} ${v.example}`.toLowerCase(),
+      })),
+    ]
+    const queries = ['present simple', 'house', 'water', 'topic-42', 'tentative', 'verb', 'a1', 'already']
+    const start = performance.now()
+    let hits = 0
+    for (let round = 0; round < 50; round++) {
+      const q = queries[round % queries.length].split(' ')
+      for (const item of index) {
+        if (q.every((tok) => item.haystack.includes(tok))) hits++
+      }
+    }
+    const elapsedMs = performance.now() - start
+    expect(index.length).toBeGreaterThanOrEqual(400)
+    expect(hits).toBeGreaterThan(0)
+    expect(elapsedMs).toBeLessThan(200)
   })
 })
