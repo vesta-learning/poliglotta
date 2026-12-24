@@ -936,15 +936,15 @@ select option:disabled,
 
 /* Keep touch controls outside the reading and answer areas. */
 @media (max-width: 50rem) {
-  body:has(> .floating-controls) > header > .logo {
+  body:not(.static-page):has(> .floating-controls) > header > .logo {
     min-height:2.75rem;
     flex-basis:calc(100% - 6.5rem);
   }
-  body:has(> .floating-controls) > header > :is(.header-controls,.portal-header-end) {
+  body:not(.static-page):has(> .floating-controls) > header > :is(.header-controls,.portal-header-end) {
     flex-basis:100%;
     justify-content:flex-start;
   }
-  body > .floating-controls {
+  body:not(.static-page) > .floating-controls {
     position:absolute;
     inset:auto;
     top:calc(0.75rem + env(safe-area-inset-top));
@@ -953,20 +953,20 @@ select option:disabled,
     flex-direction:row-reverse;
     gap:.5rem;
   }
-  .floating-controls .language-picker input[type=search],
-  .floating-controls .language-options {
+  body:not(.static-page) .floating-controls .language-picker input[type=search],
+  body:not(.static-page) .floating-controls .language-options {
     inset-inline:auto 0;
     width:min(20rem,calc(100vw - 2 * var(--pad-x)));
     bottom:auto;
   }
-  .floating-controls .language-picker input[type=search] {top:calc(100% + .4rem)}
-  .floating-controls .language-options {top:calc(100% + 3.15rem)}
+  body:not(.static-page) .floating-controls .language-picker input[type=search] {top:calc(100% + .4rem)}
+  body:not(.static-page) .floating-controls .language-options {top:calc(100% + 3.15rem)}
 }
 @media (max-width: 30rem) {
-  body:has(> .floating-controls) > header > .logo {
+  body:not(.static-page):has(> .floating-controls) > header > .logo {
     flex-basis:calc(100% - 5.8rem);
   }
-  body > .floating-controls {
+  body:not(.static-page) > .floating-controls {
     gap:0.35rem;
   }
   .floating-controls .language-picker summary,

@@ -22,6 +22,7 @@ Concise, enforceable rules shared across Landing, Course Catalog, Study Studio, 
 - Breadcrumbs must always reflect the active view (Hub, Grammar, Vocabulary, Listening, Search, Progress, Anki & Backup) and return cleanly to the caller view.
 
 ## 5. Strict Separation: UI Chrome vs. Course Content Localization
+- Every public page, including informational pages such as the Manifesto, must expose the shared bottom-left language picker and theme control. Preserve the shared UI language and reading theme across navigation. The Manifesto must translate its entire content in all 15 UI locales, including headings, links and footer labels; Arabic sets RTL direction. Test every locale and inspect desktop/mobile screenshots before finishing.
 - **Shared UI chrome** (header `Sign in`, buttons, tabs, Hub cards, search UI, footer labels, missing-translation banner) **must** be localized across all 15 supported ISO locales — never fall back silently to English.
 - **Course content** (lesson explanations, chapter titles, exercises) stays in verified source languages (`it`/`en`) and displays explicit localized missing-translation banners/badges when unavailable in the selected UI locale.
 

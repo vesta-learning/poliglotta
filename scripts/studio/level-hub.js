@@ -1,5 +1,55 @@
 // 3-card Level Hub, Anki-like Vocabulary Flashcards, and Listening Resources (in preparation) views.
 
+const DAY_MS = 24 * 60 * 60 * 1000
+const TEN_MIN_MS = 10 * 60 * 1000
+const INTERVAL_STEPS = [3, 7, 14, 30, 60, 120, 180]
+
+export function isVocabKnown(entry) {
+  if (entry === true) return true
+  if (entry && typeof entry === 'object') return entry.known === true
+  return false
+}
+
+export function isVocabDue(entry, now = Date.now()) {
+  if (!entry || typeof entry !== 'object') return false
+  return typeof entry.dueAt === 'number' && Number.isFinite(entry.dueAt) && entry.dueAt <= now
+}
+
+export function nextVocabSchedule(entry, rating, now = Date.now()) {
+  if (rating === 'again') {
+    return { known: false, dueAt: now + TEN_MIN_MS, intervalDays: 0 }
+  }
+  if (rating === 'review') {
+    return { known: false, dueAt: now + DAY_MS, intervalDays: 1 }
+  }
+  let prevDays = 0
+  if (entry === true) {
+    prevDays = 1
+  } else if (
+    entry &&
+    typeof entry === 'object' &&
+    typeof entry.intervalDays === 'number' &&
+    Number.isFinite(entry.intervalDays) &&
+    entry.intervalDays > 0
+  ) {
+    prevDays = entry.intervalDays
+  }
+  let nextIntervalDays
+  if (prevDays < 3) nextIntervalDays = 3
+  else if (prevDays < 7) nextIntervalDays = 7
+  else if (prevDays < 14) nextIntervalDays = 14
+  else if (prevDays < 30) nextIntervalDays = 30
+  else {
+    const step = INTERVAL_STEPS.find((d) => d > prevDays)
+    nextIntervalDays = step ?? Math.round(prevDays * 2)
+  }
+  return {
+    known: true,
+    dueAt: now + nextIntervalDays * DAY_MS,
+    intervalDays: nextIntervalDays,
+  }
+}
+
 export function readFlagMap(storageKey) {
   try {
     const parsed = JSON.parse(localStorage.getItem(storageKey) || '{}')
@@ -40,10 +90,37 @@ function shuffleList(items) {
   return copy
 }
 
-function buildVocabQueue(items, knownMap, includeAll = false, doShuffle = false) {
-  const pool = includeAll ? items : items.filter((v) => !knownMap[v.id])
-  const ids = pool.map((v) => v.id)
-  return doShuffle ? shuffleList(ids) : ids
+export function buildVocabQueue(items, knownMap, includeAll = false, doShuffle = false, now = Date.now()) {
+  const map = knownMap && typeof knownMap === 'object' ? knownMap : {}
+  const due = []
+  const unseen = []
+  const future = []
+
+  for (const v of items) {
+    const entry = map[v.id]
+    if (isVocabDue(entry, now)) {
+      due.push({ id: v.id, dueAt: entry.dueAt })
+    } else if (entry === undefined || entry === null || entry === false) {
+      unseen.push(v.id)
+    } else {
+      const dueAt =
+        entry && typeof entry === 'object' && typeof entry.dueAt === 'number' && Number.isFinite(entry.dueAt)
+          ? entry.dueAt
+          : Number.POSITIVE_INFINITY
+      future.push({ id: v.id, dueAt })
+    }
+  }
+
+  due.sort((a, b) => a.dueAt - b.dueAt)
+  future.sort((a, b) => a.dueAt - b.dueAt)
+
+  const dueIds = due.map((x) => x.id)
+  const unseenIds = doShuffle ? shuffleList(unseen) : unseen
+  const futureIds = includeAll
+    ? (doShuffle ? shuffleList(future.map((x) => x.id)) : future.map((x) => x.id))
+    : []
+
+  return [...dueIds, ...unseenIds, ...futureIds]
 }
 
 function renderAttribution(ctx, textKey) {
@@ -92,9 +169,9 @@ export function renderLevelHub(ctx) {
   const listenItems = Array.isArray(modules.listening) ? modules.listening : []
   const vocabMap = readFlagMap(vocabKey)
   const listenMap = readFlagMap(listeningKey)
-  const vocabDone = vocabItems.filter((v) => vocabMap[v.id]).length
+  const vocabDone = vocabItems.filter((v) => isVocabKnown(vocabMap[v.id])).length
   const vocabPct = vocabItems.length ? Math.round((vocabDone / vocabItems.length) * 100) : 0
-  const listenDone = listenItems.filter((v) => listenMap[v.id]).length
+  const listenDone = listenItems.filter((v) => Boolean(listenMap[v.id])).length
   const listenPct = listenItems.length ? Math.round((listenDone / listenItems.length) * 100) : 0
 
   const placement = placementRow()
@@ -228,7 +305,7 @@ export function renderVocabularyView(ctx) {
   const items = data.levelModules?.vocabulary || []
   const byId = new Map(items.map((v) => [v.id, v]))
   const known = readFlagMap(vocabKey)
-  const done = items.filter((v) => known[v.id]).length
+  const done = items.filter((v) => isVocabKnown(known[v.id])).length
   const pct = items.length ? Math.round((done / items.length) * 100) : 0
 
   const topbar = line('div', '', 'lesson-topbar scenario-topbar')
@@ -442,7 +519,7 @@ export function renderVocabularyView(ctx) {
 
     const rateAgain = () => {
       const nextMap = readFlagMap(vocabKey)
-      delete nextMap[currentItem.id]
+      nextMap[currentItem.id] = nextVocabSchedule(nextMap[currentItem.id], 'again')
       saveFlagMap(vocabKey, nextMap)
       const insertAt = Math.min(session.queue.length, session.index + 4)
       session.queue.splice(insertAt, 0, currentItem.id)
@@ -452,7 +529,7 @@ export function renderVocabularyView(ctx) {
     }
     const rateReview = () => {
       const nextMap = readFlagMap(vocabKey)
-      delete nextMap[currentItem.id]
+      nextMap[currentItem.id] = nextVocabSchedule(nextMap[currentItem.id], 'review')
       saveFlagMap(vocabKey, nextMap)
       session.index++
       session.flipped = false
@@ -460,7 +537,7 @@ export function renderVocabularyView(ctx) {
     }
     const rateKnown = () => {
       const nextMap = readFlagMap(vocabKey)
-      nextMap[currentItem.id] = true
+      nextMap[currentItem.id] = nextVocabSchedule(nextMap[currentItem.id], 'known')
       saveFlagMap(vocabKey, nextMap)
       session.index++
       session.flipped = false
@@ -520,8 +597,9 @@ export function renderVocabularyView(ctx) {
     const cur = readFlagMap(vocabKey)
     grid.replaceChildren()
     const list = items.filter((v) => {
-      if (filter === 'done' && !cur[v.id]) return false
-      if (filter === 'todo' && cur[v.id]) return false
+      const knownItem = isVocabKnown(cur[v.id])
+      if (filter === 'done' && !knownItem) return false
+      if (filter === 'todo' && knownItem) return false
       if (!q) return true
       return [v.word, v.it, v.en, v.pos, v.example].join(' ').toLowerCase().includes(q)
     })
@@ -530,7 +608,9 @@ export function renderVocabularyView(ctx) {
       return
     }
     for (const item of list) {
-      const isKnown = !!cur[item.id]
+      const entry = cur[item.id]
+      const isKnown = isVocabKnown(entry)
+      const isDue = isVocabDue(entry)
       const card = add(grid, 'article', '', 'vocab-card' + (isKnown ? ' is-known' : ''))
       const top = add(card, 'div', '', 'vocab-card-head')
       const w = add(top, 'strong', item.word, 'vocab-word')
@@ -538,6 +618,7 @@ export function renderVocabularyView(ctx) {
       const audio = createAudioButton(item.word, targetLang, state.lang)
       if (audio) top.append(audio)
       add(top, 'span', item.pos, 'pg-pill')
+      if (isDue) add(top, 'span', it ? 'Da ripassare' : 'Due', 'pg-pill is-warn')
       add(card, 'div', it ? item.it : item.en, 'vocab-meaning')
       if (item.example) {
         const exRow = add(card, 'div', '', 'sentence-row vocab-example-row')
@@ -551,8 +632,8 @@ export function renderVocabularyView(ctx) {
         isKnown ? (it ? '✓ Conosciuta' : '✓ Known') : it ? '○ Segna conosciuta' : '○ Mark known',
         () => {
           const nextMap = readFlagMap(vocabKey)
-          if (nextMap[item.id]) delete nextMap[item.id]
-          else nextMap[item.id] = true
+          if (isVocabKnown(nextMap[item.id])) delete nextMap[item.id]
+          else nextMap[item.id] = nextVocabSchedule(nextMap[item.id], 'known')
           saveFlagMap(vocabKey, nextMap)
           render()
         },
@@ -567,7 +648,7 @@ export function renderVocabularyView(ctx) {
 }
 
 export function renderListeningView(ctx) {
-  const { data, state, level, targetLang, listeningKey, add, line, button, go, render, createAudioButton } = ctx
+  const { data, state, level, listeningKey, add, line, button, go, render } = ctx
   const it = state.lang === 'it'
   const items = data.levelModules?.listening || []
   const doneMap = readFlagMap(listeningKey)
@@ -608,26 +689,28 @@ export function renderListeningView(ctx) {
 
   const grid = line('div', '', 'listening-grid')
   for (const item of items) {
-    const isDone = !!doneMap[item.id]
+    const isDone = Boolean(doneMap[item.id])
     const card = add(grid, 'article', '', 'listening-card' + (isDone ? ' is-done' : ''))
     const top = add(card, 'div', '', 'listening-card-head')
-    add(top, 'span', item.source || (it ? 'Risorsa' : 'Resource'), 'pg-pill')
-    add(card, 'h2', it ? item.titleIt : item.titleEn)
-    add(card, 'p', it ? item.descIt : item.descEn, 'hub-card-desc')
+    const lvlBadge = add(top, 'span', level, 'pg-pill')
+    lvlBadge.dataset.level = String(level || '').toLowerCase()
+    if (item.type) add(top, 'span', item.type, 'pg-pill')
+    const provider = item.provider || item.source
+    if (provider) add(top, 'span', provider, 'listening-tip')
 
+    add(card, 'h2', item.title || (it ? item.titleIt : item.titleEn) || '')
+    const desc = it ? (item.it || item.descIt) : (item.en || item.descEn)
+    if (desc) add(card, 'p', desc, 'hub-card-desc')
+    if (item.license) add(card, 'small', item.license, 'listening-tip')
+
+    const foot = add(card, 'div', '', 'hub-card-foot')
     if (item.url && /^https:\/\//.test(item.url)) {
-      const link = add(card, 'a', it ? 'Apri risorsa ↗' : 'Open resource ↗', 'lesson-back')
+      const link = add(foot, 'a', it ? 'Apri risorsa ↗' : 'Open resource ↗', 'lesson-back')
       link.href = item.url
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
-    } else if (item.type === 'dialogue' && Array.isArray(item.lines)) {
-      const fullText = item.lines.join(' ')
-      const controlsRow = add(card, 'div', '', 'actions')
-      const playAudio = createAudioButton(fullText, targetLang, state.lang)
-      if (playAudio) controlsRow.append(playAudio)
     }
 
-    const foot = add(card, 'div', '', 'hub-card-foot')
     const toggle = button(
       foot,
       isDone ? (it ? '✓ Completato' : '✓ Completed') : it ? '○ Segna completato' : '○ Mark completed',

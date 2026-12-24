@@ -1,5 +1,6 @@
 // Shared static page shell and canonical theme toggle script for generated pages
 // (Roadmap, Anki Guide, Manifesto, Downloads). Zero innerHTML anywhere.
+import { STATIC_LANGUAGE_SCRIPT } from './static-language.mjs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { LOGO_INNER } from './brand.mjs'
@@ -51,7 +52,8 @@ export const THEME_TOGGLE_SCRIPT = `(function () {
   })
   window.addEventListener('storage', function () { settings = readSettings(); apply() })
   window.addEventListener('pageshow', function () { settings = readSettings(); apply() })
-})()`
+})()
+${STATIC_LANGUAGE_SCRIPT}`
 
 export async function renderStaticPage({
   baseDir,
@@ -85,7 +87,7 @@ export async function renderStaticPage({
   <style>${combinedCss}</style>
   <script>${themeInit}</script>
 </head>
-<body>
+<body class="static-page">
   <header>
     <a class="logo" href="${escapeHtml(p)}index.html">${LOGO_INNER}</a>
     <span class="crumb" aria-hidden="true">/</span>

@@ -1,7 +1,8 @@
 // Generates the public Poliglotta Manifesto & License page (dist/mission/index.html).
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
-import { ICONS } from '../ui/html.mjs'
+import { MISSION_COPY } from '../ui/mission-copy.mjs'
+import { ICONS, escapeHtml } from '../ui/html.mjs'
 import { renderStaticPage } from '../ui/page-shell.mjs'
 
 const HEADING_ICONS = {
@@ -163,61 +164,19 @@ export async function exportMissionPage(root = '.') {
   const baseDir = resolve(root)
   const outDir = join(baseDir, 'dist', 'mission')
   await mkdir(outDir, { recursive: true })
-  const bodyHtml = `<section class="ms-hero">
-      <h1>Manifesto di Poliglotta</h1>
-    </section>
-
-    <section class="ms-grid" aria-label="Principi e missione">
-      <article class="ms-card">
-        <h2>${HEADING_ICONS.mission}<span>La missione</span></h2>
-        <ul class="ms-list">
-          <li><strong>Dataset aperto e gratuito</strong>: costruire un archivio libero e facilmente riutilizzabile di item linguistici, lezioni ed esercizi per ogni lingua.</li>
-          <li><strong>Privacy e studio libero</strong>: studiare subito senza registrazione obbligatoria, senza pubblicità e senza alcun tracker.</li>
-          <li><strong>Chiarezza e preparazione agli esami</strong>: spiegazioni lineari, esempi concreti, ripasso guidato e simulazioni per le certificazioni linguistiche.</li>
-        </ul>
-      </article>
-
-      <article class="ms-card">
-        <h2>${HEADING_ICONS.community}<span>Comunità</span></h2>
-        <ul class="ms-list">
-          <li><strong>Contributi semplici e aperti</strong>: chiunque può aggiungere traduzioni mancanti, esercizi o nuovi corsi, anche con un LLM tramite le <a href="../api/index.html">API aperte</a>.</li>
-          <li><strong>Ranking meritocratico</strong>: un sistema di punteggio (Elo, credibilità e verifica dei docenti) premia chi contribuisce in modo più accurato.</li>
-          <li><strong>Dati portabili e trasparenti</strong>: ogni risorsa vive in file standard (JSON, SQLite, Markdown e YAML) versionati su Git.</li>
-        </ul>
-      </article>
-
-      <article id="license" class="ms-card ms-card-wide">
-        <h2>${HEADING_ICONS.license}<span>Licenze aperte &amp; compatibilità</span></h2>
-        <p>Puoi usare, condividere, adattare e ridistribuire liberamente codice e contenuti di Poliglotta rispettando queste due licenze standard:</p>
+  const text = MISSION_COPY.it
+  const t = (key, tag = 'span') => `<${tag} data-mission="${key}">${escapeHtml(text[key])}</${tag}>`
+  const bodyHtml = `<section class="ms-hero">${t('title','h1')}</section>
+    <section class="ms-grid">
+      <article class="ms-card"><h2>${HEADING_ICONS.mission}${t('mission')}</h2><ul class="ms-list">${['open','privacy','study'].map(k=>t(k,'li')).join('')}</ul></article>
+      <article class="ms-card"><h2>${HEADING_ICONS.community}${t('community')}</h2><ul class="ms-list">${['contribute','ranking','portable'].map(k=>t(k,'li')).join('')}</ul><a href="../api/index.html">${t('api')}</a></article>
+      <article id="license" class="ms-card ms-card-wide"><h2>${HEADING_ICONS.license}${t('licenses')}</h2>${t('licenseIntro','p')}
         <div class="ms-license-grid">
-          <div class="ms-license-box">
-            <strong>${HEADING_ICONS.cc}<span>Contenuti didattici &amp; dataset — CC BY 4.0</span></strong>
-            <p>Lezioni, spiegazioni, esercizi, liste di frequenza originali e dump JSON/SQLite sono distribuiti sotto Creative Commons Attribution 4.0 International.</p>
-            <div class="ms-license-links">
-              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Testo completo CC BY 4.0 ↗</a>
-              <a href="https://github.com/vesta-learning/poliglotta/blob/main/docs/LICENSE-CONTENT.md" target="_blank" rel="noopener noreferrer">LICENSE-CONTENT.md ↗</a>
-            </div>
-          </div>
-          <div class="ms-license-box">
-            <strong>${HEADING_ICONS.code}<span>Software &amp; codice sorgente — MIT</span></strong>
-            <p>L’interfaccia web, lo Studio, gli script di build, il tracker e i tool di esportazione sono rilasciati sotto licenza MIT.</p>
-            <div class="ms-license-links">
-              <a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">Testo completo MIT ↗</a>
-              <a href="https://github.com/vesta-learning/poliglotta/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE ↗</a>
-            </div>
-          </div>
-        </div>
-        <p>Ogni fonte linguistica o lista di frequenza esterna è documentata e verificata per compatibilità Creative Commons in <a href="https://github.com/vesta-learning/poliglotta/blob/main/sources/common/ATTRIBUTIONS.md" target="_blank" rel="noopener noreferrer"><code>sources/common/ATTRIBUTIONS.md</code></a>. Nessun testo o banca d’esame protetta da copyright viene copiato.</p>
+          <div class="ms-license-box"><strong>${HEADING_ICONS.cc}${t('content')}</strong>${t('contentBody','p')}<div class="ms-license-links"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">${t('ccLink')}</a><a href="https://github.com/vesta-learning/poliglotta/blob/main/docs/LICENSE-CONTENT.md" target="_blank" rel="noopener noreferrer">LICENSE-CONTENT.md ↗</a></div></div>
+          <div class="ms-license-box"><strong>${HEADING_ICONS.code}${t('software')}</strong>${t('softwareBody','p')}<div class="ms-license-links"><a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">${t('mitLink')}</a><a href="https://github.com/vesta-learning/poliglotta/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE ↗</a></div></div>
+        </div>${t('sources','p')}<a href="https://github.com/vesta-learning/poliglotta/blob/main/sources/common/ATTRIBUTIONS.md" target="_blank" rel="noopener noreferrer"><code>sources/common/ATTRIBUTIONS.md ↗</code></a>
       </article>
-
-      <article class="ms-card ms-card-wide">
-        <h2>${HEADING_ICONS.author}<span>Autore</span></h2>
-        <p>Poliglotta è un progetto indipendente ideato e mantenuto da <strong>Pierpaolo Spadafora</strong>.</p>
-        <div class="ms-actions">
-          <a class="ms-btn" href="https://pierspad.com" target="_blank" rel="noopener noreferrer"><img class="footer-avatar" src="../pierspad.webp" alt="" width="18" height="18" loading="lazy"><span>Visita pierspad.com ↗</span></a>
-          <a class="ms-btn" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>Repository GitHub ↗</span></a>
-        </div>
-      </article>
+      <article class="ms-card ms-card-wide"><h2>${HEADING_ICONS.author}${t('author')}</h2>${t('authorBody','p')}<div class="ms-actions"><a class="ms-btn" href="https://pierspad.com" target="_blank" rel="noopener noreferrer"><img class="footer-avatar" src="../pierspad.webp" alt="" width="18" height="18">${t('visit')}</a><a class="ms-btn" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">${ICONS.github}${t('repo')}</a></div></article>
     </section>`
   const html = await renderStaticPage({
     baseDir,
@@ -226,6 +185,13 @@ export async function exportMissionPage(root = '.') {
     rootPrefix: '..',
     pageCss: PAGE_CSS,
     bodyHtml,
+    extraScript: `window.addEventListener('poliglotta:language', function(event) {
+      var copy = ${JSON.stringify(MISSION_COPY)}[event.detail]
+      if (!copy) return
+      document.querySelectorAll('[data-mission]').forEach(function(node) { node.textContent = copy[node.dataset.mission] })
+      document.title = copy.title
+      document.querySelector('.crumb-current').textContent = copy.crumb
+    })`,
   })
   await writeFile(join(outDir, 'index.html'), html)
 }
