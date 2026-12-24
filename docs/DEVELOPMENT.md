@@ -98,7 +98,7 @@ The local console ranks open reports (+3 each) and current verdicts (suspend +12
 
 1. Keep `content/en/ids.log` append-only.
 2. Never commit credentials, tokens, personal email addresses, or local `/home/` paths.
-3. Run `npm run tracker:sync` if you changed lessons, locales, or `scripts/dev/tracker.mjs`.
+3. Run `npm run tracker:sync` if you changed lessons, locales, or `scripts/dev/tracker.mjs`. The generator builds SQLite and the scorecard in unique sibling temporary files, closes SQLite, then atomically replaces each output. Generation failures preserve the previous outputs and remove temporary files; the two-file publication is not a single filesystem transaction. Continue to avoid concurrent editing sessions.
 4. Run `npm run verify` locally (must pass with 0 errors and 0 `audit:public` findings).
 5. Use English **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`) for `semantic-release`.
 

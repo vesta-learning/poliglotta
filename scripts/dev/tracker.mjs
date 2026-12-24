@@ -3,8 +3,9 @@
 // Zero external dependencies — uses Node's built-in node:sqlite (DatabaseSync).
 
 import {loadTasks} from './kanban.mjs'
+import { replaceGeneratedFiles } from './atomic-files.mjs'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { fileURLToPath } from 'node:url'
@@ -854,106 +855,107 @@ function runSync() {
   }
 
   mkdirSync(path.dirname(DB_PATH), { recursive: true })
-  if (existsSync(DB_PATH)) rmSync(DB_PATH)
-
-  const db = new DatabaseSync(DB_PATH)
-  try {
-    initSchema(db)
-
-    const insMeta = db.prepare('INSERT INTO meta (key, value) VALUES (?, ?)')
-    for (const [k, v] of Object.entries(meta)) insMeta.run(k, v)
-
-    const insLevel = db.prepare(
-      'INSERT INTO curriculum_levels (language, level, lessons_count, status, notes) VALUES (?, ?, ?, ?, ?)',
-    )
-    for (const row of levels) {
-      insLevel.run(row.language, row.level, row.lessons_count, row.status, row.notes)
-    }
-
-    const insLoc = db.prepare(
-      'INSERT INTO translation_coverage (locale, name, ui_keys_done, ui_keys_total, explain_available, missing_keys, status) VALUES (?, ?, ?, ?, ?, ?, ?)',
-    )
-    for (const row of locales) {
-      insLoc.run(
-        row.locale,
-        row.name,
-        row.ui_keys_done,
-        row.ui_keys_total,
-        row.explain_available,
-        row.missing_keys,
-        row.status,
-      )
-    }
-
-    const insTask = db.prepare(
-      'INSERT INTO roadmap_tasks (id, area, title, status, priority, notes) VALUES (?, ?, ?, ?, ?, ?)',
-    )
-    for (const row of tasks) {
-      insTask.run(row.id, row.area, row.title, row.status, row.priority, row.notes)
-    }
-
-    const insItem = db.prepare(
-      'INSERT INTO content_translations (language, level, slug, locale, status, source_hash, translated_hash, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-    )
-    const insEnrich = db.prepare(
-      'INSERT INTO lesson_enrichment (language, level, slug, has_table, has_list, has_callout, has_inline, rich_status, file_it, file_en) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-    )
-    const insMod = db.prepare(
-      'INSERT INTO level_modules (language, level, vocab_count, listening_count, has_sources_doc) VALUES (?, ?, ?, ?, ?)',
-    )
-    db.exec('BEGIN TRANSACTION')
+  // Readers retain the previous complete snapshot while its replacement is built.
+  replaceGeneratedFiles([DB_PATH, SCORECARD_PATH], ([tempDbPath, tempScorecardPath]) => {
+    const db = new DatabaseSync(tempDbPath)
     try {
-      for (const row of itemTranslations.rows) {
-        insItem.run(
-          row.language,
-          row.level,
-          row.slug,
-          row.locale,
-          row.status,
-          row.source_hash,
-          row.translated_hash,
-          row.updated_at,
-        )
-      }
-      for (const row of enrichmentRows) {
-        insEnrich.run(
-          row.language,
-          row.level,
-          row.slug,
-          row.has_table,
-          row.has_list,
-          row.has_callout,
-          row.has_inline,
-          row.rich_status,
-          row.file_it,
-          row.file_en,
-        )
-      }
-      for (const row of moduleRows) {
-        insMod.run(row.language, row.level, row.vocab_count, row.listening_count, row.has_sources_doc)
-      }
-      db.exec('COMMIT')
-    } catch (err) {
-      db.exec('ROLLBACK')
-      throw err
-    }
-  } finally {
-    db.close()
-  }
+      initSchema(db)
 
-  const scorecard = renderScorecard({
-    meta,
-    levels,
-    locales,
-    tasks,
-    contentStats,
-    sourceStats,
-    trStats,
-    itemSummary,
-    enrichmentRows,
-    moduleRows,
+      const insMeta = db.prepare('INSERT INTO meta (key, value) VALUES (?, ?)')
+      for (const [k, v] of Object.entries(meta)) insMeta.run(k, v)
+
+      const insLevel = db.prepare(
+        'INSERT INTO curriculum_levels (language, level, lessons_count, status, notes) VALUES (?, ?, ?, ?, ?)',
+      )
+      for (const row of levels) {
+        insLevel.run(row.language, row.level, row.lessons_count, row.status, row.notes)
+      }
+
+      const insLoc = db.prepare(
+        'INSERT INTO translation_coverage (locale, name, ui_keys_done, ui_keys_total, explain_available, missing_keys, status) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      )
+      for (const row of locales) {
+        insLoc.run(
+          row.locale,
+          row.name,
+          row.ui_keys_done,
+          row.ui_keys_total,
+          row.explain_available,
+          row.missing_keys,
+          row.status,
+        )
+      }
+
+      const insTask = db.prepare(
+        'INSERT INTO roadmap_tasks (id, area, title, status, priority, notes) VALUES (?, ?, ?, ?, ?, ?)',
+      )
+      for (const row of tasks) {
+        insTask.run(row.id, row.area, row.title, row.status, row.priority, row.notes)
+      }
+
+      const insItem = db.prepare(
+        'INSERT INTO content_translations (language, level, slug, locale, status, source_hash, translated_hash, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      )
+      const insEnrich = db.prepare(
+        'INSERT INTO lesson_enrichment (language, level, slug, has_table, has_list, has_callout, has_inline, rich_status, file_it, file_en) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      )
+      const insMod = db.prepare(
+        'INSERT INTO level_modules (language, level, vocab_count, listening_count, has_sources_doc) VALUES (?, ?, ?, ?, ?)',
+      )
+      db.exec('BEGIN TRANSACTION')
+      try {
+        for (const row of itemTranslations.rows) {
+          insItem.run(
+            row.language,
+            row.level,
+            row.slug,
+            row.locale,
+            row.status,
+            row.source_hash,
+            row.translated_hash,
+            row.updated_at,
+          )
+        }
+        for (const row of enrichmentRows) {
+          insEnrich.run(
+            row.language,
+            row.level,
+            row.slug,
+            row.has_table,
+            row.has_list,
+            row.has_callout,
+            row.has_inline,
+            row.rich_status,
+            row.file_it,
+            row.file_en,
+          )
+        }
+        for (const row of moduleRows) {
+          insMod.run(row.language, row.level, row.vocab_count, row.listening_count, row.has_sources_doc)
+        }
+        db.exec('COMMIT')
+      } catch (err) {
+        db.exec('ROLLBACK')
+        throw err
+      }
+    } finally {
+      db.close()
+    }
+
+    const scorecard = renderScorecard({
+      meta,
+      levels,
+      locales,
+      tasks,
+      contentStats,
+      sourceStats,
+      trStats,
+      itemSummary,
+      enrichmentRows,
+      moduleRows,
+    })
+    writeFileSync(tempScorecardPath, scorecard, 'utf8')
   })
-  writeFileSync(SCORECARD_PATH, scorecard, 'utf8')
   console.log(
     `Synced docs/tracker.sqlite and docs/SCORECARD.md (${totalLessons} lessons, ${totalRecords} records, ${locales.length} locales, ${itemSummary.total} item-translation rows, ${tasks.length} roadmap tasks).`,
   )
