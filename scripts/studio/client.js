@@ -1752,11 +1752,12 @@ function report(r) {
   if(solved)main.append(solved)
 }
 function download(only) {
+  const clean=s=>String(s??'').replace(/[\t\r\n]+/g,' ').trim()
   const lines=['#separator:tab','#html:false','#tags column:4']
   for (const {slug} of data.path) {
     if(only&&only!==slug)continue
     const info=lesson(slug)
-    lines.push([courseCode+'-'+code+'-'+slug+'-'+state.lang,info.title,info.corpo.replace(/\s+/g,' '),'Poliglotta::'+(courseMeta.en||courseMeta.native)+'::'+level+'::'+slug].join('\t'))
+    lines.push([courseCode+'-'+code+'-'+slug+'-'+state.lang,info.title,info.corpo,'Poliglotta::'+(courseMeta.en||courseMeta.native)+'::'+level+'::'+slug].map(clean).join('\t'))
   }
   exportFile('polyglotta-'+(courseCode==='en'?'':courseCode+'-')+code+'-'+(only?only+'-':'')+state.lang+'.tsv',lines.join('\n')+'\n','text/tab-separated-values')
 }
