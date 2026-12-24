@@ -48,7 +48,9 @@
     "answer": "told",
     "alternative": "tell",
     "task": "Rimprovera un amico che non ti ha avvisato in tempo.",
-    "model": "You should have warned me sooner."
+    "model": "You should have warned me sooner.",
+    "it": "### Valutare una scelta ormai passata\n\n| Valutazione | Struttura | Esempio |\n|---|---|---|\n| Azione opportuna ma non compiuta | should have + participio | You should have warned me sooner. |\n| Azione compiuta ma inopportuna | shouldn't have + participio | You shouldn't have opened the letter. |\n| Consiglio riferito ad adesso | should + base | You should call me now. |\n\n[!WARNING] Dopo should usa have, anche con he o she, e poi il participio: She should have told me, non should has tell me.\n\n[!NOTE] Il contesto determina la lettura. The train should have arrived by now può esprimere un’aspettativa sul passato, senza criticare nessuno. Nei rimproveri, should have confronta invece ciò che è successo con una scelta ritenuta migliore.\n\n[!TIP] Hai perso il treno perché sei uscito tardi: You should have ___ (leave) earlier. Risposta: **left**.",
+    "en": "### Evaluating a past choice\n\n| Evaluation | Structure | Example |\n|---|---|---|\n| Appropriate action not taken | should have + participle | You should have warned me sooner. |\n| Action taken but inappropriate | shouldn't have + participle | You shouldn't have opened the letter. |\n| Advice about now | should + base | You should call me now. |\n\n[!WARNING] After should, use have even with he or she, then a participle: She should have told me, not should has tell me.\n\n[!NOTE] Context determines the reading. The train should have arrived by now can express an expectation about the past without criticising anyone. In criticism, should have instead compares what happened with a choice regarded as better.\n\n[!TIP] You missed the train because you left late: You should have ___ (leave) earlier. Answer: **left**."
   },
   "past-perfect-continuous": {
     "status": "draft",
@@ -108,7 +110,9 @@
     "answer": "be checked",
     "alternative": "be checking",
     "task": "Formula un obbligo di conservazione dei documenti al passivo.",
-    "model": "These documents must be kept for six years."
+    "model": "These documents must be kept for six years.",
+    "it": "### Modale e passivo\n\n| Significato | Struttura | Esempio |\n|---|---|---|\n| Obbligo | must + be + participio | All bags must be checked. |\n| Possibilità | can + be + participio | The ticket can be changed. |\n| Divieto | must not + be + participio | The door must not be opened. |\n| Deduzione passata | must have been + participio | The room must have been cleaned already. |\n\n[!WARNING] Dopo il modale usa be, non is o are. Poi usa il participio: must be checked, non must be checking. Il soggetto riceve l’azione nella frase passiva.\n\n[!COMPARE] The room must be cleaned indica qui un obbligo. The room must have been cleaned already esprime invece una deduzione su un’azione passata; non è semplicemente la forma passata di quell’obbligo.\n\n[!TIP] Controllo: The form must ___ (sign) before submission. Risposta: **be signed**.",
+    "en": "### Modals and the passive\n\n| Meaning | Structure | Example |\n|---|---|---|\n| Obligation | must + be + participle | All bags must be checked. |\n| Possibility | can + be + participle | The ticket can be changed. |\n| Prohibition | must not + be + participle | The door must not be opened. |\n| Past deduction | must have been + participle | The room must have been cleaned already. |\n\n[!WARNING] After the modal, use be, not is or are. Then use the participle: must be checked, not must be checking. The subject receives the action in the passive sentence.\n\n[!COMPARE] The room must be cleaned expresses an obligation here. The room must have been cleaned already instead expresses a deduction about a past action; it is not simply the past form of that obligation.\n\n[!TIP] Check: The form must ___ (sign) before submission. Answer: **be signed**."
   },
   "reporting-passive": {
     "status": "draft",
@@ -303,7 +307,9 @@
     "answer": "to",
     "alternative": "at",
     "task": "Rendi “They offered Mia a job” con due passivi alternativi.",
-    "model": "Mia was offered a job. A job was offered to Mia."
+    "model": "Mia was offered a job. A job was offered to Mia.",
+    "it": "### Mettere al centro il destinatario o la cosa\n\n| Attivo | Passivo con destinatario | Passivo con cosa |\n|---|---|---|\n| They gave Mia a receipt. | Mia was given a receipt. | A receipt was given to Mia. |\n| They offered Mia a job. | Mia was offered a job. | A job was offered to Mia. |\n\n[!NOTE] Con verbi come give e offer, puoi scegliere quale oggetto diventa soggetto del passivo. Be concorda con il nuovo soggetto: Two jobs were offered to Mia.\n\n[!WARNING] Quando la cosa è soggetto, la preposizione dipende dal verbo: given to Mia ma bought for Mia. Non applicare lo stesso schema a ogni verbo: The rule was explained to me è standard, mentre I was explained the rule non è lo schema standard di explain.\n\n[!TIP] Trasforma They offered Mia a job mettendo job come soggetto. Risposta: **A job was offered to Mia.**",
+    "en": "### Focusing on the recipient or the thing\n\n| Active | Recipient passive | Thing passive |\n|---|---|---|\n| They gave Mia a receipt. | Mia was given a receipt. | A receipt was given to Mia. |\n| They offered Mia a job. | Mia was offered a job. | A job was offered to Mia. |\n\n[!NOTE] With verbs such as give and offer, you can choose which object becomes the passive subject. Be agrees with the new subject: Two jobs were offered to Mia.\n\n[!WARNING] When the thing is the subject, the preposition depends on the verb: given to Mia but bought for Mia. Do not apply the pattern to every verb: The rule was explained to me is standard, while I was explained the rule is not the standard pattern for explain.\n\n[!TIP] Transform They offered Mia a job with job as the subject. Answer: **A job was offered to Mia.**"
   },
   "noun-preposition": {
     "status": "draft",

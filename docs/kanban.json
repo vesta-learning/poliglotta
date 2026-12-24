@@ -1854,5 +1854,13 @@
     "priority": "high",
     "title": "Restore missing cloud study snapshots from actual API envelopes",
     "notes": "Observed GET /api/me/progress returns payload/updated_at while account.js read only progress/direct maps, silently restoring nothing. Normalize current, legacy and encoded envelopes; reject malformed maps; preserve existing studio/vocab/listening snapshots and excluded session keys. Ignore delayed responses after account switching. Per-entry merge and safe push synchronization remain open in cloud-sync-conflict-merge. Verified current/legacy/encoded wrappers, malformed envelopes, excluded session keys, existing SRS/listening/study preservation and delayed 200/401 responses after account switching. Existing study keys are deliberately retained, not merged; full per-entry synchronization remains open."
+  },
+  {
+    "id": "grammar-b2-batch-6",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Enrich B2 modal passives, two-object passives and past criticism",
+    "notes": "Tracker-confirmed next plain lessons passive-modal, passive-two-objects and past-criticism in sources/en/pilot/B2.json. Add IT/EN tables, callouts and self-checks. Preserve all exercise data and pending human review; run tracker:sync and full verify before completion. Verified IT/EN authoring with passive agreement/recipient contrasts and contextual past criticism; exercises and pending human approval preserved."
   }
 ]
