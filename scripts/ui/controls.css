@@ -23,8 +23,8 @@
 .floating-controls {
   flex-direction:column-reverse;
   position: fixed;
-  left: 1rem;
-  bottom: 1rem;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 40;
   display: inline-flex;
   align-items: center;
@@ -138,7 +138,7 @@
 @media (max-width: 50rem) {
   .site-footer {
     padding-inline-start: 1rem;
-    padding-bottom: 4.75rem;
+    padding-bottom: max(4.75rem, calc(4.75rem + env(safe-area-inset-bottom)));
   }
 }
 
@@ -947,8 +947,8 @@ select option:disabled,
   body > .floating-controls {
     position:absolute;
     inset:auto;
-    top:.75rem;
-    inset-inline-end:var(--pad-x);
+    top:calc(0.75rem + env(safe-area-inset-top));
+    inset-inline-end:max(var(--pad-x), env(safe-area-inset-right));
     z-index:41;
     flex-direction:row-reverse;
     gap:.5rem;
@@ -961,4 +961,18 @@ select option:disabled,
   }
   .floating-controls .language-picker input[type=search] {top:calc(100% + .4rem)}
   .floating-controls .language-options {top:calc(100% + 3.15rem)}
+}
+@media (max-width: 30rem) {
+  body:has(> .floating-controls) > header > .logo {
+    flex-basis:calc(100% - 5.8rem);
+  }
+  body > .floating-controls {
+    gap:0.35rem;
+  }
+  .floating-controls .language-picker summary,
+  .floating-controls .theme-toggle {
+    width:2.4rem;
+    height:2.4rem;
+    font-size:1.1rem;
+  }
 }

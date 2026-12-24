@@ -1,0 +1,54 @@
+import { beforeAll, describe, expect, it } from 'vitest'
+import { existsSync, readFileSync } from 'node:fs'
+import { exportRoadmap } from '../../../scripts/dev/render-roadmap.mjs'
+
+beforeAll(async () => {
+  if (!existsSync('dist/roadmap/index.html')) {
+    await exportRoadmap('.')
+  }
+})
+
+describe('roadmap compaction and priority filter', () => {
+  it('configures compact initial batching, collapse button, status text, and priority filter in source and HTML', () => {
+    const src = readFileSync('scripts/dev/render-roadmap.mjs', 'utf8')
+    const html = readFileSync('dist/roadmap/index.html', 'utf8')
+    const tasks = JSON.parse(readFileSync('dist/roadmap/tasks.json', 'utf8'))
+
+    expect(src).toContain('const initialBatch = 2')
+    expect(src).toContain('const step = 4')
+    expect(src).toContain('search.value = area.value = prio.value = \'\'')
+    expect(src).not.toContain('innerHTML')
+
+    expect(html).not.toContain('innerHTML')
+    expect(html).toContain('})();\n(function () {')
+    expect(html).toContain('const initialBatch = 2')
+    expect(html).toContain('const step = 4')
+    expect(html).toContain('id="rm-prio"')
+    expect(html).toContain('<option value="high">Alta</option>')
+    expect(html).toContain('<option value="medium">Media</option>')
+    expect(html).toContain('<option value="low">Bassa</option>')
+    expect(html).toContain('class="rm-col-actions"')
+    expect(html).toContain('class="rm-more"')
+    expect(html).toContain('class="rm-less"')
+    expect(html).toContain('class="rm-col-shown"')
+    expect(html).toMatch(/<meta name="date" content="[^"]+">/)
+
+    const prioAttrs = html.match(/<article class="rm-card" id="[^"]+" data-area="[^"]+" data-priority="[^"]+">/g)
+    expect(prioAttrs).toHaveLength(tasks.length)
+  })
+})
+
+describe('controls safe areas and mobile dock compaction', () => {
+  it('uses env(safe-area-inset-*) and compacts floating controls below 30rem', () => {
+    const css = readFileSync('scripts/ui/controls.css', 'utf8')
+
+    expect(css).toContain('env(safe-area-inset-left)')
+    expect(css).toContain('env(safe-area-inset-bottom)')
+    expect(css).toContain('env(safe-area-inset-top)')
+    expect(css).toContain('env(safe-area-inset-right)')
+    expect(css).toContain('@media (max-width: 30rem)')
+    expect(css).toContain('calc(100% - 5.8rem)')
+    expect(css).toContain('width:2.4rem;')
+    expect(css).toContain('height:2.4rem;')
+  })
+})

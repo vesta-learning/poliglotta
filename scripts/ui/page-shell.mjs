@@ -71,7 +71,7 @@ export async function renderStaticPage({
   const combinedCss = [sharedCss, ...extraCss, pageCss].filter(Boolean).join('\n')
   const themeInit = (await readFile(join(baseDir, 'scripts/ui/theme-init.js'), 'utf8')).trim()
   const p = rootPrefix ? rootPrefix.replace(/\/+$/, '') + '/' : ''
-  const scriptBody = [THEME_TOGGLE_SCRIPT, extraScript].filter(Boolean).join('\n')
+  const scriptBody = [THEME_TOGGLE_SCRIPT, extraScript].filter(Boolean).join(';\n')
   const toggleLabel = lang.toLowerCase().startsWith('it') ? 'Cambia tema' : 'Switch theme'
 
   return `<!doctype html>

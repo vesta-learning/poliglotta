@@ -35,9 +35,34 @@ main {max-width: min(94rem, 100%)}
   gap: 0.85rem;
   margin-bottom: 1.35rem;
 }
-.rm-filters > * {flex:1 1 14rem;min-width:0;max-width:100%}
-.rm-more {width:100%;min-height:44px}
-.rm-more[hidden],.rm-empty[hidden] {display:none}
+.rm-filters > * {flex:1 1 12rem;min-width:0;max-width:100%}
+.rm-col-shown {
+  margin: 0;
+  font: 500 0.76rem/1.2 var(--font-mono);
+  color: var(--muted);
+}
+.rm-col-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.rm-more,.rm-less {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 0.84rem/1.2 var(--font-sans);
+  cursor: pointer;
+}
+.rm-more:hover,.rm-less:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+.rm-col-actions[hidden],.rm-col-shown[hidden],.rm-more[hidden],.rm-less[hidden],.rm-empty[hidden] {display:none}
 .rm-card summary,.rm-contribute summary {cursor:pointer;font-weight:600}
 .rm-card details[open] summary {margin-bottom:.55rem}
 .rm-card code {font-size:.8rem;color:var(--muted)}
@@ -247,50 +272,68 @@ main {max-width: min(94rem, 100%)}
 
 const PAGE_SCRIPT = `(function () {
   const area = document.getElementById('rm-area')
+  const prio = document.getElementById('rm-prio')
   const search = document.getElementById('rm-search')
-  const batch = 4
+  const initialBatch = 2
+  const step = 4
   const lists = Array.from(document.querySelectorAll('.rm-col'), col => {
     const cards = Array.from(col.querySelectorAll('.rm-card'))
+    const actions = col.querySelector('.rm-col-actions')
     const more = col.querySelector('.rm-more')
+    const less = col.querySelector('.rm-less')
+    const shown = col.querySelector('.rm-col-shown')
     const count = col.querySelector('.rm-col-count')
-    let limit = batch
+    let limit = initialBatch
     let pinned
     function update(reset, target) {
       if (reset) {
-        limit = batch
+        limit = initialBatch
         pinned = target
       }
       const query = search.value.trim().toLowerCase()
       const matches = cards.filter(card =>
         (!area.value || area.value === card.dataset.area) &&
+        (!prio.value || prio.value === card.dataset.priority) &&
         (card.id + ' ' + card.textContent).toLowerCase().includes(query))
       const targetIndex = matches.indexOf(pinned)
       if (targetIndex >= 0) {
-        if (targetIndex >= batch) matches.splice(batch-1,0,...matches.splice(targetIndex,1))
+        if (targetIndex >= initialBatch) matches.splice(initialBatch-1,0,...matches.splice(targetIndex,1))
         if (target) target.querySelector('details').open = true
       }
       cards.forEach(card => { card.hidden = true })
-      matches.slice(0,limit).forEach(card => { card.hidden = false })
+      const visibleCount = Math.min(limit, matches.length)
+      matches.slice(0,visibleCount).forEach(card => { card.hidden = false })
       count.textContent = String(matches.length)
+      shown.hidden = matches.length === 0
+      shown.textContent = 'Mostrate ' + visibleCount + ' di ' + matches.length
       col.querySelector('.rm-empty').hidden = matches.length > 0
       more.hidden = limit >= matches.length
       more.textContent = 'Mostra altro (' + Math.max(0,matches.length-limit) + ')'
+      less.hidden = limit <= initialBatch || matches.length <= initialBatch
+      actions.hidden = more.hidden && less.hidden
       return matches
     }
     more.onclick = () => {
       const first = limit
-      limit += batch
+      limit += step
       update(false)[first]?.querySelector('h3 a').focus({preventScroll:true})
+    }
+    less.onclick = () => {
+      limit = initialBatch
+      update(false)
+      if (!more.hidden) more.focus({preventScroll:true})
+      else col.querySelector('h2')?.focus({preventScroll:true})
     }
     return update
   })
   const filter = () => lists.forEach(update => update(true))
   area.onchange = filter
+  prio.onchange = filter
   search.oninput = filter
   function reveal() {
     const target = document.getElementById(location.hash.slice(1))
     if (target?.matches('.rm-card')) {
-      search.value = area.value = ''
+      search.value = area.value = prio.value = ''
       lists.forEach(update => update(true,target))
       target.scrollIntoView({block:'center'})
     } else if (target?.id === 'contribute') target.open = true
@@ -345,7 +388,7 @@ export async function exportRoadmap(root = '.') {
       t.status === 'todo' || t.status === 'in_progress'
         ? `<a class="rm-card-link" href="https://github.com/vesta-learning/poliglotta/issues?q=${encodeURIComponent(t.id)}" target="_blank" rel="noopener noreferrer">Cerca su GitHub ↗</a>`
         : ''
-    return `<article class="rm-card" id="${escapeHtml(t.id)}" data-area="${escapeHtml(t.area)}">
+    return `<article class="rm-card" id="${escapeHtml(t.id)}" data-area="${escapeHtml(t.area)}" data-priority="${escapeHtml(t.priority)}">
       <div class="rm-card-meta">
         <span class="pg-pill">${escapeHtml(t.area)}</span>
         <span class="${prioCls}">${escapeHtml(prioLabel[t.priority] || t.priority)}</span>
@@ -361,16 +404,21 @@ export async function exportRoadmap(root = '.') {
   const boardHtml = columns
     .map((col) => {
       const colTasks = tasks.filter((t) => t.status === col.key)
+      const shownCount = Math.min(2, colTasks.length)
       return `<section class="rm-col" data-status="${escapeHtml(col.key)}">
         <div class="rm-col-head">
-          <h2>${escapeHtml(col.label)}</h2>
+          <h2 tabindex="-1">${escapeHtml(col.label)}</h2>
           <span class="rm-col-count">${colTasks.length}</span>
         </div>
         <div class="rm-col-list" role="region" aria-label="${escapeHtml(col.label)}">
           ${colTasks.map(renderCard).join('\n          ')}
           <p class="rm-empty"${colTasks.length ? ' hidden' : ''}>Nessuna attività per questo filtro.</p>
         </div>
-        <button type="button" class="rm-more" hidden>Mostra altro</button>
+        <p class="rm-col-shown" aria-live="polite"${colTasks.length ? '' : ' hidden'}>Mostrate ${shownCount} di ${colTasks.length}</p>
+        <div class="rm-col-actions" hidden>
+          <button type="button" class="rm-more" hidden>Mostra altro</button>
+          <button type="button" class="rm-less" hidden>Mostra meno</button>
+        </div>
       </section>`
     })
     .join('\n      ')
@@ -384,6 +432,7 @@ export async function exportRoadmap(root = '.') {
 
     <div class="rm-filters">
       <select id="rm-area" aria-label="Area"><option value="">Tutte le aree</option>${areaOptions}</select>
+      <select id="rm-prio" aria-label="Priorità"><option value="">Tutte le priorità</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Bassa</option></select>
       <input id="rm-search" class="rm-search" type="search" placeholder="Cerca attività…" aria-label="Cerca attività nella roadmap">
     </div>
 
