@@ -164,7 +164,9 @@
     "answer": "I noticed a painting",
     "alternative": "a painting caught my eye",
     "task": "Unisci due azioni contemporanee con soggetto comune usando un participio.",
-    "model": "Walking along the beach, I watched the boats."
+    "model": "Walking along the beach, I watched the boats.",
+    "it": "### Controllare il soggetto sottinteso\n\n| Forma iniziale | Frase principale | Relazione |\n|---|---|---|\n| Walking into the gallery, | I noticed a painting. | I compie entrambe le azioni. |\n| Built in 1900, | the house needs repairs. | La casa riceve l’azione passiva. |\n| Having locked the door, | she left. | L’azione iniziale è precedente. |\n\n[!WARNING] Per queste participiali iniziali senza soggetto esplicito, il riferimento deve essere il soggetto della principale. Walking into the gallery, a painting caught my eye attribuirebbe il camminare al dipinto, non alla persona che lo vede.\n\n[!NOTE] La forma -ing è qui attiva. Il participio passato può essere passivo: in Built in 1900, the house… è la casa a essere stata costruita. Having + participio evidenzia un’azione completata prima dell’altra.\n\n[!TIP] Scegli un soggetto coerente: Walking along the beach, ___ watched the boats. Una risposta: **I**.",
+    "en": "### Checking the understood subject\n\n| Opening form | Main clause | Relationship |\n|---|---|---|\n| Walking into the gallery, | I noticed a painting. | I performs both actions. |\n| Built in 1900, | the house needs repairs. | The house receives the passive action. |\n| Having locked the door, | she left. | The opening action happened earlier. |\n\n[!WARNING] For these initial participle clauses without an explicit subject, the reference must be the main clause subject. Walking into the gallery, a painting caught my eye would attribute the walking to the painting rather than its observer.\n\n[!NOTE] The -ing form is active here. A past participle can be passive: in Built in 1900, the house… it is the house that was built. Having + participle highlights an action completed before the other one.\n\n[!TIP] Choose a consistent subject: Walking along the beach, ___ watched the boats. One answer: **I**."
   },
   "relative-preposition": {
     "status": "draft",
@@ -237,7 +239,9 @@
     "answer": "the harder",
     "alternative": "harder the",
     "task": "Esprimi la relazione fra pratica e sicurezza crescente.",
-    "model": "The more I practise, the more confident I feel."
+    "model": "The more I practise, the more confident I feel.",
+    "it": "### Due variazioni collegate\n\n| Prima variazione | Seconda variazione |\n|---|---|\n| The more I practise, | the more confident I feel. |\n| The longer you wait, | the harder it gets. |\n| The fewer mistakes we make, | the less time we waste. |\n\n[!NOTE] Metti the + comparativo in ciascuna parte. Puoi usare comparativi in -er (longer, harder) oppure more/less con aggettivi o quantità. The fewer mistakes riguarda una quantità numerabile al plurale.\n\n[!WARNING] Non invertire l’ordine della seconda parte: the harder it gets, non harder the it gets. Questa costruzione non richiede than per collegare le due variazioni.\n\n[!COMPARE] The sooner, the better è una forma abbreviata della stessa relazione. The more I practise, the more confident I feel contiene invece soggetto e verbo in entrambe le parti.\n\n[!TIP] Esprimi una fiducia che aumenta con la pratica: The more I practise, ___ confident I feel. Risposta: **the more**.",
+    "en": "### Two linked changes\n\n| First change | Second change |\n|---|---|\n| The more I practise, | the more confident I feel. |\n| The longer you wait, | the harder it gets. |\n| The fewer mistakes we make, | the less time we waste. |\n\n[!NOTE] Put the + comparative in each part. You can use -er comparatives (longer, harder) or more/less with adjectives or quantities. The fewer mistakes concerns a plural countable quantity.\n\n[!WARNING] Do not reverse the order in the second part: the harder it gets, not harder the it gets. This construction does not need than to link the two changes.\n\n[!COMPARE] The sooner, the better is a shortened version of the same relationship. The more I practise, the more confident I feel instead has a subject and verb in both parts.\n\n[!TIP] Express confidence increasing with practice: The more I practise, ___ confident I feel. Answer: **the more**."
   },
   "connectors": {
     "status": "draft",
@@ -308,7 +312,9 @@
     "answer": "to",
     "alternative": "of",
     "task": "Esprimi la ragione di un ritardo usando il nome reason.",
-    "model": "The reason for the delay was a power cut."
+    "model": "The reason for the delay was a power cut.",
+    "it": "### Imparare il nome con la sua preposizione\n\n| Combinazione | Esempio |\n|---|---|\n| solution to | We need a solution to this problem. |\n| reason for | The reason for the delay was a power cut. |\n| increase in | There was an increase in demand. |\n| effect on | The change had an effect on prices. |\n| need for | There is a need for more training. |\n\n[!WARNING] La preposizione dipende dalla combinazione e dal significato. Solution to a problem non si traduce parola per parola dall’italiano; reason for a delay usa una preposizione diversa.\n\n[!NOTE] Una preposizione può essere seguita da un nome o da -ing: a reason for leaving. Anche to può essere una preposizione, come in the key to solving the problem; non è sempre il segno dell’infinito.\n\n[!TIP] Controllo: What was the reason ___ the delay? Risposta: **for**.",
+    "en": "### Learning a noun with its preposition\n\n| Combination | Example |\n|---|---|\n| solution to | We need a solution to this problem. |\n| reason for | The reason for the delay was a power cut. |\n| increase in | There was an increase in demand. |\n| effect on | The change had an effect on prices. |\n| need for | There is a need for more training. |\n\n[!WARNING] The preposition depends on the combination and meaning. Learn solution to a problem as a unit rather than translating individual words; reason for a delay uses a different preposition.\n\n[!NOTE] A preposition can be followed by a noun or an -ing form: a reason for leaving. To can also be a preposition, as in the key to solving the problem; it is not always an infinitive marker.\n\n[!TIP] Check: What was the reason ___ the delay? Answer: **for**."
   },
   "preference": {
     "status": "draft",

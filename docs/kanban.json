@@ -1226,10 +1226,10 @@
   {
     "id": "grammar-b2-batch-2",
     "area": "grammar",
-    "title": "Enrich 3 more plain English B2 lessons via tracker:next",
-    "status": "todo",
+    "title": "Enrich B2 noun-preposition pairs, paired comparisons and participle clauses",
+    "status": "done",
     "priority": "high",
-    "notes": "Run npm run tracker:next -- --kind rich --level B2 --limit 3. Add bilingual IT/EN Markdown table, standalone callouts, and self-check in sources/en/pilot/B2.json."
+    "notes": "Tracker-confirmed next plain lessons noun-preposition, paired-comparison and participle-clause in sources/en/pilot/B2.json. Add IT/EN tables, callouts and self-checks; preserve all exercises and pending human review. Run tracker:sync and full verify before completion. Verified bilingual authoring; original exercise data and pending human linguistic approval preserved."
   },
   {
     "id": "grammar-c1-batch-2",
