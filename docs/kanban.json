@@ -1490,10 +1490,10 @@
   {
     "id": "grammar-c1-batch-3",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
     "title": "Enrich 3 plain EN C1 lessons: agreement-complex, bound-relatives, complex-np",
-    "notes": "Edit sources/en/pilot/C1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for agreement-complex, bound-relatives, complex-np. Run npm run tracker:sync && npm run verify."
+    "notes": "Edit sources/en/pilot/C1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for agreement-complex, bound-relatives, complex-np. Run npm run tracker:sync && npm run verify. Verified bilingual tables, contextual caveats and self-checks for subject heads, quantified relatives and complex noun phrases. Exercises and pending teacher review preserved."
   },
   {
     "id": "grammar-c1-batch-4",

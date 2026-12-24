@@ -80,7 +80,9 @@
     "answer": "to extend",
     "alternative": "of extend",
     "task": "Costruisci un sintagma che identifichi una proposta di estensione presentata dal direttore.",
-    "model": "The director's proposal to extend the contract."
+    "model": "The director's proposal to extend the contract.",
+    "it": "### Nucleo, modificatori e contenuto\n\n| Parte | Esempio | Funzione |\n|---|---|---|\n| Possessivo | the director's | Identifica chi propone. |\n| Nucleo | proposal | Determina il tipo di sintagma. |\n| Complemento del nome | to extend the trial | Specifica il contenuto della proposta. |\n\n[!NOTE] The director's proposal to extend the trial è un unico sintagma nominale. Può diventare soggetto: The director's proposal to extend the trial met resistance. La proposizione infinitiva non è qui un verbo principale separato.\n\n[!WARNING] Il nome seleziona la costruzione: a proposal to extend ma the possibility of extending. Dopo una preposizione, un verbo prende normalmente -ing: of extending, non of extend.\n\n[!COMPARE] The proposal that the director submitted identifica la proposta attraverso una relativa. The proposal to extend the trial ne specifica invece il contenuto.\n\n[!TIP] Controllo: The possibility of ___ (extend) the trial was discussed. Risposta: **extending**.",
+    "en": "### Head, modifiers and content\n\n| Part | Example | Function |\n|---|---|---|\n| Possessive | the director's | Identifies the proposer. |\n| Head | proposal | Determines the type of phrase. |\n| Noun complement | to extend the trial | Specifies the proposal's content. |\n\n[!NOTE] The director's proposal to extend the trial is a single noun phrase. It can become a subject: The director's proposal to extend the trial met resistance. The infinitive clause is not a separate main verb here.\n\n[!WARNING] The noun selects the pattern: a proposal to extend but the possibility of extending. After a preposition, a verb normally takes -ing: of extending, not of extend.\n\n[!COMPARE] The proposal that the director submitted identifies the proposal through a relative clause. The proposal to extend the trial instead specifies its content.\n\n[!TIP] Check: The possibility of ___ (extend) the trial was discussed. Answer: **extending**."
   },
   "extraposition": {
     "status": "draft",
@@ -170,7 +172,9 @@
     "answer": "whom",
     "alternative": "which",
     "task": "Combina dieci relatori e tre assenze in una frase con of whom.",
-    "model": "We invited ten speakers, three of whom were unable to attend."
+    "model": "We invited ten speakers, three of whom were unable to attend.",
+    "it": "### Quantità seguite da of whom o of which\n\n| Antecedente | Relativa aggiuntiva |\n|---|---|\n| We invited ten speakers, | three of whom were unable to attend. |\n| We received six reports, | two of which were incomplete. |\n| We spoke to six nurses, | one of whom was working nights. |\n\n[!NOTE] Una quantità seguita da of whom seleziona persone dell’insieme già nominato. Of which seleziona cose. La quantità guida l’accordo: one of whom was, ma three of whom were.\n\n[!WARNING] In questi incisi formali, dopo of usa whom o which, non that. Non sostituire automaticamente whom con them: three of them were absent è una frase indipendente, da collegare con una punteggiatura o una congiunzione appropriata.\n\n[!TIP] Controllo: We received five applications, two of ___ were incomplete. Risposta: **which**.",
+    "en": "### Quantities followed by of whom or of which\n\n| Antecedent | Additional relative clause |\n|---|---|\n| We invited ten speakers, | three of whom were unable to attend. |\n| We received six reports, | two of which were incomplete. |\n| We spoke to six nurses, | one of whom was working nights. |\n\n[!NOTE] A quantity followed by of whom selects people from the group already named. Of which selects things. The quantity guides agreement: one of whom was, but three of whom were.\n\n[!WARNING] In these formal additional clauses, use whom or which after of, not that. Do not automatically replace whom with them: three of them were absent is an independent clause needing appropriate punctuation or a conjunction.\n\n[!TIP] Check: We received five applications, two of ___ were incomplete. Answer: **which**."
   },
   "concessive-fronting": {
     "status": "draft",
@@ -188,7 +192,9 @@
     "answer": "remains",
     "alternative": "remain",
     "task": "Completa con il verbo giusto spiegando che il costo dei materiali è salito.",
-    "model": "The cost of the materials has risen."
+    "model": "The cost of the materials has risen.",
+    "it": "### Individuare il nucleo del soggetto\n\n| Soggetto | Nucleo | Verbo |\n|---|---|---|\n| The extent of the losses | extent | remains unclear |\n| The cost of the materials | cost | has risen |\n| The reports on the incident | reports | are available |\n\n[!WARNING] Un plurale vicino al verbo non determina da solo l’accordo. In The extent of the losses remains unclear, losses appartiene al complemento introdotto da of; il nucleo del soggetto è extent.\n\n[!NOTE] Considera anche costruzione e significato, non solo il primo nome: A number of students are absent indica diversi studenti; The number of students is rising indica invece un numero che aumenta. I nomi collettivi possono inoltre avere accordi diversi secondo varietà e interpretazione.\n\n[!TIP] Controllo: The cost of these repairs ___ (have) increased. Risposta: **has**.",
+    "en": "### Finding the subject head\n\n| Subject | Head | Verb |\n|---|---|---|\n| The extent of the losses | extent | remains unclear |\n| The cost of the materials | cost | has risen |\n| The reports on the incident | reports | are available |\n\n[!WARNING] A plural noun near the verb does not determine agreement by itself. In The extent of the losses remains unclear, losses belongs to the of-phrase; the subject head is extent.\n\n[!NOTE] Consider construction and meaning, not only the first noun: A number of students are absent refers to several students; The number of students is rising instead concerns a rising number. Collective nouns can also show different agreement depending on variety and interpretation.\n\n[!TIP] Check: The cost of these repairs ___ (have) increased. Answer: **has**."
   },
   "dependent-prepositions": {
     "status": "draft",
