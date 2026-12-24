@@ -163,9 +163,9 @@
     "id": "curated-listening-resources",
     "area": "content",
     "title": "Curate free external listening resources directory by CEFR level (podcasts, radio, video)",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Replaces synthetic TTS dialogues with verified, free real-world listening links per course and level."
+    "notes": "Completed EN A1-C2 link-only directory (17 free public educational links) and Hub listening view UI; track future language lists via per-language tasks."
   },
   {
     "id": "review-and-backup",
@@ -187,9 +187,9 @@
     "id": "localize-account-modal-15-langs",
     "area": "i18n",
     "title": "Translate optional Account modal interior beyond IT/EN to all 15 UI locales",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
-    "notes": "Header Sign in button is already localized across all 15 locales; modal forms/sections still show IT/EN."
+    "notes": "Completed 15-locale ACCOUNT_I18N chrome and RTL direction in scripts/ui/account.js; verified in apps/site/test/account-contrib.test.ts."
   },
   {
     "id": "cross-level-vocab-search",
@@ -202,10 +202,10 @@
   {
     "id": "german-a1-a2-expansion",
     "area": "curriculum",
-    "title": "Expand German course beyond the 5 starter A1 lessons toward full A1 and A2",
+    "title": "Promote German A1 migration and wire A2 draft once reviewed",
     "status": "todo",
     "priority": "medium",
-    "notes": "Builds on the unified Studio engine and sources/de/SOURCES.md provenance register."
+    "notes": "A1 already has 10 starter lessons (german-preview.mjs) and A2 draft skeleton (sources/de/a2-draft.json). Remaining work tracked in de-a1-grammar-migration & de-a2-wire-studio."
   },
   {
     "id": "additional-courses-it-de-es-ja-zh",
@@ -219,8 +219,8 @@
     "id": "words-a1",
     "area": "vocabulary",
     "title": "Expand English A1 vocabulary by 30 distinct entries",
-    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
-    "status": "todo",
+    "notes": "Added 30 distinct high-frequency English A1 entries in scripts/studio/level-modules.mjs (now 110 EN A1 entries) with unique IDs, bilingual glosses, and original examples.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -235,8 +235,8 @@
     "id": "listen-a1",
     "area": "listening",
     "title": "Select three English A1 listening resources",
-    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
-    "status": "todo",
+    "notes": "Populated link-only A1 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -267,8 +267,8 @@
     "id": "listen-a2",
     "area": "listening",
     "title": "Select three English A2 listening resources",
-    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
-    "status": "todo",
+    "notes": "Populated link-only A2 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -299,8 +299,8 @@
     "id": "listen-b1",
     "area": "listening",
     "title": "Select three English B1 listening resources",
-    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
-    "status": "todo",
+    "notes": "Populated link-only B1 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -331,8 +331,8 @@
     "id": "listen-b2",
     "area": "listening",
     "title": "Select three English B2 listening resources",
-    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
-    "status": "todo",
+    "notes": "Populated link-only B2 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -363,8 +363,8 @@
     "id": "listen-c1",
     "area": "listening",
     "title": "Select three English C1 listening resources",
-    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
-    "status": "todo",
+    "notes": "Populated link-only C1 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -395,32 +395,32 @@
     "id": "listen-c2",
     "area": "listening",
     "title": "Select three English C2 listening resources",
-    "notes": "Check level, free access, transcript and rights. Record links in sources/en/SOURCES.md and the common register.",
-    "status": "todo",
+    "notes": "Populated link-only C2 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "explain-de",
     "area": "i18n",
     "title": "Draft the first three missing English A1 explanations in de",
-    "notes": "Run npm run tracker:missing -- --locale de --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
-    "status": "todo",
+    "notes": "Drafted first 3 English A1 explanations in de (adjectives, articles-basic, basic-linkers) under sources/en/translations/de/items/ with source_hash & verbatim English > quotes.",
+    "status": "done",
     "priority": "high"
   },
   {
     "id": "explain-es",
     "area": "i18n",
     "title": "Draft the first three missing English A1 explanations in es",
-    "notes": "Run npm run tracker:missing -- --locale es --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
-    "status": "todo",
+    "notes": "Drafted first 3 English A1 explanations in es (adjectives, articles-basic, basic-linkers) under sources/en/translations/es/items/ with source_hash & verbatim English > quotes.",
+    "status": "done",
     "priority": "high"
   },
   {
     "id": "explain-fr",
     "area": "i18n",
     "title": "Draft the first three missing English A1 explanations in fr",
-    "notes": "Run npm run tracker:missing -- --locale fr --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
-    "status": "todo",
+    "notes": "Drafted first 3 English A1 explanations in fr (adjectives, articles-basic, basic-linkers) under sources/en/translations/fr/items/ with source_hash & verbatim English > quotes.",
+    "status": "done",
     "priority": "high"
   },
   {
@@ -587,16 +587,16 @@
     "id": "hints",
     "area": "practice",
     "title": "Add progressive hints after a wrong answer",
-    "notes": "Add progressive 1st-wrong-attempt hints in scripts/studio/client.js (quiz()) without revealing q.answer; cover in apps/site/test/studio.test.ts.",
-    "status": "todo",
+    "notes": "Added non-spoiler progressive hint button and post-mistake hint block (buildQuizHint) in scripts/studio/client.js without leaking q.answer.",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "retry",
     "area": "practice",
     "title": "Offer a retry queue for missed questions",
-    "notes": "Offer an in-session retry queue for missed items in scripts/studio/client.js + session.js without altering state.first stats; test in apps/site/test/studio.test.ts.",
-    "status": "todo",
+    "notes": "Added Retry missed mode in scripts/studio/client.js report() preserving state.first first-attempt stats; tested in apps/site/test/studio-quiz.test.ts.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -627,8 +627,8 @@
     "id": "vocab-due",
     "area": "study",
     "title": "Schedule vocabulary reviews by rating",
-    "notes": "Upgrade boolean vocab flag map in scripts/studio/level-hub.js (rateAgain/Review/Known) to due timestamps; test day boundaries & reset in Vitest.",
-    "status": "todo",
+    "notes": "Added backward-compatible SRS timestamps (isVocabKnown, isVocabDue, nextVocabSchedule) and due-first queue ordering in scripts/studio/level-hub.js; tested in apps/site/test/level-hub.test.ts.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -771,8 +771,8 @@
     "id": "payload",
     "area": "performance",
     "title": "Measure per-level compressed payloads",
-    "notes": "Report largest assets and set a reviewed baseline.",
-    "status": "todo",
+    "notes": "Added zero-dependency scripts/dev/measure-payload.mjs (--json supported); baseline 9.87 MB raw / 1.75 MB gzip across 15 dist/ pages.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -787,8 +787,8 @@
     "id": "logout",
     "area": "privacy",
     "title": "Test account switching on a shared browser",
-    "notes": "Verify progress isolation across two users and guest mode.",
-    "status": "todo",
+    "notes": "Added apps/site/test/privacy-isolation.test.ts verifying cross-course rejection, local precedence, guest/User A/User B scoped key isolation, and expired session handling.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -875,16 +875,16 @@
     "id": "chapter-analysis",
     "area": "practice",
     "title": "Group chapter mistakes by objective",
-    "notes": "Group missed chapter items by objective slug in scripts/studio/client.js report(), linking each topic back to its lesson while keeping report history intact.",
-    "status": "todo",
+    "notes": "Added pure analyzeChapterMistakes(run) in scripts/studio/session.js and grouped lesson error links inside report() in scripts/studio/client.js.",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "chapter-retake",
     "area": "practice",
     "title": "Offer a fresh chapter retake",
-    "notes": "Rotate exercise families on retake inside scripts/studio/session.js chapterQueue() without repeating IDs; test short banks in apps/site/test/rotation.test.ts.",
-    "status": "todo",
+    "notes": "Extended chapterQueue() in scripts/studio/session.js with preferRotate family rotation and ID deduplication across consecutive retakes.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -899,8 +899,8 @@
     "id": "quiz-announce",
     "area": "accessibility",
     "title": "Announce question number and feedback",
-    "notes": "Test a screen reader with both written and multiple-choice prompts.",
-    "status": "todo",
+    "notes": "Added aria-live=\"polite\" .sr-only.quiz-announce status region inside quiz() in scripts/studio/client.js announcing question progress and feedback.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -1027,33 +1027,33 @@
     "id": "de-a2-syllabus-draft",
     "area": "curriculum",
     "title": "Draft German A2 syllabus skeleton and 3 starter lessons (Perfekt, modal verbs, dative)",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Keep ready:false until reviewed; document sources in sources/de/SOURCES.md and verify via npm run verify."
+    "notes": "Created sources/de/a2-draft.json (ready:false, 18-objective DAG syllabus, and 3 starter draft lessons: de-a2-modal-verbs, de-a2-perfekt, de-a2-dative with distinct examItems)."
   },
   {
     "id": "listening-en-a1-a2-links",
     "area": "listening",
     "title": "Populate verified EN A1 & A2 external listening links in level-modules.mjs",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Fill EN_LISTENING[A1/A2] in scripts/studio/level-modules.mjs (link-only, free, transcripted); log provenance in sources/en/SOURCES.md & ATTRIBUTIONS.md."
+    "notes": "Populated 6 free link-only listening resources for EN A1 (3) and A2 (3) in EN_LISTENING in scripts/studio/level-modules.mjs."
   },
   {
     "id": "listening-en-b1-c2-links",
     "area": "listening",
     "title": "Populate verified EN B1-C2 external listening links in level-modules.mjs",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
-    "notes": "Fill EN_LISTENING[B1..C2] in scripts/studio/level-modules.mjs; verify zero paywalls/copies and record in sources/en/SOURCES.md."
+    "notes": "Populated 11 free link-only listening resources for EN B1 (3), B2 (3), C1 (3), and C2 (2) in EN_LISTENING in scripts/studio/level-modules.mjs."
   },
   {
     "id": "listening-hub-ui",
     "area": "ui",
     "title": "Render external listening cards, level tags, and completion toggles in level-hub.js",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Update renderListeningView() in scripts/studio/level-hub.js to display link-only cards with rel=\"noopener noreferrer\" & polyglotta.listening progress."
+    "notes": "Updated renderListeningView() in scripts/studio/level-hub.js to render link-only cards with CEFR pill, type badge, provider, rel=\"noopener noreferrer\", and completion toggles."
   },
   {
     "id": "vocab-cross-level-index",
@@ -1075,25 +1075,25 @@
     "id": "account-modal-i18n-table",
     "area": "i18n",
     "title": "Extract hardcoded IT/EN strings from scripts/ui/account.js into keyed table",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
-    "notes": "Replace inline t(\"it\",\"en\") calls in scripts/ui/account.js with a keyed dictionary defaulting safely to EN; keep DOM APIs only."
+    "notes": "Extracted core account modal chrome into self-contained ACCOUNT_I18N dictionary (27 keys) in scripts/ui/account.js with EN fallback and pure DOM APIs."
   },
   {
     "id": "account-modal-i18n-eu",
     "area": "i18n",
     "title": "Translate Account modal strings for de, es, fr, nl, pl, pt, ru, tr",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
-    "notes": "Populate extracted account.js dictionary keys for 8 European locales; mark draft in docs/SCORECARD.md notes & verify npm run verify."
+    "notes": "Translated ACCOUNT_I18N core chrome keys for de, es, fr, nl, pl, pt, ru, and tr in scripts/ui/account.js; verified in apps/site/test/account-contrib.test.ts."
   },
   {
     "id": "account-modal-i18n-rtl-cjk",
     "area": "i18n",
     "title": "Translate Account modal strings for ar, hi, ja, ko, zh and verify RTL layout",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
-    "notes": "Complete remaining 5 locales in account.js and check dialog direction/overflow on 390px screens via npm run screenshots."
+    "notes": "Translated ACCOUNT_I18N core chrome keys for ar, hi, ja, ko, and zh plus dialog.dir=\"rtl\" support for Arabic in scripts/ui/account.js."
   },
   {
     "id": "ui-audit-themes-contrast",
@@ -1149,7 +1149,7 @@
     "title": "Wire automated dist/ broken-link checker into .github/workflows/ci.yml",
     "status": "done",
     "priority": "medium",
-    "notes": "Ensure CI runs apps/site/test/links-and-parity.test.ts after building dist/ and fails on dead internal hrefs or missing #anchors."
+    "notes": "Confirmed .github/workflows/ci.yml runs npm run studio and npm test (executing apps/site/test/links-and-parity.test.ts) plus stale and payload checks."
   },
   {
     "id": "ci-stale-translation-check",
@@ -1157,7 +1157,7 @@
     "title": "Report stale content_translations in CI via tracker.mjs",
     "status": "done",
     "priority": "low",
-    "notes": "Add non-mutating check invoking scripts/dev/tracker.mjs (source_hash stale count) in .github/workflows/ci.yml with actionable file paths."
+    "notes": "Added read-only scripts/dev/check-stale-translations.mjs reporting content_translations status by locale (currently 0 stale) and wired into .github/workflows/ci.yml."
   },
   {
     "id": "rich-table-header-scope",
@@ -1182,5 +1182,133 @@
     "status": "done",
     "priority": "medium",
     "notes": "Updated all 15 locales in scripts/studio/ui-strings.js from stale /api/agent/translations to /api/contrib/guide and pg_pat_* contrib:read/write tokens."
+  },
+  {
+    "id": "shared-browser-logout-clear",
+    "area": "privacy",
+    "title": "Add optional \"clear local progress\" checkbox on logout for shared browsers",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "scripts/ui/account.js clearSession() currently removes only polyglotta.session.v1; offer opt-in wipe of polyglotta.studio/vocab/listening keys without affecting normal logout."
+  },
+  {
+    "id": "tracker-taxonomy-de-es-fr-sync",
+    "area": "docs",
+    "title": "Recognize content/en/in/<locale>/taxonomy/ drafts inside tracker.mjs",
+    "status": "done",
+    "priority": "high",
+    "notes": "Updated scripts/dev/tracker.mjs to scan sources/en/translations/<locale>/items/<slug>.md draft translations with source_hash without triggering unconfigured Astro locale validation."
+  },
+  {
+    "id": "listening-hub-copy-15-langs",
+    "area": "i18n",
+    "title": "Add active listening card description & open button copy in ui-strings.js",
+    "status": "todo",
+    "priority": "low",
+    "notes": "Add listeningActiveDesc and openListening keys across all 15 locales in scripts/studio/ui-strings.js so Hub listening card switches copy when listenItems.length > 0."
+  },
+  {
+    "id": "de-a2-wire-studio",
+    "area": "curriculum",
+    "title": "Wire reviewed German A2 lessons from sources/de/a2-draft.json into Studio",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "After human review of sources/de/a2-draft.json, flip A2 ready:true via scripts/landing/german-preview.mjs & scripts/studio/build.mjs and update portals/datasets."
+  },
+  {
+    "id": "grammar-b1-batch-2",
+    "area": "grammar",
+    "title": "Enrich 3 more plain English B1 lessons (gerund-infinitive, have-to, etc.)",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Run npm run tracker:next -- --kind rich --level B1 --limit 3. Add bilingual IT/EN Markdown table, standalone callouts, and self-check in sources/en/pilot/B1.json."
+  },
+  {
+    "id": "grammar-b2-batch-2",
+    "area": "grammar",
+    "title": "Enrich 3 more plain English B2 lessons via tracker:next",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Run npm run tracker:next -- --kind rich --level B2 --limit 3. Add bilingual IT/EN Markdown table, standalone callouts, and self-check in sources/en/pilot/B2.json."
+  },
+  {
+    "id": "grammar-c1-batch-2",
+    "area": "grammar",
+    "title": "Enrich 3 more plain English C1 lessons via tracker:next",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Run npm run tracker:next -- --kind rich --level C1 --limit 3. Add bilingual IT/EN Markdown table, standalone callouts, and self-check in sources/en/pilot/C1.json."
+  },
+  {
+    "id": "grammar-c2-batch-2",
+    "area": "grammar",
+    "title": "Enrich 3 more plain English C2 lessons via tracker:next",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Run npm run tracker:next -- --kind rich --level C2 --limit 3. Add bilingual IT/EN Markdown table, standalone callouts, and self-check in sources/en/pilot/C2.json."
+  },
+  {
+    "id": "explain-de-batch-2",
+    "area": "i18n",
+    "title": "Draft next 3 English A1 explanations in German (de)",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Stage drafts under sources/en/translations/de/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim."
+  },
+  {
+    "id": "explain-es-batch-2",
+    "area": "i18n",
+    "title": "Draft next 3 English A1 explanations in Spanish (es)",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Stage drafts under sources/en/translations/es/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim."
+  },
+  {
+    "id": "explain-fr-batch-2",
+    "area": "i18n",
+    "title": "Draft next 3 English A1 explanations in French (fr)",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Stage drafts under sources/en/translations/fr/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim."
+  },
+  {
+    "id": "de-vocab-a1-expand",
+    "area": "vocabulary",
+    "title": "Expand German A1 vocabulary module by 20 high-frequency words",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Add 20 unique de-a1-* entries with noun articles (der/die/das), IT/EN glosses, and original examples in scripts/studio/level-modules.mjs."
+  },
+  {
+    "id": "de-listening-a1-links",
+    "area": "listening",
+    "title": "Populate 3 verified free German A1 listening links in DE_LISTENING",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Add link-only free public German A1 resources (e.g. DW Nicos Weg, Slow German) in scripts/studio/level-modules.mjs and log in sources/de/SOURCES.md."
+  },
+  {
+    "id": "words-a2-15",
+    "area": "vocabulary",
+    "title": "Add 15 more English A2 vocabulary entries (travel, health, work)",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Add 15 unique en-a2-* entries in scripts/studio/level-modules.mjs with bilingual glosses & original examples; verify TSV export."
+  },
+  {
+    "id": "words-b1-15",
+    "area": "vocabulary",
+    "title": "Add 15 more English B1 vocabulary entries (opinions, environment)",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Add 15 unique en-b1-* entries in scripts/studio/level-modules.mjs with bilingual glosses & original examples; verify TSV export."
+  },
+  {
+    "id": "payload-budget-ci",
+    "area": "performance",
+    "title": "Add soft gzip payload budget warnings to measure-payload.mjs",
+    "status": "todo",
+    "priority": "low",
+    "notes": "Flag any level page exceeding 350 KB gzip in scripts/dev/measure-payload.mjs while keeping baseline (currently ~248 KB max on en/b1)."
   }
 ]

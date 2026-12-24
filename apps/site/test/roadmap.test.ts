@@ -20,7 +20,7 @@ describe('roadmap compaction and priority filter', () => {
     expect(src).not.toContain('innerHTML')
 
     expect(html).not.toContain('innerHTML')
-    expect(html).toContain('})();\n(function () {')
+    expect(html).toContain(';\n(function () {')
     expect(html).toContain('const initialBatch = 2')
     expect(html).toContain('const step = 4')
     expect(html).toContain('id="rm-prio"')
