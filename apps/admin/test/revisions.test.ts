@@ -201,6 +201,53 @@ test('rolling back a single revision restores prev_payload and returns 409 on re
   sql.close()
 })
 
+test('optimistic concurrency rejects stale base_revision and If-Match with 409 returning both payloads', async () => {
+  const initialItem = { slug: 'be-positive', title: 'Be positive', level: 'A1' }
+  const { api, items, sql } = fixture({ items: { 'be-positive': initialItem } })
+
+  const getRes = await api('items/be-positive', { token: 'admin' })
+  expect(getRes.status).toBe(200)
+  const etag = getRes.headers.get('ETag')
+  expect(etag).toMatch(/^"[0-9a-f]{64}"$/)
+  const baseHash = etag!.replace(/^"|"$/g, '')
+
+  // First save succeeds with matching base_revision and returns next revision_hash
+  const v2 = { slug: 'be-positive', title: 'Be positive v2', level: 'A1' }
+  const okRes = await api('items/be-positive', {
+    token: 'admin',
+    method: 'PUT',
+    body: { ...v2, base_revision: baseHash },
+  })
+  expect(okRes.status).toBe(200)
+  const okBody = (await okRes.json()) as { success: boolean; revision_id: string; revision_hash: string }
+  expect(okBody.success).toBe(true)
+  expect(okBody.revision_hash).toMatch(/^[0-9a-f]{64}$/)
+  expect(items.get('be-positive')).toEqual(v2)
+
+  // Stale save with old base_revision fails with 409 and returns both current & proposed
+  const vStale = { slug: 'be-positive', title: 'Stale overwrite', level: 'A1' }
+  const conflictRes = await api('items/be-positive', {
+    token: 'admin',
+    method: 'PUT',
+    body: { ...vStale, base_revision: baseHash },
+  })
+  expect(conflictRes.status).toBe(409)
+  const conflictBody = (await conflictRes.json()) as {
+    conflict: boolean
+    base_revision: string
+    current_revision: string
+    current: unknown
+    proposed: unknown
+  }
+  expect(conflictBody.conflict).toBe(true)
+  expect(conflictBody.base_revision).toBe(baseHash)
+  expect(conflictBody.current_revision).toBe(okBody.revision_hash)
+  expect(conflictBody.current).toEqual(v2)
+  expect(conflictBody.proposed).toEqual(vStale)
+  expect(items.get('be-positive')).toEqual(v2)
+  sql.close()
+})
+
 test('rolling back a brand-new item with null prev_payload marks reverted with prev_payload_missing', async () => {
   const { api, sql } = fixture()
   const saveRes = await api('items/brand-new', {

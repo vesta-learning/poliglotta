@@ -58,13 +58,23 @@ describe('FsBackend Storage', () => {
 })
 
 describe('Admin orientation', () => {
+  it('redirects root / to /admin so Access guards the dashboard surface', async () => {
+    const {default: worker} = await import('../src/index.ts')
+    const response = await worker.fetch(new Request('https://local.test/'), {DB: {} as D1Database})
+    expect(response.status).toBe(302)
+    expect(response.headers.get('Location')).toBe('/admin')
+  })
+
   it('serves guidance without a session and avoids HTML injection sinks', async () => {
     const {default: worker} = await import('../src/index.ts')
-    const response = await worker.fetch(new Request('https://local.test/admin'), {DB: {} as D1Database})
-    const page = await response.text()
-    expect(page).toContain('Guida admin')
-    expect(page).toContain('dist/index.html')
-    expect(page).not.toContain('innerHTML')
+    for (const p of ['/admin', '/admin/']) {
+      const response = await worker.fetch(new Request(`https://local.test${p}`), {DB: {} as D1Database})
+      expect(response.status).toBe(200)
+      const page = await response.text()
+      expect(page).toContain('Guida admin')
+      expect(page).toContain('dist/index.html')
+      expect(page).not.toContain('innerHTML')
+    }
   })
 
   it('disables bootstrap without an explicitly configured secret', async () => {

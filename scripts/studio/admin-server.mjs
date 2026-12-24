@@ -670,6 +670,26 @@ export function studioServer(
             ? null
             : (typeof editedRaw === 'string' ? editedRaw : JSON.stringify(editedRaw)).slice(0, 20000)
         const teacherId = String(sessionUser || 'local-admin')
+        if (typeof parsed.base_verdict_id === 'string' && parsed.base_verdict_id.trim()) {
+          const latest = db
+            .prepare(
+              'SELECT id, verdict, edited_payload, note, created_at FROM teacher_verdicts WHERE record_id = ? ORDER BY rowid DESC LIMIT 1',
+            )
+            .get(recordId)
+          if (latest && latest.id !== parsed.base_verdict_id.trim()) {
+            return json(
+              {
+                error: 'Conflitto di revisione: esiste già un verdetto più recente per questa voce',
+                conflict: true,
+                base_verdict_id: parsed.base_verdict_id.trim(),
+                current_verdict_id: latest.id,
+                current: latest,
+                proposed: { verdict, edited_payload: editedPayload, note: note || null },
+              },
+              409,
+            )
+          }
+        }
         db.prepare(
           "INSERT OR IGNORE INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, 'local-only', 'admin', 1, ?)",
         ).run(teacherId, teacherId.includes('@') ? teacherId : `${teacherId}@local.test`, new Date().toISOString())

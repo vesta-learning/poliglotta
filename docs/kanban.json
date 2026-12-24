@@ -205,7 +205,7 @@
     "title": "Promote German A1 migration and wire A2 draft once reviewed",
     "status": "todo",
     "priority": "medium",
-    "notes": "A1 already has 10 starter lessons (german-preview.mjs) and A2 draft skeleton (sources/de/a2-draft.json). Remaining work tracked in de-a1-grammar-migration & de-a2-wire-studio."
+    "notes": "Umbrella tracker: split into de-a1-grammar-migration, de-a2-wire-studio, de-a2-vocab-20, de-a2-listening-3, de-a1-vocab-20, de-a1-listening-extra-3. Keep ready:false for A2 until human-reviewed."
   },
   {
     "id": "additional-courses-it-de-es-ja-zh",
@@ -579,7 +579,7 @@
     "id": "ambiguous",
     "area": "practice",
     "title": "Audit A1 items with multiple plausible answers",
-    "notes": "Audit content/en/questions/ for multi-answer items. Document IDs, accepted variants & grading checks in apps/site/test/quiz.test.ts; run npm test.",
+    "notes": "Scope: run scripts/dev/audit-english-review.mjs and inspect A1 items in content/en/questions/ where multiple distractors could be grammatically valid; propose stricter distractors or accepted variants (preserving > quotes in taxonomy/).",
     "status": "todo",
     "priority": "medium"
   },
@@ -643,7 +643,7 @@
     "id": "quality",
     "area": "audio",
     "title": "Review synthetic speech for homographs",
-    "notes": "Compare noun and verb readings and record ambiguous examples.",
+    "notes": "Scope: test Web Speech API TTS playback in scripts/studio/rich-content.js on EN homographs (read, lead, tear, wind, bow, live, close, minute) across Chrome/Safari/Firefox voices and document any phonetic overrides needed.",
     "status": "todo",
     "priority": "medium"
   },
@@ -651,7 +651,7 @@
     "id": "mobile",
     "area": "audio",
     "title": "Check playback on iOS Safari and Android Chrome",
-    "notes": "Test repeated taps, interrupted playback and missing voices.",
+    "notes": "Scope: manual device test on real iOS Safari and Android Chrome checking TTS audio unlock on first tap, background/resume behavior, and play button affordance inside Studio lessons.",
     "status": "todo",
     "priority": "medium"
   },
@@ -675,7 +675,7 @@
     "id": "screen-reader",
     "area": "accessibility",
     "title": "Audit live feedback with a screen reader",
-    "notes": "Check quiz results, progress and missing translations.",
+    "notes": "Scope: test VoiceOver/NVDA announcements for quiz feedback (aria-live), missing-translation badges, verdict lock banner during editing, and theme/locale switchers; record fixes in follow-up tasks.",
     "status": "todo",
     "priority": "medium"
   },
@@ -739,7 +739,7 @@
     "id": "conflicts",
     "area": "admin",
     "title": "Explain concurrent draft edits",
-    "notes": "Preserve both copies and test recovery.",
+    "notes": "Scope: update docs/ARCHITECTURE.md and admin UI guidance explaining how ETag/base_revision and base_verdict_id prevent silent concurrent overwrites with HTTP 409 recovery payloads. Verify: docs link check + npm run verify.",
     "status": "todo",
     "priority": "medium"
   },
@@ -795,7 +795,7 @@
     "id": "first-pr",
     "area": "docs",
     "title": "Walk through a first contribution on a clean fork",
-    "notes": "Record setup issues and verify the proposed patch locally.",
+    "notes": "Scope: validate CONTRIBUTING.md from a clean fork perspective (npm run -s kanban -- next, edit 1 small task, npm run tracker:sync, npm run verify, PR template) and fix any missing commands or stale paths.",
     "status": "todo",
     "priority": "medium"
   },
@@ -939,7 +939,7 @@
     "id": "mobile-admin",
     "area": "ui",
     "title": "Review long drafts on a phone",
-    "notes": "Check the editor toolbar, keyboard and version history at narrow widths.",
+    "notes": "Scope: test editing multi-blank questions and long markdown explanations on a 390px phone viewport in scripts/studio/portal.js; verify toolbar wrapping, sticky footer absence, and locked evaluation card readability.",
     "status": "todo",
     "priority": "medium"
   },
@@ -947,7 +947,7 @@
     "id": "history-e2e",
     "area": "quality",
     "title": "Run back and forward tests in WebKit and Firefox",
-    "notes": "Cover nested chapters, resume and stale attempts.",
+    "notes": "Scope: run browser back/forward navigation across /, /en/, /en/a1/, grammar lesson, vocab flashcards, and listening hub in WebKit and Firefox; verify URL hash/state and scroll bookmark restoration.",
     "status": "todo",
     "priority": "medium"
   },
@@ -1131,9 +1131,9 @@
     "id": "cf-access-admin-only-check",
     "area": "infra",
     "title": "Verify Cloudflare Zero Trust Access targets admin.poliglotta.org/admin only",
-    "status": "todo",
+    "status": "done",
     "priority": "high",
-    "notes": "Checked live 2026-12-24: https://admin.poliglotta.org/api/health and /api/contrib/guide both return HTTP 302 redirecting to Cloudflare Access login. Action needed in Cloudflare Zero Trust dashboard: scope Access policy strictly to admin.poliglotta.org/admin so /api/* stays reachable publicly."
+    "notes": "Verified live 2026-12-24: /api/health (200 ok), /api/contrib/guide (200), /api/leaderboard (200), OPTIONS/GET with Origin https://poliglotta.org (200 + ACAO), protected APIs return 401, /admin & /admin/ return 302 to Cloudflare Access login. Root / now redirects 302 -> /admin in apps/admin/src/index.ts."
   },
   {
     "id": "audio-mp3-playback-rate",
@@ -1251,25 +1251,25 @@
     "id": "explain-de-batch-2",
     "area": "i18n",
     "title": "Draft next 3 English A1 explanations in German (de)",
-    "status": "todo",
+    "status": "done",
     "priority": "high",
-    "notes": "Stage drafts under sources/en/translations/de/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim."
+    "notes": "Stage drafts under sources/en/translations/de/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim. Authored all three source-hashed drafts; all English example quotes preserved. Human linguistic approval remains pending; drafts are not published as reviewed content."
   },
   {
     "id": "explain-es-batch-2",
     "area": "i18n",
     "title": "Draft next 3 English A1 explanations in Spanish (es)",
-    "status": "todo",
+    "status": "done",
     "priority": "high",
-    "notes": "Stage drafts under sources/en/translations/es/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim."
+    "notes": "Stage drafts under sources/en/translations/es/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim. Authored all three source-hashed drafts; all English example quotes preserved. Human linguistic approval remains pending; drafts are not published as reviewed content."
   },
   {
     "id": "explain-fr-batch-2",
     "area": "i18n",
     "title": "Draft next 3 English A1 explanations in French (fr)",
-    "status": "todo",
+    "status": "done",
     "priority": "high",
-    "notes": "Stage drafts under sources/en/translations/fr/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim."
+    "notes": "Stage drafts under sources/en/translations/fr/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim. Authored all three source-hashed drafts; all English example quotes preserved. Human linguistic approval remains pending; drafts are not published as reviewed content."
   },
   {
     "id": "de-vocab-a1-expand",
@@ -1317,7 +1317,7 @@
     "status": "todo",
     "priority": "high",
     "title": "Export approved D1 community contributions into Git PR-ready patches",
-    "notes": "Add scripts/dev/export-approved-contrib.mjs reading approved rows from /api/contrib/submissions (or D1 snapshot), writing canonical content/ or sources/ files with source_hash, validating via npm run validate, and outputting a git patch summary without auto-pushing."
+    "notes": "Scope: add scripts/dev/export-contrib-patch.mjs reading approved rows from D1/SQLite contrib_submissions export JSON and emitting a unified diff / branch-ready file map for content/<iso>/** and sources/<iso>/translations/** preserving line 1 and > quotes. Verify: unit test in apps/site/test/ + npm run audit:public."
   },
   {
     "id": "cloud-sync-conflict-merge",
@@ -1325,7 +1325,7 @@
     "status": "todo",
     "priority": "high",
     "title": "Merge remote cloud progress non-destructively using session.js mergeProgress",
-    "notes": "In scripts/ui/account.js pull handler, replace blind localStorage overwrite with union/local-wins merge for polyglotta.studio.*, polyglotta.vocab.* (SRS timestamps), and polyglotta.listening.* keys while preserving legacy backups."
+    "notes": "Scope: wire scripts/ui/account.js cloud sync pull/push to merge remote progress with local state using scripts/studio/session.js mergeProgress (union completed lessons, keep newer bookmarks, union deduped testHistory, preserve SRS objects) instead of blind overwrite. Verify: Vitest coverage in apps/site/test/account-contrib.test.ts."
   },
   {
     "id": "contrib-onboarding-wizard",
@@ -1333,15 +1333,15 @@
     "status": "todo",
     "priority": "high",
     "title": "Add step-by-step learner & LLM contributor guide card inside dist/api/",
-    "notes": "Expand scripts/dev/api-page.mjs with clear side-by-side flows: (1) guest/normal user voting, (2) pg_pat_* LLM API flow, and (3) GitHub fork + kanban PR flow, noting Cloudflare Access status and approval steps."
+    "notes": "Scope: add a clear 3-step visual onboarding card inside dist/api/ (guest signup -> mint pg_pat_* -> copy-paste LLM prompt or Fork+Kanban PR) using DOM APIs only and linking directly to /roadmap/ and /downloads/. Verify: apps/site/test/contracts.test.ts + npm run verify."
   },
   {
     "id": "admin-conflict-base-revision",
     "area": "admin",
-    "status": "todo",
+    "status": "done",
     "priority": "high",
     "title": "Check base revision hash before saving concurrent edits in D1/local admin",
-    "notes": "In apps/admin/src/routes/revisions.ts and scripts/studio/admin-server.mjs, reject stale saves with HTTP 409 returning both payloads so scripts/studio/portal.js can show a diff recovery dialog instead of silently overwriting."
+    "notes": "Implemented SHA-256 computeRevisionHash + ETag on GET and optional If-Match/base_revision 409 Conflict check returning { conflict, base_revision, current_revision, current, proposed } in apps/admin/src/routes/items.ts & revisions.ts, plus optional base_verdict_id 409 guard in scripts/studio/admin-server.mjs. Tested in apps/admin/test/revisions.test.ts."
   },
   {
     "id": "qa-en-a1-ch1-intro",
@@ -1606,5 +1606,117 @@
     "priority": "low",
     "title": "Create sources/it/SOURCES.md and CEFR A1 syllabus skeleton",
     "notes": "Follow docs/NEW_LANGUAGE_GUIDE.md to document CC BY 4.0 / public-domain Italian references and draft an unpublished A1 DAG skeleton (ready:false)."
+  },
+  {
+    "id": "admin-root-redirect-live-check",
+    "area": "infra",
+    "status": "todo",
+    "priority": "high",
+    "title": "Verify live https://admin.poliglotta.org/ returns 302 -> /admin after Worker deploy",
+    "notes": "After deploying apps/admin Worker, run curl -I https://admin.poliglotta.org/ and confirm HTTP 302 Location: /admin, /admin -> 302 Cloudflare Access, and /api/health -> 200 ok."
+  },
+  {
+    "id": "admin-conflict-modal-ui",
+    "area": "admin",
+    "status": "todo",
+    "priority": "high",
+    "title": "Show diff recovery banner in portal.js on HTTP 409 revision conflict",
+    "notes": "In scripts/studio/portal.js, pass base_verdict_id on POST /verdicts (and base_revision on D1 PUT /api/items|questions) and render a pure-DOM side-by-side reload/overwrite conflict banner when the server returns 409. Verify: Vitest + screenshot check."
+  },
+  {
+    "id": "contrib-e2e-smoke",
+    "area": "api",
+    "status": "todo",
+    "priority": "high",
+    "title": "Add end-to-end Vitest smoke for signup -> pg_pat_* -> submit -> vote -> verdict -> Elo",
+    "notes": "In apps/admin/test/contributions.test.ts, cover the full learner + AI contributor loop: register account, mint pg_pat_* token, fetch /api/contrib/tasks, submit CC BY 4.0 draft, cast weighted vote from a second user, issue teacher verdict, verify Elo ledger delta."
+  },
+  {
+    "id": "contrib-token-ui-expiry",
+    "area": "api",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Show last_used_at, copyable curl/prompt snippet, and revoke confirmation for pg_pat_* tokens",
+    "notes": "Enhance the personal token panel in scripts/ui/account.js using pure DOM APIs so contributors immediately see token activity and a ready-to-paste Authorization header snippet. Verify: apps/site/test/account-contrib.test.ts."
+  },
+  {
+    "id": "de-a1-listening-extra-3",
+    "area": "listening",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Add 3 more verified free German A1 listening links in DE_LISTENING.A1",
+    "notes": "Expand scripts/studio/level-modules.mjs DE_LISTENING.A1 from 3 to 6 free, legal external links (no paywalls/logins) and record every URL, attribution, and reuse scope in sources/de/SOURCES.md. Verify: apps/site/test/german-course.test.ts."
+  },
+  {
+    "id": "de-a1-vocab-20",
+    "area": "vocabulary",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Expand DE_A1_VOCAB from 36 to 56 high-frequency German A1 entries",
+    "notes": "Add 20 distinct A1 words (everyday verbs, time expressions, food, numbers/places) with article/plural notes and simple DE/IT/EN glosses in scripts/studio/level-modules.mjs. Verify: apps/site/test/german-course.test.ts."
+  },
+  {
+    "id": "en-a2-qa-ch1",
+    "area": "content",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Editorial QA English A2 Chapter 1 questions for ambiguity and IT/EN alignment",
+    "notes": "Inspect A2 Chapter 1 items/pools via scripts/studio/ or content/en/; verify accepted answers, distractor fairness, and IT/EN explanation accuracy. Do not copy copyrighted banks."
+  },
+  {
+    "id": "en-a2-qa-ch2",
+    "area": "content",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Editorial QA English A2 Chapter 2 questions for ambiguity and IT/EN alignment",
+    "notes": "Inspect A2 Chapter 2 items/pools; verify accepted answers, distractor fairness, and IT/EN explanation accuracy."
+  },
+  {
+    "id": "grammar-a2-batch-7",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Enrich 3 more plain English A2 lessons with structured tables and callouts",
+    "notes": "Run npm run tracker:next -- --kind rich --level A2 --limit 5, enrich 3 lessons with standalone [!TIP]/[!NOTE]/[!WARNING]/[!COMPARE] callouts and markdown tables, then run npm run tracker:sync and npm run verify."
+  },
+  {
+    "id": "grammar-b1-batch-6",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Enrich 3 more plain English B1 lessons with structured tables and callouts",
+    "notes": "Run npm run tracker:next -- --kind rich --level B1 --limit 5, enrich 3 lessons with standalone callouts and markdown tables, then run npm run tracker:sync and npm run verify."
+  },
+  {
+    "id": "i18n-ui-rtl-audit-ar",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Audit Arabic (ar) RTL layout across Home, Level Hub, Studio, Account, and Roadmap",
+    "notes": "Run headless Chromium screenshots with polyglotta.ui=ar on desktop and 390x844 mobile; verify dir=ltr isolation on code/example spans, mirrored breadcrumbs/arrows, and zero horizontal overflow."
+  },
+  {
+    "id": "downloads-schema-smoke",
+    "area": "quality",
+    "status": "todo",
+    "priority": "low",
+    "title": "Verify dist/downloads/ JSON and SQLite exports match tracker.sqlite counts",
+    "notes": "Run npm run export:datasets and cross-check record counts between dist/downloads/manifest.json, SQLite tables, and docs/tracker.sqlite. Add assertion to apps/site/test/downloads.test.ts if missing."
+  },
+  {
+    "id": "tracker-sync-ci-guard",
+    "area": "infra",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Guard docs/SCORECARD.md task counts against drift from docs/kanban.json",
+    "notes": "Add a fast test in apps/site/test/downloads.test.ts verifying kanban.json status totals match the summary line inside docs/SCORECARD.md so PRs never forget npm run tracker:sync."
+  },
+  {
+    "id": "explain-pt-batch-2",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Draft 3 more English A1 grammar explanations in Portuguese (pt)",
+    "notes": "Follow explain-pt using npm run tracker:missing -- --locale pt --level A1 --limit 10; record CC BY 4.0 provenance and run npm run tracker:sync."
   }
 ]

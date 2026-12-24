@@ -36,6 +36,35 @@ async function readOptionalJson(req: Request): Promise<Record<string, unknown>> 
   }
 }
 
+export async function computeRevisionHash(payload: unknown): Promise<string> {
+  if (payload === null || payload === undefined) return 'empty'
+  const raw = typeof payload === 'string' ? payload : JSON.stringify(payload)
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+export function extractBaseRevision(req: Request, body: unknown): string | null {
+  const ifMatch = req.headers.get('If-Match')
+  if (ifMatch) {
+    const cleaned = ifMatch.trim().replace(/^W\//i, '').replace(/^"|"$/g, '').trim()
+    if (cleaned) return cleaned
+  }
+  if (body && typeof body === 'object' && !Array.isArray(body)) {
+    const candidate = (body as Record<string, unknown>).base_revision
+    if (typeof candidate === 'string' && candidate.trim()) return candidate.trim()
+  }
+  return null
+}
+
+export function stripBaseRevision(body: unknown): unknown {
+  if (body && typeof body === 'object' && !Array.isArray(body) && 'base_revision' in body) {
+    const copy = { ...(body as Record<string, unknown>) }
+    delete copy.base_revision
+    return copy
+  }
+  return body
+}
+
 export async function recordRevision(db: D1Database, input: RecordRevisionInput): Promise<string> {
   const id = crypto.randomUUID()
   const createdAt = new Date().toISOString()

@@ -515,7 +515,7 @@ FROM lessons
 GROUP BY level
 ORDER BY level;`
 
-  const themeScript = `${THEME_TOGGLE_SCRIPT}
+  const themeScript = `${THEME_TOGGLE_SCRIPT};
 (function () {
   document.querySelectorAll('[data-flip-card]').forEach(function (card) {
     var front = card.querySelector('.dl-flip-front')

@@ -408,8 +408,13 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         return await handleTeacherVerdict(req, env.DB, utente)
       }
 
+      // Redirect root to /admin so Cloudflare Zero Trust Access guards the entire dashboard surface
+      if (path === '/') {
+        return new Response(null, { status: 302, headers: { Location: '/admin' } })
+      }
+
       // Dashboard Admin completa
-      if (path === '/' || path === '/admin') {
+      if (path === '/admin' || path === '/admin/') {
         const html = `<!DOCTYPE html>
 <html lang="it">
 <head>

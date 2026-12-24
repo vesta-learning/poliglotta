@@ -1,10 +1,13 @@
 import type { ContentStorage } from '../backend/storage.ts'
-import { recordRevision } from './revisions.ts'
+import { computeRevisionHash, extractBaseRevision, recordRevision, stripBaseRevision } from './revisions.ts'
 
 export async function handleGetItem(slug: string, storage: ContentStorage): Promise<Response> {
   const data = await storage.leggiItem(slug)
   if (!data) return new Response(JSON.stringify({ error: 'Item non trovato' }), { status: 404 })
-  return new Response(JSON.stringify(data))
+  const revisionHash = await computeRevisionHash(data)
+  return new Response(JSON.stringify(data), {
+    headers: { 'Content-Type': 'application/json', ETag: `"${revisionHash}"` },
+  })
 }
 
 export async function handleSalvaItem(
@@ -14,7 +17,9 @@ export async function handleSalvaItem(
   db: D1Database,
   utente: any,
 ): Promise<Response> {
-  const payload = await req.json()
+  const rawBody = await req.json()
+  const baseRevision = extractBaseRevision(req, rawBody)
+  const payload = stripBaseRevision(rawBody)
   if (utente.ruolo !== 'admin') {
     // Every editor needs independent review, including legacy trusted accounts.
     const id = crypto.randomUUID()
@@ -37,7 +42,23 @@ export async function handleSalvaItem(
 
   const current = await storage.leggiItem(slug)
   const prevPayload = current !== null && current !== undefined ? JSON.stringify(current) : null
+  const currentHash = await computeRevisionHash(current)
+  if (baseRevision && baseRevision !== currentHash) {
+    return Response.json(
+      {
+        error: 'Conflitto di revisione: il contenuto è stato modificato nel frattempo',
+        conflict: true,
+        base_revision: baseRevision,
+        current_revision: currentHash,
+        current: current ?? null,
+        proposed: payload,
+      },
+      { status: 409 },
+    )
+  }
   await storage.salvaItem(slug, payload)
+  const nextPayload = JSON.stringify(payload)
+  const nextHash = await computeRevisionHash(nextPayload)
   const revisionId = await recordRevision(db, {
     item_slug: slug,
     tipo: 'item',
@@ -45,15 +66,20 @@ export async function handleSalvaItem(
     approved_by: utente.id,
     proposal_id: null,
     prev_payload: prevPayload,
-    next_payload: JSON.stringify(payload),
+    next_payload: nextPayload,
   })
-  return new Response(JSON.stringify({ success: true, revision_id: revisionId }))
+  return new Response(JSON.stringify({ success: true, revision_id: revisionId, revision_hash: nextHash }), {
+    headers: { 'Content-Type': 'application/json', ETag: `"${nextHash}"` },
+  })
 }
 
 export async function handleGetQuestions(slug: string, storage: ContentStorage): Promise<Response> {
   const data = await storage.leggiPool(slug)
   if (!data) return new Response(JSON.stringify({ error: 'Pool domande non trovato' }), { status: 404 })
-  return new Response(JSON.stringify(data))
+  const revisionHash = await computeRevisionHash(data)
+  return new Response(JSON.stringify(data), {
+    headers: { 'Content-Type': 'application/json', ETag: `"${revisionHash}"` },
+  })
 }
 
 export async function handleSalvaQuestions(
@@ -63,7 +89,9 @@ export async function handleSalvaQuestions(
   db: D1Database,
   utente: any,
 ): Promise<Response> {
-  const payload = await req.json()
+  const rawBody = await req.json()
+  const baseRevision = extractBaseRevision(req, rawBody)
+  const payload = stripBaseRevision(rawBody)
   if (utente.ruolo !== 'admin') {
     const id = crypto.randomUUID()
     const now = new Date().toISOString()
@@ -85,7 +113,23 @@ export async function handleSalvaQuestions(
 
   const current = await storage.leggiPool(slug)
   const prevPayload = current !== null && current !== undefined ? JSON.stringify(current) : null
+  const currentHash = await computeRevisionHash(current)
+  if (baseRevision && baseRevision !== currentHash) {
+    return Response.json(
+      {
+        error: 'Conflitto di revisione: il pool domande è stato modificato nel frattempo',
+        conflict: true,
+        base_revision: baseRevision,
+        current_revision: currentHash,
+        current: current ?? null,
+        proposed: payload,
+      },
+      { status: 409 },
+    )
+  }
   await storage.salvaPool(slug, payload)
+  const nextPayload = JSON.stringify(payload)
+  const nextHash = await computeRevisionHash(nextPayload)
   const revisionId = await recordRevision(db, {
     item_slug: slug,
     tipo: 'question',
@@ -93,7 +137,9 @@ export async function handleSalvaQuestions(
     approved_by: utente.id,
     proposal_id: null,
     prev_payload: prevPayload,
-    next_payload: JSON.stringify(payload),
+    next_payload: nextPayload,
   })
-  return new Response(JSON.stringify({ success: true, revision_id: revisionId }))
+  return new Response(JSON.stringify({ success: true, revision_id: revisionId, revision_hash: nextHash }), {
+    headers: { 'Content-Type': 'application/json', ETag: `"${nextHash}"` },
+  })
 }

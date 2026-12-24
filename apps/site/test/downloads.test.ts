@@ -199,6 +199,11 @@ it('renders each tracker task exactly once in its Kanban column and uses the tra
   }
 })
 
+it('separates theme toggle and flip-card IIFEs so downloads cards flip cleanly', () => {
+  const html = readFileSync('dist/downloads/index.html', 'utf8')
+  expect(html).toContain(';\n(function () {\n  document.querySelectorAll(\'[data-flip-card]\')')
+})
+
 it('keeps the contributor CLI, editable queue and tracker in sync', () => {
   const source = JSON.parse(readFileSync('docs/kanban.json','utf8'))
   const ready = JSON.parse(execFileSync('node',['scripts/dev/kanban.mjs'],{encoding:'utf8'}))
