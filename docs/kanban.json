@@ -355,8 +355,8 @@
     "id": "grammar-c1",
     "area": "grammar",
     "title": "Enrich the next three plain English C1 lessons",
-    "notes": "Run npm run tracker:next -- --kind rich --level C1 --limit 3. Add a contrast, context and an error check in both languages.",
-    "status": "todo",
+    "notes": "Enriched absolute-clause, advanced-comparison, and advanced-modals in sources/en/pilot/C1.json with bilingual IT/EN Markdown tables, callouts, and self-checks.",
+    "status": "done",
     "priority": "high"
   },
   {
@@ -387,8 +387,8 @@
     "id": "grammar-c2",
     "area": "grammar",
     "title": "Enrich the next three plain English C2 lessons",
-    "notes": "Run npm run tracker:next -- --kind rich --level C2 --limit 3. Add a contrast, context and an error check in both languages.",
-    "status": "todo",
+    "notes": "Enriched agent-recovery, attachment, and cohesion-rewrite in sources/en/pilot/C2.json with bilingual IT/EN Markdown tables, callouts, and self-checks.",
+    "status": "done",
     "priority": "high"
   },
   {
@@ -555,24 +555,24 @@
     "id": "conditional",
     "area": "grammar",
     "title": "Distinguish imagined present and past conditions",
-    "notes": "Enrich second-conditional (sources/en/pilot/B1.json) vs third-conditional (B2.json) with paired time/consequence scenarios in IT/EN; verify via npm run tracker:sync.",
-    "status": "todo",
+    "notes": "Enriched second-conditional (sources/en/pilot/B1.json) and third-conditional (B2.json) with paired time/consequence tables and contrasts in IT/EN.",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "register",
     "area": "grammar",
     "title": "Show polite requests in three registers",
-    "notes": "Enrich requests (sources/en/pilot/A2.json) and polite-implication/register-shift (C2.json) with 3-register request equivalents & audience notes; run npm run verify.",
-    "status": "todo",
+    "notes": "Enriched requests (sources/en/pilot/A2.json) and polite-implication (C2.json) with 3-register request equivalents and audience notes in IT/EN.",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "prepositions",
     "area": "grammar",
     "title": "Clarify at, in and on for locations",
-    "notes": "Enrich place-at-in (sources/en/pilot/A2.json) with a 3-stop journey contrasting at/in/on, linking A1 place.md. Keep IT/EN aligned; run npm run tracker:sync.",
-    "status": "todo",
+    "notes": "Enriched place-at-in in sources/en/pilot/A2.json with a 3-stop journey contrasting at, in, and on with bilingual IT/EN explanations.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -611,16 +611,16 @@
     "id": "backup-preview",
     "area": "study",
     "title": "Preview a JSON import before applying it",
-    "notes": "Add dry-run diff modal before mergeProgress() in scripts/studio/client.js (tools()), counting additions/conflicts without writing localStorage; test in studio.test.ts.",
-    "status": "todo",
+    "notes": "Added dry-run previewProgressImport() in scripts/studio/session.js and inline Apply/Cancel preview card in client.js tools() before writing localStorage.",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "vocab-backup",
     "area": "study",
     "title": "Include vocabulary progress in portable backups",
-    "notes": "Include polyglotta.vocab.<course>.<level>.v1 (client.js, level-hub.js) inside backup()/mergeProgress() in scripts/studio/session.js; keep old JSON valid; test isolation.",
-    "status": "todo",
+    "notes": "Extended backup() and mergeProgress() in scripts/studio/session.js and client.js to carry polyglotta.vocab.<course>.<level>.v1 with local-wins merge and legacy compatibility.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -635,8 +635,8 @@
     "id": "speed",
     "area": "audio",
     "title": "Offer a slower pronunciation control",
-    "notes": "Add 0.75x/1x speed toggle in scripts/studio/rich-content.js (speakText, utter.rate & audio.playbackRate) + level-hub.js controls; test in apps/site/test/rich-content.test.ts.",
-    "status": "todo",
+    "notes": "Added getAudioRate()/setAudioRate() (0.75x/1x) and createAudioRateToggle() in scripts/studio/rich-content.js applied to both MP3 and SpeechSynthesis.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -659,16 +659,16 @@
     "id": "focus",
     "area": "accessibility",
     "title": "Restore focus after closing study overlays",
-    "notes": "Restore opener focus on close for dialogs/overlays in scripts/ui/account.js and scripts/studio/client.js (search/notices); verify Escape & Tab return.",
-    "status": "todo",
+    "notes": "Captured opener element before dialog.showModal() and restored focus on close in scripts/ui/account.js; verified in apps/site/test/account-contrib.test.ts.",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "tables",
     "area": "accessibility",
     "title": "Improve grammar tables at 200 percent zoom",
-    "notes": "Add th.setAttribute(\"scope\",\"col\") in scripts/studio/rich-content.js and check .rich-table-wrap overflow at 200% zoom via npm run screenshots.",
-    "status": "todo",
+    "notes": "Added scope=\"col\" table headers and max-width/overflow-x containment on .rich-table-wrap in scripts/studio/studio.css to prevent horizontal overflow at 200% zoom.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -683,16 +683,16 @@
     "id": "motion",
     "area": "accessibility",
     "title": "Audit reduced motion across card transitions",
-    "notes": "Add .vocab-flashcard-inner (scripts/studio/studio.css) to @media (prefers-reduced-motion: reduce) alongside .anki-flip-inner and verify inert faces.",
-    "status": "todo",
+    "notes": "Disabled 3D flip transitions for both .anki-flip-inner and .vocab-flashcard-inner under prefers-reduced-motion: reduce in scripts/studio/studio.css.",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "search-empty",
     "area": "ui",
     "title": "Suggest alternatives for empty searches",
-    "notes": "Enhance scripts/studio/client.js empty-search state with reset-filter CTA and suggested terms; localize via scripts/studio/ui-strings.js (15 locales).",
-    "status": "todo",
+    "notes": "Added Reset filters button and up to 4 chapter-derived quick-search chips in searchView() empty state in scripts/studio/client.js.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -707,16 +707,16 @@
     "id": "print",
     "area": "ui",
     "title": "Prepare a printable lesson stylesheet",
-    "notes": "Add @media print stylesheet in scripts/studio/studio.css hiding shell/dock/controls and preserving lesson examples & .rich-table cleanly; verify print preview.",
-    "status": "todo",
+    "notes": "Added @media print stylesheet in scripts/studio/studio.css hiding shell/navigation/audio controls and keeping lesson text, callouts, and tables crisp black-on-white.",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "draft-guard",
     "area": "admin",
     "title": "Warn before leaving a modified draft",
-    "notes": "Extend dirty check beyond modal close (scripts/studio/portal.js) to filters, lesson arrows, course switch, logo link, and beforeunload; test cancel/confirm flows.",
-    "status": "todo",
+    "notes": "Added activeDraftDirty tracking, confirmLeaveDraft(), and beforeunload guard across portal.js navigation, filters, course/lang selects, logo, and lesson arrows.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -731,8 +731,8 @@
     "id": "compare",
     "area": "admin",
     "title": "Highlight word changes between two revisions",
-    "notes": "Upgrade whole-field <del>/<ins> in scripts/studio/versions.js to token/word-level diff preserving punctuation & bidi/RTL text safely; add unit test in versions.test.ts.",
-    "status": "todo",
+    "notes": "Exported Unicode/RTL-safe LCS diffWords() in scripts/studio/versions.js and rendered inline <bdi dir=\"auto\"> <del>/<ins> diffs using pure DOM APIs; tested in versions.test.ts.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -811,8 +811,8 @@
     "id": "schema",
     "area": "data",
     "title": "Version the public dataset schema",
-    "notes": "Add a committed v1 export fixture and compatibility test in apps/site/test/downloads.test.ts covering scripts/dev/export-datasets.mjs schema_version=1 JSON & SQLite meta.",
-    "status": "todo",
+    "notes": "Added committed inline v1 export schema compatibility test (schema_version=1 JSON bundle + SQLite meta) in apps/site/test/downloads.test.ts.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -827,16 +827,16 @@
     "id": "de-articles",
     "area": "curriculum",
     "title": "Add German A1 definite article practice",
-    "notes": "Expand de-articles in scripts/landing/german-preview.mjs with nominative der/die/das + plural drills & bilingual feedback; run npm run verify.",
-    "status": "todo",
+    "notes": "Expanded de-articles in scripts/landing/german-preview.mjs with gender/plural table cues, standalone callout, and 3 extra nominative drills (4 total questions).",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "de-verbs",
     "area": "curriculum",
     "title": "Teach German present tense word order",
-    "notes": "Expand de-v2 in scripts/landing/german-preview.mjs with statement vs yes/no & W-question word-order contrasts (IT/EN); run npm run verify.",
-    "status": "todo",
+    "notes": "Expanded de-v2 in scripts/landing/german-preview.mjs with statement/W-question/yes-no contrast table, standalone callout, and 3 extra word-order drills (4 total).",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -859,8 +859,8 @@
     "id": "a2-quantity",
     "area": "grammar",
     "title": "Teach countable and uncountable quantities",
-    "notes": "Note: much-many/some-any live in A1 (content/en/in/) and quantifiers (few/little) lives in sources/en/pilot/B1.json. Enrich B1 quantifiers or verify A1 shopping-list check without touching A1 > quotes.",
-    "status": "todo",
+    "notes": "Enriched quantifiers (sources/en/pilot/B1.json) with countable/uncountable table (many/much/a few/a little/few/little), shopping list, and bilingual self-check.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -979,8 +979,8 @@
     "id": "de-chapter-bank",
     "area": "curriculum",
     "title": "Expand German chapter assessments",
-    "notes": "Add dedicated German exam items (separate from practice) in scripts/landing/german-preview.mjs & scripts/studio/build.mjs; verify scoring/backup in apps/site/test/.",
-    "status": "todo",
+    "notes": "Added 2 dedicated independent examItems per lesson across all 10 German A1 lessons in scripts/landing/german-preview.mjs; verified in apps/site/test/german-course.test.ts.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -1011,9 +1011,9 @@
     "id": "de-a1-core-lessons",
     "area": "curriculum",
     "title": "Add 5 more German A1 starter lessons (haben, regular verbs, accusative, numbers, time)",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Extend scripts/landing/german-preview.mjs with richIt/richEn tables & callouts; update sources/de/SOURCES.md and run npm run tracker:sync."
+    "notes": "Added 5 new German A1 lessons (de-haben, de-regular-verbs, de-accusative, de-numbers, de-time) with bilingual tables/callouts, practice drills, and ES review notes."
   },
   {
     "id": "de-a1-grammar-migration",
@@ -1123,9 +1123,9 @@
     "id": "contrib-crowd-vote-ui",
     "area": "ui",
     "title": "Add learner-facing crowd-vote UI for /api/contrib/submissions/:id/vote",
-    "status": "todo",
+    "status": "done",
     "priority": "high",
-    "notes": "Expose peer review queue calling GET /api/contrib/submissions & POST /:id/vote (apps/admin/src/routes/contributions.ts) for signed-in learners."
+    "notes": "Added collapsible Community votes panel in scripts/ui/account.js calling GET /api/contrib/submissions and POST /:id/vote with CC BY/AI pills; tested in account-contrib.test.ts."
   },
   {
     "id": "cf-access-admin-only-check",
@@ -1139,9 +1139,9 @@
     "id": "audio-mp3-playback-rate",
     "area": "audio",
     "title": "Add playbackRate control (0.75x/1x) for MP3-first pronunciation clips",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Sync rate across both Audio(src).playbackRate and SpeechSynthesisUtterance.rate in scripts/studio/rich-content.js; test in rich-content.test.ts."
+    "notes": "Synced audio.playbackRate (MP3) and SpeechSynthesisUtterance.rate via polyglotta.audioRate.v1 in scripts/studio/rich-content.js; tested in rich-content.test.ts."
   },
   {
     "id": "ci-broken-links-hook",
@@ -1165,22 +1165,22 @@
     "title": "Set scope=\"col\" on generated grammar table headers in rich-content.js",
     "status": "done",
     "priority": "low",
-    "notes": "Update appendTable() in scripts/studio/rich-content.js to set scope=\"col\" on <th> cells; assert in apps/site/test/rich-content.test.ts."
+    "notes": "Set scope=\"col\" on all generated <th> cells in appendTable() in scripts/studio/rich-content.js; covered by apps/site/test/rich-content.test.ts."
   },
   {
     "id": "vocab-srs-motion-fix",
     "area": "accessibility",
     "title": "Disable vocabulary flashcard 3D flip transition under prefers-reduced-motion",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
-    "notes": "Add .vocab-flashcard-inner (scripts/studio/studio.css) to @media (prefers-reduced-motion: reduce) alongside .anki-flip-inner."
+    "notes": "Added .vocab-flashcard and .vocab-flashcard-inner to @media (prefers-reduced-motion: reduce) in scripts/studio/studio.css."
   },
   {
     "id": "admin-contrib-docs-sync",
     "area": "docs",
     "title": "Reconcile UI_STRINGS contrib API URL (/api/agent/translations vs /api/contrib/*)",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Update scripts/studio/ui-strings.js across all 15 locales to point contributors to /api/contrib/guide & pg_pat_* flow (matching api-page.mjs)."
+    "notes": "Updated all 15 locales in scripts/studio/ui-strings.js from stale /api/agent/translations to /api/contrib/guide and pg_pat_* contrib:read/write tokens."
   }
 ]
