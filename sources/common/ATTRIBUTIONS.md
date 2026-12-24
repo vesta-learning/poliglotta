@@ -65,3 +65,32 @@ Every time you add a language course, vocabulary list, or listening module:
 [eSpeak NG](https://github.com/espeak-ng/espeak-ng) (GPL-3.0-or-later) synthesizes original lesson examples and vocabulary during the build. [LAME](https://lame.sourceforge.io/) (LGPL) optionally encodes the output. Only generated audio is served. No executable or voice database is bundled.
 
 The additional English A1–C2 vocabulary cards, glosses, examples and A1 practice items are original Poliglotta material (CC BY 4.0). Levels are editorial estimates pending review.
+
+## External Media & Attribution Examples
+
+Use the copy-paste templates below when adding entries to `sources/<iso>/SOURCES.md` or this register.
+
+### 1. Link-Only External Resource (Copyrighted Media)
+
+Use this template for podcasts, radio broadcasts, YouTube videos, or editorial websites where Poliglotta **links out only** and never mirrors audio, video, thumbnails, or transcripts:
+
+```markdown
+- **Title:** <Exact resource or episode title>
+- **URL:** https://example.org/resource
+- **Owner / Publisher:** <Organization or creator name>
+- **Access type:** Link-only (free public web access; no login or paywall required)
+- **Rights note:** All rights reserved by the publisher. Poliglotta links externally only — zero audio, video, or transcript excerpts are mirrored or copied.
+- **Verified date:** YYYY-MM-DD
+```
+
+### 2. Reusable CC-Compatible Resource (CC BY 4.0 / CC0 / Public Domain)
+
+Use this template whenever importing, adapting, or deriving structured data from an open-licensed corpus, wordlist, image, or text:
+
+```markdown
+- **Source URL:** https://example.org/dataset
+- **License (SPDX / URL):** CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/) | CC0-1.0 | Public Domain
+- **Author / Attribution text:** <Creator / Organization (Year). *Work Title*.>
+- **Modification note:** <What Poliglotta changed, e.g. "Selected A1 subset, added original Italian glosses and example sentences" or "Unmodified">
+- **Reuse scope:** <Where used, e.g. "English A1 vocabulary lemma selection; verified compatible with Poliglotta CC BY 4.0 content license">
+```
