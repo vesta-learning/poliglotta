@@ -4,6 +4,8 @@ This license applies to Poliglotta's original educational content, curricula,
 explanations, translations, and generated open datasets (`content/`, `locales/`,
 `sources/`, and `dist/downloads/`).
 
+This grant covers only material Poliglotta can license. External listening links do not grant rights to the linked audio or text. The English selection references include separately licensed frequency lists. Check [English provenance](../sources/en/SOURCES.md) and the [attribution register](../sources/common/ATTRIBUTIONS.md) before reuse. An item-level rights and teaching review is still open.
+
 Canonical legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 Human-readable deed: https://creativecommons.org/licenses/by/4.0/
 

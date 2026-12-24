@@ -30,7 +30,7 @@ const config = {
   token: get('CLOUDFLARE_API_TOKEN'),
   accountId: get('CLOUDFLARE_ACCOUNT_ID'),
   zoneName: get('CLOUDFLARE_ZONE_NAME', 'poliglotta.org'),
-  adminHost: get('CLOUDFLARE_ADMIN_HOST', 'admin.poliglotta.org'),
+  adminHost: get('CLOUDFLARE_ADMIN_HOST', 'staff.poliglotta.org'),
   workerName: get('CLOUDFLARE_ADMIN_WORKER', 'poliglotta-admin'),
   dbName: get('CLOUDFLARE_D1_NAME', 'poliglotta-admin-db'),
 }

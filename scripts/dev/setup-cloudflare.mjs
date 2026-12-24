@@ -29,7 +29,7 @@ const config = {
   accountId: get('CLOUDFLARE_ACCOUNT_ID'),
   zoneName: get('CLOUDFLARE_ZONE_NAME', 'poliglotta.org'),
   project: get('CLOUDFLARE_PAGES_PROJECT', 'poliglotta'),
-  adminHost: get('CLOUDFLARE_ADMIN_HOST', 'admin.poliglotta.org'),
+  adminHost: get('CLOUDFLARE_ADMIN_HOST', 'staff.poliglotta.org'),
   accessEmails: get('CLOUDFLARE_ACCESS_EMAILS')
     .split(',')
     .map((e) => e.trim().toLowerCase())

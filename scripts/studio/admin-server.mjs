@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { privateDir } from './private.mjs'
 import { LOGO_INNER } from '../ui/brand.mjs'
+import { handleReviewConfidence, handleTeacherVerdict } from '../../apps/admin/src/routes/reputation.ts'
 import worker from '../../apps/admin/src/index.ts'
 
 function createD1Adapter(sql) {
@@ -238,7 +239,7 @@ export function studioServer(
       'Content-Security-Policy':
         "default-src 'none'; script-src 'nonce-" +
         nonce +
-        "'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://admin.poliglotta.org; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://staff.poliglotta.org; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
     }
     function send(status, text = '', type = 'text/plain') {
       res.writeHead(status, { ...headers, 'Content-Type': type + '; charset=utf-8' })
@@ -456,6 +457,18 @@ export function studioServer(
         headers['Location'] = homeUrl
         return send(303)
       }
+      const allowedRoles = ['student', 'contributor', 'moderator', 'teacher', 'editor', 'admin']
+      const parseRoles = value => {
+        const requested = Array.isArray(value) ? value : [value]
+        return requested.length && requested.every(role => allowedRoles.includes(role))
+          ? allowedRoles.filter(role => requested.includes(role)) : null
+      }
+      const userRoles = row => parseRoles([row.ruolo, ...db.prepare('SELECT role FROM user_roles WHERE user_id = ?').all(row.id).map(item => item.role)])
+      const saveRoles = (id, roles) => {
+        db.prepare('UPDATE utenti SET ruolo = ? WHERE id = ?').run(roles.at(-1), id)
+        db.prepare('DELETE FROM user_roles WHERE user_id = ?').run(id)
+        for (const role of roles.slice(0, -1)) db.prepare('INSERT INTO user_roles(user_id,role) VALUES (?,?)').run(id, role)
+      }
       if (path === '/local-users') {
         if (!post) {
           const q = (parsedUrl.searchParams.get('q') || '').trim().toLowerCase()
@@ -476,6 +489,7 @@ export function studioServer(
               username: row.username ?? null,
               email: row.email,
               ruolo: row.ruolo,
+              ruoli: userRoles(row),
               trusted: Boolean(row.trusted),
               suspended: Boolean(row.suspended),
               xp: Number(row.xp) || 0,
@@ -488,8 +502,9 @@ export function studioServer(
         const rawUser = String(parsed.username || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '')
         const username = rawUser.length >= 3 ? rawUser.slice(0, 30) : 'test_' + crypto.randomUUID().slice(0, 6)
         const email = String(parsed.email || `${username}@local.test`).trim().toLowerCase()
-        const allowed = new Set(['student', 'contributor', 'moderator', 'teacher', 'editor', 'admin'])
-        const ruolo = allowed.has(parsed.ruolo) ? parsed.ruolo : 'student'
+        const ruoli = parseRoles(parsed.ruoli ?? parsed.ruolo ?? 'student')
+        if (!ruoli) return json({ error: 'Ruolo non valido' }, 400)
+        const ruolo = ruoli.at(-1)
         const id = crypto.randomUUID()
         const now = new Date().toISOString()
         db.prepare('INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, ?, ?, 0, ?)').run(
@@ -504,16 +519,17 @@ export function studioServer(
           username,
           now,
         )
-        return json({ id, username, email, ruolo, created_at: now }, 201)
+        saveRoles(id, ruoli)
+        return json({ id, username, email, ruolo, ruoli, created_at: now }, 201)
       }
       const localUserRoleMatch = path.match(/^\/local-users\/([a-zA-Z0-9_-]+)\/role$/)
       if (localUserRoleMatch && post) {
         const parsed = JSON.parse(body || '{}')
-        const allowed = new Set(['student', 'contributor', 'moderator', 'teacher', 'editor', 'admin'])
-        if (!allowed.has(parsed.ruolo)) return json({ error: 'Ruolo non valido' }, 400)
-        const resUpd = db.prepare('UPDATE utenti SET ruolo = ? WHERE id = ?').run(parsed.ruolo, localUserRoleMatch[1])
-        if (!resUpd.changes) return json({ error: 'Utente non trovato' }, 404)
-        return json({ id: localUserRoleMatch[1], ruolo: parsed.ruolo })
+        const ruoli = parseRoles(parsed.ruoli ?? parsed.ruolo)
+        if (!ruoli) return json({ error: 'Ruolo non valido' }, 400)
+        if (!db.prepare('SELECT id FROM utenti WHERE id = ?').get(localUserRoleMatch[1])) return json({ error: 'Utente non trovato' }, 404)
+        saveRoles(localUserRoleMatch[1], ruoli)
+        return json({ id: localUserRoleMatch[1], ruolo: ruoli.at(-1), ruoli })
       }
       const localUserUpdateMatch = path.match(/^\/local-users\/([a-zA-Z0-9_-]+)(?:\/update)?$/)
       if (localUserUpdateMatch && ((req.method === 'PATCH') || (post && path.endsWith('/update')))) {
@@ -521,11 +537,12 @@ export function studioServer(
         const existing = db.prepare('SELECT id, ruolo, trusted FROM utenti WHERE id = ?').get(uid)
         if (!existing) return json({ error: 'Utente non trovato' }, 404)
         const parsed = JSON.parse(body || '{}')
-        const allowed = new Set(['student', 'contributor', 'moderator', 'teacher', 'editor', 'admin'])
-        const nextRole = parsed.ruolo !== undefined ? (allowed.has(parsed.ruolo) ? parsed.ruolo : null) : existing.ruolo
+        const ruoli = parsed.ruoli !== undefined || parsed.ruolo !== undefined ? parseRoles(parsed.ruoli ?? parsed.ruolo) : userRoles(existing)
+        const nextRole = ruoli?.at(-1)
         if (!nextRole) return json({ error: 'Ruolo non valido' }, 400)
         const nextTrusted = parsed.trusted !== undefined ? (parsed.trusted ? 1 : 0) : existing.trusted
-        db.prepare('UPDATE utenti SET ruolo = ?, trusted = ? WHERE id = ?').run(nextRole, nextTrusted, uid)
+        saveRoles(uid, ruoli)
+        db.prepare('UPDATE utenti SET trusted = ? WHERE id = ?').run(nextTrusted, uid)
         let rep = db.prepare('SELECT xp, level FROM user_reputation WHERE user_id = ?').get(uid)
         let nextXp = rep ? Number(rep.xp) || 0 : 0
         let nextLevel = rep ? Number(rep.level) || 1 : 1
@@ -549,7 +566,7 @@ export function studioServer(
               'ON CONFLICT(user_id) DO UPDATE SET xp = excluded.xp, level = excluded.level, updated_at = excluded.updated_at',
           ).run(uid, nextXp, nextLevel, now)
         }
-        return json({ id: uid, ruolo: nextRole, trusted: Boolean(nextTrusted), xp: nextXp, level: nextLevel })
+        return json({ id: uid, ruolo: nextRole, ruoli, trusted: Boolean(nextTrusted), xp: nextXp, level: nextLevel })
       }
       const localUserActMatch = path.match(/^\/local-users\/([a-zA-Z0-9_-]+)\/activity$/)
       if (localUserActMatch && !post) {
@@ -567,7 +584,7 @@ export function studioServer(
         if (!u) return json({ error: 'Utente non trovato' }, 404)
         const votesRow = db.prepare('SELECT COUNT(*) AS n FROM question_votes WHERE user_id = ?').get(uid)
         return json({
-          user: { ...u, trusted: Boolean(u.trusted), suspended: Boolean(u.suspended), xp: Number(u.xp) || 0, level: Number(u.level) || 1 },
+          user: { ...u, ruoli: userRoles(u), trusted: Boolean(u.trusted), suspended: Boolean(u.suspended), xp: Number(u.xp) || 0, level: Number(u.level) || 1 },
           votes_count: Number(votesRow?.n) || 0,
           content_revisions: db.prepare('SELECT * FROM content_revisions WHERE author_id = ? ORDER BY created_at DESC LIMIT 100').all(uid),
           teacher_verdicts: db.prepare('SELECT * FROM teacher_verdicts WHERE teacher_id = ? ORDER BY created_at DESC LIMIT 100').all(uid),
@@ -596,7 +613,7 @@ export function studioServer(
         const target = db.prepare('SELECT id, ruolo FROM utenti WHERE id = ?').get(uid)
         if (!target) return json({ error: 'Utente non trovato' }, 404)
         if (target.ruolo === 'admin') return json({ error: 'Non puoi eliminare un account admin' }, 403)
-        for (const tbl of ['sessioni', 'user_profiles', 'user_progress', 'user_reputation', 'question_votes', 'profile_languages']) {
+        for (const tbl of ['sessioni', 'user_roles', 'user_profiles', 'user_progress', 'user_reputation', 'question_votes', 'profile_languages']) {
           db.prepare(`DELETE FROM ${tbl} WHERE user_id = ?`).run(uid)
         }
         const hasHistory =
@@ -655,6 +672,12 @@ export function studioServer(
         const info = db.prepare('DELETE FROM teacher_verdicts').run()
         return json({ cleared: Number(info.changes) || 0 })
       }
+      if (path === '/verdicts/confidence' && req.method === 'GET') {
+        const result = await handleReviewConfidence(new Request(origin + req.url), d1, {
+          id: String(sessionUser || 'local-admin'), email: String(sessionUser || 'local-admin'), ruolo: 'admin', trusted: true,
+        })
+        return json(await result.json(), result.status)
+      }
       if (path === '/verdicts' && req.method === 'GET') {
         const recordId = new URL(req.url, 'http://localhost').searchParams.get('record_id')?.trim() || ''
         const existsDraft = !ids.has(recordId) && Boolean(db.prepare('SELECT 1 FROM local_draft_items WHERE id = ? LIMIT 1').get(recordId))
@@ -702,12 +725,11 @@ export function studioServer(
         db.prepare(
           "INSERT OR IGNORE INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, 'local-only', 'admin', 1, ?)",
         ).run(teacherId, teacherId.includes('@') ? teacherId : `${teacherId}@local.test`, new Date().toISOString())
-        const verdictId = crypto.randomUUID()
-        const now = new Date().toISOString()
-        db.prepare(
-          'INSERT INTO teacher_verdicts (id, record_id, teacher_id, verdict, edited_payload, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        ).run(verdictId, recordId, teacherId, verdict, editedPayload, note || null, now)
-        return json({ verdict_id: verdictId, record_id: recordId, verdict, created_at: now }, 201)
+        const result = await handleTeacherVerdict(new Request(origin + '/api/review/verdict', {
+          method: 'POST', body: JSON.stringify({ record_id: recordId, verdict, edited_payload: editedPayload, note }),
+        }), d1, { id: teacherId, email: teacherId, ruolo: 'admin', trusted: true })
+        const payload = await result.json()
+        return json({ ...payload, created_at: new Date().toISOString() }, result.status)
       }
       if (path === '/reports') {
         if (post) {

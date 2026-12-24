@@ -1,6 +1,6 @@
 // Shared browser storage keys, API origin resolution, cloud session helper, and file: fallback bridge.
 
-export const DEFAULT_API_ORIGIN = 'https://admin.poliglotta.org'
+export const DEFAULT_API_ORIGIN = 'https://staff.poliglotta.org'
 
 export const STORAGE_KEYS = {
   ui: 'polyglotta.ui',

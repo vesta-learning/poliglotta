@@ -10,7 +10,7 @@ export async function listEditors(db: D1Database, user: Actor) {
       (SELECT count(*) FROM proposte p JOIN held_proposals h ON h.proposal=p.id
        WHERE p.user_id=u.id AND p.status='pending') AS held
     FROM utenti u LEFT JOIN suspended_editors s ON s.editor=u.id
-    WHERE u.ruolo='editor' ORDER BY u.id
+    WHERE (u.ruolo='editor' OR EXISTS (SELECT 1 FROM user_roles ur WHERE ur.user_id=u.id AND ur.role='editor')) ORDER BY u.id
   `,
     )
     .all()
@@ -44,7 +44,7 @@ export async function changeEditor(db: D1Database, user: Actor, id: string, req:
     INSERT INTO editor_events(actor,editor,action,reason,created_at)
     SELECT a.id,u.id,?,?,? FROM utenti a CROSS JOIN utenti u
     LEFT JOIN suspended_editors s ON s.editor=u.id
-    WHERE a.id=? AND a.ruolo='admin' AND u.id=? AND u.ruolo='editor'
+    WHERE a.id=? AND a.ruolo='admin' AND u.id=? AND (u.ruolo='editor' OR EXISTS (SELECT 1 FROM user_roles ur WHERE ur.user_id=u.id AND ur.role='editor'))
       AND (s.editor IS NOT NULL)=?
     RETURNING sequence,editor,action
   `,

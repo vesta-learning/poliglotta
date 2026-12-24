@@ -118,7 +118,7 @@ test('weighted voting, upsert, and priority queue ordering', async () => {
     body: { record_id: 'q-low', vote: 'bad' },
   })
   expect(v2.status).toBe(200)
-  expect(await v2.json()).toEqual({ record_id: 'q-low', vote: 'bad', weight: 0.5 })
+  expect(await v2.json()).toEqual({ record_id: 'q-low', vote: 'bad', weight: 1 })
 
   // student-hi votes 'good' on q-good (weight 2.5 -> -2.5 * 0.4 + 0 = -1.0)
   const v3 = await call('/api/votes', {
@@ -133,7 +133,7 @@ test('weighted voting, upsert, and priority queue ordering', async () => {
     body: { record_id: 'q-low', vote: 'good' },
   })
   expect(vUpsert.status).toBe(200)
-  expect(await vUpsert.json()).toEqual({ record_id: 'q-low', vote: 'good', weight: 0.5 })
+  expect(await vUpsert.json()).toEqual({ record_id: 'q-low', vote: 'good', weight: 1 })
 
   // Queue ordering: q-high (6.0) > q-low (-0.2) > q-good (-1.0)
   const qRes = await call('/api/review/queue', { token: 'tok-teacher-1' })
@@ -149,7 +149,7 @@ test('weighted voting, upsert, and priority queue ordering', async () => {
   }
   expect(qBody.queue.map((x) => x.record_id)).toEqual(['q-high', 'q-low', 'q-good'])
   expect(qBody.queue[0]).toMatchObject({ bad_votes: 1, good_votes: 0, priority_score: 6, verdicts_count: 0 })
-  expect(qBody.queue[1]).toMatchObject({ bad_votes: 0, good_votes: 1, priority_score: -0.2, verdicts_count: 0 })
+  expect(qBody.queue[1]).toMatchObject({ bad_votes: 0, good_votes: 1, priority_score: -0.4, verdicts_count: 0 })
   expect(qBody.queue[2]).toMatchObject({ bad_votes: 0, good_votes: 1, priority_score: -1, verdicts_count: 0 })
 
   sql.close()
@@ -218,7 +218,7 @@ test('teacher ground-truth verdicts settle aligned/misaligned voters and clamp c
   await call('/api/votes', { token: 'tok-student-lo', body: { record_id: 'q-e', vote: 'bad' } })
 
   const verdictEditRes = await call('/api/review/verdict', {
-    token: 'tok-mod-1',
+    token: 'tok-editor-1',
     body: { record_id: 'q-e', verdict: 'edited', edited_payload: '{"fix":true}', note: 'Corretto refuso' },
   })
   expect(verdictEditRes.status).toBe(201)
@@ -269,7 +269,7 @@ test('teacher ground-truth verdicts settle aligned/misaligned voters and clamp c
   sql.close()
 })
 
-test('multi-teacher consensus bonus rewards agreeing teachers and stacks with voter settlement', async () => {
+test('multi-teacher consensus bonus awards each account once per record', async () => {
   const { call, sql } = fixture()
 
   // teacher-2 also casts a vote on q-cons
@@ -309,7 +309,7 @@ test('multi-teacher consensus bonus rewards agreeing teachers and stacks with vo
       body: { record_id: 'q-cons', verdict: 'wrong' },
     })
   ).json()) as { consensus_teachers: number }
-  expect(v2.consensus_teachers).toBe(2)
+  expect(v2.consensus_teachers).toBe(1)
 
   const t1Rep = (await (await call('/api/reputation/me', { token: 'tok-teacher-1' })).json()) as {
     reputation: { credibility: number; xp: number; teacher_agreements: number }
@@ -320,17 +320,25 @@ test('multi-teacher consensus bonus rewards agreeing teachers and stacks with vo
     teacher_agreements: 1,
   })
 
-  // One settlement (+30) and one agreement (+40), regardless of repeated verdicts.
+  // Prior voter settlement precludes an additional consensus award.
   const t2Rep = (await (await call('/api/reputation/me', { token: 'tok-teacher-2' })).json()) as {
     reputation: { credibility: number; xp: number; teacher_agreements: number; level: number; badge: string }
   }
   expect(t2Rep.reputation).toMatchObject({
-    credibility: 1.25,
-    xp: 70,
-    teacher_agreements: 1,
+    credibility: 1.15,
+    xp: 30,
+    teacher_agreements: 0,
     level: 1,
     badge: 'Apprendista',
   })
+
+  // Changing verdicts cannot pay a second agreement bonus to an awarded reviewer.
+  await call('/api/review/verdict', { token: 'tok-teacher-1', body: { record_id: 'q-cons', verdict: 'edited' } })
+  await call('/api/review/verdict', { token: 'tok-teacher-2', body: { record_id: 'q-cons', verdict: 'edited' } })
+  await call('/api/votes', { token: 'tok-teacher-1', body: { record_id: 'q-cons', vote: 'bad' } })
+  await call('/api/review/verdict', { token: 'tok-teacher-2', body: { record_id: 'q-cons', verdict: 'wrong' } })
+  expect(sql.prepare("SELECT COUNT(*) AS n FROM reputation_events WHERE record_id = 'q-cons' AND user_id = 'teacher-1'").get()?.n).toBe(1)
+  expect(sql.prepare("SELECT COUNT(*) AS n FROM reputation_events WHERE record_id = 'q-cons' AND user_id = 'teacher-2'").get()?.n).toBe(1)
 
   // teacher-3 got no agreement bonus
   const t3Rep = (await (await call('/api/reputation/me', { token: 'tok-teacher-3' })).json()) as {
@@ -355,7 +363,7 @@ test('RBAC enforces 401 unauthenticated and 403 for non-reviewers, and admin HTM
   expect((await call('/api/review/verdict', { body: { record_id: 'q-1', verdict: 'correct' } })).status).toBe(401)
 
   // Students and editors -> 403 on review endpoints
-  for (const tok of ['tok-student-hi', 'tok-editor-1']) {
+  for (const tok of ['tok-student-hi', 'tok-mod-1']) {
     expect((await call('/api/review/queue', { token: tok })).status).toBe(403)
     expect(
       (await call('/api/review/verdict', { token: tok, body: { record_id: 'q-1', verdict: 'correct' } })).status,
@@ -363,7 +371,7 @@ test('RBAC enforces 401 unauthenticated and 403 for non-reviewers, and admin HTM
   }
 
   // Teacher, moderator, admin -> 200 on queue
-  for (const tok of ['tok-teacher-1', 'tok-mod-1', 'tok-admin-1']) {
+  for (const tok of ['tok-teacher-1', 'tok-editor-1', 'tok-admin-1']) {
     expect((await call('/api/review/queue', { token: tok })).status).toBe(200)
   }
 
@@ -478,10 +486,10 @@ test('extreme ratings, course isolation and neutral withdrawal', async () => {
   const queue = async (course: string) => (await call('/api/review/queue?course=' + course, { token })).json()
   expect((await cast('bad', 5)).status).toBe(400)
   expect((await cast('bad', 1)).status).toBe(200)
-  expect(await queue('de')).toMatchObject({queue: [{ priority_score: 4 }]})
+  expect(await queue('de')).toMatchObject({queue: [{ priority_score: 10 }]})
   expect(await queue('en')).toMatchObject({queue: []})
   await cast('good', 5)
-  expect(await queue('de')).toMatchObject({queue: [{ priority_score: -0.6 }]})
+  expect(await queue('de')).toMatchObject({queue: [{ priority_score: -1.8 }]})
   await cast('neutral', 3)
   expect(await queue('de')).toMatchObject({queue: []})
   sql.close()
@@ -523,5 +531,28 @@ test('teacher verdict updates Elo, writes audit ledger, and propagates trust cha
   expect(loMe.elo.rating).toBeGreaterThan(1000)
   expect(loMe.elo.chain_bonus).toBeGreaterThan(0)
 
+  sql.close()
+})
+
+test('multiple roles take one highest weight and own verdicts do not reward the voter', async () => {
+  const { call, sql } = fixture()
+  const token = 'tok-teacher-1'
+  await call('/api/admin/users/teacher-1/role', {
+    token: 'tok-admin-1', body: { ruoli: ['moderator', 'teacher', 'editor'] },
+  })
+  const me = await (await call('/api/me', { token })).json()
+  expect(me.user.ruoli).toEqual(['moderator', 'teacher', 'editor'])
+  const vote = await (await call('/api/votes', { token, body: { record_id: 'own', vote: 'good' } })).json()
+  expect(vote.weight).toBe(3)
+  const verdict = await (await call('/api/review/verdict', { token, body: { record_id: 'own', verdict: 'correct' } })).json()
+  expect(verdict.settled_voters).toBe(0)
+  expect(sql.prepare("SELECT COUNT(*) AS n FROM reputation_events WHERE user_id='teacher-1'").get()?.n).toBe(0)
+  const confidence = await (await call('/api/review/verdict?record_id=own&record_id=empty', { token })).json()
+  expect(confidence.items).toMatchObject([{ record_id: 'own', reliability_score: 71, good_weight: 0 }, { record_id: 'empty', reliability_score: 50 }])
+  await call('/api/review/verdict', { token, body: { record_id: 'own', verdict: 'wrong' } })
+  const updated = await (await call('/api/review/verdict?record_id=own', { token })).json()
+  const queue = await (await call('/api/review/queue', { token })).json()
+  expect(updated.items).toMatchObject([{ record_id: 'own', reliability_score: 29, good_weight: 0, correct_verdicts: 0, wrong_verdicts: 1 }])
+  expect(queue.queue).toMatchObject([{ record_id: 'own', reliability_score: 29, good_weight: 0, correct_verdicts: 0, wrong_verdicts: 1 }])
   sql.close()
 })

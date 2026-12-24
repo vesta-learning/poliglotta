@@ -1,3 +1,4 @@
+import { hasRole, roleVoteWeight } from '../lib/http.ts'
 import {
   DEFAULT_ELO,
   clampCredibility,
@@ -239,6 +240,9 @@ export async function applyReputationEvent(
       .bind(nextElo, nextMatches, nextWins, nextLosses, nextChainBonus, now, ev.userId),
   ])
 
+  if ((ev.votesAlignedDelta ?? 0) > 0) {
+    await db.prepare("UPDATE utenti SET ruolo = 'contributor' WHERE id = ? AND ruolo = 'student' AND (SELECT votes_aligned FROM user_reputation WHERE user_id = ?) >= 5").bind(ev.userId, ev.userId).run()
+  }
   return { applied: true }
 }
 
@@ -254,6 +258,7 @@ export async function propagateTrustChain(
     anchors: TrustAnchor[]
     excludeRecordId?: string
     excludeContributionId?: string
+    excludeUserId?: string
   },
 ): Promise<number> {
   if (!opts.anchors.length) return 0
@@ -309,6 +314,7 @@ export async function propagateTrustChain(
 
   let appliedCount = 0
   for (const u of updates) {
+    if (u.userId === opts.excludeUserId) continue
     if (u.credibilityDelta === 0 && u.eloDelta === 0 && u.xpDelta === 0) continue
     const res = await applyReputationEvent(db, {
       userId: u.userId,
@@ -368,7 +374,7 @@ export async function handleCastVote(
   }
 
   const rep = await ensureReputation(db, utente.id)
-  const weight = clampCredibility(rep.credibility)
+  const weight = Math.max(clampCredibility(rep.credibility), roleVoteWeight(utente))
   const id = crypto.randomUUID()
   const now = new Date().toISOString()
 
@@ -390,43 +396,62 @@ export async function handleCastVote(
   return Response.json({ record_id: recordId, vote, weight }, { status: 200 })
 }
 
+// A reviewer verdict supersedes that reviewer's crowd vote on the same record.
+function evidenceQuery(recordsSql: string, suffix: string): string {
+  return `WITH records AS (${recordsSql}),
+    latest AS (
+      SELECT t.record_id, t.teacher_id, t.verdict
+      FROM teacher_verdicts t
+      JOIN (SELECT tv.record_id, tv.teacher_id, MAX(tv.rowid) AS latest_id
+        FROM teacher_verdicts tv JOIN records r ON r.record_id = tv.record_id
+        GROUP BY tv.record_id, tv.teacher_id) l ON t.rowid = l.latest_id
+    ),
+    verdict_totals AS (
+      SELECT record_id, COUNT(*) AS verdicts_count,
+        SUM(verdict = 'correct') AS correct_verdicts,
+        SUM(verdict IN ('wrong', 'edited')) AS wrong_verdicts
+      FROM latest GROUP BY record_id
+    ),
+    votes AS (
+      SELECT qv.record_id,
+        SUM(qv.vote = 'bad') AS bad_votes, SUM(qv.vote = 'good') AS good_votes,
+        ROUND(SUM(qv.weight * CASE WHEN vr.rating = 1 THEN 3.0 WHEN vr.rating = 5 THEN -0.6
+          WHEN qv.vote = 'bad' THEN 2.0 ELSE -0.4 END) + SUM(qv.vote = 'bad'), 4) AS priority_score,
+        MAX(qv.created_at) AS latest_vote_at,
+        SUM(CASE WHEN qv.vote = 'good' THEN qv.weight ELSE 0 END) AS good_weight,
+        SUM(CASE WHEN qv.vote = 'bad' THEN qv.weight ELSE 0 END) AS bad_weight
+      FROM question_votes qv JOIN records r ON r.record_id = qv.record_id
+      LEFT JOIN vote_ratings vr USING(record_id,user_id)
+      LEFT JOIN latest l ON l.record_id = qv.record_id AND l.teacher_id = qv.user_id
+      WHERE l.teacher_id IS NULL
+      GROUP BY qv.record_id
+    )
+    SELECT r.record_id, COALESCE(v.bad_votes,0) AS bad_votes, COALESCE(v.good_votes,0) AS good_votes,
+      COALESCE(v.priority_score,0) AS priority_score, v.latest_vote_at,
+      COALESCE(t.verdicts_count,0) AS verdicts_count, COALESCE(t.correct_verdicts,0) AS correct_verdicts,
+      COALESCE(t.wrong_verdicts,0) AS wrong_verdicts, COALESCE(v.good_weight,0) AS good_weight,
+      COALESCE(v.bad_weight,0) AS bad_weight
+    FROM records r LEFT JOIN votes v ON v.record_id = r.record_id
+    LEFT JOIN verdict_totals t ON t.record_id = r.record_id ${suffix}`
+}
+
 export async function handlePriorityQueue(
   req: Request,
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
-  if (!REVIEWER_ROLES.has(utente.ruolo)) {
-    return Response.json({ error: 'Permessi docente/moderatore/admin richiesti' }, { status: 403 })
+  if (!hasRole(utente, REVIEWER_ROLES)) {
+    return Response.json({ error: 'Permessi docente/redattore/admin richiesti' }, { status: 403 })
   }
 
   const course = new URL(req.url).searchParams.get('course')
-  const where = course === 'de' ? "WHERE qv.record_id LIKE 'de-%'" :
-    course === 'en' ? "WHERE qv.record_id NOT LIKE 'de-%'" : ''
+  const where = course === 'de' ? "WHERE record_id LIKE 'de-%'" :
+    course === 'en' ? "WHERE record_id NOT LIKE 'de-%'" : ''
   const { results } = await db
-    .prepare(
-      `SELECT
-         qv.record_id,
-         SUM(CASE WHEN qv.vote = 'bad' THEN 1 ELSE 0 END) AS bad_votes,
-         SUM(CASE WHEN qv.vote = 'good' THEN 1 ELSE 0 END) AS good_votes,
-         ROUND(
-           SUM(qv.weight * CASE WHEN vr.rating = 1 THEN 3.0 WHEN vr.rating = 5 THEN -0.6
-             WHEN qv.vote = 'bad' THEN 2.0 ELSE -0.4 END)
-           + SUM(CASE WHEN qv.vote = 'bad' THEN 1 ELSE 0 END),
-           4
-         ) AS priority_score,
-         MAX(qv.created_at) AS latest_vote_at,
-         (SELECT COUNT(*) FROM teacher_verdicts tv WHERE tv.record_id = qv.record_id) AS verdicts_count,
-         (SELECT COUNT(*) FROM teacher_verdicts tv WHERE tv.record_id = qv.record_id AND tv.verdict = 'correct') AS correct_verdicts,
-         (SELECT COUNT(*) FROM teacher_verdicts tv WHERE tv.record_id = qv.record_id AND tv.verdict IN ('wrong', 'edited')) AS wrong_verdicts,
-         COALESCE(SUM(CASE WHEN qv.vote = 'good' THEN qv.weight ELSE 0 END), 0) AS good_weight,
-         COALESCE(SUM(CASE WHEN qv.vote = 'bad' THEN qv.weight ELSE 0 END), 0) AS bad_weight
-       FROM question_votes qv
-       LEFT JOIN vote_ratings vr USING(record_id,user_id)
-       ${where}
-       GROUP BY qv.record_id
-       ORDER BY priority_score DESC, latest_vote_at DESC
-       LIMIT 50`,
-    )
+    .prepare(evidenceQuery(
+      `SELECT record_id FROM (SELECT record_id FROM question_votes UNION SELECT record_id FROM teacher_verdicts) ${where}`,
+      'ORDER BY priority_score DESC, latest_vote_at DESC LIMIT 50',
+    ))
     .all<{
       record_id: string
       bad_votes: number
@@ -468,6 +493,8 @@ export async function handlePriorityQueue(
         correct_verdicts: correctVerdicts,
         wrong_verdicts: wrongVerdicts,
         reliability_score: reliabilityScore,
+        good_weight: goodWeight,
+        bad_weight: badWeight,
         crowd_status: crowd.status,
       }
     }),
@@ -479,8 +506,8 @@ export async function handleTeacherVerdict(
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
-  if (!REVIEWER_ROLES.has(utente.ruolo)) {
-    return Response.json({ error: 'Permessi docente/moderatore/admin richiesti' }, { status: 403 })
+  if (!hasRole(utente, REVIEWER_ROLES)) {
+    return Response.json({ error: 'Permessi docente/redattore/admin richiesti' }, { status: 403 })
   }
 
   const body = await readJsonObject(req)
@@ -529,33 +556,39 @@ export async function handleTeacherVerdict(
   const now = new Date().toISOString()
   const verdictId = crypto.randomUUID()
 
-  // Load distinct other teachers who previously submitted the same verdict on this record
+  // Consensus reflects each reviewer's latest verdict, including the incoming verdict.
   const { results: matchingTeachers } = await db
     .prepare(
-      `SELECT DISTINCT teacher_id
-       FROM teacher_verdicts
-       WHERE record_id = ? AND verdict = ? AND teacher_id != ?`,
+      `SELECT t.teacher_id
+       FROM teacher_verdicts t
+       WHERE t.record_id = ? AND t.verdict = ? AND t.teacher_id != ?
+         AND t.rowid = (SELECT MAX(v.rowid) FROM teacher_verdicts v
+           WHERE v.record_id = t.record_id AND v.teacher_id = t.teacher_id)`,
     )
     .bind(recordId, verdict, utente.id)
     .all<{ teacher_id: string }>()
 
-  const otherTeacherIds = (matchingTeachers ?? []).map((r) => r.teacher_id)
-  const previous = await db.prepare(
-    'SELECT 1 FROM teacher_verdicts WHERE record_id = ? AND teacher_id = ? AND verdict = ? LIMIT 1',
-  ).bind(recordId, utente.id, verdict).first()
-  // Each teacher earns the agreement bonus once per matching group.
-  const consensusTeacherIds = previous || !otherTeacherIds.length ? [] :
-    otherTeacherIds.length === 1 ? [utente.id, ...otherTeacherIds] : [utente.id]
+  const otherTeacherIds = (matchingTeachers ?? []).map(r => r.teacher_id)
+  const { results: settled } = await db.prepare(
+    `SELECT DISTINCT user_id FROM reputation_events
+     WHERE record_id = ? AND kind IN ('teacher_direct', 'teacher_consensus')`,
+  ).bind(recordId).all<{ user_id: string }>()
+  const settledIds = new Set((settled ?? []).map(r => r.user_id))
+  const consensusTeacherIds = otherTeacherIds.length
+    ? [utente.id, ...otherTeacherIds].filter(id => !settledIds.has(id))
+    : []
 
   // Load all unsettled votes on this record
   const { results: votes } = await db
     .prepare(`SELECT user_id, vote FROM question_votes q WHERE record_id = ?
       AND NOT EXISTS (SELECT 1 FROM teacher_verdicts v
-        WHERE v.record_id = q.record_id AND v.created_at >= q.created_at)`)
+        WHERE v.record_id = q.record_id AND (v.teacher_id = q.user_id OR v.created_at >= q.created_at))
+      AND NOT EXISTS (SELECT 1 FROM reputation_events e
+        WHERE e.kind IN ('teacher_direct', 'teacher_consensus') AND e.record_id = q.record_id AND e.user_id = q.user_id)`)
     .bind(recordId)
     .all<{ user_id: string; vote: 'good' | 'bad' }>()
 
-  const voterList = votes ?? []
+  const voterList = (votes ?? []).filter(v => v.user_id !== utente.id)
   const affectedIds = new Set<string>()
   for (const v of voterList) affectedIds.add(v.user_id)
   for (const tid of consensusTeacherIds) affectedIds.add(tid)
@@ -671,6 +704,7 @@ export async function handleTeacherVerdict(
       )
       .bind(verdictId, recordId, utente.id, verdict, editedPayload, note, now),
     ...ledgerStatements,
+
   ]
 
   for (const rep of repMap.values()) {
@@ -706,6 +740,7 @@ export async function handleTeacherVerdict(
     )
   }
 
+  statements.push(...voterList.map(v => db.prepare("UPDATE utenti SET ruolo = 'contributor' WHERE id = ? AND ruolo = 'student' AND (SELECT votes_aligned FROM user_reputation WHERE user_id = ?) >= 5").bind(v.user_id, v.user_id)))
   await db.batch(statements)
 
   // Teacher-anchored chained trust propagation (depth 1 & 2) to historically aligned peers
@@ -714,6 +749,7 @@ export async function handleTeacherVerdict(
     recordId,
     anchors,
     excludeRecordId: recordId,
+    excludeUserId: utente.id,
   })
 
   return Response.json(
@@ -747,7 +783,7 @@ export async function handleGetMyReputation(
       .bind(utente.id)
       .all(),
   ])
-  const voteWeight = eloVoteWeight(elo.rating, row.credibility)
+  const voteWeight = Math.max(eloVoteWeight(elo.rating, row.credibility), roleVoteWeight(utente))
   return Response.json({
     reputation: formatReputation(row),
     elo: {
@@ -777,4 +813,19 @@ export async function handleGetMyLedger(
     .bind(utente.id)
     .all()
   return Response.json({ events: results ?? [] })
+}
+
+export async function handleReviewConfidence(req: Request, db: D1Database, user: AuthUser): Promise<Response> {
+  if (!hasRole(user, REVIEWER_ROLES)) return Response.json({ error: 'Permessi insufficienti' }, { status: 403 })
+  const ids = [...new Set(new URL(req.url).searchParams.getAll('record_id'))]
+  if (!ids.length || ids.length > 100 || ids.some(id => !id || id.length > 200)) return Response.json({ error: 'record_id non valido' }, { status: 400 })
+  const { results } = await db.prepare(evidenceQuery(
+    'SELECT value AS record_id FROM json_each(?)',
+    'ORDER BY (SELECT key FROM json_each(?) WHERE value = r.record_id)',
+  )).bind(JSON.stringify(ids), JSON.stringify(ids)).all<Record<string, number | string>>()
+  return Response.json({ items: (results ?? []).map(row => {
+    const positive = 2 + Number(row.good_weight) + 3 * Number(row.correct_verdicts)
+    const negative = 2 + Number(row.bad_weight) + 3 * Number(row.wrong_verdicts)
+    return { ...row, reliability_score: Math.round(100 * positive / (positive + negative)) }
+  }) })
 }

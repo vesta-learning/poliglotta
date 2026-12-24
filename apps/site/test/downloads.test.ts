@@ -206,6 +206,8 @@ it('separates theme toggle and flip-card IIFEs so downloads cards flip cleanly',
 
 it('keeps the contributor CLI, editable queue and tracker in sync', () => {
   const source = JSON.parse(readFileSync('docs/kanban.json','utf8'))
+  expect(source.every((task:{status:string})=>task.status!=='done')).toBe(true)
+  source.push(...JSON.parse(readFileSync('docs/kanban-archive.json','utf8')))
   const ready = JSON.parse(execFileSync('node',['scripts/dev/kanban.mjs'],{encoding:'utf8'}))
   expect(ready.every((task:{status:string})=>task.status==='todo')).toBe(true)
   const next = execFileSync('node',['scripts/dev/kanban.mjs','next'],{encoding:'utf8'})

@@ -34,8 +34,8 @@ export async function fetchUsersWithReputation(
     params.push(like, like, like)
   }
   if (role) {
-    clauses.push('u.ruolo = ?')
-    params.push(role)
+    clauses.push('(u.ruolo = ? OR EXISTS (SELECT 1 FROM user_roles ur WHERE ur.user_id = u.id AND ur.role = ?))')
+    params.push(role, role)
   }
   const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : ''
   const query =

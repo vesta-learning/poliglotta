@@ -3,6 +3,9 @@ import type { Env } from './auth.ts'
 import { formatReputation } from './reputation.ts'
 import {
   readJsonObject,
+  assignedRoles,
+  parseRoles,
+  hasRole,
   sha256Hex,
   randomHex,
   TRANSLATOR_TOKEN_ROLES,
@@ -35,7 +38,6 @@ export const SESSION_TTL_MS = 30 * 24 * 3600 * 1000
 const MAX_PROGRESS_BYTES = 500 * 1024
 const USERNAME_RE = /^[a-z0-9_-]{3,30}$/
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const ROLE_SET = new Set<string>(USER_ROLES)
 
 function isValidHttpsUrl(value: string): boolean {
   try {
@@ -132,6 +134,9 @@ export async function handleRegister(req: Request, env: Env): Promise<Response> 
     ])
   } catch (err) {
     const message = err instanceof Error ? err.message : ''
+    if (message.includes('registration_capacity')) {
+      return Response.json({ error: 'Registrazioni temporaneamente chiuse. Puoi continuare come ospite.' }, { status: 503 })
+    }
     if (message.includes('UNIQUE') || message.includes('constraint')) {
       return Response.json({ error: 'Username o email già registrati' }, { status: 409 })
     }
@@ -258,6 +263,7 @@ export async function handleGetMe(db: D1Database, utente: AuthUser): Promise<Res
       id: row.id,
       email: row.email,
       ruolo: row.ruolo,
+      ruoli: await assignedRoles(db, row),
       trusted: Boolean(row.trusted),
       username: row.username ?? null,
       public_profile: Boolean(row.public_profile),
@@ -433,17 +439,25 @@ export async function handleSaveProgress(
     return Response.json({ error: 'Progress payload supera il limite di 500 KB' }, { status: 413 })
   }
 
-  const now = new Date().toISOString()
-  await db
-    .prepare(
-      `INSERT INTO user_progress (user_id, payload, updated_at)
-       VALUES (?, ?, ?)
-       ON CONFLICT(user_id) DO UPDATE SET
-         payload = excluded.payload,
-         updated_at = excluded.updated_at`,
-    )
-    .bind(utente.id, serialized, now)
-    .run()
+  const expected = body && typeof body === 'object' && 'updated_at' in body
+    ? (body as Record<string, unknown>).updated_at
+    : null
+  if (expected !== null && (typeof expected !== 'string' || !Number.isFinite(Date.parse(expected)) || Date.parse(expected) >= 8.64e15)) {
+    return Response.json({ error: 'updated_at non valido' }, { status: 400 })
+  }
+
+  // The revision is server-generated and strictly increasing, even within one millisecond.
+  const now = new Date(Math.max(Date.now(), expected === null ? 0 : Date.parse(expected) + 1)).toISOString()
+  const result = expected === null
+    ? await db.prepare(
+      'INSERT INTO user_progress (user_id, payload, updated_at) VALUES (?, ?, ?) ON CONFLICT(user_id) DO NOTHING',
+    ).bind(utente.id, serialized, now).run()
+    : await db.prepare(
+      'UPDATE user_progress SET payload = ?, updated_at = ? WHERE user_id = ? AND updated_at = ?',
+    ).bind(serialized, now, utente.id, expected).run()
+  if (!result.meta.changes) {
+    return Response.json({ error: 'Cloud progress changed. Restore before syncing again.' }, { status: 409 })
+  }
 
   return Response.json({ payload: value, updated_at: now })
 }
@@ -536,7 +550,7 @@ export async function handleAdminListUsers(
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
-  if (utente.ruolo !== 'admin') {
+  if (!hasRole(utente, new Set(['admin', 'moderator']))) {
     return Response.json({ error: 'Permessi admin richiesti' }, { status: 403 })
   }
 
@@ -546,7 +560,7 @@ export async function handleAdminListUsers(
 
   return Response.json(
     {
-      users: results.map((row) => ({
+      users: await Promise.all(results.map(async (row) => ({
         id: row.id,
         username: row.username ?? null,
         email: row.email,
@@ -557,7 +571,8 @@ export async function handleAdminListUsers(
         xp: Number(row.xp) || 0,
         level: Number(row.level) || 1,
         created_at: row.created_at,
-      })),
+        ruoli: await assignedRoles(db, row),
+      }))),
     },
     { headers: { 'Cache-Control': 'no-store' } },
   )
@@ -569,29 +584,29 @@ export async function handleAdminSetUserRole(
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
-  if (utente.ruolo !== 'admin') {
+  if (!hasRole(utente, 'admin')) {
     return Response.json({ error: 'Permessi admin richiesti' }, { status: 403 })
   }
 
   const body = await readJsonObject(req)
-  const ruolo = typeof body?.ruolo === 'string' ? body.ruolo.trim() : ''
-  if (!ROLE_SET.has(ruolo)) {
+  const ruoli = parseRoles(body?.ruoli ?? body?.ruolo)
+  if (!ruoli) {
     return Response.json(
       { error: `Ruolo non valido. Ammessi: ${USER_ROLES.join(', ')}` },
       { status: 400 },
     )
   }
 
-  const result = await db
-    .prepare('UPDATE utenti SET ruolo = ? WHERE id = ?')
-    .bind(ruolo, userId)
-    .run()
-
-  if (!result.meta?.changes) {
-    return Response.json({ error: 'Utente non trovato' }, { status: 404 })
-  }
-
-  return Response.json({ id: userId, ruolo })
+  const ruolo = ruoli.at(-1)!
+  const target = await db.prepare('SELECT id FROM utenti WHERE id = ?').bind(userId).first()
+  if (!target) return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  await db.batch([
+    db.prepare('UPDATE utenti SET ruolo = ? WHERE id = ?').bind(ruolo, userId),
+    db.prepare('DELETE FROM user_roles WHERE user_id = ?').bind(userId),
+    ...ruoli.filter(role => role !== ruolo).map(role =>
+      db.prepare('INSERT INTO user_roles(user_id, role) VALUES (?, ?)').bind(userId, role)),
+  ])
+  return Response.json({ id: userId, ruolo, ruoli })
 }
 
 export async function handleAdminGetUserActivity(
@@ -599,7 +614,7 @@ export async function handleAdminGetUserActivity(
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
-  if (utente.ruolo !== 'admin') {
+  if (!hasRole(utente, new Set(['admin', 'moderator']))) {
     return Response.json({ error: 'Permessi admin richiesti' }, { status: 403 })
   }
 
@@ -616,6 +631,7 @@ export async function handleAdminGetUserActivity(
         username: userRow.username ?? null,
         email: userRow.email,
         ruolo: userRow.ruolo,
+        ruoli: await assignedRoles(db, { id: userId, ruolo: userRow.ruolo as UserRole }),
         trusted: Boolean(userRow.trusted),
         suspended: Boolean(userRow.suspended),
         created_at: userRow.created_at,
@@ -633,7 +649,7 @@ export async function handleAdminDeleteUser(
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
-  if (utente.ruolo !== 'admin') {
+  if (!hasRole(utente, 'admin')) {
     return Response.json({ error: 'Permessi admin richiesti' }, { status: 403 })
   }
   if (userId === utente.id) {
@@ -654,6 +670,7 @@ export async function handleAdminDeleteUser(
 
   await db.batch([
     db.prepare('DELETE FROM sessioni WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM user_roles WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM user_profiles WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM user_progress WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM user_reputation WHERE user_id = ?').bind(userId),
@@ -699,7 +716,7 @@ export async function handleCreateContributorTranslatorToken(
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
-  if (!TRANSLATOR_TOKEN_ROLES.has(utente.ruolo)) {
+  if (!hasRole(utente, TRANSLATOR_TOKEN_ROLES)) {
     return Response.json(
       { error: 'Serve il ruolo contributor (o superiore) per generare un token traduttore LLM' },
       { status: 403 },

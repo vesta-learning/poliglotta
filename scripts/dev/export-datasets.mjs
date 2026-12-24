@@ -8,7 +8,15 @@ import { fileURLToPath } from 'node:url'
 import { LOGO_INNER } from '../ui/brand.mjs'
 import { buildSiteFooterLinks, escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
 import { readSharedUiCss } from '../ui/assets.mjs'
+import { STATIC_LANGUAGE_SCRIPT } from '../ui/static-language.mjs'
+import { DOWNLOAD_LANGUAGE_SCRIPT } from './downloads-language.mjs'
 import { THEME_TOGGLE_SCRIPT } from '../ui/page-shell.mjs'
+
+async function writeJsonAtomic(path, payload) {
+  const temp = path + '.' + randomBytes(8).toString('hex') + '.tmp'
+  await writeFile(temp, JSON.stringify(payload), 'utf8')
+  await rename(temp, path)
+}
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 const A1_CHAPTER_NAMES_EN = [
@@ -553,10 +561,10 @@ ORDER BY level;`
     if (!codeEl) return
     var text = codeEl.textContent || ''
     var done = function () {
-      btn.textContent = 'Copied!'
+      btn.textContent = btn.dataset.copiedLabel || 'Copied!'
       btn.classList.add('is-copied')
       setTimeout(function () {
-        btn.textContent = 'Copy'
+        btn.textContent = btn.dataset.copyLabel || 'Copy'
         btn.classList.remove('is-copied')
       }, 1500)
     }
@@ -598,7 +606,6 @@ ORDER BY level;`
     .map((o) => `<option value="${escapeHtml(o.value)}"${o.selected ? ' selected' : ''}>${escapeHtml(o.label)}</option>`)
     .join('\n        ')
 
-  const activeLevelsCount = levelFiles.filter((f) => !f.upcoming).length
 
   return `<!doctype html>
 <html lang="en">
@@ -625,16 +632,11 @@ ORDER BY level;`
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">☾</button>
   </div>
 
-  <main>
+  <main data-mission>
     <section class="dl-hero">
-      <div class="dl-eyebrow">Open Dataset · Schema v1</div>
-      <h1>${escapeHtml(courseTitle)} · Downloads</h1>
-      <div class="dl-stats-strip">
-        <span class="dl-pill">${activeLevelsCount} of 6 CEFR levels</span>
-        <span class="dl-pill">${formatNumber(allStats.lessons_count)} lessons</span>
-        <span class="dl-pill">${formatNumber(allStats.questions_count)} practice questions</span>
-        <span class="dl-pill">${formatNumber(allStats.records_count)} reviewable records</span>
-        <span class="dl-pill">${formatNumber(allStats.locales_count)} UI locales</span>
+      <div class="dl-hero-heading">
+        <h1>${escapeHtml(courseTitle)} · Downloads</h1>
+        <div class="dl-eyebrow">Open Dataset · Schema v1</div>
       </div>
     </section>
 
@@ -705,7 +707,7 @@ ORDER BY level;`
     links: buildSiteFooterLinks(rootPrefix, { includeDownloads: false }),
   })}
 
-  <script>${themeScript}</script>
+  <script>${themeScript};${DOWNLOAD_LANGUAGE_SCRIPT};${STATIC_LANGUAGE_SCRIPT}</script>
 </body>
 </html>
 `
@@ -767,10 +769,10 @@ export async function exportDatasets(root = '.') {
 
   for (const level of LEVELS) {
     const filename = `poliglotta-en-${level.toLowerCase()}.json`
-    await writeFile(join(outDir, filename), JSON.stringify(levels[level], null, 2) + '\n', 'utf8')
+    await writeJsonAtomic(join(outDir, filename), levels[level])
   }
 
-  await writeFile(join(outDir, 'poliglotta-all.json'), JSON.stringify(allBundle, null, 2) + '\n', 'utf8')
+  await writeJsonAtomic(join(outDir, 'poliglotta-all.json'), allBundle)
   await buildSqlite(join(outDir, 'poliglotta-all.sqlite'), allBundle)
 
   const files = [
@@ -788,7 +790,7 @@ export async function exportDatasets(root = '.') {
     generated_at: generatedAt,
     files,
   }
-  await writeFile(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8')
+  await writeJsonAtomic(join(outDir, 'manifest.json'), manifest)
 
   const readUi = (file) => readFile(join(baseDir, 'scripts/ui', file), 'utf8')
   const css = [await readSharedUiCss(baseDir), await readUi('code-preview.css')].join('\n')
@@ -849,7 +851,7 @@ export async function exportDatasets(root = '.') {
     applications: [],
   }
   const deA1File = 'poliglotta-de-a1.json'
-  await writeFile(join(germanDir, deA1File), JSON.stringify(deA1Payload, null, 2) + '\n', 'utf8')
+  await writeJsonAtomic(join(germanDir, deA1File), deA1Payload)
   const deAllBundle = {
     schema_version: 1,
     language: 'de',
@@ -868,7 +870,7 @@ export async function exportDatasets(root = '.') {
     locales,
     levels: { A1: deA1Payload },
   }
-  await writeFile(join(germanDir, 'poliglotta-de-all.json'), JSON.stringify(deAllBundle, null, 2) + '\n', 'utf8')
+  await writeJsonAtomic(join(germanDir, 'poliglotta-de-all.json'), deAllBundle)
   await buildSqlite(join(germanDir, 'poliglotta-de-all.sqlite'), deAllBundle)
   const deFiles = [
     await fileEntry(germanDir, 'poliglotta-de-all.json', 'json', 'all', deLessons.length, deLessons.length * 2, generatedAt),

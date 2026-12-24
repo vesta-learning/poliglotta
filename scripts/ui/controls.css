@@ -261,6 +261,9 @@
 
 .avatar-ring.ring-slate { --ring-color: #64748b; }
 .avatar-ring.ring-copper { --ring-color: #b46535; }
+.avatar-ring.ring-bronze { --ring-color: #94692d; }
+.avatar-ring.ring-silver { --ring-color: #748596; }
+.avatar-ring.ring-platinum { --ring-color: #527d91; }
 .avatar-ring.ring-emerald { --ring-color: #17805d; }
 .avatar-ring.ring-gold { --ring-color: #c28e12; }
 .avatar-ring.ring-royal { --ring-color: #6d4cd6; }
@@ -268,6 +271,9 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']):not([data-theme='paper']) .avatar-ring.ring-slate { --ring-color: #94a3b8; }
   :root:not([data-theme='light']):not([data-theme='paper']) .avatar-ring.ring-copper { --ring-color: #e0915c; }
+  :root:not([data-theme='light']):not([data-theme='paper']) .avatar-ring.ring-bronze { --ring-color: #c59a5e; }
+  :root:not([data-theme='light']):not([data-theme='paper']) .avatar-ring.ring-silver { --ring-color: #b5c5d3; }
+  :root:not([data-theme='light']):not([data-theme='paper']) .avatar-ring.ring-platinum { --ring-color: #9dc9d9; }
   :root:not([data-theme='light']):not([data-theme='paper']) .avatar-ring.ring-emerald { --ring-color: #4cc79b; }
   :root:not([data-theme='light']):not([data-theme='paper']) .avatar-ring.ring-gold { --ring-color: #f0c24d; }
   :root:not([data-theme='light']):not([data-theme='paper']) .avatar-ring.ring-royal { --ring-color: #a78bfa; }
@@ -275,6 +281,9 @@
 
 :root[data-theme='night'] .avatar-ring.ring-slate { --ring-color: #94a3b8; }
 :root[data-theme='night'] .avatar-ring.ring-copper { --ring-color: #e0915c; }
+:root[data-theme='night'] .avatar-ring.ring-bronze { --ring-color: #c59a5e; }
+:root[data-theme='night'] .avatar-ring.ring-silver { --ring-color: #b5c5d3; }
+:root[data-theme='night'] .avatar-ring.ring-platinum { --ring-color: #9dc9d9; }
 :root[data-theme='night'] .avatar-ring.ring-emerald { --ring-color: #4cc79b; }
 :root[data-theme='night'] .avatar-ring.ring-gold { --ring-color: #f0c24d; }
 :root[data-theme='night'] .avatar-ring.ring-royal { --ring-color: #a78bfa; }
@@ -390,6 +399,10 @@
   font: 600 0.9rem/1.2 var(--font-sans);
   text-decoration: none;
   transition: filter 0.15s;
+}
+
+.account-console-link[hidden] {
+  display: none;
 }
 
 .account-console-link:hover {

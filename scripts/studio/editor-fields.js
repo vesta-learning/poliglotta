@@ -75,6 +75,28 @@ export function syncBlanksToCount(prevBlanks, count, fallbackAnswer = '', fallba
   return out
 }
 
+// Keep unchanged slots before and after the changed text attached to their choices.
+export function reconcilePromptBlanks(previous, next, blanks, removed = []) {
+  let prefix = 0
+  while (prefix < previous.length && prefix < next.length && previous[prefix] === next[prefix]) prefix++
+  let suffix = 0
+  while (suffix < previous.length - prefix && suffix < next.length - prefix &&
+    previous[previous.length - suffix - 1] === next[next.length - suffix - 1]) suffix++
+  // A shared fragment of a marker must not count as an unchanged blank.
+  const before = countBlanks(previous.slice(0, prefix))
+  const after = countBlanks(previous.slice(previous.length - suffix))
+  const oldCount = countBlanks(previous)
+  const nextCount = countBlanks(next)
+  const unchangedBefore = blanks.slice(0, before)
+  const unchangedAfter = after ? blanks.slice(oldCount - after) : []
+  const changed = blanks.slice(before, oldCount - after)
+  const slots = Math.max(0, nextCount - before - after)
+  const middle = changed.slice(0, slots)
+  const available = [...changed.slice(slots), ...removed]
+  while (middle.length < slots) middle.push(available.shift() || { accept: [''], options: [] })
+  return { blanks: [...unchangedBefore, ...middle, ...unchangedAfter], removed: available }
+}
+
 export function formatBlanksDisplay(blanks) {
   const list = typeof blanks === 'string' ? parseBlanksJson(blanks) : Array.isArray(blanks) ? blanks : []
   if (!list.length) return ''

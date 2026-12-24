@@ -6,7 +6,15 @@ import { DatabaseSync } from 'node:sqlite'
 import { escapeHtml } from '../ui/html.mjs'
 import { renderStaticPage } from '../ui/page-shell.mjs'
 
+import {roadmapLabels} from './roadmap-labels.mjs'
+import {MISSING_LABEL_I18N} from '../ui/locales-meta.js'
 const PAGE_CSS = `
+.rm-progress {width:100%;border-collapse:collapse;margin-block:1.25rem}
+.rm-progress td,.rm-progress th {padding:.6rem .3rem;text-align:start;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.rm-progress th {max-width:9rem}
+.rm-missing {display:block;margin-block:.6rem;font-weight:700;color:var(--accent)}
+.rm-contribute p {margin-block:.65rem 1rem}
+
 main {max-width: min(94rem, 100%)}
 .rm-card {overflow-wrap:anywhere;scroll-margin-top:6rem}
 .rm-card h3 a {color:inherit}
@@ -362,6 +370,9 @@ main {max-width: min(94rem, 100%)}
 `
 
 const PAGE_SCRIPT = `(function () {
+  const labels = ${JSON.stringify(roadmapLabels)}
+  const missing = ${JSON.stringify(MISSING_LABEL_I18N)}
+  let words = labels.it
   const area = document.getElementById('rm-area')
   const prio = document.getElementById('rm-prio')
   const search = document.getElementById('rm-search')
@@ -396,10 +407,10 @@ const PAGE_SCRIPT = `(function () {
       matches.slice(0,visibleCount).forEach(card => { card.hidden = false })
       count.textContent = String(matches.length)
       shown.hidden = matches.length === 0
-      shown.textContent = 'Mostrate ' + visibleCount + ' di ' + matches.length
+      shown.textContent = visibleCount + ' / ' + matches.length
       col.querySelector('.rm-empty').hidden = matches.length > 0
       more.hidden = limit >= matches.length
-      more.textContent = 'Mostra altro (' + Math.max(0,matches.length-limit) + ')'
+      more.textContent = words[17] + ' (' + Math.max(0,matches.length-limit) + ')'
       less.hidden = limit <= initialBatch || matches.length <= initialBatch
       actions.hidden = more.hidden && less.hidden
       return matches
@@ -429,8 +440,33 @@ const PAGE_SCRIPT = `(function () {
       target.scrollIntoView({block:'center'})
     } else if (target?.id === 'contribute') target.open = true
   }
-  filter()
-  reveal()
+  function localize(locale) {
+    if (!labels[locale]) return
+    words=labels[locale]
+    document.querySelector('main').lang=locale
+    document.querySelectorAll('[data-rm]').forEach(el=>{el.textContent=words[Number(el.dataset.rm)]})
+    const bind=(selector,index)=>document.querySelectorAll(selector).forEach(el=>{el.textContent=words[index]})
+    bind('#rm-area option:first-child',7)
+    bind('#rm-prio option:first-child',8)
+    ;['high','medium','low'].forEach((value,i)=>bind('#rm-prio option[value="'+value+'"],[data-priority="'+value+'"] .rm-prio',9+i))
+    ;['todo','in_progress','blocked'].forEach((value,i)=>{
+      bind('[data-status="'+value+'"] h2',13+i)
+      document.querySelector('[data-status="'+value+'"] .rm-col-list')?.setAttribute('aria-label',words[13+i])
+    })
+    bind('.rm-card summary',16)
+    bind('.rm-less',18)
+    bind('.rm-empty',19)
+    bind('.rm-card-link',29)
+    area.setAttribute('aria-label',words[3])
+    prio.setAttribute('aria-label',words[8])
+    search.placeholder=words[12]
+    search.setAttribute('aria-label',words[12])
+    document.querySelectorAll('.rm-missing').forEach(el=>{el.hidden=locale==='en';el.textContent='⚠ '+missing[locale]+' · '+locale.toUpperCase()+' · '+words[30]+' (EN)'})
+    filter()
+    reveal()
+  }
+  window.addEventListener('poliglotta:language',event=>localize(event.detail))
+  localize(document.documentElement.lang || 'it')
   window.addEventListener('hashchange',reveal)
 })()`
 
@@ -461,6 +497,7 @@ function loadTrackerSnapshot(baseDir) {
     const richAllTotal = num('en_all_rich_total', 180)
     return {
       tasks,
+      areasDone:db.prepare("SELECT area, count(*) AS total, sum(status='done') AS closed FROM roadmap_tasks GROUP BY area ORDER BY area").all(),
       updated,
       stats: {
         doneCount: Number(doneRow?.n || 0),
@@ -485,7 +522,7 @@ export async function exportRoadmap(root = '.') {
   const baseDir = resolve(root)
   const outDir = join(baseDir, 'dist', 'roadmap')
   await mkdir(outDir, { recursive: true })
-  const {tasks,updated,stats} = loadTrackerSnapshot(baseDir)
+  const {tasks,updated,stats,areasDone} = loadTrackerSnapshot(baseDir)
 
   await writeFile(join(outDir, 'tasks.json'), JSON.stringify(tasks, null, 2))
   const areas = [...new Set(tasks.map((t) => t.area))].sort()
@@ -507,10 +544,10 @@ export async function exportRoadmap(root = '.') {
         <span class="pg-pill">${escapeHtml(t.area)}</span>
         <span class="${prioCls}">${escapeHtml(prioLabel[t.priority] || t.priority)}</span>
       </div>
-      <h3><a href="#${escapeHtml(t.id)}">${escapeHtml(t.title)}</a></h3>
+      <a class="rm-missing" href="https://github.com/vesta-learning/poliglotta/issues/new?title=${encodeURIComponent(t.id)}">⚠ Traduzione mancante · IT</a><h3 lang="en"><a href="#${escapeHtml(t.id)}">${escapeHtml(t.title)}</a></h3>
       <details><summary>Dettagli</summary>
       <code>npm run -s kanban -- ${escapeHtml(t.id)}</code>
-      <p>${escapeHtml(t.notes)}</p>
+      <p lang="en">${escapeHtml(t.notes)}</p>
       ${actionLink}</details>
     </article>`
   }
@@ -543,46 +580,21 @@ export async function exportRoadmap(root = '.') {
   const restPct = pct(stats.richRest, stats.richRestTotal)
   const transPct = pct(stats.transDone, stats.transTotal)
   const a1RevPct = pct(stats.a1Reviewed, stats.a1Total)
-  const bodyHtml = `<section class="rm-hero">
-      <h1>Roadmap &amp; Kanban · ${openCount} attività aperte</h1>
-      <p><strong>${stats.doneCount} completate</strong> · <a href="tasks.json">Attività JSON</a> · <a href="https://github.com/vesta-learning/poliglotta/blob/main/CONTRIBUTING.md">Dal clone alla PR</a> · <a href="#contribute">Prompt per LLM</a></p>
+  const label=i=>`<span data-rm="${i}">${escapeHtml(roadmapLabels.it[i])}</span>`
+  const row=(title,n,total)=>`<tr><th scope="row">${title}</th><td>${n}</td><td>${total}</td><td>${total?(n===total?100:Math.floor(n*100/total))+'%':'—'}</td></tr>`
+  const bodyHtml = `<section class="rm-hero" data-localized-page>
+      <h1>${label(0)} &amp; Kanban</h1>
+      <p>${label(1)} · ${openCount} &nbsp; ${label(2)} · ${stats.doneCount} &nbsp; <a href="tasks.json">${label(28)}</a></p>
     </section>
-
-    <section class="rm-overview" aria-label="Stato del progetto">
-      <article class="rm-ov-card">
-        <h2><span>Completo al 100%</span><span class="pg-pill is-good">Pronto</span></h2>
-        <ul class="rm-ov-list">
-          <li class="rm-ov-done-item"><span class="rm-check" aria-hidden="true">✓</span><div><strong>Motore Studio &amp; UX Guest-first</strong><small>Temi chiaro/carta/scuro, mobile, RTL, ricerca cross-level, Anki TSV, backup JSON (con SRS, storico prove e bookmark) e offline.</small></div></li>
-          <li class="rm-ov-done-item"><span class="rm-check" aria-hidden="true">✓</span><div><strong>Dataset aperto &amp; Licenze</strong><small>Export atomici JSON/SQLite v1, Manifesto in 15 lingue, licenze duali MIT + CC BY 4.0 e attribuzioni verificate.</small></div></li>
-          <li class="rm-ov-done-item"><span class="rm-check" aria-hidden="true">✓</span><div><strong>Console Editoriale &amp; Authoring</strong><small>Split live preview, WYSIWYG, multi-blank pulito, cronologia/diff RTL, + Nuovo elemento, coda contributi API e gestione utenti.</small></div></li>
-          <li class="rm-ov-done-item"><span class="rm-check" aria-hidden="true">✓</span><div><strong>API LLM, Voti &amp; Elo (codice)</strong><small>Worker + D1 + token pg_pat_* + verifica CC BY 4.0 pronti (resta da sbloccare /api/* su Cloudflare Access).</small></div></li>
-        </ul>
-      </article>
-      <article class="rm-ov-card">
-        <h2><span>Su cosa concentrarci ora</span><span class="pg-pill is-warn">1 traccia alla volta</span></h2>
-        <div class="rm-focus-row">
-          <div class="rm-focus-head"><span>1. Sblocco Cloud /api/* &amp; bridge Git PR</span><span>Priorità 1</span></div>
-          <div class="rm-focus-bar"><div style="width:15%"></div></div>
-          <p class="rm-focus-note">Restringere Cloudflare Access a /admin + esportare contributi approvati verso PR Git.</p>
-        </div>
-        <div class="rm-focus-row">
-          <div class="rm-focus-head"><span>2. Inglese A1 (rich ${stats.richA1}/${stats.richA1Total} · rev ${stats.a1Reviewed}/${stats.a1Total})</span><span>${a1RevPct}% rev</span></div>
-          <div class="rm-focus-bar is-good"><div style="width:${Math.max(4, a1RevPct)}%"></div></div>
-          <p class="rm-focus-note">Revisione umana capitolo per capitolo + audit item ambigui prima di pubblicare.</p>
-        </div>
-        <div class="rm-focus-row">
-          <div class="rm-focus-head"><span>3. Inglese A2–C2 Rich Content</span><span>${stats.richRest}/${stats.richRestTotal} (${restPct}%)</span></div>
-          <div class="rm-focus-bar"><div style="width:${Math.max(2, restPct)}%"></div></div>
-          <p class="rm-focus-note">${stats.vocabTotal} parole in vocaboli · ${stats.listeningTotal} link ascolto curati.</p>
-        </div>
-        <div class="rm-focus-row">
-          <div class="rm-focus-head"><span>4. Spiegazioni multilingua (15 lingue)</span><span>${stats.transDone}/${stats.transTotal} (${transPct}%)</span></div>
-          <div class="rm-focus-bar"><div style="width:${Math.max(2, transPct)}%"></div></div>
-          <p class="rm-focus-note">Priorità ai lotti atomici DE, ES, FR su Inglese A1, poi gli altri 10 idiomi.</p>
-        </div>
-      </article>
+    <table class="rm-progress"><caption>${label(6)}</caption>
+      <thead><tr><th>${label(3)}</th><th>${label(4)}</th><th>${label(5)}</th><th>%</th></tr></thead>
+      <tbody>${areasDone.map(r=>row('<code>'+escapeHtml(r.area)+'</code>',r.closed,r.total)).join('')}</tbody>
+    </table>
+    <section class="rm-overview">
+      <p>${label(25)} · A1 ${stats.richA1}/${stats.richA1Total} · A2–C2 ${stats.richRest}/${stats.richRestTotal} (${restPct}%)</p>
+      <p>${label(26)} · ${stats.transDone}/${stats.transTotal} (${transPct}%)</p>
+      <p>${label(27)} · A1 ${stats.a1Reviewed}/${stats.a1Total} (${a1RevPct}%)</p>
     </section>
-
     <div class="rm-filters">
       <select id="rm-area" aria-label="Area"><option value="">Tutte le aree</option>${areaOptions}</select>
       <select id="rm-prio" aria-label="Priorità"><option value="">Tutte le priorità</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Bassa</option></select>
@@ -594,25 +606,16 @@ export async function exportRoadmap(root = '.') {
     </div>
 
     <details id="contribute" class="rm-contribute">
-      <summary>Prompt copia-incolla per far lavorare la tua IA (Codex / Claude / Gemini / ChatGPT)</summary>
-      <p><strong>Modalità 1 — Fork + Kanban (codice e contenuti su Git):</strong> incolla questo prompt nel tuo agente AI dopo aver clonato il repo:</p>
-      <pre><code>Leggi AGENTS.md e CONTRIBUTING.md. Esegui: npm run -s kanban -- next
-Scegli UNA sola attività libera, controlla le PR aperte, implementala rispettando gli invarianti (solo API DOM sicure, token CSS unificati, zero dati personali).
-Aggiorna docs/kanban.json, esegui: npm run tracker:sync &amp;&amp; npm run verify
-Mostrami diff, test eseguiti e bozza di PR (non pushare senza permesso).</code></pre>
-      <p><strong>Modalità 2 — Solo API (senza Git, traduzioni/esercizi CC BY 4.0):</strong> crea un account su poliglotta.org → <strong>Accedi</strong> → <strong>Connetti il tuo LLM</strong> → genera un token <code>pg_pat_*</code> e passalo alla guida <code>https://admin.poliglotta.org/api/contrib/guide</code>.</p>
-      <pre><code>npm run tracker:status
-npm run tracker:next -- --kind tasks --limit 10
-npm run tracker:next -- --kind rich --level A2 --limit 15
-npm run tracker:next -- --kind vocab --course en --limit 12
-npm run tracker:missing -- --locale de --level A1 --limit 10</code></pre>
-      <div class="rm-doc-links">
-        <a href="../api/index.html">Guida API LLM / Codex →</a>
-        <a href="https://github.com/vesta-learning/poliglotta/blob/main/docs/SCORECARD.md" target="_blank" rel="noopener noreferrer">SCORECARD.md ↗</a>
-        <a href="https://github.com/vesta-learning/poliglotta/blob/main/docs/NEW_LANGUAGE_GUIDE.md" target="_blank" rel="noopener noreferrer">NEW_LANGUAGE_GUIDE.md ↗</a>
-        <a href="../anki-guide/index.html">Guida Anki →</a>
-        <a href="../downloads/index.html">Download &amp; Dataset →</a>
-      </div>
+      <summary>${label(20)}</summary>
+      <h3>${label(21)}</h3><p>${label(22)}</p>
+      <h3>${label(23)}</h3><p>${label(24)}</p>
+      <pre><code>git clone https://github.com/vesta-learning/poliglotta.git
+cd poliglotta
+npm ci
+npm run -s kanban -- next
+npm run tracker:sync
+npm run verify</code></pre>
+      <div class="rm-doc-links"><a href="https://github.com/vesta-learning/poliglotta/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a><a href="../api/index.html">API</a></div>
     </details>`
   const html = await renderStaticPage({
     baseDir,

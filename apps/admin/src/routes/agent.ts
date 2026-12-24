@@ -418,10 +418,10 @@ export async function handleAgentPromoteUser(
     }
     nextTrusted = body.trusted
   }
-  await db
-    .prepare('UPDATE utenti SET ruolo = ?, trusted = ? WHERE id = ?')
-    .bind(nextRole, nextTrusted ? 1 : 0, userId)
-    .run()
+  await db.batch([
+    db.prepare('UPDATE utenti SET ruolo = ?, trusted = ? WHERE id = ?').bind(nextRole, nextTrusted ? 1 : 0, userId),
+    ...(hasRole ? [db.prepare('DELETE FROM user_roles WHERE user_id = ?').bind(userId)] : []),
+  ])
   return Response.json({
     user: { id: target.id, email: target.email, ruolo: nextRole, trusted: nextTrusted },
     reason,

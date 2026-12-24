@@ -530,6 +530,18 @@ function scoreSearchItem(item,tokens){
   if(item.level===level)score+=5
   return score
 }
+function exerciseCode(ref){return ref.id||ref.slug+'-exam-'+ref.index}
+function openExercise(ref){
+  if(state.run&&!confirm(t('replace')))return
+  state.run={id:Date.now(),revision:data.quizRevision,mode:'exercise',scope:ref.slug,queue:[ref],answers:[],position:0}
+  go('quiz',ref.slug)
+}
+function findExercise(id){
+  return data.path.flatMap(({slug})=>[
+    ...data.en[slug].questions.map(q=>({slug,id:q.id})),
+    ...(data.exam[slug]||[]).map((_,index)=>({slug,index,flip:false}))
+  ]).find(ref=>exerciseCode(ref)===id)
+}
 function searchView() {
   const it=state.lang==='it'
   const index=getSearchIndex()
@@ -679,6 +691,18 @@ function searchView() {
       if(activeScope!=='all'&&item.type!==activeScope)return false
       return true
     })
+    const exactExercise=findExercise(rawTerm)
+    const otherExercises=(data.exerciseIndex||[]).filter(item=>item.id===rawTerm&&(item.course!==courseCode||item.level!==level))
+    if(exactExercise||otherExercises.length){
+      results.replaceChildren()
+      summary.textContent=rawTerm
+      if(exactExercise)button(results,rawTerm+' · '+lesson(exactExercise.slug).title,()=>openExercise(exactExercise),'search-result-card')
+      for(const item of otherExercises){
+        const link=add(results,'a',item.course.toUpperCase()+' · '+item.level+' · '+item.id,'search-result-card')
+        link.href=sitePrefix+item.course+'/'+item.level.toLowerCase()+'/index.html?exercise='+encodeURIComponent(item.id)
+      }
+      return
+    }
     const scored=[]
     for(const item of pool){
       const s=tokens.length?scoreSearchItem(item,tokens):0
@@ -1793,7 +1817,7 @@ function respond(value) {
   if (ref.id) state.attempts[ref.id] = (state.attempts[ref.id]||0)+1
   delete r.draft
   r.answers.push({ok,value})
-  if (!ref.id || r.mode==='final'||r.mode==='chapter') r.position++
+  if (!ref.id || r.mode==='final'||r.mode==='chapter'||r.mode==='exercise') r.position++
   render()
 }
 function quiz() {
@@ -1809,8 +1833,9 @@ function quiz() {
     if(origin)history.back()
     else go(fallback,fallback==='lesson'?r.scope:state.slug)
   },'lesson-back')
-  const heading = r.mode==='retry'?(isIt?'Ripassa gli errori':'Retry missed'):practice?lesson(ref.slug).title:r.mode==='final'?t('final'):title(r.scope)
+  const heading = r.mode==='exercise'?lesson(ref.slug).title:r.mode==='retry'?(isIt?'Ripassa gli errori':'Retry missed'):practice?lesson(ref.slug).title:r.mode==='final'?t('final'):title(r.scope)
   line('div',level+'   /   '+(r.position+1)+' · '+r.queue.length,'meta')
+  line('small',exerciseCode(ref),'meta')
   progress(r.position,r.queue.length)
   const response = r.answers[r.position]
   const announcer = line('div','','sr-only quiz-announce')
@@ -1961,7 +1986,7 @@ function report(r) {
     }
   }
   if(!r.recorded){
-    if(!isRetry){
+    if(!isRetry&&r.mode!=='exercise'){
       state.pending=reviewQueue(state.pending,r)
       completeSession(state,r)
     }else{
@@ -2031,13 +2056,14 @@ function report(r) {
       add(row,'span',' · '+countLabel,'bad')
     }
   }
-  const showCorrect=r.mode==='final'||r.mode==='chapter'
+  const showCorrect=r.mode==='final'||r.mode==='chapter'||r.mode==='exercise'
   const solved=showCorrect&&r.answers.some(a=>a.ok)?document.createElement('details'):null
   if(solved)add(solved,'summary',t('solutions'))
   r.answers.forEach((answer,i)=>{
     if (answer.ok&&!solved) return
     const ref=r.queue[i], q=question(ref)
     const box=add(answer.ok?solved:main,'section')
+    add(box,'small',exerciseCode(ref),'meta')
     add(box,'div',q.prompt,answer.ok?'good':'bad').lang='en'
     add(box,'small',t('response')+' · '+(q.type==='mcq'?q.options[answer.value]:answer.value.replace(/^\d+:/,'')))
     add(box,'p',q.explanation)
@@ -2300,7 +2326,9 @@ const target=location.hash.slice(1)
 const view=params.get('view')||target
 const subpath=isHttp&&levelBasePath?location.pathname.slice(levelBasePath.length):''
 const parsedSub=parseLevelSubpath(subpath,routeCtx)
-if(params.get('start')==='1'){
+if(params.has('exercise')&&findExercise(params.get('exercise'))){
+  openExercise(findExercise(params.get('exercise')))
+}else if(params.get('start')==='1'){
   const credited=new Set(placementRow()?.credited)
   const first=studyPath.find(x=>!state.scores[x.slug]&&!credited.has(x.slug))||studyPath[0]
   if(first)go('lesson',first.slug)

@@ -123,7 +123,7 @@ export async function exportApiPage(root = '.') {
         <ol>
           <li>Crea un account (o accedi) dal pulsante <strong>Accedi</strong> in alto a destra.</li>
           <li>Apri <strong>Connetti il tuo LLM (Codex / AI)</strong> e genera un token personale <code>pg_pat_...</code> (revocabile in qualsiasi momento).</li>
-          <li>Passa il token come <code>POLIGLOTTA_TOKEN</code> e punta l’agente a <code>https://admin.poliglotta.org/api/contrib/guide</code>.</li>
+          <li>Passa il token come <code>POLIGLOTTA_TOKEN</code> e punta l’agente a <code>https://staff.poliglotta.org/api/contrib/guide</code>.</li>
         </ol>
         <div class="api-actions">
           <a class="api-btn" href="../llms.txt">Apri llms.txt →</a>

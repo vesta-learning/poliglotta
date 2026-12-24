@@ -1,3 +1,4 @@
+import { assignedRoles, hasRole, roleVoteWeight } from '../lib/http.ts'
 // Open community & AI/LLM contribution pipeline with personal tokens (pg_pat_*),
 // CC BY 4.0 provenance checks, weighted crowd voting, Elo updates, and teacher-anchored chain propagation.
 import {
@@ -131,7 +132,7 @@ export async function authenticateContribActor(
     .bind(new Date().toISOString(), row.token_id)
     .run()
   return {
-    user: { id: row.id, email: row.email, ruolo: row.ruolo, trusted: Boolean(row.trusted) },
+    user: { id: row.id, email: row.email, ruolo: row.ruolo, ruoli: await assignedRoles(db, row), trusted: Boolean(row.trusted) },
     tokenId: row.token_id,
   }
 }
@@ -159,7 +160,7 @@ export function handleContribGuide(req: Request): Response {
       { method: 'POST', path: '/api/contrib/submit', auth: 'Bearer (session or pg_pat_*)', description: 'Submit one object or { items: [...] } (max 25). Every item passes CC BY 4.0 & safety validation.' },
       { method: 'GET', path: '/api/contrib/submissions?status=&locale=&course=&mine=1', auth: 'Bearer (session or pg_pat_*)', description: 'List submitted contributions with crowd reliability scores.' },
       { method: 'POST', path: '/api/contrib/submissions/:id/vote', auth: 'Bearer (session or pg_pat_*)', body: { vote: 'approve | reject', reason: 'optional string' }, description: 'Cast a weighted peer vote (no self-voting).' },
-      { method: 'POST', path: '/api/contrib/submissions/:id/decision', auth: 'teacher | moderator | admin', body: { decision: 'approved | rejected', note: 'optional string' }, description: 'Professor ground-truth verdict settling author, peer voters, Elo, and 2-hop trust chain.' },
+      { method: 'POST', path: '/api/contrib/submissions/:id/decision', auth: 'teacher | editor | admin', body: { decision: 'approved | rejected', note: 'optional string' }, description: 'Professor ground-truth verdict settling author, peer voters, Elo, and 2-hop trust chain.' },
     ],
     scoring: {
       elo_start: DEFAULT_ELO,
@@ -457,7 +458,7 @@ export async function handleVoteContribSubmission(
   }
 
   const [rep, elo] = await Promise.all([ensureReputation(db, actor.user.id), ensureUserElo(db, actor.user.id)])
-  const weight = eloVoteWeight(elo.rating, rep.credibility)
+  const weight = Math.max(eloVoteWeight(elo.rating, rep.credibility), roleVoteWeight(actor.user))
   const now = new Date().toISOString()
 
   await db
@@ -518,8 +519,8 @@ export async function handleDecideContribSubmission(
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
-  if (!REVIEWER_ROLES.has(utente.ruolo)) {
-    return forbidden('Permessi docente/moderatore/admin richiesti')
+  if (!hasRole(utente, REVIEWER_ROLES)) {
+    return forbidden('Permessi docente/redattore/admin richiesti')
   }
   const body = await readJsonObject(req)
   const decision = typeof body?.decision === 'string' ? body.decision.trim().toLowerCase() : ''
@@ -575,7 +576,7 @@ export async function handleDecideContribSubmission(
     .prepare('SELECT user_id, vote FROM contribution_votes WHERE contribution_id = ?')
     .bind(id)
     .all<{ user_id: string; vote: 'approve' | 'reject' }>()
-  const voterList = votes ?? []
+  const voterList = (votes ?? []).filter(v => v.user_id !== utente.id)
 
   for (const v of voterList) {
     const aligned = (approved && v.vote === 'approve') || (!approved && v.vote === 'reject')
@@ -605,6 +606,7 @@ export async function handleDecideContribSubmission(
     recordId: row.target_id,
     anchors,
     excludeContributionId: id,
+    excludeUserId: utente.id,
   })
 
   return Response.json({

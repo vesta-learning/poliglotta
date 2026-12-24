@@ -16,8 +16,8 @@ it('saves a lesson revision with a reason and no review decision', () => {
     host.append(node)
     return node
   }
-  versionPanel({
-    parent, titleSlot, add, onSaveVersion, onCancel: vi.fn(), ui: 'it',
+  const editor = versionPanel({
+    parent, titleSlot, add, onSaveVersion, ui: 'it',
     record: {id:'sample', revision:'1', type:'Lezione', prompt:'Titolo', it:'Testo della lezione'},
     button(host: HTMLElement, text: string, action: () => void, cls: string) {
       const btn = add(host, 'button', text, cls)
@@ -31,7 +31,7 @@ it('saves a lesson revision with a reason and no review decision', () => {
   title.value = 'Titolo aggiornato'
   title.dispatchEvent(new Event('input'))
   parent.querySelector<HTMLInputElement>('.editor-reason-label input')!.value = 'Chiarezza'
-  parent.querySelector<HTMLButtonElement>('.editor-submit-actions .primary')!.click()
+  editor.save()
   expect(onSaveVersion,parent.querySelector('.editor-validation-banner')?.textContent || '').toHaveBeenCalledOnce()
   const entry = onSaveVersion.mock.calls[0]![0]
   expect(entry.values.prompt).toBe(title.value)

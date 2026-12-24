@@ -1,6 +1,7 @@
+import { hasRole } from '../lib/http.ts'
 import type {AgentIdentity, SessionUser} from './agent.ts'
 import {clampCredibility, computeLevel, ensureReputation} from './reputation.ts'
-import {forbidden, jsonError as fail, readJsonObject, STAFF_ROLES, SUPPORTED_LOCALES} from '../lib/http.ts'
+import {forbidden, jsonError as fail, readJsonObject, REVIEWER_ROLES, SUPPORTED_LOCALES} from '../lib/http.ts'
 
 const TRANSLATION_XP_REWARD = 25
 const TRANSLATION_CRED_REWARD = 0.02
@@ -14,7 +15,7 @@ async function body(req: Request): Promise<Record<string, any>> {
 }
 
 export async function editorial(req: Request, db: D1Database, user: SessionUser) {
-  if(!STAFF_ROLES.has(user.ruolo)) return forbidden()
+  if(!hasRole(user, REVIEWER_ROLES)) return forbidden()
   const admin = user.ruolo === 'admin'
   const path = new URL(req.url).pathname
   if(req.method === 'GET' && path === '/api/editorial') {

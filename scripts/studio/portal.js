@@ -38,10 +38,10 @@ const choiceUi=localStorage.getItem(STORAGE_KEYS.ui)||localStorage.getItem(STORA
 const ui=Object.hasOwn(locales,choiceUi)?choiceUi:'it'
 const t=(it,en,es)=>ui==='es'?es:ui==='en'?en:it
 const ROLE_SECTIONS={
-  admin:['review','courses','users','queue','contributions','tools'],
-  moderator:['review','queue','contributions','courses','tools'],
-  teacher:['review','courses','contributions','tools'],
-  editor:['review','courses','tools'],
+  admin:['review','users','queue','contributions','tools'],
+  moderator:['users','queue','contributions','tools'],
+  teacher:['review','contributions','tools'],
+  editor:['review','tools'],
 }
 const ROLE_LABELS={
   admin:'Admin',
@@ -55,11 +55,11 @@ function getActiveRole(){
   const session=getCloudSession()
   const isLocalDev=!session&&(location.hostname==='127.0.0.1'||location.hostname==='localhost')
   const role=session?.user?.ruolo||session?.user?.role||(isLocalDev?'admin':'')
-  return {role,isLocalDev,session}
+  return {role,roles:session?.user?.ruoli||[role],isLocalDev,session}
 }
 function canAccess(sectionKey){
-  const {role}=getActiveRole()
-  return Array.isArray(ROLE_SECTIONS[role])&&ROLE_SECTIONS[role].includes(sectionKey)
+  const {roles}=getActiveRole()
+  return roles.some(role=>ROLE_SECTIONS[role]?.includes(sectionKey))
 }
 function makePortalApi(){
   const {session,isLocalDev:isLocal}=getActiveRole()
@@ -253,10 +253,32 @@ function hasUnsavedDraft(){
   }
   return activeDraftDirty
 }
-function confirmLeaveDraft(){
+let draftDiscardAction=null
+let discardDialogPromise=null
+async function confirmLeaveDraft(){
   if(!hasUnsavedDraft())return true
-  const ok=confirm(t('Chiudere senza salvare una revisione? Le modifiche non salvate andranno perse.','Close without saving a revision? Unsaved changes will be lost.','¿Cerrar sin guardar una revisión? Se perderán los cambios sin guardar.'))
-  if(ok)setActiveDraftDirty(false,null)
+  if(discardDialogPromise)return false
+  discardDialogPromise=new Promise(resolve=>{
+    const dialog=add(document.body,'dialog','','editor-discard-dialog')
+    add(dialog,'h2',t('Scartare le modifiche?','Discard changes?','¿Descartar cambios?'))
+    add(dialog,'p',t('Le modifiche non salvate andranno perse.','Unsaved changes will be lost.','Se perderán los cambios sin guardar.'))
+    const controls=add(dialog,'div','','editor-submit-actions')
+    button(controls,t('Continua a modificare','Continue editing','Seguir editando'),()=>dialog.close('keep'),'portal-btn-secondary')
+    button(controls,t('Scarta modifiche','Discard changes','Descartar cambios'),()=>dialog.close('discard'),'primary')
+    dialog.addEventListener('close',()=>{
+      const discard=dialog.returnValue==='discard'
+      dialog.remove()
+      resolve(discard)
+    },{once:true})
+    dialog.showModal()
+  })
+  const ok=await discardDialogPromise
+  discardDialogPromise=null
+  if(ok){
+    if(draftDiscardAction&&!draftDiscardAction())return false
+    draftDiscardAction=null
+    setActiveDraftDirty(false,null)
+  }
   return ok
 }
 window.addEventListener('beforeunload',e=>{
@@ -276,8 +298,8 @@ function setNav(navId,subItems=[],subKey=''){
   if(subItems.length){
     subtabsNav.hidden=false
     for(const item of subItems){
-      const b=button(subtabsNav,item.label,()=>{
-        if(!confirmLeaveDraft())return
+      const b=button(subtabsNav,item.label,async()=>{
+        if(!await confirmLeaveDraft())return
         item.action()
       })
       if(item.key===subKey)b.setAttribute('aria-current','page')
@@ -288,7 +310,6 @@ function setNav(navId,subItems=[],subKey=''){
 }
 
 function currentTabHash(){
-  if(activeNavId==='tab-courses')return 'courses'
   if(activeNavId==='tab-users')return 'users'
   if(activeNavId==='tab-tools')return activeSubKey==='guide'?'guide':'archive'
   if(activeNavId==='tab-queue')return activeSubKey==='scorecard'?'scorecard':activeSubKey==='proposals'?'proposals':activeSubKey==='contributions'?'contributions':'reports'
@@ -303,10 +324,10 @@ if(!packet){
   homeLink.setAttribute('aria-label',t('Area Admin','Admin Hub','Panel Admin'))
   homeLink.append(...logo.childNodes)
   logo.replaceWith(homeLink)
-  homeLink.onclick=e=>{
+  homeLink.onclick=async e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
     e.preventDefault()
-    if(!confirmLeaveDraft())return
+    if(!await confirmLeaveDraft())return
     history.replaceState(null,'','#hub')
     openHub()
   }
@@ -434,8 +455,8 @@ function toolsSubtabs(){
   ]
 }
 
-function openReports(){
-  if(!confirmLeaveDraft())return
+async function openReports(){
+  if(!await confirmLeaveDraft())return
   if(!packet&&!canAccess('queue')){
     setNav('')
     view(t('Accesso limitato','Restricted access','Acceso restringido'))
@@ -446,8 +467,8 @@ function openReports(){
   simulation({add,button,main,view,review,byId,openCounts,score,de,t})
 }
 
-function openProposals(){
-  if(!confirmLeaveDraft())return
+async function openProposals(){
+  if(!await confirmLeaveDraft())return
   if(!packet&&!canAccess('queue')){
     setNav('')
     view(t('Accesso limitato','Restricted access','Acceso restringido'))
@@ -458,8 +479,8 @@ function openProposals(){
   inbox({main,records,byId,add,button,review,view})
 }
 
-function openScorecard(){
-  if(!confirmLeaveDraft())return
+async function openScorecard(){
+  if(!await confirmLeaveDraft())return
   if(!packet&&!canAccess('queue')){
     setNav('')
     view(t('Accesso limitato','Restricted access','Acceso restringido'))
@@ -470,13 +491,13 @@ function openScorecard(){
   scorecard()
 }
 
-function openContributions(){
-  if(!confirmLeaveDraft())return
+async function openContributions(){
+  if(!await confirmLeaveDraft())return
   const {role,session}=getActiveRole()
   if(!packet&&!canAccess('contributions')){
     setNav('')
     view(t('Accesso limitato','Restricted access','Acceso restringido'))
-    add(main,'div',t('Questa sezione è riservata a docenti, moderatori e amministratori.','This section is restricted to teachers, moderators, and administrators.','Esta sección es solo para docentes, moderadores y administradores.'),'portal-empty')
+    add(main,'div',t('Questa sezione è riservata a docenti, moderatori e amministratori. I moderatori possono consultare i contributi.','This section is restricted to teachers, moderators, and administrators. Moderators have read-only access.','Esta sección es solo para docentes, moderadores y administradores. Los moderadores tienen acceso de lectura.'),'portal-empty')
     return
   }
   const activeUser=session?.user?{...session.user,ruolo:role}:(role?{ruolo:role}:null)
@@ -484,79 +505,27 @@ function openContributions(){
   renderContribQueue({main,add,button,view,api:makePortalApi(),user:activeUser,t})
 }
 
-function openArchive(){
-  if(!confirmLeaveDraft())return
+async function openArchive(){
+  if(!await confirmLeaveDraft())return
   setNav('tab-tools',toolsSubtabs(),'archive')
   archiveView({main,byId,add,button,review,view})
 }
 
-function openGuide(){
-  if(!confirmLeaveDraft())return
+async function openGuide(){
+  if(!await confirmLeaveDraft())return
   setNav('tab-tools',toolsSubtabs(),'guide')
   guide()
-}
-
-function home() {
-  if(!confirmLeaveDraft())return
-  if(!packet)setNav('tab-courses')
-  view(t('Corsi','Courses','Cursos'))
-  const courseCode=de?'de':'en'
-  const courseLevels=['A1','A2','B1','B2','C1','C2']
-  const labels=de?{
-    A1:'Pronomi, sein, articoli e frasi di base',
-    A2:'Perfekt, modali e vita quotidiana',
-    B1:'Frasi secondarie, connettivi e passivo',
-    B2:'Argomentazione, stile e sfumature',
-    C1:'Registro formale e strutture complesse',
-    C2:'Padronanza avanzata e finezza espressiva'
-  }:{
-    A1:'Presentarsi e parlare della propria giornata',
-    A2:'Raccontare esperienze e fare programmi',
-    B1:'Formulare ipotesi e riferire discorsi',
-    B2:'Cambiare prospettiva e argomentare',
-    C1:'Dare rilievo alle idee e collegarle',
-    C2:'Precisare il significato e adattare il registro'
-  }
-  add(main,'p',de
-    ? t('Sei percorsi CEFR per il tedesco (anteprima in sviluppo).','Six CEFR German courses (preview in progress).','Seis recorridos MCER de alemán (vista previa).')
-    : t('Sei percorsi di studio · Lezioni ed esercizi in italiano e inglese. I progressi restano nel browser.','Six CEFR English courses · Lessons and exercises. Progress stays in your browser.','Seis recorridos MCER de inglés · Lecciones y ejercicios.'))
-  const grid=add(main,'div','','portal-courses-grid')
-  for(const level of courseLevels){
-    const rows=curriculum.filter(r=>r.level===level)
-    const box=add(grid,'section','','portal-course-card'+(rows.length?'':' is-upcoming'))
-    box.dataset.level=level
-    add(box,'span',level,'volume')
-    const heading=add(box,'h2')
-    if(!rows.length){
-      add(heading,'span',labels[level])
-      add(box,'span',t('In preparazione','Coming soon','En preparación'),'portal-course-upcoming')
-      continue
-    }
-    if(de){
-      const openBtn=button(heading,labels[level]+' →',()=>review(rows[0].slug),'link')
-      openBtn.setAttribute('aria-label',t('Apri in revisione ','Open in review ','Abrir en revisión ')+level+' · '+labels[level])
-      add(box,'small',rows.length+' '+t('lezioni di anteprima','preview lessons','lecciones de vista previa'))
-    }else{
-      const {practice,chapters}=counts[level]
-      const courseLink=add(heading,'a',labels[level]+' →')
-      courseLink.href=courseCode+'/'+level.toLowerCase()+'/index.html'
-      courseLink.setAttribute('aria-label',t('Apri il corso ','Open course ','Abrir el curso ')+level+' · '+labels[level])
-      add(box,'small',chapters+' capitoli · '+rows.length+' lezioni · '+practice+' esercizi · '+finalSize(rows.length)+' quesiti finali')
-      if(level!=='A1')button(box,'Laboratorio di scrittura · IT · '+rows.filter(r=>progress[r.slug]).length+' / '+rows.length,()=>course(level),'link')
-    }
-  }
-  add(main,'small','Le banche includono varianti delle stesse frasi. Le verifiche non certificano il livello QCER.')
 }
 
 function makeHubIcon(paths){
   return makeSvgIcon(paths,'admin-hub-icon',{strokeWidth:'1.9'})
 }
 
-function openHub(){
-  if(!confirmLeaveDraft())return
+async function openHub(){
+  if(!await confirmLeaveDraft())return
   if(!packet)setNav('')
   view('')
-  const {role,isLocalDev}=getActiveRole()
+  const {role,roles,isLocalDev}=getActiveRole()
   const headBar=add(main,'div','','admin-hub-head-bar')
   const h=add(headBar,'h1',t('Area Admin & Staff','Admin & Staff Hub','Panel Admin y Staff'))
   h.tabIndex=-1
@@ -564,17 +533,16 @@ function openHub(){
   if(role||isLocalDev){
     const badgeLabel=isLocalDev
       ? t('Locale · Admin','Local · Admin','Local · Admin')
-      : t('Ruolo: ','Role: ','Rol: ')+(ROLE_LABELS[role]||role)
+      : t('Ruolo: ','Role: ','Rol: ')+roles.map(role=>ROLE_LABELS[role]||role).join(', ')
     add(headBar,'span',badgeLabel,'admin-role-pill')
   }
   add(main,'p',t(
-    'Scegli una sezione per revisionare contenuti, gestire i corsi o amministrare gli utenti.',
-    'Choose a section to review content, browse courses, or manage users.',
-    'Elige una sección para revisar contenidos, explorar cursos o gestionar usuarios.',
+    'Scegli una sezione per revisionare contenuti o amministrare gli utenti.',
+    'Choose a section to review content or manage users.',
+    'Elige una sección para revisar contenidos o gestionar usuarios.',
   ))
   const allTiles=[
     {key:'review',icon:['M12 20h9','M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z'],title:t('Revisione','Review','Revisión'),desc:t('Revisiona lezioni e domande con editor WYSIWYG e scorciatoie da tastiera.','Review lessons and questions with the WYSIWYG editor and keyboard shortcuts.','Revisa lecciones y preguntas con el editor visual.'),action:()=>review()},
-    {key:'courses',icon:['M4 19.5A2.5 2.5 0 0 1 6.5 17H20','M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'],title:t('Corsi','Courses','Cursos'),desc:t('Panoramica CEFR A1–C2 per tutte le lingue disponibili.','CEFR A1–C2 overview for all available languages.','Vista general MCER A1–C2 para todos los idiomas.'),action:home},
     {key:'users',icon:['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z','M22 21v-2a4 4 0 0 0-3-3.87','M16 3.13a4 4 0 0 1 0 7.75'],title:t('Utenti','Users','Usuarios'),desc:t('Elenco utenti registrati, ruoli, sospensioni, cronologia modifiche e rollback.','Registered users, roles, suspensions, edit history, and rollbacks.','Usuarios registrados, roles, suspensiones e historial.'),action:openUsers},
     {key:'queue',icon:['M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z','M4 22v-7'],title:t('Coda & Report','Reports & Queue','Informes y Cola'),desc:t('Segnalazioni studenti, proposte comunitarie e scorecard.','Student reports, community proposals, and scorecard.','Avisos, propuestas y scorecard.'),action:openReports},
     {key:'contributions',icon:['M16 3h5v5','M8 3H3v5','M12 22v-8.3a4 4 0 0 0-1.17-2.83L3 3','m15 9 6-6'],title:t('Contributi API','API Contributions','Contribuciones API'),desc:t('Revisiona contributi della comunità e AI con verifica CC BY 4.0 ed Elo.','Review community and AI submissions with CC BY 4.0 checks and Elo.','Revisa aportes de la comunidad e IA con CC BY 4.0 y Elo.'),action:openContributions},
@@ -611,10 +579,6 @@ function tierInfo(lvl){
   const n=Math.max(1,Math.min(5,Math.floor(Number(lvl)||1)))
   return TIER_META[n-1]
 }
-function xpToLevel(xp){
-  const n=Number(xp)||0
-  return n>=2000?5:n>=1000?4:n>=400?3:n>=100?2:1
-}
 const ROLE_ICONS={
   admin:['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z','m9 12 2 2 4-4'],
   moderator:['M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z','M4 22v-7'],
@@ -626,21 +590,22 @@ const ROLE_ICONS={
 function roleIconSvg(role){
   return makeSvgIcon(ROLE_ICONS[role]||ROLE_ICONS.student,'admin-role-icon',{strokeWidth:'1.9'})
 }
-function openUsers(){
-  if(!confirmLeaveDraft())return
+async function openUsers(){
+  if(!await confirmLeaveDraft())return
   if(!packet)setNav('tab-users')
   view(t('Gestione Utenti','User Management','Gestión de Usuarios'))
-  const {session,isLocalDev:isLocal}=getActiveRole()
+  const {session,roles,isLocalDev:isLocal}=getActiveRole()
+  const canEdit=roles.includes('admin')
   if(!session&&!isLocal){
     add(main,'div',t(
-      'Accedi con un account amministratore per visualizzare gli utenti registrati sul database cloud, cambiare ruoli, sospendere o eliminare account.',
-      'Sign in with an administrator account to view registered cloud users, change roles, suspend, or delete accounts.',
-      'Inicia sesión con una cuenta de administrador para gestionar los usuarios registrados.',
+      'Accedi come amministratore o moderatore per consultare gli utenti. Gli amministratori possono cambiare ruoli, sospendere o eliminare account.',
+      'Sign in as an administrator or moderator to view users. Administrators can change roles, suspend or delete accounts.',
+      'Inicia sesión como administrador o moderador para ver los usuarios. Los administradores pueden gestionar las cuentas.',
     ),'portal-empty')
     return
   }
   if(!canAccess('users')){
-    add(main,'div',t('Sezione riservata agli amministratori.','Administrator access required.','Sección solo para administradores.'),'portal-empty')
+    add(main,'div',t('Sezione riservata ad amministratori e moderatori.','Administrator or moderator access required.','Sección reservada a administradores y moderadores.'),'portal-empty')
     return
   }
 
@@ -657,7 +622,7 @@ function openUsers(){
     const o=add(statusFilter,'option',lbl);o.value=val
   }
   const refreshBtn=button(bar,t('Aggiorna','Refresh','Actualizar'),()=>loadUsers())
-  if(isLocal){
+  if(isLocal&&canEdit){
     button(bar,t('+ Utente di test','+ Test user','+ Usuario de prueba'),async()=>{
       const uname=prompt(t('Username (es. marco_test):','Username (e.g. marco_test):','Usuario:'),'marco_test')
       if(!uname)return
@@ -718,10 +683,12 @@ function openUsers(){
     const idMeta=add(headLeft,'div','','admin-user-id-meta')
     add(idMeta,'h2',u.username||u.email)
     const badgeLine=add(idMeta,'div','','admin-user-badges')
-    const rBadge=add(badgeLine,'span','','admin-role-badge role-'+u.ruolo)
-    rBadge.append(roleIconSvg(u.ruolo))
-    add(rBadge,'span',ROLE_LABELS[u.ruolo]||u.ruolo)
-    add(badgeLine,'span','Lv.'+tier.level+' '+t(tier.it,tier.en,tier.en)+' · '+(u.xp||0)+' XP','review-pill')
+    for(const role of u.ruoli||[u.ruolo]){
+      const rBadge=add(badgeLine,'span','','admin-role-badge role-'+role)
+      rBadge.append(roleIconSvg(role))
+      add(rBadge,'span',ROLE_LABELS[role]||role)
+    }
+    add(badgeLine,'span','Lv.'+tier.level+' '+t(tier.it,tier.en,tier.en)+' · '+(u.xp||0)+' XP · '+t('Reputazione','Reputation','Reputación'),'review-pill')
     if(u.suspended)add(badgeLine,'span',t('Sospeso','Suspended','Suspendido'),'review-pill review-pill-verdict is-bad')
     const closeBtn=button(head,'×',()=>actDialog.close(),'admin-act-close')
     closeBtn.setAttribute('aria-label',t('Chiudi','Close','Cerrar'))
@@ -768,7 +735,7 @@ function openUsers(){
     addSection(t('Revisioni pubblicate','Content revisions','Revisiones'),revs,(ul,rev)=>{
       const row=add(ul,'div','','admin-activity-row')
       add(row,'span',rev.item_slug+' ('+rev.tipo+') · '+(rev.created_at||'').slice(0,16).replace('T',' ')+(rev.reverted_at?' · [annullata]':''))
-      if(!rev.reverted_at&&!isLocal){
+      if(canEdit&&!rev.reverted_at&&!isLocal){
         button(row,'Rollback',async()=>{
           const reason=prompt(t('Motivo del rollback:','Rollback reason:','Motivo del rollback:'),'Rollback da console admin')
           if(!reason)return
@@ -810,7 +777,7 @@ function openUsers(){
     }
     const wantStatus=statusFilter.value
     const users=(out.data?.users||[]).filter(u=>{
-      if(activeRoleFilter&&u.ruolo!==activeRoleFilter)return false
+      if(activeRoleFilter&&!(u.ruoli||[u.ruolo]).includes(activeRoleFilter))return false
       if(wantStatus==='active'&&u.suspended)return false
       if(wantStatus==='suspended'&&!u.suspended)return false
       return true
@@ -842,12 +809,14 @@ function openUsers(){
       if(u.username)add(idMeta,'small',u.email,'admin-user-email')
 
       const badges=add(idMeta,'div','','admin-user-badges')
-      const roleBadge=add(badges,'span','','admin-role-badge role-'+u.ruolo)
-      roleBadge.append(roleIconSvg(u.ruolo))
-      add(roleBadge,'span',ROLE_LABELS[u.ruolo]||u.ruolo)
+      for(const role of u.ruoli||[u.ruolo]){
+      const roleBadge=add(badges,'span','','admin-role-badge role-'+role)
+      roleBadge.append(roleIconSvg(role))
+      add(roleBadge,'span',ROLE_LABELS[role]||role)
+    }
       const xpBadge=add(badges,'span','','review-pill admin-xp-pill')
       xpBadge.append(makeSvgIcon(['M12 2l3.1 6.3L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z'],'admin-role-icon'))
-      add(xpBadge,'span','Lv.'+tier.level+' '+t(tier.it,tier.en,tier.en)+' · '+(u.xp||0)+' XP')
+      add(xpBadge,'span','Lv.'+tier.level+' '+t(tier.it,tier.en,tier.en)+' · '+(u.xp||0)+' XP · '+t('Reputazione','Reputation','Reputación'))
       if(u.suspended)add(badges,'span',t('Sospeso','Suspended','Suspendido'),'review-pill review-pill-verdict is-bad')
 
       // Action buttons (Activity modal + Suspend + Delete)
@@ -856,7 +825,7 @@ function openUsers(){
       actBtn.append(makeSvgIcon(['M3 12h4l3-8 4 16 3-8h4'],'admin-role-icon'))
       add(actBtn,'span',t('Attività','Activity','Actividad'))
 
-      if(u.ruolo!=='admin'){
+      if(canEdit&&!(u.ruoli||[u.ruolo]).includes('admin')){
         const suspBtn=button(acts,u.suspended?t('Riattiva','Reinstate','Reactivar'):t('Sospendi','Suspend','Suspender'),async()=>{
           const action=u.suspended?'reinstate':'suspend'
           const reason=prompt(t('Motivo:','Reason:','Motivo:'),action==='suspend'?'Sospensione da console admin':'Riattivazione')
@@ -877,57 +846,38 @@ function openUsers(){
         },'admin-user-danger')
       }
 
-      // Inline Role, XP & Level editor row
+      if(!canEdit)continue
+      // Role assignment
       const editRow=add(card,'div','','admin-user-edit-row')
-      const roleWrap=add(editRow,'label','','admin-inline-field')
-      add(roleWrap,'span',t('Ruolo','Role','Rol'))
-      const roleSel=add(roleWrap,'select')
-      roleSel.setAttribute('aria-label',t('Ruolo di ','Role for ','Rol de ')+(u.username||u.email))
+      const roleWrap=add(editRow,'fieldset','','admin-role-select')
+      add(roleWrap,'legend',t('Ruoli','Roles','Roles'))
+      const roleInputs=[]
       for(const rName of ['student','contributor','moderator','teacher','editor','admin']){
-        const o=add(roleSel,'option',ROLE_LABELS[rName]||rName);o.value=rName
+        const label=add(roleWrap,'label','','admin-role-chip')
+        const input=add(label,'input')
+        input.type='checkbox'
+        input.value=rName
+        input.checked=(u.ruoli||[u.ruolo]).includes(rName)
+        roleInputs.push(input)
+        label.append(roleIconSvg(rName))
+        add(label,'span',ROLE_LABELS[rName]||rName)
       }
-      roleSel.value=u.ruolo
-
-      const xpWrap=add(editRow,'label','','admin-inline-field')
-      add(xpWrap,'span','XP')
-      const xpInput=add(xpWrap,'input')
-      xpInput.type='number'
-      xpInput.min='0'
-      xpInput.max='1000000'
-      xpInput.step='10'
-      xpInput.value=String(u.xp||0)
-      xpInput.setAttribute('aria-label','XP')
-
-      const lvlWrap=add(editRow,'label','','admin-inline-field')
-      add(lvlWrap,'span',t('Livello','Level','Nivel'))
-      const lvlSel=add(lvlWrap,'select')
-      lvlSel.setAttribute('aria-label',t('Livello','Level','Nivel'))
-      for(const tm of TIER_META){
-        const o=add(lvlSel,'option','Lv.'+tm.level+' · '+t(tm.it,tm.en,tm.en))
-        o.value=String(tm.level)
-      }
-      lvlSel.value=String(tier.level)
-
-      xpInput.addEventListener('input',()=>{
-        lvlSel.value=String(xpToLevel(xpInput.value))
-      })
 
       const saveUserBtn=button(editRow,t('Salva modifiche','Save changes','Guardar'),async()=>{
-        const nextRole=roleSel.value
-        const nextXp=Math.max(0,Math.floor(Number(xpInput.value)||0))
-        const nextLvl=Math.max(1,Math.min(5,Math.floor(Number(lvlSel.value)||1)))
+        const nextRoles=roleInputs.filter(input=>input.checked).map(input=>input.value)
+        if(!nextRoles.length){showToast(t('Seleziona almeno un ruolo','Select at least one role','Selecciona al menos un rol'),'is-bad');return}
         if(isLocal){
           const res=await api(basePath+'/'+encodeURIComponent(u.id)+'/update',{
             method:'POST',
-            body:JSON.stringify({ruolo:nextRole,xp:nextXp,level:nextLvl}),
+            body:JSON.stringify({ruoli:nextRoles}),
           })
           if(!res.ok){showToast(res.data?.error||'Errore aggiornamento','is-bad');return}
           showToast(t('Profilo utente aggiornato','User updated','Usuario actualizado'),'is-good')
           loadUsers()
         }else{
-          const res=await api(basePath+'/'+encodeURIComponent(u.id)+'/role',{method:'POST',body:JSON.stringify({ruolo:nextRole})})
+          const res=await api(basePath+'/'+encodeURIComponent(u.id)+'/role',{method:'POST',body:JSON.stringify({ruoli:nextRoles})})
           if(!res.ok){showToast(res.data?.error||'Errore aggiornamento ruolo','is-bad');return}
-          showToast(t('Ruolo aggiornato (XP/Livello modificabili solo in locale)','Role updated (XP/level editing is local-only)','Rol actualizado'),'is-good')
+          showToast(t('Ruoli aggiornati','Roles updated','Roles actualizados'),'is-good')
           loadUsers()
         }
       },'primary admin-user-save-btn')
@@ -944,76 +894,8 @@ function openUsers(){
   loadUsers()
 }
 
-function course(level) {
-  if(!packet)setNav('tab-courses')
-  const rows=curriculum.filter(r=>r.level===level)
-  view('Inglese · '+level)
-  add(main,'p','La spunta indica una risposta corretta. Ripetendo una scheda ritrovi la stessa domanda. Non è una stima del livello.')
-  const next=rows.find(r=>!progress[r.slug])
-  if(next)button(main,'Continua · '+next.objective,()=>lesson(next),'primary')
-  const grid=add(main,'div','','grid')
-  for (const [chapter,unit] of Map.groupBy(rows,r=>r.chapter)) {
-    const box=add(grid,'section')
-    add(box,'h2',chapter)
-    for (const row of unit) {
-      const result=progress[row.slug]
-      button(box,(result==='ok'?'✓ ':result?'Ripassa · ':'')+row.objective,()=>lesson(row),'link')
-    }
-  }
-}
-
-function lesson(row) {
-  if(!packet)setNav('tab-courses')
-  const card=pilot[row.slug]
-  view(row.objective,true)
-  button(main,'← '+row.level+' · '+row.chapter,()=>course(row.level),'link')
-  add(main,'p',card.rule)
-  add(main,'blockquote',row.example).lang='en'
-  add(main,'h2','Prova tu')
-  add(main,'p',card.prompt)
-  const choices=bar(main)
-  const options=[card.answer,card.alternative]
-  if(Math.random()<.5)options.reverse()
-  for (const option of options) button(choices,option,()=>{
-    const ok=option===card.answer
-    progress[row.slug]=ok?'ok':'retry'
-    persist()
-    choices.replaceChildren()
-    const feedback=add(choices,'div')
-    const result=add(feedback,'p',ok?'Corretto.':'Hai scelto «'+option+'». Risposta prevista: '+card.answer,ok?'good':'bad')
-    result.setAttribute('role','status')
-    add(feedback,'p',card.prompt.replace('___',card.answer))
-    add(feedback,'p',card.rule)
-    const next=curriculum[curriculum.indexOf(row)+1]
-    if(next?.level===row.level)button(main,t('Avanti →','Next →','Siguiente →'),()=>lesson(next),'primary')
-    else button(main,'Torna al corso',()=>course(row.level),'primary')
-  },'option')
-  button(main,'Valuta questa domanda',()=>review(row.slug+'-check'),'link')
-  add(main,'hr')
-  add(main,'h2','Scrivi tu')
-  const label=add(main,'label',card.task)
-  const input=add(label,'textarea')
-  input.lang='en'
-  input.rows=4
-  const draftKey=storage+'.writing.'+row.slug
-  const hint=add(main,'small','Bozza salvata in questo browser. Cancella il testo per rimuoverla.')
-  try{input.value=localStorage.getItem(draftKey)||''}catch{hint.textContent='Archivio non disponibile'}
-  input.oninput=()=>{
-    try{
-      if(input.value)localStorage.setItem(draftKey,input.value)
-      else localStorage.removeItem(draftKey)
-    }catch{hint.textContent='Salvataggio non riuscito. Copia il testo prima di uscire.'}
-  }
-  button(main,'Seleziona testo per copiarlo',()=>input.select(),'link')
-  const model=add(main,'details')
-  add(model,'summary','Confronta con una possibile risposta')
-  add(model,'blockquote',card.model).lang='en'
-  add(model,'p','Hai conservato il significato, il tempo e il registro richiesti? Formulazioni diverse possono essere corrette.')
-  button(main,'Valuta la consegna',()=>review(row.slug+'-writing'),'link')
-}
-
-function packetGuide(){
-  if(!confirmLeaveDraft())return
+async function packetGuide(){
+  if(!await confirmLeaveDraft())return
   setNav('help')
   view('Istruzioni per il revisore',true)
   add(main,'h2',packet.level+' · '+packet.chapter)
@@ -1035,7 +917,7 @@ function guide() {
   h.tabIndex=-1
   h.focus({preventScroll:true})
   add(titleWrap,'p','Riferimento rapido per revisione, ruoli staff e strumenti editoriali.','portal-page-sub')
-  button(head,'Inizia la revisione →',()=>review(),'primary')
+  if(canAccess('review'))button(head,'Inizia la revisione →',()=>review(),'primary')
 
   const grid=add(main,'div','','portal-guide-grid')
 
@@ -1044,7 +926,7 @@ function guide() {
   const flowList=add(flowCard,'ol','','portal-guide-list')
   for(const step of [
     'Apri Revisione e leggi la scheda prima della soluzione.',
-    'Scegli Conferma (G) oppure segnala un errore (X) con nota.',
+    'Scegli Conferma (G) oppure segnala un errore (X) con nota. Le modifiche si salvano separatamente.',
     'Solo la conferma umana approva modifiche nei corsi pubblici.',
   ])add(flowList,'li',step)
 
@@ -1078,10 +960,12 @@ function guide() {
   add(rolesCard,'h2','Ruoli staff')
   const rolesList=add(rolesCard,'div','','portal-kbd-list')
   for(const [roleName,access] of [
-    ['Admin','Accesso completo incluso Utenti'],
-    ['Moderator','Revisione, Coda & Report, Corsi, Strumenti'],
-    ['Teacher','Revisione, Corsi, Strumenti'],
-    ['Editor','Revisione, Corsi, Strumenti'],
+    ['Admin','Accesso completo, gestione e assegnazione dei ruoli'],
+    ['Moderator','Utenti (sola lettura), Coda & Report, Strumenti'],
+    ['Teacher','Revisione, Contributi, Strumenti'],
+    ['Editor','Revisione, Strumenti'],
+    ['Contributor','Studio e contributi; ruolo ottenibile con cinque voti confermati da altri revisori'],
+    ['Student','Studio e voti'],
   ]){
     const row=add(rolesList,'div','','portal-role-row')
     add(row,'span',roleName,'portal-role-tag')
@@ -1092,7 +976,7 @@ function guide() {
   add(queueCard,'h2','Coda, lotti e proposte')
   const qList=add(queueCard,'ul','','portal-guide-list')
   for(const item of [
-    'Segnalazioni: chiudi o riapri i problemi senza alterare il corso.',
+    'Segnalazioni: consulta i problemi. Gli amministratori possono risolverli.',
     'Proposte: importa contributi JSON, confronta voti e lotti IA (max 20).',
     'Scorecard: scarica lotti di capitolo offline per revisori fidati.',
   ])add(qList,'li',item)
@@ -1103,7 +987,7 @@ function guide() {
   for(const item of [
     'Le bozze restano locali nel browser fino all’esportazione.',
     'Non includere dati personali, CV o credenziali nei file JSON.',
-    'I pareri automatici o AI restano sempre consultivi.',
+    'I pareri automatici o AI restano sempre consultivi. I ruoli possono essere combinati e il voto usa il peso singolo più alto.',
   ])add(rList,'li',item)
 }
 
@@ -1198,8 +1082,65 @@ function scorecard() {
   }
 }
 
-function review(initial,scope={}) {
-  if(!confirmLeaveDraft())return
+async function reviewLevels(){
+  if(!canAccess('review'))return openHub()
+  if(!await confirmLeaveDraft())return
+  setNav('tab-review')
+  view('')
+  const h=add(main,'h1',t('Livelli da revisionare','Review levels','Niveles de revisión'))
+  h.tabIndex=-1
+  h.focus({preventScroll:true})
+  const grid=add(main,'div','','review-level-grid')
+  const api=makePortalApi()
+  async function renderLevel(levelName){
+    const ids=[...new Set(records.filter(r=>r.level===levelName&&!r.isCustomDraft).map(r=>r.id))]
+    const card=button(grid,'',()=>review(null,{level:levelName}),'scorecard-level-card review-level-card')
+    card.dataset.level=levelName
+    add(card,'h2',levelName)
+    card.disabled=!ids.length
+    const coverage=add(card,'span',t('Copertura revisione','Review coverage','Cobertura de revisión'),'scorecard-meter-meta')
+    const meter=add(card,'progress','','review-level-meter')
+    meter.max=100
+    meter.setAttribute('aria-label',coverage.textContent)
+    const confidence=add(card,'span',t('Confidenza ponderata','Weighted confidence','Confianza ponderada'),'scorecard-meter-meta')
+    const confidenceMeter=add(card,'progress','','review-level-meter review-level-confidence')
+    confidenceMeter.max=100
+    confidenceMeter.setAttribute('aria-label',confidence.textContent)
+    if(!ids.length){
+      coverage.textContent+= ' · 0 / 0'
+      confidence.textContent+= ' · —'
+      meter.hidden=confidenceMeter.hidden=true
+      return
+    }
+    const items=[]
+    try{
+      for(let offset=0;offset<ids.length;offset+=100){
+        const params=new URLSearchParams(ids.slice(offset,offset+100).map(id=>['record_id',id]))
+        const result=localReviewServer
+          ? await fetch('/verdicts/confidence?'+params).then(async response=>({ok:response.ok,data:await response.json()}))
+          : await api('/api/review/verdict?'+params)
+        if(!result.ok||!Array.isArray(result.data?.items)||result.data.items.length!==Math.min(ids.length-offset,100))throw Error('Confidence unavailable')
+        items.push(...result.data.items)
+      }
+      const reviewed=items.filter(item=>Number(item.correct_verdicts)+Number(item.wrong_verdicts)>0).length
+      meter.value=Math.round(1000*reviewed/ids.length)/10
+      coverage.textContent+=' · '+reviewed+' / '+ids.length+' ('+meter.value+'%)'
+      confidenceMeter.value=Math.round(items.reduce((sum,item)=>sum+Number(item.reliability_score),0)/ids.length)
+      confidence.textContent+=' · '+confidenceMeter.value+'%'
+    }catch{
+      const unavailable=t('Non disponibile','Unavailable','No disponible')
+      coverage.textContent+=' · '+unavailable
+      confidence.textContent+=' · '+unavailable
+      meter.hidden=confidenceMeter.hidden=true
+    }
+  }
+  await Promise.all(['A1','A2','B1','B2','C1','C2'].map(renderLevel))
+}
+
+async function review(initial,scope={}) {
+  if(!packet&&!initial&&!Object.keys(scope).length&&!sessionStorage.getItem('review-return'))return reviewLevels()
+  if(!packet&&!canAccess('review'))return openHub()
+  if(!await confirmLeaveDraft())return
   setNav(packet?'review':'tab-review')
   view('')
   const deck=add(main,'div','','review-deck')
@@ -1211,6 +1152,8 @@ function review(initial,scope={}) {
     h.focus({preventScroll:true})
     add(head,'span','Lotto '+packet.id+' · '+packet.revision.slice(0,8),'review-packet-meta')
   }
+
+  if(!packet)button(deck,t('← Livelli','← Levels','← Niveles'),reviewLevels,'portal-btn-secondary')
 
   // Slim progress + pager + collapsible filters toggle strip.
   const strip=add(deck,'div','','review-strip')
@@ -1325,7 +1268,8 @@ function review(initial,scope={}) {
     progressFill.style.width=pct+'%'
   }
 
-  function filter(target) {
+  async function filter(target) {
+    if(!await confirmLeaveDraft())return
     const term=search.value.toLowerCase().trim()
     const chapterSlugs=new Set(curriculum.filter(r=>r.chapter===chapter.value).map(r=>r.slug))
     const matches=new Set(curriculum.filter(r=>(!chapter.selectedIndex||chapter.value===r.chapter)&&[r.objective,r.chapter,r.slug].join(' ').toLowerCase().includes(term)).map(r=>r.slug))
@@ -1339,21 +1283,21 @@ function review(initial,scope={}) {
     draw()
   }
 
-  function go(delta){
+  async function go(delta){
     const next=index+delta
     if(next<0||next>=rows.length)return
-    if(!confirmLeaveDraft())return
+    if(!await confirmLeaveDraft())return
     setActiveDraftDirty(false,null)
     index=next
     draw()
   }
 
-  function openNewItemAuthoring(){
-    if(!confirmLeaveDraft())return
+  async function openNewItemAuthoring(){
+    if(!await confirmLeaveDraft())return
     cardSlot.replaceChildren()
     hint.hidden=true
     currentConfirm=currentWrong=currentEdit=currentStatusSelect=currentStatusReset=null
-    currentEscape=()=>{if(!confirmLeaveDraft())return true;draw();return true}
+    currentEscape=()=>{confirmLeaveDraft().then(ok=>{if(ok)draw()});return true}
 
     const card=add(cardSlot,'article','','review-card review-authoring-card')
     setActiveDraftDirty(false,null)
@@ -1361,7 +1305,7 @@ function review(initial,scope={}) {
     const head=add(card,'div','','review-header-meta')
     add(head,'span',t('Nuovo elemento in bozza','New draft item','Nuevo elemento en borrador'),'review-pill review-pill-type review-draft-pill')
     const headRight=add(head,'div','','review-header-right')
-    button(headRight,t('← Torna alla revisione','← Back to review','← Volver a revisión'),()=>{if(!confirmLeaveDraft())return;draw()},'portal-btn-secondary')
+    button(headRight,t('← Torna alla revisione','← Back to review','← Volver a revisión'),async()=>{if(!await confirmLeaveDraft())return;draw()},'portal-btn-secondary')
 
     add(card,'h2',t('Crea un nuovo esercizio o lezione','Create a new exercise or lesson','Crear nuevo ejercicio o lección'),'review-card-title')
 
@@ -1729,7 +1673,7 @@ function review(initial,scope={}) {
       setActiveDraftDirty(false,null)
       review(item.id)
     },'primary')
-    button(submitActions,t('Annulla','Cancel','Cancelar'),()=>{if(!confirmLeaveDraft())return;draw()},'portal-btn-secondary')
+    button(submitActions,t('Annulla','Cancel','Cancelar'),async()=>{if(!await confirmLeaveDraft())return;draw()},'portal-btn-secondary')
     titleInput.focus({preventScroll:true})
   }
 
@@ -1769,7 +1713,7 @@ function review(initial,scope={}) {
     add(meta,'span',r.level,'review-pill review-pill-level')
     if(r.isCustomDraft)add(meta,'span',t('Nuovo · Bozza','New · Draft','Nuevo · Borrador'),'review-pill review-draft-pill')
     const info=add(meta,'details','','review-info')
-    add(info,'summary',t('Dettagli','Details','Detalles'))
+    add(info,'summary',r.id)
     const kind=r.type==='Finale'?t('Esame finale','Final exam','Examen final'):r.type
     add(info,'p',[row.chapter,kind,r.id,r.revision.slice(0,8)].join(' · '))
     add(info,'p',t('Segnalazioni aperte','Open reports','Avisos abiertos')+' '+(openCounts.get(r.id)||0)+' · '+t('Priorità locale','Local priority','Prioridad local')+' '+score(r))
@@ -1789,6 +1733,8 @@ function review(initial,scope={}) {
       historyButton.title=t('Apri cronologia delle versioni salvate','Open saved version history','Abrir historial de versiones')
     }
     const editBtn=button(headerRight,'',()=>toggleEdit(),'review-edit-toggle')
+    const saveEditBtn=button(headerRight,t('Salva modifica','Save changes','Guardar cambios'),()=>editorSession?.save(),'primary')
+    saveEditBtn.hidden=true
     editBtn.setAttribute('aria-pressed','false')
     const pencilPaths=(crossed)=>{
       const paths=['M12 20h9','M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z']
@@ -1919,8 +1865,6 @@ function review(initial,scope={}) {
 
     // Always-open unified evaluation card: status/vote pills + note + Sbagliato/Giusto buttons underneath.
     const secondary=add(cardSlot,'section','','review-secondary review-eval-card')
-    const editLockHint=add(secondary,'div',t('Modifica in corso — salva o annulla la modifica per valutare la scheda.','Editing in progress — save or cancel editing to rate this card.','Edición en curso — guarda o cancela para evaluar.'),'review-eval-lock-hint')
-    editLockHint.hidden=true
     let activeStatus=notes[key]?.status||verdicts[0]
 
     const verdictCtrl=renderVerdictPills({
@@ -2080,7 +2024,7 @@ function review(initial,scope={}) {
 
     function setEvalLocked(locked){
       secondary.classList.toggle('is-editing-locked',locked)
-      editLockHint.hidden=!locked
+      secondary.hidden=locked
       badBtn.disabled=locked
       confirmBtn.disabled=locked
       note.disabled=locked
@@ -2218,6 +2162,7 @@ function review(initial,scope={}) {
       }
     }
 
+    let editorSession=null
     function toggleEdit(forceClose=false,openHistory=false){
       if(!isEditing&&!forceClose){
         const scrollY=window.scrollY
@@ -2244,7 +2189,7 @@ function review(initial,scope={}) {
         }
         setActiveDraftDirty(false,isVersionFormDirty)
         renderStudentPreview(previewPane,latestDraft)
-        versionPanel({
+        editorSession=versionPanel({
           parent:panelHost,
           add,
           button,
@@ -2260,9 +2205,9 @@ function review(initial,scope={}) {
             renderStudentPreview(previewPane,latestDraft)
             setActiveDraftDirty(isVersionFormDirty(),isVersionFormDirty)
           },
-          onCancel:()=>toggleEdit(),
           onSaveVersion(entry){
             isEditing=false
+            draftDiscardAction=null
             setActiveDraftDirty(false,null)
             card.classList.remove('is-editing')
             const syncPromise=syncVerdict(r,'Modifica',entry.reason,{
@@ -2274,6 +2219,7 @@ function review(initial,scope={}) {
             syncPromise.then(res=>{if(res.cloud==='ok')toastSynced(baseToast,'is-good',res)})
           },
         })
+        draftDiscardAction=()=>editorSession.discard()
         const panel=panelHost.querySelector('details')
         if(panel){
           panel.open=true
@@ -2284,11 +2230,18 @@ function review(initial,scope={}) {
         setEvalLocked(true)
         currentConfirm=currentWrong=null
         card.append(splitWrap)
+        saveEditBtn.hidden=false
         setEditButtonState(true)
         if(openHistory)versionWrap.querySelector('.version-history-box')?.scrollIntoView({block:'nearest'})
         else window.scrollTo({top:scrollY,behavior:'instant'})
       }else if(isEditing){
-        if(!forceClose&&!confirmLeaveDraft())return
+        if(!forceClose&&hasUnsavedDraft()){
+          confirmLeaveDraft().then(ok=>{if(ok)toggleEdit(true)})
+          return
+        }
+        if(editorSession&&!editorSession.discard())return
+        editorSession=null
+        draftDiscardAction=null
         setActiveDraftDirty(false,null)
         isEditing=false
         card.classList.remove('is-editing')
@@ -2307,6 +2260,7 @@ function review(initial,scope={}) {
         setEvalLocked(false)
         currentConfirm=confirmGood
         currentWrong=openWrong
+        saveEditBtn.hidden=true
         setEditButtonState(false)
       }
     }
@@ -2483,8 +2437,8 @@ function picker(parent,label,options,value,key){
   field.onblur=()=>{if(field.value!==value)field.onchange()}
   for(const [code,name] of Object.entries(options))add(field,'option',name).value=code
   field.value=value
-  field.onchange=()=>{
-    if(!confirmLeaveDraft()){
+  field.onchange=async()=>{
+    if(!await confirmLeaveDraft()){
       field.value=value
       return
     }
@@ -2500,8 +2454,8 @@ const dock=readingDock({
   allLocales:locales,selected:()=>ui,language:()=>ui,explainReady:new Set(Object.keys(locales)),add,settings,
   onOpen(){},appearance(){},
   persistSettings(){writeReadingSettings(settings)},
-  choose(code){
-    if(!confirmLeaveDraft())return
+  async choose(code){
+    if(!await confirmLeaveDraft())return
     if(document.querySelector('.review-card-title'))
       sessionStorage.setItem('review-return',localStorage.getItem(storage+'.last')||'')
     localStorage.setItem(STORAGE_KEYS.ui,code)
@@ -2513,6 +2467,11 @@ dock.renderLangPicker()
 dock.applyThemeUI()
 if(!packet){
   const end=document.querySelector('.portal-header-end')
+  const back=add(end,'a','','portal-btn-secondary portal-back-link')
+  back.append(makeSvgIcon(['M19 12H5','m12 5-7 7 7 7'],'admin-role-icon'))
+  add(back,'span',t('Torna allo studio','Back to study','Volver al estudio'))
+  end.prepend(back)
+  back.href=localReviewServer?'http://localhost:4173/':'https://poliglotta.org/'
   const courseWrap=document.createElement('div')
   courseWrap.className='portal-course-picker'
   const courseTooltip=t(
@@ -2523,7 +2482,7 @@ if(!packet){
   courseWrap.title=courseTooltip
   const courseSelect=picker(courseWrap,t('Lingua del corso in revisione','Course language under review','Idioma del curso en revisión'),{en:'🇬🇧 English',de:'🇩🇪 Deutsch · German'},de?'de':'en','polyglotta.review.course')
   courseSelect.title=courseTooltip
-  end.prepend(courseWrap)
+  if(canAccess('review'))back.after(courseWrap)
   const logoutBtn=end.querySelector('.portal-logout-btn')
   if(logoutBtn){
     const logoutLabel=t('Esci','Sign out','Salir')
@@ -2555,21 +2514,20 @@ if(!packet&&localReviewServer){
 }
 
 if(packet){
-  document.querySelector('#review').onclick=()=>{if(!confirmLeaveDraft())return;review()}
-  document.querySelector('#help').onclick=()=>{if(!confirmLeaveDraft())return;packetGuide()}
+  document.querySelector('#review').onclick=async()=>{if(!await confirmLeaveDraft())return;review()}
+  document.querySelector('#help').onclick=async()=>{if(!await confirmLeaveDraft())return;packetGuide()}
   review()
 }else{
   const tabMap={
     '#tab-review':()=>review(),
-    '#tab-courses':home,
     '#tab-queue':openReports,
     '#tab-tools':openArchive,
     '#tab-users':openUsers,
   }
   for(const [sel,fn] of Object.entries(tabMap)){
     const el=document.querySelector(sel)
-    if(el)el.onclick=()=>{
-      if(!confirmLeaveDraft())return
+    if(el)el.onclick=async()=>{
+      if(!await confirmLeaveDraft())return
       fn()
     }
   }
@@ -2578,13 +2536,12 @@ if(packet){
   if(logoEl){
     logoEl.style.cursor='pointer'
     logoEl.title=t('Torna alla home Admin','Back to Admin Hub','Volver al inicio')
-    logoEl.onclick=()=>{
-      if(!confirmLeaveDraft())return
+    logoEl.onclick=async()=>{
+      if(!await confirmLeaveDraft())return
       openHub()
     }
   }
-  const cloudRole=getCloudSession()?.user?.ruolo||getCloudSession()?.user?.role||''
-  if(location.hash==='#users'&&(!cloudRole||cloudRole==='admin'))openUsers()
+  if(location.hash==='#users'&&canAccess('users'))openUsers()
   else if(location.hash==='#hub')openHub()
   else if(location.hash==='#admin'||location.hash==='#guide')openGuide()
   else if(location.hash==='#archive')openArchive()
@@ -2592,7 +2549,6 @@ if(packet){
   else if(location.hash==='#contributions')openContributions()
   else if(location.hash==='#proposals')openProposals()
   else if(location.hash==='#reports'||location.hash==='#queue')openReports()
-  else if(location.hash==='#courses'||location.hash==='#corsi')home()
   else if(location.hash==='#review')review()
   else openHub()
 }

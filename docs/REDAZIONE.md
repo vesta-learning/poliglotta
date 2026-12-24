@@ -8,14 +8,14 @@ Dalla cartella poliglotta esegui `sh start.sh`. Apri [Studio](http://127.0.0.1:4
 2. Premi **Modifica**. Mantieni separati consegna, risposta e distrattori perché servono alla correzione. Nella spiegazione puoi alternare esempi, paragrafi, enfasi e immagini con testo alternativo. Controlla il risultato con **Anteprima**.
 3. Il testo in lavorazione si salva nel browser. Indica il motivo e scegli **Salva revisione** per creare una versione. Nella console connessa viene inviato anche il parere con le modifiche. Controlla l'esito della sincronizzazione. La nota editoriale facoltativa è distinta dal motivo della versione.
 4. Per cambiare computer scarica il backup della voce, che comprende anche la bozza. Ripristinalo sulla stessa voce e revisione con cronologia e bozza vuote.
-5. Per proporre una correzione apri **Cronologia** sulla versione desiderata e scegli **Scarica proposta per la redazione**. Dal profilo staff apri **Apri redazione** oppure accedi alla [console](https://admin.poliglotta.org/). In **Redazione e traduzioni** seleziona il file della proposta e la lingua sorgente (italiano, inglese o spagnolo). Invia e controlla la coda.
+5. Per proporre una correzione apri **Cronologia** sulla versione desiderata e scegli **Scarica proposta per la redazione**. Dal profilo staff apri **Apri redazione** oppure accedi alla [console](https://staff.poliglotta.org/). In **Redazione e traduzioni** seleziona il file della proposta e la lingua sorgente (italiano, inglese o spagnolo). Invia e controlla la coda.
 6. Un amministratore diverso dall'autore confronta la proposta con la versione del corso e la approva. Per sostituire una fonte già approvata sulla stessa voce e lingua occorre prima ritirarla. Solo le fonti approvate entrano nella coda dell'agente.
 
 ## Configurazione online per il gestore
 
 1. Prima della distribuzione salva una copia di D1. Prova in staging gli aggiornamenti di apps/admin/schema.sql, comprese le tabelle editorial_changes e translation_drafts e i rispettivi indici. Verifica il binding DB del Worker. Applica la migrazione al database scelto prima di aggiornare il Worker e il sito. Il comando di distribuzione del Worker è `npm run cf:deploy-admin`. L'avvio locale non distribuisce nulla.
 2. Come amministratore apri **Redazione e traduzioni → Agenti di traduzione**. Dai un nome riconoscibile al servizio e premi **Crea token limitato**. Copia il valore una sola volta nel gestore dei segreti del processo agente come POLIGLOTTA_AGENT_TOKEN. Ogni agente ha un token revocabile con i soli permessi translations:read e translations:write. Evita credenziali personali, file pubblici, prompt e log.
-3. Esegui dal processo configurato i comandi seguenti. Il client parla con admin.poliglotta.org. Il comando jobs restituisce fino a 20 incarichi con le lingue ancora da coprire.
+3. Esegui dal processo configurato i comandi seguenti. Il client parla con staff.poliglotta.org. Il comando jobs restituisce fino a 20 incarichi con le lingue ancora da coprire.
 
 ```sh
 node scripts/dev/translation-agent.mjs manifest

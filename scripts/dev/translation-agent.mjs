@@ -32,14 +32,14 @@ Editorial Agent Commands (pg_agent_*):
   submit-batch                           Submit a JSON array of translation objects on stdin
 
 Optional env:
-  POLIGLOTTA_API_ORIGIN                  Override API origin (default: https://admin.poliglotta.org)`
+  POLIGLOTTA_API_ORIGIN                  Override API origin (default: https://staff.poliglotta.org)`
 
 if (!command || command === '--help' || command === '-h') {
   console.log(usage)
   process.exit(0)
 }
 
-const rawOrigin = (process.env.POLIGLOTTA_API_ORIGIN || 'https://admin.poliglotta.org').trim().replace(/\/+$/, '')
+const rawOrigin = (process.env.POLIGLOTTA_API_ORIGIN || 'https://staff.poliglotta.org').trim().replace(/\/+$/, '')
 if (!/^https:\/\//i.test(rawOrigin) && !/^http:\/\/(127\.0\.0\.1|localhost):[0-9]+$/i.test(rawOrigin)) {
   console.error('POLIGLOTTA_API_ORIGIN must use https:// (or http://127.0.0.1:<port> for local testing).')
   process.exit(2)

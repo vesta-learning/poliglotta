@@ -44,7 +44,7 @@ jobs:
       - name: Deploy production to poliglotta.org
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         run: npx wrangler pages deploy dist --project-name=poliglotta --branch=main
-      - name: Apply D1 schema and deploy admin.poliglotta.org
+      - name: Apply D1 schema and deploy staff.poliglotta.org
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         working-directory: apps/admin
         run: |

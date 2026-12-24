@@ -1,5 +1,5 @@
 import { generaSalt, generaToken, hashPassword, verificaPassword } from '../auth.ts'
-import { jsonError } from '../lib/http.ts'
+import { assignedRoles, jsonError } from '../lib/http.ts'
 import { SESSION_TTL_MS, type UserRole } from './users.ts'
 
 export interface Env {
@@ -101,6 +101,7 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
         email: user.email,
         username: user.username ?? null,
         ruolo: user.ruolo,
+        ruoli: await assignedRoles(env.DB, user),
         trusted: Boolean(user.trusted),
       },
     }),

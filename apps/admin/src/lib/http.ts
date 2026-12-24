@@ -3,9 +3,9 @@
 export const USER_ROLES = ['student', 'contributor', 'moderator', 'teacher', 'editor', 'admin'] as const
 export type UserRole = (typeof USER_ROLES)[number]
 
-export const REVIEWER_ROLES = new Set<string>(['teacher', 'moderator', 'admin'])
+export const REVIEWER_ROLES = new Set<string>(['teacher', 'editor', 'admin'])
 export const STAFF_ROLES = new Set<string>(['teacher', 'moderator', 'editor', 'admin'])
-export const TRANSLATOR_TOKEN_ROLES = new Set<string>(['contributor', 'teacher', 'moderator', 'editor', 'admin'])
+export const TRANSLATOR_TOKEN_ROLES = new Set<string>(['contributor', 'teacher', 'editor', 'admin'])
 
 export const SUPPORTED_LOCALES = [
   'ar', 'de', 'en', 'es', 'fr', 'hi', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'ru', 'tr', 'zh',
@@ -15,6 +15,7 @@ export interface AuthUser {
   id: string
   email: string
   ruolo: UserRole
+  ruoli?: UserRole[]
   trusted: boolean
 }
 
@@ -62,4 +63,25 @@ export function randomHex(byteLength: number): string {
   const bytes = new Uint8Array(byteLength)
   crypto.getRandomValues(bytes)
   return toHex(bytes)
+}
+
+export function hasRole(user: AuthUser, roles: ReadonlySet<string> | string): boolean {
+  const allowed = typeof roles === 'string' ? new Set([roles]) : roles
+  return (user.ruoli ?? [user.ruolo]).some(role => allowed.has(role))
+}
+
+export function parseRoles(value: unknown): UserRole[] | null {
+  const roles = Array.isArray(value) ? value : [value]
+  if (!roles.length || roles.some(role => !USER_ROLES.includes(role as UserRole))) return null
+  return USER_ROLES.filter(role => roles.includes(role))
+}
+
+export async function assignedRoles(db: D1Database, user: Pick<AuthUser, 'id' | 'ruolo'>): Promise<UserRole[]> {
+  const rows = await db.prepare('SELECT role FROM user_roles WHERE user_id = ?').bind(user.id).all<{ role: UserRole }>()
+  return parseRoles([user.ruolo, ...(rows.results ?? []).map(row => row.role)]) ?? [user.ruolo]
+}
+
+const ROLE_WEIGHTS: Record<UserRole, number> = { student: 1, contributor: 1.5, moderator: 1.5, teacher: 3, editor: 3, admin: 3 }
+export function roleVoteWeight(user: AuthUser): number {
+  return Math.max(...(user.ruoli ?? [user.ruolo]).map(role => ROLE_WEIGHTS[role]))
 }

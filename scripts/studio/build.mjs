@@ -4,7 +4,7 @@ import {spanish} from './review-ui.js'
 import {getLevelModules, getCourseVocabularyIndex} from './level-modules.mjs'
 import {LOGO_INNER} from '../ui/brand.mjs'
 import {getCourseMeta} from '../ui/courses.mjs'
-import {ICONS, renderFooterHtml} from '../ui/html.mjs'
+import {buildSiteFooterLinks, renderFooterHtml} from '../ui/html.mjs'
 import {readSharedUiCss} from '../ui/assets.mjs'
 import { text } from 'node:stream/consumers'
 // Local, isolated review build. Never place this output under apps/site.
@@ -192,9 +192,13 @@ const template = pageHtml
 const portalTemplate = pageHtml
   .replace('/*CSS*/', () => studioCss + '\n' + portalCss)
   .replace('/*THEME*/', () => themeInit)
+const exerciseIndex=[...records.map(r=>({...r,course:'en'})),...german.records.map(r=>({...r,course:'de'}))]
+  .filter(r=>r.type==='Pratica'||r.type==='Capitolo'||r.type==='Finale')
+  .filter(r=>!r.id.endsWith('-check'))
+  .map(({id,slug,level,course})=>({id,slug,level,course}))
 function renderStudioPage(courseData,level){
   const courseTitle=courseData.courseMeta?.native||'English'
-  const enriched={...courseData,localeUi,levelModules:getLevelModules(courseData.course||'en',level),allVocabulary:getCourseVocabularyIndex(courseData.course||'en')}
+  const enriched={...courseData,exerciseIndex,localeUi,levelModules:getLevelModules(courseData.course||'en',level),allVocabulary:getCourseVocabularyIndex(courseData.course||'en')}
   enriched.clips=buildClips(enriched)
   return template
     .replace('<a class="languages" href="../index.html">English</a>',()=>'<a class="languages" href="../index.html">'+courseTitle+'</a>')
@@ -218,17 +222,7 @@ for(const [level,data] of Object.entries(courses)){
   await writeFile('dist/en/'+level.toLowerCase()+'/index.html',html)
 }
 function portalPage(payload,header,iconHref='favicon.svg'){
-  const footer=renderFooterHtml({
-    extraClass:'portal-footer',
-    links:[
-      {href:'https://github.com/vesta-learning/poliglotta',icon:ICONS.github,label:'GitHub',external:true},
-      {href:'https://github.com/vesta-learning/poliglotta/blob/main/docs/ARCHITECTURE.md',icon:ICONS.book,label:'Architettura & Contratti',external:true},
-      {href:'https://poliglotta.org/downloads/index.html',icon:ICONS.dataset,label:'Dataset & Schema',external:true},
-      {href:'https://poliglotta.org/mission/index.html',icon:ICONS.mission,label:'Manifesto',external:true},
-      {href:'https://pierspad.com',icon:'<img class="footer-avatar" src="https://poliglotta.org/pierspad.webp" alt="" width="18" height="18" loading="lazy">',label:'pierspad.com',external:true},
-    ],
-    actionsHtml:'<div class="footer-actions"><span class="portal-footer-meta">Area Staff · Console editoriale</span></div>',
-  })
+  const footer=renderFooterHtml({links:buildSiteFooterLinks('https://poliglotta.org')})
   return portalTemplate
     .replace('Poliglotta · English A1','Poliglotta · Studio e revisione')
     .replace('href="../../favicon.svg"','href="'+iconHref+'"')
@@ -317,6 +311,12 @@ const home=portalPage({german,curriculum,pilot,records,counts,packets},
   '</div>')
 await writeFile(privateDir+'/index.html',home,{mode:0o600})
 await exportDatasets('.')
+// Public IDs only: the hosted staff queue can group voted cards by their published CEFR level.
+const reviewIndex=Object.fromEntries([...records,...german.records].map(({id,level})=>[id,level]))
+const reviewIndexTmp='dist/downloads/review-index.json.'+process.pid+'.tmp'
+await writeFile(reviewIndexTmp,JSON.stringify(reviewIndex))
+await rename(reviewIndexTmp,'dist/downloads/review-index.json')
+await writeFile('dist/_headers','/downloads/review-index.json\n  Access-Control-Allow-Origin: *\n')
 await exportAnkiGuide('.')
 await exportRoadmap('.')
 await exportMissionPage('.')

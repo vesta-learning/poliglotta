@@ -97,7 +97,7 @@ export const STATIC_LANGUAGE_SCRIPT = `setTimeout(function () {
       if (/downloads/.test(href)) span.textContent = labels[selected][4]
     })
     var main = document.querySelector('main')
-    if (main && !main.querySelector('[data-mission]')) {
+    if (main && !main.querySelector('[data-mission], [data-localized-page], .dl-hero')) {
       main.lang = 'it'
       var badge = document.getElementById('static-translation-missing')
       if (!badge) {

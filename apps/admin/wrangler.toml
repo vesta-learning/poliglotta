@@ -1,7 +1,7 @@
 name = "poliglotta-admin"
 main = "src/index.ts"
 compatibility_date = "2026-08-10"
-routes = [{ pattern = "admin.poliglotta.org", custom_domain = true }]
+routes = [{ pattern = "staff.poliglotta.org", custom_domain = true }]
 
 [[d1_databases]]
 binding = "DB"

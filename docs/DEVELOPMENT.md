@@ -53,7 +53,7 @@ ADMIN_EMAIL=admin@example.org ./0_start.sh --admin
 | `npm run admin:agent-token create` | Mints a scoped advisory-only Bearer token (`pg_agent_...`) |
 | `npm run db:export` / `npm run db:import` | Exports or imports D1 database snapshots between online and local |
 | `npm run cf:setup -- --dry-run` | Previews Cloudflare Pages custom domains, DNS CNAMEs, and Zero Trust Access setup (`/admin` only) |
-| `npm run cf:deploy-admin -- --dry-run` | Previews provisioning of D1 (`poliglotta-admin-db`) and deploy of `poliglotta-admin` Worker (`admin.poliglotta.org`) |
+| `npm run cf:deploy-admin -- --dry-run` | Previews provisioning of D1 (`poliglotta-admin-db`) and deploy of `poliglotta-admin` Worker (`staff.poliglotta.org`) |
 
 ## Repository Map
 
@@ -81,15 +81,28 @@ ADMIN_EMAIL=admin@example.org ./0_start.sh --admin
 
 ### Review and ranking
 
-Apply the idempotent `apps/admin/schema.sql` before updating the Worker to create `vote_ratings` and `profile_languages`. Both the leaderboard and review queue accept `?course=en` or `?course=de`. German IDs start with `de-`. Other existing IDs belong to English. Course rankings use accepted contributions, global rankings add XP. Language lists are self-reported and visible only on public profiles.
+Review cards expose the item ID in their details control and accept ID searches. The editorial form shows the active explanation language and requires a reason for each saved revision. Edits to blank markers reconcile surviving answers and distractors with the prompt, including when a marker is removed and reinserted during the same edit. The live preview updates with each change.
 
-The local console ranks open reports (+3 each) and current verdicts (suspend +12, error +9, ambiguous +6, level +3, confirmed −1). Export up to 50 weighted results from the Worker queue and import the JSON in Filters to add those scores until reload. No votes, drafts or local decisions are uploaded. Edit opens a private draft in the card with live formatting for *bold*, _italics_, inline code and quoted examples. German A1 uses the five preview lessons and their questions. Spanish explanations are partial.
+Apply the idempotent `apps/admin/schema.sql` before updating the Worker to create `vote_ratings`, `profile_languages`, and `user_roles`. Multiple roles are returned as `ruoli` while the highest assigned role remains available as legacy `ruolo`. Both the leaderboard and review queue accept `?course=en` or `?course=de`. German IDs start with `de-`. Other existing IDs belong to English. Course rankings use accepted contributions, global rankings add XP. Language lists are self-reported and visible only on public profiles.
+
+The local console ranks open reports (+3 each) and current verdicts (suspend +12, error +9, ambiguous +6, level +3, confirmed −1). Export up to 50 weighted results from the Worker queue and import the JSON in Filters to add those scores until reload. Local-only review uses the loopback database. When authenticated to the cloud, the console can also submit verdicts to the Worker. Edit opens a private draft in the card with live formatting for *bold*, _italics_, inline code and quoted examples. German A1 uses the five preview lessons and their questions. Spanish explanations are partial.
+
+## Storage and recovery
+
+The public site serves static course content and downloads. Keep full descriptive keys in compact JSON. The public SQLite export is a teaching dataset, never a backup of D1. No KV or R2 subscription is required.
+
+Public student registrations stop at 500 total accounts via the atomic `public_registration_capacity` trigger. Existing sign-ins and guest study remain available. This is a conservative admission limit. At 500 KiB per snapshot, 500 full snapshots use 256 MB before SQLite overhead, indexes, roles, votes and revision history. Monitor all D1 databases together, individual database size and daily row usage. Review growth at 350 MB or 70% of a daily quota. A signup limit cannot bound voting or editorial growth. See [D1 limits](https://developers.cloudflare.com/d1/platform/limits/) and [pricing](https://developers.cloudflare.com/d1/platform/pricing/).
+
+Before migrations, export the remote database with Wrangler D1 export into private storage outside Git and the build tree. Protect stdout as it may contain a temporary download URL. Restore into an isolated SQLite database, check table counts, run `PRAGMA integrity_check` and `PRAGMA foreign_key_check`, then rehearse schema application. Never replace production from an unverified dump. A one-time export does not provide ongoing disaster recovery.
+
+For progress, GET returns the snapshot and `updated_at`. PUT sends `{payload:{progress}, updated_at}` with the last acknowledged revision. Null or omitted revisions can only initialize an empty account. A stale write returns 409. Save a local JSON backup before choosing which conflicting state to restore. The client keeps the local copy and shows an error on sync failure. Guest storage alone cannot survive clearing browser data.
 
 ## API Overview (`apps/admin` & local server)
 
 - **Auth & account**: `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/recover`, `POST /api/auth/logout`, `GET /api/me`, `GET/PUT /api/me/progress`.
 - **Community & reputation**: `POST /api/votes` (accepts `good`/`neutral`/`bad` + optional `rating: 1..5`), `GET /api/leaderboard` (opt-in public profiles).
-- **Teacher review & rollback**: `GET /api/review/queue`, `POST /api/review/verdict`, revision history and single-item or per-author rollback (`content_revisions`).
+- **Reviewer confidence, verdicts & rollback**: `GET /api/review/queue`, `GET /api/review/verdict?record_id=x&record_id=y` (up to 100 IDs, returns weighted evidence and reliability per item), `POST /api/review/verdict`, revision history and single-item or per-author rollback (`content_revisions`). Privileged local review uses `GET /verdicts/confidence` with the same repeated ID parameters and response.
+- **User roles**: administrators and moderators can list users and inspect their activity. Only administrators can change roles via `POST /api/admin/users/:id/role` (`ruoli: [...]` or the legacy single `ruolo`).
 - **Scoped LLM Reviewer API (advisory-only)**: Bearer token `pg_agent_...` — cannot approve, publish, delete records, or manage users.
   - Endpoints: `GET /api/agent/manifest`, `GET /api/agent/reports?status=open`, `GET /api/agent/records/:id` (local), `GET /api/agent/reviews`, `POST /api/agent/reviews`.
   - See [`apps/site/public/llms.txt`](../apps/site/public/llms.txt).

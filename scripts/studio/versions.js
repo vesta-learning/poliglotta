@@ -1,6 +1,7 @@
 import { imageUrl } from './review-ui.js'
 import { journal, downloadJSON } from './contributions.js'
 import {
+  blankBadge,
   clearInvalidState,
   countBlanks,
   flashInvalidFields,
@@ -12,6 +13,7 @@ import {
   renderMultiBlankEditor,
   serializeBlanks,
   syncBlanksToCount,
+  reconcilePromptBlanks,
 } from './editor-fields.js'
 
 const labels = {
@@ -28,7 +30,6 @@ const labels = {
 }
 
 const langKeys = ['it', 'en', 'es']
-const langFlags = { it: '🇮🇹', en: '🇬🇧', es: '🇪🇸' }
 const ALL_KEYS = Object.keys(labels)
 
 const DEFAULT_VERDICTS = [
@@ -404,7 +405,6 @@ export function versionPanel({
   renderRichText,
   ui = 'it',
   onSaveVersion,
-  onCancel,
   titleSlot = /** @type {HTMLElement|null} */ (null),
   verdictTone = defaultVerdictTone,
   showToast = null,
@@ -436,6 +436,7 @@ export function versionPanel({
   const baseKeys = fields(record)
   if (!isLesson && !baseKeys.includes('title')) baseKeys.unshift('title')
 
+  let submitRevision = () => {}
   function draw() {
     root.replaceChildren()
     warning.hidden = true
@@ -484,6 +485,8 @@ export function versionPanel({
       return []
     })()
 
+    let previousBlankPrompt = pending?.values?.prompt ?? current.prompt ?? ''
+    let removedBlanks = []
     let multiBlankAcceptInputs = []
     let singleAnswerWrap = null
     let singleAltWrap = null
@@ -491,6 +494,7 @@ export function versionPanel({
     let multiBlankWrap = null
     let blanksPreviewEl = null
     let blankCounterEl = null
+    let blankActionsEl = null
     let tokenPickerHost = null
     let setAltItemsFn = null
     let setAnswerItemsFn = null
@@ -602,6 +606,8 @@ export function versionPanel({
         }
         if (!isLesson) {
           blanksState = cloneBlanks(snap.blanks)
+          previousBlankPrompt = controls.prompt?.value || ''
+          removedBlanks = []
           syncBlankDerivedFields()
         }
         updateChoiceDiagnosticsFn?.()
@@ -675,6 +681,7 @@ export function versionPanel({
       const nextMd = wysiwygToMarkdown(activeEditor)
       if (hidden.value !== nextMd) {
         hidden.value = nextMd
+        if (hidden === controls.prompt && !isLesson) syncBlankDerivedFields()
         hidden.dispatchEvent(new Event('input'))
       }
     }
@@ -946,51 +953,10 @@ export function versionPanel({
     }
 
     function attachFieldTracker({ headerEl, container, control, initialValue, isRich = false, onRestore }) {
-      const pill = button(
-        headerEl,
-        '',
-        () => {
-          const nextOpen = lookback.hidden
-          lookback.hidden = !nextOpen
-          pill.setAttribute('aria-expanded', String(nextOpen))
-        },
-        'field-changed-pill',
-      )
-      pill.hidden = true
-      pill.setAttribute('aria-expanded', 'false')
-      pill.title = 'Vedi il valore originale prima della modifica corrente'
-      add(pill, 'span', '', 'field-changed-dot')
-      add(pill, 'span', 'Modificato · Vedi originale')
-
-      const lookback = add(container, 'div', '', 'field-lookback')
-      lookback.hidden = true
-      const lbHead = add(lookback, 'div', '', 'field-lookback-head')
-      add(lbHead, 'span', 'Originale (prima della modifica)', 'field-lookback-label')
-      button(
-        lbHead,
-        '↺ Ripristina originale',
-        () => {
-          onRestore(initialValue)
-          lookback.hidden = true
-          pill.setAttribute('aria-expanded', 'false')
-        },
-        'field-restore-btn',
-      )
-      if (isRich) {
-        const preview = add(lookback, 'div', '', 'field-lookback-rich')
-        if (initialValue && initialValue.trim()) renderRichText(preview, initialValue)
-        else add(preview, 'em', '(vuoto)')
-      } else {
-        add(lookback, 'div', initialValue || '(vuoto)', 'field-lookback-text')
-      }
-
+      const pill = button(headerEl, '↺ Ripristina originale', () => onRestore(initialValue), 'field-changed-pill')
+      pill.title = 'Ripristina il valore precedente alla modifica'
       const checkChanged = () => {
-        const changed = control.value !== initialValue
-        pill.hidden = !changed
-        if (!changed) {
-          lookback.hidden = true
-          pill.setAttribute('aria-expanded', 'false')
-        }
+        pill.hidden = control.value === initialValue
       }
       control.addEventListener('input', checkChanged)
       checkChanged()
@@ -1001,6 +967,16 @@ export function versionPanel({
       if (isLesson) return
       const promptVal = controls.prompt?.value || ''
       const count = countBlanks(promptVal)
+      if (promptVal !== previousBlankPrompt) {
+        const previousCount = countBlanks(previousBlankPrompt)
+        const previousSlots = previousCount === 1
+          ? [{ accept: parseVariants(controls.answer?.value), options: parseOptions(controls.alternative?.value) }]
+          : blanksState
+        const reconciled = reconcilePromptBlanks(previousBlankPrompt, promptVal, previousSlots, removedBlanks)
+        blanksState = reconciled.blanks
+        removedBlanks = reconciled.removed
+        previousBlankPrompt = promptVal
+      }
       if (blankCounterEl) {
         blankCounterEl.textContent =
           count === 0
@@ -1009,6 +985,43 @@ export function versionPanel({
               ? '1 spazio'
               : `${count} spazi · Multi-blank`
         blankCounterEl.classList.toggle('is-multi', count >= 2)
+      }
+      if (blankActionsEl) {
+        blankActionsEl.replaceChildren()
+        const markers = [...promptVal.matchAll(/___/g)]
+        const changeMarker = (index, direction) => {
+          flushHistory()
+          const offset = markers[index].index
+          const left = promptVal.slice(0, offset)
+          const right = promptVal.slice(offset + 3)
+          let next
+          if (!direction) next = left + right
+          else if (direction < 0) {
+            const word = left.match(/\S+\s*$/)
+            if (!word || word[0].includes('___')) return
+            next = left.slice(0, word.index) + '___ ' + word[0].trimEnd() + right
+          } else {
+            const word = right.match(/^\s*\S+/)
+            if (!word || word[0].includes('___')) return
+            next = left + word[0].trimStart() + ' ___' + right.slice(word[0].length)
+          }
+          // A move leaves each blank in its original relative order.
+          if (direction) previousBlankPrompt = next
+          controls.prompt.value = next
+          markdownToWysiwyg(editors.prompt, next, renderRichText)
+          syncBlankDerivedFields()
+          controls.prompt.dispatchEvent(new Event('input'))
+          commitHistory()
+        }
+        markers.forEach((marker, index) => {
+          const actions = add(blankActionsEl, 'div', '', 'editor-prompt-toolbar')
+          add(actions, 'span', blankBadge(index) + ' Spazio ' + (index + 1))
+          const previous = button(actions, '← Sposta', () => changeMarker(index, -1), 'editor-mini-btn')
+          previous.disabled = !promptVal.slice(0, marker.index).trim() || /___\s*$/.test(promptVal.slice(0, marker.index))
+          const next = button(actions, 'Sposta →', () => changeMarker(index, 1), 'editor-mini-btn')
+          next.disabled = !promptVal.slice(marker.index + 3).trim() || /^\s*___/.test(promptVal.slice(marker.index + 3))
+          button(actions, 'Rimuovi', () => changeMarker(index, 0), 'editor-mini-btn')
+        })
       }
       if (count >= 2) {
         blanksState = syncBlanksToCount(
@@ -1054,13 +1067,13 @@ export function versionPanel({
         // Restore blank #0 values back into single fields if user shrunk from 2 -> 1 blank.
         if (blanksState.length) {
           const first = blanksState[0]
-          if (controls.answer && first?.accept?.length) {
+          if (controls.answer && first) {
             controls.answer.value = first.accept.join(' / ')
             setAnswerItemsFn?.(controls.answer.value)
             trackers.answer?.()
           }
-          if (controls.alternative && first?.options?.length) {
-            controls.alternative.value = first.options.join(' · ')
+          if (controls.alternative && first) {
+            controls.alternative.value = (first.options || []).join(' · ')
             setAltItemsFn?.(controls.alternative.value)
             trackers.alternative?.()
           }
@@ -1169,8 +1182,8 @@ export function versionPanel({
       const nextMd = wysiwygToMarkdown(wysiwygEl)
       hiddenEl.value = nextMd
       clearInvalidState(wysiwygEl)
-      hiddenEl.dispatchEvent(new Event('input'))
       syncBlankDerivedFields()
+      hiddenEl.dispatchEvent(new Event('input'))
       commitHistory()
     }
 
@@ -1620,6 +1633,7 @@ export function versionPanel({
       editors[k] = wysiwyg
 
       if (k === 'prompt' && !isLesson) {
+        blankActionsEl = add(field, 'div', '', 'editor-blank-actions')
         blanksPreviewEl = add(field, 'div', '', 'editor-blanks-preview')
         blanksPreviewEl.hidden = true
       }
@@ -1641,8 +1655,8 @@ export function versionPanel({
           return
         }
         hidden.value = nextMd
-        hidden.dispatchEvent(new Event('input'))
         if (k === 'prompt' && !isLesson) syncBlankDerivedFields()
+        hidden.dispatchEvent(new Event('input'))
         scheduleHistory()
       })
       wysiwyg.addEventListener('paste', (e) => {
@@ -1680,8 +1694,16 @@ export function versionPanel({
           markdownToWysiwyg(wysiwyg, val, renderRichText)
           clearInvalidState(wysiwyg)
           hidden.value = val
+          if (k === 'prompt' && !isLesson) {
+            previousBlankPrompt = val
+            removedBlanks = []
+            blanksState = countBlanks(val) >= 2
+              ? syncBlanksToCount(Array.isArray(current.blanks) ? current.blanks : parseBlanksJson(current.blanks),
+                countBlanks(val), current.answer, current.alternative)
+              : [{ accept: parseVariants(current.answer), options: parseOptions(current.alternative) }]
+            syncBlankDerivedFields()
+          }
           hidden.dispatchEvent(new Event('input'))
-          if (k === 'prompt' && !isLesson) syncBlankDerivedFields()
         },
       })
       return field
@@ -1722,16 +1744,14 @@ export function versionPanel({
     updateChoiceDiagnosticsFn?.()
     root.onkeydown = handleHistoryShortcut
     if (useInlineTitle) controls[inlineTitleKey].onkeydown = handleHistoryShortcut
-    commitHistory()
-
-    let otherDetails = null
-    if (otherKeys.length) {
-      otherDetails = add(root, 'details', '', 'editor-other-langs')
-      const flagsLabel = otherKeys.map((k) => langFlags[k]).join(' · ')
-      add(otherDetails, 'summary', 'Altre lingue (' + flagsLabel + ')')
-      const otherGrid = add(otherDetails, 'div', '', 'editor-other-grid')
-      for (const k of otherKeys) makeTextField(otherGrid, k)
+    // Preserve translations outside the active editorial language.
+    for (const k of otherKeys) {
+      const input = add(root, 'input')
+      input.type = 'hidden'
+      input.value = pendingVal(k, normalizeRecordValue(current[k], k))
+      controls[k] = input
     }
+    commitHistory()
 
     const submitPanel = add(root, 'section', '', 'editor-submit-panel')
     const reasonWrap = add(submitPanel, 'label', '', 'editor-reason-label')
@@ -1757,7 +1777,6 @@ export function versionPanel({
     }
     emitLiveChange()
 
-    const submitActions = add(submitPanel, 'div', '', 'editor-submit-actions')
 
     function applyVersionValuesToForm(targetValues, sourceLabel, versionIndex) {
       flushHistory()
@@ -1792,6 +1811,8 @@ export function versionPanel({
         } else {
           blanksState = []
         }
+        previousBlankPrompt = nextPrompt
+        removedBlanks = []
         syncBlankDerivedFields()
       }
       updateChoiceDiagnosticsFn?.()
@@ -1909,10 +1930,8 @@ export function versionPanel({
       }
     }
 
-    button(submitActions, 'Salva modifica', save, 'primary')
-    if (typeof onCancel === 'function') {
-      button(submitActions, 'Annulla', onCancel, 'portal-btn-secondary')
-    }
+    submitRevision = save
+
 
     // Redesigned Version History Timeline (shown when at least one revision exists).
     if (!base) return
@@ -2023,6 +2042,7 @@ export function versionPanel({
     }
   }
   draw()
+  return { discard: () => draft.write([]), save: () => submitRevision() }
 }
 
 export function archive(storage, byId) {

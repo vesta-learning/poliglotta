@@ -4,7 +4,7 @@
 
   var SESSION_KEY = 'polyglotta.session.v1'
   var API_ORIGIN_KEY = 'polyglotta.apiOrigin'
-  var DEFAULT_API_ORIGIN = 'https://admin.poliglotta.org'
+  var DEFAULT_API_ORIGIN = 'https://staff.poliglotta.org'
   var EXCLUDED_SYNC_KEYS = {
     'polyglotta.session.v1': true,
     'polyglotta.apiOrigin': true,
@@ -60,26 +60,108 @@
     return count
   }
 
+  var revisionKey = 'polyglotta.cloudRevision'
+  var syncFailure = ''
+  var syncInFlight = false
+
+  function setSyncFailure(message) {
+    syncFailure = message
+    updateTrigger()
+    var status = dialog.querySelector('[data-cloud-sync-status]')
+    if (status) setStatus(status, message, message ? 'error' : '')
+  }
+
+  function conflictMessage() {
+    return t(
+      'I progressi cloud sono cambiati. Sincronizzazione sospesa. I progressi locali sono conservati.',
+      'Cloud progress changed. Sync paused. Local progress is preserved.'
+    )
+  }
+
+  function rememberRevision(token, data) {
+    if (!data || !Object.prototype.hasOwnProperty.call(data, 'updated_at')) return
+    try {
+      sessionStorage.setItem(revisionKey, JSON.stringify({ token: token, updated_at: data.updated_at }))
+    } catch (e) {}
+  }
+
+  function readRevision(token) {
+    try {
+      var revision = JSON.parse(sessionStorage.getItem(revisionKey))
+      if (revision && revision.token === token) return revision
+    } catch (e) {}
+    return null
+  }
+
+  function cloudMatchesLocal(payload) {
+    var remote = cloudProgressMap(payload)
+    if (!remote) return payload && payload.payload === null
+    var local = collectProgressKeys()
+    return Object.keys(remote).every(function (key) {
+      return !key.startsWith('polyglotta.') || EXCLUDED_SYNC_KEYS[key] ||
+        JSON.stringify(remote[key]) === JSON.stringify(local[key])
+    })
+  }
+
+  async function sendProgress() {
+    if (syncInFlight) return null
+    var token = (readSession() || {}).token
+    if (!token) return null
+    syncInFlight = true
+    try {
+      var revision = readRevision(token)
+      if (!revision) {
+        var current = await apiFetch('/api/me/progress', { method: 'GET' })
+        if ((readSession() || {}).token !== token) return null
+        if (!current.res.ok) return current
+        mergeMissingCloudKeys(current.data)
+        if (!cloudMatchesLocal(current.data)) {
+          return { res: { ok: false, status: 409 }, data: { error: conflictMessage() } }
+        }
+        rememberRevision(token, current.data)
+        revision = readRevision(token)
+      }
+      var progress = collectProgressKeys()
+      var out = await apiFetch('/api/me/progress', {
+        method: 'PUT',
+        body: { payload: { progress: progress }, updated_at: revision ? revision.updated_at : null },
+      })
+      if ((readSession() || {}).token !== token) return null
+      if (out.res.ok) {
+        rememberRevision(token, out.data)
+        recordLastSync()
+        setSyncFailure('')
+      } else if (out.res.status === 409) {
+        try { sessionStorage.removeItem(revisionKey) } catch (e) {}
+      }
+      return out
+    } finally {
+      syncInFlight = false
+    }
+  }
+
   function scheduleAutoSync() {
     if (!readSession()) return
     if (autoSyncTimer) clearTimeout(autoSyncTimer)
-    autoSyncTimer = setTimeout(function () {
+    autoSyncTimer = setTimeout(async function () {
       autoSyncTimer = null
       if (!readSession()) return
-      var progress = collectProgressKeys()
-      apiFetch('/api/me/progress', {
-        method: 'PUT',
-        body: { progress: progress, updatedAt: new Date().toISOString() },
-      })
-        .then(function (out) {
-          if (!out || !out.res) return
-          if (out.res.status === 401) {
-            clearSession()
-            return
-          }
-          if (out.res.ok) recordLastSync()
-        })
-        .catch(function () {})
+      if (syncInFlight) {
+        scheduleAutoSync()
+        return
+      }
+      var token = (readSession() || {}).token
+      try {
+        var out = await sendProgress()
+        if (!out || (readSession() || {}).token !== token) return
+        if (out.res.status === 401) {
+          clearSession()
+          return
+        }
+        if (!out.res.ok) setSyncFailure(out.res.status === 409 ? conflictMessage() : unreachableMessage())
+      } catch (e) {
+        if ((readSession() || {}).token === token) setSyncFailure(unreachableMessage())
+      }
     }, 2500)
   }
 
@@ -202,6 +284,10 @@
     return match ? match[0].toUpperCase() : 'P'
   }
 
+  function hasStaffRole(user) {
+    return (user?.ruoli || [user?.ruolo || user?.role]).some(isStaffRole)
+  }
+
   function isStaffRole(role) {
     var r = String(role || '').toLowerCase()
     return r === 'editor' || r === 'teacher' || r === 'moderator' || r === 'admin'
@@ -210,6 +296,8 @@
   function clearSession() {
     cachedRep = null
     cachedRepKey = ''
+    syncFailure = ''
+    try { sessionStorage.removeItem(revisionKey) } catch (e) {}
     try {
       localStorage.removeItem(SESSION_KEY)
     } catch (e) {}
@@ -344,6 +432,28 @@
   trigger.dataset.accountTrigger = 'true'
   if (controls) {
     controls.append(trigger)
+  }
+
+  var dashboard = document.createElement('button')
+  dashboard.type = 'button'
+  dashboard.className = 'account-btn account-console-link'
+  dashboard.hidden = true
+  if (controls) controls.insertBefore(dashboard, trigger)
+  dashboard.onclick = function () {
+    var apiBase = getApiBase()
+    var local = /^http:\/\/(127\.0\.0\.1|localhost)(:[0-9]+)?$/i.test(apiBase)
+    var target = new URL(local ? '/#hub' : '/admin#desk', apiBase)
+    var win = window.open(target.href, '_blank')
+    if (!win || local) return
+    function ready(event) {
+      if (event.origin !== target.origin || event.source !== win || event.data !== 'desk-ready') return
+      window.removeEventListener('message', ready)
+      var current = readSession()
+      if (current && target.origin === DEFAULT_API_ORIGIN)
+        win.postMessage({type:'desk-session',token:current.token},target.origin)
+    }
+    window.addEventListener('message',ready)
+    setTimeout(function(){window.removeEventListener('message',ready)},15000)
   }
 
   var dialog = document.createElement('dialog')
@@ -877,6 +987,8 @@
   function updateTrigger(evt) {
     var session = readSession()
     trigger.replaceChildren()
+    dashboard.textContent = t('Dashboard', 'Dashboard')
+    dashboard.hidden = !session || !hasStaffRole(session.user)
     if (session) {
       var handle = userHandle(session)
       var rep = cachedRep && cachedRepKey === handle ? cachedRep : defaultReputation()
@@ -886,7 +998,11 @@
       trigger.classList.add('signed-in')
       var label = t('Account di ', 'Account for ') + handle
       trigger.setAttribute('aria-label', label)
-      trigger.title = label
+      trigger.title = syncFailure ? label + ' · ' + syncFailure : label
+      if (syncFailure) {
+        el(trigger, 'span', '⚠')
+        trigger.setAttribute('aria-label', trigger.title)
+      }
     } else {
       var code = uiLangCode(evt && evt.detail)
       var signinLabel = SIGNIN_I18N[code] || t('Accedi', 'Sign in')
@@ -1161,10 +1277,14 @@
             .then(function (pOut) {
               if ((readSession() || {}).token === out.data.token && pOut && pOut.res && pOut.res.ok && pOut.data) {
                 mergeMissingCloudKeys(pOut.data)
+                if (cloudMatchesLocal(pOut.data)) rememberRevision(out.data.token, pOut.data)
+                else setSyncFailure(conflictMessage())
                 recordLastSync()
               }
             })
-            .catch(function () {})
+            .catch(function () {
+              if ((readSession() || {}).token === out.data.token) setSyncFailure(unreachableMessage())
+            })
           renderDialog()
         } catch (err) {
           setStatus(status, unreachableMessage(), 'error')
@@ -1350,11 +1470,70 @@
     }
   }
 
+  function learningProgress(progress) {
+    var levels = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']
+    var courses = new Map()
+    var points = 0
+    function qualifies(score) {
+      var parts = String(score || '').match(/^(\d+)\s*\/\s*(\d+)$/)
+      return Boolean(parts && Number(parts[2]) > 0 && Number(parts[1]) <= Number(parts[2]) && Number(parts[1]) / Number(parts[2]) >= 0.95)
+    }
+    for (var [key, state] of Object.entries(progress)) {
+      var match = key.match(/^polyglotta\.studio\.(?:([a-z]{2})\.)?(a1|a2|b1|b2|c1|c2)\.v1$/)
+      if (!match || !state) continue
+      var path
+      try { path = JSON.parse(state.version) } catch (e) { continue }
+      if (!Array.isArray(path) || !path.length) continue
+      var lessons = [...new Set(path.map(function (row) { return row.slug }).filter(Boolean))]
+      var chapters = [...new Set(path.map(function (row) { return row.chapter }).filter(Boolean))]
+      if (!lessons.length || !chapters.length) continue
+      var passedLessons = lessons.filter(function (slug) { return qualifies(state.scores?.[slug]) }).length
+      function passedTest(scope) {
+        return qualifies(state.tests?.[scope]) || (Array.isArray(state.testHistory?.[scope]) && state.testHistory[scope].some(function (entry) { return qualifies(entry.score) }))
+      }
+      var passedChapters = chapters.filter(passedTest).length
+      var finalPassed = passedTest('final')
+      points += passedLessons + 5 * passedChapters + 10 * Number(finalPassed)
+      var course = match[1] || 'en'
+      if (!courses.has(course)) courses.set(course, new Set())
+      if (passedLessons === lessons.length && passedChapters === chapters.length && finalPassed) courses.get(course).add(match[2])
+    }
+    return { points: points, courses: [...courses].map(function ([code, complete]) {
+      return {code: code, completed: complete.size, badge: levels.every(function (level) { return complete.has(level) })}
+    }) }
+  }
+
+  function renderLearningProfile(shell) {
+    var progress = learningProgress(collectProgressKeys())
+    var card = el(shell, 'section', '', 'account-rep-card')
+    el(card, 'h3', t('Lega di apprendimento', 'Learning league'))
+    var metals = [
+      [t('Rame','Copper'), 'ring-copper'],
+      [t('Bronzo','Bronze'), 'ring-bronze'],
+      [t('Argento','Silver'), 'ring-silver'],
+      [t('Oro','Gold'), 'ring-gold'],
+      [t('Platino','Platinum'), 'ring-platinum']
+    ]
+    var rank = Math.min(24, Math.floor(progress.points / 25))
+    var metal = metals[Math.floor(rank / 5)]
+    var row = el(card, 'div', '', 'account-rep-top')
+    el(row, 'span', String(rank % 5 + 1), 'avatar-ring ' + metal[1])
+    el(row, 'strong', metal[0] + ' ' + (rank % 5 + 1) + ' · ' + progress.points + ' ' + t('punti', 'points'))
+    el(card, 'p', t('Un punto per lezione, cinque per test di capitolo, dieci per test finale, tutti con almeno il 95%. Ogni 25 punti avanzi di grado. Cinque gradi per metallo.', 'Earn one point per lesson, five per chapter test and ten per final test scored at least 95%. Advance one grade every 25 points, five grades per metal.'))
+    el(card, 'h4', t('Distintivi per lingua', 'Language badges'))
+    el(card, 'p', t('Completa tutte le lezioni, i test di capitolo e i test finali dal livello A1 al C2 con almeno il 95% per ottenere il distintivo.', 'Complete every lesson, chapter test and final test from A1 through C2 with at least 95% to earn a language badge.'))
+    var languages = new Intl.DisplayNames([isIt()?'it':'en'], {type:'language'})
+    for (var course of progress.courses) {
+      el(card, 'p', (course.badge ? '🏅 ' : '') + languages.of(course.code) + ' · ' + course.completed + ' / 6 ' + t('livelli completati','levels completed'))
+    }
+  }
+
   function renderAccountView(shell, session) {
     var user = session.user || {}
     var handle = userHandle(session)
     var role = userRole(session)
     var initialRep = cachedRep && cachedRepKey === handle ? cachedRep : defaultReputation()
+    renderLearningProfile(shell)
 
     // Reputation & Avatar Ring card
     var repCard = el(shell, 'div', '', 'account-rep-card')
@@ -1371,7 +1550,7 @@
 
     var xpWrap = el(repCard, 'div', '', 'account-xp-wrap')
     var xpLabelRow = el(xpWrap, 'div', '', 'account-xp-label')
-    el(xpLabelRow, 'span', t('Progresso XP', 'XP progress'))
+    el(xpLabelRow, 'span', t('XP contributi', 'Contribution XP'))
     var xpValueText = el(xpLabelRow, 'span', initialRep.xp + ' / ' + initialRep.nextLevelXp + ' XP')
     var xpTrack = el(xpWrap, 'div', '', 'account-xp-track')
     xpTrack.setAttribute('role', 'progressbar')
@@ -1440,17 +1619,17 @@
     pullBtn.type = 'button'
     var syncStatus = el(syncSec, 'p', '', 'account-status')
     syncStatus.setAttribute('role', 'status')
+    syncStatus.dataset.cloudSyncStatus = 'true'
+    if (syncFailure) setStatus(syncStatus, syncFailure, 'error')
 
     pushBtn.onclick = async function () {
       pushBtn.disabled = true
       pullBtn.disabled = true
       setStatus(syncStatus, t('Invio progressi…', 'Syncing progress…'), '')
       try {
+        var out = await sendProgress()
+        if (!out) return
         var progress = collectProgressKeys()
-        var out = await apiFetch('/api/me/progress', {
-          method: 'PUT',
-          body: { progress: progress, updatedAt: new Date().toISOString() },
-        })
         if (!out.res.ok) {
           if (out.res.status === 401) {
             clearSession()
@@ -1459,12 +1638,11 @@
           }
           setStatus(
             syncStatus,
-            (out.data && out.data.error) || unreachableMessage(),
+            out.res.status === 409 ? conflictMessage() : (out.data && out.data.error) || unreachableMessage(),
             'error'
           )
           return
         }
-        recordLastSync()
         setStatus(
           syncStatus,
           t(
@@ -1503,6 +1681,12 @@
           return
         }
         var restored = restoreProgressKeys(out.data)
+        if (!cloudMatchesLocal(out.data) && out.data && Object.prototype.hasOwnProperty.call(out.data, 'updated_at')) {
+          setSyncFailure(conflictMessage())
+          return
+        }
+        rememberRevision(restoreToken, out.data)
+        setSyncFailure('')
         recordLastSync()
         setStatus(
           syncStatus,
@@ -1867,32 +2051,7 @@
     apiFetch('/api/me').then(function(out){
       if(!out.res.ok || !out.data.user) throw Error()
       var me=out.data.user
-      if(isStaffRole(me.ruolo)){
-        var deskLabel=me.ruolo==='admin'?t('Apri Area Admin','Open Admin Area'):t('Apri Area Staff','Open Staff Area')
-        var openDesk=el(shell,'button',deskLabel,'account-console-link')
-        shell.insertBefore(openDesk,profSec)
-        openDesk.type='button'
-        openDesk.onclick=function(){
-          var apiBase=getApiBase()
-          if(/^http:\/\/(127\.0\.0\.1|localhost)(:[0-9]+)?$/i.test(apiBase)){
-            window.open(apiBase+'/#review','_blank')
-            return
-          }
-          var target=new URL('/admin#desk',apiBase)
-          var win=window.open(target.href,'_blank')
-          if(!win)return
-          function ready(event){
-            if(event.origin!==target.origin||event.source!==win||event.data!=='desk-ready')return
-            window.removeEventListener('message',ready)
-            var current=readSession()
-            if(current&&target.origin===DEFAULT_API_ORIGIN)
-              win.postMessage({type:'desk-session',token:current.token},target.origin)
-          }
-          window.addEventListener('message',ready)
-          setTimeout(function(){window.removeEventListener('message',ready)},15000)
-        }
-      }
-      if(me.ruolo==='contributor'||isStaffRole(me.ruolo)){
+      if((me.ruoli||[me.ruolo]).includes('contributor')||hasStaffRole(me)){
         var llmSec=el(shell,'details','','account-section')
         el(llmSec,'summary',t('Dona token LLM (Traduzioni)','Donate LLM tokens (Translations)'))
         el(llmSec,'small',t('Genera un token personale limitato a translations:read/write per inviare traduzioni (es. Hindi, Spagnolo) con il tuo LLM. Richiedono sempre approvazione umana.','Generate a personal token scoped to translations:read/write so your LLM can submit translations for human approval.'))

@@ -1,61 +1,5 @@
 [
   {
-    "id": "curriculum-en-a1-c2",
-    "area": "curriculum",
-    "title": "English CEFR A1-C2 curriculum (180 objectives, pilot cards, practice, assessments)",
-    "status": "done",
-    "priority": "high",
-    "notes": "34 A1 + 36 A2 + 33 B1 + 32 B2 + 25 C1 + 20 C2 objectives authored with IT/EN explanations."
-  },
-  {
-    "id": "iso-urls-shell-themes",
-    "area": "ui",
-    "title": "Canonical ISO 639-1 URLs, unified sticky shell, and light/paper/dark themes",
-    "status": "done",
-    "priority": "high",
-    "notes": "Unified header/footer shell across landing and studio routes (/, /en/, /en/a1/..c2/)."
-  },
-  {
-    "id": "stage-map-anki-backup",
-    "area": "study",
-    "title": "Prerequisite-stage course map, spaced review schedule, Anki TSV export, and JSON backup",
-    "status": "done",
-    "priority": "high",
-    "notes": "Local-first browser progress with #tools backup/import and Anki deck generation."
-  },
-  {
-    "id": "local-totp-admin",
-    "area": "admin",
-    "title": "Local admin server with Email + Password + RFC 6238 TOTP and SQLite/D1 sync scripts",
-    "status": "done",
-    "priority": "high",
-    "notes": "Runs locally via ./0_start.sh --admin with db:export / db:import snapshot tooling."
-  },
-  {
-    "id": "llm-reviewer-api",
-    "area": "api",
-    "title": "Advisory-only LLM Reviewer API and llms.txt discovery",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Scoped SHA-256 agent tokens on both local admin server and Cloudflare Admin Worker."
-  },
-  {
-    "id": "repo-consolidation-ci",
-    "area": "infra",
-    "title": "Monorepo consolidation, brand assets, CI verification, and semantic-release pipelines",
-    "status": "done",
-    "priority": "high",
-    "notes": "Single repository with npm run verify, audit:public, and Cloudflare Pages workflows."
-  },
-  {
-    "id": "progress-sqlite-tracker",
-    "area": "docs",
-    "title": "Tracked SQLite progress & translation database (docs/tracker.sqlite) and SCORECARD.md",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Generated idempotently with zero external dependencies via scripts/dev/tracker.mjs."
-  },
-  {
     "id": "editorial-review-a1-c2",
     "area": "content",
     "title": "Human editorial review of draft A1-C2 lessons and question pools",
@@ -70,14 +14,6 @@
     "status": "in_progress",
     "priority": "medium",
     "notes": "Use the review counts in docs/SCORECARD.md. Human sign-off required."
-  },
-  {
-    "id": "deploy-admin-d1",
-    "area": "infra",
-    "title": "Deploy online Admin Worker (admin.poliglotta.org) on Cloudflare Workers + D1",
-    "status": "done",
-    "priority": "high",
-    "notes": "Live at https://admin.poliglotta.org bound to D1 poliglotta-admin-db; automated on push to main via .github/workflows/release.yml. Scope Zero Trust Access to /admin so /api/* stays reachable by poliglotta.org and LLMs."
   },
   {
     "id": "translate-explanations-de-es-fr",
@@ -96,108 +32,12 @@
     "notes": "Roll-up pending the related language or level batches. Extends explanation coverage beyond en/it to ar, hi, ja, ko, nl, pl, pt, ru, tr, zh."
   },
   {
-    "id": "user-accounts-roles",
-    "area": "admin",
-    "title": "Optional learner/editor accounts and per-language editorial roles",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Anonymous local-first study remains default; scoped contributor/editor roles implemented."
-  },
-  {
-    "id": "opt-in-leaderboard",
-    "area": "study",
-    "title": "Opt-in privacy-preserving leaderboard and synced progress backup",
-    "status": "done",
-    "priority": "low",
-    "notes": "Strictly opt-in leaderboard and synced backup implemented with minimal data retention."
-  },
-  {
-    "id": "release-tag-sync",
-    "area": "infra",
-    "title": "Zero-dependency release tag alignment script (scripts/dev/sync-release-tags.mjs)",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Detects and repairs orphaned semantic-release v* tags after Git history rewrites."
-  },
-  {
-    "id": "anki-card-preview",
-    "area": "study",
-    "title": "Interactive Anki flashcard preview before TSV export",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Lets learners preview generated flashcards directly in the study tools before downloading."
-  },
-  {
-    "id": "unified-15-lang-picker",
-    "area": "ui",
-    "title": "Unified 15-language picker across landing and course studio",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Consistent ISO 639-1 language selector wired across all 15 UI locales."
-  },
-  {
-    "id": "editorial-authoring-studio",
-    "area": "admin",
-    "title": "Editorial authoring studio with multi-blank support, unified submit, and version timeline",
-    "status": "done",
-    "priority": "high",
-    "notes": "Adds multi-gap schema/grading/pack/UI, editable exercise Titolo/Traccia, red-flash validation, version reasons independent of review decisions, redesigned version history with load-to-editor, + Nuovo elemento authoring backed by /items/new, and deduplicated portal.css."
-  },
-  {
     "id": "rich-content-en-a2-c2",
     "area": "content",
     "title": "Enrich English A2-C2 lessons with structured tables, lists, and callouts",
     "status": "blocked",
     "priority": "high",
     "notes": "Check bilingual coverage and editorial consistency after all remaining English lessons are enriched."
-  },
-  {
-    "id": "anki-setup-guide",
-    "area": "study",
-    "title": "Complete the internal Anki setup guide (FSRS presets, card templates, filtered decks)",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Completed scripts/dev/anki-guide.mjs with FSRS settings (0.90 retention, daily caps, Optimize), copy-ready HTML/CSS note templates, and Filtered Decks recipes; verified by apps/site/test/anki-guide.test.ts."
-  },
-  {
-    "id": "curated-listening-resources",
-    "area": "content",
-    "title": "Curate free external listening resources directory by CEFR level (podcasts, radio, video)",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Completed EN A1-C2 link-only directory (17 free public educational links) and Hub listening view UI; track future language lists via per-language tasks."
-  },
-  {
-    "id": "review-and-backup",
-    "area": "ui",
-    "title": "Separate content edits from verdicts and simplify manual backups",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Review metadata is optional. Anki and backup share accessible flip controls. Account sync remains automatic."
-  },
-  {
-    "id": "ui-polish-audit",
-    "area": "ui",
-    "title": "UI/UX polishing pass: design principles, 15-locale chrome, search redesign, and visual audit",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Completed mobile/dark/light visual polish pass, RTL bidi isolation, landscape and virtual-keyboard ergonomics, offline resilience, chapter score history, and resume-scroll bookmarks. Manual physical-device/AT checks remain tracked in mobile, quality, screen-reader, history-e2e, and mobile-admin."
-  },
-  {
-    "id": "localize-account-modal-15-langs",
-    "area": "i18n",
-    "title": "Translate optional Account modal interior beyond IT/EN to all 15 UI locales",
-    "status": "done",
-    "priority": "low",
-    "notes": "Completed 15-locale ACCOUNT_I18N chrome and RTL direction in scripts/ui/account.js; verified in apps/site/test/account-contrib.test.ts."
-  },
-  {
-    "id": "cross-level-vocab-search",
-    "area": "study",
-    "title": "Index vocabulary across levels and link each match to its card",
-    "status": "done",
-    "priority": "low",
-    "notes": "Completed via getCourseVocabularyIndex() cross-level indexing plus direct flashcard deep-linking across A1-C2; verified in apps/site/test/level-hub.test.ts."
   },
   {
     "id": "german-a1-a2-expansion",
@@ -216,27 +56,11 @@
     "notes": "Roll-up pending the related language or level batches. Coordinate the individual pilots after English review. Do not mark a course ready without provenance and tests."
   },
   {
-    "id": "words-a1",
-    "area": "vocabulary",
-    "title": "Expand English A1 vocabulary by 30 distinct entries",
-    "notes": "Added 30 distinct high-frequency English A1 entries in scripts/studio/level-modules.mjs (now 110 EN A1 entries) with unique IDs, bilingual glosses, and original examples.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
     "id": "practice-a1",
     "area": "practice",
     "title": "Add two new English A1 exercise families",
     "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
     "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "listen-a1",
-    "area": "listening",
-    "title": "Select three English A1 listening resources",
-    "notes": "Populated link-only A1 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
-    "status": "done",
     "priority": "medium"
   },
   {
@@ -256,22 +80,6 @@
     "priority": "medium"
   },
   {
-    "id": "grammar-a2",
-    "area": "grammar",
-    "title": "Enrich the next three plain English A2 lessons",
-    "notes": "Bilingual contrasts and error checks in advice, arrangements and basic-passive. Check tracker enrichment and Studio rendering.",
-    "status": "done",
-    "priority": "high"
-  },
-  {
-    "id": "listen-a2",
-    "area": "listening",
-    "title": "Select three English A2 listening resources",
-    "notes": "Populated link-only A2 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
     "id": "words-b1",
     "area": "vocabulary",
     "title": "Expand English B1 vocabulary by 30 distinct entries",
@@ -285,22 +93,6 @@
     "title": "Add two new English B1 exercise families",
     "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
     "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "grammar-b1",
-    "area": "grammar",
-    "title": "Enrich the next three plain English B1 lessons",
-    "notes": "Enriched adjective-preposition, agreement-responses, and articles-generic in sources/en/pilot/B1.json with bilingual IT/EN tables, callouts, and error checks.",
-    "status": "done",
-    "priority": "high"
-  },
-  {
-    "id": "listen-b1",
-    "area": "listening",
-    "title": "Select three English B1 listening resources",
-    "notes": "Populated link-only B1 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
-    "status": "done",
     "priority": "medium"
   },
   {
@@ -320,22 +112,6 @@
     "priority": "medium"
   },
   {
-    "id": "grammar-b2",
-    "area": "grammar",
-    "title": "Enrich the next three plain English B2 lessons",
-    "notes": "Enriched adjective-order, adverb-position, and alternatives in sources/en/pilot/B2.json with bilingual IT/EN contrast tables, callouts, and error checks.",
-    "status": "done",
-    "priority": "high"
-  },
-  {
-    "id": "listen-b2",
-    "area": "listening",
-    "title": "Select three English B2 listening resources",
-    "notes": "Populated link-only B2 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
     "id": "words-c1",
     "area": "vocabulary",
     "title": "Expand English C1 vocabulary by 30 distinct entries",
@@ -349,22 +125,6 @@
     "title": "Add two new English C1 exercise families",
     "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
     "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "grammar-c1",
-    "area": "grammar",
-    "title": "Enrich the next three plain English C1 lessons",
-    "notes": "Enriched absolute-clause, advanced-comparison, and advanced-modals in sources/en/pilot/C1.json with bilingual IT/EN Markdown tables, callouts, and self-checks.",
-    "status": "done",
-    "priority": "high"
-  },
-  {
-    "id": "listen-c1",
-    "area": "listening",
-    "title": "Select three English C1 listening resources",
-    "notes": "Populated link-only C1 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
-    "status": "done",
     "priority": "medium"
   },
   {
@@ -382,46 +142,6 @@
     "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
     "status": "todo",
     "priority": "medium"
-  },
-  {
-    "id": "grammar-c2",
-    "area": "grammar",
-    "title": "Enrich the next three plain English C2 lessons",
-    "notes": "Enriched agent-recovery, attachment, and cohesion-rewrite in sources/en/pilot/C2.json with bilingual IT/EN Markdown tables, callouts, and self-checks.",
-    "status": "done",
-    "priority": "high"
-  },
-  {
-    "id": "listen-c2",
-    "area": "listening",
-    "title": "Select three English C2 listening resources",
-    "notes": "Populated link-only C2 external listening resources in EN_LISTENING (scripts/studio/level-modules.mjs) and rendered them in level-hub.js.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "explain-de",
-    "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in de",
-    "notes": "Drafted first 3 English A1 explanations in de (adjectives, articles-basic, basic-linkers) under sources/en/translations/de/items/ with source_hash & verbatim English > quotes.",
-    "status": "done",
-    "priority": "high"
-  },
-  {
-    "id": "explain-es",
-    "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in es",
-    "notes": "Drafted first 3 English A1 explanations in es (adjectives, articles-basic, basic-linkers) under sources/en/translations/es/items/ with source_hash & verbatim English > quotes.",
-    "status": "done",
-    "priority": "high"
-  },
-  {
-    "id": "explain-fr",
-    "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in fr",
-    "notes": "Drafted first 3 English A1 explanations in fr (adjectives, articles-basic, basic-linkers) under sources/en/translations/fr/items/ with source_hash & verbatim English > quotes.",
-    "status": "done",
-    "priority": "high"
   },
   {
     "id": "explain-ja",
@@ -536,107 +256,11 @@
     "priority": "medium"
   },
   {
-    "id": "articles",
-    "area": "grammar",
-    "title": "Contrast a, an and the using one short dialogue",
-    "notes": "Add one a/an/the dialogue bridging content/en/in/{it,en}/taxonomy/foundations/articles-basic.md and definite-article.md. Keep line 1 & \">\" quotes intact; run npm run verify.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "tense",
-    "area": "grammar",
-    "title": "Compare simple past with present perfect",
-    "notes": "Enriched present-perfect-vs-past-simple in sources/en/pilot/B1.json with bilingual IT/EN timeline/marker table contrasting open experience vs finished dates and self-check.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "conditional",
-    "area": "grammar",
-    "title": "Distinguish imagined present and past conditions",
-    "notes": "Enriched second-conditional (sources/en/pilot/B1.json) and third-conditional (B2.json) with paired time/consequence tables and contrasts in IT/EN.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "register",
-    "area": "grammar",
-    "title": "Show polite requests in three registers",
-    "notes": "Enriched requests (sources/en/pilot/A2.json) and polite-implication (C2.json) with 3-register request equivalents and audience notes in IT/EN.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "prepositions",
-    "area": "grammar",
-    "title": "Clarify at, in and on for locations",
-    "notes": "Enriched place-at-in in sources/en/pilot/A2.json with a 3-stop journey contrasting at, in, and on with bilingual IT/EN explanations.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
     "id": "ambiguous",
     "area": "practice",
     "title": "Audit A1 items with multiple plausible answers",
     "notes": "Scope: run scripts/dev/audit-english-review.mjs and inspect A1 items in content/en/questions/ where multiple distractors could be grammatically valid; propose stricter distractors or accepted variants (preserving > quotes in taxonomy/).",
     "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "hints",
-    "area": "practice",
-    "title": "Add progressive hints after a wrong answer",
-    "notes": "Added non-spoiler progressive hint button and post-mistake hint block (buildQuizHint) in scripts/studio/client.js without leaking q.answer.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "retry",
-    "area": "practice",
-    "title": "Offer a retry queue for missed questions",
-    "notes": "Added Retry missed mode in scripts/studio/client.js report() preserving state.first first-attempt stats; tested in apps/site/test/studio-quiz.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "anki-roundtrip",
-    "area": "study",
-    "title": "Test Anki reimport with stable IDs",
-    "notes": "Fixed TSV sanitization for all 4 columns in scripts/studio/client.js download() and verified 4-column round-trip and stable ID preservation for both vocab and grammar TSV exporters in apps/site/test/links-and-parity.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "backup-preview",
-    "area": "study",
-    "title": "Preview a JSON import before applying it",
-    "notes": "Added dry-run previewProgressImport() in scripts/studio/session.js and inline Apply/Cancel preview card in client.js tools() before writing localStorage.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "vocab-backup",
-    "area": "study",
-    "title": "Include vocabulary progress in portable backups",
-    "notes": "Extended backup() and mergeProgress() in scripts/studio/session.js and client.js to carry polyglotta.vocab.<course>.<level>.v1 with local-wins merge and legacy compatibility.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "vocab-due",
-    "area": "study",
-    "title": "Schedule vocabulary reviews by rating",
-    "notes": "Added backward-compatible SRS timestamps (isVocabKnown, isVocabDue, nextVocabSchedule) and due-first queue ordering in scripts/studio/level-hub.js; tested in apps/site/test/level-hub.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "speed",
-    "area": "audio",
-    "title": "Offer a slower pronunciation control",
-    "notes": "Added getAudioRate()/setAudioRate() (0.75x/1x) and createAudioRateToggle() in scripts/studio/rich-content.js applied to both MP3 and SpeechSynthesis.",
-    "status": "done",
     "priority": "medium"
   },
   {
@@ -656,83 +280,11 @@
     "priority": "medium"
   },
   {
-    "id": "focus",
-    "area": "accessibility",
-    "title": "Restore focus after closing study overlays",
-    "notes": "Captured opener element before dialog.showModal() and restored focus on close in scripts/ui/account.js; verified in apps/site/test/account-contrib.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "tables",
-    "area": "accessibility",
-    "title": "Improve grammar tables at 200 percent zoom",
-    "notes": "Added scope=\"col\" table headers and max-width/overflow-x containment on .rich-table-wrap in scripts/studio/studio.css to prevent horizontal overflow at 200% zoom.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
     "id": "screen-reader",
     "area": "accessibility",
     "title": "Audit live feedback with a screen reader",
     "notes": "Scope: test VoiceOver/NVDA announcements for quiz feedback (aria-live), missing-translation badges, verdict lock banner during editing, and theme/locale switchers; record fixes in follow-up tasks.",
     "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "motion",
-    "area": "accessibility",
-    "title": "Audit reduced motion across card transitions",
-    "notes": "Disabled 3D flip transitions for both .anki-flip-inner and .vocab-flashcard-inner under prefers-reduced-motion: reduce in scripts/studio/studio.css.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "search-empty",
-    "area": "ui",
-    "title": "Suggest alternatives for empty searches",
-    "notes": "Added Reset filters button and up to 4 chapter-derived quick-search chips in searchView() empty state in scripts/studio/client.js.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "rtl",
-    "area": "ui",
-    "title": "Check mixed Arabic and Latin examples",
-    "notes": "Added dir=ltr and unicode-bidi:isolate to inline <code> spans and target-language example cards/quotes in scripts/studio/rich-content.js so mixed Latin/Arabic text and punctuation render cleanly inside RTL UI; verified in studio-quiz.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "print",
-    "area": "ui",
-    "title": "Prepare a printable lesson stylesheet",
-    "notes": "Added @media print stylesheet in scripts/studio/studio.css hiding shell/navigation/audio controls and keeping lesson text, callouts, and tables crisp black-on-white.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "draft-guard",
-    "area": "admin",
-    "title": "Warn before leaving a modified draft",
-    "notes": "Added activeDraftDirty tracking, confirmLeaveDraft(), and beforeunload guard across portal.js navigation, filters, course/lang selects, logo, and lesson arrows.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "report-context",
-    "area": "admin",
-    "title": "Show the flagged passage beside its report",
-    "notes": "Rendered pure-DOM .report-context-snippet showing the flagged item excerpt and answer pill beside each report in scripts/studio/simulation.js and styled in scripts/studio/portal.css.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "compare",
-    "area": "admin",
-    "title": "Highlight word changes between two revisions",
-    "notes": "Exported Unicode/RTL-safe LCS diffWords() in scripts/studio/versions.js and rendered inline <bdi dir=\"auto\"> <del>/<ins> diffs using pure DOM APIs; tested in versions.test.ts.",
-    "status": "done",
     "priority": "medium"
   },
   {
@@ -744,195 +296,11 @@
     "priority": "medium"
   },
   {
-    "id": "broken-links",
-    "area": "quality",
-    "title": "Check internal links after a clean build",
-    "notes": "Verified all relative href/src links and static #anchor targets across all 15 built dist/ pages in apps/site/test/links-and-parity.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "translation-drift",
-    "area": "quality",
-    "title": "Report stale explanation IDs in CI",
-    "notes": "Show actionable paths without approving drafts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "offline",
-    "area": "quality",
-    "title": "Test guest study with the network disconnected",
-    "notes": "Added apps/site/test/offline-guest.test.ts proving guest grading, backup/mergeProgress work with fetch completely offline, and dist/ HTML pages are self-contained with zero external script/stylesheet/@import dependencies.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "payload",
-    "area": "performance",
-    "title": "Measure per-level compressed payloads",
-    "notes": "Added zero-dependency scripts/dev/measure-payload.mjs (--json supported); baseline 9.87 MB raw / 1.75 MB gzip across 15 dist/ pages.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "search-index",
-    "area": "performance",
-    "title": "Benchmark search on low-end devices",
-    "notes": "Benchmarked 400+ cross-level index entries (180 grammar + 220 EN vocab) across 50 multi-token queries in studio-quiz.test.ts (<200ms, zero network/telemetry).",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "logout",
-    "area": "privacy",
-    "title": "Test account switching on a shared browser",
-    "notes": "Added apps/site/test/privacy-isolation.test.ts verifying cross-course rejection, local precedence, guest/User A/User B scoped key isolation, and expired session handling.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
     "id": "first-pr",
     "area": "docs",
     "title": "Walk through a first contribution on a clean fork",
     "notes": "Scope: validate CONTRIBUTING.md from a clean fork perspective (npm run -s kanban -- next, edit 1 small task, npm run tracker:sync, npm run verify, PR template) and fix any missing commands or stale paths.",
     "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "license",
-    "area": "docs",
-    "title": "Add attribution examples for external media",
-    "notes": "Appended copy-paste link-only and CC-compatible attribution templates to sources/common/ATTRIBUTIONS.md while preserving all existing provenance entries.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "schema",
-    "area": "data",
-    "title": "Version the public dataset schema",
-    "notes": "Added committed inline v1 export schema compatibility test (schema_version=1 JSON bundle + SQLite meta) in apps/site/test/downloads.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "parity",
-    "area": "data",
-    "title": "Compare SQLite and JSON lesson exports",
-    "notes": "Verified full JSON vs SQLite count, ID, bilingual field, option, and answer parity across EN and DE dist/downloads/ bundles in apps/site/test/links-and-parity.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "de-articles",
-    "area": "curriculum",
-    "title": "Add German A1 definite article practice",
-    "notes": "Expanded de-articles in scripts/landing/german-preview.mjs with gender/plural table cues, standalone callout, and 3 extra nominative drills (4 total questions).",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "de-verbs",
-    "area": "curriculum",
-    "title": "Teach German present tense word order",
-    "notes": "Expanded de-v2 in scripts/landing/german-preview.mjs with statement/W-question/yes-no contrast table, standalone callout, and 3 extra word-order drills (4 total).",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "a2-past",
-    "area": "grammar",
-    "title": "Contrast past simple and past continuous",
-    "notes": "Enriched past-continuous in sources/en/pilot/A2.json with bilingual IT/EN timeline table contrasting past simple vs past continuous interruption, while/when comparison, and self-check.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "a2-plans",
-    "area": "grammar",
-    "title": "Compare future intentions with arrangements",
-    "notes": "Enriched going-to and future-choice in sources/en/pilot/A2.json with bilingual IT/EN stage table moving from intention to booking to spontaneous decision, warnings, and self-check.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "a2-quantity",
-    "area": "grammar",
-    "title": "Teach countable and uncountable quantities",
-    "notes": "Enriched quantifiers (sources/en/pilot/B1.json) with countable/uncountable table (many/much/a few/a little/few/little), shopping list, and bilingual self-check.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "a2-next",
-    "area": "grammar",
-    "title": "Enrich three more plain A2 lessons",
-    "notes": "Added bilingual contrasts and self-checks for comparatives, duration and double-object. Verified with tracker and full verification.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "chapter-analysis",
-    "area": "practice",
-    "title": "Group chapter mistakes by objective",
-    "notes": "Added pure analyzeChapterMistakes(run) in scripts/studio/session.js and grouped lesson error links inside report() in scripts/studio/client.js.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "chapter-retake",
-    "area": "practice",
-    "title": "Offer a fresh chapter retake",
-    "notes": "Extended chapterQueue() in scripts/studio/session.js with preferRotate family rotation and ID deduplication across consecutive retakes.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "resume-scroll",
-    "area": "study",
-    "title": "Remember the last paragraph across devices locally via backup",
-    "notes": "Added deterministic data-lesson-anchor=b-N attributes in rich-content.js, optional validated bookmarks map in session.js backup/mergeProgress (local-wins, legacy-compatible), passive IntersectionObserver/scroll tracker + resume pill banner in client.js read(). Tested in studio-quiz.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "quiz-announce",
-    "area": "accessibility",
-    "title": "Announce question number and feedback",
-    "notes": "Added aria-live=\"polite\" .sr-only.quiz-announce status region inside quiz() in scripts/studio/client.js announcing question progress and feedback.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "large-type",
-    "area": "accessibility",
-    "title": "Audit 200 percent system text scaling",
-    "notes": "Verified mobile/narrow text wrapping, overflow-wrap:anywhere, min-height touch targets, scrollable .rich-table-wrap, and 2-column action grids across Studio views in studio.css, shell.css, and controls.css.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "mobile-keyboard",
-    "area": "ui",
-    "title": "Test the virtual keyboard during written questions",
-    "notes": "Added scroll-margin-bottom: 6rem on .reading form/inputs in studio.css and smooth focus scrollIntoView assist in client.js quiz() so written inputs and submit buttons stay reachable above virtual keyboards.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "landscape",
-    "area": "ui",
-    "title": "Check landscape screens under 400 pixels tall",
-    "notes": "Added @media (max-height: 420px) rules in scripts/ui/shell.css and scripts/studio/studio.css compacting header, lesson topbar, hero, and vocab stage for short landscape viewports.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "safe-areas",
-    "area": "ui",
-    "title": "Check device cutouts and gesture bars",
-    "notes": "Added env(safe-area-inset-*) positioning and footer padding for .floating-controls across desktop and mobile in scripts/ui/controls.css.",
-    "status": "done",
     "priority": "medium"
   },
   {
@@ -952,70 +320,6 @@
     "priority": "medium"
   },
   {
-    "id": "links-lesson",
-    "area": "quality",
-    "title": "Check every lesson deep link after a build",
-    "notes": "Verified unique kebab-case slugs, chapter mappings, buildLevelUrl/parseLevelSubpath round-trips, and dist/_redirects rules for all EN and DE lessons in apps/site/test/links-and-parity.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "chapter-history",
-    "area": "data",
-    "title": "Preserve a history of chapter scores",
-    "notes": "Added optional testHistory array (max 20 entries per scope) with dedup, validation, legacy compatibility, backup/mergeProgress round-trip in session.js, recording in client.js report(), and compact recent score line in scorecard(). Tested in studio-quiz.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "chapter-guide",
-    "area": "docs",
-    "title": "Explain chapter and final assessments to learners",
-    "notes": "Added docs/ASSESSMENT_GUIDE.md explaining practice, chapter checks, final-only exam items, exercise rotation, score denominators, and JSON backup; linked from README.md.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "de-chapter-bank",
-    "area": "curriculum",
-    "title": "Expand German chapter assessments",
-    "notes": "Added 2 dedicated independent examItems per lesson across all 10 German A1 lessons in scripts/landing/german-preview.mjs; verified in apps/site/test/german-course.test.ts.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "open-ai-contrib-pipeline",
-    "area": "api",
-    "title": "Open CC BY 4.0 AI/LLM contribution pipeline, personal pg_pat_* tokens, and Elo chained trust",
-    "notes": "Implemented in @poliglotta/core (reputation.ts, cc-verify.ts), apps/admin/src/routes/contributions.ts, account.js Codex connector, and translation-agent.mjs.",
-    "status": "done",
-    "priority": "high"
-  },
-  {
-    "id": "portal-contrib-review-tab",
-    "area": "admin",
-    "title": "Add visual review queue tab in Review Console for community_contributions",
-    "notes": "Implemented scripts/studio/contrib-queue.js, wired into portal.js (Contributi API subtab + teacher dashboard tile) and portal.css, covered by apps/site/test/contrib-queue.test.ts.",
-    "status": "done",
-    "priority": "high"
-  },
-  {
-    "id": "mobile-dock-overlap",
-    "area": "ui",
-    "title": "Prevent bottom-left floating theme/language controls from overlapping card text on 390px screens",
-    "notes": "Compacted .floating-controls and adjusted header logo flex-basis on <=30rem viewports in scripts/ui/controls.css; verified by apps/site/test/roadmap.test.ts and mobile screenshots.",
-    "status": "done",
-    "priority": "medium"
-  },
-  {
-    "id": "de-a1-core-lessons",
-    "area": "curriculum",
-    "title": "Add 5 more German A1 starter lessons (haben, regular verbs, accusative, numbers, time)",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Added 5 new German A1 lessons (de-haben, de-regular-verbs, de-accusative, de-numbers, de-time) with bilingual tables/callouts, practice drills, and ES review notes."
-  },
-  {
     "id": "de-a1-grammar-migration",
     "area": "curriculum",
     "title": "Migrate German A1 catalog from german-preview.mjs to sources/de/rules.csv & content/de/",
@@ -1024,212 +328,12 @@
     "notes": "Mirror English layout per docs/NEW_LANGUAGE_GUIDE.md and wire scripts/studio/build.mjs; keep Studio & export-datasets.mjs parity."
   },
   {
-    "id": "de-a2-syllabus-draft",
-    "area": "curriculum",
-    "title": "Draft German A2 syllabus skeleton and 3 starter lessons (Perfekt, modal verbs, dative)",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Created sources/de/a2-draft.json (ready:false, 18-objective DAG syllabus, and 3 starter draft lessons: de-a2-modal-verbs, de-a2-perfekt, de-a2-dative with distinct examItems)."
-  },
-  {
-    "id": "listening-en-a1-a2-links",
-    "area": "listening",
-    "title": "Populate verified EN A1 & A2 external listening links in level-modules.mjs",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Populated 6 free link-only listening resources for EN A1 (3) and A2 (3) in EN_LISTENING in scripts/studio/level-modules.mjs."
-  },
-  {
-    "id": "listening-en-b1-c2-links",
-    "area": "listening",
-    "title": "Populate verified EN B1-C2 external listening links in level-modules.mjs",
-    "status": "done",
-    "priority": "low",
-    "notes": "Populated 11 free link-only listening resources for EN B1 (3), B2 (3), C1 (3), and C2 (2) in EN_LISTENING in scripts/studio/level-modules.mjs."
-  },
-  {
-    "id": "listening-hub-ui",
-    "area": "ui",
-    "title": "Render external listening cards, level tags, and completion toggles in level-hub.js",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Updated renderListeningView() in scripts/studio/level-hub.js to render link-only cards with CEFR pill, type badge, provider, rel=\"noopener noreferrer\", and completion toggles."
-  },
-  {
-    "id": "vocab-cross-level-index",
-    "area": "study",
-    "title": "Expose all levels vocabulary metadata to Studio search index",
-    "status": "done",
-    "priority": "low",
-    "notes": "Exported getCourseVocabularyIndex(courseCode) in scripts/studio/level-modules.mjs, attached allVocabulary in scripts/studio/build.mjs, and merged cross-level entries into getSearchIndex() in scripts/studio/client.js."
-  },
-  {
-    "id": "vocab-search-card-deeplink",
-    "area": "study",
-    "title": "Link vocabulary search results directly to the matching flashcard & level",
-    "status": "done",
-    "priority": "low",
-    "notes": "Added vocabCardUrl(), ?card= query handling, focusVocabCardId in client.js, and direct flashcard focusing (dataset.vocabId + .is-focused) in scripts/studio/level-hub.js."
-  },
-  {
-    "id": "account-modal-i18n-table",
-    "area": "i18n",
-    "title": "Extract hardcoded IT/EN strings from scripts/ui/account.js into keyed table",
-    "status": "done",
-    "priority": "low",
-    "notes": "Extracted core account modal chrome into self-contained ACCOUNT_I18N dictionary (27 keys) in scripts/ui/account.js with EN fallback and pure DOM APIs."
-  },
-  {
-    "id": "account-modal-i18n-eu",
-    "area": "i18n",
-    "title": "Translate Account modal strings for de, es, fr, nl, pl, pt, ru, tr",
-    "status": "done",
-    "priority": "low",
-    "notes": "Translated ACCOUNT_I18N core chrome keys for de, es, fr, nl, pl, pt, ru, and tr in scripts/ui/account.js; verified in apps/site/test/account-contrib.test.ts."
-  },
-  {
-    "id": "account-modal-i18n-rtl-cjk",
-    "area": "i18n",
-    "title": "Translate Account modal strings for ar, hi, ja, ko, zh and verify RTL layout",
-    "status": "done",
-    "priority": "low",
-    "notes": "Translated ACCOUNT_I18N core chrome keys for ar, hi, ja, ko, and zh plus dialog.dir=\"rtl\" support for Arabic in scripts/ui/account.js."
-  },
-  {
-    "id": "ui-audit-themes-contrast",
-    "area": "ui",
-    "title": "Audit light, paper, and dark theme contrast across landing, hub, and studio",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Re-captured light & dark desktop and mobile screenshots via scripts/dev/screenshots.mjs; all palette/CEFR tokens stay centralized in scripts/ui/tokens.css with 26/26 parity verified by npm run verify."
-  },
-  {
-    "id": "ui-audit-rtl-mobile",
-    "area": "ui",
-    "title": "Audit mobile (390px) and RTL layouts across landing, hub, quiz, and account dialog",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Audited and fixed mobile header stacking (single-row on Landing /, zero Corso select overflow on /en/ and Studio), 2-column Hub/Map action grids, scrollbar-free chapter pill strip, compact breadcrumb strip, and RTL isolation. Verified visually via headless Chromium 390x844 light & 360x800 dark screenshots."
-  },
-  {
-    "id": "ui-audit-search-a11y",
-    "area": "ui",
-    "title": "Audit Ctrl+K search keyboard navigation, focus states, and 15-locale chrome overflow",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Audited cross-level Ctrl+K search keyboard navigation, aria-live announcements, reset filters, deep-linked vocab cards, and 15-locale chrome labels across studio and account modals."
-  },
-  {
-    "id": "contrib-crowd-vote-ui",
-    "area": "ui",
-    "title": "Add learner-facing crowd-vote UI for /api/contrib/submissions/:id/vote",
-    "status": "done",
-    "priority": "high",
-    "notes": "Added collapsible Community votes panel in scripts/ui/account.js calling GET /api/contrib/submissions and POST /:id/vote with CC BY/AI pills; tested in account-contrib.test.ts."
-  },
-  {
-    "id": "cf-access-admin-only-check",
-    "area": "infra",
-    "title": "Verify Cloudflare Zero Trust Access targets admin.poliglotta.org/admin only",
-    "status": "done",
-    "priority": "high",
-    "notes": "Verified live 2026-12-24: /api/health (200 ok), /api/contrib/guide (200), /api/leaderboard (200), OPTIONS/GET with Origin https://poliglotta.org (200 + ACAO), protected APIs return 401, /admin & /admin/ return 302 to Cloudflare Access login. Root / now redirects 302 -> /admin in apps/admin/src/index.ts."
-  },
-  {
-    "id": "audio-mp3-playback-rate",
-    "area": "audio",
-    "title": "Add playbackRate control (0.75x/1x) for MP3-first pronunciation clips",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Synced audio.playbackRate (MP3) and SpeechSynthesisUtterance.rate via polyglotta.audioRate.v1 in scripts/studio/rich-content.js; tested in rich-content.test.ts."
-  },
-  {
-    "id": "ci-broken-links-hook",
-    "area": "quality",
-    "title": "Wire automated dist/ broken-link checker into .github/workflows/ci.yml",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Confirmed .github/workflows/ci.yml runs npm run studio and npm test (executing apps/site/test/links-and-parity.test.ts) plus stale and payload checks."
-  },
-  {
-    "id": "ci-stale-translation-check",
-    "area": "quality",
-    "title": "Report stale content_translations in CI via tracker.mjs",
-    "status": "done",
-    "priority": "low",
-    "notes": "Added read-only scripts/dev/check-stale-translations.mjs reporting content_translations status by locale (currently 0 stale) and wired into .github/workflows/ci.yml."
-  },
-  {
-    "id": "rich-table-header-scope",
-    "area": "accessibility",
-    "title": "Set scope=\"col\" on generated grammar table headers in rich-content.js",
-    "status": "done",
-    "priority": "low",
-    "notes": "Set scope=\"col\" on all generated <th> cells in appendTable() in scripts/studio/rich-content.js; covered by apps/site/test/rich-content.test.ts."
-  },
-  {
-    "id": "vocab-srs-motion-fix",
-    "area": "accessibility",
-    "title": "Disable vocabulary flashcard 3D flip transition under prefers-reduced-motion",
-    "status": "done",
-    "priority": "low",
-    "notes": "Added .vocab-flashcard and .vocab-flashcard-inner to @media (prefers-reduced-motion: reduce) in scripts/studio/studio.css."
-  },
-  {
-    "id": "admin-contrib-docs-sync",
-    "area": "docs",
-    "title": "Reconcile UI_STRINGS contrib API URL (/api/agent/translations vs /api/contrib/*)",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Updated all 15 locales in scripts/studio/ui-strings.js from stale /api/agent/translations to /api/contrib/guide and pg_pat_* contrib:read/write tokens."
-  },
-  {
-    "id": "shared-browser-logout-clear",
-    "area": "privacy",
-    "title": "Add optional \"clear local progress\" checkbox on logout for shared browsers",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Added opt-in clearLocalOnSignOut checkbox (all 15 locales) and clearLocalStudyProgress() in scripts/ui/account.js; preserves progress on normal logout and tested in account-contrib.test.ts."
-  },
-  {
-    "id": "tracker-taxonomy-de-es-fr-sync",
-    "area": "docs",
-    "title": "Recognize content/en/in/<locale>/taxonomy/ drafts inside tracker.mjs",
-    "status": "done",
-    "priority": "high",
-    "notes": "Updated scripts/dev/tracker.mjs to scan sources/en/translations/<locale>/items/<slug>.md draft translations with source_hash without triggering unconfigured Astro locale validation."
-  },
-  {
-    "id": "listening-hub-copy-15-langs",
-    "area": "i18n",
-    "title": "Add active listening card description & open button copy in ui-strings.js",
-    "status": "done",
-    "priority": "low",
-    "notes": "Added listeningActiveDesc and openListening across all 15 UI locales in scripts/studio/ui-strings.js and wired renderLevelHub() to switch copy when listening items exist."
-  },
-  {
     "id": "de-a2-wire-studio",
     "area": "curriculum",
     "title": "Wire reviewed German A2 lessons from sources/de/a2-draft.json into Studio",
     "status": "todo",
     "priority": "medium",
     "notes": "After human review of sources/de/a2-draft.json, flip A2 ready:true via scripts/landing/german-preview.mjs & scripts/studio/build.mjs and update portals/datasets."
-  },
-  {
-    "id": "grammar-b1-batch-2",
-    "area": "grammar",
-    "title": "Enrich B1 result clauses, reflexives and reported questions",
-    "status": "done",
-    "priority": "high",
-    "notes": "Tracker-confirmed next plain lessons reason-result, reflexives and reported-questions in sources/en/pilot/B1.json. Add IT/EN tables, callouts and self-checks; preserve exercise fields and draft review status. Run tracker:sync and verify before completion. Verified bilingual authoring; human linguistic approval remains pending."
-  },
-  {
-    "id": "grammar-b2-batch-2",
-    "area": "grammar",
-    "title": "Enrich B2 noun-preposition pairs, paired comparisons and participle clauses",
-    "status": "done",
-    "priority": "high",
-    "notes": "Tracker-confirmed next plain lessons noun-preposition, paired-comparison and participle-clause in sources/en/pilot/B2.json. Add IT/EN tables, callouts and self-checks; preserve all exercises and pending human review. Run tracker:sync and full verify before completion. Verified bilingual authoring; original exercise data and pending human linguistic approval preserved."
   },
   {
     "id": "grammar-c1-batch-2",
@@ -1248,46 +352,6 @@
     "notes": "Run npm run tracker:next -- --kind rich --level C2 --limit 3. Add bilingual IT/EN Markdown table, standalone callouts, and self-check in sources/en/pilot/C2.json."
   },
   {
-    "id": "explain-de-batch-2",
-    "area": "i18n",
-    "title": "Draft next 3 English A1 explanations in German (de)",
-    "status": "done",
-    "priority": "high",
-    "notes": "Stage drafts under sources/en/translations/de/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim. Authored all three source-hashed drafts; all English example quotes preserved. Human linguistic approval remains pending; drafts are not published as reviewed content."
-  },
-  {
-    "id": "explain-es-batch-2",
-    "area": "i18n",
-    "title": "Draft next 3 English A1 explanations in Spanish (es)",
-    "status": "done",
-    "priority": "high",
-    "notes": "Stage drafts under sources/en/translations/es/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim. Authored all three source-hashed drafts; all English example quotes preserved. Human linguistic approval remains pending; drafts are not published as reviewed content."
-  },
-  {
-    "id": "explain-fr-batch-2",
-    "area": "i18n",
-    "title": "Draft next 3 English A1 explanations in French (fr)",
-    "status": "done",
-    "priority": "high",
-    "notes": "Stage drafts under sources/en/translations/fr/items/ (be-negative, be-positive, be-questions) with source_hash frontmatter; keep English > quotes verbatim. Authored all three source-hashed drafts; all English example quotes preserved. Human linguistic approval remains pending; drafts are not published as reviewed content."
-  },
-  {
-    "id": "de-vocab-a1-expand",
-    "area": "vocabulary",
-    "title": "Expand German A1 vocabulary module by 20 high-frequency words",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Expanded DE_A1_VOCAB in scripts/studio/level-modules.mjs by 20 distinct high-frequency words (16 -> 36) with articles, IT/EN glosses, and original examples; updated sources/de/SOURCES.md."
-  },
-  {
-    "id": "de-listening-a1-links",
-    "area": "listening",
-    "title": "Populate 3 verified free German A1 listening links in DE_LISTENING",
-    "status": "done",
-    "priority": "medium",
-    "notes": "Populated 3 verified free link-only German A1 listening resources (DW Nicos Weg, Slow German, Goethe-Institut MWD) in DE_LISTENING.A1 and updated sources/de/SOURCES.md."
-  },
-  {
     "id": "words-a2-15",
     "area": "vocabulary",
     "title": "Add 15 more English A2 vocabulary entries (travel, health, work)",
@@ -1302,14 +366,6 @@
     "status": "todo",
     "priority": "medium",
     "notes": "Add 15 unique en-b1-* entries in scripts/studio/level-modules.mjs with bilingual glosses & original examples; verify TSV export."
-  },
-  {
-    "id": "payload-budget-ci",
-    "area": "performance",
-    "title": "Add soft gzip payload budget warnings to measure-payload.mjs",
-    "status": "done",
-    "priority": "low",
-    "notes": "Added SOFT_GZIP_BUDGET_KB = 350 (--budget-kb=<N>) soft warnings to scripts/dev/measure-payload.mjs with JSON warnings array and GitHub Actions ::warning:: output."
   },
   {
     "id": "contrib-git-pr-bridge",
@@ -1334,14 +390,6 @@
     "priority": "high",
     "title": "Add step-by-step learner & LLM contributor guide card inside dist/api/",
     "notes": "Scope: add a clear 3-step visual onboarding card inside dist/api/ (guest signup -> mint pg_pat_* -> copy-paste LLM prompt or Fork+Kanban PR) using DOM APIs only and linking directly to /roadmap/ and /downloads/. Verify: apps/site/test/contracts.test.ts + npm run verify."
-  },
-  {
-    "id": "admin-conflict-base-revision",
-    "area": "admin",
-    "status": "done",
-    "priority": "high",
-    "title": "Check base revision hash before saving concurrent edits in D1/local admin",
-    "notes": "Implemented SHA-256 computeRevisionHash + ETag on GET and optional If-Match/base_revision 409 Conflict check returning { conflict, base_revision, current_revision, current, proposed } in apps/admin/src/routes/items.ts & revisions.ts, plus optional base_verdict_id 409 guard in scripts/studio/admin-server.mjs. Tested in apps/admin/test/revisions.test.ts."
   },
   {
     "id": "qa-en-a1-ch1-intro",
@@ -1406,94 +454,6 @@
     "priority": "high",
     "title": "Editorial QA English A1 Chapter 8 (Actions) for ambiguity & answers",
     "notes": "Audit can, imperative, continuous, likes, basic-linkers under content/en/. Keep line 1 and > quotes intact (examples.size===92); run npm run verify."
-  },
-  {
-    "id": "grammar-a2-batch-3",
-    "area": "grammar",
-    "status": "done",
-    "priority": "high",
-    "title": "Enrich 3 plain EN A2 lessons: equality, first-conditional, indefinite-place",
-    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone [!TIP]/[!WARNING] callouts, and self-checks for equality, first-conditional, indefinite-place. Run npm run tracker:sync && npm run verify. Added bilingual tables, standalone callouts and self-checks. Exercise answers and draft review status preserved; human editorial approval remains pending."
-  },
-  {
-    "id": "grammar-a2-batch-4",
-    "area": "grammar",
-    "status": "done",
-    "priority": "high",
-    "title": "Enrich 3 plain EN A2 lessons: indefinites, manner, movement",
-    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for indefinites, manner, movement. Run npm run tracker:sync && npm run verify. Added bilingual tables, standalone callouts and self-checks. Exercise answers and draft review status preserved; human editorial approval remains pending."
-  },
-  {
-    "id": "grammar-a2-batch-5",
-    "area": "grammar",
-    "status": "done",
-    "priority": "high",
-    "title": "Enrich 3 plain EN A2 lessons: obligation, participles, past-be",
-    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for obligation, participles, past-be. Run npm run tracker:sync && npm run verify. Added bilingual tables, callouts and self-checks; original exercises and draft review status preserved. Human editorial review remains pending."
-  },
-  {
-    "id": "grammar-a2-batch-6",
-    "area": "grammar",
-    "status": "done",
-    "priority": "high",
-    "title": "Enrich 3 plain EN A2 lessons: past-questions, past-simple, phrasal-intro",
-    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for past-questions, past-simple, phrasal-intro. Run npm run tracker:sync && npm run verify. Added bilingual tables, callouts and self-checks for past questions/statements and separable phrasal verbs. Original exercises and draft review status preserved; teacher review remains pending."
-  },
-  {
-    "id": "grammar-b1-batch-3",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich 3 plain EN B1 lessons: gerund-subject, get-used-to, indirect-questions",
-    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for gerund-subject, get-used-to, indirect-questions. Run npm run tracker:sync && npm run verify. Completed bilingual tables, standalone callouts and self-checks; original exercises preserved. Human linguistic approval remains pending."
-  },
-  {
-    "id": "grammar-b1-batch-4",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich 3 plain EN B1 lessons: nondefining-relative, other-another, participial-adjectives",
-    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for nondefining-relative, other-another, participial-adjectives. Run npm run tracker:sync && npm run verify. Completed bilingual tables, standalone callouts and self-checks; original exercises preserved. Human linguistic approval remains pending."
-  },
-  {
-    "id": "grammar-b1-batch-5",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich 3 plain EN B1 lessons: passive, past-ability, past-perfect",
-    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for passive, past-ability, past-perfect. Run npm run tracker:sync && npm run verify. Verified bilingual tables, callouts and self-checks for passive, past ability and past perfect. Original exercise data and pending human editorial review preserved."
-  },
-  {
-    "id": "grammar-b2-batch-3",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich 3 plain EN B2 lessons: connectors, degree, determiners",
-    "notes": "Edit sources/en/pilot/B2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for connectors, degree, determiners. Run npm run tracker:sync && npm run verify. Verified IT/EN tables, callouts and self-checks for connectors, comparative degree and determiners. Original exercises and pending human review preserved."
-  },
-  {
-    "id": "grammar-b2-batch-4",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich 3 plain EN B2 lessons: future-in-past, future-perfect, future-perfect-continuous",
-    "notes": "Edit sources/en/pilot/B2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for future-in-past, future-perfect, future-perfect-continuous. Run npm run tracker:sync && npm run verify. Verified IT/EN tables, usage contrasts and self-checks for future viewpoints, completion deadlines and duration. Original exercise data and pending human review preserved."
-  },
-  {
-    "id": "grammar-b2-batch-5",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich 3 plain EN B2 lessons: mixed-conditionals, modal-perfect, noun-clauses",
-    "notes": "Edit sources/en/pilot/B2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for mixed-conditionals, modal-perfect, noun-clauses. Run npm run tracker:sync && npm run verify. Verified IT/EN comparison tables, contextual caveats and self-checks for mixed timelines, past modal meanings and embedded noun clauses. Original exercise data and pending human editorial review preserved."
-  },
-  {
-    "id": "grammar-c1-batch-3",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich 3 plain EN C1 lessons: agreement-complex, bound-relatives, complex-np",
-    "notes": "Edit sources/en/pilot/C1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for agreement-complex, bound-relatives, complex-np. Run npm run tracker:sync && npm run verify. Verified bilingual tables, contextual caveats and self-checks for subject heads, quantified relatives and complex noun phrases. Exercises and pending teacher review preserved."
   },
   {
     "id": "grammar-c1-batch-4",
@@ -1612,8 +572,8 @@
     "area": "infra",
     "status": "todo",
     "priority": "high",
-    "title": "Verify live https://admin.poliglotta.org/ returns 302 -> /admin after Worker deploy",
-    "notes": "After deploying apps/admin Worker, run curl -I https://admin.poliglotta.org/ and confirm HTTP 302 Location: /admin, /admin -> 302 Cloudflare Access, and /api/health -> 200 ok."
+    "title": "Verify live https://staff.poliglotta.org/ returns 302 -> /admin after Worker deploy",
+    "notes": "After deploying apps/admin Worker, run curl -I https://staff.poliglotta.org/ and confirm HTTP 302 Location: /admin, /admin -> 302 Cloudflare Access, and /api/health -> 200 ok."
   },
   {
     "id": "admin-conflict-modal-ui",
@@ -1670,22 +630,6 @@
     "priority": "medium",
     "title": "Editorial QA English A2 Chapter 2 questions for ambiguity and IT/EN alignment",
     "notes": "Inspect A2 Chapter 2 items/pools; verify accepted answers, distractor fairness, and IT/EN explanation accuracy."
-  },
-  {
-    "id": "grammar-a2-batch-7",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich 3 more plain English A2 lessons with structured tables and callouts",
-    "notes": "Enrich possessive-pronouns, present-perfect and prohibition in sources/en/pilot/A2.json with IT/EN tables, callouts and self-checks. Preserve exercise data and pending human review; run tracker:sync and verify. Bilingual authoring completed; original exercises preserved. Human linguistic approval remains pending."
-  },
-  {
-    "id": "grammar-b1-batch-6",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich 3 more plain English B1 lessons with structured tables and callouts",
-    "notes": "Enrich perfect-continuous, phrasal-transitivity and possibility in sources/en/pilot/B1.json with IT/EN tables, callouts and self-checks. Preserve exercise data and pending teacher review. Run tracker:sync and verify before completion. Verified bilingual rich explanations; all exercises and draft review status preserved. Human linguistic approval remains pending."
   },
   {
     "id": "i18n-ui-rtl-audit-ar",
@@ -1784,107 +728,83 @@
     "notes": "Account signup/login, recovery code, pg_pat_* token panel, cloud sync, and community votes drawer currently use binary IT/EN strings. Move copy to shared UI dictionary supporting all 15 locales."
   },
   {
-    "id": "grammar-a2-batch-8",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich A2 purpose, recent results and basic relative clauses",
-    "notes": "Tracker-confirmed plain lessons purpose, recent-results and relative-basic in sources/en/pilot/A2.json. Add IT/EN tables, callouts and self-checks. Preserve exercises and draft review status; verify before completion. Bilingual authoring completed; original exercises preserved. Human linguistic approval remains pending."
-  },
-  {
-    "id": "grammar-a2-batch-9",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich remaining A2 grammar: subject-questions, superlatives, time-order",
-    "notes": "Tracker-confirmed plain lessons in sources/en/pilot/A2.json. Add IT/EN tables, standalone callouts and self-checks. Preserve all exercise data, remain draft pending teacher review, sync tracker and run verify. Completed and verified: bilingual rich explanations authored; exercise data and pending human review preserved."
-  },
-  {
-    "id": "grammar-a2-batch-10",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich remaining A2 grammar: too-enough, verb-patterns, will, zero-conditional",
-    "notes": "Tracker-confirmed plain lessons in sources/en/pilot/A2.json. Add IT/EN tables, standalone callouts and self-checks. Preserve all exercise data, remain draft pending teacher review, sync tracker and run verify. Completed and verified: bilingual rich explanations authored; exercise data and pending human review preserved."
-  },
-  {
-    "id": "grammar-b1-batch-7",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich B1 reported statements, stative verbs and question tags",
-    "notes": "Tracker-confirmed plain lessons reported-statements, stative and tags in sources/en/pilot/B1.json. Add IT/EN tables, callouts and self-checks; preserve exercise fields and pending human review. Verify before completion. Verified bilingual authoring; original exercise data preserved and human linguistic review remains pending."
-  },
-  {
-    "id": "tracker-atomic-rebuild",
+    "id": "en-rights-audit",
     "area": "quality",
-    "status": "done",
+    "title": "Audit English reuse rights and teaching suitability",
+    "status": "todo",
     "priority": "high",
-    "title": "Preserve complete tracker snapshots during rebuilds",
-    "notes": "Observed tracker:sync fail with database is locked and leave a truncated public tracker after deleting the previous database. Build SQLite and scorecard in unique sibling temporary files, close SQLite before rename and clean failures. Verify rebuild while an existing reader holds a transaction; preserve old readable snapshot. Implemented unique sibling temporary outputs and per-file atomic renames after successful generation. Regression tests cover an active reader transaction and failure cleanup/preservation. Full verification passed; publication of both files is not a single filesystem transaction."
+    "notes": "Trace each exported source and distinguish link-only material, original text and ShareAlike restrictions. Obtain independent level review."
   },
   {
-    "id": "grammar-b1-batch-8",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Complete remaining B1 time, exception, habitual past and preposition guides",
-    "notes": "Tracker-confirmed final plain B1 lessons time-clauses, unless, used-to-vs-would and verb-preposition in sources/en/pilot/B1.json. Add IT/EN tables, callouts and self-checks; preserve exercises and draft review status. Run tracker:sync and full verify before completion. Verified bilingual authoring. All B1 lessons now meet rich-content criteria; human editorial review remains pending."
+    "id": "elo-robustness",
+    "area": "api",
+    "title": "Validate reputation under abuse",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Run repeatable defensive tests for collusion, reciprocal ratings, coordinated accounts, replay and simultaneous awards. Publish measured limits."
   },
   {
-    "id": "admin-local-verdict-baseline",
+    "id": "editor-acceptance",
     "area": "admin",
-    "status": "done",
+    "title": "Finish editorial usability review",
+    "status": "in_progress",
     "priority": "high",
-    "title": "Expose local verdict baselines and protect first saves and reset conflicts",
-    "notes": "Dependency for admin-conflict-modal-ui: authenticated GET /verdicts?record_id returns latest verdict and base_verdict_id (empty sentinel before first save). Reject stale empty baselines and stale IDs after reset with HTTP 409, preserving current and proposed payloads. Add HTTP regression coverage; keep legacy clients compatible. Verified HTTP coverage for authentication, unknown IDs, baseline progression, stale first save, recovery with latest ID and stale ID after reset. Frontend recovery UI remains a separate open task."
+    "notes": "Have teachers test multi-blank edits, restoration, translation drafts and keyboard access on desktop and phones."
   },
   {
-    "id": "admin-local-conflict-recovery",
-    "area": "admin",
-    "status": "done",
-    "priority": "high",
-    "title": "Protect local review saves and provide explicit conflict recovery",
-    "notes": "Capture verdict baseline when the main local review record opens; retain it until successful save. On 409 preserve proposed and server payloads, refresh comparison or explicitly retry against the displayed revision; reject repeated conflicts without automatic overwrite. Add safe-DOM modal, 15-locale labels, mobile/RTL screenshots and regression tests. Scope: loopback main local console; cloud D1 integration remains separate. Verified baseline retention, failed-baseline refusal, empty first-save baseline, explicit retry, repeated 409, failure preservation, safe text rendering and 15 locale labels. Integrated the client with the real local HTTP server in regression coverage. Inspected Chromium light/dark desktop and Arabic mobile fixtures; standard screenshots completed. Cloud D1 integration remains open."
-  },
-  {
-    "id": "account-cloud-envelope-restore",
+    "id": "dataset-completeness",
     "area": "data",
-    "status": "done",
+    "title": "Measure dataset completeness",
+    "status": "todo",
     "priority": "high",
-    "title": "Restore missing cloud study snapshots from actual API envelopes",
-    "notes": "Observed GET /api/me/progress returns payload/updated_at while account.js read only progress/direct maps, silently restoring nothing. Normalize current, legacy and encoded envelopes; reject malformed maps; preserve existing studio/vocab/listening snapshots and excluded session keys. Ignore delayed responses after account switching. Per-entry merge and safe push synchronization remain open in cloud-sync-conflict-merge. Verified current/legacy/encoded wrappers, malformed envelopes, excluded session keys, existing SRS/listening/study preservation and delayed 200/401 responses after account switching. Existing study keys are deliberately retained, not merged; full per-entry synchronization remains open."
+    "notes": "Reconcile exported lesson, item and explanation counts against source by language and level. Publish gaps."
   },
   {
-    "id": "grammar-b2-batch-6",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich B2 modal passives, two-object passives and past criticism",
-    "notes": "Tracker-confirmed next plain lessons passive-modal, passive-two-objects and past-criticism in sources/en/pilot/B2.json. Add IT/EN tables, callouts and self-checks. Preserve all exercise data and pending human review; run tracker:sync and full verify before completion. Verified IT/EN authoring with passive agreement/recipient contrasts and contextual past criticism; exercises and pending human approval preserved."
+    "id": "guest-continuity",
+    "area": "study",
+    "title": "Prove guest continuity",
+    "status": "in_progress",
+    "priority": "high",
+    "notes": "Exercise offline work, storage limits, backup import, account switching and two-device conflicts without lost progress."
   },
   {
-    "id": "grammar-b2-batch-7",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich B2 past duration, perfect aspect and would-rather preferences",
-    "notes": "Tracker-confirmed next plain lessons past-perfect-continuous, perfect-aspect and preference in sources/en/pilot/B2.json. Add IT/EN tables, contextual caveats and self-checks; preserve all exercises and pending teacher review. Run tracker:sync and full verify before completion. Verified bilingual authoring with activity/result/state contrasts and preference timelines; all exercises and pending human review preserved."
+    "id": "d1-recovery-drill",
+    "area": "infra",
+    "title": "Automate private backup and restore checks",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Schedule encrypted off-site exports with retention, restore to isolated SQLite and check integrity and counts. Keep personal data out of Git."
   },
   {
-    "id": "grammar-b2-batch-8",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Enrich B2 reciprocals and relative clause patterns",
-    "notes": "Tracker-confirmed next plain lessons reciprocal, reduced-relative and relative-preposition in sources/en/pilot/B2.json. Add IT/EN tables, caveats and self-checks; preserve exercises and draft review status. Run tracker:sync and full verify before completion. Verified bilingual authoring with reciprocal/reflexive contrasts, active/passive reductions and formal preposition placement. Exercises and human review status preserved."
+    "id": "d1-headroom",
+    "area": "infra",
+    "title": "Measure free-tier capacity",
+    "status": "in_progress",
+    "priority": "high",
+    "notes": "Track D1 bytes and daily reads and writes. Simulate realistic growth before raising the signup ceiling."
   },
   {
-    "id": "grammar-b2-batch-9",
-    "area": "grammar",
-    "status": "done",
-    "priority": "medium",
-    "title": "Complete B2 reporting, verb meaning and wish guides",
-    "notes": "Tracker-confirmed final plain B2 lessons reporting-passive, reporting-verbs, verb-meaning and wish in sources/en/pilot/B2.json. Add IT/EN tables, caveats and self-checks; preserve exercises and pending human approval. Run tracker:sync and full verify before completion. Verified bilingual authoring. All 32 English B2 lessons now meet tracker rich-content criteria; original exercises and pending human editorial approval preserved."
+    "id": "kv-read-cache",
+    "area": "performance",
+    "title": "Evaluate KV only after profiling",
+    "status": "todo",
+    "priority": "low",
+    "notes": "Compare static CDN delivery and D1 indexed reads. Introduce KV only for measured repeated public reads with invalidation tests."
+  },
+  {
+    "id": "staff-acceptance",
+    "area": "admin",
+    "title": "Validate staff workflows online",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Check authenticated role combinations behind Access, permissions, navigation and synced progress."
+  },
+  {
+    "id": "translation-coverage-ui",
+    "area": "quality",
+    "title": "Audit all locale switches",
+    "status": "in_progress",
+    "priority": "high",
+    "notes": "Exercise every public screen in all supported locales. Flag every untranslated field and verify suggestion links."
   }
 ]

@@ -59,7 +59,7 @@ export interface CallOptions {
 export function createWorkerCaller(DB: D1Database) {
   return (path: string, opts: CallOptions = {}) =>
     worker.fetch(
-      new Request('https://admin.poliglotta.org' + path, {
+      new Request('https://staff.poliglotta.org' + path, {
         method: opts.method ?? (opts.body !== undefined ? 'POST' : 'GET'),
         headers: {
           ...(opts.token ? { Authorization: 'Bearer ' + opts.token } : {}),

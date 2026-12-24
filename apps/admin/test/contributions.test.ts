@@ -140,6 +140,9 @@ test('student self-registers, connects Codex via personal pg_pat_* token, passes
   expect(malBody.status).toBe('crowd_ready')
   expect(malBody.crowd_consensus.status).toBe('crowd_likely_good')
 
+  expect((await call(`/api/contrib/submissions/${contribId}/vote`, {
+    token: 'tok-teacher-1', body: { vote: 'approve' },
+  })).status).toBe(200)
   // 7. Professor approves -> settles Alice + Bob/Carol/Mallory + chains to Dave (co-voted with Bob on past-q1!)
   const decRes = await call(`/api/contrib/submissions/${contribId}/decision`, {
     token: 'tok-teacher-1',
@@ -152,6 +155,7 @@ test('student self-registers, connects Codex via personal pg_pat_* token, passes
     author_settlement: { xp_delta: number; elo_delta: number }
   }
   expect(dec.settled_voters).toBe(3)
+  expect(sql.prepare("SELECT COUNT(*) AS n FROM reputation_events WHERE user_id = 'teacher-1'").get()?.n).toBe(0)
   expect(dec.author_settlement.xp_delta).toBe(35)
   expect(dec.author_settlement.elo_delta).toBeGreaterThan(0)
   expect(dec.chained_updates).toBeGreaterThanOrEqual(1)

@@ -29,7 +29,7 @@ Any registered user (including `student`) can connect Codex/Claude/ChatGPT using
 CLI helper: `POLIGLOTTA_TOKEN=pg_pat_... node scripts/dev/translation-agent.mjs tasks --locale es`
 
 ## Scoped LLM Reviewer API (Online & Local Admin)
-Works identically on the **online Worker (`admin.poliglotta.org`)** and the **local Admin Server (`127.0.0.1:8791`)** when authorized with a scoped Bearer token (`pg_agent_...`, created online via `POST /api/admin/agent-tokens` or locally via `npm run admin:agent-token create`). Advisory reviewer agents can inspect student reports and submit non-binding review notes:
+Works identically on the **online Worker (`staff.poliglotta.org`)** and the **local Admin Server (`127.0.0.1:8791`)** when authorized with a scoped Bearer token (`pg_agent_...`, created online via `POST /api/admin/agent-tokens` or locally via `npm run admin:agent-token create`). Advisory reviewer agents can inspect student reports and submit non-binding review notes:
 - `GET /api/agent/manifest` — machine-readable tool specification & restrictions
 - `GET /api/agent/reports?status=open` — list student reports
 - `GET /api/agent/records/:id` — inspect a lesson or question record (local admin server)

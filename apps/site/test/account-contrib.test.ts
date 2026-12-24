@@ -123,6 +123,22 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     storage.clear()
   })
 
+  it('derives learning grades and complete language badges from qualifying assessments', () => {
+    seedSession()
+    const version = JSON.stringify([{slug:'lesson',chapter:'chapter'}])
+    const completed = {version,scores:{lesson:'19 / 20'},tests:{chapter:'19 / 20',final:'19 / 20'}}
+    for (const level of ['a1','a2','b1','b2','c1','c2']) {
+      storage.setItem('polyglotta.studio.'+level+'.v1',JSON.stringify(completed))
+    }
+    storage.setItem('polyglotta.studio.de.a1.v1',JSON.stringify({...completed,tests:{chapter:'19 / 20',final:'18 / 20'}}))
+    const fetchMock=vi.fn(async () => Response.json({}))
+    const {trigger,dialog}=mountAccountScript(fetchMock as unknown as typeof fetch)
+    trigger.click()
+    expect(dialog.textContent).toContain('102 punti')
+    expect(dialog.textContent).toContain('🏅 inglese')
+    expect(dialog.textContent).toContain('tedesco · 0 / 6')
+  })
+
   it.each(['api', 'legacy', 'progress', 'encoded'])('restores %s cloud envelopes without replacing local study or session data', async (format) => {
     seedSession('restore-user')
     const existing = {'lesson-a':'10 / 10'}
@@ -184,6 +200,30 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     await vi.waitFor(() => expect(pull.disabled).toBe(false))
     expect(JSON.parse(storage.getItem('polyglotta.studio.a1.v1')!)).toEqual({scores:{local:'10 / 10'}})
     expect(storage.getItem('payload')).toBeNull()
+  })
+
+  it('preserves local progress and surfaces a rejected cloud write', async () => {
+    seedSession('stale-user')
+    const key = 'polyglotta.studio.a1.v1'
+    storage.setItem(key, JSON.stringify({scores:{local:'10 / 10'}}))
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (!String(input).endsWith('/api/me/progress')) return Response.json({})
+      if (init?.method === 'PUT') {
+        expect(JSON.parse(String(init.body))).toEqual({
+          updated_at: '2026-01-01T00:00:00.000Z',
+          payload: {progress:{[key]:{scores:{local:'10 / 10'}}}},
+        })
+        return Response.json({error:'conflict'}, {status:409})
+      }
+      return Response.json({payload:{progress:{[key]:{scores:{local:'10 / 10'}}}},updated_at:'2026-01-01T00:00:00.000Z'})
+    })
+    const {trigger,dialog} = mountAccountScript(fetchMock as unknown as typeof fetch)
+    trigger.click()
+    const push = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Sincronizza ora')!
+    push.click()
+    await vi.waitFor(() => expect(push.disabled).toBe(false))
+    expect(dialog.textContent).toContain('I progressi cloud sono cambiati')
+    expect(JSON.parse(storage.getItem(key)!)).toEqual({scores:{local:'10 / 10'}})
   })
 
   it('contains zero innerHTML usage in scripts/ui/account.js', () => {

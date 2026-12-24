@@ -1,3 +1,5 @@
+import { buildSiteFooterLinks, renderFooterHtml } from '../../../scripts/ui/html.mjs'
+import { assignedRoles } from './lib/http.ts'
 import {editorial,translate} from './routes/translations.ts'
 import {listEditors,changeEditor} from './routes/editors.ts'
 import {checkRateLimit,rateLimitResponse} from './rate-limit.ts'
@@ -40,6 +42,7 @@ import {
   handleGetMyReputation,
   handlePriorityQueue,
   handleTeacherVerdict,
+  handleReviewConfidence,
 } from './routes/reputation.ts'
 import {
   handleAdminDeleteUser,
@@ -92,7 +95,7 @@ async function autentica(req: Request, db: D1Database) {
   }>()
 
   if (!row || !(Date.parse(row.expires_at)>Date.now())) return null
-  return { id: row.id, email: row.email, ruolo: row.ruolo, trusted: Boolean(row.trusted) }
+  return { id: row.id, email: row.email, ruolo: row.ruolo, ruoli: await assignedRoles(db, row), trusted: Boolean(row.trusted) }
 }
 
 type Runtime = Env & { GITHUB_TOKEN?: string; GITHUB_REPO?: string; STORAGE?: ContentStorage; RATE_LIMIT_MAX?: string }
@@ -403,6 +406,10 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
         return await handlePriorityQueue(req, env.DB, utente)
       }
+      if (path === '/api/review/verdict' && method === 'GET') {
+        if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+        return await handleReviewConfidence(req, env.DB, utente)
+      }
       if (path === '/api/review/verdict' && method === 'POST') {
         if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
         return await handleTeacherVerdict(req, env.DB, utente)
@@ -437,6 +444,20 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     body { overflow-wrap: anywhere; font-family: system-ui, -apple-system, sans-serif; margin: 0; background: var(--bg); color: var(--text); padding: 1.5rem; }
     h1, h2, h3 { color: var(--text); margin-top: 0; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .back-to-study { display: inline-flex; gap: .35rem; align-items: center; color: var(--text); text-decoration: none; }
+    .back-to-study svg { width: 1rem; height: 1rem; }
+    .role-select { display: flex; flex-wrap: wrap; gap: .35rem; border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+    .role-select legend { color: var(--muted); font-size: .8rem; margin-block-end: .35rem; }
+    .role-chip { position: relative; display: inline-flex; align-items: center; padding: .3rem .6rem; border: 1px solid var(--border); border-radius: 999px; margin: 0; cursor: pointer; }
+    .role-chip input { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; opacity: 0; }
+    .role-chip:has(input:checked) { background: color-mix(in srgb, var(--accent) 18%, var(--card)); color: var(--text); border-color: var(--accent); }
+    .role-chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .site-footer { border-top: 1px solid var(--border); margin-block-start: 1.5rem; padding-block: 1.25rem; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.85rem; }
+    .footer-link { color: var(--muted); display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; text-decoration: none; }
+    .footer-link:hover { text-decoration: underline; }
+    .footer-link svg, .footer-avatar { width: 1.1rem; height: 1.1rem; }
+    .footer-avatar { border-radius: 50%; }
     .badge { background: var(--accent); color: #fff; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; }
     .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
     .tab { padding: 0.6rem 1.2rem; background: transparent; border: none; color: var(--muted); cursor: pointer; font-weight: 600; border-bottom: 2px solid transparent; }
@@ -450,6 +471,13 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     button.btn-danger { background: var(--danger); }
     button.btn-success { background: var(--success); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,300px), 1fr)); gap: 1.5rem; }
+    .review-level-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-block:1rem; }
+    .review-level-card { display:grid; gap:.5rem; text-align:start; background:var(--card); border:1px solid var(--border); padding:1rem; margin:0; color:var(--text); font-weight:normal; }
+    .review-level-card[aria-pressed="true"] { border-color:var(--accent); }
+    .review-level-card:disabled { opacity:.65; cursor:default; }
+    .review-level-card progress { inline-size:100%; accent-color:var(--accent); }
+    .review-level-card progress.confidence { accent-color:var(--success); }
+    @media (max-width:44rem) { .review-level-grid { grid-template-columns:minmax(0,1fr); } }
     .hidden, [hidden] { display: none !important; }
     pre { background: var(--bg); padding: 1rem; border-radius: 6px; overflow-x: auto; color: #a5f3fc; }
   </style>
@@ -460,7 +488,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       <h1>Poliglotta <span class="badge">Admin</span></h1>
       <small style="color: var(--muted)">Pannello di controllo e gestione contenuti</small>
     </div>
-    <div id="user-info" aria-live="polite"></div>
+    <div><a class="back-to-study" href="https://poliglotta.org/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>Torna allo studio</a><div id="user-info" aria-live="polite"></div></div>
   </header>
 
   <div class="nav-tabs">
@@ -553,8 +581,14 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
   <div id="tab-revisione-prof" class="tab-content hidden">
     <div class="card">
       <h2>Revisione linguistica</h2>
-      <p>Coda prioritaria ordinata per punteggio pesato dei voti della comunità. Il verdetto del docente aggiorna la credibilità e i livelli dei votanti.</p>
+      <p>La copertura conta le schede pubblicate con almeno un verdetto. La confidenza ponderata media comprende anche le schede senza evidenza (50%).</p>
       <label>Corso <select id="queue-course"><option value="">Tutte le lingue</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch · German</option></select></label>
+      <div id="review-level-grid" class="review-level-grid" aria-label="Copertura e confidenza dei livelli CEFR"></div>
+      <p id="review-level-status" role="status"></p>
+      <h3>Coda prioritaria</h3>
+      <label>Livello <select id="queue-level"><option value="">Tutti i livelli</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option><option value="unknown">Livello sconosciuto</option></select></label>
+      <p>La coda mostra fino a 50 elementi con voti o verdetti, ordinati per priorità. Le metriche della coda si riferiscono agli elementi visualizzati.</p>
+      <p id="queue-metrics" role="status"></p>
       <details><summary>Classifica pubblica</summary><p>Per corso contano i contributi approvati. La classifica generale include anche gli XP.</p><ol id="ranking"></ol></details>
       <button id="btn-carica-queue">Aggiorna Coda</button> <button id="export-queue" disabled>Esporta priorità per la console locale</button>
       <p role="status" id="status-queue"></p>
@@ -617,7 +651,13 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     }
 
     document.querySelectorAll('.tab').forEach(t => {
-      t.addEventListener('click', () => cambiaTab(t.dataset.tab));
+      t.addEventListener('click', () => {
+        cambiaTab(t.dataset.tab);
+        if(t.dataset.tab === 'tab-revisione-prof') {
+          caricaLivelliRevisione();
+          caricaCodaRevisione();
+        }
+      });
     });
 
     document.getElementById('form-login').onsubmit = async (e) => {
@@ -675,20 +715,21 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       if (!res.ok) throw Error(result.error || 'Operazione non riuscita');
       return result;
     }
-    function access(role) {
+    function access(roles) {
+      const has = role => roles.includes(role);
       const common = ['tab-login','tab-guida'];
-      if (['teacher','moderator','editor'].includes(role)) common.push('tab-traduzioni');
-      if (['teacher','moderator'].includes(role)) common.push('tab-revisione-prof');
-      if (role==='moderator') common.push('tab-segnalazioni');
-      document.querySelectorAll('.tab').forEach(t=>{ t.hidden=role!=='admin'&&!common.includes(t.dataset.tab); });
-      document.getElementById('translator-keys').hidden=role!=='admin';
+      if (['teacher','editor'].some(has)) common.push('tab-traduzioni');
+      if (['teacher','editor'].some(has)) common.push('tab-revisione-prof');
+      if (has('moderator')) common.push('tab-segnalazioni','tab-users');
+      document.querySelectorAll('.tab').forEach(t=>{ t.hidden=!has('admin')&&!common.includes(t.dataset.tab); });
+      document.getElementById('translator-keys').hidden=!has('admin');
     }
     async function enterDesk() {
       try {
         actor=(await editorialCall('me')).user;
-        access(actor.ruolo);
+        access(actor.ruoli || [actor.ruolo]);
         const identity=document.getElementById('user-info');
-        identity.textContent=(actor.username||'')+' · '+roleNames[actor.ruolo]+' ';
+        identity.textContent=(actor.username||'')+' · '+(actor.ruoli || [actor.ruolo]).map(role => roleNames[role]).join(', ')+' ';
         element(identity,'button','Esci',async()=>{
           try{ await editorialCall('auth/logout',{}); }
           finally{
@@ -697,10 +738,11 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
             location.replace('/admin');
           }
         });
-        if(['admin','teacher','moderator','editor'].includes(actor.ruolo)){
+        if(['admin','teacher','editor'].some(role => (actor.ruoli || [actor.ruolo]).includes(role))){
           cambiaTab('tab-traduzioni');
           await reloadChanges();
-        }else cambiaTab('tab-login');
+        }else if((actor.ruoli || [actor.ruolo]).includes('moderator')) cambiaTab('tab-users');
+        else cambiaTab('tab-login');
       }catch(err){access(''); cambiaTab('tab-login');}
     }
     access('');
@@ -737,7 +779,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
                 element(group,'pre',value).style.whiteSpace='pre-wrap';
               }
             }else element(group,'pre',item.content).style.whiteSpace='pre-wrap';
-            if(actor.ruolo==='admin'&&(!source||actor.id!==item.author)&&item.status!=='rejected'){
+            if((actor.ruoli || [actor.ruolo]).includes('admin')&&(!source||actor.id!==item.author)&&item.status!=='rejected'){
               for(const status of ['approved','rejected']){
                 if(item.status==='approved'&&(!source||status==='approved'))continue;
                 const label=status==='approved'?(source?'Accetta e invia in traduzione':'Accetta traduzione'):item.status==='approved'?'Ritira dalla coda':'Respingi';
@@ -927,7 +969,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       const data = await res.json();
       if (!res.ok) { status.textContent = 'Errore: ' + (data.error || 'Operazione non riuscita'); return; }
       status.textContent = 'Verdetto registrato per ' + data.record_id + ' (' + data.verdict + ') · Votanti aggiornati: ' + data.settled_voters;
-      await caricaCodaRevisione();
+      await Promise.all([caricaCodaRevisione(),caricaLivelliRevisione()]);
     }
 
     async function rankings() {
@@ -940,20 +982,121 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       for (const user of data.leaderboard || []) element(list,'li',user.username + ' · ' + user.contributions + ' contributi' + (course ? '' : ' · ' + user.reputation.xp + ' XP'));
       if (!list.children.length) list.textContent = 'Nessun contributo pubblico';
     }
-    document.getElementById('queue-course').onchange = () => { rankings(); caricaCodaRevisione(); };
+    document.getElementById('queue-course').onchange = () => { rankings(); caricaLivelliRevisione(); caricaCodaRevisione(); };
     document.getElementById('ranking').parentElement.ontoggle = rankings;
+    const levelField = document.getElementById('queue-level');
+    function updateReviewLevelSelection() {
+      document.querySelectorAll('#review-level-grid button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.level===levelField.value)));
+    }
+    levelField.onchange = () => { updateReviewLevelSelection(); caricaCodaRevisione(); };
+    let queueGeneration = 0;
+    let levelGeneration = 0;
+    let reviewIndex;
+    async function queueLevelIndex() {
+      if (!reviewIndex) {
+        const response = await fetch('https://poliglotta.org/downloads/review-index.json', {credentials:'omit'});
+        if (!response.ok) throw Error('Indice dei livelli non disponibile');
+        reviewIndex = await response.json();
+      }
+      return reviewIndex;
+    }
+    async function caricaLivelliRevisione() {
+      const generation = ++levelGeneration;
+      const grid = document.getElementById('review-level-grid');
+      const status = document.getElementById('review-level-status');
+      const course = document.getElementById('queue-course').value;
+      grid.replaceChildren();
+      status.textContent = 'Caricamento dei livelli…';
+      let index;
+      try { index = await queueLevelIndex(); }
+      catch {
+        if (generation === levelGeneration) status.textContent = 'Indice dei livelli non disponibile';
+        return;
+      }
+      if (generation !== levelGeneration) return;
+      status.textContent = '';
+      const catalog = Object.entries(index).filter(([id]) => !course || (course === 'de') === id.startsWith('de-'));
+      async function renderLevel(level) {
+        const ids = catalog.filter(([,assigned]) => assigned === level).map(([id]) => id);
+        const card = element(grid,'button','',() => {
+          levelField.value = level;
+          updateReviewLevelSelection();
+          caricaCodaRevisione();
+        },'review-level-card');
+        card.dataset.level = level;
+        card.disabled = !ids.length;
+        card.setAttribute('aria-pressed',String(level===levelField.value));
+        element(card,'strong',level);
+        const coverage = element(card,'span','Copertura revisione');
+        const meter = element(card,'progress','');
+        meter.max = 100;
+        meter.setAttribute('aria-label','Copertura revisione '+level);
+        const confidence = element(card,'span','Confidenza ponderata');
+        const confidenceMeter = element(card,'progress','',null,'confidence');
+        confidenceMeter.max = 100;
+        confidenceMeter.setAttribute('aria-label','Confidenza ponderata '+level);
+        if (!ids.length) {
+          coverage.textContent += ' · 0 / 0';
+          confidence.textContent += ' · —';
+          meter.hidden = confidenceMeter.hidden = true;
+          return;
+        }
+        try {
+          const items = [];
+          for (let offset=0;offset<ids.length;offset+=100) {
+            if (generation !== levelGeneration) return;
+            const batch = ids.slice(offset,offset+100);
+            const params = new URLSearchParams(batch.map(id=>['record_id',id]));
+            const response = await fetch('/api/review/verdict?'+params,{headers:{Authorization:'Bearer '+tokenSalvato}});
+            if (!response.ok) throw Error('Confidenza non disponibile');
+            const result = await response.json();
+            if (!Array.isArray(result.items)||result.items.length!==batch.length) throw Error('Dati incompleti');
+            items.push(...result.items);
+          }
+          if (generation !== levelGeneration) return;
+          const covered = items.filter(item=>Number(item.correct_verdicts)+Number(item.wrong_verdicts)>0).length;
+          meter.value = Math.round(1000*covered/ids.length)/10;
+          coverage.textContent += ' · '+covered+' / '+ids.length+' ('+meter.value+'%)';
+          confidenceMeter.value = Math.round(items.reduce((sum,item)=>sum+Number(item.reliability_score),0)/ids.length);
+          confidence.textContent += ' · '+confidenceMeter.value+'%';
+        } catch {
+          coverage.textContent += ' · Non disponibile';
+          confidence.textContent += ' · Non disponibile';
+          meter.hidden = confidenceMeter.hidden = true;
+        }
+      }
+      await Promise.all(['A1','A2','B1','B2','C1','C2'].map(renderLevel));
+    }
     async function caricaCodaRevisione() {
       const status = document.getElementById('status-queue');
       const cont = document.getElementById('lista-queue');
+      const metrics = document.getElementById('queue-metrics');
+      const generation = ++queueGeneration;
       cont.replaceChildren();
+      metrics.textContent = '';
+      status.textContent = 'Caricamento…';
       const download = document.getElementById('export-queue');
       download.disabled = true;
       const scope = '?course=' + document.getElementById('queue-course').value;
       const res = await fetch('/api/review/queue' + scope, { headers: { Authorization: 'Bearer ' + tokenSalvato } });
       const data = await res.json();
+      if (generation !== queueGeneration) return;
       if (!res.ok) { status.textContent = 'Errore: ' + (data.error || 'Non autorizzato'); return; }
-      if (scope !== '?course=' + document.getElementById('queue-course').value) return;
-      const queue = data.queue || [];
+      const level = document.getElementById('queue-level').value;
+      let index;
+      if (level) {
+        try { index = await queueLevelIndex(); }
+        catch {
+          if (generation === queueGeneration) status.textContent = 'Indice dei livelli non disponibile. Seleziona tutti i livelli per vedere la coda.';
+          return;
+        }
+      }
+      if (generation !== queueGeneration) return;
+      const queue = (data.queue || []).filter(item => {
+        if (!level) return true;
+        const assigned = Object.hasOwn(index, item.record_id) ? index[item.record_id] : 'unknown';
+        return assigned === level;
+      });
       download.disabled = !queue.length;
       download.onclick = () => {
         const a = document.createElement('a');
@@ -962,12 +1105,15 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       };
-      status.textContent = queue.length + ' elementi in coda';
-      if (queue.length === 0) { cont.textContent = 'Nessuna domanda votata in coda.'; return; }
+      status.textContent = queue.length + ' elementi visualizzati su ' + (data.queue || []).length + ' in coda';
+      if (queue.length === 0) { cont.textContent = 'Nessun elemento con voti o verdetti in questa selezione.'; return; }
+      const covered = queue.filter(item => Number(item.correct_verdicts) + Number(item.wrong_verdicts) > 0).length;
+      const confidence = Math.round(queue.reduce((sum,item) => sum + Number(item.reliability_score),0) / queue.length);
+      metrics.textContent = 'Copertura revisione della coda: ' + covered + ' / ' + queue.length + ' (' + Math.round(1000 * covered / queue.length)/10 + '%) · Confidenza ponderata media: ' + confidence + '%';
       for (const item of queue) {
         const card = element(cont, 'section', '', null, 'card');
         element(card, 'strong', item.record_id + ' · Priorità: ' + item.priority_score);
-        element(card, 'p', 'Voti negativi: ' + item.bad_votes + ' · Voti positivi: ' + item.good_votes + ' · Verdetti: ' + item.verdicts_count + ' · Ultimo voto: ' + item.latest_vote_at);
+        element(card, 'p', 'Voti negativi: ' + item.bad_votes + ' · Voti positivi: ' + item.good_votes + ' · Verdetti: ' + item.verdicts_count + ' · Ultimo voto: ' + (item.latest_vote_at || '—'));
         const noteInput = element(card, 'textarea', '');
         noteInput.placeholder = 'Nota del docente (facoltativa)';
         noteInput.setAttribute('aria-label', 'Nota per ' + item.record_id);
@@ -982,7 +1128,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         element(actions, 'button', 'Modifica', () => editWrap.classList.toggle('hidden'));
       }
     }
-    document.getElementById('btn-carica-queue').onclick = caricaCodaRevisione;
+    document.getElementById('btn-carica-queue').onclick = () => { caricaLivelliRevisione(); caricaCodaRevisione(); };
 
     async function caricaSegnalazioni() {
       const res = await fetch('/api/reports', { headers: { Authorization: 'Bearer ' + tokenSalvato } });
@@ -995,7 +1141,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         const card = element(cont, 'div', '', null, 'card');
         element(card, 'strong', 'Domanda ' + s.domanda_id + ' · ' + s.status);
         element(card, 'p', s.messaggio);
-        if (s.status === 'open') element(card, 'button', 'Segna come risolto', () => risolviSegnalazione(s.id), 'btn-success');
+        if (s.status === 'open' && (actor.ruoli || [actor.ruolo]).includes('admin')) element(card, 'button', 'Segna come risolto', () => risolviSegnalazione(s.id), 'btn-success');
       }
     }
 
@@ -1022,19 +1168,26 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       for (const u of users) {
         const card = element(cont, 'section', '', null, 'card');
         element(card, 'strong', (u.username || '—') + ' · ' + u.email);
-        element(card, 'p', 'Ruolo attuale: ' + roleNames[u.ruolo] + ' · Profilo pubblico: ' + (u.public_profile ? 'sì' : 'no'));
-        const select = element(card, 'select', '');
-        select.setAttribute('aria-label', 'Ruolo per ' + u.email);
+        element(card, 'p', 'Ruolo attuale: ' + (u.ruoli || [u.ruolo]).map(role => roleNames[role]).join(', ') + ' · Profilo pubblico: ' + (u.public_profile ? 'sì' : 'no'));
+        if (!(actor.ruoli || [actor.ruolo]).includes('admin')) continue;
+        const field = element(card, 'fieldset', '', null, 'role-select');
+        element(field, 'legend', 'Ruoli per ' + u.email);
+        const icons = {admin:'♜', moderator:'⚑', teacher:'◇', editor:'✎', contributor:'☆', student:'▤'};
+        const roleInputs = [];
         for (const r of ALL_ROLES) {
-          const opt = element(select, 'option', roleNames[r]);
-          opt.value = r;
-          if (r === u.ruolo) opt.selected = true;
+          const label = element(field, 'label', '', null, 'role-chip');
+          const input = element(label, 'input', '');
+          input.type = 'checkbox';
+          input.value = r;
+          input.checked = (u.ruoli || [u.ruolo]).includes(r);
+          roleInputs.push(input);
+          element(label, 'span', icons[r] + ' ' + roleNames[r]);
         }
-        element(card, 'button', 'Salva ruolo', async () => {
+        element(card, 'button', 'Salva ruoli', async () => {
           const saveRes = await fetch('/api/admin/users/' + encodeURIComponent(u.id) + '/role', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tokenSalvato },
-            body: JSON.stringify({ ruolo: select.value })
+            body: JSON.stringify({ ruoli: roleInputs.filter(input => input.checked).map(input => input.value) })
           });
           const saveData = await saveRes.json();
           if (!saveRes.ok) { status.textContent = 'Errore: ' + (saveData.error || 'Operazione non riuscita'); return; }
@@ -1057,6 +1210,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       document.getElementById('status-invito').textContent = res.ok ? '✅ Codice Invito: ' + data.code : '❌ Errore: ' + data.error;
     };
   </script>
+${renderFooterHtml({links:buildSiteFooterLinks('https://poliglotta.org')})}
 </body>
 </html>`
         return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })

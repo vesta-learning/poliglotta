@@ -1326,11 +1326,6 @@ button.admin-role-filter-pill.is-active {
   color: var(--ink);
 }
 
-.admin-role-badge.role-admin { color: #b91c1c; border-color: color-mix(in srgb, #b91c1c 45%, var(--rule)); background: color-mix(in srgb, #b91c1c 10%, var(--card)); }
-.admin-role-badge.role-editor { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
-.admin-role-badge.role-teacher { color: #0284c7; border-color: color-mix(in srgb, #0284c7 45%, var(--rule)); background: color-mix(in srgb, #0284c7 10%, var(--card)); }
-.admin-role-badge.role-moderator { color: #d97706; border-color: color-mix(in srgb, #d97706 45%, var(--rule)); background: color-mix(in srgb, #d97706 10%, var(--card)); }
-.admin-role-badge.role-contributor { color: #16a34a; border-color: color-mix(in srgb, #16a34a 45%, var(--rule)); background: color-mix(in srgb, #16a34a 10%, var(--card)); }
 
 .admin-user-card.is-suspended {
   opacity: 0.78;
@@ -3236,3 +3231,122 @@ details.review-card>* {margin-block:.5rem;max-width:100%}
 @media (max-width:40rem) {.revision-conflict-columns {grid-template-columns:minmax(0,1fr)}}
 
 .revision-conflict-actions > button {min-height:2.75rem}
+
+.admin-user-edit-row fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding: .6rem;
+  border: 1px solid var(--rule);
+  border-radius: .5rem;
+}
+
+.admin-user-edit-row fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.admin-user-edit-row fieldset input {
+  width: auto;
+}
+
+.editor-discard-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  color: var(--text);
+}
+.editor-discard-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+.editor-discard-dialog .editor-submit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.review-level-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 44rem) {
+  .review-level-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.review-level-card {
+  text-align: start;
+  min-width: 0;
+  white-space: normal;
+}
+
+.review-level-card h2 {
+  margin: 0;
+  color: var(--cefr-color);
+}
+
+.review-level-meter {
+  inline-size: 100%;
+  accent-color: var(--cefr-color);
+}
+
+.review-level-confidence {
+  accent-color: var(--muted);
+}
+
+.portal-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-inline-end: .15rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.portal-back-link:hover { text-decoration: none; }
+.admin-role-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.admin-role-select legend {
+  margin-block-end: .35rem;
+  font: 600 .72rem/1.2 var(--font-sans);
+  color: var(--muted);
+}
+.admin-role-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .3rem .6rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 550 .78rem/1.2 var(--font-sans);
+  cursor: pointer;
+}
+.admin-role-chip input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  margin: 0;
+}
+.admin-role-chip:has(input:checked) {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--card));
+}
+.admin-role-chip:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

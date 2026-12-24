@@ -35,6 +35,7 @@ To delegate publication as well, specify the fork, upstream and base branch expl
 ## Edit and verify
 
 - Edit one object in docs/kanban.json. Keep its stable ID. A new task needs a unique lowercase slug, area, title, notes with a checkable result, priority (high, medium or low), and status.
+- Move verified completed objects to docs/kanban-archive.json with status done. Keep IDs stable. The tracker reads both files.
 - Use todo for actionable work, in_progress for ongoing work, blocked with a concrete dependency, and done only after checking the result. Record evidence in the PR. Keep unfinished or unverified scope visible. Human editorial approval remains a separate step.
 - Run the commands below. If a check fails, fix the problem or reopen the task and regenerate. Include docs/tracker.sqlite and docs/SCORECARD.md with tracker changes. Resolve conflicts in source files first and regenerate the binary. Never hand-edit generated files.
 - Test UI changes at desktop and mobile widths, including RTL. For audio builds see [Development](docs/DEVELOPMENT.md). Stage only reviewed files and rerun the public audit after staging.
@@ -44,7 +45,7 @@ npm run tracker:sync
 npm run verify
 git diff --check
 git add -p
-git add docs/kanban.json docs/tracker.sqlite docs/SCORECARD.md
+git add docs/kanban.json docs/kanban-archive.json docs/tracker.sqlite docs/SCORECARD.md
 git diff --cached --stat
 npm run audit:public
 ```

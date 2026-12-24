@@ -170,6 +170,21 @@ test('cloud progress PUT/GET round-trips cleanly and enforces 500 KB cap', async
   expect(loaded.payload).toEqual(progressPayload)
   expect(loaded.updated_at).toBe(saved.updated_at)
 
+  const next = await call('/api/me/progress', {
+    token: reg.token, method: 'PUT',
+    body: { payload: { xp: 500 }, updated_at: saved.updated_at },
+  })
+  expect(next.status).toBe(200)
+  const updated = await next.json() as { updated_at: string }
+  expect(updated.updated_at).not.toBe(saved.updated_at)
+  const stale = await call('/api/me/progress', {
+    token: reg.token, method: 'PUT',
+    body: { payload: { xp: 1 }, updated_at: saved.updated_at },
+  })
+  expect(stale.status).toBe(409)
+  const after = await call('/api/me/progress', { token: reg.token })
+  expect(await after.json()).toEqual({ payload: { xp: 500 }, updated_at: updated.updated_at })
+
   // Oversized payload > 500 KB -> 413
   const huge = { blob: 'x'.repeat(501 * 1024) }
   const hugeRes = await call('/api/me/progress', {
@@ -412,14 +427,14 @@ test('admin user list, search, and role promotion enforce RBAC', async () => {
     body: { ruolo: 'teacher' },
   })
   expect(teacherRes.status).toBe(200)
-  expect(await teacherRes.json()).toEqual({ id: studentReg.user.id, ruolo: 'teacher' })
+  expect(await teacherRes.json()).toEqual({ id: studentReg.user.id, ruolo: 'teacher', ruoli: ['teacher'] })
 
   const modRes = await call(`/api/admin/users/${studentReg.user.id}/role`, {
     token: 'admin-tok',
     body: { ruolo: 'moderator' },
   })
   expect(modRes.status).toBe(200)
-  expect(await modRes.json()).toEqual({ id: studentReg.user.id, ruolo: 'moderator' })
+  expect(await modRes.json()).toEqual({ id: studentReg.user.id, ruolo: 'moderator', ruoli: ['moderator'] })
 
   const meAfter = (await (await call('/api/me', { token: studentReg.token })).json()) as {
     user: { ruolo: string }
@@ -578,4 +593,14 @@ test('admin user activity, safe delete/anonymize, and contributor translator tok
   expect((await call('/api/me/translator-token', { token: 'stud-tok', method: 'POST', body: {} })).status).toBe(403)
 
   sql.close()
+})
+
+test('signup ceiling leaves existing profiles and sessions usable', async () => {
+  const { call, sql } = fixture()
+  sql.exec(`WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<498)
+    INSERT INTO utenti SELECT 'u'||i, 'u'||i||'@example.org', 'unused', 'student', 0, '2026-01-01' FROM n`)
+  const result = await call('/api/auth/register', {body:{username:'over_limit',password:'password123'}})
+  expect(result.status).toBe(503)
+  expect(sql.prepare('SELECT count(*) AS n FROM utenti').get()?.n).toBe(500)
+  expect((await call('/api/me/progress',{token:'admin-tok'})).status).toBe(200)
 })

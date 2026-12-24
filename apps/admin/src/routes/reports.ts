@@ -31,7 +31,7 @@ export async function handleRisolviSegnalazione(id: string, db: D1Database, uten
     return new Response(JSON.stringify({ error: 'Autenticazione richiesta' }), { status: 401 })
   }
 
-  if (!['admin','moderator'].includes(utente.ruolo))
+  if (utente.ruolo !== 'admin')
     return Response.json({error:'Ruolo di moderazione richiesto'},{status:403})
   await db.prepare('UPDATE segnalazioni SET status = ? WHERE id = ?').bind('resolved', id).run()
   return new Response(JSON.stringify({ success: true, status: 'resolved' }))

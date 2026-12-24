@@ -9,6 +9,12 @@ CREATE TABLE IF NOT EXISTS utenti (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS user_roles (
+  user_id TEXT NOT NULL REFERENCES utenti(id) ON DELETE CASCADE,
+  role TEXT NOT NULL CHECK (role IN ('student', 'contributor', 'moderator', 'teacher', 'editor', 'admin')),
+  PRIMARY KEY (user_id, role)
+);
+
 CREATE TABLE IF NOT EXISTS sessioni (
   token TEXT PRIMARY KEY,
   user_id TEXT NOT NULL REFERENCES utenti(id) ON DELETE CASCADE,
@@ -290,3 +296,11 @@ CREATE TABLE IF NOT EXISTS contribution_votes (
   UNIQUE(contribution_id, user_id)
 );
 CREATE INDEX IF NOT EXISTS contribution_votes_contrib ON contribution_votes(contribution_id);
+
+-- Bound public signups in the same statement as creation, even under concurrency.
+CREATE TRIGGER IF NOT EXISTS public_registration_capacity
+BEFORE INSERT ON utenti
+WHEN NEW.ruolo = 'student' AND (SELECT count(*) FROM utenti) >= 500
+BEGIN
+  SELECT RAISE(ABORT, 'registration_capacity');
+END;

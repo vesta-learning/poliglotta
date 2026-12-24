@@ -63,7 +63,9 @@ Keep changes strictly inside one layer whenever possible so modifying content, s
    - **Unified 2-Column Courses Grid**: Both English and Deutsch render 6 CEFR cards (`A1 | A2`, `B1 | B2`, `C1 | C2`) in `.portal-courses-grid`. Empty preview levels show an `In preparazione` badge with no broken links.
    - **Clean Logout**: `POST /logout` in `scripts/studio/admin-server.mjs` clears the session cookie and returns `303` redirecting to `HOME_URL` (default `http://127.0.0.1:4173/`).
 6. **Role & Agent Isolation**:
-   - The `Utenti` tab (`#tab-users`) is hidden and inaccessible to non-admin roles.
+   - The `Utenti` tab (`#tab-users`) is accessible to administrators and moderators. Moderators have read-only access. Administrators assign multiple roles via `ruoli` while `ruolo` retains the highest assigned role for compatibility. All users can study. Administrator, teacher and editor roles enable review actions.
+   - The review entry opens six CEFR level cards. Coverage counts distinct published record IDs with at least one current reviewer verdict, divided by the total records in that level. Weighted confidence averages the per-record reliability scores, including records with no evidence (neutral 50%). Empty levels are disabled; unavailable metrics are reported explicitly. The cloud level hub uses the same published ID-to-level index and verdict metrics for the selected course. Its priority queue lists up to 50 records with votes or verdicts, filterable by CEFR level. The separate queue metrics cover the displayed queue only.
+   - Votes use the higher of individual credibility (or Elo-adjusted credibility for contributions) and the strongest assigned role's weight. Role weights are student 1, contributor and moderator 1.5, teacher, editor and administrator 3. Role weights are never added together. A reviewer earns no voter reward or trust-chain bonus from their own verdict. Five independently confirmed aligned votes earn the contributor role for students. Reliability combines positive and negative weighted votes, the latest verdict per reviewer weighted by 3 (superseding their vote on the same item), and a symmetric prior of 2 on each side. The percentage is positive evidence divided by all evidence, rounded to the nearest integer.
    - Deleting a user via `DELETE /api/admin/users/:id` refuses self-deletion (`400`) and deleting other admins (`403`). It performs a hard delete only if no FK-referenced history exists; otherwise it anonymizes the account and appends a `suspend` event to preserve audit history.
    - Advisory agent tokens (`pg_agent_*`) never authenticate as human sessions.
    - Moderation agent tokens (`moderation:read`, `moderation:write`) can audit users/activity, roll back revisions (prefixed `[agent:<name>]`), grant bounded XP/credibility bonuses (`xp_delta` integer `-500..1000`, `credibility_delta` `-0.5..0.5`), and promote non-admin roles — they can **never** promote to `admin` or modify an existing `admin` account (`403`).
@@ -77,12 +79,13 @@ Keep changes strictly inside one layer whenever possible so modifying content, s
 
 ## 4. Role & Agent Scope Contract Matrix
 
-| Actor / Scope | Study & Sync | Submit Reports / Votes | Issue Translator LLM Token | Review Console (`Revisione` / `Corsi` / `Coda` / `Strumenti`) | Manage Users (`Utenti`) | Promote to `admin` | Rollback Revisions |
+| Actor / Scope | Study & Sync | Submit Reports / Votes | Issue Translator LLM Token | Review Console (`Revisione` / `Coda` / `Strumenti`) | Manage Users (`Utenti`) | Promote to `admin` | Rollback Revisions |
 |---|---|---|---|---|---|---|---|
 | Guest | Local only | Read/local | No | No | No | No | No |
 | `student` | Cloud sync | Yes | No (`403`) | No | No | No | No |
 | `contributor` | Cloud sync | Yes | Yes (`translations:read/write`) | No | No | No | No |
-| `moderator` / `teacher` / `editor` | Cloud sync | Yes | Yes (`translations:read/write`) | Yes | No (`403`) | No | No |
+| `moderator` | Cloud sync | Yes | No | Reports, contributions and tools | Read user activity | No | No |
+| `teacher` / `editor` | Cloud sync | Yes | Yes (`translations:read/write`) | Yes | No (`403`) | No | No |
 | `admin` | Cloud sync | Yes | Yes | Yes | Yes | Yes (via admin API) | Yes |
 | Agent: default (`reports:read`, `records:read`, `reviews:read/write`) | No | Advisory only | No | No | No (`403`) | No (`403`) | No (`403`) |
 | Agent: `translations:read/write` | No | No | No | Draft submissions only | No (`403`) | No (`403`) | No (`403`) |
@@ -98,13 +101,14 @@ Keep changes strictly inside one layer whenever possible so modifying content, s
 | Auth | `POST /api/auth/register`, `login`, `recover`, `logout`, `invite`, `register-invite` | Public / Bearer | Email-free or email accounts, 30-day sessions, one-time recovery codes. |
 | Self | `GET /api/me`, `PUT/POST /api/me/profile`, `GET/PUT/POST /api/me/progress` | Bearer (any user) | Account details, profile links, cloud progress sync. |
 | Cloud progress restore | `GET /api/me/progress` | Bearer (any user) | Current response wraps saved data in `payload` plus `updated_at`; account clients also accept legacy direct/progress maps and encoded envelopes. Restore preserves existing study snapshots and ignores responses from a previous session. Per-entry merging and safe concurrent uploads remain separate work. |
-| Self LLM | `POST /api/me/translator-token` | Bearer (`contributor`+) | Issues personal `pg_agent_` token scoped to `translations:read,translations:write`. |
+| Self LLM | `POST /api/me/translator-token` | Bearer (contributor, teacher, editor or admin) | Issues personal `pg_agent_` token scoped to `translations:read,translations:write`. |
 | Self Personal LLM | `POST /api/me/contrib-token`, `GET /api/me/contrib-tokens`, `POST /api/me/contrib-tokens/:id/revoke` | Bearer (any user, incl. `student`) | Issues/lists/revokes personal `pg_pat_` token for Codex/LLM community contributions. |
-| Contrib Pipeline | `GET /api/contrib/guide`, `GET /api/contrib/tasks`, `POST /api/contrib/submit`, `GET /api/contrib/submissions`, `POST /api/contrib/submissions/:id/vote`, `POST /api/contrib/submissions/:id/decision` | Public (`guide`) / `pg_pat_*` or session / `teacher`+ (`decision`) | CC BY 4.0 batch validation, weighted crowd voting, teacher verdict settling author + voters + Elo + 2-hop trust chain. |
+| Contrib Pipeline | `GET /api/contrib/guide`, `GET /api/contrib/tasks`, `POST /api/contrib/submit`, `GET /api/contrib/submissions`, `POST /api/contrib/submissions/:id/vote`, `POST /api/contrib/submissions/:id/decision` | Public (`guide`) / `pg_pat_*` or session / teacher, editor or admin (`decision`) | CC BY 4.0 batch validation, weighted crowd voting, teacher verdict settling author + voters + Elo + 2-hop trust chain. |
+| Review confidence | `GET /api/review/verdict?record_id=x&record_id=y`, local `GET /verdicts/confidence` | Reviewer or authenticated local staff | Up to 100 record IDs per request. Returns `items` with weighted vote totals, latest reviewer verdict totals, and `reliability_score`. |
 | Reputation Ledger | `GET /api/reputation/me`, `GET /api/reputation/ledger` | Bearer (session or `pg_pat_*`) | Returns `reputation`, `elo` (`rating`, `matches`, `wins`, `losses`, `chain_bonus`, `vote_weight`), and append-only event ledger. |
-| Admin Users | `GET /api/admin/users?q=` | Bearer (`admin`) | Lists users with `ruolo`, `trusted`, `suspended`, `xp`, `level`. |
-| Admin Users | `POST /api/admin/users/:id/role` | Bearer (`admin`) | Updates user role. |
-| Admin Users | `GET /api/admin/users/:id/activity` | Bearer (`admin`) | Returns `content_revisions`, `teacher_verdicts`, `editorial_changes`. |
+| Admin Users | `GET /api/admin/users?q=` | Bearer (admin or moderator) | Lists users with `ruoli`, legacy `ruolo`, `trusted`, `suspended`, `xp`, `level`. |
+| Admin Users | `POST /api/admin/users/:id/role` | Bearer (`admin`) | Updates assigned roles via `ruoli` or legacy `ruolo`. |
+| Admin Users | `GET /api/admin/users/:id/activity` | Bearer (admin or moderator) | Returns `content_revisions`, `teacher_verdicts`, `editorial_changes`. |
 | Admin Users | `DELETE /api/admin/users/:id` | Bearer (`admin`) | Hard-deletes clean users; anonymizes + suspends users with FK history. |
 | Admin Editors | `GET /api/editors`, `POST /api/editors/:id` | Bearer (`admin`) | Suspend or reinstate accounts via append-only `editor_events`. |
 | Admin Revisions | `GET /api/revisions`, `POST /api/revisions/:id/rollback` | Bearer (`admin`) | Lists revisions and restores `prev_payload` with reason. |
@@ -121,8 +125,8 @@ Keep changes strictly inside one layer whenever possible so modifying content, s
 - Learning Path stage sorting inside `chapterStages()` before `displayOrder` and 2+1 `.chapters-grid.triple` layout.
 - Review Console overhaul: fixed top-right `Modifica`/`Annulla modifica` toggle, zero auto-scroll, select-based language comparison (up to 2), equidistant 1–5 status pills, `G`/`X`/`E`/`1–5`/`0`/`Esc`/`←`/`→` shortcuts, logout SVG icon, `Corso:` label & tooltip.
 - Word-like WYSIWYG editor (`versions.js`): live `contenteditable` editing, plain-text paste, inline lesson title editing, per-field modified dot + quick look-back + restore original, mandatory edit reason, manual JSON backup/restore removed.
-- Unified 2-column CEFR `Corsi` grid (`A1`–`C2`) for English & Deutsch with tab-preserving language switching (`currentTabHash()`) and `303` logout redirect to Landing.
-- Admin User Management tab (`Utenti`, admin-only UI + `activity` + safe `DELETE`/anonymize APIs).
+- Staff users can open the Dashboard from the study header and return to study through a dedicated link. The study session remains active.
+- Admin User Management tab (`Utenti`, admin write and moderator read access + `activity` + safe `DELETE`/anonymize APIs).
 - Contributor self-service LLM translator token (`POST /api/me/translator-token` + account dialog UI) and scoped LLM moderation API (`moderation:read/write`).
 - Shared Design System components stylesheet (`scripts/ui/components.css`) wired into Landing, Portal, Learning Path, Review/Admin Console, and Downloads; duplicated pill, badge, kbd, progress bar, and toast rules removed from `studio.css` and `portal.css`.
 - Contributor LLM translation workflow end-to-end: locale-filtered `GET /api/agent/translations?locale=<code>`, batch CLI `scripts/dev/translation-agent.mjs` (`manifest`, `jobs --locale`, `submit`, `submit-batch`), human approval in `/api/editorial/decision`, and automatic `+25 XP` / `+0.02` credibility reward to the token owner.
@@ -141,6 +145,10 @@ Keep changes strictly inside one layer whenever possible so modifying content, s
 ### Remaining Milestones (One Feature at a Time)
 | Milestone | Area | Definition of Done | Priority |
 |---|---|---|---|
-| **A. Cloud Admin Deploy** | `apps/admin` + Cloudflare D1 | `admin.poliglotta.org` live with D1 migrations, CORS, backup schedule, and rate limiting on registration/reports. Single login across Landing, Courses, and Console. | **P0** |
+| **A. Cloud Admin Deploy** | `apps/admin` + Cloudflare D1 | `staff.poliglotta.org` live with D1 migrations, CORS, backup schedule, and rate limiting on registration/reports. Single login across Landing, Courses, and Console. | **P0** |
 | **B. English A1 Editorial QA** | `content/en/` | 100% of English A1 lessons and exam pools reviewed by human reviewers/teachers with zero critical open reports. | **P1** |
 | **E. Full Multi-Language Course Parity** | `content/de/`, `content/es/`, ... | Remove remaining `de` preview branches so every CEFR course runs through the exact same data-driven build pipeline as English. | **P2** |
+
+### Learning leagues and exercise codes
+
+Profile learning points use synchronized Studio progress across languages. Each lesson with a score of at least 95% earns one point, each chapter test five, and each level final ten. A grade advances every 25 points, through five grades each in copper, bronze, silver, gold and platinum. Every language badge requires all lessons, chapter tests and final assessments at 95% or above in all six CEFR levels. Assessment history counts qualifying attempts. Contribution XP remains a separate reputation measure. Exercises display their existing question code (or the chapter-exam slug and index) in quizzes and results. Paste an exact exercise code into Studio search to open the individual exercise, including links across available levels and courses.

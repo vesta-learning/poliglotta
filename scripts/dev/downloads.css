@@ -417,3 +417,19 @@ pre code {
 .dl-card-level[data-level] .dl-level {
   color: var(--cefr-color);
 }
+
+.dl-hero-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.dl-hero-heading h1 { margin: 0; }
+.dl-translation-missing {
+  display: inline-block;
+  margin-inline: .35rem;
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 650;
+}
