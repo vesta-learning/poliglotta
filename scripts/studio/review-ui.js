@@ -4,7 +4,12 @@ export const spanish={
   'de-sein':['Presente de sein','Maria equivale a sie en singular. Por eso se dice Maria ist Ärztin. Compara ich bin, du bist, wir sind e ihr seid.'],
   'de-articles':['Artículos definidos','Aprende cada nombre con su artículo. En nominativo, Tisch es masculino (der), Lampe femenino (die) y Buch neutro (das). El plural lleva die.'],
   'de-v2':['El verbo en segunda posición','En una oración declarativa principal, Morgen ocupa la primera posición. A continuación van el verbo conjugado y el sujeto, en ese orden.'],
-  'de-negation':['Negación','Usa kein con sustantivos sin artículo o con artículo indefinido. Para negar un adjetivo o la acción del verbo suele usarse nicht.']
+  'de-negation':['Negación','Usa kein con sustantivos sin artículo o con artículo indefinido. Para negar un adjetivo o la acción del verbo suele usarse nicht.'],
+  'de-haben':['Presente de haben','haben es esencial para expresar posesión y formar el pasado: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.'],
+  'de-regular-verbs':['Verbos regulares en presente','Quita -en al infinitivo para obtener la raíz y añade -e, -st, -t, -en, -t, -en según el sujeto.'],
+  'de-accusative':['Introducción al acusativo','El acusativo marca el objeto directo. En singular solo cambia el masculino: der → den, ein → einen y kein → keinen.'],
+  'de-numbers':['Números del 0 al 100','Aprende 0–12 y las decenas. Entre 21 y 99 se lee primero la unidad unida por und: einundzwanzig (21).'],
+  'de-time':['Decir la hora','En alemán cotidiano halb significa media hora antes de la hora siguiente: halb drei son las 2:30.']
 }
 export function imageUrl(value){
   try{

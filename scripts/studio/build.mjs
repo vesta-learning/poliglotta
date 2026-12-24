@@ -141,7 +141,7 @@ for(const lesson of LESSONS){
     [slug,'Lezione',{prompt:titleIt,it:bodyIt+'\n> '+exampleDe+'\n'+lesson.exampleIt,en:lesson.titleEn+'\n'+bodyEn+'\n> '+exampleDe+'\n'+lesson.exampleEn}],
     [slug+'-quiz','Pratica',{prompt:question,answer:options[answer],alternative:options.filter((_,i)=>i!==answer).join(' · '),it:bodyIt,en:bodyEn}]
   ]){
-    body.es=spanish[slug].join('\n')+'\n> '+exampleDe
+    if(spanish[slug])body.es=spanish[slug].join('\n')+'\n> '+exampleDe
     german.records.push({slug,level,id,type,revision:fingerprint(body),...body})
   }
 }

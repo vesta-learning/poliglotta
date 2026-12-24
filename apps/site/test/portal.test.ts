@@ -16,8 +16,8 @@ it('builds a private review index covering every lesson and draft question',()=>
   const html=readFileSync(privateDir+'/index.html','utf8')
   const json=html.split('<script type="application/json" id="data">')[1]!.split('</script>')[0]!
   const {records,pilot,curriculum,packets,german}=JSON.parse(json)
-  expect(german.records).toHaveLength(10)
-  expect(german.curriculum).toHaveLength(5)
+  expect(german.records).toHaveLength(20)
+  expect(german.curriculum).toHaveLength(10)
   for(const card of german.records){
     expect(card.id).toMatch(/^de-/)
     expect(card.es).toContain('>')

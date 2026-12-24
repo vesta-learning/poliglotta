@@ -1,15 +1,27 @@
 # German (`de`) — Sources & Provenance
 
 - **Language code (ISO 639-1):** `de`
-- **Framework:** `CEFR` (`A1`–`C2`; 5 starter A1 grammar lessons active, A2–C2 planned)
-- **Last updated:** `2026-12-23`
+- **Framework:** `CEFR` (`A1`–`C2`; 10 starter A1 grammar lessons active, A2–C2 planned)
+- **Last updated:** `2026-12-24`
 - **License of original Poliglotta content:** [CC BY 4.0](../../docs/LICENSE-CONTENT.md)
 - **Master attribution register:** [`sources/common/ATTRIBUTIONS.md`](../common/ATTRIBUTIONS.md)
 
 ## 1. Grammar Curriculum Provenance
 
 - **Current location:** `scripts/landing/german-preview.mjs` (feeds the exact same unified Studio engine as English via `buildGermanCourses(...)` in `scripts/studio/build.mjs`).
-- **Planned migration:** Move full A1–C2 German syllabus into `sources/de/rules.csv` and `content/de/` mirroring English once A1 expands beyond the 5 starter lessons.
+- **Active A1 syllabus (10 lessons, CC BY 4.0, all examples original):**
+  1. `de-pronouns` — Personal pronouns (`ich`, `du`, `er/sie/es`, `wir`, `ihr`, `sie/Sie`)
+  2. `de-sein` — `sein` (to be) in the present
+  3. `de-articles` — Definite articles (`der`/`die`/`das`) and common plural patterns
+  4. `de-v2` — V2 word order in statements, W-questions, and yes/no (V1) questions
+  5. `de-negation` — `nicht` vs. `kein`
+  6. `de-haben` — `haben` (to have) in the present + accusative preview
+  7. `de-regular-verbs` — Regular present tense endings (`-e`, `-st`, `-t`, `-en`)
+  8. `de-accusative` — Nominative vs. accusative for masculine nouns (`der → den`, `ein → einen`)
+  9. `de-numbers` — Numbers 0–20 and tens pattern (`einundzwanzig`)
+  10. `de-time` — Telling time (`Uhr`, `halb`, `Viertel nach / vor`, `um`)
+- **Assessment separation:** Every A1 lesson ships with independent `examItems` (2 chapter assessment prompts distinct from its primary and `practice` drill prompts). `de-articles` and `de-v2` include expanded 4-item practice banks.
+- **Planned migration:** Move full A1–C2 German syllabus into `sources/de/rules.csv` and `content/de/` mirroring English once A1–A2 grow further.
 - **Reference standards consulted (editorial scope only):**
   - Council of Europe — *CEFR Companion Volume* (`https://www.coe.int/en/web/common-european-framework-reference-languages`)
   - *Profile Deutsch* — structural reference for German A1–C2 scope
