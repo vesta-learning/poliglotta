@@ -6,7 +6,9 @@
     "answer": "Were",
     "alternative": "Was",
     "task": "Chiedi se ieri il museo era aperto.",
-    "model": "Was the museum open yesterday?"
+    "model": "Was the museum open yesterday?",
+    "it": "### Il passato di be\n\n| Soggetto | Affermazione | Negazione | Domanda |\n|---|---|---|---|\n| I / he / she / it | was | wasn't | Was she here? |\n| you / we / they | were | weren't | Were they here? |\n\n[!WARNING] Non usare did per formare queste domande o negative: Was the museum open?, non Did the museum be open? Il verbo be si sposta prima del soggetto.\n\n[!COMPARE] Your cousin corrisponde a he o she: Was your cousin here? Your cousins corrisponde a they: Were your cousins here?\n\n[!TIP] Controllo: ___ your cousins at home yesterday? No, they ___. Risposta: **Were**, **weren't**.",
+    "en": "### The past of be\n\n| Subject | Statement | Negative | Question |\n|---|---|---|---|\n| I / he / she / it | was | wasn't | Was she here? |\n| you / we / they | were | weren't | Were they here? |\n\n[!WARNING] Do not use did to make these questions or negatives: Was the museum open?, not Did the museum be open? Move be before the subject.\n\n[!COMPARE] Your cousin corresponds to he or she: Was your cousin here? Your cousins corresponds to they: Were your cousins here?\n\n[!TIP] Check: ___ your cousins at home yesterday? No, they ___. Answer: **Were**, **weren't**."
   },
   "past-simple": {
     "status": "draft",
@@ -188,7 +190,9 @@
     "answer": "has to",
     "alternative": "have to",
     "task": "Spiega che tua sorella deve indossare un’uniforme a scuola.",
-    "model": "My sister has to wear a uniform at school."
+    "model": "My sister has to wear a uniform at school.",
+    "it": "### Obbligo, divieto o assenza di necessità?\n\n| Significato | Forma | Esempio |\n|---|---|---|\n| Obbligo | have to / has to + verbo base | She has to wear a uniform. |\n| Nessuna necessità | don't / doesn't have to | You don't have to come. |\n| Divieto | mustn't + verbo base | You mustn't park here. |\n| Domanda | Do / Does + soggetto + have to? | Does he have to sign in? |\n\n[!WARNING] Don't have to non significa divieto: You don't have to come lascia una scelta; You mustn't come vieta di venire. Dopo does o doesn't torna a have, non has.\n\n[!NOTE] Have to indica spesso una necessità esterna. Must può esprimere un obbligo deciso da chi parla o una regola; i significati possono sovrapporsi.\n\n[!TIP] Controllo: My sister ___ to wear a uniform. ___ she have to wear it on Fridays too? Risposta: **has**, **Does**.",
+    "en": "### Obligation, prohibition or no necessity?\n\n| Meaning | Form | Example |\n|---|---|---|\n| Obligation | have to / has to + base verb | She has to wear a uniform. |\n| No necessity | don't / doesn't have to | You don't have to come. |\n| Prohibition | mustn't + base verb | You mustn't park here. |\n| Question | Do / Does + subject + have to? | Does he have to sign in? |\n\n[!WARNING] Don't have to does not mean prohibition: You don't have to come allows a choice; You mustn't come forbids coming. After does or doesn't, use have, not has.\n\n[!NOTE] Have to often expresses external necessity. Must can express a speaker's requirement or a rule; the meanings can overlap.\n\n[!TIP] Check: My sister ___ to wear a uniform. ___ she have to wear it on Fridays too? Answer: **has**, **Does**."
   },
   "prohibition": {
     "status": "draft",
@@ -215,7 +219,9 @@
     "answer": "written",
     "alternative": "wrote",
     "task": "Di’ che hai già mangiato usando have ed eat.",
-    "model": "I have already eaten."
+    "model": "I have already eaten.",
+    "it": "### Forma base, passato e participio\n\n| Verbo base | Past simple | Participio passato |\n|---|---|---|\n| work | worked | worked |\n| write | wrote | written |\n| eat | ate | eaten |\n| see | saw | seen |\n| go | went | gone |\n\n[!WARNING] Dopo have o has nel present perfect usa il participio: I have written, non I have wrote. Non tutti i participi irregolari si ricavano aggiungendo -ed.\n\n[!COMPARE] I wrote yesterday indica un momento passato concluso. I have written three messages descrive qui un risultato rilevante adesso, senza specificare un momento concluso.\n\n[!TIP] Controllo: She has ___ (see) the film. We ___ (see) it last week. Risposta: **seen**, **saw**.",
+    "en": "### Base form, past and participle\n\n| Base verb | Past simple | Past participle |\n|---|---|---|\n| work | worked | worked |\n| write | wrote | written |\n| eat | ate | eaten |\n| see | saw | seen |\n| go | went | gone |\n\n[!WARNING] After have or has in the present perfect, use the participle: I have written, not I have wrote. Irregular participles cannot always be formed by adding -ed.\n\n[!COMPARE] I wrote yesterday names a finished past time. I have written three messages describes a result relevant now, without naming a finished time.\n\n[!TIP] Check: She has ___ (see) the film. We ___ (see) it last week. Answer: **seen**, **saw**."
   },
   "present-perfect": {
     "status": "draft",

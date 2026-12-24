@@ -1426,10 +1426,10 @@
   {
     "id": "grammar-a2-batch-5",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "high",
     "title": "Enrich 3 plain EN A2 lessons: obligation, participles, past-be",
-    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for obligation, participles, past-be. Run npm run tracker:sync && npm run verify."
+    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for obligation, participles, past-be. Run npm run tracker:sync && npm run verify. Added bilingual tables, callouts and self-checks; original exercises and draft review status preserved. Human editorial review remains pending."
   },
   {
     "id": "grammar-a2-batch-6",
