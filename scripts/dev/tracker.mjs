@@ -1328,6 +1328,21 @@ function runNext(args) {
 const cmd = process.argv[2] || 'sync'
 if (cmd === 'sync') {
   runSync()
+} else if (cmd === 'stale') {
+  // Read current sources rather than trusting a potentially outdated generated database.
+  const locales = readdirSync(path.join(ROOT, 'locales'))
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => name.slice(0, -5))
+  const { rows } = scanLessonTranslations(locales, '')
+  const stale = rows.filter((row) => row.status === 'stale')
+  console.log(`Stale translations: ${stale.length}`)
+  for (const row of stale) {
+    const file = `content/en/in/${row.locale}/items/${row.slug}.md`
+    console.log(`${file}: source_hash must be reviewed against ${row.source_hash} (${row.level})`)
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      console.log(`::warning file=${file}::Translation source changed; review content before updating source_hash to ${row.source_hash}.`)
+    }
+  }
 } else if (cmd === 'status') {
   runStatus()
 } else if (cmd === 'missing') {
@@ -1335,6 +1350,6 @@ if (cmd === 'sync') {
 } else if (cmd === 'next') {
   runNext(process.argv.slice(3))
 } else {
-  console.error(`Unknown command: ${cmd}\nUsage: node scripts/dev/tracker.mjs [sync|status|missing|next] [--kind rich|vocab|listening|tasks] [--course <code>] [--locale <code>] [--level <A1..C2>] [--limit <n>]`)
+  console.error(`Unknown command: ${cmd}\nUsage: node scripts/dev/tracker.mjs [sync|status|missing|next|stale] [--kind rich|vocab|listening|tasks] [--course <code>] [--locale <code>] [--level <A1..C2>] [--limit <n>]`)
   process.exit(1)
 }

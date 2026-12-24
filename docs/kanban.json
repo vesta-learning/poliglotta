@@ -756,7 +756,7 @@
     "area": "quality",
     "title": "Report stale explanation IDs in CI",
     "notes": "Show actionable paths without approving drafts.",
-    "status": "todo",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -1155,7 +1155,7 @@
     "id": "ci-stale-translation-check",
     "area": "quality",
     "title": "Report stale content_translations in CI via tracker.mjs",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
     "notes": "Add non-mutating check invoking scripts/dev/tracker.mjs (source_hash stale count) in .github/workflows/ci.yml with actionable file paths."
   },
