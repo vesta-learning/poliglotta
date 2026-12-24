@@ -122,7 +122,9 @@ function scanLessonTranslations(localeCodes, updatedAt) {
         continue
       }
 
-      const itemPath = path.join(ROOT, 'content', 'en', 'in', locale, 'items', `${lesson.slug}.md`)
+      const primaryItemPath = path.join(ROOT, 'content', 'en', 'in', locale, 'items', `${lesson.slug}.md`)
+      const draftItemPath = path.join(ROOT, 'sources', 'en', 'translations', locale, 'items', `${lesson.slug}.md`)
+      const itemPath = existsSync(primaryItemPath) ? primaryItemPath : draftItemPath
       if (!existsSync(itemPath)) {
         rows.push({
           language: lesson.language,
