@@ -15,7 +15,8 @@ import {exportDatasets} from '../dev/export-datasets.mjs'
 import {exportAnkiGuide} from '../dev/anki-guide.mjs'
 import {exportRoadmap} from '../dev/render-roadmap.mjs'
 import {exportMissionPage} from '../dev/mission-page.mjs'
-import { readFile, readdir, mkdir, writeFile, rename, rm, lstat } from 'node:fs/promises'
+import {exportApiPage} from '../dev/api-page.mjs'
+import { readFile, readdir, mkdir, writeFile, rename, rm, lstat, copyFile } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { caricaCorso } from '@poliglotta/content'
 
@@ -225,7 +226,7 @@ function portalPage(payload,header,iconHref='favicon.svg'){
       {href:'https://poliglotta.org/downloads/index.html',icon:ICONS.dataset,label:'Dataset & Schema',external:true},
       {href:'https://poliglotta.org/mission/index.html',icon:ICONS.mission,label:'Manifesto',external:true},
       {href:'https://poliglotta.org/mission/index.html#license',icon:ICONS.license,label:'CC BY 4.0 · MIT',external:true},
-      {href:'https://pierspad.com',icon:ICONS.author,label:'pierspad.com',external:true},
+      {href:'https://pierspad.com',icon:'<img class="footer-avatar" src="https://poliglotta.org/pierspad.webp" alt="" width="18" height="18" loading="lazy">',label:'pierspad.com',external:true},
     ],
     actionsHtml:'<div class="footer-actions"><span class="portal-footer-meta">Area Staff · Console editoriale</span></div>',
   })
@@ -290,7 +291,14 @@ await placement('en','English',bank,30,10,data.rules)
 await placement('de','Deutsch',{A1:LESSONS.map(q=>({id:q.id,slug:q.id,prompt:q.question,options:q.options,answer:q.answer,it:q.titleIt,en:q.titleEn}))},LESSONS.length)
 await writeFile('dist/favicon.svg', faviconSvg)
 await writeFile(privateDir+'/favicon.svg', faviconSvg, {mode:0o600})
+await copyFile('scripts/ui/pierspad.webp', 'dist/pierspad.webp')
+await copyFile('scripts/ui/pierspad.webp', privateDir+'/pierspad.webp')
 await writeFile('dist/llms.txt',await read('apps/site/public/llms.txt'))
+// Cloudflare Pages SPA rewrites for clean hierarchical studio URLs (/<course>/<level>/grammar/...)
+const spaRedirects = ['en', 'de']
+  .flatMap((c) => ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'].map((l) => `/${c}/${l}/* /${c}/${l}/index.html 200`))
+  .join('\n') + '\n'
+await writeFile('dist/_redirects', spaRedirects)
 for(const [level,rows] of Map.groupBy(curriculum,row=>row.level)){
   for(const [chapter,section] of Map.groupBy(rows,row=>row.chapter)){
     const slugs=new Set(section.map(row=>row.slug))
@@ -313,4 +321,5 @@ await exportDatasets('.')
 await exportAnkiGuide('.')
 await exportRoadmap('.')
 await exportMissionPage('.')
+await exportApiPage('.')
 console.log('Studio → dist/index.html',records.length,'records in',packets.length,'chapter packets')

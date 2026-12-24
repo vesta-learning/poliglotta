@@ -273,7 +273,7 @@ describe('architectural contracts and invariants', () => {
     expect(studioCss).toMatch(/\.vocab-flashcard\.is-flipped \.vocab-flashcard-inner\s*\{[^}]*rotateY\(180deg\)/s)
 
     const client = read('scripts/studio/client.js')
-    expect(client).toContain('../../roadmap/index.html')
+    expect(client).toContain("sitePrefix+'roadmap/index.html'")
     expect(client).toContain('../../anki-guide/index.html')
     expect(read('dist/en/a1/index.html')).not.toContain('level-rails')
 
@@ -368,5 +368,22 @@ describe('architectural contracts and invariants', () => {
     expect(read('scripts/ui/account.js')).toContain('Copia prompt Codex')
     expect(read('apps/site/public/llms.txt')).toContain('/api/contrib/guide')
     expect(read('apps/site/public/llms.txt')).toContain('CC-BY-4.0')
+  })
+
+  it('keeps landing card stretch, avatar WebP, clean footer, redesigned Manifesto, /api page, MP3-first audio, and clean SPA redirects', () => {
+    expect(read('scripts/landing/home.css')).toMatch(/nav\s*\{[^}]*align-items:\s*stretch/s)
+    expect(read('scripts/landing/render.mjs')).not.toContain('id="footer-actions"')
+    expect(read('scripts/studio/level-hub.js')).not.toContain('extraPlay: gPlay')
+    expect(read('scripts/ui/html.mjs')).toContain('pierspad.webp')
+    expect(read('dist/pierspad.webp').length).toBeGreaterThan(200)
+    expect(read('dist/api/index.html').length).toBeGreaterThan(1000)
+    expect(read('dist/_redirects')).toContain('/en/a1/* /en/a1/index.html 200')
+    expect(read('dist/_redirects')).toContain('/de/a1/* /de/a1/index.html 200')
+    const mission = read('dist/mission/index.html')
+    expect(mission).not.toContain('No-profit · Open Source · Gratuito per sempre')
+    expect(mission).not.toContain('Comunità + AI collaborativa')
+    expect(mission).toContain('creativecommons.org/licenses/by/4.0/')
+    expect(mission).toContain('opensource.org/license/mit')
+    expect(mission).toContain('pierspad.webp')
   })
 })

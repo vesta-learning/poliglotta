@@ -168,7 +168,6 @@ export async function landing(root, section = false, counts = null, course = 'en
       ]
   const footer = renderFooterHtml({
     links: footerLinks,
-    actionsHtml: '<div class="footer-actions" id="footer-actions"></div>',
   })
 
   const ogTitle = section ? 'Poliglotta · English' : 'Poliglotta'

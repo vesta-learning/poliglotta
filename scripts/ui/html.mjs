@@ -46,10 +46,12 @@ export function buildSiteFooterLinks(rootPrefix = '', opts = {}) {
       external: Boolean(opts.downloadsExternal),
     })
   }
+  const avatarSrc = escapeHtml(opts.avatarSrc || `${p}pierspad.webp`)
+  const avatarIcon = `<img class="footer-avatar" src="${avatarSrc}" alt="" width="18" height="18" loading="lazy">`
   links.push(
     { href: `${p}mission/index.html`, icon: ICONS.mission, label: 'Manifesto' },
     { href: `${p}mission/index.html#license`, icon: ICONS.license, label: 'CC BY 4.0 · MIT' },
-    { href: 'https://pierspad.com', icon: ICONS.author, label: 'pierspad.com', external: true },
+    { href: 'https://pierspad.com', icon: avatarIcon, label: 'pierspad.com', external: true },
   )
   return links
 }

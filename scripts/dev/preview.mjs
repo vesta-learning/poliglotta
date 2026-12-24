@@ -14,6 +14,7 @@ const mime = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.ico': 'image/x-icon',
 }
 
@@ -29,6 +30,14 @@ const server = createServer((req, res) => {
     filePath = join(filePath, 'index.html')
   }
   if (!filePath.startsWith(root) || !existsSync(filePath)) {
+    const spaMatch = cleanUrl.match(/^\/([a-z]{2})\/(a1|a2|b1|b2|c1|c2)\//i)
+    const fallback = spaMatch ? join(root, spaMatch[1].toLowerCase(), spaMatch[2].toLowerCase(), 'index.html') : ''
+    if (fallback && fallback.startsWith(root) && existsSync(fallback)) {
+      res.setHeader('Content-Type', mime['.html'])
+      res.setHeader('Cache-Control', 'no-store')
+      res.end(readFileSync(fallback))
+      return
+    }
     res.statusCode = 404
     res.end('Not found')
     return

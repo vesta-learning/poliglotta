@@ -401,7 +401,7 @@ npm run tracker:next -- --kind vocab --course en --limit 12</code></pre>
       <div class="rm-doc-links">
         <a href="https://github.com/vesta-learning/poliglotta/blob/main/docs/SCORECARD.md" target="_blank" rel="noopener noreferrer">SCORECARD.md ↗</a>
         <a href="https://github.com/vesta-learning/poliglotta/blob/main/docs/NEW_LANGUAGE_GUIDE.md" target="_blank" rel="noopener noreferrer">NEW_LANGUAGE_GUIDE.md ↗</a>
-        <a href="https://github.com/vesta-learning/poliglotta/blob/main/apps/site/public/llms.txt" target="_blank" rel="noopener noreferrer">API LLM / Codex ↗</a>
+        <a href="../api/index.html">API LLM / Codex →</a>
         <a href="../anki-guide/index.html">Guida Anki →</a>
         <a href="../downloads/index.html">Download &amp; Dataset →</a>
       </div>

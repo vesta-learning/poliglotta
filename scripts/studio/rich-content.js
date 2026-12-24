@@ -104,35 +104,51 @@ export function speakText(text, lang, onEnd) {
   }
   stopSpeech = () => {
     finish(true)
-    audio?.pause()
+    audio?.pause?.()
     if (canSpeak()) window.speechSynthesis.cancel()
   }
-  function fallback() {
-    if (finished || audio) return
-    clearTimeout(timer)
-    if (!src) return finish(false)
+  function speakWithBrowser() {
+    if (finished || !canSpeak() || !voice) return finish(false)
+    try {
+      const utter = new SpeechSynthesisUtterance(text)
+      utter.lang = locale
+      utter.voice = voice
+      utter.rate = 0.96
+      utter.onend = () => finish(true)
+      utter.onerror = () => finish(false)
+      utter.onstart = () => clearTimeout(timer)
+      timer = setTimeout(() => {
+        window.speechSynthesis.cancel()
+        finish(false)
+      }, 2500)
+      window.speechSynthesis.speak(utter)
+    } catch {
+      finish(false)
+    }
+  }
+  // Always prefer pre-generated local MP3/WAV clips first (reliable across Linux/Firefox/Chromium).
+  if (src) {
     try {
       audio = new Audio(src)
       audio.onended = () => finish(true)
-      audio.onerror = () => finish(false)
-      audio.play().catch(() => finish(false))
-    } catch { finish(false) }
+      audio.onerror = () => {
+        audio = null
+        speakWithBrowser()
+      }
+      const playPromise = audio.play()
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          audio = null
+          speakWithBrowser()
+        })
+      }
+      return
+    } catch {
+      audio = null
+      return speakWithBrowser()
+    }
   }
-  if (!voice && (src || !canSpeak())) return fallback()
-  try {
-    const utter = new SpeechSynthesisUtterance(text)
-    utter.lang = locale
-    if (voice) utter.voice = voice
-    utter.rate = 0.96
-    utter.onend = () => { if (!audio) finish(true) }
-    utter.onerror = fallback
-    utter.onstart = () => clearTimeout(timer)
-    timer = setTimeout(() => {
-      fallback()
-      window.speechSynthesis.cancel()
-    }, 2500)
-    window.speechSynthesis.speak(utter)
-  } catch { fallback() }
+  speakWithBrowser()
 }
 
 function makeSpeakerSvg() {

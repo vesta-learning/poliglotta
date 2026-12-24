@@ -185,12 +185,6 @@ export function renderLevelHub(ctx) {
     if (extraPlay) foot.append(extraPlay)
   }
 
-  let gPlay = null
-  if (nextLesson) {
-    gPlay = button(document.createElement('div'), '▶', () => go('lesson', nextLesson.slug), 'chapter-play-btn')
-    gPlay.title = u('study') + ' · ' + lesson(nextLesson.slug).title
-    gPlay.setAttribute('aria-label', gPlay.title)
-  }
   makeCard({
     titleText: u('grammar'),
     badgeText: gDone + ' / ' + gTotal + ' ' + u('lessonsUnit'),
@@ -199,7 +193,6 @@ export function renderLevelHub(ctx) {
     btnLabel: u('openGrammar'),
     onOpen: () => go('map'),
     iconPaths: [['path', { d: 'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15' }]],
-    extraPlay: gPlay,
   })
   makeCard({
     titleText: u('vocabulary'),

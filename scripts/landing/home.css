@@ -79,6 +79,7 @@ h2 {
 nav {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   border-block: 2px solid var(--ink);
   gap: 0;
 }
@@ -89,6 +90,10 @@ nav {
   min-height: 6rem;
   min-width: 0;
   text-decoration: none;
+}
+
+nav:not(.volumes) .row {
+  height: 100%;
 }
 
 .row + .row {

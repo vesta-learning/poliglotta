@@ -1,4 +1,4 @@
-import {levelRoute, changesView, restoreLevelRoute} from '../ui/level-nav.mjs'
+import {levelRoute, changesView, restoreLevelRoute, slugifySegment, buildLevelUrl, parseLevelSubpath} from '../ui/level-nav.mjs'
 import {chapterStages} from './stages.js'
 import {finalQueue,finalSize} from './assessment.js'
 import {readingDock} from '../ui/reading-dock.js'
@@ -17,11 +17,30 @@ import {correggi} from '@poliglotta/core'
 const $ = selector => document.querySelector(selector)
 const main = $('main')
 const data = JSON.parse($('#data').textContent)
-setPronunciations(data.clips)
+const isHttp = location.protocol==='http:'||location.protocol==='https:'
+const levelMatch = isHttp ? location.pathname.match(/^(.*?\/[a-z]{2}\/(?:a1|a2|b1|b2|c1|c2))(?=\/|$)/i) : null
+const levelBasePath = levelMatch ? levelMatch[1] : ''
+const levelRootHref = isHttp && levelBasePath ? (location.origin+levelBasePath+'/') : location.href
+const siteRoot = isHttp && levelBasePath ? levelBasePath.replace(/\/[a-z]{2}\/(?:a1|a2|b1|b2|c1|c2)$/i,'') : ''
+const resolveFromLevel = rel => {
+  try { return new URL(rel, levelRootHref).href } catch { return rel }
+}
+const resolvedClips = Object.fromEntries(
+  Object.entries(data.clips||{}).map(([k,v]) => [k, resolveFromLevel(v)])
+)
+setPronunciations(resolvedClips)
 const courseCode = data.course || 'en'
 const targetLang = courseCode
 const level=data.level
 const code=level.toLowerCase()
+const sitePrefix = isHttp ? (siteRoot||'')+'/' : '../../'
+const coursePrefix = isHttp ? (siteRoot||'')+'/'+courseCode+'/' : '../'
+const homeLink=$('header a.logo')
+if(isHttp&&homeLink)homeLink.href=sitePrefix+'index.html'
+const courseCrumb=$('header a.languages')
+if(isHttp&&courseCrumb)courseCrumb.href=coursePrefix+'index.html'
+const favLink=$('link[rel="icon"]')
+if(isHttp&&favLink)favLink.href=sitePrefix+'favicon.svg'
 const courseMeta = data.courseMeta || {
   code: 'en', native: 'English', it: 'Inglese', en: 'English',
   introIt: 'Grammatica inglese', introEn: 'English grammar',
@@ -31,6 +50,11 @@ const courseMeta = data.courseMeta || {
 const chapters = Map.groupBy(data.path, item => item.chapter)
 const chapterNames = data.chapterNames || ['Introductions','Objects','Habits','Conversation','People and things','Home and shopping','A day in your life','Actions']
 const names = Object.fromEntries([...chapters.keys()].map((name,i) => [name,chapterNames[i]]))
+const chapterBySlug = Object.fromEntries(data.path.map(item => [item.slug, item.chapter]))
+const chapterSlug = ch => slugifySegment(names[ch] || ch)
+const chapterBySeg = Object.fromEntries([...chapters.keys()].map(ch => [chapterSlug(ch), ch]))
+const routeCtx = { chapterBySlug, chapterBySeg, chapterSlug, scenarios: data.scenarios || {} }
+const routeUrl = st => (isHttp && levelBasePath) ? buildLevelUrl(levelBasePath, st, routeCtx) : undefined
 const stages=chapterStages(chapters,data.en,data.chapterMeta)
 const displayOrder=stages.flatMap(([,entries])=>entries.map(e=>e.chapter))
 const studyPath=displayOrder.flatMap(chapter=>chapters.get(chapter))
@@ -352,31 +376,31 @@ ghLink.target='_blank';ghLink.rel='noopener noreferrer'
 ghLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'currentColor'},[['path',{d:'M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z'}]]))
 add(ghLink,'span','GitHub')
 const rmLink=add(footerLinks,'a','','footer-link')
-rmLink.href='../../roadmap/index.html'
+rmLink.href=sitePrefix+'roadmap/index.html'
 rmLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['rect',{x:'3',y:'4',width:'5',height:'16',rx:'1.2'}],['rect',{x:'9.5',y:'4',width:'5',height:'11',rx:'1.2'}],['rect',{x:'16',y:'4',width:'5',height:'14',rx:'1.2'}]]))
 add(rmLink,'span','Roadmap')
 const dlLink=add(footerLinks,'a','','footer-link')
-dlLink.href=courseMeta.downloadsHref
+dlLink.href=isHttp?resolveFromLevel(courseMeta.downloadsHref):courseMeta.downloadsHref
 dlLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}]]))
 const dlLinkText=add(dlLink,'span','Download & Dataset')
 const msLink=add(footerLinks,'a','','footer-link')
-msLink.href='../../mission/index.html'
+msLink.href=sitePrefix+'mission/index.html'
 msLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['circle',{cx:'12',cy:'12',r:'9'}],['polygon',{points:'16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'}]]))
 add(msLink,'span','Manifesto')
 const licLink=add(footerLinks,'a','','footer-link')
-licLink.href='../../mission/index.html#license'
+licLink.href=sitePrefix+'mission/index.html#license'
 licLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'}],['path',{d:'m9 12 2 2 4-4'}]]))
 add(licLink,'span','CC BY 4.0 · MIT')
 const authorLink=add(footerLinks,'a','','footer-link')
 authorLink.href='https://pierspad.com'
 authorLink.target='_blank';authorLink.rel='noopener noreferrer'
-authorLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['circle',{cx:'12',cy:'12',r:'9'}],['path',{d:'M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'}]]))
+const authorImg=add(authorLink,'img','','footer-avatar')
+authorImg.src=sitePrefix+'pierspad.webp'
+authorImg.alt=''
+authorImg.width=18;authorImg.height=18;authorImg.loading='lazy'
 add(authorLink,'span','pierspad.com')
-const footerActions=add(downloads,'div','','footer-actions')
 const snapshotName='poliglotta-'+(courseCode==='en'?'':courseCode+'-')+code+'.json'
 const exportBackup=()=>exportFile(snapshotName,backup(state,code,courseCode),'application/json')
-const snapshot=button(footerActions,'',exportBackup)
-snapshot.className='download'
 
 let searchOrigin='hub'
 let routing=false
@@ -394,7 +418,11 @@ function go(page,slug=state.slug) {
   }
   state.page=page
   state.slug=slug
-  if(routing&&changed)history.pushState({...levelRoute(state),from:previous?.page},'')
+  if(routing&&changed){
+    const nextUrl=routeUrl(state)
+    if(nextUrl)history.pushState({...levelRoute(state),from:previous?.page},'',nextUrl)
+    else history.pushState({...levelRoute(state),from:previous?.page},'')
+  }
   render()
 }
 function backTo(page,slug){
@@ -1489,7 +1517,7 @@ function read() {
       nextBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M5 12h14m-6-6 6 6-6 6'}]]))
     }else if(nextLvl){
       const nextLink=add(pager,'a','','lesson-pager-card lesson-pager-next')
-      nextLink.href='../'+nextLvl+'/index.html?view=map'
+      nextLink.href=coursePrefix+nextLvl+'/'+(isHttp?'grammar/':'index.html?view=map')
       const txt=add(nextLink,'span','','lesson-pager-text')
       add(txt,'small',state.lang==='it'?'Prossimo livello':'Next level')
       add(txt,'strong',nextLvl.toUpperCase())
@@ -1705,7 +1733,7 @@ function report(r) {
     const nextLvl=nextReadyLevel()
     if(nextLvl){
       const nextLink=add(nav,'a',(state.lang==='it'?'Prossimo livello · ':'Next level · ')+nextLvl.toUpperCase()+' →','lesson-back')
-      nextLink.href='../'+nextLvl+'/index.html?view=map'
+      nextLink.href=coursePrefix+nextLvl+'/'+(isHttp?'grammar/':'index.html?view=map')
     }
   }
   if (state.pending.length) button(nav,t('retry'),()=>{delete state.run;start('review')})
@@ -1783,10 +1811,15 @@ courseSelectEl.onchange=()=>{
   if(!next||next===courseCode)return
   const targetCourse=COURSE_CATALOG.find(c=>c.code===next)
   if(targetCourse?.readyLevels?.includes(code)){
-    const viewSuffix=state.page==='hub'?'':state.page==='vocabulary'?'?view=vocabulary':state.page==='listening'?'?view=listening':'?view=grammar'
-    location.href='../../'+next+'/'+code+'/index.html'+viewSuffix
+    if(isHttp){
+      const viewPath=state.page==='hub'?'':state.page==='vocabulary'?'vocabulary/':state.page==='listening'?'listening/':'grammar/'
+      location.href=sitePrefix+next+'/'+code+'/'+viewPath
+    }else{
+      const viewSuffix=state.page==='hub'?'':state.page==='vocabulary'?'?view=vocabulary':state.page==='listening'?'?view=listening':'?view=grammar'
+      location.href='../../'+next+'/'+code+'/index.html'+viewSuffix
+    }
   }else{
-    location.href='../../'+next+'/index.html'
+    location.href=sitePrefix+next+'/index.html'
   }
 }
 function syncCourseSwitcher(){
@@ -1936,9 +1969,6 @@ function render() {
   else if(state.page==='listening') listeningView()
   else if(state.page==='map') map()
   else levelHub()
-  snapshot.hidden=state.page==='tools'
-  snapshot.textContent=u('saveBackup').replace('{level}',level)
-  snapshot.setAttribute('aria-label',snapshot.textContent)
   if(state.page==='lesson')suggest(state.slug)
   if(state.page==='quiz'){
     const ref=state.run.queue[state.run.position]
@@ -1973,15 +2003,27 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
 const params=new URLSearchParams(location.search)
 const target=location.hash.slice(1)
 const view=params.get('view')||target
+const subpath=isHttp&&levelBasePath?location.pathname.slice(levelBasePath.length):''
+const parsedSub=parseLevelSubpath(subpath,routeCtx)
 if(params.get('start')==='1'){
   const credited=new Set(placementRow()?.credited)
   const first=studyPath.find(x=>!state.scores[x.slug]&&!credited.has(x.slug))||studyPath[0]
   if(first)go('lesson',first.slug)
   else go('map')
+}else if(parsedSub){
+  if(parsedSub.page==='scenario'&&parsedSub.chapter){
+    state.scenario={chapter:parsedSub.chapter,flip:false,...(parsedSub.application?{application:parsedSub.application}:{})}
+    state.page='scenario'
+    render()
+  }else{
+    go(parsedSub.page,parsedSub.slug||state.slug)
+  }
 }else if(['hub','vocabulary','listening','map','grammar','scorecard','search','tools','contribute'].includes(view)){
   go(view==='grammar'?'map':view)
 }else if(Object.hasOwn(data.en,target))go('lesson',target)
 else render()
-history.replaceState({...levelRoute(state),from:history.state?.from},'',location.pathname)
+const initUrl=routeUrl(state)
+if(initUrl)history.replaceState({...levelRoute(state),from:history.state?.from},'',initUrl)
+else history.replaceState({...levelRoute(state),from:history.state?.from},'',location.pathname)
 routing=true
 requestAnimationFrame(()=>window.scrollTo(0,0))

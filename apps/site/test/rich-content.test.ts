@@ -82,3 +82,25 @@ it('plays a local clip without voices and allows retry after failure', async () 
     vi.unstubAllGlobals()
   }
 })
+
+it('prefers pre-generated local MP3 clip even when browser speechSynthesis is available', () => {
+  const play = vi.fn().mockResolvedValue(undefined)
+  const speak = vi.fn()
+  vi.stubGlobal('Audio', class {
+    play = play
+    pause = vi.fn()
+    constructor(public src: string) { expect(src).toBe('http://127.0.0.1:4173/audio/demo.mp3') }
+  })
+  vi.stubGlobal('speechSynthesis', { speak, cancel: vi.fn(), getVoices: () => [{ lang: 'en-GB' }] })
+  vi.stubGlobal('SpeechSynthesisUtterance', class {})
+  try {
+    setPronunciations({ 'We are ready.': 'http://127.0.0.1:4173/audio/demo.mp3' })
+    const btn = createAudioButton('We are ready.', 'en')!
+    btn.click()
+    expect(play).toHaveBeenCalledTimes(1)
+    expect(speak).not.toHaveBeenCalled()
+  } finally {
+    setPronunciations({})
+    vi.unstubAllGlobals()
+  }
+})
