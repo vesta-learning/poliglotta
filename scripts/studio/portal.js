@@ -225,6 +225,31 @@ function detachShortcuts(){
   }
 }
 
+let activeDraftDirty=false
+let activeDraftCheck=null
+function setActiveDraftDirty(dirty,checker=null){
+  activeDraftDirty=Boolean(dirty)
+  if(checker!==null)activeDraftCheck=checker
+  else if(!activeDraftDirty)activeDraftCheck=null
+}
+function hasUnsavedDraft(){
+  if(activeDraftCheck){
+    try{
+      if(activeDraftCheck())return true
+    }catch{}
+  }
+  return activeDraftDirty
+}
+function confirmLeaveDraft(){
+  if(!hasUnsavedDraft())return true
+  const ok=confirm(t('Chiudere senza salvare una revisione? Le modifiche non salvate andranno perse.','Close without saving a revision? Unsaved changes will be lost.','¿Cerrar sin guardar una revisión? Se perderán los cambios sin guardar.'))
+  if(ok)setActiveDraftDirty(false,null)
+  return ok
+}
+window.addEventListener('beforeunload',e=>{
+  if(hasUnsavedDraft()){e.preventDefault();e.returnValue=''}
+})
+
 let activeNavId=''
 let activeSubKey=''
 function setNav(navId,subItems=[],subKey=''){
@@ -238,7 +263,10 @@ function setNav(navId,subItems=[],subKey=''){
   if(subItems.length){
     subtabsNav.hidden=false
     for(const item of subItems){
-      const b=button(subtabsNav,item.label,item.action)
+      const b=button(subtabsNav,item.label,()=>{
+        if(!confirmLeaveDraft())return
+        item.action()
+      })
       if(item.key===subKey)b.setAttribute('aria-current','page')
     }
   }else{
@@ -265,6 +293,7 @@ if(!packet){
   homeLink.onclick=e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
     e.preventDefault()
+    if(!confirmLeaveDraft())return
     history.replaceState(null,'','#hub')
     openHub()
   }
@@ -393,6 +422,7 @@ function toolsSubtabs(){
 }
 
 function openReports(){
+  if(!confirmLeaveDraft())return
   if(!packet&&!canAccess('queue')){
     setNav('')
     view(t('Accesso limitato','Restricted access','Acceso restringido'))
@@ -404,6 +434,7 @@ function openReports(){
 }
 
 function openProposals(){
+  if(!confirmLeaveDraft())return
   if(!packet&&!canAccess('queue')){
     setNav('')
     view(t('Accesso limitato','Restricted access','Acceso restringido'))
@@ -415,6 +446,7 @@ function openProposals(){
 }
 
 function openScorecard(){
+  if(!confirmLeaveDraft())return
   if(!packet&&!canAccess('queue')){
     setNav('')
     view(t('Accesso limitato','Restricted access','Acceso restringido'))
@@ -426,6 +458,7 @@ function openScorecard(){
 }
 
 function openContributions(){
+  if(!confirmLeaveDraft())return
   const {role,session}=getActiveRole()
   if(!packet&&!canAccess('contributions')){
     setNav('')
@@ -439,16 +472,19 @@ function openContributions(){
 }
 
 function openArchive(){
+  if(!confirmLeaveDraft())return
   setNav('tab-tools',toolsSubtabs(),'archive')
   archiveView({main,byId,add,button,review,view})
 }
 
 function openGuide(){
+  if(!confirmLeaveDraft())return
   setNav('tab-tools',toolsSubtabs(),'guide')
   guide()
 }
 
 function home() {
+  if(!confirmLeaveDraft())return
   if(!packet)setNav('tab-courses')
   view(t('Corsi','Courses','Cursos'))
   const courseCode=de?'de':'en'
@@ -504,6 +540,7 @@ function makeHubIcon(paths){
 }
 
 function openHub(){
+  if(!confirmLeaveDraft())return
   if(!packet)setNav('')
   view('')
   const {role,isLocalDev}=getActiveRole()
@@ -577,6 +614,7 @@ function roleIconSvg(role){
   return makeSvgIcon(ROLE_ICONS[role]||ROLE_ICONS.student,'admin-role-icon',{strokeWidth:'1.9'})
 }
 function openUsers(){
+  if(!confirmLeaveDraft())return
   if(!packet)setNav('tab-users')
   view(t('Gestione Utenti','User Management','Gestión de Usuarios'))
   const {session,isLocalDev:isLocal}=getActiveRole()
@@ -962,6 +1000,7 @@ function lesson(row) {
 }
 
 function packetGuide(){
+  if(!confirmLeaveDraft())return
   setNav('help')
   view('Istruzioni per il revisore',true)
   add(main,'h2',packet.level+' · '+packet.chapter)
@@ -1147,6 +1186,7 @@ function scorecard() {
 }
 
 function review(initial,scope={}) {
+  if(!confirmLeaveDraft())return
   setNav(packet?'review':'tab-review')
   view('')
   const deck=add(main,'div','','review-deck')
@@ -1289,21 +1329,26 @@ function review(initial,scope={}) {
   function go(delta){
     const next=index+delta
     if(next<0||next>=rows.length)return
+    if(!confirmLeaveDraft())return
+    setActiveDraftDirty(false,null)
     index=next
     draw()
   }
 
   function openNewItemAuthoring(){
+    if(!confirmLeaveDraft())return
     cardSlot.replaceChildren()
     hint.hidden=true
     currentConfirm=currentWrong=currentEdit=currentStatusSelect=currentStatusReset=null
-    currentEscape=()=>{draw();return true}
+    currentEscape=()=>{if(!confirmLeaveDraft())return true;draw();return true}
 
     const card=add(cardSlot,'article','','review-card review-authoring-card')
+    setActiveDraftDirty(false,null)
+    card.addEventListener('input',()=>setActiveDraftDirty(true))
     const head=add(card,'div','','review-header-meta')
     add(head,'span',t('Nuovo elemento in bozza','New draft item','Nuevo elemento en borrador'),'review-pill review-pill-type review-draft-pill')
     const headRight=add(head,'div','','review-header-right')
-    button(headRight,t('← Torna alla revisione','← Back to review','← Volver a revisión'),()=>draw(),'portal-btn-secondary')
+    button(headRight,t('← Torna alla revisione','← Back to review','← Volver a revisión'),()=>{if(!confirmLeaveDraft())return;draw()},'portal-btn-secondary')
 
     add(card,'h2',t('Crea un nuovo esercizio o lezione','Create a new exercise or lesson','Crear nuevo ejercicio o lección'),'review-card-title')
 
@@ -1608,9 +1653,10 @@ function review(initial,scope={}) {
         syncVerdict(item,'Modifica',item.createdReason,item).catch(()=>{})
       }
       showToast(t('✓ Nuovo elemento creato in bozza','✓ New draft item created','✓ Nuevo elemento creado'),'is-good')
+      setActiveDraftDirty(false,null)
       review(item.id)
     },'primary')
-    button(submitActions,t('Annulla','Cancel','Cancelar'),()=>draw(),'portal-btn-secondary')
+    button(submitActions,t('Annulla','Cancel','Cancelar'),()=>{if(!confirmLeaveDraft())return;draw()},'portal-btn-secondary')
     titleInput.focus({preventScroll:true})
   }
 
@@ -2086,6 +2132,12 @@ function review(initial,scope={}) {
         versionWrap.append(titleSlot)
         const panelHost=add(versionWrap,'div')
         let latestDraft={...viewRec}
+        const isVersionFormDirty=()=>{
+          const panel=versionWrap.querySelector('details')
+          const checkNodes=[...(panel?panel.querySelectorAll('[data-initial]'):[]),...titleSlot.querySelectorAll('[data-initial]')]
+          return checkNodes.some(input=>input.dataset.initial!==input.value)
+        }
+        setActiveDraftDirty(false,isVersionFormDirty)
         renderStudentPreview(previewPane,latestDraft)
         versionPanel({
           parent:panelHost,
@@ -2101,10 +2153,12 @@ function review(initial,scope={}) {
           onLiveChange(nextDraft){
             latestDraft=nextDraft
             renderStudentPreview(previewPane,latestDraft)
+            setActiveDraftDirty(isVersionFormDirty(),isVersionFormDirty)
           },
           onCancel:()=>toggleEdit(),
           onSaveVersion(entry){
             isEditing=false
+            setActiveDraftDirty(false,null)
             card.classList.remove('is-editing')
             const syncPromise=syncVerdict(r,'Modifica',entry.reason,{
               ...entry.values,reason:entry.reason,sequence:entry.sequence,
@@ -2130,12 +2184,8 @@ function review(initial,scope={}) {
         if(openHistory)versionWrap.querySelector('.version-history-box')?.scrollIntoView({block:'nearest'})
         else window.scrollTo({top:scrollY,behavior:'instant'})
       }else if(isEditing){
-        if(!forceClose){
-          const panel=versionWrap.querySelector('details')
-          const checkNodes=[...(panel?panel.querySelectorAll('[data-initial]'):[]),...titleSlot.querySelectorAll('[data-initial]')]
-          const dirty=checkNodes.some(input=>input.dataset.initial!==input.value)
-          if(dirty&&!confirm(t('Chiudere senza salvare una revisione? Le modifiche non salvate andranno perse.','Close without saving a revision? Unsaved changes will be lost.','¿Cerrar sin guardar una revisión? Se perderán los cambios sin guardar.')))return
-        }
+        if(!forceClose&&!confirmLeaveDraft())return
+        setActiveDraftDirty(false,null)
         isEditing=false
         card.classList.remove('is-editing')
         currentStatusSelect=selectStatus
@@ -2331,6 +2381,10 @@ function picker(parent,label,options,value,key){
   for(const [code,name] of Object.entries(options))add(field,'option',name).value=code
   field.value=value
   field.onchange=()=>{
+    if(!confirmLeaveDraft()){
+      field.value=value
+      return
+    }
     field.onblur=null
     localStorage.setItem(key,field.value)
     location.hash=currentTabHash()
@@ -2344,6 +2398,7 @@ const dock=readingDock({
   onOpen(){},appearance(){},
   persistSettings(){writeReadingSettings(settings)},
   choose(code){
+    if(!confirmLeaveDraft())return
     if(document.querySelector('.review-card-title'))
       sessionStorage.setItem('review-return',localStorage.getItem(storage+'.last')||'')
     localStorage.setItem(STORAGE_KEYS.ui,code)
@@ -2397,8 +2452,8 @@ if(!packet&&location.protocol!=='file:'){
 }
 
 if(packet){
-  document.querySelector('#review').onclick=()=>review()
-  document.querySelector('#help').onclick=packetGuide
+  document.querySelector('#review').onclick=()=>{if(!confirmLeaveDraft())return;review()}
+  document.querySelector('#help').onclick=()=>{if(!confirmLeaveDraft())return;packetGuide()}
   review()
 }else{
   const tabMap={
@@ -2410,14 +2465,20 @@ if(packet){
   }
   for(const [sel,fn] of Object.entries(tabMap)){
     const el=document.querySelector(sel)
-    if(el)el.onclick=fn
+    if(el)el.onclick=()=>{
+      if(!confirmLeaveDraft())return
+      fn()
+    }
   }
 
   const logoEl=document.querySelector('.portal-header .logo')
   if(logoEl){
     logoEl.style.cursor='pointer'
     logoEl.title=t('Torna alla home Admin','Back to Admin Hub','Volver al inicio')
-    logoEl.onclick=openHub
+    logoEl.onclick=()=>{
+      if(!confirmLeaveDraft())return
+      openHub()
+    }
   }
   const cloudRole=getCloudSession()?.user?.ruolo||getCloudSession()?.user?.role||''
   if(location.hash==='#users'&&(!cloudRole||cloudRole==='admin'))openUsers()

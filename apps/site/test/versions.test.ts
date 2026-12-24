@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest'
-import { revise, replay, archive, latestRecordView } from '../../../scripts/studio/versions.js'
+import { revise, replay, archive, latestRecordView, diffWords } from '../../../scripts/studio/versions.js'
 
 const record = { id: 'a', revision: 'r', prompt: 'Text', it: 'Spiegazione' }
 const first = revise([], record, 0, { prompt: 'New' }, 'Reason')
@@ -119,4 +119,54 @@ it('preserves record title when an older saved version omits it', () => {
   } finally {
     globalThis.localStorage = prevStorage
   }
+})
+
+it('computes word-level LCS diffs safely across punctuation, RTL text, and oversized inputs', () => {
+  expect(diffWords('Same text', 'Same text')).toEqual([{ type: 'same', text: 'Same text' }])
+  expect(diffWords('', '')).toEqual([])
+  expect(diffWords('', 'Added')).toEqual([{ type: 'ins', text: 'Added' }])
+  expect(diffWords('Removed', '')).toEqual([{ type: 'del', text: 'Removed' }])
+
+  expect(diffWords('She is here', 'She was here')).toEqual([
+    { type: 'same', text: 'She ' },
+    { type: 'del', text: 'is' },
+    { type: 'ins', text: 'was' },
+    { type: 'same', text: ' here' },
+  ])
+
+  expect(diffWords('Hello world', 'Hello brave world')).toEqual([
+    { type: 'same', text: 'Hello ' },
+    { type: 'ins', text: 'brave ' },
+    { type: 'same', text: 'world' },
+  ])
+
+  expect(diffWords('One two three', 'One three')).toEqual([
+    { type: 'same', text: 'One ' },
+    { type: 'del', text: 'two ' },
+    { type: 'same', text: 'three' },
+  ])
+
+  expect(diffWords('Wait, stop!', 'Wait, go!')).toEqual([
+    { type: 'same', text: 'Wait, ' },
+    { type: 'del', text: 'stop' },
+    { type: 'ins', text: 'go' },
+    { type: 'same', text: '!' },
+  ])
+
+  // Mixed Arabic/RTL text with combining diacritics
+  expect(diffWords('Hello مَرْحَبًا world', 'Hello أَهْلًا world')).toEqual([
+    { type: 'same', text: 'Hello ' },
+    { type: 'del', text: 'مَرْحَبًا' },
+    { type: 'ins', text: 'أَهْلًا' },
+    { type: 'same', text: ' world' },
+  ])
+
+  // Oversized input guard (a.length * b.length > 60000) falls back safely
+  const largeA = Array.from({ length: 130 }, (_, i) => `old${i}`).join(' ')
+  const largeB = Array.from({ length: 130 }, (_, i) => `new${i}`).join(' ')
+  expect(diffWords(largeA, largeB)).toEqual([
+    { type: 'del', text: largeA },
+    { type: 'ins', text: largeB },
+  ])
+  expect(diffWords(largeA, largeA)).toEqual([{ type: 'same', text: largeA }])
 })

@@ -53,6 +53,63 @@ export function fieldLabel(record, key) {
   return labels[key] || key
 }
 
+const DIFF_TOKEN_RE = /\p{L}[\p{L}\p{M}\p{N}]*|\p{N}+|\s+|[^\p{L}\p{N}\s]+/gu
+
+export function diffWords(oldText, newText) {
+  const oldStr = String(oldText ?? '')
+  const newStr = String(newText ?? '')
+  if (oldStr === newStr) return oldStr ? [{ type: 'same', text: oldStr }] : []
+  if (!oldStr) return [{ type: 'ins', text: newStr }]
+  if (!newStr) return [{ type: 'del', text: oldStr }]
+
+  const a = oldStr.match(DIFF_TOKEN_RE) || []
+  const b = newStr.match(DIFF_TOKEN_RE) || []
+  if (a.length * b.length > 60000) {
+    return [
+      { type: 'del', text: oldStr },
+      { type: 'ins', text: newStr },
+    ]
+  }
+
+  const m = a.length
+  const n = b.length
+  const stride = n + 1
+  const dp = new Uint32Array((m + 1) * stride)
+  for (let i = m - 1; i >= 0; i--) {
+    const ai = a[i]
+    const row = i * stride
+    const nextRow = (i + 1) * stride
+    for (let j = n - 1; j >= 0; j--) {
+      if (ai === b[j]) dp[row + j] = dp[nextRow + j + 1] + 1
+      else dp[row + j] = dp[nextRow + j] >= dp[row + j + 1] ? dp[nextRow + j] : dp[row + j + 1]
+    }
+  }
+
+  const ops = []
+  const push = (type, text) => {
+    if (!text) return
+    const prev = ops[ops.length - 1]
+    if (prev && prev.type === type) prev.text += text
+    else ops.push({ type, text })
+  }
+
+  let i = 0
+  let j = 0
+  while (i < m && j < n) {
+    if (a[i] === b[j]) {
+      push('same', a[i++])
+      j++
+    } else if (dp[(i + 1) * stride + j] >= dp[i * stride + j + 1]) {
+      push('del', a[i++])
+    } else {
+      push('ins', b[j++])
+    }
+  }
+  while (i < m) push('del', a[i++])
+  while (j < n) push('ins', b[j++])
+  return ops
+}
+
 function fields(record, patch = null) {
   const present = ALL_KEYS.filter((k) => {
     const val = record?.[k]
@@ -1915,10 +1972,19 @@ export function versionPanel({
       for (const f of row?.changes || fields(record)) {
         const diffItem = add(diffGrid, 'div', '', 'version-diff-item')
         add(diffItem, 'strong', fieldLabel(record, f))
+        const diffBox = add(diffItem, 'div', '', 'verbatim')
+        const bdi = add(diffBox, 'bdi')
+        bdi.dir = 'auto'
         if (row) {
-          add(diffItem, 'del', displayVal(f, prev[f]), 'verbatim')
+          const parts = diffWords(displayVal(f, prev[f]), displayVal(f, row.values[f]))
+          for (const part of parts) {
+            if (part.type === 'del') add(bdi, 'del', part.text)
+            else if (part.type === 'ins') add(bdi, 'ins', part.text)
+            else add(bdi, 'span', part.text)
+          }
+        } else {
+          add(bdi, 'ins', displayVal(f, record[f]))
         }
-        add(diffItem, 'ins', displayVal(f, row ? row.values[f] : record[f]), 'verbatim')
       }
 
       const cardActions = add(card, 'div', '', 'version-card-actions')

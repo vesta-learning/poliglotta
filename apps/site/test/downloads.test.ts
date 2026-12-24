@@ -99,6 +99,84 @@ describe('downloadable dataset packages', () => {
     expect(readFileSync('dist/en/index.html', 'utf8')).toContain('href="../downloads/index.html"')
     expect(readFileSync('dist/en/a1/index.html', 'utf8')).toContain('../../downloads/index.html?level=')
   })
+
+  it('remains compatible with the v1 export bundle and SQLite meta contract', () => {
+    const v1Fixture = {
+      schema_version: 1,
+      language: 'en',
+      level: 'A1',
+      generated_at: '2026-01-01T00:00:00.000Z',
+      stats: {
+        lessons_count: 1,
+        chapters_count: 1,
+        questions_count: 1,
+        exam_questions_count: 0,
+        scenarios_count: 0,
+        applications_count: 0,
+        records_count: 2,
+      },
+      lessons: [
+        {
+          slug: 'be-present',
+          level: 'A1',
+          chapter_it: 'Basi',
+          chapter_en: 'Basics',
+          order: 1,
+          status: 'draft',
+          prerequisites: [],
+          title_it: 'Il verbo be',
+          title_en: 'The verb be',
+          body_it: 'Spiegazione',
+          body_en: 'Explanation',
+          writing: null,
+          questions: [
+            {
+              id: 'en-a1-be-1',
+              family: 'be-present',
+              type: 'gap',
+              task: null,
+              difficulty: 1,
+              status: 'draft',
+              prompt: 'She ___ happy.',
+              options: [],
+              answer: 'is',
+              accept: ['is'],
+              wrong_token: null,
+              explanation_it: 'Con she si usa is.',
+              explanation_en: 'Use is with she.',
+            },
+          ],
+        },
+      ],
+      exam: [],
+      scenarios: [],
+      applications: [],
+    }
+
+    const levelBundle = JSON.parse(readFileSync('dist/downloads/poliglotta-en-a1.json', 'utf8'))
+    const fixtureKeys = Object.keys(v1Fixture).sort()
+    expect(Object.keys(levelBundle).sort()).toEqual(fixtureKeys)
+    expect(levelBundle.schema_version).toBe(v1Fixture.schema_version)
+    expect(levelBundle.language).toBe(v1Fixture.language)
+    expect(levelBundle.level).toBe(v1Fixture.level)
+    expect(Object.keys(levelBundle.stats).sort()).toEqual(Object.keys(v1Fixture.stats).sort())
+    expect(Array.isArray(levelBundle.lessons)).toBe(true)
+    expect(levelBundle.lessons.length).toBeGreaterThan(0)
+    expect(Object.keys(levelBundle.lessons[0]).sort()).toEqual(Object.keys(v1Fixture.lessons[0]).sort())
+    expect(Object.keys(levelBundle.lessons[0].questions[0]).sort()).toEqual(
+      Object.keys(v1Fixture.lessons[0].questions[0]).sort(),
+    )
+
+    const db = new DatabaseSync('dist/downloads/poliglotta-all.sqlite', { readOnly: true })
+    try {
+      const schemaMeta = db.prepare("SELECT value FROM meta WHERE key = 'schema_version'").get() as
+        | { value: string }
+        | undefined
+      expect(schemaMeta?.value).toBe('1')
+    } finally {
+      db.close()
+    }
+  })
 })
 
 it('renders each tracker task exactly once in its Kanban column and uses the tracker date', () => {
