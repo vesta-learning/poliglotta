@@ -1218,10 +1218,10 @@
   {
     "id": "grammar-b1-batch-2",
     "area": "grammar",
-    "title": "Enrich 3 more plain English B1 lessons (gerund-infinitive, have-to, etc.)",
-    "status": "todo",
+    "title": "Enrich B1 result clauses, reflexives and reported questions",
+    "status": "done",
     "priority": "high",
-    "notes": "Run npm run tracker:next -- --kind rich --level B1 --limit 3. Add bilingual IT/EN Markdown table, standalone callouts, and self-check in sources/en/pilot/B1.json."
+    "notes": "Tracker-confirmed next plain lessons reason-result, reflexives and reported-questions in sources/en/pilot/B1.json. Add IT/EN tables, callouts and self-checks; preserve exercise fields and draft review status. Run tracker:sync and verify before completion. Verified bilingual authoring; human linguistic approval remains pending."
   },
   {
     "id": "grammar-b2-batch-2",

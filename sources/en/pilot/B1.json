@@ -128,7 +128,9 @@
     "answer": "where I lived",
     "alternative": "where did I live",
     "task": "Riporta la domanda “Do you work here?” posta da Ana.",
-    "model": "Ana asked me if I worked there."
+    "model": "Ana asked me if I worked there.",
+    "it": "### Riportare una domanda\n\n| Domanda diretta | Domanda riportata dopo asked |\n|---|---|\n| Where do you live? | She asked me where I lived. |\n| Do you work here? | Ana asked me if I worked there. |\n| Are you ready? | He asked whether I was ready. |\n\n[!WARNING] Nella domanda riportata usa soggetto + verbo, senza inversione o do/does/did interrogativo. Per le domande sì/no aggiungi if o whether; per le altre conserva where, when, why o la parola interrogativa adatta.\n\n[!NOTE] Dopo asked al passato, il presente passa spesso al passato. Pronomi e riferimenti come here/there dipendono da chi parla e dal contesto; il cambio di tempo non è obbligatorio se il fatto resta attuale. Una frase che riferisce la domanda termina normalmente con un punto.\n\n[!TIP] Controllo: She asked me where ___ (I / live). Nel normale resoconto al passato: **I lived**.",
+    "en": "### Reporting a question\n\n| Direct question | Report after asked |\n|---|---|\n| Where do you live? | She asked me where I lived. |\n| Do you work here? | Ana asked me if I worked there. |\n| Are you ready? | He asked whether I was ready. |\n\n[!WARNING] In a reported question, use subject + verb without inversion or question-form do/does/did. For yes/no questions, add if or whether; otherwise keep where, when, why or the appropriate question word.\n\n[!NOTE] After past-tense asked, the present often shifts to the past. Pronouns and references such as here/there depend on the speaker and context; backshift is not compulsory if the fact remains current. A statement reporting a question normally ends with a full stop.\n\n[!TIP] Check: She asked me where ___ (I / live). In a normal past-tense report: **I lived**."
   },
   "indirect-questions": {
     "status": "draft",
@@ -190,7 +192,9 @@
     "answer": "himself",
     "alternative": "him",
     "task": "Di’ che hai imparato da solo a suonare il pianoforte con teach.",
-    "model": "I taught myself to play the piano."
+    "model": "I taught myself to play the piano.",
+    "it": "### Quando soggetto e oggetto coincidono\n\n| Soggetto | Riflessivo |\n|---|---|\n| I / you (singolare) | myself / yourself |\n| he / she / it | himself / herself / itself |\n| we / you (plurale) / they | ourselves / yourselves / themselves |\n\n[!COMPARE] Leo hurt himself significa che Leo ha ferito se stesso. Leo hurt him indica un’altra persona. Il riflessivo non sostituisce normalmente il soggetto: Leo and I went out, non Leo and myself went out.\n\n[!NOTE] By myself significa da solo o senza aiuto. Un riflessivo può anche dare enfasi: I made it myself. L’inglese non richiede un riflessivo per ogni verbo che è riflessivo in italiano: I get up, non I get up myself.\n\n[!TIP] Controllo: I taught ___ to play the piano. Risposta: **myself**.",
+    "en": "### When subject and object refer to the same person\n\n| Subject | Reflexive |\n|---|---|\n| I / singular you | myself / yourself |\n| he / she / it | himself / herself / itself |\n| we / plural you / they | ourselves / yourselves / themselves |\n\n[!COMPARE] Leo hurt himself means Leo injured Leo. Leo hurt him refers to another person. A reflexive does not normally replace a subject pronoun: Leo and I went out, not Leo and myself went out.\n\n[!NOTE] By myself means alone or without help. A reflexive can also add emphasis: I made it myself. Use a reflexive only when the English verb pattern requires it, rather than translating reflexive patterns word for word.\n\n[!TIP] Check: I taught ___ to play the piano. Answer: **myself**."
   },
   "quantifiers": {
     "status": "draft",
@@ -232,7 +236,9 @@
     "answer": "such a",
     "alternative": "so a",
     "task": "Usa so e that per spiegare che eri troppo stanco per continuare.",
-    "model": "I was so tired that I couldn't go on."
+    "model": "I was so tired that I couldn't go on.",
+    "it": "### Intensità e risultato\n\n| Struttura | Esempio |\n|---|---|\n| so + aggettivo/avverbio + that | I was so tired that I stopped. |\n| such + a/an + aggettivo + nome singolare + that | It was such a long walk that we needed a rest. |\n| such + aggettivo + plurale/non numerabile + that | It was such bad weather that we stayed home. |\n\n[!WARNING] Il nome decide la struttura: so tired ma such a tiring journey. Con un nome singolare numerabile conserva a/an. Con plurali e non numerabili non aggiungere a/an.\n\n[!NOTE] That introduce qui la conseguenza. Non confondere so…that con so that usato per lo scopo: I spoke slowly so that everyone could understand.\n\n[!TIP] Controllo: It was ___ cold that the lake froze. Risposta: **so**.",
+    "en": "### Degree and result\n\n| Structure | Example |\n|---|---|\n| so + adjective/adverb + that | I was so tired that I stopped. |\n| such + a/an + adjective + singular noun + that | It was such a long walk that we needed a rest. |\n| such + adjective + plural/uncountable noun + that | It was such bad weather that we stayed home. |\n\n[!WARNING] The noun determines the pattern: so tired but such a tiring journey. With a singular countable noun, keep a/an. With plural and uncountable nouns, do not add a/an.\n\n[!NOTE] That introduces the consequence here. Do not confuse so…that with purpose so that: I spoke slowly so that everyone could understand.\n\n[!TIP] Check: It was ___ cold that the lake froze. Answer: **so**."
   },
   "gerund-subject": {
     "status": "draft",
