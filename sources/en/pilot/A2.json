@@ -205,7 +205,9 @@
     "answer": "mustn't",
     "alternative": "don't have to",
     "task": "Distingui il divieto di fumare dal fatto che non è necessario prenotare.",
-    "model": "You mustn't smoke here, but you don't have to book."
+    "model": "You mustn't smoke here, but you don't have to book.",
+    "it": "### Vietato o facoltativo?\n\n| Significato | Esempio |\n|---|---|\n| Obbligo | You must wear a helmet. |\n| Divieto | You mustn't enter. |\n| Nessun obbligo | You don't have to book. |\n\n[!NOTE] Mustn't significa che l'azione è vietata. Don't have to significa che non è necessaria, ma resta permessa. Dopo must o mustn't usa il verbo base senza to e senza -s.\n\n[!TIP] Parking is forbidden. You ___ park here. Risposta: **mustn't**.",
+    "en": "### Forbidden or optional?\n\n| Meaning | Example |\n|---|---|\n| Obligation | You must wear a helmet. |\n| Prohibition | You mustn't enter. |\n| No obligation | You don't have to book. |\n\n[!NOTE] Mustn't means the action is forbidden. Don't have to means it is unnecessary but still allowed. After must or mustn't, use a base verb without to or -s.\n\n[!TIP] Parking is forbidden. You ___ park here. Answer: **mustn't**."
   },
   "purpose": {
     "status": "draft",
@@ -214,7 +216,9 @@
     "answer": "to buy",
     "alternative": "for buy",
     "task": "Spiega che sei andato alla posta per inviare un pacco.",
-    "model": "I went to the post office to send a parcel."
+    "model": "I went to the post office to send a parcel.",
+    "it": "### Spiegare lo scopo\n\n| Forma | Esempio |\n|---|---|\n| to + verbo base | I went out to buy bread. |\n| for + nome | I went out for bread. |\n\n[!NOTE] Per spiegare perché fai un'azione usa to + verbo base: to send a parcel, non for send a parcel. In questi esempi il soggetto dell'azione principale e di quella espressa dall'infinito è lo stesso.\n\n[!TIP] We went to the station ___ (meet) Anna. Risposta: **to meet**.",
+    "en": "### Explaining purpose\n\n| Form | Example |\n|---|---|\n| to + base verb | I went out to buy bread. |\n| for + noun | I went out for bread. |\n\n[!NOTE] To explain why you do something, use to + base verb: to send a parcel, not for send a parcel. In these examples, the subject of the main action and the infinitive action is the same.\n\n[!TIP] We went to the station ___ (meet) Anna. Answer: **to meet**."
   },
   "participles": {
     "status": "draft",
@@ -234,7 +238,9 @@
     "answer": "seen",
     "alternative": "saw",
     "task": "Chiedi se il tuo amico ha mai dormito in una tenda.",
-    "model": "Have you ever slept in a tent?"
+    "model": "Have you ever slept in a tent?",
+    "it": "### Esperienze fino a oggi\n\n| Tipo | Forma |\n|---|---|\n| + | I have seen a whale. |\n| − | She hasn't seen a whale. |\n| ? | Have you ever seen a whale? |\n| Breve | Yes, I have. / No, I haven't. |\n\n[!NOTE] Usa have/has + participio per chiedere di esperienze fino ad adesso senza una data conclusa. Con yesterday o last year usa il past simple: Did you see a whale last year? Il participio è seen, non saw.\n\n[!TIP] Has she ever ___ (sleep) in a tent? Risposta: **slept**.",
+    "en": "### Experiences up to now\n\n| Type | Form |\n|---|---|\n| + | I have seen a whale. |\n| − | She hasn't seen a whale. |\n| ? | Have you ever seen a whale? |\n| Short | Yes, I have. / No, I haven't. |\n\n[!NOTE] Use have/has + participle to ask about experiences up to now without a finished date. With yesterday or last year, use the past simple: Did you see a whale last year? The participle is seen, not saw.\n\n[!TIP] Has she ever ___ (sleep) in a tent? Answer: **slept**."
   },
   "recent-results": {
     "status": "draft",
@@ -243,7 +249,9 @@
     "answer": "left",
     "alternative": "leave",
     "task": "Annuncia che il tuo volo è appena atterrato.",
-    "model": "My flight has just landed."
+    "model": "My flight has just landed.",
+    "it": "### Un risultato rilevante adesso\n\n| Forma | Esempio |\n|---|---|\n| have/has + just + participio | The train has just left. |\n| has + participio | My flight has landed. |\n\n[!NOTE] Just significa appena e qui si trova tra have/has e participio. Il risultato conta adesso: il treno è partito, quindi non possiamo salirci. Con un momento passato concluso usa il past simple: The train left ten minutes ago.\n\n[!TIP] The flight has just ___ (land). Risposta: **landed**.",
+    "en": "### A result relevant now\n\n| Form | Example |\n|---|---|\n| have/has + just + participle | The train has just left. |\n| has + participle | My flight has landed. |\n\n[!NOTE] Just means a short time ago and here goes between have/has and the participle. The result matters now: the train has left, so we cannot board it. With a finished past time, use the past simple: The train left ten minutes ago.\n\n[!TIP] The flight has just ___ (land). Answer: **landed**."
   },
   "duration": {
     "status": "draft",
@@ -263,7 +271,9 @@
     "answer": "hers",
     "alternative": "her",
     "task": "Distingui il tuo libro dal suo senza ripetere book.",
-    "model": "This book is mine and that one is hers."
+    "model": "This book is mine and that one is hers.",
+    "it": "### Possesso senza ripetere il nome\n\n| Con nome | Senza nome |\n|---|---|\n| my book | mine |\n| your book | yours |\n| his book | his |\n| her book | hers |\n| our book | ours |\n| their book | theirs |\n\n[!NOTE] Il possessivo autonomo sostituisce possessivo e nome: her umbrella diventa hers. Non aggiungere un apostrofo a hers, yours, ours o theirs.\n\n[!TIP] This pen belongs to me. It is ___. Risposta: **mine**.",
+    "en": "### Possession without repeating the noun\n\n| With a noun | Without a noun |\n|---|---|\n| my book | mine |\n| your book | yours |\n| his book | his |\n| her book | hers |\n| our book | ours |\n| their book | theirs |\n\n[!NOTE] A possessive pronoun replaces the possessive determiner and noun: her umbrella becomes hers. Do not add an apostrophe to hers, yours, ours or theirs.\n\n[!TIP] This pen belongs to me. It is ___. Answer: **mine**."
   },
   "indefinites": {
     "status": "draft",
@@ -294,7 +304,9 @@
     "answer": "who",
     "alternative": "which",
     "task": "Definisci un insegnante con una relativa introdotta da who.",
-    "model": "A teacher is someone who helps people learn."
+    "model": "A teacher is someone who helps people learn.",
+    "it": "### Identificare persone e cose\n\n| Riferimento | Esempio |\n|---|---|\n| Persona | A baker is someone who makes bread. |\n| Cosa | A key is something which opens a lock. |\n| Entrambi | A tool that cuts wood. / A person that helps us. |\n\n[!NOTE] Nelle relative che identificano il nome, who si riferisce a persone e which a cose; that può sostituirli. Se il pronome è soggetto, non ometterlo e non ripetere il soggetto: a person who helps, non a person who she helps.\n\n[!TIP] A mechanic is someone ___ repairs cars. Risposta: **who** oppure **that**.",
+    "en": "### Identifying people and things\n\n| Reference | Example |\n|---|---|\n| Person | A baker is someone who makes bread. |\n| Thing | A key is something which opens a lock. |\n| Both | A tool that cuts wood. / A person that helps us. |\n\n[!NOTE] In defining relative clauses, who refers to people and which to things; that can replace them. If the pronoun is the subject, do not omit it or repeat the subject: a person who helps, not a person who she helps.\n\n[!TIP] A mechanic is someone ___ repairs cars. Answer: **who** or **that**."
   },
   "verb-patterns": {
     "status": "draft",

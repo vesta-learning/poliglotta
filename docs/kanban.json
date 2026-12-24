@@ -1674,10 +1674,10 @@
   {
     "id": "grammar-a2-batch-7",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
     "title": "Enrich 3 more plain English A2 lessons with structured tables and callouts",
-    "notes": "Run npm run tracker:next -- --kind rich --level A2 --limit 5, enrich 3 lessons with standalone [!TIP]/[!NOTE]/[!WARNING]/[!COMPARE] callouts and markdown tables, then run npm run tracker:sync and npm run verify."
+    "notes": "Enrich possessive-pronouns, present-perfect and prohibition in sources/en/pilot/A2.json with IT/EN tables, callouts and self-checks. Preserve exercise data and pending human review; run tracker:sync and verify. Bilingual authoring completed; original exercises preserved. Human linguistic approval remains pending."
   },
   {
     "id": "grammar-b1-batch-6",
@@ -1782,5 +1782,13 @@
     "priority": "medium",
     "title": "Expand scripts/ui/account.js from IT/EN-only t() to full 15-locale coverage",
     "notes": "Account signup/login, recovery code, pg_pat_* token panel, cloud sync, and community votes drawer currently use binary IT/EN strings. Move copy to shared UI dictionary supporting all 15 locales."
+  },
+  {
+    "id": "grammar-a2-batch-8",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Enrich A2 purpose, recent results and basic relative clauses",
+    "notes": "Tracker-confirmed plain lessons purpose, recent-results and relative-basic in sources/en/pilot/A2.json. Add IT/EN tables, callouts and self-checks. Preserve exercises and draft review status; verify before completion. Bilingual authoring completed; original exercises preserved. Human linguistic approval remains pending."
   }
 ]
