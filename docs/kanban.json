@@ -75,9 +75,9 @@
     "id": "deploy-admin-d1",
     "area": "infra",
     "title": "Deploy online Admin Worker (admin.poliglotta.org) on Cloudflare Workers + D1",
-    "status": "blocked",
+    "status": "done",
     "priority": "high",
-    "notes": "Pending owner confirmation on Cloudflare Workers/D1 provisioning and Access policy."
+    "notes": "Live at https://admin.poliglotta.org bound to D1 poliglotta-admin-db; automated on push to main via .github/workflows/release.yml. Scope Zero Trust Access to /admin so /api/* stays reachable by poliglotta.org and LLMs."
   },
   {
     "id": "translate-explanations-de-es-fr",
