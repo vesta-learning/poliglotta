@@ -317,8 +317,16 @@
   dialog.setAttribute('aria-labelledby', 'account-dialog-title')
   document.body.append(dialog)
 
+  var lastOpener = null
   dialog.addEventListener('click', function (e) {
     if (e.target === dialog) dialog.close()
+  })
+  dialog.addEventListener('close', function () {
+    var opener = lastOpener
+    lastOpener = null
+    if (opener && opener.isConnected && typeof opener.focus === 'function') {
+      opener.focus()
+    }
   })
 
   var activeTab = 'login'
@@ -1111,6 +1119,209 @@
       })
     }
 
+    // Community Crowd-Vote UI (available to ALL signed-in users)
+    var crowdSec = el(shell, 'details', '', 'account-section account-crowd-box')
+    el(crowdSec, 'summary', t('Voti comunità', 'Community votes'))
+    el(
+      crowdSec,
+      'small',
+      t(
+        'Aiuta a valutare i contributi in attesa con il tuo voto.',
+        'Help evaluate pending contributions with your vote.'
+      ),
+      'account-hint'
+    )
+    var crowdToolbar = el(crowdSec, 'div', '', 'account-actions')
+    var crowdRefreshBtn = el(crowdToolbar, 'button', t('Aggiorna', 'Refresh'), 'account-mini-btn')
+    crowdRefreshBtn.type = 'button'
+    var crowdStatus = el(crowdSec, 'p', '', 'account-status')
+    crowdStatus.setAttribute('role', 'status')
+    var crowdList = el(crowdSec, 'div', '', 'account-crowd-list')
+    var crowdSeq = 0
+
+    function firstFieldSnippet(fields) {
+      if (!fields || typeof fields !== 'object') return ''
+      var keys = Object.keys(fields)
+      for (var i = 0; i < keys.length; i++) {
+        var val = fields[keys[i]]
+        if (val === null || val === undefined) continue
+        var text = typeof val === 'string'
+          ? val
+          : (typeof val === 'number' || typeof val === 'boolean' ? String(val) : '')
+        if (!text) {
+          try { text = JSON.stringify(val) } catch (e) { text = String(val) }
+        }
+        var trimmed = text.replace(/\s+/g, ' ').trim()
+        if (!trimmed) continue
+        return trimmed.length > 140 ? trimmed.slice(0, 139) + '…' : trimmed
+      }
+      return ''
+    }
+
+    function renderCrowdItems(items) {
+      crowdList.replaceChildren()
+      if (!items.length) {
+        el(
+          crowdList,
+          'small',
+          t('Nessun contributo in attesa.', 'No pending contributions.'),
+          'account-hint'
+        )
+        return
+      }
+      items.forEach(function (sub) {
+        var card = el(crowdList, 'div', '', 'account-section')
+        card.style.marginTop = '0.5rem'
+
+        var metaRow = el(card, 'div', '', 'account-rep-badges')
+        var metaParts = []
+        if (sub.target_id) metaParts.push(String(sub.target_id))
+        var courseLevel = [
+          sub.course ? String(sub.course).toUpperCase() : '',
+          sub.level ? String(sub.level).toUpperCase() : '',
+        ].filter(Boolean).join(' ')
+        if (courseLevel) metaParts.push(courseLevel)
+        if (sub.source_locale || sub.target_locale) {
+          metaParts.push((sub.source_locale || '?') + ' → ' + (sub.target_locale || '?'))
+        }
+        el(metaRow, 'strong', metaParts.join(' · ') || String(sub.id || ''))
+
+        var pillRow = el(card, 'div', '', 'account-rep-badges')
+        pillRow.style.marginTop = '0.25rem'
+        var ccOk = sub.cc_status === 'verified'
+        var ccPill = el(
+          pillRow,
+          'span',
+          ccOk
+            ? t('CC BY 4.0 · Verificata', 'CC BY 4.0 · Verified')
+            : t('CC BY 4.0 · Da verificare', 'CC BY 4.0 · Check'),
+          ccOk ? 'level-badge-pill' : 'account-role-badge'
+        )
+        if (!ccOk && sub.cc_status) ccPill.title = String(sub.cc_status)
+
+        var aiLabel = sub.ai_assisted
+          ? (sub.tool_name ? 'AI · ' + String(sub.tool_name) : 'AI')
+          : t('Umano', 'Human')
+        el(pillRow, 'span', aiLabel, 'account-role-badge')
+
+        var snippet = firstFieldSnippet(sub.fields)
+        if (snippet) {
+          var snippetEl = el(card, 'p', snippet, 'account-hint')
+          snippetEl.style.margin = '0.35rem 0'
+        }
+
+        var voteRow = el(card, 'div', '', 'account-actions')
+        var approveBtn = el(voteRow, 'button', t('+1 Approva', '+1 Approve'), 'account-mini-btn')
+        approveBtn.type = 'button'
+        var rejectBtn = el(voteRow, 'button', t('-1 Rifiuta', '-1 Reject'), 'account-mini-btn')
+        rejectBtn.type = 'button'
+
+        function sendCrowdVote(vote) {
+          approveBtn.disabled = true
+          rejectBtn.disabled = true
+          setStatus(crowdStatus, t('Invio voto…', 'Sending vote…'), '')
+          apiFetch('/api/contrib/submissions/' + encodeURIComponent(String(sub.id)) + '/vote', {
+            method: 'POST',
+            body: { vote: vote },
+          })
+            .then(function (out) {
+              if (!out || !out.res) {
+                setStatus(crowdStatus, unreachableMessage(), 'error')
+                approveBtn.disabled = false
+                rejectBtn.disabled = false
+                return
+              }
+              if (out.res.status === 401) {
+                setStatus(crowdStatus, t('Accesso richiesto. Effettua nuovamente il login.', 'Sign in required. Please sign in again.'), 'error')
+                approveBtn.disabled = false
+                rejectBtn.disabled = false
+                return
+              }
+              if (out.res.status === 404) {
+                setStatus(crowdStatus, t('Coda voti non disponibile al momento.', 'Voting queue is currently unavailable.'), 'error')
+                approveBtn.disabled = false
+                rejectBtn.disabled = false
+                return
+              }
+              if (!out.res.ok) {
+                setStatus(
+                  crowdStatus,
+                  (out.data && out.data.error) || t('Impossibile inviare il voto.', 'Unable to submit vote.'),
+                  'error'
+                )
+                approveBtn.disabled = false
+                rejectBtn.disabled = false
+                return
+              }
+              var feedback = vote === 'approve'
+                ? t('Voto registrato (+1).', 'Vote recorded (+1).')
+                : t('Voto registrato (-1).', 'Vote recorded (-1).')
+              loadCrowdVotes(feedback)
+            })
+            .catch(function () {
+              setStatus(crowdStatus, unreachableMessage(), 'error')
+              approveBtn.disabled = false
+              rejectBtn.disabled = false
+            })
+        }
+
+        approveBtn.onclick = function () { sendCrowdVote('approve') }
+        rejectBtn.onclick = function () { sendCrowdVote('reject') }
+      })
+    }
+
+    function loadCrowdVotes(successMsg) {
+      var seq = ++crowdSeq
+      crowdRefreshBtn.disabled = true
+      if (!successMsg) setStatus(crowdStatus, t('Caricamento…', 'Loading…'), '')
+      apiFetch('/api/contrib/submissions?status=pending&limit=6', { method: 'GET' })
+        .then(function (out) {
+          if (seq !== crowdSeq) return
+          if (!out || !out.res) {
+            crowdList.replaceChildren()
+            setStatus(crowdStatus, unreachableMessage(), 'error')
+            return
+          }
+          if (out.res.status === 401) {
+            crowdList.replaceChildren()
+            setStatus(crowdStatus, t('Accesso richiesto. Effettua nuovamente il login.', 'Sign in required. Please sign in again.'), 'error')
+            return
+          }
+          if (out.res.status === 404) {
+            crowdList.replaceChildren()
+            setStatus(crowdStatus, t('Coda voti non disponibile al momento.', 'Voting queue is currently unavailable.'), 'error')
+            return
+          }
+          if (!out.res.ok || !out.data) {
+            crowdList.replaceChildren()
+            setStatus(
+              crowdStatus,
+              (out.data && out.data.error) || t('Impossibile caricare i contributi.', 'Unable to load contributions.'),
+              'error'
+            )
+            return
+          }
+          var items = Array.isArray(out.data.submissions) ? out.data.submissions : []
+          renderCrowdItems(items)
+          if (successMsg) {
+            setStatus(crowdStatus, successMsg, 'ok')
+          } else {
+            setStatus(crowdStatus, '', '')
+          }
+        })
+        .catch(function () {
+          if (seq !== crowdSeq) return
+          crowdList.replaceChildren()
+          setStatus(crowdStatus, unreachableMessage(), 'error')
+        })
+        .finally(function () {
+          if (seq === crowdSeq) crowdRefreshBtn.disabled = false
+        })
+    }
+
+    crowdRefreshBtn.onclick = function () { loadCrowdVotes() }
+    crowdSec.ontoggle = function () { if (crowdSec.open) loadCrowdVotes() }
+
     // Opt-in public profile section
     var profSec = el(shell, 'form', '', 'account-section account-form')
     el(profSec, 'h3', t('Profilo pubblico (opzionale)', 'Public profile (opt-in)'))
@@ -1320,7 +1531,10 @@
   function openAccount(tab) {
     if (tab === 'login' || tab === 'register' || tab === 'recover') activeTab = tab
     renderDialog()
-    if (!dialog.open) dialog.showModal()
+    if (!dialog.open) {
+      lastOpener = document.activeElement
+      dialog.showModal()
+    }
   }
 
   trigger.onclick = function () { openAccount() }
