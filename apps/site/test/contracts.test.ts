@@ -334,7 +334,7 @@ describe('architectural contracts and invariants', () => {
       ['dist/en/a1/index.html', studioHtml],
     ]) {
       expect(html, label).toContain('mission/index.html')
-      expect(html, label).toContain('mission/index.html#license')
+      expect(html, label).not.toContain('mission/index.html#license')
       expect(html, label).toContain('https://pierspad.com')
       expect(html, label).not.toContain('Poliglotta · GitHub')
     }

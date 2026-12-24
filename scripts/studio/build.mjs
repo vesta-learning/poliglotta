@@ -225,7 +225,6 @@ function portalPage(payload,header,iconHref='favicon.svg'){
       {href:'https://github.com/vesta-learning/poliglotta/blob/main/docs/ARCHITECTURE.md',icon:ICONS.book,label:'Architettura & Contratti',external:true},
       {href:'https://poliglotta.org/downloads/index.html',icon:ICONS.dataset,label:'Dataset & Schema',external:true},
       {href:'https://poliglotta.org/mission/index.html',icon:ICONS.mission,label:'Manifesto',external:true},
-      {href:'https://poliglotta.org/mission/index.html#license',icon:ICONS.license,label:'CC BY 4.0 · MIT',external:true},
       {href:'https://pierspad.com',icon:'<img class="footer-avatar" src="https://poliglotta.org/pierspad.webp" alt="" width="18" height="18" loading="lazy">',label:'pierspad.com',external:true},
     ],
     actionsHtml:'<div class="footer-actions"><span class="portal-footer-meta">Area Staff · Console editoriale</span></div>',
