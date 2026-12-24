@@ -1310,5 +1310,301 @@
     "status": "done",
     "priority": "low",
     "notes": "Added SOFT_GZIP_BUDGET_KB = 350 (--budget-kb=<N>) soft warnings to scripts/dev/measure-payload.mjs with JSON warnings array and GitHub Actions ::warning:: output."
+  },
+  {
+    "id": "contrib-git-pr-bridge",
+    "area": "api",
+    "status": "todo",
+    "priority": "high",
+    "title": "Export approved D1 community contributions into Git PR-ready patches",
+    "notes": "Add scripts/dev/export-approved-contrib.mjs reading approved rows from /api/contrib/submissions (or D1 snapshot), writing canonical content/ or sources/ files with source_hash, validating via npm run validate, and outputting a git patch summary without auto-pushing."
+  },
+  {
+    "id": "cloud-sync-conflict-merge",
+    "area": "privacy",
+    "status": "todo",
+    "priority": "high",
+    "title": "Merge remote cloud progress non-destructively using session.js mergeProgress",
+    "notes": "In scripts/ui/account.js pull handler, replace blind localStorage overwrite with union/local-wins merge for polyglotta.studio.*, polyglotta.vocab.* (SRS timestamps), and polyglotta.listening.* keys while preserving legacy backups."
+  },
+  {
+    "id": "contrib-onboarding-wizard",
+    "area": "docs",
+    "status": "todo",
+    "priority": "high",
+    "title": "Add step-by-step learner & LLM contributor guide card inside dist/api/",
+    "notes": "Expand scripts/dev/api-page.mjs with clear side-by-side flows: (1) guest/normal user voting, (2) pg_pat_* LLM API flow, and (3) GitHub fork + kanban PR flow, noting Cloudflare Access status and approval steps."
+  },
+  {
+    "id": "admin-conflict-base-revision",
+    "area": "admin",
+    "status": "todo",
+    "priority": "high",
+    "title": "Check base revision hash before saving concurrent edits in D1/local admin",
+    "notes": "In apps/admin/src/routes/revisions.ts and scripts/studio/admin-server.mjs, reject stale saves with HTTP 409 returning both payloads so scripts/studio/portal.js can show a diff recovery dialog instead of silently overwriting."
+  },
+  {
+    "id": "qa-en-a1-ch1-intro",
+    "area": "content",
+    "status": "todo",
+    "priority": "high",
+    "title": "Editorial QA English A1 Chapter 1 (Introductions) for ambiguity & answers",
+    "notes": "Audit pronouns, be-positive, be-negative, be-questions under content/en/in/{it,en}/taxonomy/ and content/en/questions/. Verify accepted variants, distractors, and bilingual explanations; preserve line 1 and > quotes; run npm run verify."
+  },
+  {
+    "id": "qa-en-a1-ch2-objects",
+    "area": "content",
+    "status": "todo",
+    "priority": "high",
+    "title": "Editorial QA English A1 Chapter 2 (Objects) for ambiguity & answers",
+    "notes": "Audit articles-basic, definite-article, plurals, irregular-plurals, demonstratives under content/en/. Document multi-answer items and verify npm run validate && npm test pass."
+  },
+  {
+    "id": "qa-en-a1-ch3-habits",
+    "area": "content",
+    "status": "todo",
+    "priority": "high",
+    "title": "Editorial QA English A1 Chapter 3 (Habits) for ambiguity & answers",
+    "notes": "Audit present-simple, third-person-y, frequency items under content/en/questions/ and explanations. Ensure zero hint leaks and clear IT/EN feedback; run npm run verify."
+  },
+  {
+    "id": "qa-en-a1-ch4-conversation",
+    "area": "content",
+    "status": "todo",
+    "priority": "high",
+    "title": "Editorial QA English A1 Chapter 4 (Conversation) for ambiguity & answers",
+    "notes": "Audit wh-questions, short-answers, question forms under content/en/. Confirm exam indices 0-1 (chapter) and 2-3 (final) remain distinct from practice; run npm run verify."
+  },
+  {
+    "id": "qa-en-a1-ch5-people",
+    "area": "content",
+    "status": "todo",
+    "priority": "high",
+    "title": "Editorial QA English A1 Chapter 5 (People and things) for ambiguity & answers",
+    "notes": "Audit possessives, have-got, adjectives, object-pronouns under content/en/. Check BrE/AmE variants and preserve > quotes; run npm run verify."
+  },
+  {
+    "id": "qa-en-a1-ch6-home",
+    "area": "content",
+    "status": "todo",
+    "priority": "high",
+    "title": "Editorial QA English A1 Chapter 6 (Home and shopping) for ambiguity & answers",
+    "notes": "Audit existence, countability, much-many, some-any under content/en/. Verify distractors cannot be grammatically valid alternatives; run npm run verify."
+  },
+  {
+    "id": "qa-en-a1-ch7-day",
+    "area": "content",
+    "status": "todo",
+    "priority": "high",
+    "title": "Editorial QA English A1 Chapter 7 (A day in your life) for ambiguity & answers",
+    "notes": "Audit time prepositions, routines, adverbs under content/en/. Verify bilingual consistency and run npm run verify."
+  },
+  {
+    "id": "qa-en-a1-ch8-actions",
+    "area": "content",
+    "status": "todo",
+    "priority": "high",
+    "title": "Editorial QA English A1 Chapter 8 (Actions) for ambiguity & answers",
+    "notes": "Audit can, imperative, continuous, likes, basic-linkers under content/en/. Keep line 1 and > quotes intact (examples.size===92); run npm run verify."
+  },
+  {
+    "id": "grammar-a2-batch-3",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "high",
+    "title": "Enrich 3 plain EN A2 lessons: equality, first-conditional, indefinite-place",
+    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone [!TIP]/[!WARNING] callouts, and self-checks for equality, first-conditional, indefinite-place. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-a2-batch-4",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "high",
+    "title": "Enrich 3 plain EN A2 lessons: indefinites, manner, movement",
+    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for indefinites, manner, movement. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-a2-batch-5",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "high",
+    "title": "Enrich 3 plain EN A2 lessons: obligation, participles, past-be",
+    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for obligation, participles, past-be. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-a2-batch-6",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "high",
+    "title": "Enrich 3 plain EN A2 lessons: past-questions, past-simple, phrasal-intro",
+    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for past-questions, past-simple, phrasal-intro. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-b1-batch-3",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Enrich 3 plain EN B1 lessons: gerund-subject, get-used-to, indirect-questions",
+    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for gerund-subject, get-used-to, indirect-questions. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-b1-batch-4",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Enrich 3 plain EN B1 lessons: nondefining-relative, other-another, participial-adjectives",
+    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for nondefining-relative, other-another, participial-adjectives. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-b1-batch-5",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Enrich 3 plain EN B1 lessons: passive, past-ability, past-perfect",
+    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for passive, past-ability, past-perfect. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-b2-batch-3",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Enrich 3 plain EN B2 lessons: connectors, degree, determiners",
+    "notes": "Edit sources/en/pilot/B2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for connectors, degree, determiners. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-b2-batch-4",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Enrich 3 plain EN B2 lessons: future-in-past, future-perfect, future-perfect-continuous",
+    "notes": "Edit sources/en/pilot/B2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for future-in-past, future-perfect, future-perfect-continuous. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-b2-batch-5",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Enrich 3 plain EN B2 lessons: mixed-conditionals, modal-perfect, noun-clauses",
+    "notes": "Edit sources/en/pilot/B2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for mixed-conditionals, modal-perfect, noun-clauses. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-c1-batch-3",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Enrich 3 plain EN C1 lessons: agreement-complex, bound-relatives, complex-np",
+    "notes": "Edit sources/en/pilot/C1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for agreement-complex, bound-relatives, complex-np. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-c1-batch-4",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Enrich 3 plain EN C1 lessons: concessive-fronting, conditional-inversion, dependent-prepositions",
+    "notes": "Edit sources/en/pilot/C1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for concessive-fronting, conditional-inversion, dependent-prepositions. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-c2-batch-3",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "low",
+    "title": "Enrich 3 plain EN C2 lessons: compression-loss, conditional-scope, counterfactual-chain",
+    "notes": "Edit sources/en/pilot/C2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for compression-loss, conditional-scope, counterfactual-chain. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "grammar-c2-batch-4",
+    "area": "grammar",
+    "status": "todo",
+    "priority": "low",
+    "title": "Enrich 3 plain EN C2 lessons: evidential-distance, focus-scope, information-flow",
+    "notes": "Edit sources/en/pilot/C2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for evidential-distance, focus-scope, information-flow. Run npm run tracker:sync && npm run verify."
+  },
+  {
+    "id": "explain-de-batch-3",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "high",
+    "title": "Draft 3 EN A1 explanations in German: can, continuous, countability",
+    "notes": "Create sources/en/translations/de/items/{can,continuous,countability}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
+  },
+  {
+    "id": "explain-de-batch-4",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Draft 3 EN A1 explanations in German: definite-article, demonstratives, existence",
+    "notes": "Create sources/en/translations/de/items/{definite-article,demonstratives,existence}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
+  },
+  {
+    "id": "explain-es-batch-3",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "high",
+    "title": "Draft 3 EN A1 explanations in Spanish: can, continuous, countability",
+    "notes": "Create sources/en/translations/es/items/{can,continuous,countability}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
+  },
+  {
+    "id": "explain-es-batch-4",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Draft 3 EN A1 explanations in Spanish: definite-article, demonstratives, existence",
+    "notes": "Create sources/en/translations/es/items/{definite-article,demonstratives,existence}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
+  },
+  {
+    "id": "explain-fr-batch-3",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "high",
+    "title": "Draft 3 EN A1 explanations in French: can, continuous, countability",
+    "notes": "Create sources/en/translations/fr/items/{can,continuous,countability}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
+  },
+  {
+    "id": "explain-fr-batch-4",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Draft 3 EN A1 explanations in French: definite-article, demonstratives, existence",
+    "notes": "Create sources/en/translations/fr/items/{definite-article,demonstratives,existence}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
+  },
+  {
+    "id": "de-a2-vocab-20",
+    "area": "vocabulary",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Add 20 high-frequency German A2 vocabulary entries in level-modules.mjs",
+    "notes": "Create DE_A2_VOCAB with 20 unique de-a2-* entries (noun articles der/die/das, IT/EN glosses, original examples), wire into getLevelModules and getCourseVocabularyIndex, and log in sources/de/SOURCES.md."
+  },
+  {
+    "id": "de-a2-listening-3",
+    "area": "listening",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Add 3 verified free German A2 listening links in DE_LISTENING.A2",
+    "notes": "Add link-only free public German A2 resources (e.g. DW Nicos Weg A2, Easy German, Slow German) in scripts/studio/level-modules.mjs and document in sources/de/SOURCES.md."
+  },
+  {
+    "id": "es-sources-and-syllabus",
+    "area": "curriculum",
+    "status": "todo",
+    "priority": "low",
+    "title": "Create sources/es/SOURCES.md and CEFR A1 syllabus skeleton",
+    "notes": "Follow docs/NEW_LANGUAGE_GUIDE.md to document CC BY 4.0 / public-domain Spanish references and draft an unpublished A1 DAG skeleton (ready:false)."
+  },
+  {
+    "id": "fr-sources-and-syllabus",
+    "area": "curriculum",
+    "status": "todo",
+    "priority": "low",
+    "title": "Create sources/fr/SOURCES.md and CEFR A1 syllabus skeleton",
+    "notes": "Follow docs/NEW_LANGUAGE_GUIDE.md to document CC BY 4.0 / public-domain French references and draft an unpublished A1 DAG skeleton (ready:false)."
+  },
+  {
+    "id": "it-sources-and-syllabus",
+    "area": "curriculum",
+    "status": "todo",
+    "priority": "low",
+    "title": "Create sources/it/SOURCES.md and CEFR A1 syllabus skeleton",
+    "notes": "Follow docs/NEW_LANGUAGE_GUIDE.md to document CC BY 4.0 / public-domain Italian references and draft an unpublished A1 DAG skeleton (ready:false)."
   }
 ]
