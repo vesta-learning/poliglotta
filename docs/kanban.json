@@ -1682,10 +1682,10 @@
   {
     "id": "grammar-b1-batch-6",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
     "title": "Enrich 3 more plain English B1 lessons with structured tables and callouts",
-    "notes": "Run npm run tracker:next -- --kind rich --level B1 --limit 5, enrich 3 lessons with standalone callouts and markdown tables, then run npm run tracker:sync and npm run verify."
+    "notes": "Enrich perfect-continuous, phrasal-transitivity and possibility in sources/en/pilot/B1.json with IT/EN tables, callouts and self-checks. Preserve exercise data and pending teacher review. Run tracker:sync and verify before completion. Verified bilingual rich explanations; all exercises and draft review status preserved. Human linguistic approval remains pending."
   },
   {
     "id": "i18n-ui-rtl-audit-ar",

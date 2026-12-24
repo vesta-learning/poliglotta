@@ -17,7 +17,9 @@
     "answer": "washing",
     "alternative": "washed",
     "task": "Sei sporco di vernice. Spiega quale attività stavi facendo fino a poco fa.",
-    "model": "I've been painting the kitchen."
+    "model": "I've been painting the kitchen.",
+    "it": "### Attività e durata fino a ora\n\n| Struttura | Esempio |\n|---|---|\n| have/has + been + -ing | I've been washing the car. |\n| since + inizio | She's been studying since nine. |\n| for + durata | We've been waiting for an hour. |\n\n[!COMPARE] I've washed the car mette a fuoco il risultato. I've been washing the car mette a fuoco l’attività, anche se appena interrotta: le maniche bagnate ne sono una conseguenza visibile.\n\n[!WARNING] Mantieni tutti i pezzi: have/has + been + verbo in -ing. Non usare il participio washed dopo been in questa costruzione attiva. Con verbi di stato come know si usa normalmente il perfect semplice: I've known her for years.\n\n[!TIP] Controllo: She has been ___ (paint) the kitchen for two hours. Risposta: **painting**.",
+    "en": "### Activity and duration up to now\n\n| Structure | Example |\n|---|---|\n| have/has + been + -ing | I've been washing the car. |\n| since + starting point | She's been studying since nine. |\n| for + duration | We've been waiting for an hour. |\n\n[!COMPARE] I've washed the car focuses on the result. I've been washing the car focuses on the activity, even if it has just stopped: wet sleeves are visible evidence of it.\n\n[!WARNING] Keep all the parts: have/has + been + an -ing verb. Do not use the participle washed after been in this active pattern. State verbs such as know normally use the simple perfect: I've known her for years.\n\n[!TIP] Check: She has been ___ (paint) the kitchen for two hours. Answer: **painting**."
   },
   "past-perfect": {
     "status": "draft",
@@ -106,7 +108,9 @@
     "answer": "stay",
     "alternative": "to stay",
     "task": "Spiega che forse il negozio chiuderà prima del solito.",
-    "model": "The shop might close early."
+    "model": "The shop might close early.",
+    "it": "### Possibile, ma non certo\n\n| Forma | Esempio |\n|---|---|\n| may + base | The shop may close early. |\n| might + base | We might stay another night. |\n| may not / might not + base | They might not come. |\n\n[!WARNING] Dopo may e might usa la base senza to e senza -s: she might leave, non she might leaves. Non assegnare percentuali fisse a may e might: il grado di certezza dipende dal contesto.\n\n[!COMPARE] They might not come significa che forse non verranno. Non è un divieto. May può anche esprimere permesso in altri contesti: You may leave now.\n\n[!TIP] Controllo: She might ___ (arrive) late. Risposta: **arrive**.",
+    "en": "### Possible, but not certain\n\n| Form | Example |\n|---|---|\n| may + base | The shop may close early. |\n| might + base | We might stay another night. |\n| may not / might not + base | They might not come. |\n\n[!WARNING] After may and might, use a base verb without to or -s: she might leave, not she might leaves. Do not assign fixed probability percentages to may and might: certainty depends on context.\n\n[!COMPARE] They might not come means it is possible they will not come. It is not a prohibition. May can also express permission in other contexts: You may leave now.\n\n[!TIP] Check: She might ___ (arrive) late. Answer: **arrive**."
   },
   "reported-statements": {
     "status": "draft",
@@ -301,7 +305,9 @@
     "answer": "take them off",
     "alternative": "take off them",
     "task": "Usa pick up con it per chiedere di raccogliere un oggetto.",
-    "model": "Could you pick it up?"
+    "model": "Could you pick it up?",
+    "it": "### Significato, oggetto e posizione\n\n| Costruzione | Esempio |\n|---|---|\n| take off senza oggetto: decollare | The plane took off. |\n| take off con nome: togliere | Take off your boots. / Take your boots off. |\n| take off con pronome | Take them off. |\n| pick up con pronome | Could you pick it up? |\n\n[!WARNING] Con questi verbi separabili il pronome va in mezzo: take them off, non take off them. Non separare automaticamente tutti i verbi con particella: controlla la costruzione del singolo significato.\n\n[!NOTE] Un verbo transitivo ha un oggetto, come boots o them. Nel significato di decollare, take off è intransitivo e non ha un oggetto diretto.\n\n[!TIP] Controllo: The jacket is wet. Please take ___ off. Risposta: **it**.",
+    "en": "### Meaning, objects and position\n\n| Pattern | Example |\n|---|---|\n| take off without an object: depart into the air | The plane took off. |\n| take off with a noun: remove | Take off your boots. / Take your boots off. |\n| take off with a pronoun | Take them off. |\n| pick up with a pronoun | Could you pick it up? |\n\n[!WARNING] With these separable verbs, a pronoun goes between the verb and particle: take them off, not take off them. Do not automatically separate every multi-word verb: check the pattern for its specific meaning.\n\n[!NOTE] A transitive verb has an object such as boots or them. In its aircraft-departure meaning, take off is intransitive and has no direct object.\n\n[!TIP] Check: The jacket is wet. Please take ___ off. Answer: **it**."
   },
   "other-another": {
     "status": "draft",
