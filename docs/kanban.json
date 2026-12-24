@@ -1718,5 +1718,69 @@
     "priority": "medium",
     "title": "Draft 3 more English A1 grammar explanations in Portuguese (pt)",
     "notes": "Follow explain-pt using npm run tracker:missing -- --locale pt --level A1 --limit 10; record CC BY 4.0 provenance and run npm run tracker:sync."
+  },
+  {
+    "id": "i18n-footer-parity-contract",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "high",
+    "title": "Unify Admin Console footer with buildSiteFooterLinks and enforce parity test",
+    "notes": "scripts/studio/build.mjs lines 221-230 build a disconnected hardcoded Italian footer (Architettura & Contratti, Dataset & Schema, Manifesto, CC BY 4.0 · MIT, Area Staff · Console editoriale). Align links with scripts/ui/html.mjs buildSiteFooterLinks (localize labels) and add a Vitest check in apps/site/test/contracts.test.ts so no page drifts again."
+  },
+  {
+    "id": "i18n-audit-downloads-page",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "high",
+    "title": "Localize /downloads/ page body across all 15 UI locales (not just footer)",
+    "notes": "Verified visually 2026-12-24 with polyglotta.ui=es: footer translated (Hoja de ruta, Manifiesto) while body stayed hardcoded in English (Levels, Download A1 JSON, Repository & Contributing, Schema flip cards). Localize scripts/dev/export-datasets.mjs via client-side i18n tokens driven by polyglotta.ui."
+  },
+  {
+    "id": "i18n-audit-roadmap-page",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "high",
+    "title": "Localize /roadmap/ headings, filters, status pills, and AI guide across 15 locales",
+    "notes": "scripts/dev/render-roadmap.mjs mixes Italian body copy with localized footer links when switching polyglotta.ui. Add structured locale dictionary keyed by polyglotta.ui (keeping task titles/IDs canonical or explicitly marked) and test switching en/es/it/ar."
+  },
+  {
+    "id": "i18n-audit-mission-anki-api-pages",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Audit and localize /mission/, /anki-guide/, and /api/ pages for UI-language consistency",
+    "notes": "Ensure switching polyglotta.ui updates headings, navigation, CTA buttons, and body copy consistently on all static pages built via scripts/ui/page-shell.mjs (zero half-translated pages where only the footer changes)."
+  },
+  {
+    "id": "i18n-audit-admin-console",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Localize Admin / Editorial Console chrome & footer (remove hardcoded Italian drift)",
+    "notes": "Audit scripts/studio/build.mjs and scripts/studio/portal.js so toolbar buttons, tabs, verdict pills, lock banner, and footer respond to polyglotta.ui (or clearly document IT-only staff mode with consistent footer links)."
+  },
+  {
+    "id": "i18n-audit-landing-and-course-pages",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Audit / landing and /en/, /de/ course overviews for zero mixed-language strings",
+    "notes": "Check every visible heading, card badge, button, and empty-state string across all 15 UI locales; confirm switching polyglotta.ui never leaves Italian/English leftovers beside a translated footer."
+  },
+  {
+    "id": "i18n-audit-studio-level-hub",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Audit Studio Level Hub, Grammar, Vocab, and Listening UI across all 15 locales",
+    "notes": "Verify scripts/studio/ui-strings.js covers every rendered label in level-hub.js and client.js with zero silent fallback to IT/EN; flag any missing key explicitly."
+  },
+  {
+    "id": "i18n-audit-account-drawer",
+    "area": "i18n",
+    "status": "todo",
+    "priority": "medium",
+    "title": "Expand scripts/ui/account.js from IT/EN-only t() to full 15-locale coverage",
+    "notes": "Account signup/login, recovery code, pg_pat_* token panel, cloud sync, and community votes drawer currently use binary IT/EN strings. Move copy to shared UI dictionary supporting all 15 locales."
   }
 ]
