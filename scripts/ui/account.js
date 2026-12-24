@@ -29,11 +29,24 @@
     }
   }
 
+  function cloudProgressMap(payload) {
+    function object(value) {
+      if (typeof value === 'string') {
+        try { value = JSON.parse(value) } catch (e) { return null }
+      }
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : null
+    }
+    var map = object(payload)
+    if (!map) return null
+    if (Object.prototype.hasOwnProperty.call(map, 'payload')) map = object(map.payload)
+    if (!map) return null
+    if (Object.prototype.hasOwnProperty.call(map, 'progress')) map = object(map.progress)
+    return map
+  }
+
   function mergeMissingCloudKeys(payload) {
-    var map = payload && typeof payload.progress === 'object' && payload.progress !== null
-      ? payload.progress
-      : payload
-    if (!map || typeof map !== 'object') return 0
+    var map = cloudProgressMap(payload)
+    if (!map) return 0
     var count = 0
     for (var k of Object.keys(map)) {
       if (!k.startsWith('polyglotta.') || EXCLUDED_SYNC_KEYS[k]) continue
@@ -252,15 +265,15 @@
   }
 
   function restoreProgressKeys(payload) {
-    var map = payload && typeof payload.progress === 'object' && payload.progress !== null
-      ? payload.progress
-      : payload
-    if (!map || typeof map !== 'object') return 0
+    var map = cloudProgressMap(payload)
+    if (!map) return 0
     var count = 0
     for (var k of Object.keys(map)) {
       if (!k.startsWith('polyglotta.') || EXCLUDED_SYNC_KEYS[k]) continue
       var v = map[k]
       try {
+        // Keep existing study snapshots until a validated per-entry merge is available.
+        if (/^polyglotta\.(studio|vocab|listening)\./.test(k) && localStorage.getItem(k) !== null) continue
         localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v))
         count++
       } catch (e) {}
@@ -1146,7 +1159,7 @@
           writeSession(out.data)
           apiFetch('/api/me/progress', { method: 'GET' })
             .then(function (pOut) {
-              if (pOut && pOut.res && pOut.res.ok && pOut.data) {
+              if ((readSession() || {}).token === out.data.token && pOut && pOut.res && pOut.res.ok && pOut.data) {
                 mergeMissingCloudKeys(pOut.data)
                 recordLastSync()
               }
@@ -1472,8 +1485,10 @@
       pushBtn.disabled = true
       pullBtn.disabled = true
       setStatus(syncStatus, t('Recupero dal cloud…', 'Restoring from cloud…'), '')
+      var restoreToken = (readSession() || {}).token
       try {
         var out = await apiFetch('/api/me/progress', { method: 'GET' })
+        if ((readSession() || {}).token !== restoreToken) return
         if (!out.res.ok) {
           if (out.res.status === 401) {
             clearSession()

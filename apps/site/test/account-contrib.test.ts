@@ -123,6 +123,69 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     storage.clear()
   })
 
+  it.each(['api', 'legacy', 'progress', 'encoded'])('restores %s cloud envelopes without replacing local study or session data', async (format) => {
+    seedSession('restore-user')
+    const existing = {'lesson-a':'10 / 10'}
+    storage.setItem('polyglotta.studio.a1.v1', JSON.stringify(existing))
+    storage.setItem('polyglotta.vocab.en.a1.v1', JSON.stringify({card:{known:false,dueAt:123,intervalDays:0}}))
+    storage.setItem('polyglotta.listening.en.a1.v1', JSON.stringify({local:true}))
+    const remote = {
+      'polyglotta.studio.a1.v1': {remote:'8 / 10'},
+      'polyglotta.studio.b1.v1': {scores:{remote:'10 / 10'}},
+      'polyglotta.vocab.en.a1.v1': {card:true},
+      'polyglotta.listening.en.a1.v1': {remote:true},
+      'polyglotta.session.v1': {token:'untrusted'},
+    }
+    const payload = format === 'api' ? {payload:{progress:remote},updated_at:'2026-01-01'}
+      : format === 'progress' ? {progress:remote}
+      : format === 'encoded' ? {payload:JSON.stringify({progress:remote})} : remote
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+      Response.json(String(input).endsWith('/api/me/progress') ? payload : {}))
+    const {trigger,dialog} = mountAccountScript(fetchMock as unknown as typeof fetch)
+    trigger.click()
+    const pull = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Ripristina dal cloud')!
+    pull.click()
+    await vi.waitFor(() => expect(pull.disabled).toBe(false))
+    expect(JSON.parse(storage.getItem('polyglotta.studio.b1.v1')!)).toEqual(remote['polyglotta.studio.b1.v1'])
+    expect(JSON.parse(storage.getItem('polyglotta.studio.a1.v1')!)).toEqual(existing)
+    expect(JSON.parse(storage.getItem('polyglotta.vocab.en.a1.v1')!)).toEqual({card:{known:false,dueAt:123,intervalDays:0}})
+    expect(JSON.parse(storage.getItem('polyglotta.listening.en.a1.v1')!)).toEqual({local:true})
+    expect(JSON.parse(storage.getItem('polyglotta.session.v1')!).token).toBe('restore-user')
+  })
+
+  it.each([200,401])('ignores a delayed cloud restore after switching accounts (%s)', async (status) => {
+    seedSession('first-user')
+    let finish!: (response: Response) => void
+    const fetchMock = vi.fn((input: RequestInfo | URL) =>
+      String(input).endsWith('/api/me/progress')
+        ? new Promise<Response>(resolve => { finish = resolve })
+        : Promise.resolve(Response.json({})))
+    const {trigger,dialog} = mountAccountScript(fetchMock as unknown as typeof fetch)
+    trigger.click()
+    const pull = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Ripristina dal cloud')!
+    pull.click()
+    await vi.waitFor(() => expect(finish).toBeTypeOf('function'))
+    seedSession('second-user')
+    finish(Response.json({payload:{progress:{'polyglotta.studio.b1.v1':{scores:{private:'10 / 10'}}}}}, {status}))
+    await vi.waitFor(() => expect(pull.disabled).toBe(false))
+    expect(storage.getItem('polyglotta.studio.b1.v1')).toBeNull()
+    expect(JSON.parse(storage.getItem('polyglotta.session.v1')!).token).toBe('second-user')
+  })
+
+  it.each([{payload:null},{payload:[]},{payload:{progress:[]}},{payload:'not-json'}])('ignores malformed or empty cloud envelopes: %j', async (payload) => {
+    seedSession('restore-user')
+    storage.setItem('polyglotta.studio.a1.v1', JSON.stringify({scores:{local:'10 / 10'}}))
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+      Response.json(String(input).endsWith('/api/me/progress') ? payload : {}))
+    const {trigger,dialog} = mountAccountScript(fetchMock as unknown as typeof fetch)
+    trigger.click()
+    const pull = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Ripristina dal cloud')!
+    pull.click()
+    await vi.waitFor(() => expect(pull.disabled).toBe(false))
+    expect(JSON.parse(storage.getItem('polyglotta.studio.a1.v1')!)).toEqual({scores:{local:'10 / 10'}})
+    expect(storage.getItem('payload')).toBeNull()
+  })
+
   it('contains zero innerHTML usage in scripts/ui/account.js', () => {
     expect(readAccountSource()).not.toContain('innerHTML')
   })
