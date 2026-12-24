@@ -39,7 +39,9 @@
     "answer": "used to own",
     "alternative": "would own",
     "task": "Descrivi una casa posseduta in passato e l’abitudine di sedersi fuori ogni sera.",
-    "model": "We used to own a cottage. Every evening we'd sit outside."
+    "model": "We used to own a cottage. Every evening we'd sit outside.",
+    "it": "### Stati e azioni abituali nel passato\n\n| Significato | Esempio |\n|---|---|\n| Stato passato | We used to own a cottage. |\n| Azione ripetuta | Every evening we would sit outside. |\n| Domanda | Did you use to live here? |\n\n[!NOTE] Used to può descrivere uno stato o un’abitudine passata che non vale più. Would abituale si usa per azioni ripetute con un contesto passato già chiaro.\n\n[!WARNING] Per il possesso stabile ormai cessato usa used to own, non would own. Dopo did o didn’t usa normalmente use to nella scrittura standard.\n\n[!TIP] Per uno stato passato cessato: We ___ own this house. Risposta: **used to**.",
+    "en": "### Past states and repeated actions\n\n| Meaning | Example |\n|---|---|\n| Past state | We used to own a cottage. |\n| Repeated action | Every evening we would sit outside. |\n| Question | Did you use to live here? |\n\n[!NOTE] Used to can describe a past state or habit that no longer holds. Habitual would describes repeated actions within an established past context.\n\n[!WARNING] For a discontinued stable state of ownership, use used to own, not would own. After did or didn’t, normally use use to in standard writing.\n\n[!TIP] For a discontinued past state: We ___ own this house. Answer: **used to**."
   },
   "get-used-to": {
     "status": "draft",
@@ -81,7 +83,9 @@
     "answer": "unless",
     "alternative": "only if",
     "task": "Riformula If you don't hurry, you'll miss the train con unless.",
-    "model": "Unless you hurry, you'll miss the train."
+    "model": "Unless you hurry, you'll miss the train.",
+    "it": "### Indicare un’eccezione\n\n| Con if…not | Con unless |\n|---|---|\n| If you don't hurry, you'll miss the train. | Unless you hurry, you'll miss the train. |\n| We'll play if it doesn't rain. | We'll play unless it rains. |\n\n[!NOTE] Unless significa spesso if…not: introduce l’eccezione che impedisce l’esito previsto. Nelle normali condizioni future usa il presente nella frase con unless.\n\n[!WARNING] Non aggiungere automaticamente not dopo unless: Unless you hurry corrisponde a If you don’t hurry. Controlla il significato completo prima di sostituire le due strutture.\n\n[!TIP] We'll play ___ it rains. Risposta: **unless**.",
+    "en": "### Stating an exception\n\n| With if…not | With unless |\n|---|---|\n| If you don't hurry, you'll miss the train. | Unless you hurry, you'll miss the train. |\n| We'll play if it doesn't rain. | We'll play unless it rains. |\n\n[!NOTE] Unless often means if…not: it introduces an exception preventing the predicted outcome. In ordinary future conditions, use the present in the unless-clause.\n\n[!WARNING] Do not automatically add not after unless: Unless you hurry corresponds to If you don’t hurry. Check the full meaning before replacing one structure with the other.\n\n[!TIP] We'll play ___ it rains. Answer: **unless**."
   },
   "time-clauses": {
     "status": "draft",
@@ -90,7 +94,9 @@
     "answer": "ends",
     "alternative": "will end",
     "task": "Prometti di scrivere non appena arriverai in albergo.",
-    "model": "I'll write as soon as I reach the hotel."
+    "model": "I'll write as soon as I reach the hotel.",
+    "it": "### Un evento futuro dopo when o as soon as\n\n| Principale | Temporale |\n|---|---|\n| I'll call | as soon as the meeting ends. |\n| We'll leave | when Anna arrives. |\n| I'll wait | until you are ready. |\n\n[!NOTE] In una subordinata temporale riferita al futuro usa normalmente il presente dopo when, as soon as, before, after o until. La principale può contenere will.\n\n[!WARNING] Questa regola non riguarda le domande indirette: I don’t know when she will arrive chiede quando avverrà l’arrivo, non indica una condizione temporale per un’altra azione.\n\n[!TIP] I'll write as soon as I ___ (reach) the hotel. Risposta: **reach**.",
+    "en": "### A future event after when or as soon as\n\n| Main clause | Time clause |\n|---|---|\n| I'll call | as soon as the meeting ends. |\n| We'll leave | when Anna arrives. |\n| I'll wait | until you are ready. |\n\n[!NOTE] In a future time clause, normally use the present after when, as soon as, before, after or until. The main clause can contain will.\n\n[!WARNING] This rule does not apply to embedded questions: I don’t know when she will arrive asks when the arrival will happen rather than setting a time for another action.\n\n[!TIP] I'll write as soon as I ___ (reach) the hotel. Answer: **reach**."
   },
   "deduction": {
     "status": "draft",
@@ -297,7 +303,9 @@
     "answer": "on",
     "alternative": "of",
     "task": "Di’ da che cosa dipende il prezzo.",
-    "model": "The price depends on the season."
+    "model": "The price depends on the season.",
+    "it": "### Imparare verbo e preposizione insieme\n\n| Combinazione | Esempio |\n|---|---|\n| depend on | The price depends on the season. |\n| listen to | Listen to the instructions. |\n| wait for | We are waiting for Anna. |\n| apologise for | He apologised for arriving late. |\n\n[!NOTE] La preposizione dipende dal verbo e dal significato. Impara una frase completa per ogni combinazione, invece di tradurre soltanto la preposizione dall’italiano.\n\n[!WARNING] Se un verbo segue una preposizione, usa normalmente -ing: apologise for arriving late. In listen to, to è una preposizione; non è il to dell’infinito.\n\n[!TIP] The date depends ___ the weather. Risposta: **on**.",
+    "en": "### Learning verbs with their prepositions\n\n| Combination | Example |\n|---|---|\n| depend on | The price depends on the season. |\n| listen to | Listen to the instructions. |\n| wait for | We are waiting for Anna. |\n| apologise for | He apologised for arriving late. |\n\n[!NOTE] The preposition depends on the verb and its meaning. Learn a complete phrase for each combination rather than translating individual prepositions word for word.\n\n[!WARNING] If a verb follows a preposition, normally use -ing: apologise for arriving late. In listen to, to is a preposition, not the infinitive marker.\n\n[!TIP] The date depends ___ the weather. Answer: **on**."
   },
   "adjective-preposition": {
     "status": "draft",

@@ -1822,5 +1822,13 @@
     "priority": "high",
     "title": "Preserve complete tracker snapshots during rebuilds",
     "notes": "Observed tracker:sync fail with database is locked and leave a truncated public tracker after deleting the previous database. Build SQLite and scorecard in unique sibling temporary files, close SQLite before rename and clean failures. Verify rebuild while an existing reader holds a transaction; preserve old readable snapshot. Implemented unique sibling temporary outputs and per-file atomic renames after successful generation. Regression tests cover an active reader transaction and failure cleanup/preservation. Full verification passed; publication of both files is not a single filesystem transaction."
+  },
+  {
+    "id": "grammar-b1-batch-8",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Complete remaining B1 time, exception, habitual past and preposition guides",
+    "notes": "Tracker-confirmed final plain B1 lessons time-clauses, unless, used-to-vs-would and verb-preposition in sources/en/pilot/B1.json. Add IT/EN tables, callouts and self-checks; preserve exercises and draft review status. Run tracker:sync and full verify before completion. Verified bilingual authoring. All B1 lessons now meet rich-content criteria; human editorial review remains pending."
   }
 ]
