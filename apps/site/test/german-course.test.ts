@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { LESSONS, LEVELS, buildGermanCourses } from '../../../scripts/landing/german-preview.mjs'
+import { getCourseVocabularyIndex, getLevelModules } from '../../../scripts/studio/level-modules.mjs'
 
 const stubFingerprint = (value: unknown) => String(JSON.stringify(value).length)
 
@@ -172,5 +173,31 @@ describe('German A1 course syllabus & studio contract', () => {
     expect(courses.A2.path).toHaveLength(0)
     expect(courses.A2.curriculum).toHaveLength(0)
     expect(Object.keys(courses.A2.exam)).toHaveLength(0)
+  })
+
+  it('ships 36 unique German A1 vocabulary words and 3 verified free A1 listening links', () => {
+    const a1Mod = getLevelModules('de', 'A1')
+    expect(a1Mod.vocabulary).toHaveLength(36)
+    expect(getCourseVocabularyIndex('de')).toHaveLength(36)
+    const ids = new Set<string>()
+    for (const entry of a1Mod.vocabulary) {
+      expect(entry.id).toMatch(/^de-a1-/)
+      expect(ids.has(entry.id), `duplicate de vocab id: ${entry.id}`).toBe(false)
+      ids.add(entry.id)
+      for (const field of ['word', 'pos', 'it', 'en', 'example'] as const) {
+        expect(entry[field].trim().length, `${entry.id}.${field}`).toBeGreaterThan(0)
+      }
+    }
+
+    expect(a1Mod.listening).toHaveLength(3)
+    const allowedDeHosts = new Set(['learngerman.dw.com', 'slowgerman.com', 'www.goethe.de'])
+    for (const item of a1Mod.listening) {
+      expect(item.id).toMatch(/^de-listen-a1-/)
+      expect(item.url).toMatch(/^https:\/\//)
+      expect(allowedDeHosts.has(new URL(item.url).hostname)).toBe(true)
+      expect(item.license).toBe('Link esterno gratuito (nessun contenuto copiato)')
+    }
+    expect(a1Mod.attribution.listeningEn).toMatch(/free external links/i)
+    expect(getLevelModules('de', 'A2').listening).toHaveLength(0)
   })
 })

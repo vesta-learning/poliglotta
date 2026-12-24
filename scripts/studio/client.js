@@ -399,6 +399,7 @@ const snapshotName='poliglotta-'+(courseCode==='en'?'':courseCode+'-')+code+'.js
 const exportBackup=()=>exportFile(snapshotName,backup(state,code,courseCode,readFlagMap(vocabKey)),'application/json')
 
 let searchOrigin='hub'
+let focusVocabCardId=new URLSearchParams(location.search).get('card')||null
 let routing=false
 function go(page,slug=state.slug) {
   if(page==='search'&&(state.page==='hub'||state.page==='map'||state.page==='vocabulary'))searchOrigin=state.page
@@ -496,9 +497,12 @@ function getSearchIndex(){
     slugNorm:normalizeSearchText(row.slug),
     haystack:normalizeSearchText([row.level,row.chapter,row.objective,row.example,row.slug,row.prerequisites].join(' ')),
   }))
-  const vocabItems=(data.levelModules?.vocabulary||[]).map(v=>({
+  const vocabSource=Array.isArray(data.allVocabulary)&&data.allVocabulary.length
+    ? data.allVocabulary
+    : (data.levelModules?.vocabulary||[]).map(v=>({...v,level}))
+  const vocabItems=vocabSource.map(v=>({
     type:'vocab',
-    level:level,
+    level:v.level||level,
     chapter:v.pos,
     title:v.word,
     meaningIt:v.it||'',
@@ -508,7 +512,7 @@ function getSearchIndex(){
     titleNorm:normalizeSearchText(v.word),
     chapterNorm:normalizeSearchText(v.pos),
     slugNorm:normalizeSearchText(v.id),
-    haystack:normalizeSearchText([level,v.word,v.it,v.en,v.pos,v.example].join(' ')),
+    haystack:normalizeSearchText([v.level||level,v.word,v.it,v.en,v.pos,v.example].join(' ')),
   }))
   cachedSearchIndex=[...grammarItems,...vocabItems]
   return cachedSearchIndex
@@ -610,12 +614,16 @@ function searchView() {
   const results=add(panel,'div','','search-results')
 
   function renderResultCard(item,tokens){
-    const isLink=item.type==='grammar'&&item.level!==level
+    const isLink=(item.type==='grammar'||item.type==='vocab')&&item.level!==level
     const card=isLink?add(results,'a','','search-result-card'):button(results,'',()=>{
-      if(item.type==='vocab')go('vocabulary')
-      else go('lesson',item.slug)
+      if(item.type==='vocab'){
+        focusVocabCardId=item.slug
+        go('vocabulary')
+      }else{
+        go('lesson',item.slug)
+      }
     },'search-result-card')
-    if(isLink)card.href=lessonUrl(item)
+    if(isLink)card.href=item.type==='vocab'?vocabCardUrl(item):lessonUrl(item)
     const body=add(card,'div','','search-result-body')
     const meta=add(body,'div','','search-result-meta')
     const lvlBadge=add(meta,'span',item.level,'search-level-badge')
@@ -1149,6 +1157,7 @@ const vocabKey='polyglotta.vocab.'+courseCode+'.'+code+'.v1'
 const listeningKey='polyglotta.listening.'+courseCode+'.'+code+'.v1'
 const hubCtx=()=>({
   data,state,courseCode,courseMeta,courseDisplayName,level,targetLang,vocabKey,listeningKey,studyPath,
+  focusVocabCardId,clearFocusVocabCard:()=>{focusVocabCardId=null},
   add,line,button,go,render,missingBanner,placementRow,
   btnIcon,svgIcon,u,lesson,createAudioButton,exportFile,
 })
@@ -1349,6 +1358,9 @@ function map() {
   })
 }
 const lessonUrl=row=>'../'+row.level.toLowerCase()+'/index.html#'+row.slug
+const vocabCardUrl=item=>isHttp
+  ? sitePrefix+courseCode+'/'+item.level.toLowerCase()+'/vocabulary/?card='+encodeURIComponent(item.slug)
+  : '../'+item.level.toLowerCase()+'/index.html?view=vocabulary&card='+encodeURIComponent(item.slug)
 function apply(slug){
   const chapter=data.path.find(row=>row.slug===slug).chapter
   state.scenario={chapter,application:slug,revision:data.applications[slug].revision,flip:Math.random()<0.5}

@@ -100,6 +100,17 @@ export function simulation({add,button,main,view,review,byId,openCounts,score,de
         add(meta,'span',open ? t('Aperta','Open','Abierto') : t('Risolta','Resolved','Resuelto'),'review-pill review-pill-verdict '+(open?'is-warn':'is-good'))
         add(box,'h3',r.prompt,'portal-item-title')
         add(box,'small',row.domanda_id,'portal-item-id')
+        const rawSnippet=String(r.it||r.en||'').replace(/\s+/g,' ').trim()
+        if(rawSnippet||r.answer){
+          const ctxBox=add(box,'div','','report-context-snippet')
+          const ctxHead=add(ctxBox,'div','','report-context-head')
+          add(ctxHead,'span',t('Passaggio segnalato','Flagged passage','Pasaje señalado'),'report-context-label')
+          if(r.answer)add(ctxHead,'code',String(r.answer),'report-context-answer')
+          if(rawSnippet){
+            const excerpt=rawSnippet.length>220?rawSnippet.slice(0,219).trimEnd()+'…':rawSnippet
+            add(ctxBox,'p',excerpt,'report-context-text')
+          }
+        }
         add(box,'p',row.messaggio,'portal-item-note')
         const actions=add(box,'div','','portal-item-actions')
         button(actions, t('Apri in revisione','Review card','Revisar ficha'), () => review(row.domanda_id),'primary')

@@ -260,6 +260,26 @@ const DE_A1_VOCAB = [
   { id: 'de-a1-mensch', word: 'der Mensch', pos: 'Nomen (m)', it: 'la persona', en: 'the person / human', example: 'Er ist ein netter Mensch.' },
   { id: 'de-a1-haus', word: 'das Haus', pos: 'Nomen (n)', it: 'la casa', en: 'the house', example: 'Das Haus ist sehr groß.' },
   { id: 'de-a1-freund', word: 'der Freund', pos: 'Nomen (m)', it: "l'amico", en: 'the friend', example: 'Das ist mein Freund Lukas.' },
+  { id: 'de-a1-wasser', word: 'das Wasser', pos: 'Nomen (n)', it: "l'acqua", en: 'the water', example: 'Ich trinke gern Wasser.' },
+  { id: 'de-a1-brot', word: 'das Brot', pos: 'Nomen (n)', it: 'il pane', en: 'the bread', example: 'Wir kaufen frisches Brot.' },
+  { id: 'de-a1-buch', word: 'das Buch', pos: 'Nomen (n)', it: 'il libro', en: 'the book', example: 'Das Buch liegt auf dem Tisch.' },
+  { id: 'de-a1-schule', word: 'die Schule', pos: 'Nomen (f)', it: 'la scuola', en: 'the school', example: 'Die Schule beginnt um acht Uhr.' },
+  { id: 'de-a1-arbeit', word: 'die Arbeit', pos: 'Nomen (f)', it: 'il lavoro', en: 'the work / job', example: 'Ich gehe jetzt zur Arbeit.' },
+  { id: 'de-a1-familie', word: 'die Familie', pos: 'Nomen (f)', it: 'la famiglia', en: 'the family', example: 'Meine Familie wohnt in Berlin.' },
+  { id: 'de-a1-stadt', word: 'die Stadt', pos: 'Nomen (f)', it: 'la città', en: 'the city', example: 'München ist eine schöne Stadt.' },
+  { id: 'de-a1-strase', word: 'die Straße', pos: 'Nomen (f)', it: 'la strada / via', en: 'the street', example: 'In welcher Straße wohnst du?' },
+  { id: 'de-a1-bahn', word: 'der Bahnhof', pos: 'Nomen (m)', it: 'la stazione', en: 'the train station', example: 'Der Bahnhof ist nicht weit.' },
+  { id: 'de-a1-zimmer', word: 'das Zimmer', pos: 'Nomen (n)', it: 'la stanza', en: 'the room', example: 'Das Zimmer ist hell und ruhig.' },
+  { id: 'de-a1-tisch', word: 'der Tisch', pos: 'Nomen (m)', it: 'il tavolo', en: 'the table', example: 'Der Kaffee steht auf dem Tisch.' },
+  { id: 'de-a1-essen', word: 'essen', pos: 'Verb', it: 'mangiare', en: 'to eat', example: 'Was isst du zum Frühstück?' },
+  { id: 'de-a1-trinken', word: 'trinken', pos: 'Verb', it: 'bere', en: 'to drink', example: 'Er trinkt einen Tee.' },
+  { id: 'de-a1-sprechen', word: 'sprechen', pos: 'Verb', it: 'parlare', en: 'to speak', example: 'Sprechen Sie Englisch?' },
+  { id: 'de-a1-lernen', word: 'lernen', pos: 'Verb', it: 'imparare / studiare', en: 'to learn / study', example: 'Wir lernen jeden Tag Deutsch.' },
+  { id: 'de-a1-wohnen', word: 'wohnen', pos: 'Verb', it: 'abitare / vivere', en: 'to live (reside)', example: 'Ich wohne in Hamburg.' },
+  { id: 'de-a1-kaufen', word: 'kaufen', pos: 'Verb', it: 'comprare', en: 'to buy', example: 'Ich kaufe Äpfel und Milch.' },
+  { id: 'de-a1-arbeiten', word: 'arbeiten', pos: 'Verb', it: 'lavorare', en: 'to work', example: 'Sie arbeitet im Krankenhaus.' },
+  { id: 'de-a1-gut', word: 'gut', pos: 'Adjektiv', it: 'buono / bene', en: 'good / well', example: 'Das Essen schmeckt sehr gut.' },
+  { id: 'de-a1-klein', word: 'klein', pos: 'Adjektiv', it: 'piccolo', en: 'small', example: 'Unser Hund ist noch klein.' },
 ]
 
 const FREE_EXT_LICENSE = 'Link esterno gratuito (nessun contenuto copiato)'
@@ -449,21 +469,93 @@ export const EN_LISTENING = {
   ],
 }
 
-const DE_LISTENING = {}
+const DE_LISTENING = {
+  A1: [
+    {
+      id: 'de-listen-a1-dw-nicos-weg',
+      title: 'Deutsche Welle — Nicos Weg (A1)',
+      provider: 'Deutsche Welle',
+      url: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
+      type: 'video course',
+      it: 'Corso video gratuito a episodi con dialoghi quotidiani, trascrizioni e sottotitoli per principianti assoluti.',
+      en: 'Free episodic video course featuring everyday German dialogues, transcripts, and subtitles for complete beginners.',
+      license: FREE_EXT_LICENSE,
+    },
+    {
+      id: 'de-listen-a1-slow-german',
+      title: 'Slow German — Absolute Beginners',
+      provider: 'Slow German',
+      url: 'https://slowgerman.com/category/absolute-beginners/',
+      type: 'podcast',
+      it: 'Brevi episodi audio letti lentamente con trascrizione su vita quotidiana, cultura e lessico di base.',
+      en: 'Short slow-paced audio episodes with transcripts covering daily life, culture, and beginner vocabulary.',
+      license: FREE_EXT_LICENSE,
+    },
+    {
+      id: 'de-listen-a1-goethe-mwd',
+      title: 'Goethe-Institut — Mein Weg nach Deutschland',
+      provider: 'Goethe-Institut',
+      url: 'https://www.goethe.de/prj/mwd/en/index.html',
+      type: 'audio & video',
+      it: 'Situazioni reali in Germania (lavoro, casa, trasporti) con brevi video ed esercizi gratuiti di comprensione.',
+      en: 'Real-life German situations (work, housing, transport) with short free videos and comprehension activities.',
+      license: FREE_EXT_LICENSE,
+    },
+  ],
+}
+
+export function getCourseVocabularyIndex(courseCode) {
+  const isDe = courseCode === 'de'
+  const out = []
+  if (isDe) {
+    for (const v of DE_A1_VOCAB) {
+      out.push({
+        id: v.id,
+        level: 'A1',
+        word: v.word,
+        pos: v.pos,
+        it: v.it,
+        en: v.en,
+        example: v.example,
+      })
+    }
+    return out
+  }
+  for (const lvl of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']) {
+    for (const v of englishVocabulary[lvl] || []) {
+      out.push({
+        id: v.id,
+        level: lvl,
+        word: v.word,
+        pos: v.pos,
+        it: v.it,
+        en: v.en,
+        example: v.example,
+      })
+    }
+  }
+  return out
+}
 
 export function getLevelModules(courseCode, level) {
   const lvl = String(level || 'A1').toUpperCase()
   const isDe = courseCode === 'de'
   const sourcesUrl = `https://github.com/vesta-learning/poliglotta/blob/main/sources/${isDe ? 'de' : 'en'}/SOURCES.md`
   if (isDe) {
+    const deListening = DE_LISTENING[lvl] || []
+    const hasDeListening = deListening.length > 0
     return {
       vocabulary: lvl === 'A1' ? DE_A1_VOCAB : [],
-      listening: DE_LISTENING[lvl] || [],
+      listening: deListening,
       attribution: {
         vocabIt: 'Selezione ispirata a Goethe-Institut A1 Wortliste e FrequencyWords (OpenSubtitles, CC BY-SA 4.0). Definizioni ed esempi originali Poliglotta (CC BY 4.0).',
         vocabEn: 'Selected with reference to Goethe-Institut A1 Wortliste and FrequencyWords (OpenSubtitles, CC BY-SA 4.0). Original Poliglotta glosses and examples (CC BY 4.0).',
-        listeningIt: 'Sezione in divenire: ospiterà una raccolta curata di risorse di ascolto esterne gratuite.',
-        listeningEn: 'Work in progress: will host a curated directory of free external listening resources.',
+        listeningIt: hasDeListening
+          ? 'Raccolta curata di link esterni gratuiti verso risorse pubbliche (nessun testo o audio copiato su Poliglotta).'
+          : 'Sezione in divenire: ospiterà una raccolta curata di risorse di ascolto esterne gratuite.',
+        listeningEn: hasDeListening
+          ? 'Curated directory of free external links to public educational resources (no text or audio copied onto Poliglotta).'
+          : 'Work in progress: will host a curated directory of free external listening resources.',
         sourcesUrl,
       },
     }

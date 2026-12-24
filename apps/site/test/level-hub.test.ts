@@ -1,12 +1,16 @@
+// @vitest-environment happy-dom
 import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   buildVocabQueue,
   isVocabDue,
   isVocabKnown,
   nextVocabSchedule,
+  renderLevelHub,
+  renderVocabularyView,
 } from '../../../scripts/studio/level-hub.js'
-import { EN_LISTENING, getLevelModules } from '../../../scripts/studio/level-modules.mjs'
+import { getCourseVocabularyIndex, EN_LISTENING, getLevelModules } from '../../../scripts/studio/level-modules.mjs'
+import { UI_STRINGS } from '../../../scripts/studio/ui-strings.js'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 const TEN_MIN_MS = 10 * 60 * 1000
@@ -169,5 +173,115 @@ describe('level-modules English A1 vocab and listening links', () => {
   it('keeps scripts/studio/level-hub.js completely free of innerHTML', () => {
     const src = readFileSync('scripts/studio/level-hub.js', 'utf8')
     expect(src).not.toContain('innerHTML')
+  })
+
+  it('indexes cross-level English vocabulary across all 6 CEFR levels', () => {
+    const index = getCourseVocabularyIndex('en')
+    const levels = new Set(index.map((item) => item.level))
+    expect([...levels].sort()).toEqual(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
+    expect(index.length).toBeGreaterThanOrEqual(220)
+    expect(new Set(index.map((item) => item.id)).size).toBe(index.length)
+  })
+
+  it('defines listeningActiveDesc and openListening across all 15 UI locales and uses them on active Hub cards', () => {
+    const expected = ['en', 'it', 'fr', 'es', 'de', 'pt', 'nl', 'pl', 'ru', 'tr', 'ar', 'hi', 'ja', 'ko', 'zh']
+    for (const loc of expected) {
+      const entry = (UI_STRINGS as Record<string, Record<string, unknown>>)[loc]
+      expect(entry.listeningActiveDesc, `${loc}.listeningActiveDesc`).toBeTruthy()
+      expect(entry.openListening, `${loc}.openListening`).toBeTruthy()
+    }
+
+    const root = document.createElement('div')
+    const add = (parent: Element, tag: string, text = '', cls = '') => {
+      const el = document.createElement(tag)
+      if (text) el.textContent = text
+      if (cls) el.className = cls
+      parent.append(el)
+      return el
+    }
+    const line = (tag: string, text = '', cls = '') => add(root, tag, text, cls)
+    const button = (parent: Element, label: string, onClick: () => void, cls = '') => {
+      const b = add(parent, 'button', label, cls) as HTMLButtonElement
+      b.onclick = onClick
+      return b
+    }
+    const svgIcon = (tag: string, attrs: Record<string, string>) => {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag)
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v)
+      return el
+    }
+    renderLevelHub({
+      data: {
+        path: [],
+        curriculum: [],
+        levelModules: getLevelModules('en', 'A1'),
+      },
+      state: { lang: 'en', scores: {} },
+      courseDisplayName: () => 'English',
+      level: 'A1',
+      vocabKey: 'polyglotta.vocab.en.a1.test',
+      listeningKey: 'polyglotta.listening.en.a1.test',
+      studyPath: [],
+      add,
+      line,
+      button,
+      go: vi.fn(),
+      missingBanner: () => {},
+      placementRow: () => null,
+      btnIcon: (p: Element, _paths: unknown, label: string, onClick: () => void, cls = '') =>
+        button(p, label, onClick, cls),
+      svgIcon,
+      u: (k: string) => String((UI_STRINGS.en as Record<string, unknown>)[k] || k),
+      lesson: () => null,
+    })
+    expect(root.textContent).toContain(UI_STRINGS.en.listeningActiveDesc)
+    expect(root.textContent).toContain(UI_STRINGS.en.openListening)
+  })
+
+  it('deep-links directly to a target vocabulary flashcard when focusVocabCardId is passed', () => {
+    const clearFocus = vi.fn()
+    const mod = getLevelModules('en', 'A1')
+    const target = mod.vocabulary[5]
+    const root = document.createElement('div')
+    const add = (parent: Element, tag: string, text = '', cls = '') => {
+      const el = document.createElement(tag)
+      if (text) el.textContent = text
+      if (cls) el.className = cls
+      parent.append(el)
+      return el
+    }
+    const line = (tag: string, text = '', cls = '') => add(root, tag, text, cls)
+    const button = (parent: Element, label: string, onClick: () => void, cls = '') => {
+      const b = add(parent, 'button', label, cls) as HTMLButtonElement
+      b.onclick = onClick
+      return b
+    }
+    const svgIcon = (tag: string, attrs: Record<string, string>) => {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag)
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v)
+      return el
+    }
+    renderVocabularyView({
+      data: { levelModules: mod },
+      state: { lang: 'en' },
+      level: 'A1',
+      targetLang: 'en',
+      vocabKey: 'polyglotta.vocab.en.a1.deeplink',
+      focusVocabCardId: target.id,
+      clearFocusVocabCard: clearFocus,
+      add,
+      line,
+      button,
+      go: vi.fn(),
+      render: vi.fn(),
+      createAudioButton: () => null,
+      svgIcon,
+    })
+    expect(clearFocus).toHaveBeenCalledTimes(1)
+    const card = root.querySelector('.vocab-flashcard') as HTMLElement | null
+    expect(card).not.toBeNull()
+    expect(card?.dataset.vocabId).toBe(target.id)
+    expect(card?.classList.contains('is-focused')).toBe(true)
+    expect(root.querySelector('.vocab-flash-word')?.textContent).toBe(target.word)
   })
 })

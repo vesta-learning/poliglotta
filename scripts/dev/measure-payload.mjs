@@ -37,10 +37,22 @@ function formatMB(bytes) {
   return (bytes / (1024 * 1024)).toFixed(2)
 }
 
+const SOFT_GZIP_BUDGET_KB = 350
+
+function parseBudgetKB(argv) {
+  const flag = argv.find((arg) => arg.startsWith('--budget-kb='))
+  if (!flag) return SOFT_GZIP_BUDGET_KB
+  const val = Number(flag.slice('--budget-kb='.length))
+  return Number.isFinite(val) && val > 0 ? val : SOFT_GZIP_BUDGET_KB
+}
+
 function main() {
   const jsonMode = process.argv.includes('--json')
+  const budgetKB = parseBudgetKB(process.argv.slice(2))
+  const budgetBytes = Math.round(budgetKB * 1024)
   const entries = []
   const missing = []
+  const warnings = []
   let totalRawBytes = 0
   let totalGzipBytes = 0
 
@@ -60,6 +72,14 @@ function main() {
       rawBytes,
       gzipBytes,
     })
+    if (gzipBytes > budgetBytes) {
+      warnings.push({
+        path: relPath,
+        gzipBytes,
+        gzipKB: Number(formatKB(gzipBytes)),
+        budgetKB,
+      })
+    }
   }
 
   const top5 = [...entries]
@@ -70,6 +90,8 @@ function main() {
     distDir: 'dist',
     pagesMeasured: entries.length,
     pagesExpected: TARGET_PAGES.length,
+    budgetKB,
+    warnings,
     missing,
     totalRawBytes,
     totalGzipBytes,
@@ -109,6 +131,19 @@ function main() {
   top5.forEach((e, idx) => {
     console.log(`  ${idx + 1}. ${e.path.padEnd(pathCol)}  ${formatKB(e.rawBytes).padStart(8)} KB raw  /  ${formatKB(e.gzipBytes).padStart(6)} KB gzip`)
   })
+
+  if (warnings.length > 0) {
+    console.log(`\nSoft gzip budget warnings (> ${budgetKB} KB):`)
+    for (const w of warnings) {
+      const msg = `${w.path} is ${w.gzipKB} KB gzip (soft budget ${w.budgetKB} KB)`
+      console.log(`  WARN: ${msg}`)
+      if (process.env.GITHUB_ACTIONS) {
+        console.log(`::warning file=dist/${w.path}::${msg}`)
+      }
+    }
+  } else {
+    console.log(`\nSoft gzip budget check OK (all pages <= ${budgetKB} KB gzip).`)
+  }
 
   if (missing.length > 0) {
     console.error(`\nMissing expected pages (${missing.length}): ${missing.join(', ')}`)

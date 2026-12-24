@@ -303,6 +303,7 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
       'crowdReject',
       'crowdEmpty',
       'signOut',
+      'clearLocalOnSignOut',
     ]
 
     const src = readAccountSource()
@@ -352,5 +353,56 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     expect(fr.dialog.lang).toBe('fr')
     expect(fr.dialog.querySelector('#account-dialog-title')?.textContent).toBe('Compte Poliglotta')
     expect(fr.dialog.querySelector('.account-close')?.getAttribute('aria-label')).toBe('Fermer')
+  })
+
+  it('preserves local progress on normal sign-out and clears only study keys when opted in', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }))
+
+    // Normal logout (checkbox unchecked): study progress remains intact
+    seedSession('tok-keep')
+    storage.setItem('polyglotta.ui', 'it')
+    storage.setItem('polyglotta.reading.v1', '{"theme":"dark"}')
+    storage.setItem('polyglotta.studio.a1.v1', '{"scores":{"a":1}}')
+    storage.setItem('polyglotta.vocab.en.a1.v1', '{"w":true}')
+    storage.setItem('polyglotta.listening.en.a1.v1', '{"l":true}')
+    storage.setItem('polyglotta.placement', '{"level":"A1"}')
+    storage.setItem('polyglotta.votes.v1', '{"x":5}')
+
+    const keep = mountAccountScript(fetchMock as unknown as typeof fetch)
+    keep.trigger.click()
+    const keepCheck = keep.dialog.querySelector('.account-signout-clear input[type="checkbox"]') as HTMLInputElement
+    expect(keepCheck).not.toBeNull()
+    expect(keepCheck.checked).toBe(false)
+    ;(keep.dialog.querySelector('.account-signout') as HTMLButtonElement).click()
+
+    await vi.waitFor(() => {
+      expect(storage.getItem('polyglotta.session.v1')).toBeNull()
+    })
+    expect(storage.getItem('polyglotta.studio.a1.v1')).toBe('{"scores":{"a":1}}')
+    expect(storage.getItem('polyglotta.vocab.en.a1.v1')).toBe('{"w":true}')
+    expect(storage.getItem('polyglotta.listening.en.a1.v1')).toBe('{"l":true}')
+    expect(storage.getItem('polyglotta.placement')).toBe('{"level":"A1"}')
+    expect(storage.getItem('polyglotta.votes.v1')).toBe('{"x":5}')
+    expect(storage.getItem('polyglotta.ui')).toBe('it')
+    expect(storage.getItem('polyglotta.reading.v1')).toBe('{"theme":"dark"}')
+
+    // Opt-in shared-browser logout (checkbox checked): wipes study keys, preserves prefs
+    seedSession('tok-wipe')
+    const wipe = mountAccountScript(fetchMock as unknown as typeof fetch)
+    wipe.trigger.click()
+    const wipeCheck = wipe.dialog.querySelector('.account-signout-clear input[type="checkbox"]') as HTMLInputElement
+    wipeCheck.checked = true
+    ;(wipe.dialog.querySelector('.account-signout') as HTMLButtonElement).click()
+
+    await vi.waitFor(() => {
+      expect(storage.getItem('polyglotta.session.v1')).toBeNull()
+    })
+    expect(storage.getItem('polyglotta.studio.a1.v1')).toBeNull()
+    expect(storage.getItem('polyglotta.vocab.en.a1.v1')).toBeNull()
+    expect(storage.getItem('polyglotta.listening.en.a1.v1')).toBeNull()
+    expect(storage.getItem('polyglotta.placement')).toBeNull()
+    expect(storage.getItem('polyglotta.votes.v1')).toBeNull()
+    expect(storage.getItem('polyglotta.ui')).toBe('it')
+    expect(storage.getItem('polyglotta.reading.v1')).toBe('{"theme":"dark"}')
   })
 })

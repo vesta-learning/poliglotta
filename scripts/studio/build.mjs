@@ -1,7 +1,7 @@
 import {buildClips} from './pronunciation.mjs'
 import {examFeedback} from './exam-feedback.js'
 import {spanish} from './review-ui.js'
-import {getLevelModules} from './level-modules.mjs'
+import {getLevelModules, getCourseVocabularyIndex} from './level-modules.mjs'
 import {LOGO_INNER} from '../ui/brand.mjs'
 import {getCourseMeta} from '../ui/courses.mjs'
 import {ICONS, renderFooterHtml} from '../ui/html.mjs'
@@ -194,7 +194,7 @@ const portalTemplate = pageHtml
   .replace('/*THEME*/', () => themeInit)
 function renderStudioPage(courseData,level){
   const courseTitle=courseData.courseMeta?.native||'English'
-  const enriched={...courseData,localeUi,levelModules:getLevelModules(courseData.course||'en',level)}
+  const enriched={...courseData,localeUi,levelModules:getLevelModules(courseData.course||'en',level),allVocabulary:getCourseVocabularyIndex(courseData.course||'en')}
   enriched.clips=buildClips(enriched)
   return template
     .replace('<a class="languages" href="../index.html">English</a>',()=>'<a class="languages" href="../index.html">'+courseTitle+'</a>')

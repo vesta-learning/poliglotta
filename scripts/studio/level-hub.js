@@ -287,8 +287,8 @@ export function renderLevelHub(ctx) {
       ? listenDone + ' / ' + listenItems.length
       : u('comingSoon'),
     pct: listenPct,
-    desc: u('listeningSoonDesc'),
-    btnLabel: u('details'),
+    desc: hasListening ? u('listeningActiveDesc') : u('listeningSoonDesc'),
+    btnLabel: hasListening ? u('openListening') : u('details'),
     onOpen: () => go('listening'),
     iconPaths: [
       ['path', { d: 'M3 18v-6a9 9 0 0 1 18 0v6' }],
@@ -307,6 +307,25 @@ export function renderVocabularyView(ctx) {
   const known = readFlagMap(vocabKey)
   const done = items.filter((v) => isVocabKnown(known[v.id])).length
   const pct = items.length ? Math.round((done / items.length) * 100) : 0
+  let focusedCardId = null
+  const requestedCardId = ctx.focusVocabCardId || null
+  if (requestedCardId && byId.has(requestedCardId)) {
+    focusedCardId = requestedCardId
+    ctx.clearFocusVocabCard?.()
+    vocabMode = 'study'
+    const baseQueue =
+      vocabSession && vocabSession.key === vocabKey && Array.isArray(vocabSession.queue)
+        ? vocabSession.queue.filter((id) => id !== requestedCardId)
+        : buildVocabQueue(items, known, true, false).filter((id) => id !== requestedCardId)
+    vocabSession = {
+      key: vocabKey,
+      queue: [requestedCardId, ...baseQueue],
+      index: 0,
+      flipped: false,
+      showAll: true,
+      focusedId: requestedCardId,
+    }
+  }
 
   const topbar = line('div', '', 'lesson-topbar scenario-topbar')
   button(topbar, '← ' + level, () => go('hub'), 'lesson-back')
@@ -454,7 +473,10 @@ export function renderVocabularyView(ctx) {
     }
 
     const stage = line('div', '', 'vocab-stage')
-    const card = add(stage, 'div', '', 'vocab-flashcard')
+    const isFocused = Boolean(focusedCardId === currentItem.id || session.focusedId === currentItem.id)
+    const card = add(stage, 'div', '', 'vocab-flashcard' + (isFocused ? ' is-focused' : ''))
+    card.dataset.vocabId = currentItem.id
+    if (session.focusedId === currentItem.id && !focusedCardId) session.focusedId = null
     const inner = add(card, 'div', '', 'vocab-flashcard-inner')
     const front = add(inner, 'article', '', 'vocab-face vocab-face-front')
     const back = add(inner, 'article', '', 'vocab-face vocab-face-back')
@@ -612,6 +634,7 @@ export function renderVocabularyView(ctx) {
       const isKnown = isVocabKnown(entry)
       const isDue = isVocabDue(entry)
       const card = add(grid, 'article', '', 'vocab-card' + (isKnown ? ' is-known' : ''))
+      card.dataset.vocabId = item.id
       const top = add(card, 'div', '', 'vocab-card-head')
       const w = add(top, 'strong', item.word, 'vocab-word')
       w.lang = targetLang

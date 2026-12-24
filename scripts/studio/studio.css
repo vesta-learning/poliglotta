@@ -1473,6 +1473,11 @@ button.vocab-mini-btn {
   transform: rotateY(180deg);
 }
 
+.vocab-flashcard.is-focused .vocab-face {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
 .vocab-face {
   grid-area: 1 / 1;
   min-height: 17.5rem;

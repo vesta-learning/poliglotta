@@ -204,6 +204,27 @@
     window.dispatchEvent(new Event('poliglotta:session'))
   }
 
+  function clearLocalStudyProgress() {
+    var remove = []
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i)
+        if (!k) continue
+        if (
+          /^polyglotta\.(studio|vocab|listening)\./.test(k) ||
+          k === 'polyglotta.placement' ||
+          k === 'polyglotta.votes.v1'
+        ) {
+          remove.push(k)
+        }
+      }
+      for (var j = 0; j < remove.length; j++) {
+        localStorage.removeItem(remove[j])
+      }
+    } catch (e) {}
+    window.dispatchEvent(new Event('poliglotta:progress'))
+  }
+
   function el(parent, tag, text, cls) {
     var node = document.createElement(tag)
     if (text) node.textContent = text
@@ -398,6 +419,7 @@
       crowdReject: '-1 Reject',
       crowdEmpty: 'No pending contributions.',
       signOut: 'Sign out',
+      clearLocalOnSignOut: 'Clear local progress on this browser',
     },
     it: {
       titleGuest: 'Account Poliglotta',
@@ -427,6 +449,7 @@
       crowdReject: '-1 Rifiuta',
       crowdEmpty: 'Nessun contributo in attesa.',
       signOut: 'Esci',
+      clearLocalOnSignOut: 'Cancella progressi locali su questo browser',
     },
     fr: {
       titleGuest: 'Compte Poliglotta',
@@ -456,6 +479,7 @@
       crowdReject: '-1 Rejeter',
       crowdEmpty: 'Aucune contribution en attente.',
       signOut: 'Déconnexion',
+      clearLocalOnSignOut: 'Effacer les progrès locaux sur ce navigateur',
     },
     es: {
       titleGuest: 'Cuenta de Poliglotta',
@@ -485,6 +509,7 @@
       crowdReject: '-1 Rechazar',
       crowdEmpty: 'No hay contribuciones pendientes.',
       signOut: 'Cerrar sesión',
+      clearLocalOnSignOut: 'Borrar el progreso local en este navegador',
     },
     de: {
       titleGuest: 'Poliglotta-Konto',
@@ -514,6 +539,7 @@
       crowdReject: '-1 Ablehnen',
       crowdEmpty: 'Keine ausstehenden Beiträge.',
       signOut: 'Abmelden',
+      clearLocalOnSignOut: 'Lokalen Fortschritt in diesem Browser löschen',
     },
     pt: {
       titleGuest: 'Conta Poliglotta',
@@ -543,6 +569,7 @@
       crowdReject: '-1 Rejeitar',
       crowdEmpty: 'Nenhuma contribuição pendente.',
       signOut: 'Sair',
+      clearLocalOnSignOut: 'Limpar progresso local neste navegador',
     },
     nl: {
       titleGuest: 'Poliglotta-account',
@@ -572,6 +599,7 @@
       crowdReject: '-1 Afwijzen',
       crowdEmpty: 'Geen openstaande bijdragen.',
       signOut: 'Uitloggen',
+      clearLocalOnSignOut: 'Lokale voortgang in deze browser wissen',
     },
     pl: {
       titleGuest: 'Konto Poliglotta',
@@ -601,6 +629,7 @@
       crowdReject: '-1 Odrzuć',
       crowdEmpty: 'Brak oczekujących zgłoszeń.',
       signOut: 'Wyloguj się',
+      clearLocalOnSignOut: 'Wyczyść lokalne postępy w tej przeglądarce',
     },
     ru: {
       titleGuest: 'Аккаунт Poliglotta',
@@ -630,6 +659,7 @@
       crowdReject: '-1 Отклонить',
       crowdEmpty: 'Нет ожидающих материалов.',
       signOut: 'Выйти',
+      clearLocalOnSignOut: 'Очистить локальный прогресс в этом браузере',
     },
     tr: {
       titleGuest: 'Poliglotta Hesabı',
@@ -659,6 +689,7 @@
       crowdReject: '-1 Reddet',
       crowdEmpty: 'Bekleyen katkı yok.',
       signOut: 'Çıkış yap',
+      clearLocalOnSignOut: 'Bu tarayıcıdaki yerel ilerlemeyi temizle',
     },
     ar: {
       titleGuest: 'حساب Poliglotta',
@@ -688,6 +719,7 @@
       crowdReject: '-1 رفض',
       crowdEmpty: 'لا توجد مساهمات معلّقة.',
       signOut: 'تسجيل الخروج',
+      clearLocalOnSignOut: 'مسح التقدم المحلي في هذا المتصفح',
     },
     hi: {
       titleGuest: 'Poliglotta खाता',
@@ -717,6 +749,7 @@
       crowdReject: '-1 अस्वीकार करें',
       crowdEmpty: 'कोई लंबित योगदान नहीं।',
       signOut: 'साइन आउट',
+      clearLocalOnSignOut: 'इस ब्राउज़र की स्थानीय प्रगति हटाएँ',
     },
     ja: {
       titleGuest: 'Poliglotta アカウント',
@@ -746,6 +779,7 @@
       crowdReject: '-1 却下',
       crowdEmpty: '保留中の投稿はありません。',
       signOut: 'ログアウト',
+      clearLocalOnSignOut: 'このブラウザのローカル進捗を消去',
     },
     ko: {
       titleGuest: 'Poliglotta 계정',
@@ -775,6 +809,7 @@
       crowdReject: '-1 거절',
       crowdEmpty: '대기 중인 기여가 없습니다.',
       signOut: '로그아웃',
+      clearLocalOnSignOut: '이 브라우저의 로컬 진행률 삭제',
     },
     zh: {
       titleGuest: 'Poliglotta 账户',
@@ -804,6 +839,7 @@
       crowdReject: '-1 拒绝',
       crowdEmpty: '暂无待审贡献。',
       signOut: '退出登录',
+      clearLocalOnSignOut: '清除此浏览器中的本地进度',
     },
   }
 
@@ -1964,6 +2000,11 @@
     board.ontoggle=function(){if(board.open)scope.onchange()}
     // Sign out footer
     var foot = el(shell, 'div', '', 'account-foot')
+    var clearLocalWrap = el(foot, 'label', '', 'account-check account-signout-clear')
+    var clearLocalCheck = el(clearLocalWrap, 'input')
+    clearLocalCheck.type = 'checkbox'
+    clearLocalCheck.checked = false
+    el(clearLocalWrap, 'span', msg('clearLocalOnSignOut'))
     var signOutBtn = el(foot, 'button', msg('signOut'), 'account-signout')
     signOutBtn.type = 'button'
     signOutBtn.onclick = async function () {
@@ -1971,7 +2012,9 @@
       try {
         await apiFetch('/api/auth/logout', { method: 'POST' })
       } catch (e) {}
+      var shouldClearLocal = clearLocalCheck.checked
       clearSession()
+      if (shouldClearLocal) clearLocalStudyProgress()
       renderDialog()
     }
   }
