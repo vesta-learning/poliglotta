@@ -195,9 +195,9 @@
     "id": "cross-level-vocab-search",
     "area": "study",
     "title": "Index vocabulary across levels and link each match to its card",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
-    "notes": "Search currently indexes all 180 grammar objectives plus the active level vocabulary cards."
+    "notes": "Completed via getCourseVocabularyIndex() cross-level indexing plus direct flashcard deep-linking across A1-C2; verified in apps/site/test/level-hub.test.ts."
   },
   {
     "id": "german-a1-a2-expansion",
@@ -723,8 +723,8 @@
     "id": "report-context",
     "area": "admin",
     "title": "Show the flagged passage beside its report",
-    "notes": "Display flagged item snippet beside reports in scripts/studio/portal.js (backed by /api/reports in apps/admin/src/routes/reports.ts); verify npm run audit:public stays clean.",
-    "status": "todo",
+    "notes": "Rendered pure-DOM .report-context-snippet showing the flagged item excerpt and answer pill beside each report in scripts/studio/simulation.js and styled in scripts/studio/portal.css.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -1059,17 +1059,17 @@
     "id": "vocab-cross-level-index",
     "area": "study",
     "title": "Expose all levels vocabulary metadata to Studio search index",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
-    "notes": "Emit compact cross-level vocab index in scripts/studio/build.mjs (from level-modules.mjs) and merge into getSearchIndex() in scripts/studio/client.js."
+    "notes": "Exported getCourseVocabularyIndex(courseCode) in scripts/studio/level-modules.mjs, attached allVocabulary in scripts/studio/build.mjs, and merged cross-level entries into getSearchIndex() in scripts/studio/client.js."
   },
   {
     "id": "vocab-search-card-deeplink",
     "area": "study",
     "title": "Link vocabulary search results directly to the matching flashcard & level",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
-    "notes": "Replace generic go(\"vocabulary\") in scripts/studio/client.js with level URL + card ID focus/highlight in scripts/studio/level-hub.js."
+    "notes": "Added vocabCardUrl(), ?card= query handling, focusVocabCardId in client.js, and direct flashcard focusing (dataset.vocabId + .is-focused) in scripts/studio/level-hub.js."
   },
   {
     "id": "account-modal-i18n-table",
@@ -1133,7 +1133,7 @@
     "title": "Verify Cloudflare Zero Trust Access targets admin.poliglotta.org/admin only",
     "status": "todo",
     "priority": "high",
-    "notes": "Confirm admin.poliglotta.org/api/health & /api/contrib/guide return HTTP 200 publicly without Access redirect while /admin stays protected."
+    "notes": "Checked live 2026-12-24: https://admin.poliglotta.org/api/health and /api/contrib/guide both return HTTP 302 redirecting to Cloudflare Access login. Action needed in Cloudflare Zero Trust dashboard: scope Access policy strictly to admin.poliglotta.org/admin so /api/* stays reachable publicly."
   },
   {
     "id": "audio-mp3-playback-rate",
@@ -1187,9 +1187,9 @@
     "id": "shared-browser-logout-clear",
     "area": "privacy",
     "title": "Add optional \"clear local progress\" checkbox on logout for shared browsers",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "scripts/ui/account.js clearSession() currently removes only polyglotta.session.v1; offer opt-in wipe of polyglotta.studio/vocab/listening keys without affecting normal logout."
+    "notes": "Added opt-in clearLocalOnSignOut checkbox (all 15 locales) and clearLocalStudyProgress() in scripts/ui/account.js; preserves progress on normal logout and tested in account-contrib.test.ts."
   },
   {
     "id": "tracker-taxonomy-de-es-fr-sync",
@@ -1203,9 +1203,9 @@
     "id": "listening-hub-copy-15-langs",
     "area": "i18n",
     "title": "Add active listening card description & open button copy in ui-strings.js",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
-    "notes": "Add listeningActiveDesc and openListening keys across all 15 locales in scripts/studio/ui-strings.js so Hub listening card switches copy when listenItems.length > 0."
+    "notes": "Added listeningActiveDesc and openListening across all 15 UI locales in scripts/studio/ui-strings.js and wired renderLevelHub() to switch copy when listening items exist."
   },
   {
     "id": "de-a2-wire-studio",
@@ -1275,17 +1275,17 @@
     "id": "de-vocab-a1-expand",
     "area": "vocabulary",
     "title": "Expand German A1 vocabulary module by 20 high-frequency words",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Add 20 unique de-a1-* entries with noun articles (der/die/das), IT/EN glosses, and original examples in scripts/studio/level-modules.mjs."
+    "notes": "Expanded DE_A1_VOCAB in scripts/studio/level-modules.mjs by 20 distinct high-frequency words (16 -> 36) with articles, IT/EN glosses, and original examples; updated sources/de/SOURCES.md."
   },
   {
     "id": "de-listening-a1-links",
     "area": "listening",
     "title": "Populate 3 verified free German A1 listening links in DE_LISTENING",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Add link-only free public German A1 resources (e.g. DW Nicos Weg, Slow German) in scripts/studio/level-modules.mjs and log in sources/de/SOURCES.md."
+    "notes": "Populated 3 verified free link-only German A1 listening resources (DW Nicos Weg, Slow German, Goethe-Institut MWD) in DE_LISTENING.A1 and updated sources/de/SOURCES.md."
   },
   {
     "id": "words-a2-15",
@@ -1307,8 +1307,8 @@
     "id": "payload-budget-ci",
     "area": "performance",
     "title": "Add soft gzip payload budget warnings to measure-payload.mjs",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
-    "notes": "Flag any level page exceeding 350 KB gzip in scripts/dev/measure-payload.mjs while keeping baseline (currently ~248 KB max on en/b1)."
+    "notes": "Added SOFT_GZIP_BUDGET_KB = 350 (--budget-kb=<N>) soft warnings to scripts/dev/measure-payload.mjs with JSON warnings array and GitHub Actions ::warning:: output."
   }
 ]
