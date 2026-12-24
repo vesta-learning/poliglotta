@@ -1862,5 +1862,13 @@
     "priority": "medium",
     "title": "Enrich B2 modal passives, two-object passives and past criticism",
     "notes": "Tracker-confirmed next plain lessons passive-modal, passive-two-objects and past-criticism in sources/en/pilot/B2.json. Add IT/EN tables, callouts and self-checks. Preserve all exercise data and pending human review; run tracker:sync and full verify before completion. Verified IT/EN authoring with passive agreement/recipient contrasts and contextual past criticism; exercises and pending human approval preserved."
+  },
+  {
+    "id": "grammar-b2-batch-7",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Enrich B2 past duration, perfect aspect and would-rather preferences",
+    "notes": "Tracker-confirmed next plain lessons past-perfect-continuous, perfect-aspect and preference in sources/en/pilot/B2.json. Add IT/EN tables, contextual caveats and self-checks; preserve all exercises and pending teacher review. Run tracker:sync and full verify before completion. Verified bilingual authoring with activity/result/state contrasts and preference timelines; all exercises and pending human review preserved."
   }
 ]
