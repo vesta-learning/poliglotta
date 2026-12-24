@@ -17,7 +17,7 @@ import {exportRoadmap} from '../dev/render-roadmap.mjs'
 import {exportContribute} from "../dev/contribute-page.mjs"
 import {exportMissionPage} from '../dev/mission-page.mjs'
 import {exportApiPage} from '../dev/api-page.mjs'
-import { readFile, readdir, mkdir, writeFile, rename, rm, lstat, copyFile } from 'node:fs/promises'
+import { readFile, readdir, mkdir, writeFile, rename, rm, lstat, copyFile, link } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { caricaCorso } from '@poliglotta/content'
 
@@ -207,6 +207,24 @@ function renderStudioPage(courseData,level){
     .replace('/*CLIENT*/',()=>(outputFiles[0].text+'\n'+accountClient).replaceAll('</script','<\\/script'))
     .replace('Poliglotta · English A1','Poliglotta · '+courseTitle+' '+level)
 }
+// Serve direct section URLs even on static hosts that fall back to the landing
+// page for unknown paths. Reuse identical bytes locally and in content-addressed uploads.
+async function writeLevelEntries(dir,html){
+  await mkdir(dir,{recursive:true})
+  const index=dir+'/index.html'
+  await writeFile(index,html)
+  for(const section of ['grammar','vocabulary','listening','assessments']){
+    const folder=dir+'/'+section
+    await mkdir(folder,{recursive:true})
+    const target=folder+'/index.html'
+    await rm(target,{force:true})
+    try { await link(index,target) }
+    catch(error){
+      if(!['EPERM','EXDEV','ENOTSUP','EOPNOTSUPP'].includes(error.code))throw error
+      await copyFile(index,target)
+    }
+  }
+}
 for(const [level,data] of Object.entries(courses)){
   if(level!=='A1')data.writing=Object.fromEntries(data.path.map(({slug})=>{
     const {task,model,prompt,answer,alternative}=pilot[slug]
@@ -219,8 +237,7 @@ for(const [level,data] of Object.entries(courses)){
   const html=renderStudioPage(data,level)
   await mkdir(privateDir+'/en/'+level.toLowerCase(),{recursive:true,mode:0o700})
   await writeFile(privateDir+'/en/'+level.toLowerCase()+'/index.html',html,{mode:0o600})
-  await mkdir('dist/en/'+level.toLowerCase(),{recursive:true})
-  await writeFile('dist/en/'+level.toLowerCase()+'/index.html',html)
+  await writeLevelEntries('dist/en/'+level.toLowerCase(),html)
 }
 function portalPage(payload,header,iconHref='favicon.svg'){
   const footer=renderFooterHtml({links:buildSiteFooterLinks('https://poliglotta.org')})
@@ -250,8 +267,7 @@ await writeFile('dist/de/index.html',await landing('.',true,deCounts,'de'))
 const germanCourses=buildGermanCourses(data.ui,allLocales,data.rules,german.records,fingerprint)
 for(const {code} of LEVELS){
   const dir='dist/de/'+code.toLowerCase()
-  await mkdir(dir,{recursive:true})
-  await writeFile(dir+'/index.html',renderStudioPage(germanCourses[code],code))
+  await writeLevelEntries(dir,renderStudioPage(germanCourses[code],code))
 }
 const faviconSvg = await read('apps/site/public/favicon.svg')
 // The assessment loads on its own route, keeping course home pages small.

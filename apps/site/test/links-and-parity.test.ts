@@ -556,3 +556,14 @@ describe('Anki TSV round-trip stability (anki-roundtrip)', () => {
     expect(parsedDirty.rows[0], 'title with tab must stay 4 columns').toHaveLength(4)
   })
 })
+
+it('serves every hub section directly without requiring SPA rewrites', () => {
+  for (const {file} of STUDIO_LEVEL_PAGES) {
+    const entry = resolve(DIST_DIR, file)
+    const hub = readFileSync(entry)
+    for (const section of ['grammar', 'vocabulary', 'listening', 'assessments']) {
+      const path = resolve(dirname(entry), section, 'index.html')
+      expect(readFileSync(path).equals(hub), path).toBe(true)
+    }
+  }
+})
