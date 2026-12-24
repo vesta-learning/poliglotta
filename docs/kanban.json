@@ -1434,10 +1434,10 @@
   {
     "id": "grammar-a2-batch-6",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "high",
     "title": "Enrich 3 plain EN A2 lessons: past-questions, past-simple, phrasal-intro",
-    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for past-questions, past-simple, phrasal-intro. Run npm run tracker:sync && npm run verify."
+    "notes": "Edit sources/en/pilot/A2.json adding bilingual IT/EN Markdown tables, standalone callouts, and self-checks for past-questions, past-simple, phrasal-intro. Run npm run tracker:sync && npm run verify. Added bilingual tables, callouts and self-checks for past questions/statements and separable phrasal verbs. Original exercises and draft review status preserved; teacher review remains pending."
   },
   {
     "id": "grammar-b1-batch-3",

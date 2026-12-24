@@ -17,7 +17,9 @@
     "answer": "took",
     "alternative": "take",
     "task": "Di’ che domenica hai preso il treno delle sei.",
-    "model": "I took the six o'clock train on Sunday."
+    "model": "I took the six o'clock train on Sunday.",
+    "it": "### Raccontare un evento concluso\n\n| Verbo base | Passato | Esempio |\n|---|---|---|\n| walk | walked | We walked home yesterday. |\n| study | studied | She studied last night. |\n| take | took | We took the last bus. |\n| go | went | They went home at six. |\n\n[!NOTE] Qui yesterday, last night e on Sunday collocano l'evento in un periodo passato concluso. Anche il contesto può chiarire il momento senza ripeterlo in ogni frase.\n\n[!WARNING] Nelle affermazioni usa la forma passata anche con i verbi irregolari: took, non taked. La forma è uguale per tutte le persone, tranne per be (was/were).\n\n[!COMPARE] We took the bus è affermativo. Con did o didn't torna alla base: Did you take the bus? / We didn't take the bus.\n\n[!TIP] Controllo: Last Sunday I ___ (go) to the station and ___ (take) the early train. Risposta: **went**, **took**.",
+    "en": "### Reporting a completed event\n\n| Base verb | Past | Example |\n|---|---|---|\n| walk | walked | We walked home yesterday. |\n| study | studied | She studied last night. |\n| take | took | We took the last bus. |\n| go | went | They went home at six. |\n\n[!NOTE] Here yesterday, last night and on Sunday locate the event in a finished past time. Context can also establish the time without repeating it in every sentence.\n\n[!WARNING] In statements, use the past form, including irregular forms: took, not taked. The form is the same for all persons except be (was/were).\n\n[!COMPARE] We took the bus is a statement. With did or didn't, return to the base form: Did you take the bus? / We didn't take the bus.\n\n[!TIP] Check: Last Sunday I ___ (go) to the station and ___ (take) the early train. Answer: **went**, **took**."
   },
   "past-questions": {
     "status": "draft",
@@ -26,7 +28,9 @@
     "answer": "find",
     "alternative": "found",
     "task": "Chiedi a un amico se ha visto il tuo cappello.",
-    "model": "Did you see my hat?"
+    "model": "Did you see my hat?",
+    "it": "### Domande e negative al passato\n\n| Tipo | Struttura | Esempio |\n|---|---|---|\n| Affermazione | soggetto + passato | She found the keys. |\n| Domanda | Did + soggetto + verbo base? | Did she find the keys? |\n| Negazione | soggetto + didn't + verbo base | She didn't find the keys. |\n| Risposta breve | Yes + soggetto + did | Yes, she did. |\n\n[!WARNING] Did e didn't portano già il passato: usa find, non found, e go, non went, dopo l'ausiliare. Per be usa invece was/were: Was she at home?\n\n[!NOTE] Una domanda in cui who è il soggetto non segue di solito questo schema: Who found the keys? Qui non serve did.\n\n[!TIP] Controllo: ___ you see my hat? No, I ___. Risposta: **Did**, **didn't**.",
+    "en": "### Past questions and negatives\n\n| Type | Structure | Example |\n|---|---|---|\n| Statement | subject + past form | She found the keys. |\n| Question | Did + subject + base verb? | Did she find the keys? |\n| Negative | subject + didn't + base verb | She didn't find the keys. |\n| Short answer | Yes + subject + did | Yes, she did. |\n\n[!WARNING] Did and didn't already mark the past: use find, not found, and go, not went, after the auxiliary. For be, use was/were instead: Was she at home?\n\n[!NOTE] A question with who as its subject normally uses a different pattern: Who found the keys? No did is needed here.\n\n[!TIP] Check: ___ you see my hat? No, I ___. Answer: **Did**, **didn't**."
   },
   "past-continuous": {
     "status": "draft",
@@ -350,7 +354,9 @@
     "answer": "turn it off",
     "alternative": "turn off it",
     "task": "Riferisciti alla luce con it e chiedi di accenderla.",
-    "model": "Please turn it on."
+    "model": "Please turn it on.",
+    "it": "### Verbo e particella: dove va l'oggetto?\n\n| Oggetto con turn off | Ordine | Esempio |\n|---|---|---|\n| Nome | verbo + nome + particella | Turn the radio off. |\n| Nome | verbo + particella + nome | Turn off the radio. |\n| Pronome | verbo + pronome + particella | Turn it off. |\n\n[!WARNING] Con un pronome e un verbo separabile come turn off, metti il pronome in mezzo: turn it off, non turn off it. La stessa regola vale per turn it on.\n\n[!NOTE] Non tutti i phrasal verbs si separano. Impara il significato e la struttura insieme: look after the children / look after them mantiene la preposizione prima dell'oggetto.\n\n[!TIP] Controllo: The light is off. Please turn ___ on. Risposta: **it**.",
+    "en": "### Verb and particle: where does the object go?\n\n| Object with turn off | Order | Example |\n|---|---|---|\n| Noun | verb + noun + particle | Turn the radio off. |\n| Noun | verb + particle + noun | Turn off the radio. |\n| Pronoun | verb + pronoun + particle | Turn it off. |\n\n[!WARNING] With a pronoun and a separable verb such as turn off, put the pronoun between the verb and particle: turn it off, not turn off it. The same applies to turn it on.\n\n[!NOTE] Not all multi-word verbs separate. Learn the meaning and pattern together: look after the children / look after them keeps the preposition before the object.\n\n[!TIP] Check: The light is off. Please turn ___ on. Answer: **it**."
   },
   "basic-passive": {
     "status": "draft",
