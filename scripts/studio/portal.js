@@ -18,6 +18,7 @@ import {
   syncBlanksToCount,
 } from './editor-fields.js'
 import {inbox} from './contributions.js'
+import {renderContribQueue} from './contrib-queue.js'
 import {packetScope,planReviews,undoReviews,editorialReport,verdicts,verdict,token} from './scorecard.js'
 
 import {format,priority} from './review-ui.js'
@@ -35,9 +36,9 @@ const choiceUi=localStorage.getItem(STORAGE_KEYS.ui)||localStorage.getItem(STORA
 const ui=Object.hasOwn(locales,choiceUi)?choiceUi:'it'
 const t=(it,en,es)=>ui==='es'?es:ui==='en'?en:it
 const ROLE_SECTIONS={
-  admin:['review','courses','users','queue','tools'],
-  moderator:['review','queue','courses','tools'],
-  teacher:['review','courses','tools'],
+  admin:['review','courses','users','queue','contributions','tools'],
+  moderator:['review','queue','contributions','courses','tools'],
+  teacher:['review','courses','contributions','tools'],
   editor:['review','courses','tools'],
 }
 const ROLE_LABELS={
@@ -57,6 +58,16 @@ function getActiveRole(){
 function canAccess(sectionKey){
   const {role}=getActiveRole()
   return Array.isArray(ROLE_SECTIONS[role])&&ROLE_SECTIONS[role].includes(sectionKey)
+}
+function makePortalApi(){
+  const {session,isLocalDev:isLocal}=getActiveRole()
+  return async function api(path,opts={}){
+    const url=isLocal?path:(getApiBase()+path)
+    const headers={...(isLocal||!session?.token?{}:{Authorization:'Bearer '+session.token}),...(opts.body?{'Content-Type':'application/json'}:{}),...(opts.headers||{})}
+    const res=await fetch(url,{...opts,headers})
+    const data=await res.json().catch(()=>({}))
+    return {ok:res.ok,status:res.status,data}
+  }
 }
 function mapApiVerdict(status,editedPayload){
   if(editedPayload)return 'edited'
@@ -239,7 +250,7 @@ function currentTabHash(){
   if(activeNavId==='tab-courses')return 'courses'
   if(activeNavId==='tab-users')return 'users'
   if(activeNavId==='tab-tools')return activeSubKey==='guide'?'guide':'archive'
-  if(activeNavId==='tab-queue')return activeSubKey==='scorecard'?'scorecard':activeSubKey==='proposals'?'proposals':'reports'
+  if(activeNavId==='tab-queue')return activeSubKey==='scorecard'?'scorecard':activeSubKey==='proposals'?'proposals':activeSubKey==='contributions'?'contributions':'reports'
   return 'review'
 }
 
@@ -369,6 +380,7 @@ function queueSubtabs(){
   return [
     {key:'reports',label:t('Segnalazioni','Reports','Avisos'),action:openReports},
     {key:'proposals',label:t('Proposte','Proposals','Propuestas'),action:openProposals},
+    {key:'contributions',label:t('Contributi API','API Contributions','Contribuciones API'),action:openContributions},
     {key:'scorecard',label:'Scorecard',action:openScorecard},
   ]
 }
@@ -411,6 +423,19 @@ function openScorecard(){
   }
   setNav('tab-queue',queueSubtabs(),'scorecard')
   scorecard()
+}
+
+function openContributions(){
+  const {role,session}=getActiveRole()
+  if(!packet&&!canAccess('contributions')){
+    setNav('')
+    view(t('Accesso limitato','Restricted access','Acceso restringido'))
+    add(main,'div',t('Questa sezione è riservata a docenti, moderatori e amministratori.','This section is restricted to teachers, moderators, and administrators.','Esta sección es solo para docentes, moderadores y administradores.'),'portal-empty')
+    return
+  }
+  const activeUser=session?.user?{...session.user,ruolo:role}:(role?{ruolo:role}:null)
+  setNav('tab-queue',canAccess('queue')?queueSubtabs():[],'contributions')
+  renderContribQueue({main,add,button,view,api:makePortalApi(),user:activeUser,t})
 }
 
 function openArchive(){
@@ -502,6 +527,7 @@ function openHub(){
     {key:'courses',icon:['M4 19.5A2.5 2.5 0 0 1 6.5 17H20','M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'],title:t('Corsi','Courses','Cursos'),desc:t('Panoramica CEFR A1–C2 per tutte le lingue disponibili.','CEFR A1–C2 overview for all available languages.','Vista general MCER A1–C2 para todos los idiomas.'),action:home},
     {key:'users',icon:['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z','M22 21v-2a4 4 0 0 0-3-3.87','M16 3.13a4 4 0 0 1 0 7.75'],title:t('Utenti','Users','Usuarios'),desc:t('Elenco utenti registrati, ruoli, sospensioni, cronologia modifiche e rollback.','Registered users, roles, suspensions, edit history, and rollbacks.','Usuarios registrados, roles, suspensiones e historial.'),action:openUsers},
     {key:'queue',icon:['M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z','M4 22v-7'],title:t('Coda & Report','Reports & Queue','Informes y Cola'),desc:t('Segnalazioni studenti, proposte comunitarie e scorecard.','Student reports, community proposals, and scorecard.','Avisos, propuestas y scorecard.'),action:openReports},
+    {key:'contributions',icon:['M16 3h5v5','M8 3H3v5','M12 22v-8.3a4 4 0 0 0-1.17-2.83L3 3','m15 9 6-6'],title:t('Contributi API','API Contributions','Contribuciones API'),desc:t('Revisiona contributi della comunità e AI con verifica CC BY 4.0 ed Elo.','Review community and AI submissions with CC BY 4.0 checks and Elo.','Revisa aportes de la comunidad e IA con CC BY 4.0 y Elo.'),action:openContributions},
     {key:'tools',icon:['M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'],title:t('Strumenti','Tools','Herramientas'),desc:t('Archivio bozze locali e guida editoriale completa.','Local draft archive and editorial guide.','Archivo de borradores y guía editorial.'),action:openArchive},
   ]
   const tiles=allTiles.filter(tile=>canAccess(tile.key))
@@ -2399,6 +2425,7 @@ if(packet){
   else if(location.hash==='#admin'||location.hash==='#guide')openGuide()
   else if(location.hash==='#archive')openArchive()
   else if(location.hash==='#scorecard')openScorecard()
+  else if(location.hash==='#contributions')openContributions()
   else if(location.hash==='#proposals')openProposals()
   else if(location.hash==='#reports'||location.hash==='#queue')openReports()
   else if(location.hash==='#courses'||location.hash==='#corsi')home()
