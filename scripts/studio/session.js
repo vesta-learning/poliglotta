@@ -3,12 +3,59 @@ import {validTiming} from './rotation.js'
 
 export const chapterSize = lessons => lessons * 4
 
+function uniqueById(questions) {
+  const seen = new Set()
+  return questions.filter(q => {
+    if (!q || seen.has(q.id)) return false
+    seen.add(q.id)
+    return true
+  })
+}
+
+function rotateByFamilyExposure(questions, attempts, size) {
+  const count = q => attempts[q.id] || 0
+  const familyKey = q => q.family || q.task || q.type || q.id
+  const familyAttempts = new Map()
+  for (const q of questions) {
+    const k = familyKey(q)
+    familyAttempts.set(k, (familyAttempts.get(k) || 0) + count(q))
+  }
+  const ranked = questions.toSorted((a, b) => {
+    const diff = count(a) - count(b)
+    if (diff !== 0) return diff
+    return (familyAttempts.get(familyKey(a)) || 0) - (familyAttempts.get(familyKey(b)) || 0)
+  })
+  const selected = []
+  const usedFamilies = new Set()
+  for (const q of ranked) {
+    if (selected.length === size) return selected
+    const k = familyKey(q)
+    if (!usedFamilies.has(k)) {
+      selected.push(q)
+      usedFamilies.add(k)
+    }
+  }
+  const selectedIds = new Set(selected.map(q => q.id))
+  for (const q of ranked) {
+    if (selected.length === size) return selected
+    if (!selectedIds.has(q.id)) {
+      selected.push(q)
+      selectedIds.add(q.id)
+    }
+  }
+  return selected
+}
+
 // Exam indices 2 and 3 belong exclusively to the level final.
-export function chapterQueue(items, exam, lessons, attempts, shuffle) {
+export function chapterQueue(items, exam, lessons, attempts, shuffle, preferRotate = false) {
   return items.flatMap(({slug}) => {
     const core = (exam[slug] || []).slice(0,2).map((_,index)=>({slug,index,flip:Math.random()<0.5}))
     if (core.length < 2) return core
-    const extra = practice(shuffle(lessons[slug].questions), attempts, chapterSize(1)-core.length)
+    const unique = uniqueById(shuffle(lessons[slug].questions || []))
+    const extraSize = chapterSize(1)-core.length
+    const extra = preferRotate
+      ? rotateByFamilyExposure(unique, attempts, extraSize)
+      : practice(unique, attempts, extraSize)
     return [...core,...extra.map(({id})=>({slug,id}))]
   })
 }
@@ -175,4 +222,22 @@ export function reviewQueue(pending, run) {
   })
   if (run.mode==='review') for (const ref of run.queue) todo.delete(ref.slug)
   return [...new Set([...todo,...failed])]
+}
+
+export function analyzeChapterMistakes(run) {
+  if (!run || !Array.isArray(run.queue) || !Array.isArray(run.answers)) return []
+  const bySlug = new Map()
+  const len = Math.min(run.queue.length, run.answers.length)
+  for (let i = 0; i < len; i++) {
+    const ref = run.queue[i]
+    const answer = run.answers[i]
+    if (!ref?.slug || !answer) continue
+    const entry = bySlug.get(ref.slug) || { slug: ref.slug, count: 0, total: 0 }
+    entry.total++
+    if (!answer.ok) entry.count++
+    bySlug.set(ref.slug, entry)
+  }
+  return [...bySlug.values()]
+    .filter(entry => entry.count > 0)
+    .sort((a, b) => b.count - a.count || a.slug.localeCompare(b.slug))
 }

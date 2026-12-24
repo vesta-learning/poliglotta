@@ -11,7 +11,7 @@ import {renderLevelHub, renderVocabularyView, renderListeningView, readFlagMap, 
 import {journal, downloadJSON} from './contributions.js'
 import {calendar,completeSession} from './rotation.js'
 import {studyReport,observe,evidence} from './scorecard.js'
-import {chapterQueue, chapterSize, practice, chunks, backup, mergeProgress, previewProgressImport, reviewQueue} from './session.js'
+import {chapterQueue, chapterSize, practice, chunks, backup, mergeProgress, previewProgressImport, reviewQueue, analyzeChapterMistakes} from './session.js'
 import {correggi} from '@poliglotta/core'
 
 const $ = selector => document.querySelector(selector)
@@ -387,10 +387,6 @@ const msLink=add(footerLinks,'a','','footer-link')
 msLink.href=sitePrefix+'mission/index.html'
 msLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['circle',{cx:'12',cy:'12',r:'9'}],['polygon',{points:'16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'}]]))
 add(msLink,'span','Manifesto')
-const licLink=add(footerLinks,'a','','footer-link')
-licLink.href=sitePrefix+'mission/index.html#license'
-licLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'}],['path',{d:'m9 12 2 2 4-4'}]]))
-add(licLink,'span','CC BY 4.0 · MIT')
 const authorLink=add(footerLinks,'a','','footer-link')
 authorLink.href='https://pierspad.com'
 authorLink.target='_blank';authorLink.rel='noopener noreferrer'
@@ -1654,7 +1650,7 @@ function start(mode,scope='final') {
     }
     if(!queue.length)return go('map')
   } else {
-    queue.push(...chapterQueue(chapters.get(scope),data.exam,data.en,state.attempts,shuffle))
+    queue.push(...chapterQueue(chapters.get(scope),data.exam,data.en,state.attempts,shuffle,Boolean(state.tests[scope])))
     if(!queue.length)return go('map')
   }
   state.run = {id:Date.now(),revision:data.quizRevision,mode,scope,queue:shuffle(queue),answers:[],position:0}
@@ -1667,13 +1663,51 @@ function question(ref) {
   return {type:'mcq',prompt,answer:Number(ref.flip),options:ref.flip?[wrong,correct]:[correct,wrong],
     explanation:prompt.replace('___',correct)+' — '+(feedback||lesson(ref.slug).corpo.split('\n\n')[0])}
 }
+function buildQuizHint(q,ref) {
+  const isIt = state.lang==='it'
+  const source = lesson(ref.slug)
+  const category = chapterBySlug[ref.slug] ? title(chapterBySlug[ref.slug]) : ''
+  let target = ''
+  if (q.type==='mcq') target = String(q.options?.[q.answer] ?? '')
+  else if (Array.isArray(q.accept) && q.accept.length) target = String(q.accept[0] ?? '')
+  else if (typeof q.answer==='string') target = q.answer
+  const trimmed = target.trim()
+  const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+  const leaksTarget = text => Boolean(trimmed && new RegExp('(^|[^\\p{L}\\p{N}])'+escaped+'([^\\p{L}\\p{N}]|$)','iu').test(text))
+  const parts = []
+  if (source?.title && !leaksTarget(source.title)) {
+    parts.push((isIt?'Argomento: ':'Topic: ')+source.title)
+  }
+  if (category && category!==source?.title && !leaksTarget(category)) {
+    parts.push((isIt?'Categoria: ':'Category: ')+category)
+  }
+  if (q.type==='error-id') {
+    parts.push(isIt?'Cerca la parola da correggere nella frase.':'Look for the word that needs correction in the sentence.')
+  } else if (trimmed.length>=3) {
+    const words = trimmed.split(/\s+/).length
+    const firstChar = trimmed[0]
+    const wordNote = isIt
+      ? words+(words===1?' parola':' parole')
+      : words+(words===1?' word':' words')
+    parts.push((isIt?'Inizia per «':'Starts with "')+firstChar+(isIt?'» (':'" (')+wordNote+')')
+  } else if (trimmed.length>0) {
+    const words = trimmed.split(/\s+/).length
+    const wordNote = isIt
+      ? words+(words===1?' parola':' parole')
+      : words+(words===1?' word':' words')
+    parts.push((isIt?'Lunghezza: ':'Length: ')+wordNote)
+  }
+  return parts.length
+    ? parts.join(' · ')
+    : (isIt?'Rileggi la regola e la struttura della frase.':'Review the rule and sentence structure.')
+}
 function respond(value) {
   const r = state.run
   if (r.answers.length>r.position) return
   const ref = r.queue[r.position]
   const q = question(ref)
   const ok = correggi(q,{...q,distractors:q.distractors||{}},value,data.rules).corretto
-  if (ref.id) observe(state,ref.id,ok)
+  if (ref.id && r.mode!=='retry') observe(state,ref.id,ok)
   if (ref.id) state.attempts[ref.id] = (state.attempts[ref.id]||0)+1
   delete r.draft
   r.answers.push({ok,value})
@@ -1683,20 +1717,29 @@ function respond(value) {
 function quiz() {
   const r = state.run
   if (r.position===r.queue.length) return report(r)
+  const isIt = state.lang==='it'
   const ref = r.queue[r.position]
   const q = question(ref)
-  const practice = !!ref.id && r.mode!=='final' && r.mode!=='chapter'
+  const practice = !!ref.id && r.mode!=='final' && r.mode!=='chapter' && r.mode!=='retry'
   const origin=history.state?.from
   const fallback=r.mode==='practice'?'lesson':'map'
-  button(main,'← '+(state.lang==='it'?'Indietro':'Back'),()=>{
+  button(main,'← '+(isIt?'Indietro':'Back'),()=>{
     if(origin)history.back()
     else go(fallback,fallback==='lesson'?r.scope:state.slug)
   },'lesson-back')
-  const heading = practice?lesson(ref.slug).title:r.mode==='final'?t('final'):title(r.scope)
+  const heading = r.mode==='retry'?(isIt?'Ripassa gli errori':'Retry missed'):practice?lesson(ref.slug).title:r.mode==='final'?t('final'):title(r.scope)
   line('div',level+'   /   '+(r.position+1)+' · '+r.queue.length,'meta')
   progress(r.position,r.queue.length)
-  line('h1',heading)
   const response = r.answers[r.position]
+  const announcer = line('div','','sr-only quiz-announce')
+  announcer.setAttribute('role','status')
+  announcer.setAttribute('aria-live','polite')
+  announcer.setAttribute('aria-atomic','true')
+  const progressText = (isIt?'Domanda ':'Question ')+(r.position+1)+(isIt?' di ':' of ')+r.queue.length
+  announcer.textContent = response
+    ? progressText+' · '+(response.ok?(isIt?'Corretto':'Correct'):(isIt?'Da rivedere':'To review'))
+    : progressText
+  line('h1',heading)
   if (q.type==='error-id') line('p',t('correctWord'))
   if (q.task) line('p',t(q.task))
   if (q.task!=='order' || response){
@@ -1705,21 +1748,42 @@ function quiz() {
     const qAudio=createAudioButton(q.prompt.replace(/___/g,'…'),targetLang,state.lang)
     if(qAudio)promptRow.append(qAudio)
   }
+  const hintText = buildQuizHint(q,ref)
+  if (!response && hintText) {
+    const hintWrap = line('div','','quiz-hint')
+    const hintBody = document.createElement('p')
+    hintBody.className='quiz-hint-text'
+    hintBody.hidden=true
+    hintBody.textContent=hintText
+    const hintBtn = button(hintWrap,isIt?'Mostra indizio':'Show hint',()=>{
+      const show = hintBody.hidden
+      hintBody.hidden=!show
+      hintBtn.setAttribute('aria-expanded',String(show))
+      hintBtn.textContent=show?(isIt?'Nascondi indizio':'Hide hint'):(isIt?'Mostra indizio':'Show hint')
+    },'link quiz-hint-toggle')
+    hintBtn.setAttribute('aria-expanded','false')
+    hintWrap.append(hintBody)
+  }
   if (response) {
     const value = q.type==='mcq'?q.options[response.value]:response.value.replace(/^\d+:/,'')
     line('p',(response.ok?t('correct'):t('review'))+' · '+value,response.ok?'good':'bad')
     if(!response.ok&&q.type==='mcq'){
       const correct=line('div','','example-card')
-      add(correct,'strong',state.lang==='it'?'Risposta corretta':'Correct answer')
+      add(correct,'strong',isIt?'Risposta corretta':'Correct answer')
       add(correct,'p',q.options[q.answer],'example-card-en').lang=targetLang
       const why=q.distractors?.[response.value]
       if(why&&!q.explanation.includes(why))add(correct,'p',why,'example-card-note')
+    }
+    if(!response.ok&&hintText){
+      const hintCard=line('div','','example-card quiz-hint')
+      add(hintCard,'strong',isIt?'Indizio':'Hint')
+      add(hintCard,'p',hintText,'quiz-hint-text')
     }
     line('p',q.explanation)
     if(!response.ok){
       const recap=add(main,'details','','example-card')
       const source=lesson(ref.slug)
-      add(recap,'summary',(state.lang==='it'?'Ripassa · ':'Review · ')+source.title)
+      add(recap,'summary',(isIt?'Ripassa · ':'Review · ')+source.title)
       const blocks=source.corpo.split(/\n\n+/)
       if(!q.explanation.includes(blocks[0]))add(recap,'p',blocks[0])
       const example=blocks.findIndex(block=>block.startsWith('> '))
@@ -1800,17 +1864,39 @@ function quiz() {
 function report(r) {
   const score = r.answers.filter(a=>a.ok).length+' / '+r.queue.length
   const practice = r.mode==='practice'
+  const isRetry = r.mode==='retry'
   if (practice) state.scores[r.scope]=score
   else if (r.mode==='chapter'||r.mode==='final') state.tests[r.scope]=score
   if(!r.recorded){
-    state.pending=reviewQueue(state.pending,r)
-    completeSession(state,r)
+    if(!isRetry){
+      state.pending=reviewQueue(state.pending,r)
+      completeSession(state,r)
+    }else{
+      r.recorded=true
+    }
   }
+  const missed = r.queue.filter((_,i)=>r.answers[i]&&!r.answers[i].ok)
+  const isIt = state.lang==='it'
   line('div',t('result'),'meta')
   line('h1',score)
   line('p',t('session'))
   const nav = actions()
-  button(nav,t('map'),()=>{delete state.run;go('map')},'primary')
+  if (missed.length>0) {
+    const retryMissedLabel = (isIt?'Ripassa gli errori':'Retry missed')+' ('+missed.length+')'
+    button(nav,retryMissedLabel,()=>{
+      state.run={
+        id:Date.now(),
+        revision:data.quizRevision,
+        mode:'retry',
+        scope:r.scope,
+        queue:shuffle(missed.map(ref=>({...ref}))),
+        answers:[],
+        position:0,
+      }
+      go('quiz')
+    },'primary')
+  }
+  button(nav,t('map'),()=>{delete state.run;go('map')},missed.length?'':'primary')
   button(nav,t('agenda'),()=>{delete state.run;go('scorecard')})
   if (practice) {
     if(data.applications)button(nav,t('application'),()=>{delete state.run;apply(r.scope)})
@@ -1826,18 +1912,32 @@ function report(r) {
       const nextCh=displayOrder[chIdx+1]
       const firstInNext=chapters.get(nextCh)?.[0]
       if(firstInNext){
-        button(nav,(state.lang==='it'?'Capitolo successivo · ':'Next chapter · ')+title(nextCh),()=>{delete state.run;go('lesson',firstInNext.slug)})
+        button(nav,(isIt?'Capitolo successivo · ':'Next chapter · ')+title(nextCh),()=>{delete state.run;go('lesson',firstInNext.slug)})
       }
     }
   }
   if (r.mode==='final') {
     const nextLvl=nextReadyLevel()
     if(nextLvl){
-      const nextLink=add(nav,'a',(state.lang==='it'?'Prossimo livello · ':'Next level · ')+nextLvl.toUpperCase()+' →','lesson-back')
+      const nextLink=add(nav,'a',(isIt?'Prossimo livello · ':'Next level · ')+nextLvl.toUpperCase()+' →','lesson-back')
       nextLink.href=coursePrefix+nextLvl+'/'+(isHttp?'grammar/':'index.html?view=map')
     }
   }
   if (state.pending.length) button(nav,t('retry'),()=>{delete state.run;start('review')})
+  const mistakeGroups = analyzeChapterMistakes(r)
+  if (mistakeGroups.length) {
+    const analysis = line('section','','chapter-analysis')
+    add(analysis,'h2',isIt?'Errori per argomento':'Mistakes by topic')
+    const list = add(analysis,'ul','','chapter-analysis-list')
+    for (const {slug,count,total} of mistakeGroups) {
+      const row = add(list,'li','','chapter-analysis-item')
+      button(row,lesson(slug)?.title||slug,()=>{delete state.run;go('lesson',slug)},'link')
+      const countLabel = isIt
+        ? count+(count===1?' errore':' errori')+' / '+total
+        : count+(count===1?' mistake':' mistakes')+' / '+total
+      add(row,'span',' · '+countLabel,'bad')
+    }
+  }
   const showCorrect=r.mode==='final'||r.mode==='chapter'
   const solved=showCorrect&&r.answers.some(a=>a.ok)?document.createElement('details'):null
   if(solved)add(solved,'summary',t('solutions'))
