@@ -24,6 +24,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y espeak-ng lame
       - run: npm ci
       - run: npm run studio
+      - name: Check built links and dataset parity
+        run: npx vitest run apps/site/test/links-and-parity.test.ts
       - run: npm run validate
       - run: npm run typecheck
       - run: python3 -B scripts/test_i18n.py

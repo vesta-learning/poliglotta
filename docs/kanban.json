@@ -1147,7 +1147,7 @@
     "id": "ci-broken-links-hook",
     "area": "quality",
     "title": "Wire automated dist/ broken-link checker into .github/workflows/ci.yml",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
     "notes": "Ensure CI runs apps/site/test/links-and-parity.test.ts after building dist/ and fails on dead internal hrefs or missing #anchors."
   },
