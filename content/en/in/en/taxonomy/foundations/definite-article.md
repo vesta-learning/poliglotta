@@ -25,3 +25,11 @@ Even the first mention can take the when the listener knows which thing you mean
 | General plurals or uncountable nouns | **— (none)** | Dogs are friendly. |
 
 [!TIP] Before adding `the` to a plural noun, ask yourself: *do we mean a specific group, or all of them in general?*
+
+### A short conversation: from new to known
+
+- **Mia:** I need **a** bag and **an** orange.
+- **Leo:** Here is a bag. Put the orange in **the** bag.
+- **Mia:** Thanks! **The** orange is for my lunch.
+
+[!COMPARE] **A bag** introduces one bag; **an orange** introduces one orange with a vowel sound. **The bag** and **the orange** refer to those same things, now known to both speakers.

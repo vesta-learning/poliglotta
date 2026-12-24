@@ -32,3 +32,11 @@ Hour ha la h muta, quindi an hour. In hotel la h si pronuncia, quindi a hotel. C
 | Suono **vocalico** | **an** | an apple, an empty box, an **h**our |
 
 [!WARNING] Guarda sempre il **suono** della parola che segue subito l'articolo, non la sola lettera scritta: *an orange*, ma *a big orange*.
+
+### Un breve dialogo: da nuovo a noto
+
+- **Mia:** I need **a** bag and **an** orange.
+- **Leo:** Here is a bag. Put the orange in **the** bag.
+- **Mia:** Thanks! **The** orange is for my lunch.
+
+[!COMPARE] **A bag** introduce una borsa; **an orange** introduce un'arancia con un suono iniziale vocalico. **The bag** e **the orange** riprendono gli stessi oggetti, ormai noti a entrambi.

@@ -32,3 +32,11 @@ Hour starts with a vowel sound, so say an hour. Pronounce the h in a hotel. Comp
 | **Vowel** sound | **an** | an apple, an empty box, an **h**our |
 
 [!WARNING] Always check the **sound** of the word immediately after the article, not its first letter: *an orange*, but *a big orange*.
+
+### A short conversation: from new to known
+
+- **Mia:** I need **a** bag and **an** orange.
+- **Leo:** Here is a bag. Put the orange in **the** bag.
+- **Mia:** Thanks! **The** orange is for my lunch.
+
+[!COMPARE] **A bag** introduces one bag; **an orange** introduces one orange with a vowel sound. **The bag** and **the orange** refer to those same things, now known to both speakers.

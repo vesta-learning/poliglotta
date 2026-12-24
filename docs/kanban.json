@@ -540,7 +540,7 @@
     "area": "grammar",
     "title": "Contrast a, an and the using one short dialogue",
     "notes": "Add one a/an/the dialogue bridging content/en/in/{it,en}/taxonomy/foundations/articles-basic.md and definite-article.md. Keep line 1 & \">\" quotes intact; run npm run verify.",
-    "status": "todo",
+    "status": "done",
     "priority": "medium"
   },
   {

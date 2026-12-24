@@ -25,3 +25,11 @@ Non basta che un oggetto sia nuovo nel discorso. Puoi dire Close the door se chi
 | Plurale o non numerabile in senso generale | **— (nessuno)** | Dogs are friendly. |
 
 [!TIP] Prima di mettere `the` davanti a un plurale, chiediti: *stiamo parlando di un gruppo preciso oppure in generale?*
+
+### Un breve dialogo: da nuovo a noto
+
+- **Mia:** I need **a** bag and **an** orange.
+- **Leo:** Here is a bag. Put the orange in **the** bag.
+- **Mia:** Thanks! **The** orange is for my lunch.
+
+[!COMPARE] **A bag** introduce una borsa; **an orange** introduce un'arancia con un suono iniziale vocalico. **The bag** e **the orange** riprendono gli stessi oggetti, ormai noti a entrambi.
