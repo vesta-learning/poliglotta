@@ -1442,18 +1442,18 @@
   {
     "id": "grammar-b1-batch-3",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
     "title": "Enrich 3 plain EN B1 lessons: gerund-subject, get-used-to, indirect-questions",
-    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for gerund-subject, get-used-to, indirect-questions. Run npm run tracker:sync && npm run verify."
+    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for gerund-subject, get-used-to, indirect-questions. Run npm run tracker:sync && npm run verify. Completed bilingual tables, standalone callouts and self-checks; original exercises preserved. Human linguistic approval remains pending."
   },
   {
     "id": "grammar-b1-batch-4",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
     "title": "Enrich 3 plain EN B1 lessons: nondefining-relative, other-another, participial-adjectives",
-    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for nondefining-relative, other-another, participial-adjectives. Run npm run tracker:sync && npm run verify."
+    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for nondefining-relative, other-another, participial-adjectives. Run npm run tracker:sync && npm run verify. Completed bilingual tables, standalone callouts and self-checks; original exercises preserved. Human linguistic approval remains pending."
   },
   {
     "id": "grammar-b1-batch-5",

@@ -44,7 +44,9 @@
     "answer": "sharing",
     "alternative": "share",
     "task": "Stai prendendo l’abitudine di alzarti alle sei.",
-    "model": "I'm getting used to getting up at six."
+    "model": "I'm getting used to getting up at six.",
+    "it": "### Abitudine passata, adattamento e familiarità\n\n| Significato | Struttura | Esempio |\n|---|---|---|\n| Abitudine passata | used to + verbo base | I used to work nights. |\n| Adattamento in corso | get used to + nome / -ing | I'm getting used to working nights. |\n| Situazione ormai familiare | be used to + nome / -ing | I'm used to working nights. |\n\n[!WARNING] In get used to e be used to, to è una preposizione: segue un nome o una forma -ing, non il verbo base. Con l’abitudine passata used to, invece, segue la base.\n\n[!NOTE] Get cambia tempo per descrivere l’adattamento: I'm getting used to it / I got used to it. Be used to indica lo stato di familiarità, non il processo.\n\n[!TIP] Controllo: I'm getting used to ___ (get) up early. Risposta: **getting**.",
+    "en": "### Past habits, adjustment and familiarity\n\n| Meaning | Structure | Example |\n|---|---|---|\n| Past habit | used to + base verb | I used to work nights. |\n| Adjustment in progress | get used to + noun / -ing | I'm getting used to working nights. |\n| Familiar situation | be used to + noun / -ing | I'm used to working nights. |\n\n[!WARNING] In get used to and be used to, to is a preposition: follow it with a noun or an -ing form, not a base verb. Past-habit used to instead takes the base form.\n\n[!NOTE] Get changes tense to describe adjustment: I'm getting used to it / I got used to it. Be used to describes familiarity rather than the adjustment process.\n\n[!TIP] Check: I'm getting used to ___ (get) up early. Answer: **getting**."
   },
   "stative": {
     "status": "draft",
@@ -129,7 +131,9 @@
     "answer": "when the shop opens",
     "alternative": "when does the shop open",
     "task": "Chiedi cortesemente dove sia l’uscita.",
-    "model": "Could you tell me where the exit is?"
+    "model": "Could you tell me where the exit is?",
+    "it": "### Domanda diretta e richiesta cortese\n\n| Domanda diretta | Richiesta cortese |\n|---|---|\n| Where is the exit? | Could you tell me where the exit is? |\n| When does the shop open? | Do you know when the shop opens? |\n| Is the shop open? | Could you tell me if the shop is open? |\n\n[!WARNING] Nella domanda incorporata usa l’ordine soggetto + verbo. Non mantenere does e non invertire is: when the shop opens, non when does the shop open.\n\n[!NOTE] Conserva la parola interrogativa (where, when, why). Se la domanda originale richiede sì/no, introducila con if o whether. La domanda principale mantiene il proprio ordine interrogativo e il punto di domanda.\n\n[!TIP] Controllo: Could you tell me where ___? (the station / be) Risposta: **the station is**.",
+    "en": "### Direct questions and polite requests\n\n| Direct question | Polite request |\n|---|---|\n| Where is the exit? | Could you tell me where the exit is? |\n| When does the shop open? | Do you know when the shop opens? |\n| Is the shop open? | Could you tell me if the shop is open? |\n\n[!WARNING] Use subject + verb order in the embedded question. Do not retain does or invert is: when the shop opens, not when does the shop open.\n\n[!NOTE] Keep the question word (where, when, why). For an original yes/no question, introduce the embedded clause with if or whether. The main question keeps its own question order and question mark.\n\n[!TIP] Check: Could you tell me where ___? (the station / be) Answer: **the station is**."
   },
   "tags": {
     "status": "draft",
@@ -167,7 +171,9 @@
     "answer": "which",
     "alternative": "that",
     "task": "Aggiungi in un inciso che Paul vive a Leeds, poi racconta che ti ha chiamato.",
-    "model": "Paul, who lives in Leeds, called me."
+    "model": "Paul, who lives in Leeds, called me.",
+    "it": "### Informazione aggiuntiva su un referente noto\n\n| Tipo | Esempio | Funzione |\n|---|---|---|\n| Definente | The teacher who lives here is friendly. | Identifica quale insegnante. |\n| Non definente | Paul, who lives here, is friendly. | Aggiunge un dettaglio su Paul. |\n\n[!WARNING] Nell’inciso non definente usa who per persone o which per cose; non usare that e non omettere il relativo. Un inciso interno ha una virgola prima e una dopo.\n\n[!NOTE] Togliendo l’inciso, il referente resta identificato: Paul is friendly. Se togli una relativa definente, può invece andare persa l’informazione che distingue una persona dalle altre.\n\n[!TIP] Controllo: My bike, ___ is blue, is outside. Risposta: **which**.",
+    "en": "### Extra information about an identified referent\n\n| Type | Example | Function |\n|---|---|---|\n| Defining | The teacher who lives here is friendly. | Identifies which teacher. |\n| Non-defining | Paul, who lives here, is friendly. | Adds a detail about Paul. |\n\n[!WARNING] In a non-defining clause, use who for people or which for things; do not use that or omit the relative pronoun. A clause inside the main sentence has a comma on both sides.\n\n[!NOTE] Removing the extra clause leaves the referent identified: Paul is friendly. Removing a defining clause can instead remove the information distinguishing one person from the others.\n\n[!TIP] Check: My bike, ___ is blue, is outside. Answer: **which**."
   },
   "reflexives": {
     "status": "draft",
@@ -227,7 +233,9 @@
     "answer": "takes",
     "alternative": "take",
     "task": "Metti l’attività di fare esercizio fisico come soggetto di una frase.",
-    "model": "Exercising regularly improves my mood."
+    "model": "Exercising regularly improves my mood.",
+    "it": "### Un’attività come soggetto\n\n| Attività | Verbo singolare | Frase |\n|---|---|---|\n| Learning languages | takes | Learning languages takes time. |\n| Swimming regularly | improves | Swimming regularly improves fitness. |\n| Working at night | is | Working at night is tiring. |\n\n[!NOTE] L’intera attività in -ing è il soggetto. Il nome plurale dentro l’attività non determina l’accordo: Learning languages takes time, non take. Se due attività distinte sono unite da and, possono invece richiedere un verbo plurale.\n\n[!COMPARE] Swimming is relaxing presenta l’attività come soggetto; I am swimming usa -ing con be per un’azione in corso.\n\n[!TIP] Controllo: Reading long books ___ (require) patience. Risposta: **requires**.",
+    "en": "### An activity as the subject\n\n| Activity | Singular verb | Sentence |\n|---|---|---|\n| Learning languages | takes | Learning languages takes time. |\n| Swimming regularly | improves | Swimming regularly improves fitness. |\n| Working at night | is | Working at night is tiring. |\n\n[!NOTE] The whole -ing activity is the subject. A plural noun inside it does not control agreement: Learning languages takes time, not take. Two distinct activities joined by and can instead take a plural verb.\n\n[!COMPARE] Swimming is relaxing presents the activity as a subject; I am swimming uses -ing with be for an action in progress.\n\n[!TIP] Check: Reading long books ___ (require) patience. Answer: **requires**."
   },
   "future-continuous": {
     "status": "draft",
@@ -258,7 +266,9 @@
     "answer": "confused",
     "alternative": "confusing",
     "task": "Descrivi un film deludente e la reazione del pubblico con due aggettivi correlati.",
-    "model": "The film was disappointing and the audience was disappointed."
+    "model": "The film was disappointing and the audience was disappointed.",
+    "it": "### La causa della sensazione e chi la prova\n\n| Causa o effetto prodotto | Persona che prova la sensazione |\n|---|---|\n| The lecture is confusing. | I am confused. |\n| The film is disappointing. | We are disappointed. |\n| The story is interesting. | She is interested. |\n| The journey is tiring. | They are tired. |\n\n[!WARNING] Per queste coppie, -ing descrive l’effetto prodotto e -ed la sensazione provata. Una persona può essere boring se annoia gli altri oppure bored se si annoia: non è una regola persone/cose.\n\n[!NOTE] Queste forme possono essere aggettivi: The door is closed descrive uno stato. Non classificare automaticamente ogni forma in -ed come un passato semplice.\n\n[!TIP] Controllo: The instructions were confusing, so we felt ___. Risposta: **confused**.",
+    "en": "### The cause of a feeling and its experiencer\n\n| Cause or effect produced | Person experiencing the feeling |\n|---|---|\n| The lecture is confusing. | I am confused. |\n| The film is disappointing. | We are disappointed. |\n| The story is interesting. | She is interested. |\n| The journey is tiring. | They are tired. |\n\n[!WARNING] For these pairs, -ing describes the effect produced and -ed the feeling experienced. A person can be boring when they bore others or bored when they feel bored: this is not a people/things rule.\n\n[!NOTE] These forms can be adjectives: The door is closed describes a state. Do not automatically classify every -ed form as a past simple verb.\n\n[!TIP] Check: The instructions were confusing, so we felt ___. Answer: **confused**."
   },
   "verb-preposition": {
     "status": "draft",
@@ -296,7 +306,9 @@
     "answer": "the other",
     "alternative": "other",
     "task": "Chiedi un'altra tazza e indica le altre tazze rimaste sul vassoio.",
-    "model": "May I have another cup? The other cups are on the tray."
+    "model": "May I have another cup? The other cups are on the tray.",
+    "it": "### Un altro, gli altri e quello restante\n\n| Forma | Uso | Esempio |\n|---|---|---|\n| another + singolare | Uno in più o diverso | Can I have another cup? |\n| other + plurale | Altri non specificati | Other cups are clean. |\n| the other | Quello restante di due noti | One glove is here; the other is missing. |\n| the other + plurale | Il gruppo restante noto | The other cups are on the tray. |\n| others | Pronome senza nome dopo | Some stayed; others left. |\n\n[!WARNING] Non mettere un nome dopo others: other cups, non others cups. Another si usa qui con un nome numerabile singolare, mentre other cups è plurale.\n\n[!TIP] Controllo: I have two bags. One is red; ___ is blue. Risposta: **the other**.",
+    "en": "### Another, other and the remaining one\n\n| Form | Use | Example |\n|---|---|---|\n| another + singular | One more or a different one | Can I have another cup? |\n| other + plural | Unspecified additional items | Other cups are clean. |\n| the other | Remaining one of two known items | One glove is here; the other is missing. |\n| the other + plural | Known remaining group | The other cups are on the tray. |\n| others | Pronoun without a following noun | Some stayed; others left. |\n\n[!WARNING] Do not put a noun after others: other cups, not others cups. Another is used here with a singular countable noun, while other cups is plural.\n\n[!TIP] Check: I have two bags. One is red; ___ is blue. Answer: **the other**."
   },
   "either-neither": {
     "status": "draft",
