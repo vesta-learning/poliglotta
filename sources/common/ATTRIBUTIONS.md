@@ -98,3 +98,38 @@ Use this template whenever importing, adapting, or deriving structured data from
 ## English A1 explanation translation drafts
 
 The German, Spanish and French drafts for `be-positive`, `be-negative` and `be-questions` adapt Poliglotta's own English explanations and preserve their English example lines. Original source: [Poliglotta English A1 explanations](https://github.com/vesta-learning/poliglotta/tree/main/content/en/in/en/taxonomy/foundations), CC BY 4.0. Reuse scope: translated explanations and adapted summary tables under `sources/en/translations/`; no third-party textbook material. These AI-assisted drafts require human linguistic review and remain unpublished as reviewed theory.
+
+
+## English media and OER reference leads
+
+Review date: 2026-12-24. Reuse scope for all the following entries is **link-only** (editorial selection and optional learner resources). No third-party audio, video, exercises, scripts, transcripts, thumbnails or book excerpts are imported. Free access can vary by location or publisher; individual films may require purchase or a subscription.
+
+| Source | URL | Rights status and selection purpose |
+| --- | --- | --- |
+| Learn English With Movies | https://learnenglishwithmovies.net/ | Proprietary resource packages; no open reuse license established. Film selection reference. |
+| KotoEnglish | https://learn.kotoenglish.com/blog/best-movies-to-learn-english/ | Editorial website; no open reuse license established. Film difficulty comparison. |
+| Magoosh | https://magoosh.com/english-speaking/how-to-learn-english-with-movies-tips-and-movies-for-all-levels/ | Editorial website; no open reuse license established. Film difficulty comparison. |
+| Movies by Levels | https://moviesbylevels.wordpress.com/ | Editorial website; no open reuse license established. Film difficulty comparison. |
+| Langu | https://heylangu.com/blog/best-movies-to-learn-english-top-20-films-for-every-level | Editorial website; no open reuse license established. Published article also found at https://learn.heylangu.com/best-movies-to-learn-english-top-20-films-for-every-level/. |
+| British Council | https://learnenglish.britishcouncil.org/free-resources/general/video-series | Free learner access; publisher rights retained. Level-labelled video series. |
+| British Council | https://learnenglish.britishcouncil.org/free-resources/listening | Free learner access; publisher rights retained. Level-labelled listening lessons A1–C1. |
+| English Listening Lesson Library Online (ELLLO) | https://www.elllo.org/ | Free learner access; no blanket open reuse license confirmed. Level-organized listening lessons. |
+| BBC Learning English | https://www.bbc.co.uk/learningenglish/ | BBC and third-party rights; publisher [terms](https://downloads.bbc.co.uk/usingthebbc/bbc_terms_of_use_19September2022english.pdf). Listening practice. |
+| VOA Learning English | https://learningenglish.voanews.com/ | Mixed public-domain VOA material and licensed third-party content under [VOA terms](https://learningenglish.voanews.com/p/5374.html). Listening practice. |
+| IMDb | https://www.imdb.com/ | Commercial catalog and copyrighted films; title-page links only. Individual title URLs and placements in [English sources](../en/SOURCES.md). |
+| BCcampus OER by Discipline Directory: ELL | https://pressbooks.bccampus.ca/vccoerdiscipline/chapter/ell/ | Directory listing individual resource licenses, used to identify OER candidates. |
+
+### Individual OER candidates
+
+| Work | URL | Edition license / verification |
+| --- | --- | --- |
+| A Digital Workbook for Beginning ESOL (Eric Dodson, Davida Jordan and Tim Krause, 2018) | https://pressbooks.pub/esl31/ | CC BY 4.0, except otherwise stated, confirmed in the linked edition. |
+| Advanced Academic Grammar for ESL Students (2021) | https://drive.google.com/drive/folders/14QU2N191byzVgxRDosK1TMYMk8qYkYTG | CC BY 4.0 according to BCcampus; individual document rights pending verification. |
+| Home and School (2018) | https://openoregon.pressbooks.pub/homeandschool/ | CC BY 4.0 according to BCcampus; direct edition rights pending verification. |
+| Common American English Pronunciation Patterns | https://openwa.pressbooks.pub/commonamericanenglishpronunciationpatterns/ | CC BY 4.0 according to BCcampus; direct edition rights pending verification. |
+
+[CC BY 4.0 license text](https://creativecommons.org/licenses/by/4.0/). The directory's license labels apply to the identified OER editions; embedded third-party material can have separate terms.
+
+### UniversalCEFR reference inventory
+
+[Imperial et al., EMNLP 2025](https://aclanthology.org/2025.emnlp-main.491/) · [paper PDF](https://aclanthology.org/2025.emnlp-main.491.pdf) · [project](https://universalcefr.github.io/). Bibliographic metadata and reference links only. See the [per-repository credits and licence declarations](../../docs/universalcefr-catalog.json) and [review policy](../../docs/UNIVERSALCEFR.md). Each source retains its own terms.

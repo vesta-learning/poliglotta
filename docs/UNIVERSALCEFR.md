@@ -1,0 +1,32 @@
+# UniversalCEFR research catalog
+
+UniversalCEFR is a multilingual text-level proficiency and readability research resource introduced by Joseph Marvin Imperial and colleagues at EMNLP 2025. The published collection comprises 505,807 annotated texts across 13 languages: Arabic, Czech, Welsh, German, English, Spanish, Estonian, French, Hindi, Italian, Dutch, Portuguese and Russian. Reference materials and learner writing occur at sentence, paragraph, document and dialogue granularity.
+
+- [Research paper, Imperial et al. (2025)](https://aclanthology.org/2025.emnlp-main.491/)
+- [Project site and data directory](https://universalcefr.github.io/)
+- [Hugging Face organization](https://huggingface.co/UniversalCEFR)
+- [Pinned repository catalog](universalcefr-catalog.json)
+
+The catalog records the public dataset repositories exposed by the organization's Hugging Face API, their commit hashes, language tags, declared licenses, upstream repositories and bibliographic credits from the dataset cards. Refresh it from the repository root with:
+
+```sh
+python3 scripts/dev/universalcefr-catalog.py
+```
+
+The snapshot contains 25 repositories, including the later ComplexityMT translation benchmark. The project site reports 26 source corpora in the 2025 collection; repository and source-corpus counts have different scopes. ComplexityMT evaluates machine translation and text complexity, and includes machine-generated translations. The original paper describes human-authored text. Only bibliographic and licensing metadata are included in this catalog.
+
+## Licensing and attribution
+
+Consult each immutable card and its original repository before using any material. The transformation to JSON preserves the original license and the rights of the source creators. Cite UniversalCEFR and the original source paper or creator. In particular:
+
+- Cambridge Exams (Xia, Kochmar and Briscoe, 2016) is [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Its exam-derived passages support readability research. The licensed corpus cannot be included in Poliglotta's CC BY 4.0 content export.
+- Several repositories carry noncommercial and/or share-alike terms. Poliglotta's downloadable content has CC BY 4.0 terms; avoid mixing incompatible materials into the public build or downloadable datasets.
+- ELLE and PEAPL2 present conflicting license information between their cards and API tags. Obtain confirmation from the source rights holders before reuse. Treat any missing or ambiguous terms as pending review.
+
+## Research and assessment
+
+UniversalCEFR classifies texts by established or expert-validated CEFR levels. A passage label indicates its annotated text complexity or the proficiency associated with a learner sample. It cannot certify an individual learner's CEFR proficiency, and the collection does not provide complete exam questions, answer keys, listening/speaking tasks or validated marking rubrics. Poliglotta's assessments need independently authored questions, answer explanations, curriculum coverage and human review.
+
+The 2025 paper reports 494,491 in-scope instances after filtering, with 435,919 training, 54,107 development and 4,465 held-out test instances. The authors report deduplication and removal of out-of-scope labels such as NA and A+. They cap the test at 200 instances per language and granularity and use weighted F1 as the primary experiment metric. They compare linguistic feature classifiers, multilingual model fine-tuning and descriptor-based prompting.
+
+For Poliglotta, use separately licensed local data to compare original passages against CEFR reference distributions. Keep evaluation samples disjoint from tuning data, retain provenance and categories, and report per-language/per-level support, weighted and macro F1 and ordinal level error. Review results with a qualified language teacher before using them to calibrate question difficulty or level boundaries. Corpus splits evaluate a text-level classifier, whereas learner assessments measure a person's performance on defined tasks.

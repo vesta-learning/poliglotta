@@ -152,3 +152,9 @@ Keep changes strictly inside one layer whenever possible so modifying content, s
 ### Learning leagues and exercise codes
 
 Profile learning points use synchronized Studio progress across languages. Each lesson with a score of at least 95% earns one point, each chapter test five, and each level final ten. A grade advances every 25 points, through five grades each in copper, bronze, silver, gold and platinum. Every language badge requires all lessons, chapter tests and final assessments at 95% or above in all six CEFR levels. Assessment history counts qualifying attempts. Contribution XP remains a separate reputation measure. Exercises display their existing question code (or the chapter-exam slug and index) in quizzes and results. Paste an exact exercise code into Studio search to open the individual exercise, including links across available levels and courses.
+
+### Assessment reference policy
+
+Use [UniversalCEFR](UNIVERSALCEFR.md) as the first reference inventory for evaluating language difficulty. Text-level CEFR labels do not establish question difficulty, answer correctness, learner mastery or exam equivalence. Keep existing quizzes available as practice during calibration. Hold back generated additions until reference coverage, rights and human review have been documented. Separate reference and learner samples, freeze a held-out evaluation set and version each approved bank before rollout. The active [Kanban](kanban.json) records acceptance criteria under the `cefr-` IDs.
+
+The shared level hub should show lessons, vocabulary, external listening and assessments. Total completion counts activities, independently of pass marks. Media cards only link out. No remote players, streaming files or film artwork are required.

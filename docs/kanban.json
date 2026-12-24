@@ -806,5 +806,133 @@
     "status": "in_progress",
     "priority": "high",
     "notes": "Exercise every public screen in all supported locales. Flag every untranslated field and verify suggestion links."
+  },
+  {
+    "id": "cefr-rights-matrix",
+    "area": "quality",
+    "title": "Decide reuse rights per corpus and revision",
+    "status": "todo",
+    "priority": "high",
+    "notes": "For every entry in docs/universalcefr-catalog.json verify the primary licence, author, record exceptions, redistribution, translation, commercial use and attribution. Record allowed uses separately for internal analysis, learner display and open exports. Deny missing or conflicting rights by default."
+  },
+  {
+    "id": "cefr-cambridge-clearance",
+    "area": "quality",
+    "title": "Resolve the Cambridge reference collection restrictions",
+    "status": "blocked",
+    "priority": "high",
+    "notes": "Keep the CC BY-NC-SA reference texts outside CC BY downloads. Obtain explicit compatible permissions or document a separately licensed route. Credit Xia, Kochmar and Briscoe and the UniversalCEFR paper. Check original exam rights independently."
+  },
+  {
+    "id": "cefr-normalize",
+    "area": "data",
+    "title": "Build a reproducible reference importer",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Read approved pinned revisions only. Preserve language, source ID, label including intermediate bands, document granularity, reference vs learner text and licence. Validate UTF-8, report missing fields and duplicates. Keep raw material out of Git, D1 and public assets until cleared."
+  },
+  {
+    "id": "cefr-learner-privacy",
+    "area": "privacy",
+    "title": "Review learner data before any pedagogical use",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Isolate learner writing from expert reference texts. Inspect consent, identifying details and permitted processing. Exclude unsafe records, log aggregate rejection reasons and test revocation by source revision."
+  },
+  {
+    "id": "cefr-reference-split",
+    "area": "quality",
+    "title": "Freeze independent difficulty references before adding generated items",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Group variants, passages and common source documents before splitting. Hold out entire sources when feasible. Publish overlap checks, counts per level and missing bands. Never expose held-out test answers in drills."
+  },
+  {
+    "id": "cefr-pilot-evaluation",
+    "area": "quality",
+    "title": "Calibrate a bilingual English pilot against cleared references",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Start with A1 and A2. Two reviewers independently compare comprehension demand and CEFR descriptors. Resolve disagreements, record item difficulty, discrimination and distractor performance by level. Report sample sizes and uncertainty before changing pass criteria."
+  },
+  {
+    "id": "cefr-explanation-rubric",
+    "area": "practice",
+    "title": "Review answers and teaching explanations before release",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Require one defensible answer or declared variants, evidence for each distractor, plain IT and EN explanations, skill tag and reviewer. Keep generated supplements separate and lower priority. Reject ambiguous items and test missing-language badges."
+  },
+  {
+    "id": "cefr-progress-migration",
+    "area": "study",
+    "title": "Rehearse switching assessment banks without losing progress",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Version pools and map stable item IDs. Restore guest backups and cloud snapshots with an active quiz. Keep old score history, avoid regrading old attempts and test rollback. Label uncalibrated scores as practice."
+  },
+  {
+    "id": "cefr-export-gate",
+    "area": "data",
+    "title": "Verify credits and exclusions in every release format",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Trace each redistributed record to a revision and rights decision. Test JSON, SQLite, Anki, generated pages and caches for excluded text and missing credits. Compare counts and remove withdrawn sources before publishing."
+  },
+  {
+    "id": "oer-english-pilot",
+    "area": "content",
+    "title": "Verify four English OER leads at chapter level",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Follow the titles and links in sources/en/SOURCES.md. Check author, edition, licence, media exceptions and CEFR relevance. Prepare one approved lesson with change notices and bilingual review before expanding."
+  },
+  {
+    "id": "media-link-health",
+    "area": "listening",
+    "title": "Maintain a lightweight external media catalogue",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Validate redirects, HTTPS, level suitability, captions, region restrictions and access costs. Remove tracking parameters and never embed media, posters or transcripts. Retain stable IDs when URLs move. Record evidence in course and shared attribution registers."
+  },
+  {
+    "id": "roadmap-scan",
+    "area": "ui",
+    "title": "Improve roadmap readability",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Align numeric columns, add progress bars and group coverage metrics. Preserve filters, contribution links, localized strings, dark mode and RTL mobile layout."
+  },
+  {
+    "id": "hub-assessment-card",
+    "area": "study",
+    "title": "Open chapter tests and final from the level hub",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Use existing test sizes, prerequisites, start and resume logic. Show last scores per chapter and the final. Verify return navigation, unavailable tests and no duplicate attempts."
+  },
+  {
+    "id": "hub-total-progress",
+    "area": "study",
+    "title": "Show overall completion for every ready course level",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Count covered lessons, known words, marked resources and attempted tests exactly once. Exclude unavailable items, handle empty modules and label completion separately from proficiency. Verify after reload and backup restore."
+  },
+  {
+    "id": "media-categories",
+    "area": "listening",
+    "title": "Group external resources into audio, video and films",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Show only available categories. Add curated film information links per English level with original guidance. Space badges, align actions, use reversible listened or watched controls, keep attribution link only and remove duplicate back navigation."
+  },
+  {
+    "id": "vocabulary-actions",
+    "area": "ui",
+    "title": "Simplify vocabulary study controls",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Remove the duplicate back row and intro. Add monochrome shuffle and review icons, move Anki export and guide below practice and list. Keep the sources link and verify keyboard, mobile and RTL operation."
   }
 ]

@@ -1,0 +1,386 @@
+{
+  "source": "https://huggingface.co/api/datasets?author=UniversalCEFR&limit=1000",
+  "count": 25,
+  "datasets": [
+    {
+      "id": "UniversalCEFR/ComplexityMT",
+      "revision": "d3d83ae723fbcbbf13eb3f1a10cc0bd6e6b24ede",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/ComplexityMT",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/ComplexityMT/raw/d3d83ae723fbcbbf13eb3f1a10cc0bd6e6b24ede/README.md",
+      "languages": [
+        "ar",
+        "en",
+        "fr",
+        "hi",
+        "nl",
+        "ru"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": null,
+      "original_repository": null,
+      "original_paper": "Imperial et al. (2026). ComplexityMT: Benchmarking the Interaction Between Text Complexity and Machine Translation. https://arxiv.org/abs/2606.05421"
+    },
+    {
+      "id": "UniversalCEFR/caes_es",
+      "revision": "b2519a72c4fe14a51c10cc7a25f1f3f84842771a",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/caes_es",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/caes_es/raw/b2519a72c4fe14a51c10cc7a25f1f3f84842771a/README.md",
+      "languages": [
+        "es"
+      ],
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "original_repository": "https://huggingface.co/datasets/lmvasque/caes, https://galvan.usc.es/caes/search",
+      "original_paper": "Laura Vásquez-Rodríguez, Pedro-Manuel Cuenca-Jiménez, Sergio Morales-Esquivel, and Fernando Alva-Manchego. 2022. A Benchmark for Neural Readability Assessment of Texts in Spanish. In Proceedings of the Workshop on Text Simplification, Accessibility, and Readability (TSAR-2022), pages 188–198, Abu Dhabi, United Arab Emirates (Virtual). Association for Computational Linguistics.\n\nParodi, G. (2015). Corpus de aprendices de español (CAES). Journal of Spanish Language Teaching, 2(2), 194-200."
+    },
+    {
+      "id": "UniversalCEFR/cambridge_exams_en",
+      "revision": "27cb64a28f823e56638a5b029f3716e438311168",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en/raw/27cb64a28f823e56638a5b029f3716e438311168/README.md",
+      "languages": [
+        "en"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "original_repository": "https://ilexir.co.uk/datasets/index.html",
+      "original_paper": "Menglin Xia, Ekaterina Kochmar, and Ted Briscoe. 2016. Text Readability Assessment for Second Language Learners. In Proceedings of the 11th Workshop on Innovative Use of NLP for Building Educational Applications, pages 12–22, San Diego, CA. Association for Computational Linguistics."
+    },
+    {
+      "id": "UniversalCEFR/cefr_asag_en",
+      "revision": "5a64cc2fd5e3dce90a794a94ab9a5d9bd18ab684",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/cefr_asag_en",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/cefr_asag_en/raw/5a64cc2fd5e3dce90a794a94ab9a5d9bd18ab684/README.md",
+      "languages": [
+        "en"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "original_repository": "https://github.com/anaistack/cefr-asag-corpus",
+      "original_paper": "Anaïs Tack, Thomas François, Sophie Roekhaut, and Cédrick Fairon. 2017. Human and Automated CEFR-based Grading of Short Answers. In Proceedings of the 12th Workshop on Innovative Use of NLP for Building Educational Applications, pages 169–179, Copenhagen, Denmark. Association for Computational Linguistics."
+    },
+    {
+      "id": "UniversalCEFR/cefr_sp_en",
+      "revision": "b78901348bda9f5a823cd3da1f3fcb2dcc6c5725",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/cefr_sp_en",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/cefr_sp_en/raw/b78901348bda9f5a823cd3da1f3fcb2dcc6c5725/README.md",
+      "languages": [
+        "en"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "original_repository": "https://github.com/yukiar/CEFR-SP/tree/main/CEFR-SP",
+      "original_paper": "Yuki Arase, Satoru Uchida, and Tomoyuki Kajiwara. 2022. CEFR-Based Sentence-Difficulty Annotation and Assessment. In Proceedings of the Conference on Empirical Methods in Natural Language Processing (EMNLP 2022) (Dec. 2022)."
+    },
+    {
+      "id": "UniversalCEFR/cople2_pt",
+      "revision": "bb50e5b406bbe668b4922fa872c851d1ac6ca7f8",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/cople2_pt",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/cople2_pt/raw/bb50e5b406bbe668b4922fa872c851d1ac6ca7f8/README.md",
+      "languages": [
+        "pt"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "original_repository": "https://www.clul.ulisboa.pt/en/recurso/corpora-ple",
+      "original_paper": "Amália Mendes, Sandra Antunes, Maarten Janssen, and Anabela Gonçalves. 2016. The COPLE2 corpus: a learner corpus for Portuguese. In Proceedings of the Tenth International Conference on Language Resources and Evaluation (LREC'16), pages 3207–3214, Portorož, Slovenia. European Language Resources Association (ELRA)."
+    },
+    {
+      "id": "UniversalCEFR/elg_cefr_de",
+      "revision": "5f6d8ba9b068906a1df217c756ce2fb6a0b05f84",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/elg_cefr_de",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/elg_cefr_de/raw/5f6d8ba9b068906a1df217c756ce2fb6a0b05f84/README.md",
+      "languages": [
+        "de"
+      ],
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "original_repository": "https://www.edia.nl/resources/elg/downloads",
+      "original_paper": "Breuker, M. (2023). CEFR Labelling and Assessment Services. In: Rehm, G. (eds) European Language Grid. Cognitive Technologies. Springer, Cham. https://doi.org/10.1007/978-3-031-17258-8_16"
+    },
+    {
+      "id": "UniversalCEFR/elg_cefr_en",
+      "revision": "5bcca039738fa3e611847964741234b73405718d",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/elg_cefr_en",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/elg_cefr_en/raw/5bcca039738fa3e611847964741234b73405718d/README.md",
+      "languages": [
+        "en"
+      ],
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "original_repository": "https://www.edia.nl/resources/elg/downloads",
+      "original_paper": "Breuker, M. (2023). CEFR Labelling and Assessment Services. In: Rehm, G. (eds) European Language Grid. Cognitive Technologies. Springer, Cham. https://doi.org/10.1007/978-3-031-17258-8_16"
+    },
+    {
+      "id": "UniversalCEFR/elg_cefr_nl",
+      "revision": "b2c4fed830491f55ff033d924590003053bab573",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/elg_cefr_nl",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/elg_cefr_nl/raw/b2c4fed830491f55ff033d924590003053bab573/README.md",
+      "languages": [
+        "nl"
+      ],
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "original_repository": "https://www.edia.nl/resources/elg/downloads",
+      "original_paper": "Breuker, M. (2023). CEFR Labelling and Assessment Services. In: Rehm, G. (eds) European Language Grid. Cognitive Technologies. Springer, Cham. https://doi.org/10.1007/978-3-031-17258-8_16"
+    },
+    {
+      "id": "UniversalCEFR/elle_et",
+      "revision": "956e50d039b45fbef6898d8b6e0166225f47bd28",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/elle_et",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/elle_et/raw/956e50d039b45fbef6898d8b6e0166225f47bd28/README.md",
+      "languages": [
+        "et"
+      ],
+      "license_tags": [
+        "cc-by-4.0"
+      ],
+      "card_license": "mit",
+      "original_repository": "https://elle.tlu.ee/tools/wordlist",
+      "original_paper": "ALLKIVI, K., ESLON, P., KAMARIK, T., KERT, K., KIPPAR, J., KODASMA, H., MAINE, S., & NORAK, K. (2024). ELLE-Estonian Language Learning and Analysis Environment. Baltic Journal of Modern Computing, 12(4).\n\nVajjala, S., & Rama, T. (2018, June). Experiments with Universal CEFR Classification. In Proceedings of the Thirteenth Workshop on Innovative Use of NLP for Building Educational Applications (pp. 147-153)."
+    },
+    {
+      "id": "UniversalCEFR/hablacultura_es",
+      "revision": "14738d1699a01bca7c4a70120268c5554fa74d32",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/hablacultura_es",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/hablacultura_es/raw/14738d1699a01bca7c4a70120268c5554fa74d32/README.md",
+      "languages": [
+        "es"
+      ],
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "original_repository": "https://huggingface.co/datasets/lmvasque/hablacultura, https://hablacultura.com/",
+      "original_paper": "Laura Vásquez-Rodríguez, Pedro-Manuel Cuenca-Jiménez, Sergio Morales-Esquivel, and Fernando Alva-Manchego. 2022. A Benchmark for Neural Readability Assessment of Texts in Spanish. In Proceedings of the Workshop on Text Simplification, Accessibility, and Readability (TSAR-2022), pages 188–198, Abu Dhabi, United Arab Emirates (Virtual). Association for Computational Linguistics."
+    },
+    {
+      "id": "UniversalCEFR/icle500_en",
+      "revision": "4230a70c3075c2f9cbde55420d8d29cedb875f89",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/icle500_en",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/icle500_en/raw/4230a70c3075c2f9cbde55420d8d29cedb875f89/README.md",
+      "languages": [
+        "en"
+      ],
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "original_repository": "https://dataverse.uclouvain.be/dataset.xhtml?persistentId=doi%3A10.14428%2FDVN%2FRIOSSC",
+      "original_paper": "Granger, S., M. Dupont, F. Meunier, H. Naets, & Paquot, M. (2020). The International Corpus of\nLearner English (version 3). Louvain-la-Neuve: Presses universitaires de Louvain.\n\nThwaites, P., Vandeweerd, N., & Paquot, M. (2024). Crowdsourced Comparative Judgement for Evaluating Learner Texts: How Reliable are Judges Recruited from an Online Crowdsourcing Platform?. Applied Linguistics."
+    },
+    {
+      "id": "UniversalCEFR/kwiqiz_es",
+      "revision": "8c40d064a960dacf23f8daa64a5bd4015d639602",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/kwiqiz_es",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/kwiqiz_es/raw/8c40d064a960dacf23f8daa64a5bd4015d639602/README.md",
+      "languages": [
+        "es"
+      ],
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "original_repository": "https://huggingface.co/datasets/lmvasque/kwiziq, https://www.kwiziq.com/",
+      "original_paper": "Laura Vásquez-Rodríguez, Pedro-Manuel Cuenca-Jiménez, Sergio Morales-Esquivel, and Fernando Alva-Manchego. 2022. A Benchmark for Neural Readability Assessment of Texts in Spanish. In Proceedings of the Workshop on Text Simplification, Accessibility, and Readability (TSAR-2022), pages 188–198, Abu Dhabi, United Arab Emirates (Virtual). Association for Computational Linguistics."
+    },
+    {
+      "id": "UniversalCEFR/kwiqiz_fr",
+      "revision": "f7daf171b4b7991a235000a5488f6fbef8ce26fa",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/kwiqiz_fr",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/kwiqiz_fr/raw/f7daf171b4b7991a235000a5488f6fbef8ce26fa/README.md",
+      "languages": [
+        "fr"
+      ],
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "original_repository": "https://huggingface.co/datasets/lmvasque/kwiziq, https://www.kwiziq.com/",
+      "original_paper": "Laura Vásquez-Rodríguez, Pedro-Manuel Cuenca-Jiménez, Sergio Morales-Esquivel, and Fernando Alva-Manchego. 2022. A Benchmark for Neural Readability Assessment of Texts in Spanish. In Proceedings of the Workshop on Text Simplification, Accessibility, and Readability (TSAR-2022), pages 188–198, Abu Dhabi, United Arab Emirates (Virtual). Association for Computational Linguistics."
+    },
+    {
+      "id": "UniversalCEFR/learn_welsh_cy",
+      "revision": "3cdc672c60f94d070b31502f04a4919ff7e89e78",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/learn_welsh_cy",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/learn_welsh_cy/raw/3cdc672c60f94d070b31502f04a4919ff7e89e78/README.md",
+      "languages": [
+        "cy"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "original_repository": "https://learnwelsh.cymru/learning/resource-library/?k=Coursebooks&opt=Tags",
+      "original_paper": "UniversalCEFR"
+    },
+    {
+      "id": "UniversalCEFR/merlin_cs",
+      "revision": "e7f84e74244d68db0e6cbd7f52260dc9e7050b22",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/merlin_cs",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/merlin_cs/raw/e7f84e74244d68db0e6cbd7f52260dc9e7050b22/README.md",
+      "languages": [
+        "cs"
+      ],
+      "license_tags": [
+        "cc-by-sa-4.0"
+      ],
+      "card_license": "cc-by-sa-4.0",
+      "original_repository": "https://www.merlin-platform.eu/C_mcorpus.php",
+      "original_paper": "Adriane Boyd, Jirka Hana, Lionel Nicolas, Detmar Meurers, Katrin Wisniewski, Andrea Abel, Karin Schöne, Barbora Štindlová, and Chiara Vettori. 2014. The MERLIN corpus: Learner language and the CEFR. In Proceedings of the Ninth International Conference on Language Resources and Evaluation (LREC'14), pages 1281–1288, Reykjavik, Iceland. European Language Resources Association (ELRA)."
+    },
+    {
+      "id": "UniversalCEFR/merlin_de",
+      "revision": "65348beaa3d58f1aa1f7ea5ad518f3bdbcf7fa1a",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/merlin_de",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/merlin_de/raw/65348beaa3d58f1aa1f7ea5ad518f3bdbcf7fa1a/README.md",
+      "languages": [
+        "de"
+      ],
+      "license_tags": [
+        "cc-by-sa-4.0"
+      ],
+      "card_license": "cc-by-sa-4.0",
+      "original_repository": "https://www.merlin-platform.eu/C_mcorpus.php",
+      "original_paper": "Adriane Boyd, Jirka Hana, Lionel Nicolas, Detmar Meurers, Katrin Wisniewski, Andrea Abel, Karin Schöne, Barbora Štindlová, and Chiara Vettori. 2014. The MERLIN corpus: Learner language and the CEFR. In Proceedings of the Ninth International Conference on Language Resources and Evaluation (LREC'14), pages 1281–1288, Reykjavik, Iceland. European Language Resources Association (ELRA)."
+    },
+    {
+      "id": "UniversalCEFR/merlin_it",
+      "revision": "4779688dc6b353d12a8d1532ec15b4379fb8906d",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/merlin_it",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/merlin_it/raw/4779688dc6b353d12a8d1532ec15b4379fb8906d/README.md",
+      "languages": [
+        "it"
+      ],
+      "license_tags": [
+        "cc-by-sa-4.0"
+      ],
+      "card_license": "cc-by-sa-4.0",
+      "original_repository": "https://www.merlin-platform.eu/C_mcorpus.php",
+      "original_paper": "Adriane Boyd, Jirka Hana, Lionel Nicolas, Detmar Meurers, Katrin Wisniewski, Andrea Abel, Karin Schöne, Barbora Štindlová, and Chiara Vettori. 2014. The MERLIN corpus: Learner language and the CEFR. In Proceedings of the Ninth International Conference on Language Resources and Evaluation (LREC'14), pages 1281–1288, Reykjavik, Iceland. European Language Resources Association (ELRA)."
+    },
+    {
+      "id": "UniversalCEFR/peapl2_pt",
+      "revision": "2d9646ca50793072189d7e8311e1ee59a8d8e7a2",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/peapl2_pt",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/peapl2_pt/raw/2d9646ca50793072189d7e8311e1ee59a8d8e7a2/README.md",
+      "languages": [
+        "pt"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "original_repository": "https://portulanclarin.net/repository/browse/corpus-de-producoes-escritas-de-aprendentes-de-pl2-peapl2/763efcf83b6f11eabf7f02420a0000043204aa81d5c24ddeb2c2521ba2ff27b8/",
+      "original_paper": "Cristina Martins, T Ferreira, M Sitoe, C Abrantes, M Janssen, A Fernandes, A Silva, I Lopes, I Pereira, and J Santos. 2019. Corpus de produções escritas de aprendentes de PL2 (PEAPL2): Subcorpus Português língua estrangeira. Coimbra: CELGA-ILTEC."
+    },
+    {
+      "id": "UniversalCEFR/readme_ar",
+      "revision": "d7c384288cdb8ea466b0012297907df823a94a30",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/readme_ar",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/readme_ar/raw/d7c384288cdb8ea466b0012297907df823a94a30/README.md",
+      "languages": [
+        "ar"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "original_repository": "https://github.com/tareknaous/readme",
+      "original_paper": "Tarek Naous, Michael J Ryan, Anton Lavrouk, Mohit Chandra, and Wei Xu. 2024. ReadMe++: Benchmarking Multilingual Language Models for Multi-Domain Readability Assessment. In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pages 12230–12266, Miami, Florida, USA. Association for Computational Linguistics."
+    },
+    {
+      "id": "UniversalCEFR/readme_en",
+      "revision": "88ce5b3736bdb666b1f64f738451676b12028a33",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/readme_en",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/readme_en/raw/88ce5b3736bdb666b1f64f738451676b12028a33/README.md",
+      "languages": [
+        "en"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "original_repository": "https://github.com/tareknaous/readme",
+      "original_paper": "Tarek Naous, Michael J Ryan, Anton Lavrouk, Mohit Chandra, and Wei Xu. 2024. ReadMe++: Benchmarking Multilingual Language Models for Multi-Domain Readability Assessment. In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pages 12230–12266, Miami, Florida, USA. Association for Computational Linguistics."
+    },
+    {
+      "id": "UniversalCEFR/readme_fr",
+      "revision": "f679252e36cae1bd7393b72d787249e87e318b42",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/readme_fr",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/readme_fr/raw/f679252e36cae1bd7393b72d787249e87e318b42/README.md",
+      "languages": [
+        "fr"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "original_repository": "https://github.com/tareknaous/readme",
+      "original_paper": "Tarek Naous, Michael J Ryan, Anton Lavrouk, Mohit Chandra, and Wei Xu. 2024. ReadMe++: Benchmarking Multilingual Language Models for Multi-Domain Readability Assessment. In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pages 12230–12266, Miami, Florida, USA. Association for Computational Linguistics."
+    },
+    {
+      "id": "UniversalCEFR/readme_hi",
+      "revision": "46468d69d8149b90b85710a0d67484541472ea90",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/readme_hi",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/readme_hi/raw/46468d69d8149b90b85710a0d67484541472ea90/README.md",
+      "languages": [
+        "hi"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "original_repository": "https://github.com/tareknaous/readme",
+      "original_paper": "Tarek Naous, Michael J Ryan, Anton Lavrouk, Mohit Chandra, and Wei Xu. 2024. ReadMe++: Benchmarking Multilingual Language Models for Multi-Domain Readability Assessment. In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pages 12230–12266, Miami, Florida, USA. Association for Computational Linguistics."
+    },
+    {
+      "id": "UniversalCEFR/readme_ru",
+      "revision": "65521465a5f5613349ded21f9ea64324ead35d7c",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/readme_ru",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/readme_ru/raw/65521465a5f5613349ded21f9ea64324ead35d7c/README.md",
+      "languages": [
+        "ru"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "original_repository": "https://github.com/tareknaous/readme",
+      "original_paper": "Tarek Naous, Michael J Ryan, Anton Lavrouk, Mohit Chandra, and Wei Xu. 2024. ReadMe++: Benchmarking Multilingual Language Models for Multi-Domain Readability Assessment. In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pages 12230–12266, Miami, Florida, USA. Association for Computational Linguistics."
+    },
+    {
+      "id": "UniversalCEFR/zaebuc_ar",
+      "revision": "a51e514d016a1014e023bfdedab0b3cc7c4610d9",
+      "dataset_url": "https://huggingface.co/datasets/UniversalCEFR/zaebuc_ar",
+      "dataset_card_url": "https://huggingface.co/datasets/UniversalCEFR/zaebuc_ar/raw/a51e514d016a1014e023bfdedab0b3cc7c4610d9/README.md",
+      "languages": [
+        "ar"
+      ],
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "original_repository": "https://sites.google.com/view/zaebuc/home",
+      "original_paper": "Nizar Habash and David Palfreyman. 2022. ZAEBUC: An Annotated Arabic-English Bilingual Writer Corpus. In Proceedings of the Thirteenth Language Resources and Evaluation Conference, pages 79–88, Marseille, France. European Language Resources Association."
+    }
+  ]
+}
