@@ -1474,10 +1474,10 @@
   {
     "id": "grammar-b2-batch-4",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
     "title": "Enrich 3 plain EN B2 lessons: future-in-past, future-perfect, future-perfect-continuous",
-    "notes": "Edit sources/en/pilot/B2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for future-in-past, future-perfect, future-perfect-continuous. Run npm run tracker:sync && npm run verify."
+    "notes": "Edit sources/en/pilot/B2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for future-in-past, future-perfect, future-perfect-continuous. Run npm run tracker:sync && npm run verify. Verified IT/EN tables, usage contrasts and self-checks for future viewpoints, completion deadlines and duration. Original exercise data and pending human review preserved."
   },
   {
     "id": "grammar-b2-batch-5",

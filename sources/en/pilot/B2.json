@@ -62,7 +62,9 @@
     "answer": "built",
     "alternative": "build",
     "task": "Prometti di avere finito il lavoro entro lunedì.",
-    "model": "I'll have finished the work by Monday."
+    "model": "I'll have finished the work by Monday.",
+    "it": "### Un risultato completato entro una scadenza\n\n| Funzione | Esempio |\n|---|---|\n| Completamento futuro | They will have built the bridge by June. |\n| Negazione | I won’t have finished by Friday. |\n| Domanda | Will you have finished by Monday? |\n\n[!NOTE] Will have + participio guarda a un risultato già completato entro un punto futuro. By Monday significa entro lunedì, non per tutta la durata fino a lunedì.\n\n[!WARNING] Non omettere have e usa il participio corretto: will have built, non will have build. Will non cambia con la persona.\n\n[!TIP] By Friday she will have ___ (write) the report. Risposta: **written**.",
+    "en": "### Completion by a future deadline\n\n| Function | Example |\n|---|---|\n| Future completion | They will have built the bridge by June. |\n| Negative | I won’t have finished by Friday. |\n| Question | Will you have finished by Monday? |\n\n[!NOTE] Will have + participle looks at a result already completed by a future point. By Monday means no later than Monday, not throughout the period until Monday.\n\n[!WARNING] Do not omit have, and use the correct participle: will have built, not will have build. Will does not change with the subject.\n\n[!TIP] By Friday she will have ___ (write) the report. Answer: **written**."
   },
   "future-perfect-continuous": {
     "status": "draft",
@@ -71,7 +73,9 @@
     "answer": "teaching",
     "alternative": "teach",
     "task": "Proietta fino a dicembre la durata di cinque anni di servizio.",
-    "model": "By December I'll have been working here for five years."
+    "model": "By December I'll have been working here for five years.",
+    "it": "### Durata misurata a un punto futuro\n\n| Elemento | Esempio |\n|---|---|\n| will have been + -ing | She will have been teaching here for ten years. |\n| Scadenza | By May, … |\n| Durata | … for a decade. |\n\n[!NOTE] Il future perfect continuous mette in primo piano la durata di un’attività fino a un punto futuro. L’attività può continuare anche dopo quel punto.\n\n[!WARNING] Mantieni will + have + been + -ing. Per un risultato contato usa normalmente il perfect semplice: By Friday I’ll have written three reports. Con stati come know usa di solito la forma semplice: I’ll have known her for ten years.\n\n[!TIP] By December I’ll have been ___ (work) here for five years. Risposta: **working**.",
+    "en": "### Duration measured at a future point\n\n| Element | Example |\n|---|---|\n| will have been + -ing | She will have been teaching here for ten years. |\n| Future point | By May, … |\n| Duration | … for a decade. |\n\n[!NOTE] The future perfect continuous focuses on the duration of an activity up to a future point. The activity may continue beyond that point.\n\n[!WARNING] Keep will + have + been + -ing. For a counted result, normally use the simple perfect: By Friday I’ll have written three reports. With states such as know, usually use the simple form: I’ll have known her for ten years.\n\n[!TIP] By December I’ll have been ___ (work) here for five years. Answer: **working**."
   },
   "future-in-past": {
     "status": "draft",
@@ -80,7 +84,9 @@
     "answer": "were going to",
     "alternative": "are going to",
     "task": "Racconta un piano di viaggio poi abbandonato.",
-    "model": "We were going to drive to Cork, but we changed our minds."
+    "model": "We were going to drive to Cork, but we changed our minds.",
+    "it": "### Un futuro visto dal passato\n\n| Punto di vista | Esempio |\n|---|---|\n| Intenzione attuale | We are going to leave tomorrow. |\n| Intenzione da un punto passato | We were going to leave the next day. |\n| Futuro riportato | She said she would call later. |\n\n[!NOTE] Was/were going to presenta un’intenzione da un punto passato. La forma da sola non dice se il piano si è realizzato: We were going to drive, but we changed our minds chiarisce che è stato abbandonato.\n\n[!WARNING] Concorda be con il soggetto: I was going to, we were going to. Dopo going to e would usa la base, non il passato del verbo.\n\n[!TIP] We ___ going to travel yesterday, but we cancelled. Risposta: **were**.",
+    "en": "### A future viewed from the past\n\n| Viewpoint | Example |\n|---|---|\n| Current intention | We are going to leave tomorrow. |\n| Past intention | We were going to leave the next day. |\n| Reported future | She said she would call later. |\n\n[!NOTE] Was/were going to presents an intention from a past viewpoint. The form alone does not say whether it happened: We were going to drive, but we changed our minds makes its cancellation explicit.\n\n[!WARNING] Match be to the subject: I was going to, we were going to. After going to and would, use the base form, not the past form.\n\n[!TIP] We ___ going to travel yesterday, but we cancelled. Answer: **were**."
   },
   "perfect-aspect": {
     "status": "draft",
