@@ -26,7 +26,9 @@
     "answer": "flown",
     "alternative": "flew",
     "task": "All’arrivo della polizia il ladro era già scappato. Raccontalo.",
-    "model": "The thief had already escaped when the police arrived."
+    "model": "The thief had already escaped when the police arrived.",
+    "it": "### Un passato precedente a un altro passato\n\n| Momento | Tempo | Esempio |\n|---|---|---|\n| Evento precedente | had + participio | The thief had escaped. |\n| Punto di riferimento passato | past simple | The police arrived. |\n| Insieme | past perfect + past simple | The thief had escaped when the police arrived. |\n\n[!WARNING] Had non cambia con la persona. Usa il participio, non il past simple: had flown, non had flew; had gone, non had went.\n\n[!NOTE] Il past perfect guarda indietro da un punto passato. Non serve per ogni evento passato: se racconti una semplice sequenza in ordine cronologico, il past simple può bastare. Already evidenzia qui che l’evento era già concluso.\n\n[!TIP] Controllo: When I arrived, Anna had already ___ (leave). Risposta: **left**.",
+    "en": "### A past before another past\n\n| Time | Tense | Example |\n|---|---|---|\n| Earlier event | had + participle | The thief had escaped. |\n| Past reference point | past simple | The police arrived. |\n| Combined | past perfect + past simple | The thief had escaped when the police arrived. |\n\n[!WARNING] Had does not change with the subject. Use the participle, not the past simple: had flown, not had flew; had gone, not had went.\n\n[!NOTE] The past perfect looks back from a past reference point. It is not needed for every past event: a simple chronological sequence can use the past simple. Already highlights that the earlier event was complete.\n\n[!TIP] Check: When I arrived, Anna had already ___ (leave). Answer: **left**."
   },
   "used-to-vs-would": {
     "status": "draft",
@@ -151,7 +153,9 @@
     "answer": "were cleaned",
     "alternative": "was cleaned",
     "task": "Descrivi come vengono consegnati i pacchi senza specificare chi li consegna.",
-    "model": "Parcels are delivered by bike."
+    "model": "Parcels are delivered by bike.",
+    "it": "### Mettere al centro chi riceve l’azione\n\n| Tempo | Forma | Esempio |\n|---|---|---|\n| Presente | am/is/are + participio | Parcels are delivered by bike. |\n| Passato | was/were + participio | The windows were cleaned yesterday. |\n| Negazione | be + not + participio | The window wasn't cleaned. |\n| Domanda | be + soggetto + participio | Were the windows cleaned? |\n\n[!WARNING] Concorda be con il soggetto della frase passiva: the window was ma the windows were. Il participio cleaned resta uguale. Per gli irregolari usa il participio corretto: was written, non was wrote.\n\n[!NOTE] Aggiungi by + agente solo quando interessa indicare chi compie l’azione: The letter was written by Anna. In delivered by bike, by bike indica invece il mezzo di trasporto.\n\n[!TIP] Controllo: These letters ___ (deliver) yesterday. Risposta: **were delivered**.",
+    "en": "### Focusing on the receiver of an action\n\n| Tense | Form | Example |\n|---|---|---|\n| Present | am/is/are + participle | Parcels are delivered by bike. |\n| Past | was/were + participle | The windows were cleaned yesterday. |\n| Negative | be + not + participle | The window wasn't cleaned. |\n| Question | be + subject + participle | Were the windows cleaned? |\n\n[!WARNING] Match be to the passive subject: the window was but the windows were. The participle cleaned stays unchanged. For irregular verbs, use the correct participle: was written, not was wrote.\n\n[!NOTE] Add by + agent when the doer matters: The letter was written by Anna. In delivered by bike, by bike instead describes the means of transport.\n\n[!TIP] Check: These letters ___ (deliver) yesterday. Answer: **were delivered**."
   },
   "defining-relative": {
     "status": "draft",
@@ -328,6 +332,8 @@
     "answer": "to open",
     "alternative": "opening",
     "task": "Descrivi una capacità generale e una difficoltà concreta superata ieri.",
-    "model": "I could swim well as a child. Yesterday I managed to swim across the lake."
+    "model": "I could swim well as a child. Yesterday I managed to swim across the lake.",
+    "it": "### Capacità generale o successo concreto?\n\n| Significato | Forma | Esempio |\n|---|---|---|\n| Capacità generale passata | could + base | I could swim as a child. |\n| Successo in un episodio specifico | was/were able to + base | We were able to open the door. |\n| Successo ottenuto con difficoltà | managed to + base | We finally managed to open it. |\n| Insuccesso specifico | couldn't / wasn't able to | I couldn't open the lock. |\n\n[!WARNING] Dopo could usa la base senza to. Dopo managed serve to + base: managed to open, non managed opening.\n\n[!NOTE] Per una normale azione riuscita in un episodio concreto, preferisci was/were able to o managed to. Could resta possibile in alcuni contesti, per esempio con percezione: I could hear a noise.\n\n[!TIP] Controllo: After several attempts, we managed ___ (open) the door. Risposta: **to open**.",
+    "en": "### General ability or a specific achievement?\n\n| Meaning | Form | Example |\n|---|---|---|\n| General past ability | could + base | I could swim as a child. |\n| Success in a specific event | was/were able to + base | We were able to open the door. |\n| Success despite difficulty | managed to + base | We finally managed to open it. |\n| Specific failure | couldn't / wasn't able to | I couldn't open the lock. |\n\n[!WARNING] After could, use a base verb without to. After managed, use to + base: managed to open, not managed opening.\n\n[!NOTE] For an ordinary successful action in a specific event, prefer was/were able to or managed to. Could is still possible in some contexts, including perception: I could hear a noise.\n\n[!TIP] Check: After several attempts, we managed ___ (open) the door. Answer: **to open**."
   }
 }

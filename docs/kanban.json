@@ -1458,10 +1458,10 @@
   {
     "id": "grammar-b1-batch-5",
     "area": "grammar",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
     "title": "Enrich 3 plain EN B1 lessons: passive, past-ability, past-perfect",
-    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for passive, past-ability, past-perfect. Run npm run tracker:sync && npm run verify."
+    "notes": "Edit sources/en/pilot/B1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for passive, past-ability, past-perfect. Run npm run tracker:sync && npm run verify. Verified bilingual tables, callouts and self-checks for passive, past ability and past perfect. Original exercise data and pending human editorial review preserved."
   },
   {
     "id": "grammar-b2-batch-3",
