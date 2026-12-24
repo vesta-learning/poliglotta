@@ -347,7 +347,18 @@ describe('architectural contracts and invariants', () => {
     expect(portal).toContain('editor-live-preview')
     expect(portal).toContain('admin-activity-dialog')
     expect(portal).toContain('/verdicts/reset')
+    expect(portal).toContain('setEvalLocked(true)')
+    expect(portal).toContain('setEvalLocked(false)')
     expect(portal).not.toMatch(/<details[^>]*review-secondary/)
+
+    const portalCss = read('scripts/studio/portal.css')
+    expect(portalCss).toContain('.review-deck [hidden]')
+    expect(portalCss).toContain('.review-eval-card.is-editing-locked')
+    expect(portalCss).not.toMatch(/\.edit-tools\s*\{[^}]*position:\s*sticky/)
+
+    const editorFields = read('scripts/studio/editor-fields.js')
+    expect(editorFields).toContain('setDisabled(disabled)')
+    expect(editorFields).toContain('Distrattori (opzionale)')
   })
 
   it('keeps shared static page shell, core Elo/CC engines, contrib API, and Codex onboarding wired', () => {

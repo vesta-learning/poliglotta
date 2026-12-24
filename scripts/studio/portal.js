@@ -1398,7 +1398,10 @@ function review(initial,scope={}) {
     chSel.onchange=syncTopics
     syncChapters()
 
-    const formGrid=add(card,'div','','editor-grid')
+    const formSplit=add(card,'div','','editor-split-layout')
+    const createPreviewPane=add(formSplit,'aside','','editor-live-preview')
+    const formRight=add(formSplit,'div','','editor-split-form')
+    const formGrid=add(formRight,'div','','editor-grid')
 
     const titleField=add(formGrid,'div','','editor-field')
     const titleLabel=add(titleField,'label','')
@@ -1515,7 +1518,7 @@ function review(initial,scope={}) {
     explainEnInput.rows=2
     explainEnInput.maxLength=12000
 
-    const submitPanel=add(card,'section','','editor-submit-panel')
+    const submitPanel=add(formRight,'section','','editor-submit-panel')
     const reasonWrap=add(submitPanel,'label','','editor-reason-label')
     const reasonTitle=add(reasonWrap,'span','Motivo di creazione ')
     add(reasonTitle,'span','*','editor-required-mark').setAttribute('aria-hidden','true')
@@ -1580,8 +1583,65 @@ function review(initial,scope={}) {
         renderErrorIdTokenPicker({parent:tokenHost,add,button,prompt:promptInput.value,currentTarget:targetInput.value,onPick:pickTok})
       }
     }
-    typeSel.onchange=syncAuthoringFormat
-    fmtSel.onchange=syncAuthoringFormat
+    const renderCreatePreview=()=>{
+      createPreviewPane.replaceChildren()
+      const pHead=add(createPreviewPane,'div','','editor-preview-head')
+      add(pHead,'span',t('Anteprima studente (in tempo reale)','Live student preview','Vista previa en vivo'),'editor-preview-kicker')
+      const paper=add(createPreviewPane,'div','','editor-preview-student')
+      const isLes=typeSel.value==='Lezione'
+      const fmt=isLes?'lesson':fmtSel.value
+      const targetLang=de?'de':'en'
+      add(paper,'h2',titleInput.value.trim()||t('Titolo bozza…','Draft title…','Título borrador…'),'editor-preview-title')
+      if(!isLes){
+        const pText=promptInput.value.trim()
+        const bCnt=countBlanks(pText)
+        const isMulti=fmt!=='production'&&fmt!=='error-id'&&bCnt>=2
+        const sentenceEl=add(paper,'p','','sentence editor-preview-sentence')
+        if(fmt!=='production')sentenceEl.lang=targetLang
+        if(!pText){
+          sentenceEl.textContent=t('Scrivi la traccia per vedere l’anteprima…','Enter the prompt to preview…','Escribe el enunciado…')
+        }else if(isMulti){
+          const parts=pText.split('___')
+          for(let i=0;i<parts.length;i++){
+            if(parts[i])sentenceEl.append(document.createTextNode(parts[i]))
+            if(i<parts.length-1)add(sentenceEl,'span',blankBadge(i)+' ___','editor-blank-slot-badge')
+          }
+          const mWrap=add(paper,'div','','editor-preview-multi-blanks')
+          blanksState.forEach((b,bi)=>{
+            const grp=add(mWrap,'div','','editor-preview-blank-group')
+            add(grp,'span',blankBadge(bi),'editor-preview-blank-label')
+            const acc=(b.accept||[]).filter(s=>s&&s.trim())
+            const opts=(b.options||[]).filter(s=>s&&s.trim())
+            for(const a of acc)add(grp,'span','✓ '+a,'editor-preview-option is-correct')
+            for(const o of opts)add(grp,'span',o,'editor-preview-option')
+          })
+        }else{
+          sentenceEl.textContent=pText
+          if(fmt==='mcq'){
+            const primary=singleAnsInput.value.split(' / ').map(s=>s.trim()).filter(Boolean)[0]||''
+            const opts=[primary,...altItems.map(s=>s.trim())].filter(Boolean).sort()
+            if(opts.length){
+              const optRow=add(paper,'div','','editor-preview-options')
+              for(const opt of opts){
+                const isCorrect=primary&&opt.toLowerCase()===primary.toLowerCase()
+                add(optRow,'span',(isCorrect?'✓ ':'')+opt,'editor-preview-option'+(isCorrect?' is-correct':''))
+              }
+            }
+          }
+        }
+      }
+      const expText=explainItInput.value.trim()||explainEnInput.value.trim()
+      if(expText){
+        const expBox=add(paper,'div','','editor-preview-explanation')
+        add(expBox,'span',t('Spiegazione','Explanation','Explicación'),'editor-preview-exp-label')
+        renderRichBlocks(expBox,expText,{targetLang,uiLang:ui==='en'?'en':'it',isLesson:isLes})
+      }
+    }
+    card.addEventListener('input',renderCreatePreview)
+    card.addEventListener('change',renderCreatePreview)
+    renderCreatePreview()
+    typeSel.onchange=()=>{syncAuthoringFormat();renderCreatePreview()}
+    fmtSel.onchange=()=>{syncAuthoringFormat();renderCreatePreview()}
     syncAuthoringFormat()
 
     button(submitActions,'✓ Crea elemento in bozza',async()=>{
@@ -1845,6 +1905,8 @@ function review(initial,scope={}) {
 
     // Always-open unified evaluation card: status/vote pills + note + Sbagliato/Giusto buttons underneath.
     const secondary=add(cardSlot,'section','','review-secondary review-eval-card')
+    const editLockHint=add(secondary,'div',t('Modifica in corso — salva o annulla la modifica per valutare la scheda.','Editing in progress — save or cancel editing to rate this card.','Edición en curso — guarda o cancela para evaluar.'),'review-eval-lock-hint')
+    editLockHint.hidden=true
     let activeStatus=notes[key]?.status||verdicts[0]
 
     const verdictCtrl=renderVerdictPills({
@@ -2002,6 +2064,20 @@ function review(initial,scope={}) {
     add(confirmBtn,'span',t('Giusto','✓ Correct','✓ Es correcto'))
     add(confirmBtn,'kbd','G')
 
+    function setEvalLocked(locked){
+      secondary.classList.toggle('is-editing-locked',locked)
+      editLockHint.hidden=!locked
+      badBtn.disabled=locked
+      confirmBtn.disabled=locked
+      note.disabled=locked
+      saveNoteBtn.disabled=locked
+      resetBtn.disabled=locked
+      verdictCtrl.setDisabled(locked)
+      const tip=locked?t('Salva o annulla la modifica per valutare','Save or cancel editing to rate','Guarda o cancela la edición para evaluar'):''
+      badBtn.title=tip
+      confirmBtn.title=tip
+    }
+
     function syncNoteUI(){
       activeStatus=notes[key]?.status||verdicts[0]
       verdictCtrl.setSelected(activeStatus)
@@ -2089,6 +2165,21 @@ function review(initial,scope={}) {
             if(parts[i])sentenceEl.append(document.createTextNode(parts[i]))
             if(i<parts.length-1)add(sentenceEl,'span',blankBadge(i)+' ___','editor-blank-slot-badge')
           }
+          const mWrap=add(paper,'div','','editor-preview-multi-blanks')
+          parsedB.forEach((b,bi)=>{
+            const grp=add(mWrap,'div','','editor-preview-blank-group')
+            add(grp,'span',blankBadge(bi),'editor-preview-blank-label')
+            const acc=(b.accept||[]).filter(s=>s&&s.trim())
+            const opts=(b.options||[]).filter(s=>s&&s.trim())
+            for(const a of acc){
+              const chip=add(grp,'span','✓ '+a,'editor-preview-option is-correct')
+              chip.lang=targetLang
+            }
+            for(const o of opts){
+              const chip=add(grp,'span',o,'editor-preview-option')
+              chip.lang=targetLang
+            }
+          })
         }else{
           sentenceEl.textContent=promptText
         }
@@ -2175,9 +2266,8 @@ function review(initial,scope={}) {
           const summary=panel.querySelector('summary')
           if(summary)summary.hidden=true
         }
-        actions.hidden=true
         wrongDrawer.hidden=true
-        secondary.hidden=true
+        setEvalLocked(true)
         currentConfirm=currentWrong=null
         card.append(splitWrap)
         setEditButtonState(true)
@@ -2200,8 +2290,7 @@ function review(initial,scope={}) {
         card.insertBefore(titleSlot,readBody)
         titleEl.hidden=false
         readBody.hidden=false
-        actions.hidden=false
-        secondary.hidden=false
+        setEvalLocked(false)
         currentConfirm=confirmGood
         currentWrong=openWrong
         setEditButtonState(false)

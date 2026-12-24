@@ -959,22 +959,22 @@ select option:disabled,
 
 /* Keep touch controls outside the reading and answer areas. */
 @media (max-width: 50rem) {
-  body:not(.static-page):has(> .floating-controls) > header:has(.course-switcher, .portal-header-end) > .logo {
+  body:has(> .floating-controls) > header:has(.course-switcher, .portal-header-end) > .logo {
     min-height: 2.45rem;
     flex-basis: calc(100% - 6.5rem);
   }
-  body:not(.static-page):has(> .floating-controls) > header:has(.course-switcher, .portal-header-end) > :is(.header-controls,.portal-header-end) {
+  body:has(> .floating-controls) > header:has(.course-switcher, .portal-header-end) > :is(.header-controls,.portal-header-end) {
     flex-basis: 100%;
     justify-content: flex-start;
     flex-wrap: nowrap;
     width: 100%;
     min-width: 0;
   }
-  body:not(.static-page):has(> .floating-controls) > header:not(:has(.course-switcher, .portal-header-end)) > .logo {
+  body:has(> .floating-controls) > header:not(:has(.course-switcher, .portal-header-end)) > .logo {
     flex: 0 0 auto;
     min-height: 2.45rem;
   }
-  body:not(.static-page):has(> .floating-controls) > header:not(:has(.course-switcher, .portal-header-end)) > .header-controls {
+  body:has(> .floating-controls) > header:not(:has(.course-switcher, .portal-header-end)) > .header-controls {
     flex: 0 0 auto;
     flex-basis: auto;
     width: auto;
@@ -982,7 +982,7 @@ select option:disabled,
     margin-inline-end: 6.1rem;
     flex-wrap: nowrap;
   }
-  body:not(.static-page) > .floating-controls {
+  body > .floating-controls {
     position: absolute;
     inset: auto;
     top: calc(0.6rem + env(safe-area-inset-top));
@@ -991,23 +991,23 @@ select option:disabled,
     flex-direction: row-reverse;
     gap: .5rem;
   }
-  body:not(.static-page) .floating-controls .language-picker input[type=search],
-  body:not(.static-page) .floating-controls .language-options {
+  body .floating-controls .language-picker input[type=search],
+  body .floating-controls .language-options {
     inset-inline: auto 0;
     width: min(20rem, calc(100vw - 2 * var(--pad-x)));
     bottom: auto;
   }
-  body:not(.static-page) .floating-controls .language-picker input[type=search] {top: calc(100% + .4rem)}
-  body:not(.static-page) .floating-controls .language-options {top: calc(100% + 3.15rem)}
+  body .floating-controls .language-picker input[type=search] {top: calc(100% + .4rem)}
+  body .floating-controls .language-options {top: calc(100% + 3.15rem)}
 }
 @media (max-width: 30rem) {
-  body:not(.static-page):has(> .floating-controls) > header:has(.course-switcher, .portal-header-end) > .logo {
+  body:has(> .floating-controls) > header:has(.course-switcher, .portal-header-end) > .logo {
     flex-basis:calc(100% - 5.8rem);
   }
-  body:not(.static-page):has(> .floating-controls) > header:not(:has(.course-switcher, .portal-header-end)) > .header-controls {
+  body:has(> .floating-controls) > header:not(:has(.course-switcher, .portal-header-end)) > .header-controls {
     margin-inline-end: 5.4rem;
   }
-  body:not(.static-page) > .floating-controls {
+  body > .floating-controls {
     gap:0.35rem;
   }
   .floating-controls .language-picker summary,

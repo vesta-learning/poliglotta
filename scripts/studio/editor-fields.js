@@ -213,6 +213,12 @@ export function renderVerdictPills({
     getSelected() {
       return current
     },
+    setDisabled(disabled) {
+      const flag = Boolean(disabled)
+      for (const [, btn] of pillButtons) {
+        btn.disabled = flag
+      }
+    },
   }
 }
 
@@ -339,6 +345,9 @@ export function renderMultiBlankEditor({
 
     const renderOpts = () => {
       optList.replaceChildren()
+      if (entry.options.length > 0) {
+        add(optList, 'span', 'Distrattori (opzionale)', 'editor-blank-sublabel')
+      }
       entry.options.forEach((optVal, oi) => {
         const row = add(optList, 'div', '', 'editor-option-row')
         const inp = add(row, 'input')
