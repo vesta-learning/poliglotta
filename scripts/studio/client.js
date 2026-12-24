@@ -7,11 +7,11 @@ import {COURSE_CATALOG, COURSE_LABEL_I18N, COURSE_SOON_I18N, courseBaseLabel} fr
 import {STORAGE_KEYS, getApiOrigin, readSessionToken, readWindowFallback, writeWindowFallback, readReadingSettings, readUiLang, writeUiLang} from '../ui/storage.js'
 import {MISSING_LABEL_I18N} from '../ui/locales-meta.js'
 import {UI_STRINGS, CONTRIBUTE_CTA, SNACKBAR_MESSAGES} from './ui-strings.js'
-import {renderLevelHub, renderVocabularyView, renderListeningView} from './level-hub.js'
+import {renderLevelHub, renderVocabularyView, renderListeningView, readFlagMap, saveFlagMap} from './level-hub.js'
 import {journal, downloadJSON} from './contributions.js'
 import {calendar,completeSession} from './rotation.js'
 import {studyReport,observe,evidence} from './scorecard.js'
-import {chapterQueue, chapterSize, practice, chunks, backup, mergeProgress, reviewQueue} from './session.js'
+import {chapterQueue, chapterSize, practice, chunks, backup, mergeProgress, previewProgressImport, reviewQueue} from './session.js'
 import {correggi} from '@poliglotta/core'
 
 const $ = selector => document.querySelector(selector)
@@ -400,7 +400,7 @@ authorImg.alt=''
 authorImg.width=18;authorImg.height=18;authorImg.loading='lazy'
 add(authorLink,'span','pierspad.com')
 const snapshotName='poliglotta-'+(courseCode==='en'?'':courseCode+'-')+code+'.json'
-const exportBackup=()=>exportFile(snapshotName,backup(state,code,courseCode),'application/json')
+const exportBackup=()=>exportFile(snapshotName,backup(state,code,courseCode,readFlagMap(vocabKey)),'application/json')
 
 let searchOrigin='hub'
 let routing=false
@@ -648,6 +648,24 @@ function searchView() {
     add(card,'span','→','search-result-arrow')
   }
 
+  function resetSearchFilters(){
+    search.value=''
+    activeLevel=''
+    activeScope='all'
+    for(const el of levelPills.querySelectorAll('button')){
+      const active=el.dataset.levelVal===''
+      el.classList.toggle('is-active',active)
+      el.setAttribute('aria-pressed',String(active))
+    }
+    for(const el of filterBar.querySelectorAll('.search-scope-tabs button')){
+      const active=el.dataset.scopeVal==='all'
+      el.classList.toggle('is-active',active)
+      el.setAttribute('aria-selected',String(active))
+    }
+    filter()
+    search.focus({preventScroll:true})
+  }
+
   function filter(){
     const rawTerm=search.value.trim()
     clearBtn.hidden=!rawTerm
@@ -669,6 +687,33 @@ function searchView() {
     results.replaceChildren()
     if(!shown.length){
       add(results,'p',u('searchNoResults'),'search-empty')
+      const emptyActions=add(results,'div','','actions search-empty-actions')
+      button(emptyActions,it?'Azzera filtri':'Reset filters',resetSearchFilters,'search-reset-btn')
+      const suggestions=[...new Set([...chapters.keys()].map(ch=>title(ch)).filter(Boolean))].slice(0,4)
+      if(suggestions.length){
+        const chipRow=add(results,'div','','search-pills search-suggestion-chips')
+        chipRow.setAttribute('role','group')
+        chipRow.setAttribute('aria-label',it?'Suggerimenti rapidi':'Quick suggestions')
+        for(const label of suggestions){
+          button(chipRow,label,()=>{
+            search.value=label
+            activeLevel=''
+            activeScope='all'
+            for(const el of levelPills.querySelectorAll('button')){
+              const active=el.dataset.levelVal===''
+              el.classList.toggle('is-active',active)
+              el.setAttribute('aria-pressed',String(active))
+            }
+            for(const el of filterBar.querySelectorAll('.search-scope-tabs button')){
+              const active=el.dataset.scopeVal==='all'
+              el.classList.toggle('is-active',active)
+              el.setAttribute('aria-selected',String(active))
+            }
+            filter()
+            search.focus({preventScroll:true})
+          },'search-pill')
+        }
+      }
       return
     }
     for(const {item} of shown)renderResultCard(item,tokens)
@@ -978,20 +1023,76 @@ function tools(){
     })))
   }))
   if(ideas.read().length)button(details,t('exportIdeas'),exportIdeas)
+  const previewHost=add(localSub,'div','','tools-import-preview-host')
   const status=add(localSub,'p','','tools-status')
   status.setAttribute('role','status')
+  let pendingImport=null
+  const clearPreview=()=>{
+    pendingImport=null
+    previewHost.replaceChildren()
+  }
+  const showImportPreview=(preview,rawText)=>{
+    pendingImport=rawText
+    previewHost.replaceChildren()
+    const card=add(previewHost,'div','','tools-import-preview')
+    card.setAttribute('role','region')
+    card.setAttribute('aria-label',it?'Anteprima importazione':'Import preview')
+    add(card,'strong',it?'Anteprima importazione':'Import preview')
+    const list=add(card,'ul','','tools-steps')
+    const rows=[
+      [it?'Punteggi':'Scores',preview.newScores+' '+(it?'nuovi':'new')+' · '+preview.keptScores+' '+(it?'mantenuti':'kept')],
+      [it?'Test':'Tests',preview.newTests+' '+(it?'nuovi':'new')+' · '+preview.keptTests+' '+(it?'mantenuti':'kept')],
+      [it?'Tentativi':'Attempts',preview.newAttempts+' '+(it?'nuovi/aggiornati':'new/higher')],
+      [it?'Ripassi':'Pending',preview.newPending+' '+(it?'nuovi':'new')],
+      [it?'Vocabolario':'Vocab',preview.newVocab+' '+(it?'nuovi':'new')+' · '+preview.keptVocab+' '+(it?'mantenuti':'kept')],
+    ]
+    for(const [label,val] of rows)add(list,'li',label+': '+val)
+    if(!preview.hasChanges){
+      add(card,'p',it?'Nessun nuovo dato rispetto ai progressi locali.':'No new items compared to local progress.','tools-id-note')
+    }
+    const btns=add(card,'div','','actions')
+    button(btns,it?'Applica import':'Apply import',()=>{
+      if(!pendingImport)return
+      try{
+        const currentVocab=readFlagMap(vocabKey)
+        const baseState=Object.keys(currentVocab).length?{...state,vocab:currentVocab}:state
+        const merged=mergeProgress(baseState,pendingImport,data.path,data.en,code,courseCode)
+        if(merged.vocab){
+          saveFlagMap(vocabKey,merged.vocab)
+          delete merged.vocab
+        }
+        state=merged
+        clearPreview()
+        render()
+        go('tools')
+        const s=main.querySelector('.tools-status')
+        if(s)s.textContent=t('imported')
+      }catch{
+        clearPreview()
+        status.textContent=t('invalid')
+      }
+    },'primary')
+    button(btns,it?'Annulla':'Cancel',()=>{
+      clearPreview()
+      status.textContent=it?'Importazione annullata.':'Import cancelled.'
+    })
+  }
   input.onchange=async()=>{
     const file=input.files[0]
     if(!file)return
+    status.textContent=''
+    clearPreview()
     try{
       if(file.size>4000000)throw Error()
       const progress=await file.text()
-      state=mergeProgress(state,progress,data.path,data.en,code,courseCode)
-      render()
-      go('tools')
-      const s=main.querySelector('.tools-status')
-      if(s)s.textContent=t('imported')
-    }catch{status.textContent=t('invalid')}
+      const localVocab=readFlagMap(vocabKey)
+      const previewState=Object.keys(localVocab).length?{...state,vocab:localVocab}:state
+      const preview=previewProgressImport(previewState,progress,data.path,data.en,code,courseCode)
+      showImportPreview(preview,progress)
+    }catch{
+      clearPreview()
+      status.textContent=t('invalid')
+    }
     input.value=''
   }
 

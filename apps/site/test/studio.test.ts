@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { caricaCorso } from '@poliglotta/content'
 import { correggi, estraiSoluzione } from '@poliglotta/core'
-import { practice, chunks, backup, mergeProgress, reviewQueue } from '../../../scripts/studio/session.js'
+import { practice, chunks, backup, mergeProgress, previewProgressImport, reviewQueue } from '../../../scripts/studio/session.js'
 
 function permutations(parts: string[]): string[][] {
   if (parts.length === 0) return [[]]
@@ -70,5 +71,82 @@ describe('local progress', () => {
       answers:[{ok:true},{ok:false},{ok:true},{ok:true}]}
     expect(reviewQueue(['a','b','c'],run)).toEqual(['c','a'])
     expect(reviewQueue(['a','b','c'],{...run,mode:'chapter'})).toEqual(['a','b','c'])
+  })
+  it('omits vocab when empty, preserves scalar vocab with local winning conflicts, and rejects malformed vocab', () => {
+    expect(JSON.parse(backup(state))).not.toHaveProperty('vocab')
+    expect(JSON.parse(backup(state,'a1','en',{}))).not.toHaveProperty('vocab')
+
+    const withVocab = backup(state,'a1','en',{hello:true,count:2,note:'ok'})
+    const parsed = JSON.parse(withVocab)
+    expect(parsed.vocab).toEqual({hello:true,count:2,note:'ok'})
+
+    // Legacy backup without vocab still merges cleanly without adding vocab
+    const legacyMerged = mergeProgress(state,backup(state),path,lessons)
+    expect(legacyMerged).not.toHaveProperty('vocab')
+
+    // Local wins conflicts for vocab
+    const local = {...state,vocab:{hello:false,localOnly:'yes'}}
+    const merged = mergeProgress(local,withVocab,path,lessons)
+    expect(merged.vocab).toEqual({hello:false,count:2,note:'ok',localOnly:'yes'})
+
+    // Malformed vocab types are rejected
+    for (const badVocab of [null,[], 'bad', {nested:{a:1}}, {empty:null}]) {
+      expect(()=>mergeProgress(state,JSON.stringify({...JSON.parse(backup(state)),vocab:badVocab}),path,lessons)).toThrow()
+    }
+  })
+  it('previews progress imports accurately without mutating state', () => {
+    const multiPath = [{slug:'demo',chapter:'First'},{slug:'extra',chapter:'First'}]
+    const multiLessons = {demo:{questions:[{id:'one'}]},extra:{questions:[{id:'two'}]}}
+    const local = {
+      scores:{demo:'8 / 10'},
+      tests:{},
+      attempts:{one:2},
+      pending:['demo'],
+      vocab:{hello:false},
+    }
+    const localSnapshot = structuredClone(local)
+    const incoming = backup(
+      {scores:{demo:'7 / 10',extra:'9 / 10'},tests:{First:'4 / 8'},attempts:{one:1,two:3},pending:['demo','extra']},
+      'a1','en',
+      {hello:true,world:'ciao'}
+    )
+    const preview = previewProgressImport(local,incoming,multiPath,multiLessons)
+    expect(preview).toEqual({
+      format:'polyglotta-en-a1-1',
+      newScores:1,
+      keptScores:1,
+      newTests:1,
+      keptTests:0,
+      newAttempts:1,
+      newPending:1,
+      newVocab:1,
+      keptVocab:1,
+      hasChanges:true,
+    })
+    expect(local).toEqual(localSnapshot)
+
+    const noopPreview = previewProgressImport(local,backup(local,'a1','en',local.vocab),multiPath,multiLessons)
+    expect(noopPreview).toEqual({
+      format:'polyglotta-en-a1-1',
+      newScores:0,
+      keptScores:1,
+      newTests:0,
+      keptTests:0,
+      newAttempts:0,
+      newPending:0,
+      newVocab:0,
+      keptVocab:1,
+      hasChanges:false,
+    })
+  })
+})
+
+describe('studio UI strings', () => {
+  it('references /api/contrib/guide in all 15 locales and removes /api/agent/translations', () => {
+    const uiStrings = readFileSync('scripts/studio/ui-strings.js','utf8')
+    expect(uiStrings).not.toContain('/api/agent/translations')
+    expect(uiStrings).not.toContain('translations:read/write')
+    expect(uiStrings.split('/api/contrib/guide').length - 1).toBe(15)
+    expect(uiStrings.split('contrib:read/write').length - 1).toBe(15)
   })
 })

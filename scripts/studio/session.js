@@ -52,14 +52,33 @@ export function chunks(prompt) {
   return prompt.split(' → ')[0].split(' / ')
 }
 
-export function backup(state, code='a1', course='en') {
-  const {scores, tests, attempts, pending, first, applications, schedule}=state
-  return JSON.stringify({format:'polyglotta-'+course+'-'+code+'-1', scores, tests, attempts, pending, first, applications, schedule})
+const isPlainObject = obj => Boolean(obj) && typeof obj === 'object' && !Array.isArray(obj)
+const isScalar = v => typeof v === 'string' || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))
+const isSafeKey = k => k !== '__proto__' && k !== 'constructor' && k !== 'prototype'
+
+function cleanVocab(raw) {
+  if (!isPlainObject(raw)) return undefined
+  const out = {}
+  let count = 0
+  for (const [k, v] of Object.entries(raw)) {
+    if (!isSafeKey(k) || !isScalar(v)) continue
+    out[k] = v
+    count++
+  }
+  return count > 0 ? out : undefined
 }
 
-// Only merge recognised aggregate fields. A file cannot change the active quiz,
-// user answers, preferences or course material. Local scores win conflicts.
-export function mergeProgress(state, text, path, lessons, code='a1', course='en') {
+export function backup(state, code='a1', course='en', vocab) {
+  const {scores, tests, attempts, pending, first, applications, schedule}=state
+  const safeVocab = cleanVocab(vocab)
+  return JSON.stringify({
+    format:'polyglotta-'+course+'-'+code+'-1',
+    scores, tests, attempts, pending, first, applications, schedule,
+    ...(safeVocab ? {vocab: safeVocab} : {}),
+  })
+}
+
+function validateProgressFile(text, path, lessons, code='a1', course='en') {
   const payload = JSON.parse(text)
   const file = payload?.format==='polyglotta-progress-collection-1' ? payload.courses?.[course==='en'?code:(course+'-'+code)] : payload
   const chapters = Map.groupBy(path,x=>x.chapter)
@@ -68,7 +87,7 @@ export function mergeProgress(state, text, path, lessons, code='a1', course='en'
   const score = (value,total) => typeof value==='string' &&
     new RegExp('^(0|[1-9][0-9]*) / '+total+'$').test(value) && parseInt(value,10)<=total
   function valid(obj,test) {
-    return obj && typeof obj==='object' && !Array.isArray(obj) &&
+    return isPlainObject(obj) &&
       Object.entries(obj).every(([key,v])=>test(key,v))
   }
   if (file?.format!=='polyglotta-'+course+'-'+code+'-1' ||
@@ -81,9 +100,53 @@ export function mergeProgress(state, text, path, lessons, code='a1', course='en'
       typeof e.revision==='string'&&/^[0-9a-f]{16}$/.test(e.revision)&&typeof e.ok==='boolean')) ||
     (file.first!==undefined&&!valid(file.first,(key,e)=>ids.has(key)&&file.attempts[key]>0&&
       e&&Number.isSafeInteger(e.at)&&e.at>0&&e.at<=8640000000000000&&typeof e.ok==='boolean')) ||
+    (file.vocab!==undefined&&!valid(file.vocab,(key,v)=>isSafeKey(key)&&isScalar(v))) ||
     !Array.isArray(file.pending) || !file.pending.every(s=>typeof s==='string'&&hasLesson(s))) {
     throw Error('Invalid progress')
   }
+  return file
+}
+
+export function previewProgressImport(state, text, path, lessons, code='a1', course='en') {
+  const file = validateProgressFile(text, path, lessons, code, course)
+  const localScores = state.scores || {}
+  const localTests = state.tests || {}
+  const localAttempts = state.attempts || {}
+  const localPending = new Set(state.pending || [])
+  const localVocab = isPlainObject(state.vocab) ? state.vocab : {}
+
+  let newScores = 0, keptScores = 0
+  for (const key of Object.keys(file.scores)) {
+    if (Object.hasOwn(localScores, key)) keptScores++
+    else newScores++
+  }
+  let newTests = 0, keptTests = 0
+  for (const key of Object.keys(file.tests)) {
+    if (Object.hasOwn(localTests, key)) keptTests++
+    else newTests++
+  }
+  let newAttempts = 0
+  for (const [id, n] of Object.entries(file.attempts)) {
+    if (n > (localAttempts[id] || 0)) newAttempts++
+  }
+  const newPendingSet = new Set()
+  for (const slug of file.pending) {
+    if (!localPending.has(slug)) newPendingSet.add(slug)
+  }
+  const newPending = newPendingSet.size
+  let newVocab = 0, keptVocab = 0
+  for (const key of Object.keys(file.vocab || {})) {
+    if (Object.hasOwn(localVocab, key)) keptVocab++
+    else newVocab++
+  }
+  const hasChanges = newScores > 0 || newTests > 0 || newAttempts > 0 || newPending > 0 || newVocab > 0
+  return { format: file.format, newScores, keptScores, newTests, keptTests, newAttempts, newPending, newVocab, keptVocab, hasChanges }
+}
+
+// Only merge recognised aggregate fields. A file cannot change the active quiz,
+// user answers, preferences or course material. Local scores win conflicts.
+export function mergeProgress(state, text, path, lessons, code='a1', course='en') {
+  const file = validateProgressFile(text, path, lessons, code, course)
   const attempts = {...state.attempts}
   for (const [id,n] of Object.entries(file.attempts)) attempts[id]=Math.max(attempts[id]||0,n)
   const first={...state.first}
@@ -98,7 +161,9 @@ export function mergeProgress(state, text, path, lessons, code='a1', course='en'
   for(const [slug,{step,at}] of Object.entries(file.schedule||{})){
     if(!schedule[slug]||at>schedule[slug].at)schedule[slug]={step,at}
   }
-  return {...state, ...(file.schedule?{schedule}:{}), ...(file.applications?{applications}:{}), ...(file.first||state.first?{first}:{}), attempts, scores:{...file.scores,...state.scores},tests:{...file.tests,...state.tests},
+  const hasVocab = file.vocab !== undefined || state.vocab !== undefined
+  const vocab = hasVocab ? {...(file.vocab || {}), ...(isPlainObject(state.vocab) ? state.vocab : {})} : undefined
+  return {...state, ...(file.schedule?{schedule}:{}), ...(file.applications?{applications}:{}), ...(file.first||state.first?{first}:{}), ...(hasVocab?{vocab}:{}), attempts, scores:{...file.scores,...state.scores},tests:{...file.tests,...state.tests},
     pending:[...new Set([...state.pending,...file.pending])]}
 }
 
