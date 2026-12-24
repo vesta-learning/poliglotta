@@ -1,0 +1,293 @@
+{
+  "course": "de",
+  "level": "A2",
+  "ready": false,
+  "status": "draft",
+  "license": "CC-BY-4.0",
+  "planned": 18,
+  "titleEn": "Everyday situations · Past tenses",
+  "titleIt": "Vita quotidiana · Passato",
+  "syllabus": [
+    {
+      "id": "de-a2-separable-verbs",
+      "order": 1,
+      "category": "Verbs",
+      "titleEn": "Separable verbs (trennbare Verben)",
+      "titleIt": "Verbi separabili (trennbare Verben)",
+      "prereq": ["de-v2", "de-regular-verbs"]
+    },
+    {
+      "id": "de-a2-modal-verbs",
+      "order": 2,
+      "category": "Verbs",
+      "titleEn": "Modal verbs in the present (können, müssen, wollen, dürfen, sollen, mögen)",
+      "titleIt": "Verbi modali al presente (können, müssen, wollen, dürfen, sollen, mögen)",
+      "prereq": ["de-v2", "de-regular-verbs"]
+    },
+    {
+      "id": "de-a2-perfekt",
+      "order": 3,
+      "category": "Past Tenses",
+      "titleEn": "Perfekt with haben and sein (conversational past)",
+      "titleIt": "Perfekt con haben e sein (passato colloquiale)",
+      "prereq": ["de-haben", "de-sein", "de-v2"]
+    },
+    {
+      "id": "de-a2-praeteritum-modals",
+      "order": 4,
+      "category": "Past Tenses",
+      "titleEn": "Präteritum of sein, haben, and modal verbs",
+      "titleIt": "Präteritum di sein, haben e verbi modali",
+      "prereq": ["de-a2-modal-verbs", "de-a2-perfekt"]
+    },
+    {
+      "id": "de-a2-dative",
+      "order": 5,
+      "category": "Cases",
+      "titleEn": "Dative case: articles and indirect objects",
+      "titleIt": "Caso dativo: articoli e complemento di termine",
+      "prereq": ["de-articles", "de-accusative"]
+    },
+    {
+      "id": "de-a2-dative-pronouns",
+      "order": 6,
+      "category": "Cases",
+      "titleEn": "Personal pronouns in the accusative and dative",
+      "titleIt": "Pronomi personali all'accusativo e al dativo",
+      "prereq": ["de-pronouns", "de-a2-dative"]
+    },
+    {
+      "id": "de-a2-possessives",
+      "order": 7,
+      "category": "Nouns & Articles",
+      "titleEn": "Possessive determiners across nominative, accusative, and dative",
+      "titleIt": "Possessivi al nominativo, accusativo e dativo",
+      "prereq": ["de-a2-dative"]
+    },
+    {
+      "id": "de-a2-two-way-preps",
+      "order": 8,
+      "category": "Prepositions",
+      "titleEn": "Two-way prepositions (Wechselpräpositionen: Wo? vs Wohin?)",
+      "titleIt": "Preposizioni a doppio caso (Wo? vs Wohin?)",
+      "prereq": ["de-accusative", "de-a2-dative"]
+    },
+    {
+      "id": "de-a2-dative-preps",
+      "order": 9,
+      "category": "Prepositions",
+      "titleEn": "Prepositions with the dative (aus, bei, mit, nach, seit, von, zu)",
+      "titleIt": "Preposizioni con il dativo (aus, bei, mit, nach, seit, von, zu)",
+      "prereq": ["de-a2-dative"]
+    },
+    {
+      "id": "de-a2-accusative-preps",
+      "order": 10,
+      "category": "Prepositions",
+      "titleEn": "Prepositions with the accusative (durch, für, gegen, ohne, um)",
+      "titleIt": "Preposizioni con l'accusativo (durch, für, gegen, ohne, um)",
+      "prereq": ["de-accusative"]
+    },
+    {
+      "id": "de-a2-weil-dass",
+      "order": 11,
+      "category": "Word Order",
+      "titleEn": "Subordinate clauses with weil, dass, and wenn (verb-final)",
+      "titleIt": "Frasi subordinate con weil, dass e wenn (verbo in fondo)",
+      "prereq": ["de-v2", "de-a2-perfekt"]
+    },
+    {
+      "id": "de-a2-coordinating",
+      "order": 12,
+      "category": "Word Order",
+      "titleEn": "Coordinating connectors (und, aber, oder, denn, sondern)",
+      "titleIt": "Congiunzioni coordinanti (und, aber, oder, denn, sondern)",
+      "prereq": ["de-v2", "de-negation"]
+    },
+    {
+      "id": "de-a2-comparative",
+      "order": 13,
+      "category": "Adjectives",
+      "titleEn": "Comparative and superlative forms (als vs wie)",
+      "titleIt": "Comparativo e superlativo (als vs wie)",
+      "prereq": ["de-sein"]
+    },
+    {
+      "id": "de-a2-adjective-endings-nom-acc",
+      "order": 14,
+      "category": "Adjectives",
+      "titleEn": "Basic adjective endings in nominative and accusative",
+      "titleIt": "Desinenze base degli aggettivi al nominativo e accusativo",
+      "prereq": ["de-articles", "de-accusative"]
+    },
+    {
+      "id": "de-a2-reflexive-verbs",
+      "order": 15,
+      "category": "Verbs",
+      "titleEn": "Everyday reflexive verbs (sich freuen, sich beeilen, sich treffen)",
+      "titleIt": "Verbi riflessivi quotidiani (sich freuen, sich beeilen, sich treffen)",
+      "prereq": ["de-a2-dative-pronouns"]
+    },
+    {
+      "id": "de-a2-imperative",
+      "order": 16,
+      "category": "Verbs",
+      "titleEn": "Imperative forms (du, ihr, Sie)",
+      "titleIt": "Imperativo (du, ihr, Sie)",
+      "prereq": ["de-pronouns", "de-regular-verbs"]
+    },
+    {
+      "id": "de-a2-time-expressions",
+      "order": 17,
+      "category": "Word Order",
+      "titleEn": "Time, manner, place (TeKaMoLo starter) and temporal prepositions",
+      "titleIt": "Ordine tempo-modo-luogo e preposizioni temporali",
+      "prereq": ["de-time", "de-a2-weil-dass"]
+    },
+    {
+      "id": "de-a2-polite-konjunktiv",
+      "order": 18,
+      "category": "Communication",
+      "titleEn": "Polite requests with könnte, hätte, and möchte",
+      "titleIt": "Richieste cortesi con könnte, hätte e möchte",
+      "prereq": ["de-a2-modal-verbs"]
+    }
+  ],
+  "starterLessons": [
+    {
+      "id": "de-a2-perfekt",
+      "order": 3,
+      "category": "Past Tenses",
+      "titleEn": "Perfekt with haben and sein (conversational past)",
+      "titleIt": "Perfekt con haben e sein (passato colloquiale)",
+      "bodyEn": "German spoken past (Perfekt) pairs a conjugated auxiliary (haben or sein) in position 2 with a past participle (Partizip II) at the end of the clause. Most verbs take haben; verbs of movement from A to B, change of state, and sein/bleiben take sein.",
+      "bodyIt": "Il passato colloquiale tedesco (Perfekt) combina un ausiliare coniugato (haben o sein) in posizione 2 con un participio passato (Partizip II) alla fine della frase. La maggior parte dei verbi usa haben; i verbi di movimento verso una meta, di cambio di stato e sein/bleiben usano sein.",
+      "richEn": "### Sentence bracket (`Satzklammer`) and auxiliary choice\n\n| Auxiliary | When to use | Verb examples | Participle (`Partizip II`) |\n|---|---|---|---|\n| **haben** | Most verbs (transitive & states) | `kaufen`, `machen`, `lernen`, `lesen` | **gekauft**, **gemacht**, **gelernt**, **gelesen** |\n| **sein** | Movement / change of state / `sein`, `bleiben` | `fahren`, `gehen`, `aufstehen`, `bleiben` | **gefahren**, **gegangen**, **aufgestanden**, **geblieben** |\n\n- Put the conjugated auxiliary (`habe`, `bist`, `hat`…) in **position 2**.\n- Send the **Partizip II** all the way to the **end of the sentence**: *Wir **haben** gestern zusammen **gekocht**.*\n\n[!WARNING] Do not place the participle right after the auxiliary like in English: say **Ich habe ein Buch gekauft**, not *Ich habe gekauft ein Buch*.\n\n[!TIP] Verbs ending in `-ieren` skip `ge-`: `studieren → studiert`, `telefonieren → telefoniert`.",
+      "richIt": "### Parentesi frasale (`Satzklammer`) e scelta dell’ausiliare\n\n| Ausiliare | Quando si usa | Esempi di verbi | Participio (`Partizip II`) |\n|---|---|---|---|\n| **haben** | La maggior parte dei verbi (transitivi e stati) | `kaufen`, `machen`, `lernen`, `lesen` | **gekauft**, **gemacht**, **gelernt**, **gelesen** |\n| **sein** | Movimento / cambio di stato / `sein`, `bleiben` | `fahren`, `gehen`, `aufstehen`, `bleiben` | **gefahren**, **gegangen**, **aufgestanden**, **geblieben** |\n\n- Metti l’ausiliare coniugato (`habe`, `bist`, `hat`…) in **posizione 2**.\n- Sposta il **Partizip II** sempre in **fondo alla frase**: *Wir **haben** gestern zusammen **gekocht**.*\n\n[!WARNING] Non mettere il participio subito dopo l’ausiliare come in italiano: di’ **Ich habe ein Buch gekauft**, non *Ich habe gekauft ein Buch*.\n\n[!TIP] I verbi in `-ieren` non prendono `ge-`: `studieren → studiert`, `telefonieren → telefoniert`.",
+      "exampleDe": "Am Samstag sind wir nach Hamburg gefahren und haben im Hafen gegessen.",
+      "exampleEn": "On Saturday we drove to Hamburg and ate at the harbour.",
+      "exampleIt": "Sabato siamo andati ad Amburgo e abbiamo mangiato al porto.",
+      "question": "Gestern ___ ich mit dem Zug nach München gefahren.",
+      "options": ["habe", "bin", "werde"],
+      "answer": 1,
+      "practice": [
+        {
+          "prompt": "Wir haben den ganzen Nachmittag zusammen ___.",
+          "options": ["gelernt", "lernen", "lernt"],
+          "answer": 0,
+          "explanationIt": "Nel Perfekt con haben il participio passato regolare di lernen è gelernt e va in fondo alla frase.",
+          "explanationEn": "In the Perfekt with haben, the regular past participle of lernen is gelernt and goes to the end of the clause."
+        },
+        {
+          "prompt": "Mein Bruder ___ drei Tage bei uns geblieben.",
+          "options": ["hat", "ist", "war"],
+          "answer": 1,
+          "explanationIt": "Anche se non indica movimento, bleiben (rimanere) forma sempre il Perfekt con sein: ist geblieben.",
+          "explanationEn": "Even though it does not express movement, bleiben (to stay) always forms the Perfekt with sein: ist geblieben."
+        }
+      ],
+      "examItems": [
+        {
+          "prompt": "Anna ___ gestern Abend lange mit ihrer Schwester telefoniert.",
+          "options": ["hat", "ist", "sind"],
+          "answer": 0
+        },
+        {
+          "prompt": "Wann seid ihr heute Morgen ___?",
+          "options": ["aufgestanden", "aufstehen", "geaufsteht"],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "de-a2-modal-verbs",
+      "order": 2,
+      "category": "Verbs",
+      "titleEn": "Modal verbs in the present (können, müssen, wollen, dürfen, sollen, mögen)",
+      "titleIt": "Verbi modali al presente (können, müssen, wollen, dürfen, sollen, mögen)",
+      "bodyEn": "German modal verbs express ability, necessity, permission, intention, or recommendation. The modal verb sits conjugated in position 2 while the main verb stays in the infinitive at the end of the sentence. In the singular, ich and er/sie/es share the exact same form without endings.",
+      "bodyIt": "I verbi modali tedeschi esprimono capacità, obbligo, permesso, intenzione o raccomandazione. Il modale coniugato occupa la posizione 2 mentre il verbo principale resta all’infinito in fondo alla frase. Al singolare ich e er/sie/es hanno la stessa identica forma senza desinenza.",
+      "richEn": "### The six core modal verbs\n\n| Modal | Meaning | `ich / er / sie / es` | `du` | `wir / sie / Sie` | `ihr` |\n|---|---|---|---|---|---|\n| **können** | can / be able to | **kann** | kannst | können | könnt |\n| **müssen** | must / have to | **muss** | musst | müssen | müsst |\n| **wollen** | want to | **will** | willst | wollen | wollt |\n| **dürfen** | may / be allowed to | **darf** | darfst | dürfen | dürft |\n| **sollen** | should / be supposed to | **soll** | sollst | sollen | sollt |\n| **mögen** | like (`möchte` = would like) | **mag** | magst | mögen | mögt |\n\n- Put the modal in **position 2** and send the infinitive **to the end**: *Wir **müssen** morgen früh **arbeiten**.*\n\n[!COMPARE] **nicht dürfen** means *must not / not allowed* (*Hier darf man nicht parken*). **nicht müssen** means *do not have to* (*Du musst heute nicht kochen*).\n\n[!WARNING] Never put `zu` before the infinitive after a modal verb: say **Ich kann schwimmen**, not *Ich kann zu schwimmen*.",
+      "richIt": "### I sei verbi modali principali\n\n| Modale | Significato | `ich / er / sie / es` | `du` | `wir / sie / Sie` | `ihr` |\n|---|---|---|---|---|---|\n| **können** | potere / sapere (abilità) | **kann** | kannst | können | könnt |\n| **müssen** | dovere (necessità) | **muss** | musst | müssen | müsst |\n| **wollen** | volere | **will** | willst | wollen | wollt |\n| **dürfen** | potere (permesso) | **darf** | darfst | dürfen | dürft |\n| **sollen** | dovere (consiglio / incarico) | **soll** | sollst | sollen | sollt |\n| **mögen** | piacere (`möchte` = vorrei) | **mag** | magst | mögen | mögt |\n\n- Metti il modale in **posizione 2** e manda l’infinito **in fondo alla frase**: *Wir **müssen** morgen früh **arbeiten**.*\n\n[!COMPARE] **nicht dürfen** significa *non essere permesso / divieto* (*Hier darf man nicht parken*). **nicht müssen** significa *non essere obbligato a* (*Du musst heute nicht kochen*).\n\n[!WARNING] Non mettere mai `zu` davanti all’infinito dopo un verbo modale: di’ **Ich kann schwimmen**, non *Ich kann zu schwimmen*.",
+      "exampleDe": "Darf ich hier sitzen? Nein, aber du kannst neben dem Fenster Platz nehmen.",
+      "exampleEn": "May I sit here? No, but you can take a seat by the window.",
+      "exampleIt": "Posso sedermi qui? No, ma puoi accomodarti vicino alla finestra.",
+      "question": "Hier ___ man nicht rauchen.",
+      "options": ["darf", "muss", "will"],
+      "answer": 0,
+      "practice": [
+        {
+          "prompt": "Ich ___ leider heute nicht zur Party kommen.",
+          "options": ["kann", "kannst", "könnt"],
+          "answer": 0,
+          "explanationIt": "Con ich la forma di können è kann (uguale a er/sie/es, senza desinenza -e).",
+          "explanationEn": "With ich, können takes the form kann (matching er/sie/es, with no -e ending)."
+        },
+        {
+          "prompt": "Am Sonntag ___ wir nicht früh aufstehen.",
+          "options": ["müssen", "dürft", "soll"],
+          "answer": 0,
+          "explanationIt": "Con wir il modale è müssen; nicht müssen indica assenza di obbligo (non dover fare qualcosa).",
+          "explanationEn": "With wir the modal form is müssen; nicht müssen means not having to do something."
+        }
+      ],
+      "examItems": [
+        {
+          "prompt": "Der Arzt sagt, Paul ___ mehr Wasser trinken.",
+          "options": ["soll", "sollst", "sollen"],
+          "answer": 0
+        },
+        {
+          "prompt": "___ ihr am Freitag ins Kino gehen?",
+          "options": ["Wollt", "Will", "Wollen"],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "de-a2-dative",
+      "order": 5,
+      "category": "Cases",
+      "titleEn": "Dative case: articles and indirect objects",
+      "titleIt": "Caso dativo: articoli e complemento di termine",
+      "bodyEn": "The dative marks the indirect object — the recipient or beneficiary of an action (answering 'to whom? / for whom?'). Definite articles shift to dem (masc./neuter), der (fem.), and den + -n on the noun (plural). Several frequent verbs like helfen, danken, and gehören always govern the dative.",
+      "bodyIt": "Il dativo indica il complemento di termine — il destinatario o beneficiario dell’azione (risponde a 'a chi?'). Gli articoli determinativi diventano dem (masch./neutro), der (femm.) e den + -n al sostantivo (plurale). Alcuni verbi frequenti come helfen, danken e gehören reggono sempre il dativo.",
+      "richEn": "### Dative articles and core dative verbs\n\n| Gender / number | Nominative | Accusative | **Dative** | Example (`helfen`) |\n|---|---|---|---|---|\n| Masculine | `der` / `ein` | `den` / `einen` | **dem** / **einem** | Ich helfe **dem Mann**. |\n| Feminine | `die` / `eine` | `die` / `eine` | **der** / **einer** | Sie hilft **der Frau**. |\n| Neuter | `das` / `ein` | `das` / `ein` | **dem** / **einem** | Wir helfen **dem Kind**. |\n| Plural | `die` | `die` | **den** (+ **`-n`**) | Er hilft **den Kindern**. |\n\nFrequent verbs that **always** take the dative: `helfen` (help), `danken` (thank), `gehören` (belong to), `gefallen` (please/appeal to), `antworten` (answer).\n\n[!WARNING] In the dative plural, add **`-n`** to the noun unless it already ends in `-n` or `-s`: *den Kind**ern***, *den Freund**en***, but *den Autos*.\n\n[!TIP] Ask **Wem?** (*to whom?*) to spot the dative: *Wem gehört die Tasche? — Sie gehört **der Lehrerin**.*",
+      "richIt": "### Articoli al dativo e verbi chiave con il dativo\n\n| Genere / numero | Nominativo | Accusativo | **Dativo** | Esempio (`helfen`) |\n|---|---|---|---|---|\n| Maschile | `der` / `ein` | `den` / `einen` | **dem** / **einem** | Ich helfe **dem Mann**. |\n| Femminile | `die` / `eine` | `die` / `eine` | **der** / **einer** | Sie hilft **der Frau**. |\n| Neutro | `das` / `ein` | `das` / `ein` | **dem** / **einem** | Wir helfen **dem Kind**. |\n| Plurale | `die` | `die` | **den** (+ **`-n`**) | Er hilft **den Kindern**. |\n\nVerbi frequenti che reggono **sempre** il dativo: `helfen` (aiutare), `danken` (ringraziare), `gehören` (appartenere), `gefallen` (piacere), `antworten` (rispondere).\n\n[!WARNING] Al dativo plurale aggiungi **`-n`** al sostantivo se non termina già in `-n` o `-s`: *den Kind**ern***, *den Freund**en***, ma *den Autos*.\n\n[!TIP] Fai la domanda **Wem?** (*a chi?*) per individuare il dativo: *Wem gehört die Tasche? — Sie gehört **der Lehrerin**.*",
+      "exampleDe": "Der Kellner bringt dem Gast eine Tasse Kaffee.",
+      "exampleEn": "The waiter brings the guest a cup of coffee.",
+      "exampleIt": "Il cameriere porta una tazza di caffè al cliente.",
+      "question": "Ich danke ___ Kollegin für die schnelle Hilfe.",
+      "options": ["der", "die", "dem"],
+      "answer": 0,
+      "practice": [
+        {
+          "prompt": "Das blaue Fahrrad gehört ___ Kind.",
+          "options": ["dem", "das", "den"],
+          "answer": 0,
+          "explanationIt": "Il verbo gehören regge il dativo; il neutro das Kind diventa dem Kind.",
+          "explanationEn": "The verb gehören takes the dative; the neuter noun das Kind becomes dem Kind."
+        },
+        {
+          "prompt": "Wir zeigen ___ Touristen den Weg zum Bahnhof.",
+          "options": ["den", "dem", "die"],
+          "answer": 0,
+          "explanationIt": "Al dativo plurale l’articolo die diventa den: den Touristen (termina già in -n).",
+          "explanationEn": "In the dative plural, die becomes den: den Touristen (which already ends in -n)."
+        }
+      ],
+      "examItems": [
+        {
+          "prompt": "Hilfst du bitte ___ Nachbarn beim Umzug?",
+          "options": ["einem", "einen", "ein"],
+          "answer": 0
+        },
+        {
+          "prompt": "Gefällt ___ Eltern unsere neue Wohnung?",
+          "options": ["den", "der", "die"],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}
