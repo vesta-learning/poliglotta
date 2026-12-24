@@ -67,7 +67,7 @@ Every ready course **must** reuse the shared engine and single-source design tok
    - Palette & CEFR level colors (`--cefr-a1`..`--cefr-c2`): `scripts/ui/tokens.css` (+ synced `apps/site/src/stili/globale.css`).
    - `[data-level='a1' i]`..`[data-level='c2' i]` → `--cefr-color`: `scripts/ui/components.css`.
    - All `<select>` controls: `scripts/ui/controls.css` (never add bare `select` overrides in feature stylesheets).
-4. **3-Card Level Hub (`scripts/studio/level-modules.mjs`):** populate `vocabulary` (high-frequency words with original `it`, `en`, `example`), `listening` (TTS dialogues + curated `https://` links), and `attribution` metadata pointing to `sources/<iso>/SOURCES.md`.
+4. **Four-card Level Hub (`scripts/studio/level-modules.mjs`):** populate `vocabulary` (high-frequency words with original `it`, `en`, `example`), `listening` (curated external HTTPS links with stable IDs and an audio, video or film category), and `attribution` metadata pointing to `sources/<iso>/SOURCES.md`.
 5. **UI Locales (`locales/<iso>.json`):** ensure zero missing keys and zero placeholder flags (`python3 scripts/i18n.py check`).
 
 ---

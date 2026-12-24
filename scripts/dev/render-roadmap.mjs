@@ -9,11 +9,31 @@ import { renderStaticPage } from '../ui/page-shell.mjs'
 import {roadmapLabels} from './roadmap-labels.mjs'
 import {MISSING_LABEL_I18N} from '../ui/locales-meta.js'
 const PAGE_CSS = `
-.rm-progress {width:100%;border-collapse:collapse;margin-block:1.25rem}
-.rm-progress td,.rm-progress th {padding:.6rem .3rem;text-align:start;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
-.rm-progress th {max-width:9rem}
+.rm-progress {width:100%;border-spacing:0;border:1px solid var(--rule);border-radius:.85rem;overflow:hidden;background:var(--card);margin-block:0 2rem;font-variant-numeric:tabular-nums}
+.rm-progress caption {text-align:start;font-weight:600;padding-block:0 .8rem}
+.rm-progress td,.rm-progress th {padding:.52rem clamp(.35rem,1.4vw,1.1rem);text-align:end;overflow-wrap:anywhere;font-size:.88rem}
+.rm-progress th:first-child {text-align:start;width:34%}
+.rm-progress thead {background:var(--surface);color:var(--muted)}
+.rm-progress tbody tr+tr > * {border-top:1px solid color-mix(in srgb,var(--rule) 44%,transparent)}
+.rm-progress tbody tr:hover {background:var(--hover)}
+.rm-progress td:last-child {width:38%}
+.rm-bar {display:flex;align-items:center;gap:1rem}
+.rm-bar b {min-width:4ch}
+.rm-track {flex:1;background:var(--surface);height:.43rem;border-radius:1rem;overflow:hidden}
+.rm-track i {display:block;background:var(--accent);height:100%;border-radius:inherit}
+.rm-summary {display:flex;flex-wrap:wrap;gap:.75rem 1.4rem;align-items:center;color:var(--muted)}
+.rm-summary a {margin-inline-start:auto}
+.rm-ov-card strong {font:normal 1.85rem var(--font-serif)}
+.rm-ov-card small {color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:36rem){
+  .rm-progress {table-layout:fixed}
+  .rm-progress th:first-child {width:31%}
+  .rm-progress th:last-child {width:25%}
+  .rm-bar {gap:.35rem}
+  .rm-summary a {margin-inline-start:0}
+}
 .rm-missing {display:block;margin-block:.6rem;font-weight:700;color:var(--accent)}
-.rm-contribute p {margin-block:.65rem 1rem}
+
 
 main {max-width: min(94rem, 100%)}
 .rm-card {overflow-wrap:anywhere;scroll-margin-top:6rem}
@@ -71,7 +91,7 @@ main {max-width: min(94rem, 100%)}
   background: var(--surface);
 }
 .rm-col-actions[hidden],.rm-col-shown[hidden],.rm-more[hidden],.rm-less[hidden],.rm-empty[hidden] {display:none}
-.rm-card summary,.rm-contribute summary {cursor:pointer;font-weight:600}
+.rm-card summary {cursor:pointer;font-weight:600}
 .rm-card details[open] summary {margin-bottom:.55rem}
 .rm-card code {font-size:.8rem;color:var(--muted)}
 .rm-search {
@@ -94,7 +114,7 @@ main {max-width: min(94rem, 100%)}
 }
 .rm-overview {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.1rem;
   margin-bottom: 1.5rem;
 }
@@ -107,76 +127,6 @@ main {max-width: min(94rem, 100%)}
   display: grid;
   gap: 0.7rem;
   align-content: start;
-}
-.rm-ov-card h2 {
-  margin: 0;
-  font: normal 1.28rem/1.2 var(--font-serif);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
-.rm-ov-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 0.55rem;
-}
-.rm-ov-done-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 0.88rem;
-  line-height: 1.4;
-  color: var(--ink);
-}
-.rm-ov-done-item span.rm-check {
-  color: var(--good);
-  font-weight: 800;
-  flex-shrink: 0;
-}
-.rm-ov-done-item small {
-  display: block;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-.rm-focus-row {
-  display: grid;
-  gap: 0.28rem;
-}
-.rm-focus-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-.rm-focus-head span:last-child {
-  font: 600 0.78rem/1 var(--font-mono);
-  color: var(--muted);
-  white-space: nowrap;
-}
-.rm-focus-bar {
-  height: 0.45rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  overflow: hidden;
-}
-.rm-focus-bar > div {
-  height: 100%;
-  background: var(--accent);
-}
-.rm-focus-bar.is-good > div {
-  background: var(--good);
-}
-.rm-focus-note {
-  margin: 0;
-  font-size: 0.78rem;
-  color: var(--muted);
 }
 @media (max-width: 56rem) {
   .rm-overview {
@@ -301,55 +251,9 @@ main {max-width: min(94rem, 100%)}
   color: var(--muted);
   font-style: italic;
 }
-.rm-contribute {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 0.85rem;
-  padding: 1.4rem 1.5rem;
-  min-width:0;
-  overflow-wrap:anywhere;
-}
-.rm-contribute h2 {
-  margin: 0;
-  font: normal 1.45rem/1.2 var(--font-serif);
-}
-.rm-contribute p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-  max-width: 70ch;
-}
-.rm-contribute pre {
-  margin: 0;
-  padding: 0.85rem 1rem;
-  border-radius: 0.55rem;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  overflow-x: auto;
-  font: 0.82rem/1.5 var(--font-mono);
-}
-.rm-doc-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-.rm-doc-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2.2rem;
-  padding: 0.32rem 0.8rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--rule);
-  background: var(--surface);
-  color: var(--ink);
-  font: 600 0.85rem/1.2 var(--font-sans);
-  text-decoration: none;
-}
-.rm-doc-links a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
+.rm-contribute {display:flex;align-items:center;justify-content:center;gap:.7rem;width:fit-content;margin:1.75rem auto;padding:.85rem 1.4rem;min-height:44px;background:var(--accent);color:var(--paper);border-radius:.65rem;text-decoration:none;font-weight:700}
+.rm-contribute:hover {box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+[dir=rtl] .rm-contribute b {transform:scaleX(-1)}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']):not([data-theme='paper']) .rm-prio-high {
     color: #ff9c92;
@@ -438,7 +342,7 @@ const PAGE_SCRIPT = `(function () {
       search.value = area.value = prio.value = ''
       lists.forEach(update => update(true,target))
       target.scrollIntoView({block:'center'})
-    } else if (target?.id === 'contribute') target.open = true
+    }
   }
   function localize(locale) {
     if (!labels[locale]) return
@@ -456,12 +360,12 @@ const PAGE_SCRIPT = `(function () {
     bind('.rm-card summary',16)
     bind('.rm-less',18)
     bind('.rm-empty',19)
-    bind('.rm-card-link',29)
+    bind('.rm-card-link',25)
     area.setAttribute('aria-label',words[3])
     prio.setAttribute('aria-label',words[8])
     search.placeholder=words[12]
     search.setAttribute('aria-label',words[12])
-    document.querySelectorAll('.rm-missing').forEach(el=>{el.hidden=locale==='en';el.textContent='⚠ '+missing[locale]+' · '+locale.toUpperCase()+' · '+words[30]+' (EN)'})
+    document.querySelectorAll('.rm-missing').forEach(el=>{el.hidden=locale==='en';el.textContent='⚠ '+missing[locale]+' · '+locale.toUpperCase()+' · '+words[26]+' (EN)'})
     filter()
     reveal()
   }
@@ -577,24 +481,29 @@ export async function exportRoadmap(root = '.') {
   const areaOptions = areas.map(a => '<option>'+escapeHtml(a)+'</option>').join('')
   const openCount = tasks.length
   const pct = (a, b) => (b > 0 ? Math.min(100, Math.round((a / b) * 100)) : 0)
-  const restPct = pct(stats.richRest, stats.richRestTotal)
-  const transPct = pct(stats.transDone, stats.transTotal)
-  const a1RevPct = pct(stats.a1Reviewed, stats.a1Total)
   const label=i=>`<span data-rm="${i}">${escapeHtml(roadmapLabels.it[i])}</span>`
-  const row=(title,n,total)=>`<tr><th scope="row">${title}</th><td>${n}</td><td>${total}</td><td>${total?(n===total?100:Math.floor(n*100/total))+'%':'—'}</td></tr>`
+  const track=value=>`<span class="rm-track" aria-hidden="true"><i style="width:${value}%"></i></span>`
+  const row=({area,closed,total})=>{
+    const value=Math.floor(100*closed/total)
+    return `<tr><th scope="row">${escapeHtml(area)}</th><td>${closed}</td><td>${total}</td><td><span class="rm-bar">${track(value)}<b>${value}%</b></span></td></tr>`
+  }
+  const metric=(title,n,total,scope='')=>`<article class="rm-ov-card">
+    <strong>${pct(n,total)}%</strong><div>${label(title)}</div>
+    <small>${scope}${n} / ${total}</small></article>`
   const bodyHtml = `<section class="rm-hero" data-localized-page>
       <h1>${label(0)} &amp; Kanban</h1>
-      <p>${label(1)} · ${openCount} &nbsp; ${label(2)} · ${stats.doneCount} &nbsp; <a href="tasks.json">${label(28)}</a></p>
+      <div class="rm-summary"><span>${label(1)} · <b>${openCount}</b></span><span>${label(2)} · <b>${stats.doneCount}</b></span>
+      <a href="tasks.json">${label(24)} ↗</a></div>
+    </section>
+    <section class="rm-overview">
+      ${metric(21,stats.richA1+stats.richRest,stats.richA1Total+stats.richRestTotal,'A1–C2 · ')}
+      ${metric(22,stats.transDone,stats.transTotal)}
+      ${metric(23,stats.a1Reviewed,stats.a1Total,'A1 · ')}
     </section>
     <table class="rm-progress"><caption>${label(6)}</caption>
       <thead><tr><th>${label(3)}</th><th>${label(4)}</th><th>${label(5)}</th><th>%</th></tr></thead>
-      <tbody>${areasDone.map(r=>row('<code>'+escapeHtml(r.area)+'</code>',r.closed,r.total)).join('')}</tbody>
+      <tbody>${areasDone.map(row).join('')}</tbody>
     </table>
-    <section class="rm-overview">
-      <p>${label(25)} · A1 ${stats.richA1}/${stats.richA1Total} · A2–C2 ${stats.richRest}/${stats.richRestTotal} (${restPct}%)</p>
-      <p>${label(26)} · ${stats.transDone}/${stats.transTotal} (${transPct}%)</p>
-      <p>${label(27)} · A1 ${stats.a1Reviewed}/${stats.a1Total} (${a1RevPct}%)</p>
-    </section>
     <div class="rm-filters">
       <select id="rm-area" aria-label="Area"><option value="">Tutte le aree</option>${areaOptions}</select>
       <select id="rm-prio" aria-label="Priorità"><option value="">Tutte le priorità</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Bassa</option></select>
@@ -605,18 +514,7 @@ export async function exportRoadmap(root = '.') {
       ${boardHtml}
     </div>
 
-    <details id="contribute" class="rm-contribute">
-      <summary>${label(20)}</summary>
-      <h3>${label(21)}</h3><p>${label(22)}</p>
-      <h3>${label(23)}</h3><p>${label(24)}</p>
-      <pre><code>git clone https://github.com/vesta-learning/poliglotta.git
-cd poliglotta
-npm ci
-npm run -s kanban -- next
-npm run tracker:sync
-npm run verify</code></pre>
-      <div class="rm-doc-links"><a href="https://github.com/vesta-learning/poliglotta/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a><a href="../api/index.html">API</a></div>
-    </details>`
+    <a id="contribute" class="rm-contribute" href="../contribute/index.html">${label(20)} <b aria-hidden="true">→</b></a>`
   const html = await renderStaticPage({
     baseDir,
     title: 'Poliglotta · Roadmap & Kanban',

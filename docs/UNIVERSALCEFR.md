@@ -30,3 +30,20 @@ UniversalCEFR classifies texts by established or expert-validated CEFR levels. A
 The 2025 paper reports 494,491 in-scope instances after filtering, with 435,919 training, 54,107 development and 4,465 held-out test instances. The authors report deduplication and removal of out-of-scope labels such as NA and A+. They cap the test at 200 instances per language and granularity and use weighted F1 as the primary experiment metric. They compare linguistic feature classifiers, multilingual model fine-tuning and descriptor-based prompting.
 
 For Poliglotta, use separately licensed local data to compare original passages against CEFR reference distributions. Keep evaluation samples disjoint from tuning data, retain provenance and categories, and report per-language/per-level support, weighted and macro F1 and ordinal level error. Review results with a qualified language teacher before using them to calibrate question difficulty or level boundaries. Corpus splits evaluate a text-level classifier, whereas learner assessments measure a person's performance on defined tasks.
+
+## Coverage audit at the pinned revisions
+
+Run `python3 scripts/dev/cefr-coverage.py` for the [aggregate report](universalcefr-coverage.json). This optional research step reads the public JSON files over HTTPS, processes them in memory and writes only grouped counts. It is separate from site generation, private databases and learner assessment. Keep the matching pinned catalog with the report. Do not equate these counts with deduplicated examples or reproduce the paper's totals from a different snapshot.
+
+The 24 language repositories contain 65,037 JSON rows across 13 languages, including nonstandard and unassessed labels. The six English collections account for 14,663 rows. The separate ComplexityMT benchmark is excluded. These figures describe the files inspected, not all 505,807 instances reported in the paper. Reconcile source granularity, file formats, restricted sources and version differences before claiming complete coverage.
+
+| English source | A1 | A2 | B1 | B2 | C1 | C2 | Other | Role |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Cambridge Exams | 0 | 64 | 60 | 71 | 67 | 69 | 0 | Reference |
+| CEFR-SP | 124 | 1271 | 3305 | 3330 | 1744 | 230 | 0 | Reference |
+| ELG | 24 | 110 | 158 | 140 | 97 | 69 | 114 | Reference |
+| ReadMe | 182 | 673 | 623 | 896 | 377 | 71 | 0 | Reference |
+| CEFR-ASAG | 18 | 59 | 113 | 74 | 30 | 5 | 0 | Learner |
+| ICLE500 | 0 | 1 | 29 | 99 | 91 | 64 | 211 | Learner |
+
+Cambridge provides no A1 evidence in this snapshot. Compare A1 sentence material with CEFR-SP and document material with suitable reference units after rights review. Keep learner samples out of model answers. Preserve plus labels separately. Do not adjust student thresholds from these counts alone.

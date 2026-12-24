@@ -294,8 +294,8 @@ describe('architectural contracts and invariants', () => {
     const hub = read('scripts/studio/level-hub.js')
     expect(hub).toContain('vocab-flashcard')
     expect(hub).toContain('downloadVocabTsv')
-    expect(hub).toContain('../../anki-guide/index.html')
-    expect(hub).toContain('../../roadmap/index.html')
+    expect(hub).toContain("(ctx.sitePrefix || '../../') + 'anki-guide/index.html'")
+    expect(hub).toContain("(ctx.sitePrefix || '../../') + 'roadmap/index.html'")
 
     for (const page of ['dist/roadmap/index.html', 'dist/anki-guide/index.html']) {
       const content = read(page)
@@ -304,7 +304,7 @@ describe('architectural contracts and invariants', () => {
     }
     expect(read('dist/index.html')).toContain('href="roadmap/index.html"')
     expect(read('dist/en/index.html')).toContain('href="../roadmap/index.html"')
-    expect(read('dist/en/a1/index.html')).toContain('../../roadmap/index.html')
+    expect(read('dist/en/a1/index.html')).toContain('roadmap/index.html')
   })
 
   it('enforces UI principles doc, 15-locale chrome (incl. Sign in), and clean redesigned search', () => {
@@ -336,8 +336,12 @@ describe('architectural contracts and invariants', () => {
   it('keeps mission/license page, spacious footer links, split live-preview editor, unified eval card, and upgraded Users modal', () => {
     const mission = read('dist/mission/index.html')
     expect(mission.length).toBeGreaterThan(1000)
-    expect(mission).toContain('CC BY 4.0')
-    expect(mission).toContain('MIT')
+    const licenses = read('dist/licenses/index.html')
+    expect(licenses).toContain('CC BY 4.0')
+    expect(licenses).toContain('MIT')
+    expect(mission).not.toContain('id="license"')
+    expect(mission).not.toContain('href="../api/index.html"')
+    expect(mission).toContain('https://github.com/vesta-learning/poliglotta/graphs/contributors')
     expect(mission).toContain('pierspad.com')
     expect(mission).not.toContain('innerHTML')
 
@@ -348,6 +352,7 @@ describe('architectural contracts and invariants', () => {
       ['dist/en/a1/index.html', studioHtml],
     ]) {
       expect(html, label).toContain('mission/index.html')
+      expect(html, label).toContain('licenses/index.html')
       expect(html, label).not.toContain('mission/index.html#license')
       expect(html, label).toContain('https://pierspad.com')
       expect(html, label).not.toContain('Poliglotta · GitHub')
@@ -407,8 +412,9 @@ describe('architectural contracts and invariants', () => {
     const mission = read('dist/mission/index.html')
     expect(mission).not.toContain('No-profit · Open Source · Gratuito per sempre')
     expect(mission).not.toContain('Comunità + AI collaborativa')
-    expect(mission).toContain('creativecommons.org/licenses/by/4.0/')
-    expect(mission).toContain('opensource.org/license/mit')
+    const licenses = read('dist/licenses/index.html')
+    expect(licenses).toContain('creativecommons.org/licenses/by/4.0/')
+    expect(licenses).toContain('opensource.org/license/mit')
     expect(mission).toContain('pierspad.webp')
   })
 })

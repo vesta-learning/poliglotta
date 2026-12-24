@@ -52,3 +52,12 @@ describe('controls safe areas and mobile dock compaction', () => {
     expect(css).toContain('height:2.4rem;')
   })
 })
+
+it('links to a dedicated contribution guide and reports counts instead of readiness claims', () => {
+  const html = readFileSync('dist/roadmap/index.html', 'utf8')
+  expect(html).toContain('id="contribute" class="rm-contribute" href="../contribute/index.html"')
+  expect(html).toContain('Voglio contribuire')
+  expect(html).toContain('class="rm-track"')
+  expect(html).not.toContain('Completo al 100%')
+  expect(html).not.toContain('Prompt copia-incolla')
+})

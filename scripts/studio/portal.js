@@ -1,3 +1,4 @@
+import { LICENSE_LABELS } from '../ui/footer-copy.mjs'
 import { createVerdictSync } from './verdict-sync.js'
 import { showVerdictConflict } from './conflict-dialog.js'
 import {finalSize} from './assessment.js'
@@ -36,6 +37,8 @@ const localeMeta={
 }
 const choiceUi=localStorage.getItem(STORAGE_KEYS.ui)||localStorage.getItem(STORAGE_KEYS.reviewUi)
 const ui=Object.hasOwn(locales,choiceUi)?choiceUi:'it'
+const licenseFooterLabel=document.querySelector('.site-footer [data-key="licenses"]')
+if(licenseFooterLabel)licenseFooterLabel.textContent=LICENSE_LABELS[ui]
 const t=(it,en,es)=>ui==='es'?es:ui==='en'?en:it
 const ROLE_SECTIONS={
   admin:['review','users','queue','contributions','tools'],

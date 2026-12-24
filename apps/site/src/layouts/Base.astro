@@ -1,4 +1,5 @@
 ---
+import { LICENSE_LABELS } from '../../../../scripts/ui/footer-copy.mjs'
 import {pilcrow} from "../../../../scripts/ui/brand.mjs"
 import '../stili/globale.css'
 import { creaT, ID_STRINGHE, infoLingua, via, type Stringhe } from '../i18n.ts'
@@ -64,6 +65,13 @@ const infoStudiata = studiata ? infoLingua(studiata) : null
         <a class="footer-link" href="https://github.com/vesta-learning/poliglotta/tree/main/content" target="_blank" rel="noopener noreferrer">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
           <span>{veicolare === 'it' ? 'Dataset e contenuti (GitHub)' : 'Open dataset (GitHub)'}</span>
+        </a>
+        <a class="footer-link" href="/licenses/index.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>{LICENSE_LABELS[veicolare] ?? LICENSE_LABELS.it}</span>
+        </a>
+        <a class="footer-link" href="https://pierspad.com" target="_blank" rel="noopener noreferrer">
+          <span>pierspad</span>
         </a>
       </div>
     </footer>

@@ -1158,5 +1158,69 @@
     "priority": "medium",
     "title": "Complete B2 reporting, verb meaning and wish guides",
     "notes": "Tracker-confirmed final plain B2 lessons reporting-passive, reporting-verbs, verb-meaning and wish in sources/en/pilot/B2.json. Add IT/EN tables, caveats and self-checks; preserve exercises and pending human approval. Run tracker:sync and full verify before completion. Verified bilingual authoring. All 32 English B2 lessons now meet tracker rich-content criteria; original exercises and pending human editorial approval preserved."
+  },
+  {
+    "id": "roadmap-scan",
+    "area": "ui",
+    "title": "Improve roadmap readability",
+    "status": "done",
+    "priority": "high",
+    "notes": "Align numeric columns, add progress bars and group coverage metrics. Preserve filters, contribution links, localized strings, dark mode and RTL mobile layout."
+  },
+  {
+    "id": "hub-assessment-card",
+    "area": "study",
+    "title": "Open chapter tests and final from the level hub",
+    "status": "done",
+    "priority": "high",
+    "notes": "Use existing test sizes, prerequisites, start and resume logic. Show last scores per chapter and the final. Verify return navigation, unavailable tests and no duplicate attempts."
+  },
+  {
+    "id": "hub-total-progress",
+    "area": "study",
+    "title": "Show overall completion for every ready course level",
+    "status": "done",
+    "priority": "high",
+    "notes": "Count covered lessons, known words, marked resources and attempted tests exactly once. Exclude unavailable items, handle empty modules and label completion separately from proficiency. Verify after reload and backup restore."
+  },
+  {
+    "id": "media-categories",
+    "area": "listening",
+    "title": "Group external resources into audio, video and films",
+    "status": "done",
+    "priority": "high",
+    "notes": "Show only available categories. Add curated film information links per English level with original guidance. Space badges, align actions, use reversible listened or watched controls, keep attribution link only and remove duplicate back navigation."
+  },
+  {
+    "id": "vocabulary-actions",
+    "area": "ui",
+    "title": "Simplify vocabulary study controls",
+    "status": "done",
+    "priority": "high",
+    "notes": "Remove the duplicate back row and intro. Add monochrome shuffle and review icons, move Anki export and guide below practice and list. Keep the sources link and verify keyboard, mobile and RTL operation."
+  },
+  {
+    "id": "cefr-label-counts",
+    "area": "quality",
+    "title": "Inventory CEFR label support by level and text category",
+    "notes": "Audited all 24 pinned language repositories and published aggregate counts in docs/universalcefr-coverage.json. Excluded the independent translation benchmark.",
+    "status": "done",
+    "priority": "high"
+  },
+  {
+    "id": "manifesto-license-page",
+    "area": "ui",
+    "title": "Separate licensing and credit community contributors",
+    "notes": "Move licence terms to the localized footer destination, keep existing principles and link to contributor credits.",
+    "status": "done",
+    "priority": "high"
+  },
+  {
+    "id": "participation-guide",
+    "area": "docs",
+    "title": "Distinguish contributors, AI-assisted pull requests and API proposals",
+    "notes": "Provide a dedicated localized page with a copyable prompt, human review rules and token safety guidance.",
+    "status": "done",
+    "priority": "high"
   }
 ]

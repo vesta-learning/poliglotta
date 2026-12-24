@@ -1,4 +1,5 @@
-// 3-card Level Hub, Anki-like Vocabulary Flashcards, and Listening Resources (in preparation) views.
+// Shared level hub, assessment list, vocabulary and external listening resources.
+import { UI_STRINGS } from "./ui-strings.js"
 
 const DAY_MS = 24 * 60 * 60 * 1000
 const TEN_MIN_MS = 10 * 60 * 1000
@@ -123,22 +124,18 @@ export function buildVocabQueue(items, knownMap, includeAll = false, doShuffle =
   return [...dueIds, ...unseenIds, ...futureIds]
 }
 
-function renderAttribution(ctx, textKey) {
+function moduleLabel(ctx, key) {
+  return ctx.u ? ctx.u(key) : UI_STRINGS[ctx.state.lang]?.[key] || key
+}
+
+function renderAttribution(ctx) {
   const attr = ctx.data.levelModules?.attribution
-  const text = ctx.state.lang === 'it' ? attr?.[`${textKey}It`] : attr?.[`${textKey}En`]
-  if (!text) return
+  if (!attr?.sourcesUrl || !/^https:\/\//.test(attr.sourcesUrl)) return
   const note = ctx.line('p', '', 'module-attribution')
-  ctx.add(note, 'span', text + ' ')
-  if (attr?.sourcesUrl && /^https:\/\//.test(attr.sourcesUrl)) {
-    const a = ctx.add(
-      note,
-      'a',
-      ctx.state.lang === 'it' ? 'Fonti e attribuzioni ↗' : 'Sources & attributions ↗',
-    )
-    a.href = attr.sourcesUrl
-    a.target = '_blank'
-    a.rel = 'noopener noreferrer'
-  }
+  const a = ctx.add(note, 'a', moduleLabel(ctx, 'moduleSources'))
+  a.href = attr.sourcesUrl
+  a.target = '_blank'
+  a.rel = 'noopener noreferrer'
 }
 
 function downloadVocabTsv(ctx, items) {
@@ -183,6 +180,12 @@ export function renderLevelHub(ctx) {
   const nextLesson = studyPath.find((x) => !covered(x)) || studyPath[0]
   const hasRun = Boolean(state.run && state.run.position < state.run.queue.length)
 
+  const tests = ctx.assessmentItems()
+  const testsDone = tests.filter(item => Object.hasOwn(state.tests, item.scope)).length
+  const total = gTotal + vocabItems.length + listenItems.length + tests.length
+  const done = gDone + vocabDone + listenDone + testsDone
+  const overall = total ? Math.floor(done / total * 100) : 0
+
   const mast = line('div', '', 'map-hero')
   add(mast, 'h1', courseDisplayName() + ' · ' + level)
   missingBanner(mast)
@@ -212,6 +215,14 @@ export function renderLevelHub(ctx) {
   progBtn.dataset.agentAction = 'open-progress'
 
 
+  const progress = add(mast, 'div', '', 'hub-overall')
+  const progressLabel = add(progress, 'div', '', 'hub-card-meta')
+  add(progressLabel, 'span', u('overallProgress') + ' · ' + done + ' / ' + total)
+  add(progressLabel, 'strong', overall + '%')
+  const progressTrack = add(progress, 'progress', '', 'hub-overall-track')
+  progressTrack.max = total || 1
+  progressTrack.value = done
+  progressTrack.setAttribute('aria-label', u('overallProgress'))
   const grid = line('div', '', 'level-hub-grid')
 
   const makeCard = ({
@@ -297,6 +308,36 @@ export function renderLevelHub(ctx) {
     showBar: hasListening,
     isSoon: !hasListening,
   })
+  makeCard({
+    titleText: u('assessments'),
+    badgeText: testsDone + ' / ' + tests.length + ' · ' + u('testsAttempted'),
+    pct: tests.length ? Math.round(testsDone / tests.length * 100) : 0,
+    desc: u('assessmentsDesc'),
+    btnLabel: u('assessments'),
+    onOpen: () => go('assessments'),
+    iconPaths: [['rect', { x: '4', y: '3', width: '16', height: '18', rx: '2' }], ['path', { d: 'm8 10 2 2 5-5M8 16h8' }]],
+  })
+}
+
+export function renderAssessmentsView(ctx) {
+  const { state, add, line, button, u, assessmentItems, openAssessment } = ctx
+  const head = line('div', '', 'tools-head')
+  add(head, 'h1', u('assessments'))
+  add(head, 'p', u('assessmentsDesc'))
+  const items = assessmentItems()
+  if (!items.length) {
+    add(head, 'p', u('comingSoon'))
+    return
+  }
+  const list = line('div', '', 'assessment-list')
+  for (const item of items) {
+    const row = add(list, 'section', '', 'assessment-row')
+    const info = add(row, 'div')
+    add(info, 'h2', item.label + ' · ' + item.size)
+    add(info, 'span', state.tests[item.scope] || '—', 'sc-badge')
+    const resume = state.run?.mode === item.mode && state.run.scope === item.scope && state.run.position < state.run.queue.length
+    button(row, resume ? u('resume') : u('startTest'), () => openAssessment(item), 'primary')
+  }
 }
 
 export function renderVocabularyView(ctx) {
@@ -327,19 +368,8 @@ export function renderVocabularyView(ctx) {
     }
   }
 
-  const topbar = line('div', '', 'lesson-topbar scenario-topbar')
-  button(topbar, '← ' + level, () => go('hub'), 'lesson-back')
-  add(topbar, 'span', done + ' / ' + items.length + ' · ' + pct + '%', 'lesson-pill')
-
   const head = line('div', '', 'tools-head')
   add(head, 'h1', it ? 'Lessico & Frequenza' : 'Vocabulary & Frequency')
-  add(
-    head,
-    'p',
-    it
-      ? 'Studia il lessico ad alta frequenza del livello ' + level + ' con flashcard o esporta il mazzo per Anki.'
-      : 'Study high-frequency ' + level + ' vocabulary with flashcards or export the deck for Anki.',
-  )
 
   if (!items.length) {
     const empty = line('section', '', 'map-empty-card')
@@ -350,11 +380,10 @@ export function renderVocabularyView(ctx) {
         ? 'La lista di frequenza per questo livello è in preparazione.'
         : 'The frequency list for this level is being prepared.',
     )
-    button(empty, '← ' + level, () => go('hub'), 'lesson-back')
     return
   }
 
-  // Toolbar: segmented Study/List toggle + Anki TSV download + internal Anki Guide link
+  // Study/List toggle
   const toolbar = line('div', '', 'vocab-toolbar')
   const modeTabs = add(toolbar, 'div', '', 'vocab-mode-tabs')
   modeTabs.setAttribute('role', 'tablist')
@@ -381,16 +410,18 @@ export function renderVocabularyView(ctx) {
   listTab.setAttribute('role', 'tab')
   listTab.setAttribute('aria-selected', String(vocabMode === 'list'))
 
-  const ankiActions = add(toolbar, 'div', '', 'vocab-anki-actions')
-  const dlBtn = button(ankiActions, '', () => downloadVocabTsv(ctx, items), 'vocab-anki-btn')
-  dlBtn.append(
-    svgIcon('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', class: 'btn-icon' }, [
-      ['path', { d: 'M12 3v12m-5-5 5 5 5-5M4 19h16' }],
-    ]),
-  )
-  add(dlBtn, 'span', it ? 'Scarica per Anki (TSV)' : 'Download for Anki (TSV)')
-  const guideLink = add(ankiActions, 'a', it ? 'Guida configurazione Anki →' : 'Anki setup guide →', 'vocab-guide-link')
-  guideLink.href = '../../anki-guide/index.html'
+  const renderAnkiActions = () => {
+    const ankiActions = line('div', '', 'vocab-anki-actions')
+    const dlBtn = button(ankiActions, '', () => downloadVocabTsv(ctx, items), 'vocab-anki-btn')
+    dlBtn.append(
+      svgIcon('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.9', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', class: 'btn-icon' }, [
+        ['path', { d: 'M12 3v12m-5-5 5 5 5-5M4 19h16' }],
+      ]),
+    )
+    add(dlBtn, 'span', it ? 'Scarica per Anki (TSV)' : 'Download for Anki (TSV)')
+    const guideLink = add(ankiActions, 'a', it ? 'Guida configurazione Anki →' : 'Anki setup guide →', 'vocab-guide-link')
+    guideLink.href = (ctx.sitePrefix || '../../') + 'anki-guide/index.html'
+  }
 
   if (vocabMode === 'study') {
     if (!vocabSession || vocabSession.key !== vocabKey) {
@@ -418,13 +449,13 @@ export function renderVocabularyView(ctx) {
     add(progressWrap, 'span', statusText, 'vocab-progress-text')
 
     const sessionBtns = add(progressWrap, 'div', '', 'vocab-session-btns')
-    button(sessionBtns, it ? 'Mescola' : 'Shuffle', () => {
+    const shuffleBtn = button(sessionBtns, it ? 'Mescola' : 'Shuffle', () => {
       const rest = shuffleList(session.queue.slice(session.index))
       session.queue = [...session.queue.slice(0, session.index), ...rest]
       session.flipped = false
       render()
     }, 'vocab-mini-btn')
-    button(
+    const reviewBtn = button(
       sessionBtns,
       session.showAll ? (it ? 'Solo da imparare' : 'Unlearned only') : (it ? 'Ripassa tutte' : 'Review all'),
       () => {
@@ -438,6 +469,17 @@ export function renderVocabularyView(ctx) {
       },
       'vocab-mini-btn',
     )
+
+    for (const [control, path] of [
+      [shuffleBtn, 'M3 6h3c4 0 8 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-3 6-6m2-3c2-3 3-3 4-3h3m-4-4 4 4-4 4'],
+      [reviewBtn, 'M20 11a8 8 0 1 1-3-6M20 4v7h-7'],
+    ]) {
+      control.prepend(svgIcon('svg', {
+        viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+        'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        'aria-hidden': 'true', class: 'btn-icon',
+      }, [['path', { d: path }]]))
+    }
 
     const bar = line('div', '', 'sc-bar-track vocab-bar-track')
     const fill = add(bar, 'div', '', 'sc-bar-fill')
@@ -463,12 +505,12 @@ export function renderVocabularyView(ctx) {
         session.flipped = false
         render()
       }, 'primary')
-      button(cActions, it ? 'Scarica per Anki (TSV)' : 'Download for Anki (TSV)', () => downloadVocabTsv(ctx, items))
       button(cActions, it ? 'Vedi lista completa' : 'View full list', () => {
         vocabMode = 'list'
         render()
       })
-      renderAttribution(ctx, 'vocab')
+      renderAnkiActions()
+      renderAttribution(ctx)
       return
     }
 
@@ -596,7 +638,8 @@ export function renderVocabularyView(ctx) {
     document.addEventListener('keydown', activeVocabKeyHandler)
 
     add(stage, 'small', remaining + (it ? ' carte in coda' : ' cards left in queue'), 'vocab-queue-note')
-    renderAttribution(ctx, 'vocab')
+    renderAnkiActions()
+    renderAttribution(ctx)
     return
   }
 
@@ -667,76 +710,79 @@ export function renderVocabularyView(ctx) {
   }
   search.oninput = mode.onchange = draw
   draw()
-  renderAttribution(ctx, 'vocab')
+  renderAnkiActions()
+  renderAttribution(ctx)
 }
 
+const listeningFilters = new Map()
+
 export function renderListeningView(ctx) {
-  const { data, state, level, listeningKey, add, line, button, go, render } = ctx
+  const { data, state, level, listeningKey, add, line, button, render } = ctx
+  const u = (key) => moduleLabel(ctx, key)
   const it = state.lang === 'it'
   const items = data.levelModules?.listening || []
   const doneMap = readFlagMap(listeningKey)
-  const done = items.filter((v) => doneMap[v.id]).length
-  const pct = items.length ? Math.round((done / items.length) * 100) : 0
-
-  const topbar = line('div', '', 'lesson-topbar scenario-topbar')
-  button(topbar, '← ' + level, () => go('hub'), 'lesson-back')
-  add(topbar, 'span', items.length ? (done + ' / ' + items.length + ' · ' + pct + '%') : (it ? 'In divenire' : 'Coming soon'), 'lesson-pill')
-
   const head = line('div', '', 'tools-head')
-  add(head, 'h1', it ? 'Risorse di ascolto' : 'Listening Resources')
-  add(
-    head,
-    'p',
-    it
-      ? 'Una raccolta curata di podcast, video e radio gratuiti per il livello ' + level + '.'
-      : 'A curated directory of free podcasts, videos, and radio for level ' + level + '.',
-  )
+  add(head, 'h1', u('listening'))
 
   if (!items.length) {
     const empty = line('section', '', 'map-empty-card listening-empty-card')
-    add(empty, 'span', it ? 'Sezione in divenire' : 'Work in progress', 'pg-pill is-warn')
-    add(
-      empty,
-      'p',
-      it
-        ? 'Abbiamo deciso di non affidarci a dialoghi sintetici (TTS): questa sezione diventerà un elenco leggero e curato di risorse gratuite reali (podcast, canali, radio e video) suddivise per livello.'
-        : 'Instead of heavy synthetic TTS dialogues, this section is being rebuilt as a lightweight curated directory of free real-world listening resources (podcasts, channels, radio, and videos) by level.',
-    )
+    add(empty, 'span', u('comingSoon'), 'pg-pill is-warn')
     const actions = add(empty, 'div', '', 'actions')
-    button(actions, '← ' + level, () => go('hub'), 'lesson-back')
-    const rm = add(actions, 'a', it ? 'Vedi Roadmap e contribuisci →' : 'View Roadmap & contribute →', 'lesson-back')
-    rm.href = '../../roadmap/index.html'
-    renderAttribution(ctx, 'listening')
+    const rm = add(actions, 'a', u('mediaRoadmap'), 'lesson-back')
+    rm.href = (ctx.sitePrefix || '../../') + 'roadmap/index.html'
+    renderAttribution(ctx)
     return
+  }
+
+  const categoryKeys = { all: 'mediaAll', audio: 'mediaAudio', video: 'mediaVideo', film: 'mediaFilm' }
+  const filters = ['all', ...['audio', 'video', 'film'].filter(category => items.some(item => item.category === category))]
+  const savedFilter = listeningFilters.get(listeningKey)
+  const activeFilter = filters.includes(savedFilter) ? savedFilter : 'all'
+  const controls = line('div', '', 'listening-filters')
+  controls.setAttribute('role', 'group')
+  controls.setAttribute('aria-label', u('mediaFilter'))
+  for (const category of filters) {
+    const active = category === activeFilter
+    const chip = button(controls, u(categoryKeys[category]), () => {
+      listeningFilters.set(listeningKey, category)
+      render()
+    }, 'vocab-tab' + (active ? ' is-active' : ''))
+    chip.setAttribute('aria-pressed', String(active))
   }
 
   const grid = line('div', '', 'listening-grid')
   for (const item of items) {
+    if (activeFilter !== 'all' && item.category !== activeFilter) continue
     const isDone = Boolean(doneMap[item.id])
     const card = add(grid, 'article', '', 'listening-card' + (isDone ? ' is-done' : ''))
     const top = add(card, 'div', '', 'listening-card-head')
     const lvlBadge = add(top, 'span', level, 'pg-pill')
     lvlBadge.dataset.level = String(level || '').toLowerCase()
-    if (item.type) add(top, 'span', item.type, 'pg-pill')
+    const category = item.category || 'audio'
+    const categoryLabel = u(categoryKeys[category])
+    add(top, 'span', categoryLabel, 'pg-pill listening-category')
     const provider = item.provider || item.source
     if (provider) add(top, 'span', provider, 'listening-tip')
 
     add(card, 'h2', item.title || (it ? item.titleIt : item.titleEn) || '')
     const desc = it ? (item.it || item.descIt) : (item.en || item.descEn)
     if (desc) add(card, 'p', desc, 'hub-card-desc')
-    if (item.license) add(card, 'small', item.license, 'listening-tip')
 
     const foot = add(card, 'div', '', 'hub-card-foot')
     if (item.url && /^https:\/\//.test(item.url)) {
-      const link = add(foot, 'a', it ? 'Apri risorsa ↗' : 'Open resource ↗', 'lesson-back')
+      const link = add(foot, 'a', u('mediaOpen'), 'lesson-back')
       link.href = item.url
       link.target = '_blank'
       link.rel = 'noopener noreferrer'
     }
 
+    const watched = category !== 'audio'
+    const completedLabel = u(watched ? 'mediaWatched' : 'mediaListened')
+    const markLabel = u(watched ? 'mediaMarkWatched' : 'mediaMarkListened')
     const toggle = button(
       foot,
-      isDone ? (it ? '✓ Completato' : '✓ Completed') : it ? '○ Segna completato' : '○ Mark completed',
+      isDone ? '✓ ' + completedLabel : markLabel,
       () => {
         const nextMap = readFlagMap(listeningKey)
         if (nextMap[item.id]) delete nextMap[item.id]
@@ -744,9 +790,9 @@ export function renderListeningView(ctx) {
         saveFlagMap(listeningKey, nextMap)
         render()
       },
-      isDone ? 'vocab-toggle is-known' : 'vocab-toggle',
+      isDone ? 'listening-toggle is-completed' : 'listening-toggle',
     )
     toggle.setAttribute('aria-pressed', String(isDone))
   }
-  renderAttribution(ctx, 'listening')
+  renderAttribution(ctx)
 }

@@ -152,7 +152,7 @@ node scripts/dev/translation-agent.mjs submit-contrib &lt; drafts.json</code></p
               <tr><td><code>POST</code></td><td><code>/api/contrib/submit</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Invio singolo o batch (max 25) con verifica provenance e licenza.</td></tr>
               <tr><td><code>GET</code></td><td><code>/api/contrib/submissions</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Elenco contributi con affidabilità bayesiana della comunità.</td></tr>
               <tr><td><code>POST</code></td><td><code>/api/contrib/submissions/:id/vote</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Voto pesato della comunità (<code>approve</code> / <code>reject</code>, vietato l’autovoto).</td></tr>
-              <tr><td><code>POST</code></td><td><code>/api/contrib/submissions/:id/decision</code></td><td>Docente / Admin</td><td>Verdetto finale che aggiorna XP, credibilità, Elo e catena di fiducia a 2 salti.</td></tr>
+              <tr><td><code>POST</code></td><td><code>/api/contrib/submissions/:id/decision</code></td><td>Docente / Editor / Admin</td><td>Verdetto finale che aggiorna XP, credibilità, Elo e catena di fiducia a 2 salti.</td></tr>
             </tbody>
           </table>
         </div>

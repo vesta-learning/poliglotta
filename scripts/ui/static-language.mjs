@@ -1,4 +1,5 @@
 import { LANG_FLAGS, LANG_EN_NAMES, MISSING_LABEL_I18N } from './locales-meta.js'
+import { LICENSE_LABELS } from './footer-copy.mjs'
 import { MISSION_COPY } from './mission-copy.mjs'
 
 const labels = {
@@ -23,6 +24,7 @@ export const STATIC_LANGUAGE_SCRIPT = `setTimeout(function () {
   var missing = ${JSON.stringify(MISSING_LABEL_I18N)}
   var names = ${JSON.stringify(LANG_EN_NAMES)}
   var labels = ${JSON.stringify(labels)}
+  var licenseLabels = ${JSON.stringify(LICENSE_LABELS)}
   var crumbs = ${JSON.stringify(Object.fromEntries(Object.entries(MISSION_COPY).map(([code,copy])=>[code,copy.crumb])))}
   var floating = document.querySelector('.floating-controls')
   if (!floating || floating.querySelector('.language-picker')) return
@@ -91,7 +93,7 @@ export const STATIC_LANGUAGE_SCRIPT = `setTimeout(function () {
       var span = link.querySelector('span')
       if (!span) return
       var href = link.getAttribute('href') || ''
-      if (/mission.*#license/.test(href)) return
+      if (href.includes('licenses/index.html')) span.textContent = licenseLabels[selected]
       if (/mission/.test(href)) span.textContent = crumbs[selected]
       if (/roadmap/.test(href)) span.textContent = labels[selected][3]
       if (/downloads/.test(href)) span.textContent = labels[selected][4]

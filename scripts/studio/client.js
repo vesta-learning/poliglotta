@@ -5,9 +5,10 @@ import {readingDock} from '../ui/reading-dock.js'
 import {renderRichBlocks, createAudioButton, setPronunciations} from './rich-content.js'
 import {COURSE_CATALOG, COURSE_LABEL_I18N, COURSE_SOON_I18N, courseBaseLabel} from '../ui/courses.mjs'
 import {STORAGE_KEYS, getApiOrigin, readSessionToken, readWindowFallback, writeWindowFallback, readReadingSettings, readUiLang, writeUiLang} from '../ui/storage.js'
+import {LICENSE_LABELS} from '../ui/footer-copy.mjs'
 import {MISSING_LABEL_I18N} from '../ui/locales-meta.js'
 import {UI_STRINGS, CONTRIBUTE_CTA, SNACKBAR_MESSAGES} from './ui-strings.js'
-import {renderLevelHub, renderVocabularyView, renderListeningView, readFlagMap, saveFlagMap} from './level-hub.js'
+import {renderLevelHub, renderAssessmentsView, renderVocabularyView, renderListeningView, readFlagMap, saveFlagMap} from './level-hub.js'
 import {journal, downloadJSON} from './contributions.js'
 import {calendar,completeSession} from './rotation.js'
 import {studyReport,observe,evidence} from './scorecard.js'
@@ -387,6 +388,10 @@ const msLink=add(footerLinks,'a','','footer-link')
 msLink.href=sitePrefix+'mission/index.html'
 msLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['circle',{cx:'12',cy:'12',r:'9'}],['polygon',{points:'16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'}]]))
 add(msLink,'span','Manifesto')
+const licenseLink=add(footerLinks,'a','','footer-link')
+licenseLink.href=sitePrefix+'licenses/index.html'
+licenseLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'}],['path',{d:'m9 12 2 2 4-4'}]]))
+const licenseLinkText=add(licenseLink,'span',LICENSE_LABELS.it)
 const authorLink=add(footerLinks,'a','','footer-link')
 authorLink.href='https://pierspad.com'
 authorLink.target='_blank';authorLink.rel='noopener noreferrer'
@@ -394,7 +399,7 @@ const authorImg=add(authorLink,'img','','footer-avatar')
 authorImg.src=sitePrefix+'pierspad.webp'
 authorImg.alt=''
 authorImg.width=18;authorImg.height=18;authorImg.loading='lazy'
-add(authorLink,'span','pierspad.com')
+add(authorLink,'span','pierspad')
 const snapshotName='poliglotta-'+(courseCode==='en'?'':courseCode+'-')+code+'.json'
 const exportBackup=()=>exportFile(snapshotName,backup(state,code,courseCode,readFlagMap(vocabKey)),'application/json')
 
@@ -402,6 +407,7 @@ let searchOrigin='hub'
 let focusVocabCardId=new URLSearchParams(location.search).get('card')||null
 let routing=false
 function go(page,slug=state.slug) {
+  if(page==='contribute')return location.assign(sitePrefix+'contribute/index.html')
   if(page==='search'&&(state.page==='hub'||state.page==='map'||state.page==='vocabulary'))searchOrigin=state.page
   const previous=history.state
   const changed=changesView(state,page,slug)
@@ -1137,30 +1143,8 @@ function placementRow(){
   try{return JSON.parse(localStorage.getItem('polyglotta.placement.'+courseCode+'.v1'))?.results.find(r=>r.level===level)}catch{}
 }
 function contribute(){
-  const langName=allLocales[selectedUi]||selectedUi.toUpperCase()
-  const top=line('div','','actions')
-  button(top,'← '+u('learningPath'),()=>go('map'))
-  const head=line('div','','tools-head')
-  add(head,'h1',contributeCta[selectedUi]||'Want to contribute?')
-  add(head,'p',u('cIntro').replace('{lang}',langName))
-  const openAuth=()=>{
-    if(typeof window.poliglottaOpenAccount==='function')window.poliglottaOpenAccount('register')
-  }
-  const grid=line('div','','contribute-grid')
-
-  const manual=add(grid,'section','','tools-card contribute-card')
-  add(manual,'span',u('cManualTag'),'lesson-pill')
-  add(manual,'h2',u('cManualTitle'))
-  const mList=add(manual,'ol','','tools-steps')
-  for(const step of u('cManualSteps'))add(mList,'li',step)
-  button(manual,u('cManualCta'),openAuth,'primary')
-
-  const llm=add(grid,'section','','tools-card contribute-card')
-  add(llm,'span',u('cLlmTag'),'lesson-pill')
-  add(llm,'h2',u('cLlmTitle'))
-  const lList=add(llm,'ol','','tools-steps')
-  for(const step of u('cLlmSteps'))add(lList,'li',step)
-  button(llm,u('cLlmCta'),openAuth,'primary')
+  // Keep old level-specific URLs usable without maintaining a second guide.
+  location.replace(sitePrefix+'contribute/index.html')
 }
 
 function courseDisplayName(){
@@ -1186,9 +1170,22 @@ function missingBanner(parent){
 }
 const vocabKey='polyglotta.vocab.'+courseCode+'.'+code+'.v1'
 const listeningKey='polyglotta.listening.'+courseCode+'.'+code+'.v1'
+function assessmentItems(){
+  const result=displayOrder.filter(chapter=>chapters.get(chapter)?.some(({slug})=>data.exam[slug]?.length))
+    .map(scope=>({mode:'chapter',scope,label:title(scope),size:testSize(chapters.get(scope))}))
+  const finalCount=levelFinalQuestionCount()
+  if(finalCount>0)result.push({mode:'final',scope:'final',label:u('finalTest'),size:finalCount})
+  return result
+}
+function openAssessment(item){
+  if(state.run?.mode===item.mode&&state.run.scope===item.scope&&state.run.position<state.run.queue.length)
+    return go('quiz')
+  if(state.run?.recorded)delete state.run
+  start(item.mode,item.scope)
+}
 const hubCtx=()=>({
-  data,state,courseCode,courseMeta,courseDisplayName,level,targetLang,vocabKey,listeningKey,studyPath,
-  focusVocabCardId,clearFocusVocabCard:()=>{focusVocabCardId=null},
+  data,state,sitePrefix,courseCode,courseMeta,courseDisplayName,level,targetLang,vocabKey,listeningKey,studyPath,
+  assessmentItems,openAssessment,focusVocabCardId,clearFocusVocabCard:()=>{focusVocabCardId=null},
   add,line,button,go,render,missingBanner,placementRow,
   btnIcon,svgIcon,u,lesson,createAudioButton,exportFile,
 })
@@ -2014,7 +2011,8 @@ function report(r) {
       go('quiz')
     },'primary')
   }
-  button(nav,t('map'),()=>{delete state.run;go('map')},missed.length?'':'primary')
+  const fromAssessments=history.state?.from==='assessments'
+  button(nav,fromAssessments?u('assessments'):t('map'),()=>{delete state.run;go(fromAssessments?'assessments':'map')},missed.length?'':'primary')
   button(nav,t('agenda'),()=>{delete state.run;go('scorecard')})
   if (practice) {
     if(data.applications)button(nav,t('application'),()=>{delete state.run;apply(r.scope)})
@@ -2133,10 +2131,10 @@ courseSelectEl.onchange=()=>{
   const targetCourse=COURSE_CATALOG.find(c=>c.code===next)
   if(targetCourse?.readyLevels?.includes(code)){
     if(isHttp){
-      const viewPath=state.page==='hub'?'':state.page==='vocabulary'?'vocabulary/':state.page==='listening'?'listening/':'grammar/'
+      const viewPath=state.page==='hub'?'':state.page==='vocabulary'?'vocabulary/':state.page==='listening'?'listening/':state.page==='assessments'?'assessments/':'grammar/'
       location.href=sitePrefix+next+'/'+code+'/'+viewPath
     }else{
-      const viewSuffix=state.page==='hub'?'':state.page==='vocabulary'?'?view=vocabulary':state.page==='listening'?'?view=listening':'?view=grammar'
+      const viewSuffix=state.page==='hub'?'':state.page==='vocabulary'?'?view=vocabulary':state.page==='listening'?'?view=listening':state.page==='assessments'?'?view=assessments':'?view=grammar'
       location.href='../../'+next+'/'+code+'/index.html'+viewSuffix
     }
   }else{
@@ -2224,6 +2222,7 @@ function render() {
   main.dataset.agentPage=state.page
   document.documentElement.lang = state.lang
   document.documentElement.dataset.uiLang = selectedUi
+  licenseLinkText.textContent = LICENSE_LABELS[selectedUi]
   dlLinkText.textContent = data.localeUi?.[selectedUi]?.downloads || 'Download & Dataset'
   window.dispatchEvent(new CustomEvent('poliglotta:lang',{detail:selectedUi}))
   const onHub=state.page==='hub'
@@ -2249,15 +2248,16 @@ function render() {
       if(showSection){
         const isVocab=state.page==='vocabulary'
         const isListen=state.page==='listening'
+        const isAssessment=state.page==='assessments'||(state.page==='quiz'&&history.state?.from==='assessments')
         const isSearch=state.page==='search'
         const isScore=state.page==='scorecard'
         const isTools=state.page==='tools'
-        secBtn.textContent=isVocab?u('vocabShort'):isListen?u('listeningShort'):isSearch?u('search'):isScore?u('myProgress'):isTools?u('ankiBackup'):u('grammar')
-        const atSectionRoot=onMap||isVocab||isListen||isSearch||isScore||isTools
+        secBtn.textContent=isAssessment?u('assessments'):isVocab?u('vocabShort'):isListen?u('listeningShort'):isSearch?u('search'):isScore?u('myProgress'):isTools?u('ankiBackup'):u('grammar')
+        const atSectionRoot=state.page==='assessments'||onMap||isVocab||isListen||isSearch||isScore||isTools
         secBtn.disabled=atSectionRoot
         if(atSectionRoot)secBtn.setAttribute('aria-current','page')
         else secBtn.removeAttribute('aria-current')
-        secBtn.onclick=()=>go(isVocab?'vocabulary':isListen?'listening':isSearch?'search':isScore?'scorecard':isTools?'tools':'map')
+        secBtn.onclick=()=>go(isAssessment?'assessments':isVocab?'vocabulary':isListen?'listening':isSearch?'search':isScore?'scorecard':isTools?'tools':'map')
       }
     }
     const trail=$('#crumb-chapter')
@@ -2278,7 +2278,7 @@ function render() {
   }
   window.dispatchEvent(new Event('poliglotta:viewchange'))
   main.replaceChildren()
-  main.className=['hub','map','vocabulary','listening','scorecard','tools','contribute','search'].includes(state.page)?'':'reading'
+  main.className=['hub','map','vocabulary','listening','assessments','scorecard','tools','contribute','search'].includes(state.page)?'':'reading'
   if (state.page==='lesson') read()
   else if (state.page==='quiz') quiz()
   else if(state.page==='scenario'&&data.scenarios[state.scenario?.chapter]) scenario()
@@ -2288,6 +2288,7 @@ function render() {
   else if(state.page==='search') searchView()
   else if(state.page==='vocabulary') vocabularyView()
   else if(state.page==='listening') listeningView()
+  else if(state.page==='assessments') renderAssessmentsView(hubCtx())
   else if(state.page==='map') map()
   else levelHub()
   if(state.page==='lesson')suggest(state.slug)
@@ -2341,7 +2342,7 @@ if(params.has('exercise')&&findExercise(params.get('exercise'))){
   }else{
     go(parsedSub.page,parsedSub.slug||state.slug)
   }
-}else if(['hub','vocabulary','listening','map','grammar','scorecard','search','tools','contribute'].includes(view)){
+}else if(['hub','vocabulary','listening','assessments','map','grammar','scorecard','search','tools','contribute'].includes(view)){
   go(view==='grammar'?'map':view)
 }else if(Object.hasOwn(data.en,target))go('lesson',target)
 else render()

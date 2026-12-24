@@ -64,7 +64,7 @@ ADMIN_EMAIL=admin@example.org ./0_start.sh --admin
 | UI translations (ISO 639-1) | [`locales/`](../locales) | 15 locale files (`ar`, `de`, `en`, `es`, `fr`, `hi`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `tr`, `zh`) |
 | Shared design tokens & shell | [`scripts/ui/`](../scripts/ui) | `tokens.css` (palette + `--cefr-a1`..`--cefr-c2`), `components.css` (`[data-level]` + rich blocks), `shell.css`, `controls.css` (single-source `<select>`), `courses.mjs`, `account.js` |
 | Landing & course data | [`scripts/landing/`](../scripts/landing) | Home catalog (`render.mjs`) and German course data (`german-preview.mjs`) feeding the unified Studio engine |
-| Study studio & level hub | [`scripts/studio/`](../scripts/studio) | 3-card Level Hub (Grammar, Vocabulary, Immersive Listening), `rich-content.js` Markdown renderer + TTS, `level-modules.mjs`, search, Anki TSV, backup |
+| Study studio & level hub | [`scripts/studio/`](../scripts/studio) | Four-card Level Hub (Grammar, Vocabulary, Listening, Assessments), `rich-content.js` Markdown renderer + TTS, `level-modules.mjs`, search, Anki TSV, backup |
 | Provenance & licenses | [`sources/`](../sources), [`LICENSE`](../LICENSE) | `sources/common/ATTRIBUTIONS.md`, per-course `SOURCES.md`, dual MIT + CC BY 4.0 licensing (`docs/LICENSE.md`) |
 | Local Admin Console | [`scripts/studio/admin-server.mjs`](../scripts/studio/admin-server.mjs) | Local server + `portal.js`/`portal.css` (4 tabs: `Revisione`, `Corsi`, `Coda & Report`, `Strumenti`) |
 | Cloud Admin Worker (D1) | [`apps/admin/`](../apps/admin) | Cloudflare Worker API with revisions, rollback, auth, votes, verdicts, leaderboard |
@@ -86,6 +86,10 @@ Review cards expose the item ID in their details control and accept ID searches.
 Apply the idempotent `apps/admin/schema.sql` before updating the Worker to create `vote_ratings`, `profile_languages`, and `user_roles`. Multiple roles are returned as `ruoli` while the highest assigned role remains available as legacy `ruolo`. Both the leaderboard and review queue accept `?course=en` or `?course=de`. German IDs start with `de-`. Other existing IDs belong to English. Course rankings use accepted contributions, global rankings add XP. Language lists are self-reported and visible only on public profiles.
 
 The local console ranks open reports (+3 each) and current verdicts (suspend +12, error +9, ambiguous +6, level +3, confirmed −1). Export up to 50 weighted results from the Worker queue and import the JSON in Filters to add those scores until reload. Local-only review uses the loopback database. When authenticated to the cloud, the console can also submit verdicts to the Worker. Edit opens a private draft in the card with live formatting for *bold*, _italics_, inline code and quoted examples. German A1 uses the five preview lessons and their questions. Spanish explanations are partial.
+
+## Public participation pages
+
+The shared footer links to `/licenses/` for the software and content terms. The manifesto credits the [contributors](https://github.com/vesta-learning/poliglotta/graphs/contributors). Roadmap and Studio direct readers to `/contribute/` for human roles, the Git workflow, and the personal-token API workflow. The technical contract remains on `/api/`. A scoped token authenticates a proposal and grants no publishing authority. Keep AI credentials out of prompts and Git.
 
 ## Storage and recovery
 

@@ -50,7 +50,8 @@ export function buildSiteFooterLinks(rootPrefix = '', opts = {}) {
   const avatarIcon = `<img class="footer-avatar" src="${avatarSrc}" alt="" width="18" height="18" loading="lazy">`
   links.push(
     { href: `${p}mission/index.html`, icon: ICONS.mission, label: 'Manifesto' },
-    { href: 'https://pierspad.com', icon: avatarIcon, label: 'pierspad.com', external: true },
+    { href: `${p}licenses/index.html`, icon: ICONS.license, labelHtml: '<span data-key="licenses">Licenze</span>' },
+    { href: 'https://pierspad.com', icon: avatarIcon, label: 'pierspad', external: true },
   )
   return links
 }

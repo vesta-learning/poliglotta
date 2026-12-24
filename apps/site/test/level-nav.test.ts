@@ -32,6 +32,7 @@ describe('clean language-neutral hierarchical studio URLs', () => {
     ).toBe('/en/a1/grammar/introductions/subject-pronouns/apply/')
     expect(buildLevelUrl('/en/a1', { page: 'vocabulary' }, ctx)).toBe('/en/a1/vocabulary/')
     expect(buildLevelUrl('/en/a1', { page: 'listening' }, ctx)).toBe('/en/a1/listening/')
+    expect(buildLevelUrl('/en/a1', { page: 'assessments' }, ctx)).toBe('/en/a1/assessments/')
     expect(buildLevelUrl('/en/a1', { page: 'search' }, ctx)).toBe('/en/a1/search/')
     expect(buildLevelUrl('/en/a1', { page: 'scorecard' }, ctx)).toBe('/en/a1/progress/')
     expect(buildLevelUrl('/en/a1', { page: 'tools' }, ctx)).toBe('/en/a1/tools/')
@@ -53,6 +54,7 @@ describe('clean language-neutral hierarchical studio URLs', () => {
       application: 'subject-pronouns',
     })
     expect(parseLevelSubpath('/vocabulary/', ctx)).toEqual({ page: 'vocabulary' })
+    expect(parseLevelSubpath('/assessments/', ctx)).toEqual({ page: 'assessments' })
     expect(parseLevelSubpath('/progress/', ctx)).toEqual({ page: 'scorecard' })
     expect(parseLevelSubpath('/tools/', ctx)).toEqual({ page: 'tools' })
     expect(parseLevelSubpath('/', ctx)).toBeNull()

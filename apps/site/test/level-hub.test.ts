@@ -8,6 +8,7 @@ import {
   nextVocabSchedule,
   renderLevelHub,
   renderVocabularyView,
+  renderListeningView,
 } from '../../../scripts/studio/level-hub.js'
 import { getCourseVocabularyIndex, EN_LISTENING, getLevelModules } from '../../../scripts/studio/level-modules.mjs'
 import { UI_STRINGS } from '../../../scripts/studio/ui-strings.js'
@@ -129,12 +130,12 @@ describe('level-modules English A1 vocab and listening links', () => {
 
   it('populates link-only EN_LISTENING entries across A1–C2 with valid https URLs', () => {
     const expectedCounts: Record<string, [number, number]> = {
-      A1: [3, 3],
-      A2: [3, 3],
-      B1: [2, 3],
-      B2: [2, 3],
-      C1: [2, 3],
-      C2: [2, 3],
+      A1: [5, 5],
+      A2: [5, 5],
+      B1: [5, 5],
+      B2: [5, 5],
+      C1: [5, 5],
+      C2: [5, 5],
     }
     const allowedHosts = new Set([
       'learnenglish.britishcouncil.org',
@@ -142,6 +143,9 @@ describe('level-modules English A1 vocab and listening links', () => {
       'learningenglish.voanews.com',
       'www.npr.org',
       'ed.ted.com',
+      'www.ted.com',
+      'www.imdb.com',
+      'www.elllo.org',
     ])
     const seenIds = new Set<string>()
 
@@ -153,7 +157,9 @@ describe('level-modules English A1 vocab and listening links', () => {
       expect(list.length, lvl).toBeGreaterThanOrEqual(minCount)
       expect(list.length, lvl).toBeLessThanOrEqual(maxCount)
 
+      expect(list.filter(item => item.category === 'film')).toHaveLength(1)
       for (const item of list) {
+        expect(['audio', 'video', 'film']).toContain(item.category)
         expect(seenIds.has(item.id), `duplicate listening id: ${item.id}`).toBe(false)
         seenIds.add(item.id)
 
@@ -165,7 +171,12 @@ describe('level-modules English A1 vocab and listening links', () => {
           expect(typeof item[field], `${item.id}.${field}`).toBe('string')
           expect(item[field].trim().length, `${item.id}.${field}`).toBeGreaterThan(0)
         }
-        expect(item.license).toBe('Link esterno gratuito (nessun contenuto copiato)')
+        if (item.category === 'film') {
+          expect(parsed.hostname).toBe('www.imdb.com')
+          expect(item.license).toBe('Copyrighted film; catalog link only')
+        } else {
+          expect(item.license).toBe('Link esterno gratuito (nessun contenuto copiato)')
+        }
       }
     }
   })
@@ -216,7 +227,8 @@ describe('level-modules English A1 vocab and listening links', () => {
         curriculum: [],
         levelModules: getLevelModules('en', 'A1'),
       },
-      state: { lang: 'en', scores: {} },
+      state: { lang: 'en', scores: {}, tests: { final: '0 / 10' } },
+      assessmentItems: () => [{ scope: 'final', mode: 'final', label: 'Final test' }],
       courseDisplayName: () => 'English',
       level: 'A1',
       vocabKey: 'polyglotta.vocab.en.a1.test',
@@ -236,6 +248,9 @@ describe('level-modules English A1 vocab and listening links', () => {
     })
     expect(root.textContent).toContain(UI_STRINGS.en.listeningActiveDesc)
     expect(root.textContent).toContain(UI_STRINGS.en.openListening)
+    expect(root.querySelectorAll('.hub-card')).toHaveLength(4)
+    expect(root.textContent).toContain('1 / 1 · Tests attempted')
+    expect((root.querySelector('progress') as HTMLProgressElement).value).toBe(1)
   })
 
   it('deep-links directly to a target vocabulary flashcard when focusVocabCardId is passed', () => {
@@ -284,4 +299,63 @@ describe('level-modules English A1 vocab and listening links', () => {
     expect(card?.classList.contains('is-focused')).toBe(true)
     expect(root.querySelector('.vocab-flash-word')?.textContent).toBe(target.word)
   })
+})
+
+it('renders categories and reversible listened/watched progress without license boilerplate', () => {
+  const root = document.createElement('div')
+  const add = (parent: Element, tag: string, text = '', cls = '') => {
+    const el = document.createElement(tag)
+    el.textContent = text
+    el.className = cls
+    parent.append(el)
+    return el
+  }
+  const key = 'polyglotta.listening.en.a1.test.toggle'
+  const storage = new Map<string, string>()
+  vi.stubGlobal('localStorage', {
+    getItem: (name: string) => storage.get(name) ?? null,
+    setItem: (name: string, value: string) => storage.set(name, value),
+  })
+  const draw = () => {
+    root.replaceChildren()
+    renderListeningView({
+      data: { levelModules: getLevelModules('en', 'A1') },
+      state: { lang: 'en' },
+      level: 'A1',
+      listeningKey: key,
+      add,
+      line: (tag: string, text = '', cls = '') => add(root, tag, text, cls),
+      button: (parent: Element, label: string, onClick: () => void, cls = '') => {
+        const el = add(parent, 'button', label, cls) as HTMLButtonElement
+        el.onclick = onClick
+        return el
+      },
+      go: vi.fn(),
+      render: draw,
+    })
+  }
+  draw()
+  const labels = () => Array.from(root.querySelectorAll('button')).map(button => button.textContent)
+  const movieToggle = () => Array.from(root.querySelectorAll('article')).find(card => card.textContent?.includes('Finding Nemo'))?.querySelector('button') as HTMLButtonElement
+  expect(labels()).toContain('Mark listened')
+  for (const locale of Object.values(UI_STRINGS)) {
+    for (const key of ['mediaAll', 'mediaAudio', 'mediaVideo', 'mediaFilm', 'mediaMarkListened', 'mediaMarkWatched', 'mediaOpen', 'moduleSources'] as const) {
+      expect(locale[key]).toBeTruthy()
+    }
+  }
+  expect(labels()).toContain('Mark watched')
+  expect(movieToggle().getAttribute('aria-pressed')).toBe('false')
+  const filmChip = Array.from(root.querySelectorAll('.listening-filters button')).find(button => button.textContent === 'Film') as HTMLButtonElement
+  filmChip.click()
+  expect(root.querySelectorAll('.listening-card')).toHaveLength(1)
+  movieToggle().click()
+  expect(root.querySelectorAll('.listening-card')).toHaveLength(1)
+  expect(movieToggle().getAttribute('aria-pressed')).toBe('true')
+  expect(movieToggle().textContent).toBe('✓ Watched')
+  movieToggle().click()
+  expect(movieToggle().getAttribute('aria-pressed')).toBe('false')
+  expect(root.querySelector('.lesson-topbar')).toBeNull()
+  expect(root.querySelector('.module-attribution')?.textContent).toBe('Sources & attributions ↗')
+  expect(root.textContent).not.toContain('Link esterno gratuito')
+  vi.unstubAllGlobals()
 })

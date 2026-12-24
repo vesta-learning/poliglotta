@@ -21,6 +21,8 @@ const HTML_PAGES = [
   'downloads/index.html',
   'anki-guide/index.html',
   'mission/index.html',
+  'licenses/index.html',
+  'contribute/index.html',
   'api/index.html',
 ] as const
 

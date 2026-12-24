@@ -157,4 +157,4 @@ Profile learning points use synchronized Studio progress across languages. Each 
 
 Use [UniversalCEFR](UNIVERSALCEFR.md) as the first reference inventory for evaluating language difficulty. Text-level CEFR labels do not establish question difficulty, answer correctness, learner mastery or exam equivalence. Keep existing quizzes available as practice during calibration. Hold back generated additions until reference coverage, rights and human review have been documented. Separate reference and learner samples, freeze a held-out evaluation set and version each approved bank before rollout. The active [Kanban](kanban.json) records acceptance criteria under the `cefr-` IDs.
 
-The shared level hub should show lessons, vocabulary, external listening and assessments. Total completion counts activities, independently of pass marks. Media cards only link out. No remote players, streaming files or film artwork are required.
+The shared level hub shows lessons, vocabulary, external listening and assessments. Total completion counts activities, independently of pass marks. Media cards only link out. No remote players, streaming files or film artwork are required.

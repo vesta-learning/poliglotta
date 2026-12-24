@@ -1,0 +1,1121 @@
+{
+  "UniversalCEFR/caes_es": [
+    {
+      "language": "es",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "A1",
+      "count": 8261
+    },
+    {
+      "language": "es",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "A2",
+      "count": 8582
+    },
+    {
+      "language": "es",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "B1",
+      "count": 6510
+    },
+    {
+      "language": "es",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "B2",
+      "count": 4729
+    },
+    {
+      "language": "es",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "C1",
+      "count": 3067
+    }
+  ],
+  "UniversalCEFR/cambridge_exams_en": [
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A2",
+      "count": 64
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B1",
+      "count": 60
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B2",
+      "count": 71
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C1",
+      "count": 67
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C2",
+      "count": 69
+    }
+  ],
+  "UniversalCEFR/cefr_asag_en": [
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "A1",
+      "count": 18
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "A2",
+      "count": 59
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "B1",
+      "count": 113
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "B2",
+      "count": 74
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "C1",
+      "count": 30
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "C2",
+      "count": 5
+    }
+  ],
+  "UniversalCEFR/cefr_sp_en": [
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A1",
+      "count": 124
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A2",
+      "count": 1271
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B1",
+      "count": 3305
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B2",
+      "count": 3330
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C1",
+      "count": 1744
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C2",
+      "count": 230
+    }
+  ],
+  "UniversalCEFR/cople2_pt": [
+    {
+      "language": "pt",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A1",
+      "count": 236
+    },
+    {
+      "language": "pt",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A2",
+      "count": 236
+    },
+    {
+      "language": "pt",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B1",
+      "count": 163
+    },
+    {
+      "language": "pt",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B2",
+      "count": 163
+    },
+    {
+      "language": "pt",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "C1",
+      "count": 72
+    },
+    {
+      "language": "pt",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "C2",
+      "count": 72
+    }
+  ],
+  "UniversalCEFR/elg_cefr_de": [
+    {
+      "language": "de",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A1",
+      "count": 31
+    },
+    {
+      "language": "de",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A2",
+      "count": 90
+    },
+    {
+      "language": "de",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B1",
+      "count": 90
+    },
+    {
+      "language": "de",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B2",
+      "count": 115
+    },
+    {
+      "language": "de",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C1",
+      "count": 88
+    },
+    {
+      "language": "de",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C2",
+      "count": 95
+    }
+  ],
+  "UniversalCEFR/elg_cefr_en": [
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A1",
+      "count": 24
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A1+",
+      "count": 1
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A2",
+      "count": 110
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A2+",
+      "count": 31
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B1",
+      "count": 158
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B1+",
+      "count": 48
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B2",
+      "count": 140
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B2+",
+      "count": 34
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C1",
+      "count": 97
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C2",
+      "count": 69
+    }
+  ],
+  "UniversalCEFR/elg_cefr_nl": [
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A1",
+      "count": 51
+    },
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A1+",
+      "count": 60
+    },
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A2",
+      "count": 216
+    },
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A2+",
+      "count": 316
+    },
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B1",
+      "count": 782
+    },
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B1+",
+      "count": 708
+    },
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B2",
+      "count": 738
+    },
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B2+",
+      "count": 305
+    },
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C1",
+      "count": 219
+    },
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C1+",
+      "count": 102
+    },
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C2",
+      "count": 85
+    },
+    {
+      "language": "nl",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C2+",
+      "count": 14
+    }
+  ],
+  "UniversalCEFR/elle_et": [
+    {
+      "language": "et",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "A2",
+      "count": 213
+    },
+    {
+      "language": "et",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "B1",
+      "count": 483
+    },
+    {
+      "language": "et",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "B2",
+      "count": 335
+    },
+    {
+      "language": "et",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "C1",
+      "count": 246
+    },
+    {
+      "language": "et",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A2",
+      "count": 182
+    },
+    {
+      "language": "et",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B1",
+      "count": 105
+    },
+    {
+      "language": "et",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B2",
+      "count": 72
+    },
+    {
+      "language": "et",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "C1",
+      "count": 61
+    }
+  ],
+  "UniversalCEFR/hablacultura_es": [
+    {
+      "language": "es",
+      "category": "reference",
+      "unit": "paragraph-level",
+      "level": "A2",
+      "count": 33
+    },
+    {
+      "language": "es",
+      "category": "reference",
+      "unit": "paragraph-level",
+      "level": "B",
+      "count": 18
+    },
+    {
+      "language": "es",
+      "category": "reference",
+      "unit": "paragraph-level",
+      "level": "B1",
+      "count": 271
+    },
+    {
+      "language": "es",
+      "category": "reference",
+      "unit": "paragraph-level",
+      "level": "B2",
+      "count": 273
+    },
+    {
+      "language": "es",
+      "category": "reference",
+      "unit": "paragraph-level",
+      "level": "C1",
+      "count": 118
+    }
+  ],
+  "UniversalCEFR/icle500_en": [
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "A2",
+      "count": 1
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "B1",
+      "count": 29
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "B1+",
+      "count": 85
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "B2",
+      "count": 99
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "B2+",
+      "count": 119
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "C1",
+      "count": 91
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "C2",
+      "count": 64
+    },
+    {
+      "language": "en",
+      "category": "learner",
+      "unit": "document-level",
+      "level": "NA",
+      "count": 7
+    }
+  ],
+  "UniversalCEFR/kwiqiz_es": [
+    {
+      "language": "es",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A1",
+      "count": 21
+    },
+    {
+      "language": "es",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A2",
+      "count": 33
+    },
+    {
+      "language": "es",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B1",
+      "count": 54
+    },
+    {
+      "language": "es",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B2",
+      "count": 59
+    },
+    {
+      "language": "es",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C1",
+      "count": 39
+    }
+  ],
+  "UniversalCEFR/kwiqiz_fr": [
+    {
+      "language": "fr",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A1",
+      "count": 11
+    },
+    {
+      "language": "fr",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A2",
+      "count": 24
+    },
+    {
+      "language": "fr",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B1",
+      "count": 131
+    },
+    {
+      "language": "fr",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "B2",
+      "count": 126
+    },
+    {
+      "language": "fr",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "C1",
+      "count": 52
+    }
+  ],
+  "UniversalCEFR/learn_welsh_cy": [
+    {
+      "language": "cy",
+      "category": "reference",
+      "unit": "dialogue-level",
+      "level": "A1",
+      "count": 79
+    },
+    {
+      "language": "cy",
+      "category": "reference",
+      "unit": "dialogue-level",
+      "level": "A2",
+      "count": 36
+    },
+    {
+      "language": "cy",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A1",
+      "count": 8
+    },
+    {
+      "language": "cy",
+      "category": "reference",
+      "unit": "document-level",
+      "level": "A2",
+      "count": 33
+    },
+    {
+      "language": "cy",
+      "category": "reference",
+      "unit": "paragraph-level",
+      "level": "A1",
+      "count": 18
+    },
+    {
+      "language": "cy",
+      "category": "reference",
+      "unit": "paragraph-level",
+      "level": "A2",
+      "count": 91
+    },
+    {
+      "language": "cy",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A1",
+      "count": 659
+    },
+    {
+      "language": "cy",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A2",
+      "count": 448
+    }
+  ],
+  "UniversalCEFR/merlin_cs": [
+    {
+      "language": "cs",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A1",
+      "count": 1
+    },
+    {
+      "language": "cs",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A2",
+      "count": 188
+    },
+    {
+      "language": "cs",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B1",
+      "count": 165
+    },
+    {
+      "language": "cs",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B2",
+      "count": 81
+    },
+    {
+      "language": "cs",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "C1",
+      "count": 4
+    },
+    {
+      "language": "cs",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "EMPTY",
+      "count": 2
+    }
+  ],
+  "UniversalCEFR/merlin_de": [
+    {
+      "language": "de",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A1",
+      "count": 57
+    },
+    {
+      "language": "de",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A2",
+      "count": 306
+    },
+    {
+      "language": "de",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B1",
+      "count": 331
+    },
+    {
+      "language": "de",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B2",
+      "count": 293
+    },
+    {
+      "language": "de",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "C1",
+      "count": 42
+    },
+    {
+      "language": "de",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "C2",
+      "count": 4
+    }
+  ],
+  "UniversalCEFR/merlin_it": [
+    {
+      "language": "it",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A1",
+      "count": 29
+    },
+    {
+      "language": "it",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A2",
+      "count": 381
+    },
+    {
+      "language": "it",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B1",
+      "count": 394
+    },
+    {
+      "language": "it",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B2",
+      "count": 2
+    },
+    {
+      "language": "it",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "EMPTY",
+      "count": 1
+    },
+    {
+      "language": "it",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "unrated",
+      "count": 6
+    }
+  ],
+  "UniversalCEFR/peapl2_pt": [
+    {
+      "language": "pt",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A1",
+      "count": 78
+    },
+    {
+      "language": "pt",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A2",
+      "count": 89
+    },
+    {
+      "language": "pt",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B1",
+      "count": 204
+    },
+    {
+      "language": "pt",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B2",
+      "count": 70
+    },
+    {
+      "language": "pt",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "C1",
+      "count": 40
+    }
+  ],
+  "UniversalCEFR/readme_ar": [
+    {
+      "language": "ar",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A1",
+      "count": 81
+    },
+    {
+      "language": "ar",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A2",
+      "count": 252
+    },
+    {
+      "language": "ar",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B1",
+      "count": 514
+    },
+    {
+      "language": "ar",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B2",
+      "count": 565
+    },
+    {
+      "language": "ar",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C1",
+      "count": 350
+    },
+    {
+      "language": "ar",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C2",
+      "count": 183
+    }
+  ],
+  "UniversalCEFR/readme_en": [
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A1",
+      "count": 182
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A2",
+      "count": 673
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B1",
+      "count": 623
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B2",
+      "count": 896
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C1",
+      "count": 377
+    },
+    {
+      "language": "en",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C2",
+      "count": 71
+    }
+  ],
+  "UniversalCEFR/readme_fr": [
+    {
+      "language": "fr",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A1",
+      "count": 140
+    },
+    {
+      "language": "fr",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A2",
+      "count": 366
+    },
+    {
+      "language": "fr",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B1",
+      "count": 444
+    },
+    {
+      "language": "fr",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B2",
+      "count": 352
+    },
+    {
+      "language": "fr",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C1",
+      "count": 241
+    },
+    {
+      "language": "fr",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C2",
+      "count": 126
+    }
+  ],
+  "UniversalCEFR/readme_hi": [
+    {
+      "language": "hi",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A1",
+      "count": 263
+    },
+    {
+      "language": "hi",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A2",
+      "count": 283
+    },
+    {
+      "language": "hi",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B1",
+      "count": 286
+    },
+    {
+      "language": "hi",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B2",
+      "count": 263
+    },
+    {
+      "language": "hi",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C1",
+      "count": 222
+    },
+    {
+      "language": "hi",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C2",
+      "count": 174
+    }
+  ],
+  "UniversalCEFR/readme_ru": [
+    {
+      "language": "ru",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A1",
+      "count": 402
+    },
+    {
+      "language": "ru",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "A2",
+      "count": 293
+    },
+    {
+      "language": "ru",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B1",
+      "count": 409
+    },
+    {
+      "language": "ru",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "B2",
+      "count": 326
+    },
+    {
+      "language": "ru",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C1",
+      "count": 237
+    },
+    {
+      "language": "ru",
+      "category": "reference",
+      "unit": "sentence-level",
+      "level": "C2",
+      "count": 91
+    }
+  ],
+  "UniversalCEFR/zaebuc_ar": [
+    {
+      "language": "ar",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "A2",
+      "count": 7
+    },
+    {
+      "language": "ar",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B1",
+      "count": 111
+    },
+    {
+      "language": "ar",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "B2",
+      "count": 80
+    },
+    {
+      "language": "ar",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "C1",
+      "count": 11
+    },
+    {
+      "language": "ar",
+      "category": "learner",
+      "unit": "paragraph-level",
+      "level": "Unassessable",
+      "count": 6
+    }
+  ]
+}

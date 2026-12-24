@@ -26,6 +26,8 @@ const TARGET_PAGES = [
   'anki-guide/index.html',
   'downloads/index.html',
   'mission/index.html',
+  'licenses/index.html',
+  'contribute/index.html',
   'api/index.html',
 ]
 

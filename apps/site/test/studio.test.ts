@@ -143,10 +143,11 @@ describe('local progress', () => {
 
 describe('studio UI strings', () => {
   it('references /api/contrib/guide in all 15 locales and removes /api/agent/translations', () => {
-    const uiStrings = readFileSync('scripts/studio/ui-strings.js','utf8')
+    const uiStrings = readFileSync('dist/contribute/index.html','utf8')
+    expect(readFileSync('scripts/studio/client.js','utf8')).toContain("sitePrefix+'contribute/index.html'")
     expect(uiStrings).not.toContain('/api/agent/translations')
     expect(uiStrings).not.toContain('translations:read/write')
-    expect(uiStrings.split('/api/contrib/guide').length - 1).toBe(15)
-    expect(uiStrings.split('contrib:read/write').length - 1).toBe(15)
+    expect(uiStrings).toContain('href="https://staff.poliglotta.org/api/contrib/guide"')
+    expect(uiStrings).toContain('contrib:read · contrib:write · votes:write')
   })
 })

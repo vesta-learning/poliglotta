@@ -896,43 +896,11 @@
     "notes": "Validate redirects, HTTPS, level suitability, captions, region restrictions and access costs. Remove tracking parameters and never embed media, posters or transcripts. Retain stable IDs when URLs move. Record evidence in course and shared attribution registers."
   },
   {
-    "id": "roadmap-scan",
-    "area": "ui",
-    "title": "Improve roadmap readability",
+    "id": "cefr-reconcile-snapshot",
+    "area": "quality",
+    "title": "Reconcile published UniversalCEFR counts with available data",
+    "notes": "Trace the 65,037 JSON rows in 24 public language repositories against the 505,807 instances reported in the 2025 paper. Check restricted sources, non-JSON files, deduplication and granularity before comparing coverage. Keep the 2025 paper and later ComplexityMT benchmark separate.",
     "status": "todo",
-    "priority": "high",
-    "notes": "Align numeric columns, add progress bars and group coverage metrics. Preserve filters, contribution links, localized strings, dark mode and RTL mobile layout."
-  },
-  {
-    "id": "hub-assessment-card",
-    "area": "study",
-    "title": "Open chapter tests and final from the level hub",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Use existing test sizes, prerequisites, start and resume logic. Show last scores per chapter and the final. Verify return navigation, unavailable tests and no duplicate attempts."
-  },
-  {
-    "id": "hub-total-progress",
-    "area": "study",
-    "title": "Show overall completion for every ready course level",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Count covered lessons, known words, marked resources and attempted tests exactly once. Exclude unavailable items, handle empty modules and label completion separately from proficiency. Verify after reload and backup restore."
-  },
-  {
-    "id": "media-categories",
-    "area": "listening",
-    "title": "Group external resources into audio, video and films",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Show only available categories. Add curated film information links per English level with original guidance. Space badges, align actions, use reversible listened or watched controls, keep attribution link only and remove duplicate back navigation."
-  },
-  {
-    "id": "vocabulary-actions",
-    "area": "ui",
-    "title": "Simplify vocabulary study controls",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Remove the duplicate back row and intro. Add monochrome shuffle and review icons, move Anki export and guide below practice and list. Keep the sources link and verify keyboard, mobile and RTL operation."
+    "priority": "high"
   }
 ]

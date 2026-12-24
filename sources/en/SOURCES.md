@@ -19,7 +19,7 @@
 
 ## 2. Vocabulary & Frequency List Provenance
 
-Core vocabulary cards rendered in the 3-card Level Hub (`scripts/studio/level-modules.mjs`) are currently populated for **A1 (40 words)** and **A2 (20 words)**.
+Vocabulary cards are available across A1–C2. See the [scorecard](../../docs/SCORECARD.md) for generated totals and [level modules](../../scripts/studio/level-modules.mjs) for the item inventory.
 
 - **Selection references:**
   - **New General Service List (NGSL) 1.2** — Browne, C., Culligan, B., & Phillips, J. (`https://www.newgeneralservicelist.com`, **CC BY-SA 4.0**)
@@ -28,12 +28,12 @@ Core vocabulary cards rendered in the 3-card Level Hub (`scripts/studio/level-mo
 
 ## 3. Immersive Listening Resources (A1–C2)
 
-- **A1:** Original TTS dialogues (`At the café`, `Meeting a new colleague`) + links to [BBC Learning English](https://www.bbc.co.uk/learningenglish/) and [VOA Learning English](https://learningenglish.voanews.com/).
-- **A2:** [British Council A2 Listening](https://learnenglish.britishcouncil.org/skills/listening/a2-listening), [BBC 6 Minute English](https://www.bbc.co.uk/learningenglish/english/features/6-minute-english).
-- **B1:** [British Council B1 Listening](https://learnenglish.britishcouncil.org/skills/listening/b1-listening), [NPR Short Wave](https://www.npr.org/podcasts/510351/short-wave).
-- **B2:** [British Council B2 Listening](https://learnenglish.britishcouncil.org/skills/listening/b2-listening), [TED-Ed Lessons](https://ed.ted.com/).
-- **C1:** [British Council C1 Listening](https://learnenglish.britishcouncil.org/skills/listening/c1-listening), [TED Talks](https://www.ted.com/talks).
-- **C2:** [BBC Radio 4 Podcasts](https://www.bbc.co.uk/sounds/podcasts), [NPR Planet Money](https://www.npr.org/sections/money/).
+- **A1** [British Council — A1 Listening](https://learnenglish.britishcouncil.org/skills/listening/a1-listening) · [VOA Learning English — Let's Learn English (Level 1)](https://learningenglish.voanews.com/p/5609.html) · [BBC Learning English — Beginner Course](https://www.bbc.co.uk/learningenglish/english/easy_course) · [British Council — Starting Out](https://learnenglish.britishcouncil.org/free-resources/general/video-series/starting-out) · [Finding Nemo (2003)](https://www.imdb.com/title/tt0266543/)
+- **A2** [British Council — A2 Listening](https://learnenglish.britishcouncil.org/skills/listening/a2-listening) · [VOA Learning English — Let’s Learn English (Level 2)](https://learningenglish.voanews.com/p/6765.html) · [BBC Learning English — The English We Speak](https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak) · [ELLLO — Listening lessons](https://www.elllo.org/) · [Toy Story (1995)](https://www.imdb.com/title/tt0114709/)
+- **B1** [British Council — B1 Listening](https://learnenglish.britishcouncil.org/skills/listening/b1-listening) · [BBC Learning English — 6 Minute English](https://www.bbc.co.uk/learningenglish/english/features/6-minute-english) · [VOA Learning English — As It Is](https://learningenglish.voanews.com/z/3521) · [British Council — Word on the Street](https://learnenglish.britishcouncil.org/free-resources/general/video-series/word-street) · [The Terminal (2004)](https://www.imdb.com/title/tt0362227/)
+- **B2** [British Council — B2 Listening](https://learnenglish.britishcouncil.org/skills/listening/b2-listening) · [BBC Learning English — News Review](https://www.bbc.co.uk/learningenglish/english/course/newsreview) · [TED-Ed — Animated Lessons](https://ed.ted.com/lessons) · [British Council — Britain is GREAT](https://learnenglish.britishcouncil.org/free-resources/general/video-series/britain-great) · [The King's Speech (2010)](https://www.imdb.com/title/tt1504320/)
+- **C1** [British Council — C1 Listening](https://learnenglish.britishcouncil.org/skills/listening/c1-listening) · [NPR — Short Wave](https://www.npr.org/podcasts/510351/short-wave) · [TED-Ed — Science & Technology Lessons](https://ed.ted.com/lessons?category=science-technology) · [BBC Learning English](https://www.bbc.co.uk/learningenglish/) · [The Social Network (2010)](https://www.imdb.com/title/tt1285016/)
+- **C2** [NPR — Podcasts Directory](https://www.npr.org/podcasts-and-shows) · [BBC Learning English — Podcasts Hub](https://www.bbc.co.uk/learningenglish/english/podcasts) · [BBC Radio 4 Podcasts](https://www.bbc.co.uk/sounds/podcasts) · [TED Talks](https://www.ted.com/talks) · [Tinker Tailor Soldier Spy (2011)](https://www.imdb.com/title/tt1340800/)
 
 ### Supplementary media and film selection (2026-12-24)
 

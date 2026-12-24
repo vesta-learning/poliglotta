@@ -1,4 +1,4 @@
-// Generates the public Poliglotta Manifesto & License page (dist/mission/index.html).
+// Generates the public Poliglotta Manifesto and License pages.
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { MISSION_COPY } from '../ui/mission-copy.mjs'
@@ -10,8 +10,6 @@ const HEADING_ICONS = {
     '<svg class="ms-heading-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
   community:
     '<svg class="ms-heading-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-  license:
-    '<svg class="ms-heading-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
   author:
     '<svg class="ms-heading-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   code:
@@ -168,19 +166,13 @@ export async function exportMissionPage(root = '.') {
   const t = (key, tag = 'span') => `<${tag} data-mission="${key}">${escapeHtml(text[key])}</${tag}>`
   const bodyHtml = `<section class="ms-hero">${t('title','h1')}</section>
     <section class="ms-grid">
-      <article class="ms-card"><h2>${HEADING_ICONS.mission}${t('mission')}</h2><ul class="ms-list">${['open','privacy','study'].map(k=>t(k,'li')).join('')}</ul></article>
-      <article class="ms-card"><h2>${HEADING_ICONS.community}${t('community')}</h2><ul class="ms-list">${['contribute','ranking','portable'].map(k=>t(k,'li')).join('')}</ul><a href="../api/index.html">${t('api')}</a></article>
-      <article id="license" class="ms-card ms-card-wide"><h2>${HEADING_ICONS.license}${t('licenses')}</h2>${t('licenseIntro','p')}
-        <div class="ms-license-grid">
-          <div class="ms-license-box"><strong>${HEADING_ICONS.cc}${t('content')}</strong>${t('contentBody','p')}<div class="ms-license-links"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">${t('ccLink')}</a><a href="https://github.com/vesta-learning/poliglotta/blob/main/docs/LICENSE-CONTENT.md" target="_blank" rel="noopener noreferrer">LICENSE-CONTENT.md ↗</a></div></div>
-          <div class="ms-license-box"><strong>${HEADING_ICONS.code}${t('software')}</strong>${t('softwareBody','p')}<div class="ms-license-links"><a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">${t('mitLink')}</a><a href="https://github.com/vesta-learning/poliglotta/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE ↗</a></div></div>
-        </div>${t('sources','p')}<a href="https://github.com/vesta-learning/poliglotta/blob/main/sources/common/ATTRIBUTIONS.md" target="_blank" rel="noopener noreferrer"><code>sources/common/ATTRIBUTIONS.md ↗</code></a>
-      </article>
-      <article class="ms-card ms-card-wide"><h2>${HEADING_ICONS.author}${t('author')}</h2>${t('authorBody','p')}<div class="ms-actions"><a class="ms-btn" href="https://pierspad.com" target="_blank" rel="noopener noreferrer"><img class="footer-avatar" src="../pierspad.webp" alt="" width="18" height="18">${t('visit')}</a><a class="ms-btn" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">${ICONS.github}${t('repo')}</a></div></article>
+      <article class="ms-card"><h2>${HEADING_ICONS.mission}${t('mission')}</h2><ul class="ms-list">${['open','privacy','study','independent'].map(k=>t(k,'li')).join('')}</ul></article>
+      <article class="ms-card"><h2>${HEADING_ICONS.community}${t('community')}</h2><ul class="ms-list">${['contribute','ranking','portable'].map(k=>t(k,'li')).join('')}</ul><div class="ms-actions"><a class="ms-btn" href="../contribute/index.html">${t('contributeLink')}</a></div></article>
+      <article class="ms-card ms-card-wide"><h2>${HEADING_ICONS.author}${t('author')}</h2>${t('authorBody','p')}${t('thanks','p')}<div class="ms-actions"><a class="ms-btn" href="https://pierspad.com" target="_blank" rel="noopener noreferrer"><img class="footer-avatar" src="../pierspad.webp" alt="" width="18" height="18">${t('visit')}</a><a class="ms-btn" href="https://github.com/vesta-learning/poliglotta/graphs/contributors" target="_blank" rel="noopener noreferrer">${ICONS.github}${t('contributors')}</a></div></article>
     </section>`
   const html = await renderStaticPage({
     baseDir,
-    title: 'Poliglotta · Manifesto & Licenze',
+    title: text.title,
     crumb: 'Manifesto',
     rootPrefix: '..',
     pageCss: PAGE_CSS,
@@ -194,4 +186,31 @@ export async function exportMissionPage(root = '.') {
     })`,
   })
   await writeFile(join(outDir, 'index.html'), html)
+
+  const licenseDir = join(baseDir, 'dist', 'licenses')
+  await mkdir(licenseDir, { recursive: true })
+  const licenseHtml = await renderStaticPage({
+    baseDir,
+    title: text.licenses,
+    crumb: text.licenseCrumb,
+    rootPrefix: '..',
+    pageCss: PAGE_CSS,
+    bodyHtml: `<section class="ms-hero">${t('licenses','h1')}</section>
+      <section class="ms-grid">
+      <article id="license" class="ms-card ms-card-wide">${t('licenseIntro','p')}
+        <div class="ms-license-grid">
+          <div class="ms-license-box"><strong>${HEADING_ICONS.cc}${t('content')}</strong>${t('contentBody','p')}<div class="ms-license-links"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">${t('ccLink')}</a><a href="https://github.com/vesta-learning/poliglotta/blob/main/docs/LICENSE-CONTENT.md" target="_blank" rel="noopener noreferrer">LICENSE-CONTENT.md ↗</a></div></div>
+          <div class="ms-license-box"><strong>${HEADING_ICONS.code}${t('software')}</strong>${t('softwareBody','p')}<div class="ms-license-links"><a href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">${t('mitLink')}</a><a href="https://github.com/vesta-learning/poliglotta/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE ↗</a></div></div>
+        </div>${t('sources','p')}<a href="https://github.com/vesta-learning/poliglotta/blob/main/sources/common/ATTRIBUTIONS.md" target="_blank" rel="noopener noreferrer"><code>sources/common/ATTRIBUTIONS.md ↗</code></a>
+      </article>
+      </section>`,
+    extraScript: `window.addEventListener('poliglotta:language', function(event) {
+      var copy = ${JSON.stringify(MISSION_COPY)}[event.detail]
+      if (!copy) return
+      document.querySelectorAll('[data-mission]').forEach(function(node) { node.textContent = copy[node.dataset.mission] })
+      document.title = copy.licenses
+      document.querySelector('.crumb-current').textContent = copy.licenseCrumb
+    })`,
+  })
+  await writeFile(join(licenseDir, 'index.html'), licenseHtml)
 }

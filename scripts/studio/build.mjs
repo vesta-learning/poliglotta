@@ -14,6 +14,7 @@ import {buildGermanCourses,LESSONS,LEVELS} from '../landing/german-preview.mjs'
 import {exportDatasets} from '../dev/export-datasets.mjs'
 import {exportAnkiGuide} from '../dev/anki-guide.mjs'
 import {exportRoadmap} from '../dev/render-roadmap.mjs'
+import {exportContribute} from "../dev/contribute-page.mjs"
 import {exportMissionPage} from '../dev/mission-page.mjs'
 import {exportApiPage} from '../dev/api-page.mjs'
 import { readFile, readdir, mkdir, writeFile, rename, rm, lstat, copyFile } from 'node:fs/promises'
@@ -319,6 +320,7 @@ await rename(reviewIndexTmp,'dist/downloads/review-index.json')
 await writeFile('dist/_headers','/downloads/review-index.json\n  Access-Control-Allow-Origin: *\n')
 await exportAnkiGuide('.')
 await exportRoadmap('.')
+await exportContribute('.')
 await exportMissionPage('.')
 await exportApiPage('.')
 console.log('Studio → dist/index.html',records.length,'records in',packets.length,'chapter packets')

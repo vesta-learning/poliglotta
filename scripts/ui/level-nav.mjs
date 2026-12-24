@@ -8,6 +8,7 @@
 //   /<course>/<level>/grammar/<chapter-slug>/test/
 //   /<course>/<level>/vocabulary/
 //   /<course>/<level>/listening/
+//   /<course>/<level>/assessments/
 //   /<course>/<level>/search/
 //   /<course>/<level>/progress/
 //   /<course>/<level>/tools/
@@ -52,6 +53,7 @@ export function buildLevelUrl(levelBasePath, state, ctx = {}) {
   if (page === 'hub') return `${base}/`
   if (page === 'map') return `${base}/grammar/`
   if (page === 'vocabulary') return `${base}/vocabulary/`
+  if (page === 'assessments') return `${base}/assessments/`
   if (page === 'listening') return `${base}/listening/`
   if (page === 'search') return `${base}/search/`
   if (page === 'scorecard') return `${base}/progress/`
@@ -89,6 +91,7 @@ export function parseLevelSubpath(subpath, ctx = {}) {
   if (!parts.length || parts[0] === 'index.html') return null
   const head = parts[0]
   if (head === 'vocabulary') return { page: 'vocabulary' }
+  if (head === 'assessments') return { page: 'assessments' }
   if (head === 'listening') return { page: 'listening' }
   if (head === 'search') return { page: 'search' }
   if (head === 'progress' || head === 'scorecard') return { page: 'scorecard' }

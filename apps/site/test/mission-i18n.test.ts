@@ -13,14 +13,14 @@ it('provides complete Manifesto copy for every supported locale', () => {
   }
 })
 
-it('switches the whole Manifesto, persists UI language and supports RTL and keyboard dismissal', () => {
+it.each(['mission', 'licenses'])('switches all of %s, persists UI language and supports RTL and keyboard dismissal', (page) => {
   vi.useFakeTimers()
   const stored = new Map<string, string>()
   vi.stubGlobal('localStorage', {
     getItem: (key: string) => stored.get(key) || null,
     setItem: (key: string, value: string) => stored.set(key, value),
   })
-  const html = readFileSync('dist/mission/index.html', 'utf8')
+  const html = readFileSync('dist/' + page + '/index.html', 'utf8')
   const parsed = new DOMParser().parseFromString(html, 'text/html')
   document.body.replaceChildren(...Array.from(parsed.body.childNodes))
   const script = Array.from(document.querySelectorAll('script')).at(-1)!.textContent!
@@ -38,7 +38,8 @@ it('switches the whole Manifesto, persists UI language and supports RTL and keyb
     for (const node of document.querySelectorAll<HTMLElement>('[data-mission]')) {
       expect(node.textContent).toBe(copy[node.dataset.mission!])
     }
-    expect(document.title).toBe(copy.title)
+    expect(document.title).toBe(page === 'mission' ? copy.title : copy.licenses)
+    expect(document.querySelector('a[href="../licenses/index.html"] span')?.textContent).toBe(copy.licenseCrumb)
   }
   picker.open = true
   picker.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
@@ -49,7 +50,7 @@ it('switches the whole Manifesto, persists UI language and supports RTL and keyb
 })
 
 it('keeps language and theme controls in every generated informational page', () => {
-  for (const page of ['mission', 'api', 'roadmap', 'anki-guide', 'downloads']) {
+  for (const page of ['mission', 'licenses', 'contribute', 'api', 'roadmap', 'anki-guide', 'downloads']) {
     const html = readFileSync('dist/' + page + '/index.html', 'utf8')
     expect(html, page).toContain('id="theme-toggle"')
     expect(html, page).toContain("picker.className = 'language-picker'")
