@@ -1163,7 +1163,7 @@
     "id": "rich-table-header-scope",
     "area": "accessibility",
     "title": "Set scope=\"col\" on generated grammar table headers in rich-content.js",
-    "status": "todo",
+    "status": "done",
     "priority": "low",
     "notes": "Update appendTable() in scripts/studio/rich-content.js to set scope=\"col\" on <th> cells; assert in apps/site/test/rich-content.test.ts."
   },

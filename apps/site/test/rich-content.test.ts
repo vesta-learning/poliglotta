@@ -47,6 +47,9 @@ describe('rich-content renderer', () => {
     expect(root.querySelector('.example-card-note')?.textContent).toContain('Third person singular')
     expect(root.querySelector('.rich-subheading')?.textContent).toBe('Conjugation')
     expect(root.querySelectorAll('.rich-table thead th')).toHaveLength(2)
+    for (const header of root.querySelectorAll('.rich-table thead th')) {
+      expect(header.getAttribute('scope')).toBe('col')
+    }
     expect(root.querySelectorAll('.rich-table tbody tr')).toHaveLength(2)
     expect(root.querySelectorAll('ul.rich-list li')).toHaveLength(2)
     expect(root.querySelectorAll('ol.rich-list li')).toHaveLength(2)

@@ -237,6 +237,7 @@ function appendTable(container, headerLine, bodyLines) {
   const hRow = document.createElement('tr')
   for (const cell of splitTableRow(headerLine)) {
     const th = document.createElement('th')
+    th.scope = 'col'
     renderInline(th, cell)
     hRow.append(th)
   }
