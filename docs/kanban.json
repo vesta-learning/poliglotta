@@ -1790,5 +1790,21 @@
     "priority": "medium",
     "title": "Enrich A2 purpose, recent results and basic relative clauses",
     "notes": "Tracker-confirmed plain lessons purpose, recent-results and relative-basic in sources/en/pilot/A2.json. Add IT/EN tables, callouts and self-checks. Preserve exercises and draft review status; verify before completion. Bilingual authoring completed; original exercises preserved. Human linguistic approval remains pending."
+  },
+  {
+    "id": "grammar-a2-batch-9",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Enrich remaining A2 grammar: subject-questions, superlatives, time-order",
+    "notes": "Tracker-confirmed plain lessons in sources/en/pilot/A2.json. Add IT/EN tables, standalone callouts and self-checks. Preserve all exercise data, remain draft pending teacher review, sync tracker and run verify. Completed and verified: bilingual rich explanations authored; exercise data and pending human review preserved."
+  },
+  {
+    "id": "grammar-a2-batch-10",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Enrich remaining A2 grammar: too-enough, verb-patterns, will, zero-conditional",
+    "notes": "Tracker-confirmed plain lessons in sources/en/pilot/A2.json. Add IT/EN tables, standalone callouts and self-checks. Preserve all exercise data, remain draft pending teacher review, sync tracker and run verify. Completed and verified: bilingual rich explanations authored; exercise data and pending human review preserved."
   }
 ]

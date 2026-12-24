@@ -50,7 +50,9 @@
     "answer": "boarded",
     "alternative": "board",
     "task": "Racconta in tre passi il viaggio dalla stazione all’hotel.",
-    "model": "First I left the station, then I took a taxi and finally I reached the hotel."
+    "model": "First I left the station, then I took a taxi and finally I reached the hotel.",
+    "it": "### Ordinare gli eventi\n\n| Forma o funzione | Esempio |\n|---|---|\n| Primo passo | First, I left the station. |\n| Passo successivo | Then I took a taxi. |\n| Ultimo passo | Finally, I reached the hotel. |\n\n[!NOTE] First, then e finally indicano l’ordine, ma non cambiano il tempo del verbo. Se racconti un viaggio concluso ieri, mantieni il passato: left, took, reached. Ricorda le forme irregolari.\n\n[!TIP] Yesterday I bought a ticket and then ___ (take) the train. Risposta: **took**.",
+    "en": "### Ordering events\n\n| Form or function | Example |\n|---|---|\n| First step | First, I left the station. |\n| Next step | Then I took a taxi. |\n| Last step | Finally, I reached the hotel. |\n\n[!NOTE] First, then and finally indicate order but do not determine the verb tense. When reporting yesterday’s completed journey, keep the past: left, took, reached. Remember irregular forms.\n\n[!TIP] Yesterday I bought a ticket and then ___ (take) the train. Answer: **took**."
   },
   "going-to": {
     "status": "draft",
@@ -81,7 +83,9 @@
     "answer": "carry",
     "alternative": "to carry",
     "task": "Offriti sul momento di lavare i piatti.",
-    "model": "I'll wash the dishes."
+    "model": "I'll wash the dishes.",
+    "it": "### Offerte e decisioni immediate\n\n| Forma o funzione | Esempio |\n|---|---|\n| Offerta | I’ll carry that bag. |\n| Decisione adesso | I’ll take the blue one. |\n| Negazione | I won’t forget. |\n| Domanda | Will you help me? |\n\n[!NOTE] Dopo will usa il verbo base senza to e senza -s, anche con he o she. Will può indicare un’offerta spontanea o una decisione presa ora. Per un piano già deciso si usa spesso be going to.\n\n[!TIP] Those bags are heavy. I’ll ___ (carry) one. Risposta: **carry**.",
+    "en": "### Offers and immediate decisions\n\n| Form or function | Example |\n|---|---|\n| Offer | I’ll carry that bag. |\n| Decision now | I’ll take the blue one. |\n| Negative | I won’t forget. |\n| Question | Will you help me? |\n\n[!NOTE] After will, use a base verb without to or -s, including with he or she. Will can express a spontaneous offer or a decision made now. A previously decided plan often uses be going to.\n\n[!TIP] Those bags are heavy. I’ll ___ (carry) one. Answer: **carry**."
   },
   "future-choice": {
     "status": "draft",
@@ -112,7 +116,9 @@
     "answer": "dies",
     "alternative": "die",
     "task": "Spiega cosa fai abitualmente se perdi l’autobus.",
-    "model": "If I miss the bus, I walk to work."
+    "model": "If I miss the bus, I walk to work.",
+    "it": "### Regolarità e abitudini\n\n| Forma o funzione | Esempio |\n|---|---|\n| Condizione abituale | If I miss the bus, |\n| Conseguenza abituale | I walk to work. |\n| Regolarità generale | If a plant gets no water, it dies. |\n\n[!NOTE] Per una regolarità o abitudine usa qui il present simple in entrambe le parti. Controlla l’accordo separatamente: a plant gets e it dies. Il primo condizionale presenta invece una conseguenza futura specifica: If I miss the bus tomorrow, I’ll call you.\n\n[!TIP] If she ___ (miss) the bus, she ___ (walk) to work. Risposta: **misses**, **walks**.",
+    "en": "### Regular patterns and habits\n\n| Form or function | Example |\n|---|---|\n| Habitual condition | If I miss the bus, |\n| Habitual consequence | I walk to work. |\n| General pattern | If a plant gets no water, it dies. |\n\n[!NOTE] For a regular pattern or habit, use the present simple in both clauses here. Check agreement separately: a plant gets and it dies. The first conditional instead presents a specific future consequence: If I miss the bus tomorrow, I’ll call you.\n\n[!TIP] If she ___ (miss) the bus, she ___ (walk) to work. Answer: **misses**, **walks**."
   },
   "comparatives": {
     "status": "draft",
@@ -132,7 +138,9 @@
     "answer": "best",
     "alternative": "better",
     "task": "Indica il mese più caldo dell’anno nella tua città.",
-    "model": "July is the hottest month of the year here."
+    "model": "July is the hottest month of the year here.",
+    "it": "### L’estremo di un gruppo\n\n| Forma o funzione | Esempio |\n|---|---|\n| tall | the tallest |\n| hot | the hottest |\n| happy | the happiest |\n| expensive | the most expensive |\n| good / bad | the best / the worst |\n\n[!NOTE] Per confrontare un elemento con il gruppo usa normalmente the + superlativo. Non combinare most con -est: the tallest, non the most tallest. Dopo un possessivo non aggiungere the: my best friend.\n\n[!TIP] Of these four rooms, this is the ___ (large). Risposta: **largest**.",
+    "en": "### The extreme within a group\n\n| Form or function | Example |\n|---|---|\n| tall | the tallest |\n| hot | the hottest |\n| happy | the happiest |\n| expensive | the most expensive |\n| good / bad | the best / the worst |\n\n[!NOTE] To compare one member with the group, normally use the + superlative. Do not combine most with -est: the tallest, not the most tallest. After a possessive, do not add the: my best friend.\n\n[!TIP] Of these four rooms, this is the ___ (large). Answer: **largest**."
   },
   "equality": {
     "status": "draft",
@@ -152,7 +160,9 @@
     "answer": "tall enough",
     "alternative": "enough tall",
     "task": "Di’ che una giacca è troppo corta ma l’altra è abbastanza lunga.",
-    "model": "This jacket is too short, but the other one is long enough."
+    "model": "This jacket is too short, but the other one is long enough.",
+    "it": "### Eccesso o quantità sufficiente\n\n| Forma o funzione | Esempio |\n|---|---|\n| too + aggettivo | The coat is too short. |\n| aggettivo + enough | The coat is long enough. |\n| enough + nome | We have enough money. |\n\n[!NOTE] Too indica un eccesso rispetto allo scopo; non significa semplicemente molto. Enough va dopo l’aggettivo ma prima del nome. Puoi aggiungere to + verbo per lo scopo: tall enough to reach the shelf.\n\n[!TIP] She can reach the shelf: she is tall ___. Risposta: **enough**.",
+    "en": "### Excess or a sufficient amount\n\n| Form or function | Example |\n|---|---|\n| too + adjective | The coat is too short. |\n| adjective + enough | The coat is long enough. |\n| enough + noun | We have enough money. |\n\n[!NOTE] Too indicates an excess for a purpose; it does not simply mean very. Enough follows an adjective but precedes a noun. You can add to + verb for the purpose: tall enough to reach the shelf.\n\n[!TIP] She can reach the shelf: she is tall ___. Answer: **enough**."
   },
   "manner": {
     "status": "draft",
@@ -315,7 +325,9 @@
     "answer": "walking",
     "alternative": "to walk",
     "task": "Di’ che vuoi imparare a nuotare e che ti piace ballare. Usa want ed enjoy.",
-    "model": "I want to learn to swim and I enjoy dancing."
+    "model": "I want to learn to swim and I enjoy dancing.",
+    "it": "### Il verbo successivo\n\n| Forma o funzione | Esempio |\n|---|---|\n| want + to + base | I want to swim. |\n| decide + to + base | We decided to leave. |\n| enjoy + -ing | I enjoy swimming. |\n| finish + -ing | She finished reading. |\n\n[!NOTE] Impara ogni verbo insieme alla sua struttura: want to learn ma enjoy learning. Non applicare una sola forma a tutti i verbi. Per alcuni verbi sono possibili strutture diverse, con significati che possono cambiare.\n\n[!TIP] We enjoy ___ (walk), but today we want ___ (rest). Risposta: **walking**, **to rest**.",
+    "en": "### The following verb\n\n| Form or function | Example |\n|---|---|\n| want + to + base | I want to swim. |\n| decide + to + base | We decided to leave. |\n| enjoy + -ing | I enjoy swimming. |\n| finish + -ing | She finished reading. |\n\n[!NOTE] Learn each verb together with its pattern: want to learn but enjoy learning. Do not apply a single form to all verbs. Some verbs allow more than one pattern, sometimes with a change in meaning.\n\n[!TIP] We enjoy ___ (walk), but today we want ___ (rest). Answer: **walking**, **to rest**."
   },
   "subject-questions": {
     "status": "draft",
@@ -324,7 +336,9 @@
     "answer": "broke",
     "alternative": "did broke",
     "task": "Chiedi prima chi ha chiamato Sara e poi chi Sara ha chiamato.",
-    "model": "Who called Sara? Who did Sara call?"
+    "model": "Who called Sara? Who did Sara call?",
+    "it": "### Chi compie o riceve l’azione?\n\n| Forma o funzione | Esempio |\n|---|---|\n| Soggetto | Who called Sara? |\n| Oggetto | Who did Sara call? |\n\n[!NOTE] Se who è il soggetto, la normale domanda affermativa non richiede did: Who broke this cup? Se who è oggetto, resta un altro soggetto: Who did Sara call? Dopo did usa la base, non il passato.\n\n[!TIP] Who ___ (call) you yesterday? Risposta: **called**.",
+    "en": "### Who performs or receives the action?\n\n| Form or function | Example |\n|---|---|\n| Subject | Who called Sara? |\n| Object | Who did Sara call? |\n\n[!NOTE] When who is the subject, an ordinary positive question does not need did: Who broke this cup? When who is the object, another subject remains: Who did Sara call? After did, use a base verb, not a past form.\n\n[!TIP] Who ___ (call) you yesterday? Answer: **called**."
   },
   "double-object": {
     "status": "draft",
