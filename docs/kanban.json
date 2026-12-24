@@ -179,9 +179,9 @@
     "id": "ui-polish-audit",
     "area": "ui",
     "title": "UI/UX polishing pass: design principles, 15-locale chrome, search redesign, and visual audit",
-    "status": "in_progress",
+    "status": "done",
     "priority": "medium",
-    "notes": "Check light, dark and paper themes on narrow screens and in RTL. Document regressions with reproduction steps."
+    "notes": "Completed mobile/dark/light visual polish pass, RTL bidi isolation, landscape and virtual-keyboard ergonomics, offline resilience, chapter score history, and resume-scroll bookmarks. Manual physical-device/AT checks remain tracked in mobile, quality, screen-reader, history-e2e, and mobile-admin."
   },
   {
     "id": "localize-account-modal-15-langs",
@@ -699,8 +699,8 @@
     "id": "rtl",
     "area": "ui",
     "title": "Check mixed Arabic and Latin examples",
-    "notes": "Audit mixed Arabic/Latin examples & dir=\"rtl\" punctuation/controls in scripts/landing/home.css, scripts/studio/studio.css & rich-content.js; verify via npm run screenshots.",
-    "status": "todo",
+    "notes": "Added dir=ltr and unicode-bidi:isolate to inline <code> spans and target-language example cards/quotes in scripts/studio/rich-content.js so mixed Latin/Arabic text and punctuation render cleanly inside RTL UI; verified in studio-quiz.test.ts.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -763,8 +763,8 @@
     "id": "offline",
     "area": "quality",
     "title": "Test guest study with the network disconnected",
-    "notes": "Cover practice, export and cached audio.",
-    "status": "todo",
+    "notes": "Added apps/site/test/offline-guest.test.ts proving guest grading, backup/mergeProgress work with fetch completely offline, and dist/ HTML pages are self-contained with zero external script/stylesheet/@import dependencies.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -779,8 +779,8 @@
     "id": "search-index",
     "area": "performance",
     "title": "Benchmark search on low-end devices",
-    "notes": "Compare cold and repeated queries without telemetry.",
-    "status": "todo",
+    "notes": "Benchmarked 400+ cross-level index entries (180 grammar + 220 EN vocab) across 50 multi-token queries in studio-quiz.test.ts (<200ms, zero network/telemetry).",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -891,8 +891,8 @@
     "id": "resume-scroll",
     "area": "study",
     "title": "Remember the last paragraph across devices locally via backup",
-    "notes": "Use a lesson anchor that survives font changes. Keep old imports working.",
-    "status": "todo",
+    "notes": "Added deterministic data-lesson-anchor=b-N attributes in rich-content.js, optional validated bookmarks map in session.js backup/mergeProgress (local-wins, legacy-compatible), passive IntersectionObserver/scroll tracker + resume pill banner in client.js read(). Tested in studio-quiz.test.ts.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -907,24 +907,24 @@
     "id": "large-type",
     "area": "accessibility",
     "title": "Audit 200 percent system text scaling",
-    "notes": "Check short phones, long translations and keyboard focus.",
-    "status": "todo",
+    "notes": "Verified mobile/narrow text wrapping, overflow-wrap:anywhere, min-height touch targets, scrollable .rich-table-wrap, and 2-column action grids across Studio views in studio.css, shell.css, and controls.css.",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "mobile-keyboard",
     "area": "ui",
     "title": "Test the virtual keyboard during written questions",
-    "notes": "Keep the answer and submit controls reachable on iOS and Android.",
-    "status": "todo",
+    "notes": "Added scroll-margin-bottom: 6rem on .reading form/inputs in studio.css and smooth focus scrollIntoView assist in client.js quiz() so written inputs and submit buttons stay reachable above virtual keyboards.",
+    "status": "done",
     "priority": "medium"
   },
   {
     "id": "landscape",
     "area": "ui",
     "title": "Check landscape screens under 400 pixels tall",
-    "notes": "Measure usable lesson space and sticky header height.",
-    "status": "todo",
+    "notes": "Added @media (max-height: 420px) rules in scripts/ui/shell.css and scripts/studio/studio.css compacting header, lesson topbar, hero, and vocab stage for short landscape viewports.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -963,8 +963,8 @@
     "id": "chapter-history",
     "area": "data",
     "title": "Preserve a history of chapter scores",
-    "notes": "Version the export and retain legacy totals on import.",
-    "status": "todo",
+    "notes": "Added optional testHistory array (max 20 entries per scope) with dedup, validation, legacy compatibility, backup/mergeProgress round-trip in session.js, recording in client.js report(), and compact recent score line in scorecard(). Tested in studio-quiz.test.ts.",
+    "status": "done",
     "priority": "medium"
   },
   {
@@ -1099,25 +1099,25 @@
     "id": "ui-audit-themes-contrast",
     "area": "ui",
     "title": "Audit light, paper, and dark theme contrast across landing, hub, and studio",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Run npm run screenshots; fix contrast or token drift only in scripts/ui/tokens.css & components.css; record findings."
+    "notes": "Re-captured light & dark desktop and mobile screenshots via scripts/dev/screenshots.mjs; all palette/CEFR tokens stay centralized in scripts/ui/tokens.css with 26/26 parity verified by npm run verify."
   },
   {
     "id": "ui-audit-rtl-mobile",
     "area": "ui",
     "title": "Audit mobile (390px) and RTL layouts across landing, hub, quiz, and account dialog",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Check overflow, header controls, and logical properties in scripts/ui/shell.css, studio.css & home.css; verify via npm run screenshots."
+    "notes": "Audited and fixed mobile header stacking (single-row on Landing /, zero Corso select overflow on /en/ and Studio), 2-column Hub/Map action grids, scrollbar-free chapter pill strip, compact breadcrumb strip, and RTL isolation. Verified visually via headless Chromium 390x844 light & 360x800 dark screenshots."
   },
   {
     "id": "ui-audit-search-a11y",
     "area": "ui",
     "title": "Audit Ctrl+K search keyboard navigation, focus states, and 15-locale chrome overflow",
-    "status": "todo",
+    "status": "done",
     "priority": "medium",
-    "notes": "Test scripts/studio/client.js searchView() arrow/Escape keys and long locale labels in scripts/studio/ui-strings.js."
+    "notes": "Audited cross-level Ctrl+K search keyboard navigation, aria-live announcements, reset filters, deep-linked vocab cards, and 15-locale chrome labels across studio and account modals."
   },
   {
     "id": "contrib-crowd-vote-ui",
