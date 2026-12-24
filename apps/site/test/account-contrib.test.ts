@@ -270,4 +270,87 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
       })
     }
   })
+
+  it('defines ACCOUNT_I18N for all 15 UI locales with non-empty core keys', () => {
+    const EXPECTED_LOCALES = [
+      'en', 'it', 'fr', 'es', 'de', 'pt', 'nl', 'pl', 'ru', 'tr', 'ar', 'hi', 'ja', 'ko', 'zh',
+    ]
+    const REQUIRED_KEYS = [
+      'titleGuest',
+      'titleProfile',
+      'close',
+      'tabLogin',
+      'tabRegister',
+      'username',
+      'password',
+      'confirmPassword',
+      'newPassword',
+      'forgotPassword',
+      'submitLogin',
+      'submitRegister',
+      'submitRecover',
+      'recoveryHeading',
+      'recoveryCode',
+      'copy',
+      'copied',
+      'recoveryDone',
+      'syncHeading',
+      'syncNow',
+      'syncRestore',
+      'crowdHeading',
+      'crowdRefresh',
+      'crowdApprove',
+      'crowdReject',
+      'crowdEmpty',
+      'signOut',
+    ]
+
+    const src = readAccountSource()
+    const match = src.match(/var ACCOUNT_I18N = (\{[\s\S]*?\n  \})\n\n  function msg\(/)
+    expect(match).not.toBeNull()
+    const table = new Function(`return (${match![1]})`)() as Record<string, Record<string, string>>
+
+    expect(Object.keys(table).sort()).toEqual([...EXPECTED_LOCALES].sort())
+    for (const locale of EXPECTED_LOCALES) {
+      expect(table[locale], locale).toBeTruthy()
+      for (const key of REQUIRED_KEYS) {
+        const value = table[locale][key]
+        expect(typeof value, `${locale}.${key}`).toBe('string')
+        expect(value.trim().length, `${locale}.${key}`).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('sets dir="rtl" when polyglotta.ui is ar and renders localized chrome for RTL and LTR locales', () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({}), { status: 200 }))
+
+    // Arabic (RTL) guest view
+    storage.setItem('polyglotta.ui', 'ar')
+    const ar = mountAccountScript(fetchMock as unknown as typeof fetch)
+    ar.trigger.click()
+    expect(ar.dialog.dir).toBe('rtl')
+    expect(ar.dialog.lang).toBe('ar')
+    expect(ar.dialog.querySelector('#account-dialog-title')?.textContent).toBe('حساب Poliglotta')
+    expect(ar.dialog.querySelector('.account-close')?.getAttribute('aria-label')).toBe('إغلاق')
+    expect(ar.dialog.querySelector('.account-submit')?.textContent).toBe('تسجيل الدخول')
+
+    // Arabic (RTL) signed-in view
+    seedSession('tok-ar')
+    ar.dialog.close()
+    ar.trigger.click()
+    expect(ar.dialog.dir).toBe('rtl')
+    expect(ar.dialog.querySelector('#account-dialog-title')?.textContent).toBe('ملف الحساب')
+    expect(ar.dialog.querySelector('details.account-crowd-box summary')?.textContent).toBe('تصويت المجتمع')
+    expect(ar.dialog.querySelector('.account-signout')?.textContent).toBe('تسجيل الخروج')
+
+    // French (LTR)
+    storage.clear()
+    storage.setItem('polyglotta.ui', 'fr')
+    const fr = mountAccountScript(fetchMock as unknown as typeof fetch)
+    fr.trigger.click()
+    expect(fr.dialog.dir).toBe('ltr')
+    expect(fr.dialog.lang).toBe('fr')
+    expect(fr.dialog.querySelector('#account-dialog-title')?.textContent).toBe('Compte Poliglotta')
+    expect(fr.dialog.querySelector('.account-close')?.getAttribute('aria-label')).toBe('Fermer')
+  })
 })

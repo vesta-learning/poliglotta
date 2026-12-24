@@ -71,7 +71,7 @@
   }
 
   function isIt() {
-    return (document.documentElement.lang || '').toLowerCase().startsWith('it')
+    return uiLangCode() === 'it'
   }
 
   function t(itText, enText) {
@@ -369,6 +369,451 @@
     zh: '登录',
   }
 
+  var ACCOUNT_I18N = {
+    en: {
+      titleGuest: 'Poliglotta Account',
+      titleProfile: 'Account profile',
+      close: 'Close',
+      tabLogin: 'Login',
+      tabRegister: 'Register',
+      username: 'Username',
+      password: 'Password',
+      confirmPassword: 'Confirm password',
+      newPassword: 'New password',
+      forgotPassword: 'Forgot your password?',
+      submitLogin: 'Sign in',
+      submitRegister: 'Create account',
+      submitRecover: 'Recover account',
+      recoveryHeading: 'Save your recovery code',
+      recoveryCode: 'Recovery code',
+      copy: 'Copy',
+      copied: 'Copied!',
+      recoveryDone: 'I saved it, continue',
+      syncHeading: 'Cloud sync',
+      syncNow: 'Cloud Sync',
+      syncRestore: 'Restore from cloud',
+      crowdHeading: 'Community votes',
+      crowdRefresh: 'Refresh',
+      crowdApprove: '+1 Approve',
+      crowdReject: '-1 Reject',
+      crowdEmpty: 'No pending contributions.',
+      signOut: 'Sign out',
+    },
+    it: {
+      titleGuest: 'Account Poliglotta',
+      titleProfile: 'Profilo account',
+      close: 'Chiudi',
+      tabLogin: 'Accedi',
+      tabRegister: 'Registrati',
+      username: 'Nome utente',
+      password: 'Password',
+      confirmPassword: 'Conferma password',
+      newPassword: 'Nuova password',
+      forgotPassword: 'Password dimenticata?',
+      submitLogin: 'Accedi',
+      submitRegister: 'Crea account',
+      submitRecover: 'Ripristina accesso',
+      recoveryHeading: 'Salva il tuo codice di recupero',
+      recoveryCode: 'Codice di recupero',
+      copy: 'Copia',
+      copied: 'Copiato!',
+      recoveryDone: 'L’ho salvato, continua',
+      syncHeading: 'Sincronizzazione cloud',
+      syncNow: 'Sincronizza ora',
+      syncRestore: 'Ripristina dal cloud',
+      crowdHeading: 'Voti comunità',
+      crowdRefresh: 'Aggiorna',
+      crowdApprove: '+1 Approva',
+      crowdReject: '-1 Rifiuta',
+      crowdEmpty: 'Nessun contributo in attesa.',
+      signOut: 'Esci',
+    },
+    fr: {
+      titleGuest: 'Compte Poliglotta',
+      titleProfile: 'Profil du compte',
+      close: 'Fermer',
+      tabLogin: 'Connexion',
+      tabRegister: 'Inscription',
+      username: 'Nom d’utilisateur',
+      password: 'Mot de passe',
+      confirmPassword: 'Confirmer le mot de passe',
+      newPassword: 'Nouveau mot de passe',
+      forgotPassword: 'Mot de passe oublié ?',
+      submitLogin: 'Se connecter',
+      submitRegister: 'Créer un compte',
+      submitRecover: 'Récupérer le compte',
+      recoveryHeading: 'Enregistrez votre code de récupération',
+      recoveryCode: 'Code de récupération',
+      copy: 'Copier',
+      copied: 'Copié !',
+      recoveryDone: 'Je l’ai sauvegardé, continuer',
+      syncHeading: 'Synchronisation cloud',
+      syncNow: 'Synchroniser',
+      syncRestore: 'Restaurer depuis le cloud',
+      crowdHeading: 'Votes de la communauté',
+      crowdRefresh: 'Actualiser',
+      crowdApprove: '+1 Approuver',
+      crowdReject: '-1 Rejeter',
+      crowdEmpty: 'Aucune contribution en attente.',
+      signOut: 'Déconnexion',
+    },
+    es: {
+      titleGuest: 'Cuenta de Poliglotta',
+      titleProfile: 'Perfil de cuenta',
+      close: 'Cerrar',
+      tabLogin: 'Acceder',
+      tabRegister: 'Registrarse',
+      username: 'Usuario',
+      password: 'Contraseña',
+      confirmPassword: 'Confirmar contraseña',
+      newPassword: 'Nueva contraseña',
+      forgotPassword: '¿Olvidaste tu contraseña?',
+      submitLogin: 'Iniciar sesión',
+      submitRegister: 'Crear cuenta',
+      submitRecover: 'Recuperar cuenta',
+      recoveryHeading: 'Guarda tu código de recuperación',
+      recoveryCode: 'Código de recuperación',
+      copy: 'Copiar',
+      copied: '¡Copiado!',
+      recoveryDone: 'Lo guardé, continuar',
+      syncHeading: 'Sincronización en la nube',
+      syncNow: 'Sincronizar ahora',
+      syncRestore: 'Restaurar desde la nube',
+      crowdHeading: 'Votos de la comunidad',
+      crowdRefresh: 'Actualizar',
+      crowdApprove: '+1 Aprobar',
+      crowdReject: '-1 Rechazar',
+      crowdEmpty: 'No hay contribuciones pendientes.',
+      signOut: 'Cerrar sesión',
+    },
+    de: {
+      titleGuest: 'Poliglotta-Konto',
+      titleProfile: 'Kontoprofil',
+      close: 'Schließen',
+      tabLogin: 'Anmelden',
+      tabRegister: 'Registrieren',
+      username: 'Benutzername',
+      password: 'Passwort',
+      confirmPassword: 'Passwort bestätigen',
+      newPassword: 'Neues Passwort',
+      forgotPassword: 'Passwort vergessen?',
+      submitLogin: 'Anmelden',
+      submitRegister: 'Konto erstellen',
+      submitRecover: 'Konto wiederherstellen',
+      recoveryHeading: 'Wiederherstellungscode speichern',
+      recoveryCode: 'Wiederherstellungscode',
+      copy: 'Kopieren',
+      copied: 'Kopiert!',
+      recoveryDone: 'Gespeichert, weiter',
+      syncHeading: 'Cloud-Synchronisierung',
+      syncNow: 'Jetzt synchronisieren',
+      syncRestore: 'Aus Cloud wiederherstellen',
+      crowdHeading: 'Community-Abstimmungen',
+      crowdRefresh: 'Aktualisieren',
+      crowdApprove: '+1 Zustimmen',
+      crowdReject: '-1 Ablehnen',
+      crowdEmpty: 'Keine ausstehenden Beiträge.',
+      signOut: 'Abmelden',
+    },
+    pt: {
+      titleGuest: 'Conta Poliglotta',
+      titleProfile: 'Perfil da conta',
+      close: 'Fechar',
+      tabLogin: 'Entrar',
+      tabRegister: 'Registrar',
+      username: 'Usuário',
+      password: 'Senha',
+      confirmPassword: 'Confirmar senha',
+      newPassword: 'Nova senha',
+      forgotPassword: 'Esqueceu sua senha?',
+      submitLogin: 'Entrar',
+      submitRegister: 'Criar conta',
+      submitRecover: 'Recuperar conta',
+      recoveryHeading: 'Salve seu código de recuperação',
+      recoveryCode: 'Código de recuperação',
+      copy: 'Copiar',
+      copied: 'Copiado!',
+      recoveryDone: 'Salvei, continuar',
+      syncHeading: 'Sincronização na nuvem',
+      syncNow: 'Sincronizar agora',
+      syncRestore: 'Restaurar da nuvem',
+      crowdHeading: 'Votos da comunidade',
+      crowdRefresh: 'Atualizar',
+      crowdApprove: '+1 Aprovar',
+      crowdReject: '-1 Rejeitar',
+      crowdEmpty: 'Nenhuma contribuição pendente.',
+      signOut: 'Sair',
+    },
+    nl: {
+      titleGuest: 'Poliglotta-account',
+      titleProfile: 'Accountprofiel',
+      close: 'Sluiten',
+      tabLogin: 'Inloggen',
+      tabRegister: 'Registreren',
+      username: 'Gebruikersnaam',
+      password: 'Wachtwoord',
+      confirmPassword: 'Wachtwoord bevestigen',
+      newPassword: 'Nieuw wachtwoord',
+      forgotPassword: 'Wachtwoord vergeten?',
+      submitLogin: 'Inloggen',
+      submitRegister: 'Account aanmaken',
+      submitRecover: 'Account herstellen',
+      recoveryHeading: 'Bewaar je herstelcode',
+      recoveryCode: 'Herstelcode',
+      copy: 'Kopiëren',
+      copied: 'Gekopieerd!',
+      recoveryDone: 'Opgeslagen, doorgaan',
+      syncHeading: 'Cloudsynchronisatie',
+      syncNow: 'Nu synchroniseren',
+      syncRestore: 'Herstellen uit cloud',
+      crowdHeading: 'Communitystemmen',
+      crowdRefresh: 'Vernieuwen',
+      crowdApprove: '+1 Goedkeuren',
+      crowdReject: '-1 Afwijzen',
+      crowdEmpty: 'Geen openstaande bijdragen.',
+      signOut: 'Uitloggen',
+    },
+    pl: {
+      titleGuest: 'Konto Poliglotta',
+      titleProfile: 'Profil konta',
+      close: 'Zamknij',
+      tabLogin: 'Logowanie',
+      tabRegister: 'Rejestracja',
+      username: 'Nazwa użytkownika',
+      password: 'Hasło',
+      confirmPassword: 'Potwierdź hasło',
+      newPassword: 'Nowe hasło',
+      forgotPassword: 'Nie pamiętasz hasła?',
+      submitLogin: 'Zaloguj się',
+      submitRegister: 'Utwórz konto',
+      submitRecover: 'Odzyskaj konto',
+      recoveryHeading: 'Zapisz swój kod odzyskiwania',
+      recoveryCode: 'Kod odzyskiwania',
+      copy: 'Kopiuj',
+      copied: 'Skopiowano!',
+      recoveryDone: 'Zapisano, dalej',
+      syncHeading: 'Synchronizacja w chmurze',
+      syncNow: 'Synchronizuj teraz',
+      syncRestore: 'Przywróć z chmury',
+      crowdHeading: 'Głosy społeczności',
+      crowdRefresh: 'Odśwież',
+      crowdApprove: '+1 Zatwierdź',
+      crowdReject: '-1 Odrzuć',
+      crowdEmpty: 'Brak oczekujących zgłoszeń.',
+      signOut: 'Wyloguj się',
+    },
+    ru: {
+      titleGuest: 'Аккаунт Poliglotta',
+      titleProfile: 'Профиль аккаунта',
+      close: 'Закрыть',
+      tabLogin: 'Вход',
+      tabRegister: 'Регистрация',
+      username: 'Имя пользователя',
+      password: 'Пароль',
+      confirmPassword: 'Подтвердите пароль',
+      newPassword: 'Новый пароль',
+      forgotPassword: 'Забыли пароль?',
+      submitLogin: 'Войти',
+      submitRegister: 'Создать аккаунт',
+      submitRecover: 'Восстановить аккаунт',
+      recoveryHeading: 'Сохраните код восстановления',
+      recoveryCode: 'Код восстановления',
+      copy: 'Копировать',
+      copied: 'Скопировано!',
+      recoveryDone: 'Сохранено, продолжить',
+      syncHeading: 'Облачная синхронизация',
+      syncNow: 'Синхронизировать',
+      syncRestore: 'Восстановить из облака',
+      crowdHeading: 'Голоса сообщества',
+      crowdRefresh: 'Обновить',
+      crowdApprove: '+1 Одобрить',
+      crowdReject: '-1 Отклонить',
+      crowdEmpty: 'Нет ожидающих материалов.',
+      signOut: 'Выйти',
+    },
+    tr: {
+      titleGuest: 'Poliglotta Hesabı',
+      titleProfile: 'Hesap profili',
+      close: 'Kapat',
+      tabLogin: 'Giriş',
+      tabRegister: 'Kayıt ol',
+      username: 'Kullanıcı adı',
+      password: 'Şifre',
+      confirmPassword: 'Şifreyi onayla',
+      newPassword: 'Yeni şifre',
+      forgotPassword: 'Şifreni mi unuttun?',
+      submitLogin: 'Giriş yap',
+      submitRegister: 'Hesap oluştur',
+      submitRecover: 'Hesabı kurtar',
+      recoveryHeading: 'Kurtarma kodunu kaydet',
+      recoveryCode: 'Kurtarma kodu',
+      copy: 'Kopyala',
+      copied: 'Kopyalandı!',
+      recoveryDone: 'Kaydettim, devam et',
+      syncHeading: 'Bulut senkronizasyonu',
+      syncNow: 'Şimdi eşitle',
+      syncRestore: 'Buluttan geri yükle',
+      crowdHeading: 'Topluluk oyları',
+      crowdRefresh: 'Yenile',
+      crowdApprove: '+1 Onayla',
+      crowdReject: '-1 Reddet',
+      crowdEmpty: 'Bekleyen katkı yok.',
+      signOut: 'Çıkış yap',
+    },
+    ar: {
+      titleGuest: 'حساب Poliglotta',
+      titleProfile: 'ملف الحساب',
+      close: 'إغلاق',
+      tabLogin: 'تسجيل الدخول',
+      tabRegister: 'إنشاء حساب',
+      username: 'اسم المستخدم',
+      password: 'كلمة المرور',
+      confirmPassword: 'تأكيد كلمة المرور',
+      newPassword: 'كلمة مرور جديدة',
+      forgotPassword: 'هل نسيت كلمة المرور؟',
+      submitLogin: 'تسجيل الدخول',
+      submitRegister: 'إنشاء حساب',
+      submitRecover: 'استعادة الحساب',
+      recoveryHeading: 'احفظ رمز الاسترداد الخاص بك',
+      recoveryCode: 'رمز الاسترداد',
+      copy: 'نسخ',
+      copied: 'تم النسخ!',
+      recoveryDone: 'تم الحفظ، متابعة',
+      syncHeading: 'المزامنة السحابية',
+      syncNow: 'مزامنة الآن',
+      syncRestore: 'استعادة من السحابة',
+      crowdHeading: 'تصويت المجتمع',
+      crowdRefresh: 'تحديث',
+      crowdApprove: '+1 موافقة',
+      crowdReject: '-1 رفض',
+      crowdEmpty: 'لا توجد مساهمات معلّقة.',
+      signOut: 'تسجيل الخروج',
+    },
+    hi: {
+      titleGuest: 'Poliglotta खाता',
+      titleProfile: 'खाता प्रोफ़ाइल',
+      close: 'बंद करें',
+      tabLogin: 'लॉगिन',
+      tabRegister: 'पंजीकरण',
+      username: 'उपयोगकर्ता नाम',
+      password: 'पासवर्ड',
+      confirmPassword: 'पासवर्ड की पुष्टि करें',
+      newPassword: 'नया पासवर्ड',
+      forgotPassword: 'पासवर्ड भूल गए?',
+      submitLogin: 'साइन इन',
+      submitRegister: 'खाता बनाएँ',
+      submitRecover: 'खाता पुनर्प्राप्त करें',
+      recoveryHeading: 'अपना रिकवरी कोड सहेजें',
+      recoveryCode: 'रिकवरी कोड',
+      copy: 'कॉपी करें',
+      copied: 'कॉपी हो गया!',
+      recoveryDone: 'सहेज लिया, जारी रखें',
+      syncHeading: 'क्लाउड सिंक',
+      syncNow: 'अभी सिंक करें',
+      syncRestore: 'क्लाउड से पुनर्स्थापित करें',
+      crowdHeading: 'समुदाय के वोट',
+      crowdRefresh: 'ताज़ा करें',
+      crowdApprove: '+1 स्वीकृत करें',
+      crowdReject: '-1 अस्वीकार करें',
+      crowdEmpty: 'कोई लंबित योगदान नहीं।',
+      signOut: 'साइन आउट',
+    },
+    ja: {
+      titleGuest: 'Poliglotta アカウント',
+      titleProfile: 'アカウントプロフィール',
+      close: '閉じる',
+      tabLogin: 'ログイン',
+      tabRegister: '新規登録',
+      username: 'ユーザー名',
+      password: 'パスワード',
+      confirmPassword: 'パスワード確認',
+      newPassword: '新しいパスワード',
+      forgotPassword: 'パスワードをお忘れですか？',
+      submitLogin: 'ログイン',
+      submitRegister: 'アカウント作成',
+      submitRecover: 'アカウントを復元',
+      recoveryHeading: '復旧コードを保存してください',
+      recoveryCode: '復旧コード',
+      copy: 'コピー',
+      copied: 'コピーしました！',
+      recoveryDone: '保存しました、続行',
+      syncHeading: 'クラウド同期',
+      syncNow: '今すぐ同期',
+      syncRestore: 'クラウドから復元',
+      crowdHeading: 'コミュニティ投票',
+      crowdRefresh: '更新',
+      crowdApprove: '+1 承認',
+      crowdReject: '-1 却下',
+      crowdEmpty: '保留中の投稿はありません。',
+      signOut: 'ログアウト',
+    },
+    ko: {
+      titleGuest: 'Poliglotta 계정',
+      titleProfile: '계정 프로필',
+      close: '닫기',
+      tabLogin: '로그인',
+      tabRegister: '회원가입',
+      username: '사용자 이름',
+      password: '비밀번호',
+      confirmPassword: '비밀번호 확인',
+      newPassword: '새 비밀번호',
+      forgotPassword: '비밀번호를 잊으셨나요?',
+      submitLogin: '로그인',
+      submitRegister: '계정 만들기',
+      submitRecover: '계정 복구',
+      recoveryHeading: '복구 코드를 저장하세요',
+      recoveryCode: '복구 코드',
+      copy: '복사',
+      copied: '복사됨!',
+      recoveryDone: '저장했습니다, 계속',
+      syncHeading: '클라우드 동기화',
+      syncNow: '지금 동기화',
+      syncRestore: '클라우드에서 복원',
+      crowdHeading: '커뮤니티 투표',
+      crowdRefresh: '새로고침',
+      crowdApprove: '+1 승인',
+      crowdReject: '-1 거절',
+      crowdEmpty: '대기 중인 기여가 없습니다.',
+      signOut: '로그아웃',
+    },
+    zh: {
+      titleGuest: 'Poliglotta 账户',
+      titleProfile: '账户资料',
+      close: '关闭',
+      tabLogin: '登录',
+      tabRegister: '注册',
+      username: '用户名',
+      password: '密码',
+      confirmPassword: '确认密码',
+      newPassword: '新密码',
+      forgotPassword: '忘记密码？',
+      submitLogin: '登录',
+      submitRegister: '创建账户',
+      submitRecover: '恢复账户',
+      recoveryHeading: '请保存您的恢复码',
+      recoveryCode: '恢复码',
+      copy: '复制',
+      copied: '已复制！',
+      recoveryDone: '已保存，继续',
+      syncHeading: '云端同步',
+      syncNow: '立即同步',
+      syncRestore: '从云端恢复',
+      crowdHeading: '社区投票',
+      crowdRefresh: '刷新',
+      crowdApprove: '+1 批准',
+      crowdReject: '-1 拒绝',
+      crowdEmpty: '暂无待审贡献。',
+      signOut: '退出登录',
+    },
+  }
+
+  function msg(key) {
+    var code = uiLangCode()
+    var table = ACCOUNT_I18N[code]
+    if (table && table[key]) return table[key]
+    return (ACCOUNT_I18N.en && ACCOUNT_I18N.en[key]) || ''
+  }
+
   function uiLangCode(overrideCode) {
     if (overrideCode && typeof overrideCode === 'string') return overrideCode.toLowerCase().slice(0, 2)
     var ds = document.documentElement.dataset && document.documentElement.dataset.uiLang
@@ -413,6 +858,9 @@
   }
 
   function renderDialog() {
+    var uiLang = uiLangCode()
+    dialog.dir = uiLang === 'ar' ? 'rtl' : 'ltr'
+    dialog.lang = uiLang
     dialog.replaceChildren()
     var session = readSession()
 
@@ -421,12 +869,12 @@
     var title = el(head, 'h2', '', 'account-title')
     title.id = 'account-dialog-title'
     title.textContent = session
-      ? t('Profilo account', 'Account profile')
-      : t('Account Poliglotta', 'Poliglotta Account')
+      ? msg('titleProfile')
+      : msg('titleGuest')
 
     var closeBtn = el(head, 'button', '×', 'account-close')
     closeBtn.type = 'button'
-    closeBtn.setAttribute('aria-label', t('Chiudi', 'Close'))
+    closeBtn.setAttribute('aria-label', msg('close'))
     closeBtn.onclick = function () { dialog.close() }
 
     if (session && pendingRecovery) {
@@ -440,7 +888,7 @@
 
   function renderRecoveryBox(shell, code) {
     var box = el(shell, 'div', '', 'account-recovery-box')
-    el(box, 'strong', t('Salva il tuo codice di recupero', 'Save your recovery code'))
+    el(box, 'strong', msg('recoveryHeading'))
     el(
       box,
       'p',
@@ -452,16 +900,16 @@
     )
     var codeRow = el(box, 'div', '', 'account-recovery-row')
     el(codeRow, 'code', code, 'account-recovery-code')
-    var copyBtn = el(codeRow, 'button', t('Copia', 'Copy'))
+    var copyBtn = el(codeRow, 'button', msg('copy'))
     copyBtn.type = 'button'
     copyBtn.onclick = function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).then(function () {
-          copyBtn.textContent = t('Copiato!', 'Copied!')
+          copyBtn.textContent = msg('copied')
         }).catch(function () {})
       }
     }
-    var doneBtn = el(box, 'button', t('L’ho salvato, continua', 'I saved it, continue'), 'primary account-submit')
+    var doneBtn = el(box, 'button', msg('recoveryDone'), 'primary account-submit')
     doneBtn.type = 'button'
     doneBtn.onclick = function () {
       pendingRecovery = null
@@ -483,7 +931,7 @@
     var tabs = el(shell, 'div', '', 'account-tabs')
     tabs.setAttribute('role', 'tablist')
 
-    var loginTab = el(tabs, 'button', t('Accedi', 'Login'), 'account-tab')
+    var loginTab = el(tabs, 'button', msg('tabLogin'), 'account-tab')
     loginTab.type = 'button'
     loginTab.setAttribute('role', 'tab')
     loginTab.setAttribute('aria-selected', String(activeTab === 'login'))
@@ -493,7 +941,7 @@
       renderDialog()
     }
 
-    var regTab = el(tabs, 'button', t('Registrati', 'Register'), 'account-tab')
+    var regTab = el(tabs, 'button', msg('tabRegister'), 'account-tab')
     regTab.type = 'button'
     regTab.setAttribute('role', 'tab')
     regTab.setAttribute('aria-selected', String(activeTab === 'register'))
@@ -598,7 +1046,7 @@
     }
 
     if (activeTab === 'login') {
-      var idLabel = el(form, 'label', t('Nome utente', 'Username'))
+      var idLabel = el(form, 'label', msg('username'))
       var idInput = el(idLabel, 'input')
       idInput.type = 'text'
       idInput.name = 'identifier'
@@ -607,12 +1055,12 @@
       idInput.placeholder = t('es. giulia_en', 'e.g. giulia_en')
 
       var pwInput = makePasswordField(form, {
-        labelText: 'Password',
+        labelText: msg('password'),
         name: 'password',
         autocomplete: 'current-password',
       })
 
-      var forgotBtn = el(form, 'button', t('Password dimenticata?', 'Forgot your password?'), 'account-link')
+      var forgotBtn = el(form, 'button', msg('forgotPassword'), 'account-link')
       forgotBtn.type = 'button'
       forgotBtn.onclick = function () {
         activeTab = 'recover'
@@ -626,7 +1074,7 @@
         'account-hint'
       )
 
-      var submitLogin = el(form, 'button', t('Accedi', 'Sign in'), 'primary account-submit')
+      var submitLogin = el(form, 'button', msg('submitLogin'), 'primary account-submit')
       submitLogin.type = 'submit'
 
       form.onsubmit = async function (e) {
@@ -676,13 +1124,13 @@
         }
       }
     } else if (activeTab === 'recover') {
-      var recUserLabel = el(form, 'label', t('Nome utente', 'Username'))
+      var recUserLabel = el(form, 'label', msg('username'))
       var recUserInput = el(recUserLabel, 'input')
       recUserInput.type = 'text'
       recUserInput.required = true
       recUserInput.autocomplete = 'username'
 
-      var recCodeLabel = el(form, 'label', t('Codice di recupero', 'Recovery code'))
+      var recCodeLabel = el(form, 'label', msg('recoveryCode'))
       var recCodeInput = el(recCodeLabel, 'input')
       recCodeInput.type = 'text'
       recCodeInput.required = true
@@ -690,7 +1138,7 @@
       recCodeInput.autocomplete = 'off'
 
       var recPwInput = makePasswordField(form, {
-        labelText: t('Nuova password', 'New password'),
+        labelText: msg('newPassword'),
         name: 'new_password',
         autocomplete: 'new-password',
         minLength: 8,
@@ -698,7 +1146,7 @@
         withSuggest: true,
       })
 
-      var submitRec = el(form, 'button', t('Ripristina accesso', 'Recover account'), 'primary account-submit')
+      var submitRec = el(form, 'button', msg('submitRecover'), 'primary account-submit')
       submitRec.type = 'submit'
 
       form.onsubmit = async function (e) {
@@ -731,7 +1179,7 @@
         }
       }
     } else {
-      var userLabel = el(form, 'label', t('Nome utente', 'Username'))
+      var userLabel = el(form, 'label', msg('username'))
       var userInput = el(userLabel, 'input')
       userInput.type = 'text'
       userInput.name = 'username'
@@ -743,7 +1191,7 @@
 
       var regPw2Input = null
       var regPwInput = makePasswordField(form, {
-        labelText: 'Password',
+        labelText: msg('password'),
         name: 'password',
         autocomplete: 'new-password',
         minLength: 8,
@@ -779,7 +1227,7 @@
       regPwInput.addEventListener('input', updateRules)
 
       regPw2Input = makePasswordField(form, {
-        labelText: t('Conferma password', 'Confirm password'),
+        labelText: msg('confirmPassword'),
         name: 'confirm_password',
         autocomplete: 'new-password',
         minLength: 8,
@@ -796,7 +1244,7 @@
         'account-hint'
       )
 
-      var submitReg = el(form, 'button', t('Crea account', 'Create account'), 'primary account-submit')
+      var submitReg = el(form, 'button', msg('submitRegister'), 'primary account-submit')
       submitReg.type = 'submit'
 
       form.onsubmit = async function (e) {
@@ -926,7 +1374,7 @@
 
     // Cloud Sync section
     var syncSec = el(shell, 'div', '', 'account-section')
-    el(syncSec, 'h3', t('Sincronizzazione cloud', 'Cloud sync'))
+    el(syncSec, 'h3', msg('syncHeading'))
     var syncNoteText = t(
       'Sincronizzazione automatica attiva quando sei connesso.',
       'Automatic cloud sync is active while signed in.'
@@ -937,9 +1385,9 @@
     }
     el(syncSec, 'p', syncNoteText, 'account-note')
     var syncActions = el(syncSec, 'div', '', 'account-actions')
-    var pushBtn = el(syncActions, 'button', t('Sincronizza ora', 'Cloud Sync'), 'primary')
+    var pushBtn = el(syncActions, 'button', msg('syncNow'), 'primary')
     pushBtn.type = 'button'
-    var pullBtn = el(syncActions, 'button', t('Ripristina dal cloud', 'Restore from cloud'), '')
+    var pullBtn = el(syncActions, 'button', msg('syncRestore'), '')
     pullBtn.type = 'button'
     var syncStatus = el(syncSec, 'p', '', 'account-status')
     syncStatus.setAttribute('role', 'status')
@@ -1093,7 +1541,7 @@
         copyTok.type = 'button'
         copyTok.onclick = function () {
           navigator.clipboard?.writeText(r.data.token)
-          copyTok.textContent = t('Copiato!', 'Copied!')
+          copyTok.textContent = msg('copied')
         }
         setStatus(el(codexOut, 'small', ''), t('Mostrato una sola volta. Usalo come POLIGLOTTA_TOKEN (Bearer).', 'Shown once. Use it as POLIGLOTTA_TOKEN (Bearer).'), 'ok')
         codexName.value = ''
@@ -1121,7 +1569,7 @@
 
     // Community Crowd-Vote UI (available to ALL signed-in users)
     var crowdSec = el(shell, 'details', '', 'account-section account-crowd-box')
-    el(crowdSec, 'summary', t('Voti comunità', 'Community votes'))
+    el(crowdSec, 'summary', msg('crowdHeading'))
     el(
       crowdSec,
       'small',
@@ -1132,7 +1580,7 @@
       'account-hint'
     )
     var crowdToolbar = el(crowdSec, 'div', '', 'account-actions')
-    var crowdRefreshBtn = el(crowdToolbar, 'button', t('Aggiorna', 'Refresh'), 'account-mini-btn')
+    var crowdRefreshBtn = el(crowdToolbar, 'button', msg('crowdRefresh'), 'account-mini-btn')
     crowdRefreshBtn.type = 'button'
     var crowdStatus = el(crowdSec, 'p', '', 'account-status')
     crowdStatus.setAttribute('role', 'status')
@@ -1164,7 +1612,7 @@
         el(
           crowdList,
           'small',
-          t('Nessun contributo in attesa.', 'No pending contributions.'),
+          msg('crowdEmpty'),
           'account-hint'
         )
         return
@@ -1211,9 +1659,9 @@
         }
 
         var voteRow = el(card, 'div', '', 'account-actions')
-        var approveBtn = el(voteRow, 'button', t('+1 Approva', '+1 Approve'), 'account-mini-btn')
+        var approveBtn = el(voteRow, 'button', msg('crowdApprove'), 'account-mini-btn')
         approveBtn.type = 'button'
-        var rejectBtn = el(voteRow, 'button', t('-1 Rifiuta', '-1 Reject'), 'account-mini-btn')
+        var rejectBtn = el(voteRow, 'button', msg('crowdReject'), 'account-mini-btn')
         rejectBtn.type = 'button'
 
         function sendCrowdVote(vote) {
@@ -1418,7 +1866,7 @@
             copyBtn.type='button'
             copyBtn.onclick=function(){
               navigator.clipboard?.writeText(tokRes.data.token)
-              copyBtn.textContent=t('Copiato!','Copied!')
+              copyBtn.textContent=msg('copied')
             }
             setStatus(el(llmOut,'small',''),t('Conservalo ora: viene mostrato una sola volta. Endpoint: /api/agent/translations','Save it now: shown only once. Endpoint: /api/agent/translations'),'ok')
           }catch(e){
@@ -1516,7 +1964,7 @@
     board.ontoggle=function(){if(board.open)scope.onchange()}
     // Sign out footer
     var foot = el(shell, 'div', '', 'account-foot')
-    var signOutBtn = el(foot, 'button', t('Esci', 'Sign out'), 'account-signout')
+    var signOutBtn = el(foot, 'button', msg('signOut'), 'account-signout')
     signOutBtn.type = 'button'
     signOutBtn.onclick = async function () {
       signOutBtn.disabled = true
