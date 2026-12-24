@@ -181,7 +181,9 @@
     "answer": "controls",
     "alternative": "control",
     "task": "Descrivi due sorelle con both e poi con each.",
-    "model": "Both sisters play chess. Each of them owns a chess set."
+    "model": "Both sisters play chess. Each of them owns a chess set.",
+    "it": "### Elementi singoli e gruppi\n\n| Struttura | Accordo | Esempio |\n|---|---|---|\n| each + singolare | singolare | Each button controls a light. |\n| each of + plurale | singolare | Each of the buttons controls a light. |\n| both + plurale | plurale | Both sisters play chess. |\n| every + singolare | singolare | Every room has a window. |\n\n[!NOTE] Each considera separatamente gli elementi. Nella costruzione each of the buttons, il plurale buttons non rende plurale il soggetto each. Both tratta insieme i due membri.\n\n[!WARNING] Distingui Each of them owns da They each own: nel secondo caso il soggetto è they e il verbo è plurale. Usa each of, non every of.\n\n[!TIP] Each of these rooms ___ (have) a window. Risposta: **has**.",
+    "en": "### Individual members and groups\n\n| Structure | Agreement | Example |\n|---|---|---|\n| each + singular | singular | Each button controls a light. |\n| each of + plural | singular | Each of the buttons controls a light. |\n| both + plural | plural | Both sisters play chess. |\n| every + singular | singular | Every room has a window. |\n\n[!NOTE] Each treats members individually. In each of the buttons, the plural buttons does not make the subject each plural. Both refers to the two members together.\n\n[!WARNING] Distinguish Each of them owns from They each own: in the latter, they is the subject and takes a plural verb. Use each of, not every of.\n\n[!TIP] Each of these rooms ___ (have) a window. Answer: **has**."
   },
   "concession": {
     "status": "draft",
@@ -212,7 +214,9 @@
     "answer": "far",
     "alternative": "very",
     "task": "Confronta due preventivi indicando una piccola differenza.",
-    "model": "The second quote is slightly cheaper than the first."
+    "model": "The second quote is slightly cheaper than the first.",
+    "it": "### Misurare la differenza in un confronto\n\n| Differenza | Esempio |\n|---|---|\n| Grande | This version is much better. |\n| Grande | The new route is far shorter. |\n| Piccola | The second quote is slightly cheaper. |\n| Piccola | This room is a little warmer. |\n\n[!NOTE] Much e far possono intensificare un comparativo; slightly, a little e a bit indicano uno scarto piccolo. Mantieni la forma comparativa dopo il modificatore.\n\n[!WARNING] Very modifica normalmente l’aggettivo base: very good. Non dire very better. Better è già il comparativo di good: non aggiungere more.\n\n[!TIP] Il secondo preventivo costa appena meno: It is ___ cheaper. Una risposta: **slightly**.",
+    "en": "### Expressing the degree of a difference\n\n| Difference | Example |\n|---|---|\n| Large | This version is much better. |\n| Large | The new route is far shorter. |\n| Small | The second quote is slightly cheaper. |\n| Small | This room is a little warmer. |\n\n[!NOTE] Much and far can intensify a comparative; slightly, a little and a bit indicate a small difference. Keep the comparative form after the modifier.\n\n[!WARNING] Very normally modifies a base adjective: very good. Do not say very better. Better is already the comparative of good: do not add more.\n\n[!TIP] The second quote costs only a little less: It is ___ cheaper. One answer: **slightly**."
   },
   "paired-comparison": {
     "status": "draft",
@@ -230,7 +234,9 @@
     "answer": "However,",
     "alternative": "Although,",
     "task": "Collega una forte domanda alla decisione inattesa di chiudere.",
-    "model": "Demand was high. Nevertheless, the firm closed."
+    "model": "Demand was high. Nevertheless, the firm closed.",
+    "it": "### Contrasto tra frasi e subordinazione\n\n| Struttura | Esempio |\n|---|---|\n| although + frase | Although demand was high, the firm closed. |\n| however dopo punto | Demand was high. However, the firm closed. |\n| nevertheless dopo punto | Demand was high. Nevertheless, the firm closed. |\n\n[!NOTE] Although introduce una subordinata che va collegata a una principale. However e nevertheless collegano logicamente frasi indipendenti; nello scritto non basta una virgola per unirle: usa un punto o un punto e virgola.\n\n[!WARNING] La virgola dopo however appartiene al suo uso come connettivo: However, it was safer. Non inserire automaticamente una virgola subito dopo although.\n\n[!TIP] The road was longer. ___, it was safer. Risposta: **However** oppure **Nevertheless**.",
+    "en": "### Sentence contrast and subordination\n\n| Structure | Example |\n|---|---|\n| although + clause | Although demand was high, the firm closed. |\n| however after a full stop | Demand was high. However, the firm closed. |\n| nevertheless after a full stop | Demand was high. Nevertheless, the firm closed. |\n\n[!NOTE] Although introduces a subordinate clause that needs a main clause. However and nevertheless link independent statements logically; a comma alone cannot join them in formal writing: use a full stop or semicolon.\n\n[!WARNING] The comma after however belongs to its connector use: However, it was safer. Do not automatically insert a comma immediately after although.\n\n[!TIP] The road was longer. ___, it was safer. Answer: **However** or **Nevertheless**."
   },
   "adjective-order": {
     "status": "draft",
