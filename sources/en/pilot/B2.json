@@ -163,7 +163,9 @@
     "answer": "received",
     "alternative": "receiving",
     "task": "Riduci “The files that were uploaded yesterday are missing”.",
-    "model": "The files uploaded yesterday are missing."
+    "model": "The files uploaded yesterday are missing.",
+    "it": "### Ridurre una relativa soggetto\n\n| Forma | Esempio |\n|---|---|\n| people who are waiting | people waiting |\n| files that were uploaded yesterday | files uploaded yesterday |\n| the form which is attached | the form attached |\n\n[!NOTE] La forma -ing può descrivere chi compie l’azione; il participio passato può descrivere chi la riceve. Nei modelli della tabella si omettono il relativo soggetto e la forma di be.\n\n[!WARNING] Non scegliere receiving se le domande vengono ricevute da altri: applications received by our team è passivo. Non tutte le relative si riducono meccanicamente senza cambiare significato o riferimenti temporali.\n\n[!TIP] Riduci: The files that were uploaded yesterday are missing. Risposta: **The files uploaded yesterday are missing.**",
+    "en": "### Reducing a subject relative clause\n\n| Form | Example |\n|---|---|\n| people who are waiting | people waiting |\n| files that were uploaded yesterday | files uploaded yesterday |\n| the form which is attached | the form attached |\n\n[!NOTE] The -ing form can describe the participant performing the action; the past participle can describe the participant receiving it. In the table patterns, omit the subject relative pronoun and the form of be.\n\n[!WARNING] Do not choose receiving when applications are received by someone else: applications received by our team is passive. Not every relative clause can be reduced mechanically without changing meaning or time reference.\n\n[!TIP] Reduce: The files that were uploaded yesterday are missing. Answer: **The files uploaded yesterday are missing.**"
   },
   "participle-clause": {
     "status": "draft",
@@ -183,7 +185,9 @@
     "answer": "whom",
     "alternative": "that",
     "task": "Esprimi formalmente “the company I work for” anticipando la preposizione.",
-    "model": "The company for which I work."
+    "model": "The company for which I work.",
+    "it": "### Preposizione prima o dopo il relativo\n\n| Registro comune | Registro formale |\n|---|---|\n| The colleague I travelled with | The colleague with whom I travelled |\n| The company I work for | The company for which I work |\n\n[!NOTE] Quando anticipi la preposizione in questi modelli formali, usa whom per una persona e which per una cosa. La proposizione mantiene l’ordine soggetto-verbo.\n\n[!WARNING] Non mettere that subito dopo la preposizione anticipata e non omettere il relativo in quella posizione. Con la preposizione alla fine, un relativo oggetto può essere omesso nelle relative definenti, come negli esempi.\n\n[!TIP] Completa il registro formale: The colleague with ___ I travelled. Risposta: **whom**.",
+    "en": "### Prepositions before or after relatives\n\n| Common style | Formal style |\n|---|---|\n| The colleague I travelled with | The colleague with whom I travelled |\n| The company I work for | The company for which I work |\n\n[!NOTE] When placing the preposition first in these formal patterns, use whom for a person and which for a thing. Keep subject-verb order inside the clause.\n\n[!WARNING] Do not put that directly after the fronted preposition or omit the relative pronoun there. With the preposition at the end, an object relative pronoun can be omitted in defining clauses, as in the examples.\n\n[!TIP] Complete the formal version: The colleague with ___ I travelled. Answer: **whom**."
   },
   "noun-clauses": {
     "status": "draft",
@@ -291,7 +295,9 @@
     "answer": "each other",
     "alternative": "themselves",
     "task": "Distingui due persone che si aiutano a vicenda da due che aiutano se stesse.",
-    "model": "They helped each other. They helped themselves."
+    "model": "They helped each other. They helped themselves.",
+    "it": "### Azioni reciproche e riflessive\n\n| Forma | Esempio |\n|---|---|\n| each other / one another | They helped each other. |\n| themselves | They photographed themselves. |\n| each other’s + nome | They borrowed each other’s books. |\n\n[!NOTE] Each other e one another esprimono un’azione tra partecipanti diversi. Themselves rimanda invece alle stesse persone che costituiscono il soggetto.\n\n[!WARNING] Non applicare una rigida distinzione due/più di due: nell’uso corrente each other e one another possono riferirsi a due o più partecipanti. Il possessivo è each other’s, non each others’.\n\n[!TIP] A aiuta B e B aiuta A: They help ___. Risposte: **each other** / **one another**.",
+    "en": "### Reciprocal and reflexive actions\n\n| Form | Example |\n|---|---|\n| each other / one another | They helped each other. |\n| themselves | They photographed themselves. |\n| each other’s + noun | They borrowed each other’s books. |\n\n[!NOTE] Each other and one another express an action between different participants. Themselves instead refers back to the people forming the subject.\n\n[!WARNING] Do not impose a strict two/more-than-two distinction: in current usage, each other and one another can refer to two or more participants. The possessive is each other’s, not each others’.\n\n[!TIP] A helps B and B helps A: They help ___. Answers: **each other** / **one another**."
   },
   "causative-bare": {
     "status": "draft",

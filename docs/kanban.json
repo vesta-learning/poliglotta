@@ -1870,5 +1870,13 @@
     "priority": "medium",
     "title": "Enrich B2 past duration, perfect aspect and would-rather preferences",
     "notes": "Tracker-confirmed next plain lessons past-perfect-continuous, perfect-aspect and preference in sources/en/pilot/B2.json. Add IT/EN tables, contextual caveats and self-checks; preserve all exercises and pending teacher review. Run tracker:sync and full verify before completion. Verified bilingual authoring with activity/result/state contrasts and preference timelines; all exercises and pending human review preserved."
+  },
+  {
+    "id": "grammar-b2-batch-8",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Enrich B2 reciprocals and relative clause patterns",
+    "notes": "Tracker-confirmed next plain lessons reciprocal, reduced-relative and relative-preposition in sources/en/pilot/B2.json. Add IT/EN tables, caveats and self-checks; preserve exercises and draft review status. Run tracker:sync and full verify before completion. Verified bilingual authoring with reciprocal/reflexive contrasts, active/passive reductions and formal preposition placement. Exercises and human review status preserved."
   }
 ]
