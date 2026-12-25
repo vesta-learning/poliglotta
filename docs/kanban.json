@@ -410,10 +410,10 @@
   {
     "id": "admin-conflict-modal-ui",
     "area": "admin",
-    "status": "todo",
+    "status": "in_progress",
     "priority": "high",
     "title": "Connect cloud D1 content revisions to conflict recovery",
-    "notes": "Remaining scope: pass base_revision on actual D1 PUT /api/items and /api/questions and integrate explicit conflict comparison/retry, with DOM and HTTP regression coverage. Local main-console baseline capture and 409 recovery are tracked separately in admin-local-conflict-recovery. Cloud review verdict submission uses a different route and must not be assumed protected by content revision headers."
+    "notes": "Shared openConflictDialog, showContentConflict, and saveCloudContentWithConflict (base_revision + If-Match + ETag refresh/retry) implemented in scripts/studio/conflict-dialog.js with DOM + HTTP 409 tests. Remaining: wire saveCloudContentWithConflict into the cloud-save action inside scripts/studio/portal.js."
   },
   {
     "id": "en-a2-qa-ch1",
@@ -702,5 +702,53 @@
     "status": "todo",
     "priority": "medium",
     "notes": "Require a named author or organization, use scope, license reference and canonical URL for new reference records. Detect missing links between the contributor file, attribution register and course inventories."
+  },
+  {
+    "id": "refactor-portal-js-modules",
+    "area": "infra",
+    "title": "Split scripts/studio/portal.js (2,562 lines) into focused modules",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Extract review tab, users tab, queue/reports tab, and cloud editor sync into dedicated ES modules under scripts/studio/portal/ while keeping DOM/role contracts intact."
+  },
+  {
+    "id": "refactor-account-js-modules",
+    "area": "infra",
+    "title": "Split scripts/ui/account.js (2,429 lines) into auth, sync, and contrib modules",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Separate session/cloud-sync engine, profile/leagues rendering, and contributor-token UI while preserving the zero-external-script inline dist/index.html isolation invariant."
+  },
+  {
+    "id": "refactor-client-js-modules",
+    "area": "infra",
+    "title": "Split scripts/studio/client.js (2,352 lines) into reader, quiz, and tools modules",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Decouple lesson reader, quiz runner, scorecard view, and Anki/backup tools while preserving scroll restoration and single-history-entry view navigation."
+  },
+  {
+    "id": "refactor-level-modules-data",
+    "area": "data",
+    "title": "Extract static vocab/listening tables from scripts/studio/level-modules.mjs",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Move EN/DE vocabulary (467 words) and listening directories into pure JSON data files under sources/ so level-modules.mjs stays pure lookup logic (<120 lines)."
+  },
+  {
+    "id": "dedup-admin-index-router",
+    "area": "infra",
+    "title": "Extract route table and inline HTML templates from apps/admin/src/index.ts (1,255 lines)",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Move embedded /admin HTML shell and inline scripts out of apps/admin/src/index.ts into dedicated modules so API routing stays compact and readable."
+  },
+  {
+    "id": "perf-progress-catalog-lazy",
+    "area": "performance",
+    "title": "Split/version progress-catalog-v1.ts per course once catalog exceeds 10k items",
+    "status": "todo",
+    "priority": "low",
+    "notes": "Currently progress-catalog-v1.ts is 125 KB raw (~20 KB gzipped) covering 190 lessons / 5,602 questions / 467 vocab. Split by course/version (v2) before adding 3+ full languages."
   }
 ]

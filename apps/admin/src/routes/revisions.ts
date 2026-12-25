@@ -1,4 +1,5 @@
 import type { ContentStorage } from '../backend/storage.ts'
+import { sha256Hex } from '../lib/http.ts'
 
 export interface RecordRevisionInput {
   item_slug: string
@@ -39,8 +40,7 @@ async function readOptionalJson(req: Request): Promise<Record<string, unknown>> 
 export async function computeRevisionHash(payload: unknown): Promise<string> {
   if (payload === null || payload === undefined) return 'empty'
   const raw = typeof payload === 'string' ? payload : JSON.stringify(payload)
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))
-  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
+  return sha256Hex(raw)
 }
 
 export function extractBaseRevision(req: Request, body: unknown): string | null {

@@ -20,7 +20,20 @@ zh: '并发修改|服务器版本已更改。你的提案保留在此处及本�
 for (const [locale, row] of Object.entries(otherLocales)) text[locale] = row.split('|')
 let dialogSequence = 0
 
-export function showVerdictConflict({data, payload, locale = 'en', refresh, retry, parent = document.body}) {
+function readBaseline(next, primaryKey, fallbackKey) {
+  return next?.[primaryKey] ?? next?.[fallbackKey]
+}
+
+function openConflictDialog({
+  data,
+  payload,
+  locale = 'en',
+  refresh,
+  retry,
+  primaryKey,
+  fallbackKey,
+  parent = document.body,
+}) {
   const labels = text[locale] || text.en
   const previous = document.activeElement
   const dialog = document.createElement('dialog')
@@ -51,10 +64,10 @@ export function showVerdictConflict({data, payload, locale = 'en', refresh, retr
   status.setAttribute('role', 'status')
   const actions = add('div', '')
   actions.className = 'revision-conflict-actions'
-  let baseline = data.current_verdict_id
+  let baseline = readBaseline(data, primaryKey, fallbackKey)
   function display(next) {
-    baseline = next.current_verdict_id ?? next.base_verdict_id
-    current.textContent = JSON.stringify(next.current ?? null, null, 2)
+    baseline = readBaseline(next, primaryKey, fallbackKey)
+    current.textContent = JSON.stringify(next?.current ?? null, null, 2)
   }
   display(data)
   const controls = []
@@ -86,7 +99,84 @@ export function showVerdictConflict({data, payload, locale = 'en', refresh, retr
   parent.append(dialog)
   dialog.showModal()
   heading.tabIndex = -1
-  heading.focus({preventScroll:true})
+  heading.focus({ preventScroll: true })
   dialog.scrollTop = 0
   return dialog
+}
+
+/** Local review verdict conflict dialog (`current_verdict_id` / `base_verdict_id`). */
+export function showVerdictConflict(options) {
+  return openConflictDialog({
+    ...options,
+    primaryKey: 'current_verdict_id',
+    fallbackKey: 'base_verdict_id',
+  })
+}
+
+/** Cloud D1 content revision conflict dialog (`current_revision` / `base_revision`). */
+export function showContentConflict(options) {
+  return openConflictDialog({
+    ...options,
+    primaryKey: 'current_revision',
+    fallbackKey: 'base_revision',
+  })
+}
+
+function stripEtag(header) {
+  if (!header) return null
+  return header.trim().replace(/^W\//i, '').replace(/^"|"$/g, '').trim() || null
+}
+
+/**
+ * Saves an item or question pool against D1 `/api/items/:slug` or `/api/questions/:slug`
+ * using optimistic concurrency (`base_revision` + `If-Match`). On HTTP 409, surfaces both
+ * remote and proposed payloads through `onConflict` (defaults to `showContentConflict`).
+ */
+export async function saveCloudContentWithConflict({
+  origin,
+  token,
+  kind = 'item',
+  slug,
+  payload,
+  baseRevision,
+  locale = 'en',
+  fetchImpl = fetch,
+  onConflict = showContentConflict,
+}) {
+  const segment = kind === 'question' ? 'questions' : 'items'
+  const url = `${origin.replace(/\/$/, '')}/api/${segment}/${encodeURIComponent(slug)}`
+  const authHeaders = token ? { Authorization: `Bearer ${token}` } : {}
+
+  const send = async (revision) => {
+    const body = revision ? { ...payload, base_revision: revision } : payload
+    const headers = {
+      'Content-Type': 'application/json',
+      ...authHeaders,
+      ...(revision ? { 'If-Match': `"${revision}"` } : {}),
+    }
+    const res = await fetchImpl(url, { method: 'PUT', headers, body: JSON.stringify(body) })
+    const data = await res.json().catch(() => ({}))
+    return { ok: res.ok, status: res.status, data, etag: stripEtag(res.headers?.get?.('ETag')) }
+  }
+
+  const refresh = async () => {
+    const res = await fetchImpl(url, { method: 'GET', headers: authHeaders })
+    const current = await res.json().catch(() => null)
+    return {
+      current_revision: stripEtag(res.headers?.get?.('ETag')) || 'empty',
+      current,
+    }
+  }
+
+  const result = await send(baseRevision)
+  if (result.status === 409 && typeof onConflict === 'function') {
+    onConflict({
+      data: result.data,
+      payload,
+      locale,
+      refresh,
+      retry: (nextRevision) => send(nextRevision),
+    })
+  }
+  return result
 }

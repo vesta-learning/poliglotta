@@ -35,6 +35,7 @@ function normalizeRecoveryCode(code: string): string {
   return code.trim().toUpperCase().replace(/\s+/g, '')
 }
 
+const utf8Encoder = new TextEncoder()
 export const SESSION_TTL_MS = 30 * 24 * 3600 * 1000
 const MAX_PROGRESS_BYTES = 500 * 1024
 // Stored byte cap after PGZ1 deflate compression: bounds D1 even at 2,000 accounts (2,000 * 64 KiB ~= 131 MB).
@@ -438,12 +439,12 @@ export async function handleSaveProgress(
   }
 
   const serialized = JSON.stringify(value)
-  if (new TextEncoder().encode(serialized).byteLength > MAX_PROGRESS_BYTES) {
+  if (utf8Encoder.encode(serialized).byteLength > MAX_PROGRESS_BYTES) {
     return Response.json({ error: 'Progress payload supera il limite di 500 KB' }, { status: 413 })
   }
 
   const stored = await packCloudProgress(value, PROGRESS_CATALOG_V1)
-  if (new TextEncoder().encode(stored).byteLength > MAX_STORED_PROGRESS_BYTES) {
+  if (utf8Encoder.encode(stored).byteLength > MAX_STORED_PROGRESS_BYTES) {
     return Response.json({ error: 'Progress compresso supera il limite di 64 KB' }, { status: 413 })
   }
 
