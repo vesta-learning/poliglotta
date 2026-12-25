@@ -81,6 +81,11 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
     return jsonError('Credenziali non valide', 401)
   }
 
+  // Non-loginable institutional accounts (e.g. universalcefr reference reviewer) are rejected before PBKDF2.
+  if (!user.password_hash || user.password_hash.startsWith('locked:')) {
+    return jsonError('Credenziali non valide', 401)
+  }
+
   const [salt, hash] = user.password_hash.split(':')
   if (!salt || !hash || !(await verificaPassword(password, hash, salt))) {
     return jsonError('Credenziali non valide', 401)

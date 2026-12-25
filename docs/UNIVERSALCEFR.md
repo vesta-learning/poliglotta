@@ -6,6 +6,7 @@ UniversalCEFR is a multilingual text-level proficiency and readability research 
 - [Project site and data directory](https://universalcefr.github.io/)
 - [Hugging Face organization](https://huggingface.co/UniversalCEFR)
 - [Pinned repository catalog](universalcefr-catalog.json)
+- [Reuse rights matrix (default deny)](universalcefr-rights.json)
 
 The catalog records the public dataset repositories exposed by the organization's Hugging Face API, their commit hashes, language tags, declared licenses, upstream repositories and bibliographic credits from the dataset cards. Refresh it from the repository root with:
 
@@ -47,3 +48,20 @@ The 24 language repositories contain 65,037 JSON rows across 13 languages, inclu
 | ICLE500 | 0 | 1 | 29 | 99 | 91 | 64 | 211 | Learner |
 
 Cambridge provides no A1 evidence in this snapshot. Compare A1 sentence material with CEFR-SP and document material with suitable reference units after rights review. Keep learner samples out of model answers. Preserve plus labels separately. Do not adjust student thresholds from these counts alone.
+
+## Rights Matrix Summary & Institutional Reference Reviewer
+
+[`universalcefr-rights.json`](universalcefr-rights.json) classifies all 25 pinned repositories under a strict **default-deny** policy for Poliglotta's `CC BY 4.0` public build:
+
+| Decision | Count | Meaning |
+|---|---:|---|
+| `research_only_nc` | **20** | NonCommercial (`CC BY-NC-*`): private difficulty calibration only; excluded from public builds & `/downloads/`. |
+| `research_only_sa_review` | **3** | ShareAlike (`merlin_cs`, `merlin_de`, `merlin_it`): held pending legal compatibility review. |
+| `deny_pending_clarification` | **2** | Conflicting license metadata (`elle_et`, `peapl2_pt`): denied even for internal calibration until confirmed. |
+| `open_export_cc_by_allowed` | **0** | No UniversalCEFR corpus is currently cleared for direct `CC BY 4.0` redistribution. |
+
+For internal difficulty calibration, `apps/admin/src/lib/reference-reviewer.ts` defines a reserved, **non-loginable** institutional reviewer identity **`universalcefr`** (`ref-universalcefr`):
+
+- Role **`teacher`** (never `admin`), **max credibility (`3.0`)** and **max Elo (`2400`)**, **`xp = 0`**, **`public_profile = 0`** (never competes on the human leaderboard and never impersonates a human editor like `pierspad`).
+- Password hash is `locked:no-login`, rejected immediately in `handleLogin` before PBKDF2.
+- `buildReferenceVerdictRecord()` requires a pinned 40-char commit hash, accepts **only** `reference` corpora (never `learner` writing), and tags every verdict note as **text-level difficulty reference only** — answer keys, distractors, and explanations still require human teacher review.

@@ -1422,5 +1422,13 @@
     "status": "done",
     "priority": "medium",
     "notes": "Enriched stance-qualification in sources/en/pilot/C2.json with matched IT/EN table, callouts, and self-check."
+  },
+  {
+    "id": "cefr-rights-matrix",
+    "area": "quality",
+    "title": "Decide reuse rights per corpus and revision",
+    "status": "done",
+    "priority": "high",
+    "notes": "Published docs/universalcefr-rights.json covering all 25 pinned repos (20 research_only_nc, 3 research_only_sa_review, 2 deny_pending_clarification, 0 open_export_cc_by_allowed). Added non-loginable institutional teacher reviewer universalcefr (credibility 3.0, Elo 2400, XP 0, public_profile 0) in apps/admin/src/lib/reference-reviewer.ts."
   }
 ]

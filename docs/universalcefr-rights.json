@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "catalog_source": "docs/universalcefr-catalog.json",
+  "default_policy": "deny",
+  "target_public_license": "CC-BY-4.0",
+  "summary": {
+    "total": 25,
+    "research_only_nc": 20,
+    "research_only_sa_review": 3,
+    "deny_pending_clarification": 2,
+    "open_export_cc_by_allowed": 0,
+    "learner_display_allowed": 0
+  },
+  "datasets": [
+    {
+      "id": "UniversalCEFR/ComplexityMT",
+      "revision": "d3d83ae723fbcbbf13eb3f1a10cc0bd6e6b24ede",
+      "languages": [
+        "ar",
+        "en",
+        "fr",
+        "hi",
+        "nl",
+        "ru"
+      ],
+      "role": "benchmark_mt",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": null,
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": null,
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/caes_es",
+      "revision": "b2519a72c4fe14a51c10cc7a25f1f3f84842771a",
+      "languages": [
+        "es"
+      ],
+      "role": "learner",
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "license_conflict": false,
+      "requires_share_alike": false,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://huggingface.co/datasets/lmvasque/caes, https://galvan.usc.es/caes/search",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/cambridge_exams_en",
+      "revision": "27cb64a28f823e56638a5b029f3716e438311168",
+      "languages": [
+        "en"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://ilexir.co.uk/datasets/index.html",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/cefr_asag_en",
+      "revision": "5a64cc2fd5e3dce90a794a94ab9a5d9bd18ab684",
+      "languages": [
+        "en"
+      ],
+      "role": "learner",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://github.com/anaistack/cefr-asag-corpus",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/cefr_sp_en",
+      "revision": "b78901348bda9f5a823cd3da1f3fcb2dcc6c5725",
+      "languages": [
+        "en"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://github.com/yukiar/CEFR-SP/tree/main/CEFR-SP",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/cople2_pt",
+      "revision": "bb50e5b406bbe668b4922fa872c851d1ac6ca7f8",
+      "languages": [
+        "pt"
+      ],
+      "role": "learner",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://www.clul.ulisboa.pt/en/recurso/corpora-ple",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/elg_cefr_de",
+      "revision": "5f6d8ba9b068906a1df217c756ce2fb6a0b05f84",
+      "languages": [
+        "de"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "license_conflict": false,
+      "requires_share_alike": false,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://www.edia.nl/resources/elg/downloads",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/elg_cefr_en",
+      "revision": "5bcca039738fa3e611847964741234b73405718d",
+      "languages": [
+        "en"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "license_conflict": false,
+      "requires_share_alike": false,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://www.edia.nl/resources/elg/downloads",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/elg_cefr_nl",
+      "revision": "b2c4fed830491f55ff033d924590003053bab573",
+      "languages": [
+        "nl"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "license_conflict": false,
+      "requires_share_alike": false,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://www.edia.nl/resources/elg/downloads",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/elle_et",
+      "revision": "956e50d039b45fbef6898d8b6e0166225f47bd28",
+      "languages": [
+        "et"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-4.0"
+      ],
+      "card_license": "mit",
+      "license_conflict": true,
+      "requires_share_alike": false,
+      "non_commercial": false,
+      "allowed_uses": {
+        "internal_analysis": false,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "deny_pending_clarification",
+      "original_repository": "https://elle.tlu.ee/tools/wordlist",
+      "attribution_required": true,
+      "rationale": "Conflicting license metadata (API tags=['cc-by-4.0'], card=mit); denied by default until rights holder confirms."
+    },
+    {
+      "id": "UniversalCEFR/hablacultura_es",
+      "revision": "14738d1699a01bca7c4a70120268c5554fa74d32",
+      "languages": [
+        "es"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "license_conflict": false,
+      "requires_share_alike": false,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://huggingface.co/datasets/lmvasque/hablacultura, https://hablacultura.com/",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/icle500_en",
+      "revision": "4230a70c3075c2f9cbde55420d8d29cedb875f89",
+      "languages": [
+        "en"
+      ],
+      "role": "learner",
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "license_conflict": false,
+      "requires_share_alike": false,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://dataverse.uclouvain.be/dataset.xhtml?persistentId=doi%3A10.14428%2FDVN%2FRIOSSC",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/kwiqiz_es",
+      "revision": "8c40d064a960dacf23f8daa64a5bd4015d639602",
+      "languages": [
+        "es"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "license_conflict": false,
+      "requires_share_alike": false,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://huggingface.co/datasets/lmvasque/kwiziq, https://www.kwiziq.com/",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/kwiqiz_fr",
+      "revision": "f7daf171b4b7991a235000a5488f6fbef8ce26fa",
+      "languages": [
+        "fr"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "license_conflict": false,
+      "requires_share_alike": false,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://huggingface.co/datasets/lmvasque/kwiziq, https://www.kwiziq.com/",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/learn_welsh_cy",
+      "revision": "3cdc672c60f94d070b31502f04a4919ff7e89e78",
+      "languages": [
+        "cy"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://learnwelsh.cymru/learning/resource-library/?k=Coursebooks&opt=Tags",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/merlin_cs",
+      "revision": "e7f84e74244d68db0e6cbd7f52260dc9e7050b22",
+      "languages": [
+        "cs"
+      ],
+      "role": "learner",
+      "license_tags": [
+        "cc-by-sa-4.0"
+      ],
+      "card_license": "cc-by-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": false,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_sa_review",
+      "original_repository": "https://www.merlin-platform.eu/C_mcorpus.php",
+      "attribution_required": true,
+      "rationale": "ShareAlike license (CC BY-SA 4.0) is not directly compatible with CC BY 4.0 relicensing without preserving ShareAlike terms; hold out of CC BY downloads pending legal review."
+    },
+    {
+      "id": "UniversalCEFR/merlin_de",
+      "revision": "65348beaa3d58f1aa1f7ea5ad518f3bdbcf7fa1a",
+      "languages": [
+        "de"
+      ],
+      "role": "learner",
+      "license_tags": [
+        "cc-by-sa-4.0"
+      ],
+      "card_license": "cc-by-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": false,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_sa_review",
+      "original_repository": "https://www.merlin-platform.eu/C_mcorpus.php",
+      "attribution_required": true,
+      "rationale": "ShareAlike license (CC BY-SA 4.0) is not directly compatible with CC BY 4.0 relicensing without preserving ShareAlike terms; hold out of CC BY downloads pending legal review."
+    },
+    {
+      "id": "UniversalCEFR/merlin_it",
+      "revision": "4779688dc6b353d12a8d1532ec15b4379fb8906d",
+      "languages": [
+        "it"
+      ],
+      "role": "learner",
+      "license_tags": [
+        "cc-by-sa-4.0"
+      ],
+      "card_license": "cc-by-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": false,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_sa_review",
+      "original_repository": "https://www.merlin-platform.eu/C_mcorpus.php",
+      "attribution_required": true,
+      "rationale": "ShareAlike license (CC BY-SA 4.0) is not directly compatible with CC BY 4.0 relicensing without preserving ShareAlike terms; hold out of CC BY downloads pending legal review."
+    },
+    {
+      "id": "UniversalCEFR/peapl2_pt",
+      "revision": "2d9646ca50793072189d7e8311e1ee59a8d8e7a2",
+      "languages": [
+        "pt"
+      ],
+      "role": "learner",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-4.0",
+      "license_conflict": true,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": false,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "deny_pending_clarification",
+      "original_repository": "https://portulanclarin.net/repository/browse/corpus-de-producoes-escritas-de-aprendentes-de-pl2-peapl2/763efcf83b6f11eabf7f02420a0000043204aa81d5c24ddeb2c2521ba2ff27b8/",
+      "attribution_required": true,
+      "rationale": "Conflicting license metadata (API tags=['cc-by-nc-sa-4.0'], card=cc-by-nc-4.0); denied by default until rights holder confirms."
+    },
+    {
+      "id": "UniversalCEFR/readme_ar",
+      "revision": "d7c384288cdb8ea466b0012297907df823a94a30",
+      "languages": [
+        "ar"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://github.com/tareknaous/readme",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/readme_en",
+      "revision": "88ce5b3736bdb666b1f64f738451676b12028a33",
+      "languages": [
+        "en"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://github.com/tareknaous/readme",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/readme_fr",
+      "revision": "f679252e36cae1bd7393b72d787249e87e318b42",
+      "languages": [
+        "fr"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://github.com/tareknaous/readme",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/readme_hi",
+      "revision": "46468d69d8149b90b85710a0d67484541472ea90",
+      "languages": [
+        "hi"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://github.com/tareknaous/readme",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/readme_ru",
+      "revision": "65521465a5f5613349ded21f9ea64324ead35d7c",
+      "languages": [
+        "ru"
+      ],
+      "role": "reference",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://github.com/tareknaous/readme",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    },
+    {
+      "id": "UniversalCEFR/zaebuc_ar",
+      "revision": "a51e514d016a1014e023bfdedab0b3cc7c4610d9",
+      "languages": [
+        "ar"
+      ],
+      "role": "learner",
+      "license_tags": [
+        "cc-by-nc-sa-4.0"
+      ],
+      "card_license": "cc-by-nc-sa-4.0",
+      "license_conflict": false,
+      "requires_share_alike": true,
+      "non_commercial": true,
+      "allowed_uses": {
+        "internal_analysis": true,
+        "learner_display": false,
+        "open_export_cc_by": false
+      },
+      "decision": "research_only_nc",
+      "original_repository": "https://sites.google.com/view/zaebuc/home",
+      "attribution_required": true,
+      "rationale": "NonCommercial restriction prevents inclusion in Poliglotta's CC BY 4.0 public build or /downloads/ exports; permitted only for private, non-redistributed difficulty calibration."
+    }
+  ]
+}

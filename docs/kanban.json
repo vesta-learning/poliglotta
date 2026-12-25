@@ -696,14 +696,6 @@
     "notes": "Build a 15-locale page matrix. Count absent, fallback, stale and reviewed strings separately. Include drawer errors, metadata, accessibility labels and RTL. Verify a suggestion preserves page, locale, source and key. Link the remaining audits."
   },
   {
-    "id": "cefr-rights-matrix",
-    "area": "quality",
-    "title": "Decide reuse rights per corpus and revision",
-    "status": "todo",
-    "priority": "high",
-    "notes": "For every entry in docs/universalcefr-catalog.json verify the primary licence, author, record exceptions, redistribution, translation, commercial use and attribution. Record allowed uses separately for internal analysis, learner display and open exports. Deny missing or conflicting rights by default."
-  },
-  {
     "id": "cefr-cambridge-clearance",
     "area": "quality",
     "title": "Resolve the Cambridge reference collection restrictions",
@@ -717,7 +709,7 @@
     "title": "Build a reproducible reference importer",
     "status": "blocked",
     "priority": "high",
-    "notes": "Requires a cleared subset from cefr-rights-matrix. Read approved pinned revisions only. Preserve language, source ID, label including intermediate bands, document granularity, reference vs learner text and licence. Validate UTF-8, report missing fields and duplicates. Keep raw material out of Git, D1 and public assets until cleared."
+    "notes": "Rights gate documented in docs/universalcefr-rights.json (0 corpora cleared for CC BY 4.0 export; 20 research_only_nc allowed for private non-redistributed calibration only). Use apps/admin/src/lib/reference-reviewer.ts to tag pinned reference verdicts with universalcefr."
   },
   {
     "id": "cefr-learner-privacy",
