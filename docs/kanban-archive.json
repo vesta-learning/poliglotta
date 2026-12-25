@@ -1598,5 +1598,45 @@
     "priority": "medium",
     "title": "Add 3 more verified free German A1 listening links in DE_LISTENING.A1",
     "notes": "Expanded DE_LISTENING.A1 from 3 to 6 verified free external links (HTTP 200 checked: DW Deutschtrainer, DW Beginners Directory, Easy German YouTube). Recorded in sources/de/SOURCES.md and verified in german-course.test.ts."
+  },
+  {
+    "id": "explain-de-batch-4",
+    "area": "i18n",
+    "status": "done",
+    "priority": "medium",
+    "title": "Draft 3 EN A1 explanations in German: definite-article, demonstratives, existence",
+    "notes": "Drafted German translations for definite-article, demonstratives, and existence under sources/en/translations/de/items/ with exact tracker source_hash frontmatter, verbatim English quotes, Markdown tables, and callouts."
+  },
+  {
+    "id": "explain-es-batch-4",
+    "area": "i18n",
+    "status": "done",
+    "priority": "medium",
+    "title": "Draft 3 EN A1 explanations in Spanish: definite-article, demonstratives, existence",
+    "notes": "Drafted Spanish translations for definite-article, demonstratives, and existence under sources/en/translations/es/items/ with exact tracker source_hash frontmatter, verbatim English quotes, Markdown tables, and callouts."
+  },
+  {
+    "id": "explain-fr-batch-4",
+    "area": "i18n",
+    "status": "done",
+    "priority": "medium",
+    "title": "Draft 3 EN A1 explanations in French: definite-article, demonstratives, existence",
+    "notes": "Drafted French translations for definite-article, demonstratives, and existence under sources/en/translations/fr/items/ with exact tracker source_hash frontmatter, verbatim English quotes, Markdown tables, and callouts."
+  },
+  {
+    "id": "credits-coverage",
+    "area": "docs",
+    "title": "Check research credits when adding a source",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added apps/site/test/credits-coverage.test.ts verifying CC BY 4.0 license metadata, canonical https URLs, and UniversalCEFR attribution boundaries across ATTRIBUTIONS.md and all ready/drafted SOURCES.md files."
+  },
+  {
+    "id": "refactor-level-modules-data",
+    "area": "data",
+    "title": "Extract static vocab/listening tables from scripts/studio/level-modules.mjs",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Extracted all EN/DE static vocab (446 words) and listening directories (39 links) out of scripts/studio/level-modules.mjs (1,000+ -> 58 lines) into sources/{en,de}/level-modules.json. Updated build-progress-catalog.mjs to read the JSON files directly."
   }
 ]

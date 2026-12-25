@@ -1,0 +1,3320 @@
+{
+  "vocabulary": {
+    "A1": [
+      {
+        "id": "en-a1-be",
+        "word": "be",
+        "pos": "verb",
+        "it": "essere",
+        "en": "to exist or describe",
+        "example": "I am ready for class."
+      },
+      {
+        "id": "en-a1-have",
+        "word": "have",
+        "pos": "verb",
+        "it": "avere",
+        "en": "to own or hold",
+        "example": "We have two blue notebooks."
+      },
+      {
+        "id": "en-a1-do",
+        "word": "do",
+        "pos": "verb",
+        "it": "fare (azione / ausiliare)",
+        "en": "to perform an action",
+        "example": "Do you live near here?"
+      },
+      {
+        "id": "en-a1-go",
+        "word": "go",
+        "pos": "verb",
+        "it": "andare",
+        "en": "to move to a place",
+        "example": "I go to work by bus."
+      },
+      {
+        "id": "en-a1-get",
+        "word": "get",
+        "pos": "verb",
+        "it": "ottenere / prendere",
+        "en": "to receive or obtain",
+        "example": "Let me get my coat."
+      },
+      {
+        "id": "en-a1-make",
+        "word": "make",
+        "pos": "verb",
+        "it": "fare (creare)",
+        "en": "to create or produce",
+        "example": "She makes coffee every morning."
+      },
+      {
+        "id": "en-a1-know",
+        "word": "know",
+        "pos": "verb",
+        "it": "sapere / conoscere",
+        "en": "to have information about",
+        "example": "I know the answer."
+      },
+      {
+        "id": "en-a1-think",
+        "word": "think",
+        "pos": "verb",
+        "it": "pensare",
+        "en": "to have an opinion or idea",
+        "example": "I think this film is great."
+      },
+      {
+        "id": "en-a1-take",
+        "word": "take",
+        "pos": "verb",
+        "it": "prendere / portare",
+        "en": "to pick up or use transport",
+        "example": "Take an umbrella today."
+      },
+      {
+        "id": "en-a1-see",
+        "word": "see",
+        "pos": "verb",
+        "it": "vedere",
+        "en": "to notice with your eyes",
+        "example": "I see a cat in the garden."
+      },
+      {
+        "id": "en-a1-come",
+        "word": "come",
+        "pos": "verb",
+        "it": "venire",
+        "en": "to move toward the speaker",
+        "example": "Please come into the room."
+      },
+      {
+        "id": "en-a1-want",
+        "word": "want",
+        "pos": "verb",
+        "it": "volere",
+        "en": "to wish for something",
+        "example": "I want a glass of water."
+      },
+      {
+        "id": "en-a1-use",
+        "word": "use",
+        "pos": "verb",
+        "it": "usare",
+        "en": "to do something with a tool",
+        "example": "Can I use your pen?"
+      },
+      {
+        "id": "en-a1-work",
+        "word": "work",
+        "pos": "verb / noun",
+        "it": "lavorare / lavoro",
+        "en": "to do a job",
+        "example": "They work in a hospital."
+      },
+      {
+        "id": "en-a1-time",
+        "word": "time",
+        "pos": "noun",
+        "it": "tempo / ora",
+        "en": "minutes, hours, or occasion",
+        "example": "What time is the train?"
+      },
+      {
+        "id": "en-a1-day",
+        "word": "day",
+        "pos": "noun",
+        "it": "giorno",
+        "en": "a 24-hour period",
+        "example": "Today is a sunny day."
+      },
+      {
+        "id": "en-a1-year",
+        "word": "year",
+        "pos": "noun",
+        "it": "anno",
+        "en": "twelve months",
+        "example": "I travel every year."
+      },
+      {
+        "id": "en-a1-person",
+        "word": "person",
+        "pos": "noun",
+        "it": "persona",
+        "en": "one human being",
+        "example": "She is a very kind person."
+      },
+      {
+        "id": "en-a1-house",
+        "word": "house",
+        "pos": "noun",
+        "it": "casa",
+        "en": "a building where people live",
+        "example": "Our house has a small garden."
+      },
+      {
+        "id": "en-a1-friend",
+        "word": "friend",
+        "pos": "noun",
+        "it": "amico / amica",
+        "en": "someone you like and trust",
+        "example": "Marco is my best friend."
+      },
+      {
+        "id": "en-a1-say",
+        "word": "say",
+        "pos": "verb",
+        "it": "dire",
+        "en": "to speak words",
+        "example": "Please say your name slowly."
+      },
+      {
+        "id": "en-a1-give",
+        "word": "give",
+        "pos": "verb",
+        "it": "dare",
+        "en": "to hand something to someone",
+        "example": "Give me the blue bag, please."
+      },
+      {
+        "id": "en-a1-find",
+        "word": "find",
+        "pos": "verb",
+        "it": "trovare",
+        "en": "to discover where something is",
+        "example": "I cannot find my keys."
+      },
+      {
+        "id": "en-a1-tell",
+        "word": "tell",
+        "pos": "verb",
+        "it": "raccontare / dire a",
+        "en": "to give information to someone",
+        "example": "Tell us about your trip."
+      },
+      {
+        "id": "en-a1-ask",
+        "word": "ask",
+        "pos": "verb",
+        "it": "chiedere",
+        "en": "to put a question to someone",
+        "example": "Ask the teacher for help."
+      },
+      {
+        "id": "en-a1-feel",
+        "word": "feel",
+        "pos": "verb",
+        "it": "sentirsi",
+        "en": "to experience an emotion or state",
+        "example": "I feel tired today."
+      },
+      {
+        "id": "en-a1-leave",
+        "word": "leave",
+        "pos": "verb",
+        "it": "lasciare / partire",
+        "en": "to go away from a place",
+        "example": "We leave home at eight."
+      },
+      {
+        "id": "en-a1-call",
+        "word": "call",
+        "pos": "verb",
+        "it": "chiamare",
+        "en": "to telephone or name someone",
+        "example": "Call me after work."
+      },
+      {
+        "id": "en-a1-people",
+        "word": "people",
+        "pos": "noun (pl)",
+        "it": "persone / gente",
+        "en": "more than one person",
+        "example": "Many people like this park."
+      },
+      {
+        "id": "en-a1-water",
+        "word": "water",
+        "pos": "noun",
+        "it": "acqua",
+        "en": "clear liquid we drink",
+        "example": "Drink plenty of water."
+      },
+      {
+        "id": "en-a1-food",
+        "word": "food",
+        "pos": "noun",
+        "it": "cibo",
+        "en": "things people eat",
+        "example": "Italian food is very popular."
+      },
+      {
+        "id": "en-a1-family",
+        "word": "family",
+        "pos": "noun",
+        "it": "famiglia",
+        "en": "parents, children, and relatives",
+        "example": "My family lives in Milan."
+      },
+      {
+        "id": "en-a1-school",
+        "word": "school",
+        "pos": "noun",
+        "it": "scuola",
+        "en": "a place where students learn",
+        "example": "The school opens at eight thirty."
+      },
+      {
+        "id": "en-a1-city",
+        "word": "city",
+        "pos": "noun",
+        "it": "città",
+        "en": "a large town",
+        "example": "Berlin is a big city."
+      },
+      {
+        "id": "en-a1-book",
+        "word": "book",
+        "pos": "noun",
+        "it": "libro",
+        "en": "pages bound together to read",
+        "example": "This book is easy to read."
+      },
+      {
+        "id": "en-a1-good",
+        "word": "good",
+        "pos": "adj",
+        "it": "buono / bravo",
+        "en": "of high quality or pleasant",
+        "example": "That is a good idea."
+      },
+      {
+        "id": "en-a1-new",
+        "word": "new",
+        "pos": "adj",
+        "it": "nuovo",
+        "en": "not old; recently made",
+        "example": "She has a new bicycle."
+      },
+      {
+        "id": "en-a1-big",
+        "word": "big",
+        "pos": "adj",
+        "it": "grande",
+        "en": "large in size",
+        "example": "They live in a big flat."
+      },
+      {
+        "id": "en-a1-small",
+        "word": "small",
+        "pos": "adj",
+        "it": "piccolo",
+        "en": "little in size",
+        "example": "We have a small kitchen."
+      },
+      {
+        "id": "en-a1-happy",
+        "word": "happy",
+        "pos": "adj",
+        "it": "felice",
+        "en": "feeling pleased or joyful",
+        "example": "I am happy to see you."
+      },
+      {
+        "id": "en-a1-mother",
+        "word": "mother",
+        "pos": "noun",
+        "it": "madre",
+        "en": "a female parent",
+        "example": "My mother works here."
+      },
+      {
+        "id": "en-a1-father",
+        "word": "father",
+        "pos": "noun",
+        "it": "padre",
+        "en": "a male parent",
+        "example": "My father loves music."
+      },
+      {
+        "id": "en-a1-sister",
+        "word": "sister",
+        "pos": "noun",
+        "it": "sorella",
+        "en": "a girl or woman with the same parent as you",
+        "example": "My sister is twelve."
+      },
+      {
+        "id": "en-a1-brother",
+        "word": "brother",
+        "pos": "noun",
+        "it": "fratello",
+        "en": "a boy or man with the same parent as you",
+        "example": "His brother plays tennis."
+      },
+      {
+        "id": "en-a1-child",
+        "word": "child",
+        "pos": "noun",
+        "it": "bambino",
+        "en": "a young person",
+        "example": "The child is asleep."
+      },
+      {
+        "id": "en-a1-baby",
+        "word": "baby",
+        "pos": "noun",
+        "it": "neonato",
+        "en": "a very young child",
+        "example": "The baby is hungry."
+      },
+      {
+        "id": "en-a1-name",
+        "word": "name",
+        "pos": "noun",
+        "it": "nome",
+        "en": "what someone is called",
+        "example": "What is your name?"
+      },
+      {
+        "id": "en-a1-room",
+        "word": "room",
+        "pos": "noun",
+        "it": "stanza",
+        "en": "a part of a building with walls",
+        "example": "My room is small."
+      },
+      {
+        "id": "en-a1-door",
+        "word": "door",
+        "pos": "noun",
+        "it": "porta",
+        "en": "what you open to enter a room",
+        "example": "Please close the door."
+      },
+      {
+        "id": "en-a1-window",
+        "word": "window",
+        "pos": "noun",
+        "it": "finestra",
+        "en": "an opening with glass in a wall",
+        "example": "Open the window, please."
+      },
+      {
+        "id": "en-a1-bed",
+        "word": "bed",
+        "pos": "noun",
+        "it": "letto",
+        "en": "a place to sleep",
+        "example": "The cat is on my bed."
+      },
+      {
+        "id": "en-a1-table",
+        "word": "table",
+        "pos": "noun",
+        "it": "tavolo",
+        "en": "a flat surface with legs",
+        "example": "Lunch is on the table."
+      },
+      {
+        "id": "en-a1-chair",
+        "word": "chair",
+        "pos": "noun",
+        "it": "sedia",
+        "en": "a seat for one person",
+        "example": "Take this chair."
+      },
+      {
+        "id": "en-a1-kitchen",
+        "word": "kitchen",
+        "pos": "noun",
+        "it": "cucina",
+        "en": "a room for cooking",
+        "example": "We eat in the kitchen."
+      },
+      {
+        "id": "en-a1-street",
+        "word": "street",
+        "pos": "noun",
+        "it": "strada",
+        "en": "a road in a town",
+        "example": "I live on this street."
+      },
+      {
+        "id": "en-a1-shop",
+        "word": "shop",
+        "pos": "noun",
+        "it": "negozio",
+        "en": "a place to buy things",
+        "example": "The shop opens at nine."
+      },
+      {
+        "id": "en-a1-bus",
+        "word": "bus",
+        "pos": "noun",
+        "it": "autobus",
+        "en": "a large road vehicle for passengers",
+        "example": "We take the bus to school."
+      },
+      {
+        "id": "en-a1-train",
+        "word": "train",
+        "pos": "noun",
+        "it": "treno",
+        "en": "a vehicle that runs on rails",
+        "example": "Our train is late."
+      },
+      {
+        "id": "en-a1-car",
+        "word": "car",
+        "pos": "noun",
+        "it": "automobile",
+        "en": "a small road vehicle",
+        "example": "My car is blue."
+      },
+      {
+        "id": "en-a1-bike",
+        "word": "bike",
+        "pos": "noun",
+        "it": "bicicletta",
+        "en": "a bicycle",
+        "example": "I ride my bike to work."
+      },
+      {
+        "id": "en-a1-bread",
+        "word": "bread",
+        "pos": "noun",
+        "it": "pane",
+        "en": "food made from flour and water",
+        "example": "We need some bread."
+      },
+      {
+        "id": "en-a1-milk",
+        "word": "milk",
+        "pos": "noun",
+        "it": "latte",
+        "en": "a white drink from cows",
+        "example": "I like milk in my tea."
+      },
+      {
+        "id": "en-a1-egg",
+        "word": "egg",
+        "pos": "noun",
+        "it": "uovo",
+        "en": "food from a hen",
+        "example": "I have an egg for breakfast."
+      },
+      {
+        "id": "en-a1-apple",
+        "word": "apple",
+        "pos": "noun",
+        "it": "mela",
+        "en": "a round fruit",
+        "example": "This apple is sweet."
+      },
+      {
+        "id": "en-a1-rice",
+        "word": "rice",
+        "pos": "noun",
+        "it": "riso",
+        "en": "small grains cooked in water",
+        "example": "We eat rice with fish."
+      },
+      {
+        "id": "en-a1-coffee",
+        "word": "coffee",
+        "pos": "noun",
+        "it": "caffè",
+        "en": "a drink made from roasted beans",
+        "example": "Would you like some coffee?"
+      },
+      {
+        "id": "en-a1-breakfast",
+        "word": "breakfast",
+        "pos": "noun",
+        "it": "colazione",
+        "en": "the first meal of the day",
+        "example": "Breakfast is at eight."
+      },
+      {
+        "id": "en-a1-lunch",
+        "word": "lunch",
+        "pos": "noun",
+        "it": "pranzo",
+        "en": "a midday meal",
+        "example": "We have lunch at school."
+      },
+      {
+        "id": "en-a1-dinner",
+        "word": "dinner",
+        "pos": "noun",
+        "it": "cena",
+        "en": "an evening meal",
+        "example": "Dinner is ready."
+      },
+      {
+        "id": "en-a1-morning",
+        "word": "morning",
+        "pos": "noun",
+        "it": "mattina",
+        "en": "the early part of the day",
+        "example": "I run every morning."
+      },
+      {
+        "id": "en-a1-eat",
+        "word": "eat",
+        "pos": "verb",
+        "it": "mangiare",
+        "en": "to have food",
+        "example": "We eat at six."
+      },
+      {
+        "id": "en-a1-drink",
+        "word": "drink",
+        "pos": "verb",
+        "it": "bere",
+        "en": "to take in liquid",
+        "example": "I drink water."
+      },
+      {
+        "id": "en-a1-sleep",
+        "word": "sleep",
+        "pos": "verb",
+        "it": "dormire",
+        "en": "to rest with your eyes closed",
+        "example": "Babies sleep a lot."
+      },
+      {
+        "id": "en-a1-read",
+        "word": "read",
+        "pos": "verb",
+        "it": "leggere",
+        "en": "to understand written words",
+        "example": "I read every night."
+      },
+      {
+        "id": "en-a1-write",
+        "word": "write",
+        "pos": "verb",
+        "it": "scrivere",
+        "en": "to put words on paper",
+        "example": "Write your name here."
+      },
+      {
+        "id": "en-a1-open",
+        "word": "open",
+        "pos": "verb",
+        "it": "aprire",
+        "en": "to let someone or something in",
+        "example": "Please open your bag."
+      },
+      {
+        "id": "en-a1-close",
+        "word": "close",
+        "pos": "verb",
+        "it": "chiudere",
+        "en": "to shut",
+        "example": "We close the shop at five."
+      },
+      {
+        "id": "en-a1-buy",
+        "word": "buy",
+        "pos": "verb",
+        "it": "comprare",
+        "en": "to pay for something",
+        "example": "Can we buy some bread?"
+      },
+      {
+        "id": "en-a1-walk",
+        "word": "walk",
+        "pos": "verb",
+        "it": "camminare",
+        "en": "to go on foot",
+        "example": "We walk to school."
+      },
+      {
+        "id": "en-a1-listen",
+        "word": "listen",
+        "pos": "verb",
+        "it": "ascoltare",
+        "en": "to pay attention to a sound",
+        "example": "Listen to the music."
+      },
+      {
+        "id": "en-a1-today",
+        "word": "today",
+        "pos": "adverb / noun",
+        "it": "oggi",
+        "en": "on this present day",
+        "example": "We have English class today."
+      },
+      {
+        "id": "en-a1-tomorrow",
+        "word": "tomorrow",
+        "pos": "adverb / noun",
+        "it": "domani",
+        "en": "on the day after today",
+        "example": "See you tomorrow morning."
+      },
+      {
+        "id": "en-a1-yesterday",
+        "word": "yesterday",
+        "pos": "adverb / noun",
+        "it": "ieri",
+        "en": "on the day before today",
+        "example": "I met Anna yesterday."
+      },
+      {
+        "id": "en-a1-week",
+        "word": "week",
+        "pos": "noun",
+        "it": "settimana",
+        "en": "a period of seven days",
+        "example": "There are seven days in a week."
+      },
+      {
+        "id": "en-a1-month",
+        "word": "month",
+        "pos": "noun",
+        "it": "mese",
+        "en": "one of the twelve parts of a year",
+        "example": "My birthday is next month."
+      },
+      {
+        "id": "en-a1-night",
+        "word": "night",
+        "pos": "noun",
+        "it": "notte",
+        "en": "the dark part of each day",
+        "example": "The streets are quiet at night."
+      },
+      {
+        "id": "en-a1-evening",
+        "word": "evening",
+        "pos": "noun",
+        "it": "sera",
+        "en": "the part of the day before night",
+        "example": "We watch a film in the evening."
+      },
+      {
+        "id": "en-a1-home",
+        "word": "home",
+        "pos": "noun",
+        "it": "casa / domicilio",
+        "en": "the place where you live",
+        "example": "I stay home on Sunday."
+      },
+      {
+        "id": "en-a1-money",
+        "word": "money",
+        "pos": "noun (u)",
+        "it": "denaro / soldi",
+        "en": "coins or notes used to pay",
+        "example": "Do you have enough money for the ticket?"
+      },
+      {
+        "id": "en-a1-phone",
+        "word": "phone",
+        "pos": "noun",
+        "it": "telefono",
+        "en": "a device used to call or message",
+        "example": "My phone is on the desk."
+      },
+      {
+        "id": "en-a1-bag",
+        "word": "bag",
+        "pos": "noun",
+        "it": "borsa",
+        "en": "something used to carry things",
+        "example": "Put your keys in the bag."
+      },
+      {
+        "id": "en-a1-key",
+        "word": "key",
+        "pos": "noun",
+        "it": "chiave",
+        "en": "a metal tool that opens a lock",
+        "example": "Here is the key to the door."
+      },
+      {
+        "id": "en-a1-tea",
+        "word": "tea",
+        "pos": "noun (u)",
+        "it": "tè",
+        "en": "a hot drink made from dried leaves",
+        "example": "Would you like green tea?"
+      },
+      {
+        "id": "en-a1-fish",
+        "word": "fish",
+        "pos": "noun",
+        "it": "pesce",
+        "en": "an animal that lives in water",
+        "example": "We cook fresh fish on Friday."
+      },
+      {
+        "id": "en-a1-cold",
+        "word": "cold",
+        "pos": "adj",
+        "it": "freddo",
+        "en": "having a low temperature",
+        "example": "The water is very cold."
+      },
+      {
+        "id": "en-a1-hot",
+        "word": "hot",
+        "pos": "adj",
+        "it": "caldo",
+        "en": "having a high temperature",
+        "example": "Be careful, the soup is hot."
+      },
+      {
+        "id": "en-a1-old",
+        "word": "old",
+        "pos": "adj",
+        "it": "vecchio / anziano",
+        "en": "not new or not young",
+        "example": "This is an old church."
+      },
+      {
+        "id": "en-a1-young",
+        "word": "young",
+        "pos": "adj",
+        "it": "giovane",
+        "en": "in the early part of life",
+        "example": "He is a young doctor."
+      },
+      {
+        "id": "en-a1-easy",
+        "word": "easy",
+        "pos": "adj",
+        "it": "facile",
+        "en": "not hard to do or understand",
+        "example": "The first lesson is easy."
+      },
+      {
+        "id": "en-a1-fast",
+        "word": "fast",
+        "pos": "adj / adverb",
+        "it": "veloce",
+        "en": "moving or happening quickly",
+        "example": "This train is very fast."
+      },
+      {
+        "id": "en-a1-slow",
+        "word": "slow",
+        "pos": "adj",
+        "it": "lento",
+        "en": "not moving or happening quickly",
+        "example": "The traffic is slow today."
+      },
+      {
+        "id": "en-a1-speak",
+        "word": "speak",
+        "pos": "verb",
+        "it": "parlare",
+        "en": "to say words in a language",
+        "example": "Do you speak English?"
+      },
+      {
+        "id": "en-a1-learn",
+        "word": "learn",
+        "pos": "verb",
+        "it": "imparare",
+        "en": "to gain new knowledge or a skill",
+        "example": "I learn five new words each day."
+      },
+      {
+        "id": "en-a1-help",
+        "word": "help",
+        "pos": "verb / noun",
+        "it": "aiutare / aiuto",
+        "en": "to make a task easier for someone",
+        "example": "Can you help me with this box?"
+      },
+      {
+        "id": "en-a1-like",
+        "word": "like",
+        "pos": "verb",
+        "it": "piacere / apprezzare",
+        "en": "to enjoy something or someone",
+        "example": "I like quiet cafés."
+      },
+      {
+        "id": "en-a1-love",
+        "word": "love",
+        "pos": "verb",
+        "it": "amare / adorare",
+        "en": "to care about someone or enjoy deeply",
+        "example": "They love summer holidays."
+      },
+      {
+        "id": "en-a1-need",
+        "word": "need",
+        "pos": "verb",
+        "it": "avere bisogno di",
+        "en": "to require something essential",
+        "example": "We need more paper."
+      },
+      {
+        "id": "en-a1-live",
+        "word": "live",
+        "pos": "verb",
+        "it": "vivere / abitare",
+        "en": "to have your home in a place",
+        "example": "Where do you live?"
+      },
+      {
+        "id": "en-a1-pay",
+        "word": "pay",
+        "pos": "verb",
+        "it": "pagare",
+        "en": "to give money for goods or services",
+        "example": "Can I pay by card?"
+      },
+      {
+        "id": "en-a1-run",
+        "word": "run",
+        "pos": "verb",
+        "it": "correre",
+        "en": "to move fast on your feet",
+        "example": "I run in the park on Saturday."
+      }
+    ],
+    "A2": [
+      {
+        "id": "en-a2-decide",
+        "word": "decide",
+        "pos": "verb",
+        "it": "decidere",
+        "en": "to choose after thinking",
+        "example": "We need to decide soon."
+      },
+      {
+        "id": "en-a2-explain",
+        "word": "explain",
+        "pos": "verb",
+        "it": "spiegare",
+        "en": "to make something clear",
+        "example": "Can you explain this rule?"
+      },
+      {
+        "id": "en-a2-remember",
+        "word": "remember",
+        "pos": "verb",
+        "it": "ricordare",
+        "en": "to keep something in mind",
+        "example": "Remember to lock the door."
+      },
+      {
+        "id": "en-a2-forget",
+        "word": "forget",
+        "pos": "verb",
+        "it": "dimenticare",
+        "en": "to fail to remember",
+        "example": "Do not forget your passport."
+      },
+      {
+        "id": "en-a2-arrive",
+        "word": "arrive",
+        "pos": "verb",
+        "it": "arrivare",
+        "en": "to reach a place",
+        "example": "The train arrives at noon."
+      },
+      {
+        "id": "en-a2-return",
+        "word": "return",
+        "pos": "verb",
+        "it": "tornare / restituire",
+        "en": "to come or give back",
+        "example": "Please return the book on Monday."
+      },
+      {
+        "id": "en-a2-choose",
+        "word": "choose",
+        "pos": "verb",
+        "it": "scegliere",
+        "en": "to pick one option",
+        "example": "Choose the seat by the window."
+      },
+      {
+        "id": "en-a2-compare",
+        "word": "compare",
+        "pos": "verb",
+        "it": "confrontare",
+        "en": "to look at similarities and differences",
+        "example": "Compare the two prices first."
+      },
+      {
+        "id": "en-a2-journey",
+        "word": "journey",
+        "pos": "noun",
+        "it": "viaggio / tragitto",
+        "en": "the act of travelling from A to B",
+        "example": "The journey took two hours."
+      },
+      {
+        "id": "en-a2-advice",
+        "word": "advice",
+        "pos": "noun (u)",
+        "it": "consiglio / consigli",
+        "en": "helpful suggestions (uncountable)",
+        "example": "Thank you for your advice."
+      },
+      {
+        "id": "en-a2-weather",
+        "word": "weather",
+        "pos": "noun (u)",
+        "it": "tempo atmosferico",
+        "en": "sun, rain, wind, or temperature",
+        "example": "The weather is cold today."
+      },
+      {
+        "id": "en-a2-meeting",
+        "word": "meeting",
+        "pos": "noun",
+        "it": "riunione / incontro",
+        "en": "a planned group discussion",
+        "example": "Our meeting starts at ten."
+      },
+      {
+        "id": "en-a2-health",
+        "word": "health",
+        "pos": "noun (u)",
+        "it": "salute",
+        "en": "the state of your body and mind",
+        "example": "Sleep is important for your health."
+      },
+      {
+        "id": "en-a2-habit",
+        "word": "habit",
+        "pos": "noun",
+        "it": "abitudine",
+        "en": "something you do regularly",
+        "example": "Reading daily is a great habit."
+      },
+      {
+        "id": "en-a2-different",
+        "word": "different",
+        "pos": "adj",
+        "it": "diverso",
+        "en": "not the same",
+        "example": "Our plans are very different."
+      },
+      {
+        "id": "en-a2-important",
+        "word": "important",
+        "pos": "adj",
+        "it": "importante",
+        "en": "having great value or effect",
+        "example": "This email is very important."
+      },
+      {
+        "id": "en-a2-possible",
+        "word": "possible",
+        "pos": "adj",
+        "it": "possibile",
+        "en": "able to happen or be done",
+        "example": "Is it possible to pay by card?"
+      },
+      {
+        "id": "en-a2-ready",
+        "word": "ready",
+        "pos": "adj",
+        "it": "pronto",
+        "en": "prepared to start or act",
+        "example": "Are you ready to leave?"
+      },
+      {
+        "id": "en-a2-already",
+        "word": "already",
+        "pos": "adverb",
+        "it": "già",
+        "en": "before now or earlier than expected",
+        "example": "I have already finished lunch."
+      },
+      {
+        "id": "en-a2-however",
+        "word": "however",
+        "pos": "adverb",
+        "it": "tuttavia / però",
+        "en": "used to introduce a contrast",
+        "example": "It rained; however, we walked home."
+      },
+      {
+        "id": "en-a2-ticket",
+        "word": "ticket",
+        "pos": "noun",
+        "it": "biglietto",
+        "en": "a pass for travel or entry",
+        "example": "Keep your ticket until you leave."
+      },
+      {
+        "id": "en-a2-platform",
+        "word": "platform",
+        "pos": "noun",
+        "it": "binario di partenza",
+        "en": "the station area where passengers board",
+        "example": "Our train leaves from platform four."
+      },
+      {
+        "id": "en-a2-luggage",
+        "word": "luggage",
+        "pos": "noun",
+        "it": "bagaglio",
+        "en": "bags for a trip",
+        "example": "How much luggage can I bring?"
+      },
+      {
+        "id": "en-a2-flight",
+        "word": "flight",
+        "pos": "noun",
+        "it": "volo",
+        "en": "a trip by plane",
+        "example": "Our flight takes two hours."
+      },
+      {
+        "id": "en-a2-delay",
+        "word": "delay",
+        "pos": "noun",
+        "it": "ritardo",
+        "en": "extra waiting time",
+        "example": "There was a short delay."
+      },
+      {
+        "id": "en-a2-receipt",
+        "word": "receipt",
+        "pos": "noun",
+        "it": "scontrino",
+        "en": "proof of payment",
+        "example": "Keep the receipt for your shoes."
+      },
+      {
+        "id": "en-a2-price",
+        "word": "price",
+        "pos": "noun",
+        "it": "prezzo",
+        "en": "the amount something costs",
+        "example": "The price includes breakfast."
+      },
+      {
+        "id": "en-a2-change",
+        "word": "change",
+        "pos": "noun",
+        "it": "resto",
+        "en": "money returned after payment",
+        "example": "Here is your change."
+      },
+      {
+        "id": "en-a2-size",
+        "word": "size",
+        "pos": "noun",
+        "it": "taglia",
+        "en": "how large something is",
+        "example": "Do you have a larger size?"
+      },
+      {
+        "id": "en-a2-appointment",
+        "word": "appointment",
+        "pos": "noun",
+        "it": "appuntamento",
+        "en": "an agreed time to meet",
+        "example": "I have a dental appointment."
+      },
+      {
+        "id": "en-a2-headache",
+        "word": "headache",
+        "pos": "noun",
+        "it": "mal di testa",
+        "en": "pain in your head",
+        "example": "I went home with a headache."
+      },
+      {
+        "id": "en-a2-medicine",
+        "word": "medicine",
+        "pos": "noun",
+        "it": "medicina",
+        "en": "something used to treat illness",
+        "example": "Where is my medicine?"
+      },
+      {
+        "id": "en-a2-neighbour",
+        "word": "neighbour",
+        "pos": "noun",
+        "it": "vicino di casa",
+        "en": "someone who lives nearby",
+        "example": "Our new neighbour has a dog."
+      },
+      {
+        "id": "en-a2-address",
+        "word": "address",
+        "pos": "noun",
+        "it": "indirizzo",
+        "en": "where someone lives",
+        "example": "Can I have your address?"
+      },
+      {
+        "id": "en-a2-corner",
+        "word": "corner",
+        "pos": "noun",
+        "it": "angolo",
+        "en": "where two streets meet",
+        "example": "Turn left at the corner."
+      },
+      {
+        "id": "en-a2-bridge",
+        "word": "bridge",
+        "pos": "noun",
+        "it": "ponte",
+        "en": "a way across a river or road",
+        "example": "Walk across the bridge."
+      },
+      {
+        "id": "en-a2-island",
+        "word": "island",
+        "pos": "noun",
+        "it": "isola",
+        "en": "land surrounded by water",
+        "example": "We took a boat to the island."
+      },
+      {
+        "id": "en-a2-lake",
+        "word": "lake",
+        "pos": "noun",
+        "it": "lago",
+        "en": "a large area of water surrounded by land",
+        "example": "They swim in the lake."
+      },
+      {
+        "id": "en-a2-mountain",
+        "word": "mountain",
+        "pos": "noun",
+        "it": "montagna",
+        "en": "a very high area of land",
+        "example": "Snow covered the mountain."
+      },
+      {
+        "id": "en-a2-invitation",
+        "word": "invitation",
+        "pos": "noun",
+        "it": "invito",
+        "en": "a request to join an event",
+        "example": "Thanks for the invitation."
+      },
+      {
+        "id": "en-a2-borrow",
+        "word": "borrow",
+        "pos": "verb",
+        "it": "prendere in prestito",
+        "en": "to take and later return something",
+        "example": "Can I borrow your pen?"
+      },
+      {
+        "id": "en-a2-lend",
+        "word": "lend",
+        "pos": "verb",
+        "it": "prestare",
+        "en": "to give something for a short time",
+        "example": "Can you lend me a coat?"
+      },
+      {
+        "id": "en-a2-carry",
+        "word": "carry",
+        "pos": "verb",
+        "it": "portare",
+        "en": "to hold something while moving",
+        "example": "I can carry both bags."
+      },
+      {
+        "id": "en-a2-miss",
+        "word": "miss",
+        "pos": "verb",
+        "it": "perdere",
+        "en": "to arrive too late for something",
+        "example": "Hurry or we will miss the bus."
+      },
+      {
+        "id": "en-a2-invite",
+        "word": "invite",
+        "pos": "verb",
+        "it": "invitare",
+        "en": "to ask someone to come",
+        "example": "Can we invite Sam?"
+      },
+      {
+        "id": "en-a2-repair",
+        "word": "repair",
+        "pos": "verb",
+        "it": "riparare",
+        "en": "to fix something broken",
+        "example": "They repair bikes here."
+      },
+      {
+        "id": "en-a2-pack",
+        "word": "pack",
+        "pos": "verb",
+        "it": "fare la valigia",
+        "en": "to put things into a bag",
+        "example": "I need to pack tonight."
+      },
+      {
+        "id": "en-a2-order",
+        "word": "order",
+        "pos": "verb",
+        "it": "ordinare",
+        "en": "to ask for food or goods",
+        "example": "Can we order lunch now?"
+      },
+      {
+        "id": "en-a2-wait",
+        "word": "wait",
+        "pos": "verb",
+        "it": "aspettare",
+        "en": "to stay until something happens",
+        "example": "Please wait outside."
+      },
+      {
+        "id": "en-a2-save",
+        "word": "save",
+        "pos": "verb",
+        "it": "risparmiare",
+        "en": "to keep money for later",
+        "example": "We save a little each month."
+      },
+      {
+        "id": "en-a2-passport",
+        "word": "passport",
+        "pos": "noun",
+        "it": "passaporto",
+        "en": "an official travel document",
+        "example": "Check that your passport is still valid."
+      },
+      {
+        "id": "en-a2-suitcase",
+        "word": "suitcase",
+        "pos": "noun",
+        "it": "valigia",
+        "en": "a large case for clothes when travelling",
+        "example": "My suitcase is too heavy to lift."
+      },
+      {
+        "id": "en-a2-station",
+        "word": "station",
+        "pos": "noun",
+        "it": "stazione",
+        "en": "a place where trains or buses stop",
+        "example": "Meet me outside the main station."
+      },
+      {
+        "id": "en-a2-timetable",
+        "word": "timetable",
+        "pos": "noun",
+        "it": "orario (treni/autobus)",
+        "en": "a schedule of departure and arrival times",
+        "example": "Look at the timetable for the next bus."
+      },
+      {
+        "id": "en-a2-route",
+        "word": "route",
+        "pos": "noun",
+        "it": "percorso / strada",
+        "en": "a way from one place to another",
+        "example": "We took the quiet route along the river."
+      },
+      {
+        "id": "en-a2-passenger",
+        "word": "passenger",
+        "pos": "noun",
+        "it": "passeggero",
+        "en": "a person travelling in a vehicle",
+        "example": "Every passenger must show a ticket."
+      },
+      {
+        "id": "en-a2-monthly-pass",
+        "word": "monthly pass",
+        "pos": "noun",
+        "it": "abbonamento / pass",
+        "en": "a travel pass for regular journeys",
+        "example": "A monthly pass saves money on fares."
+      },
+      {
+        "id": "en-a2-fever",
+        "word": "fever",
+        "pos": "noun",
+        "it": "febbre",
+        "en": "a body temperature that is too high",
+        "example": "He stayed in bed with a mild fever."
+      },
+      {
+        "id": "en-a2-cough",
+        "word": "cough",
+        "pos": "noun / verb",
+        "it": "tosse / tossire",
+        "en": "to force air out of your throat loudly",
+        "example": "She has had a dry cough since Monday."
+      },
+      {
+        "id": "en-a2-pharmacy",
+        "word": "pharmacy",
+        "pos": "noun",
+        "it": "farmacia",
+        "en": "a shop where medicine is sold",
+        "example": "The pharmacy closes at seven tonight."
+      },
+      {
+        "id": "en-a2-dentist",
+        "word": "dentist",
+        "pos": "noun",
+        "it": "dentista",
+        "en": "a doctor who cares for teeth",
+        "example": "I visit the dentist twice a year."
+      },
+      {
+        "id": "en-a2-exercise",
+        "word": "exercise",
+        "pos": "noun / verb",
+        "it": "esercizio fisico",
+        "en": "physical activity to stay fit",
+        "example": "Daily exercise improves your mood."
+      },
+      {
+        "id": "en-a2-colleague",
+        "word": "colleague",
+        "pos": "noun",
+        "it": "collega",
+        "en": "a person you work with",
+        "example": "My colleague shared the notes with me."
+      },
+      {
+        "id": "en-a2-manager",
+        "word": "manager",
+        "pos": "noun",
+        "it": "responsabile / direttore",
+        "en": "a person who leads a team",
+        "example": "Our manager approved the holiday request."
+      },
+      {
+        "id": "en-a2-schedule",
+        "word": "schedule",
+        "pos": "noun",
+        "it": "programma / calendario",
+        "en": "a list of planned tasks and times",
+        "example": "The workshop is on Friday’s schedule."
+      },
+      {
+        "id": "en-a2-salary",
+        "word": "salary",
+        "pos": "noun",
+        "it": "stipendio",
+        "en": "regular pay for a job",
+        "example": "They discuss the salary during the interview."
+      },
+      {
+        "id": "en-a2-shift",
+        "word": "shift",
+        "pos": "noun",
+        "it": "turno di lavoro",
+        "en": "a set period of work hours",
+        "example": "She works the morning shift on Mondays."
+      },
+      {
+        "id": "en-a2-interview",
+        "word": "interview",
+        "pos": "noun",
+        "it": "colloquio / intervista",
+        "en": "a formal meeting to ask questions",
+        "example": "His job interview went very well."
+      },
+      {
+        "id": "en-a2-customer",
+        "word": "customer",
+        "pos": "noun",
+        "it": "cliente",
+        "en": "a person who buys goods or services",
+        "example": "The shop assistant helped the customer."
+      },
+      {
+        "id": "en-a2-message",
+        "word": "message",
+        "pos": "noun",
+        "it": "messaggio",
+        "en": "short information sent to someone",
+        "example": "Please leave a message after the tone."
+      },
+      {
+        "id": "en-a2-library",
+        "word": "library",
+        "pos": "noun",
+        "it": "biblioteca",
+        "en": "a place to borrow books for free",
+        "example": "I returned the novel to the library."
+      },
+      {
+        "id": "en-a2-countryside",
+        "word": "countryside",
+        "pos": "noun",
+        "it": "paesaggio",
+        "en": "the view of natural land around you",
+        "example": "The countryside view was peaceful."
+      },
+      {
+        "id": "en-a2-museum",
+        "word": "museum",
+        "pos": "noun",
+        "it": "museo",
+        "en": "a building showing art or history",
+        "example": "Entry to the museum is free on Sundays."
+      },
+      {
+        "id": "en-a2-cross",
+        "word": "cross",
+        "pos": "verb",
+        "it": "attraversare",
+        "en": "to go from one side to the other",
+        "example": "Always look both ways before you cross."
+      },
+      {
+        "id": "en-a2-book-verb",
+        "word": "book",
+        "pos": "verb",
+        "it": "prenotare",
+        "en": "to reserve a seat, table, or room",
+        "example": "We booked a table near the window."
+      },
+      {
+        "id": "en-a2-cancel",
+        "word": "cancel",
+        "pos": "verb",
+        "it": "annullare / disdire",
+        "en": "to decide an event will not happen",
+        "example": "They cancelled the match because of rain."
+      },
+      {
+        "id": "en-a2-deliver",
+        "word": "deliver",
+        "pos": "verb",
+        "it": "consegnare",
+        "en": "to bring goods to a place",
+        "example": "The courier will deliver the parcel tomorrow."
+      },
+      {
+        "id": "en-a2-follow",
+        "word": "follow",
+        "pos": "verb",
+        "it": "seguire",
+        "en": "to go after or obey instructions",
+        "example": "Follow the signs to the exit."
+      },
+      {
+        "id": "en-a2-share",
+        "word": "share",
+        "pos": "verb",
+        "it": "condividere",
+        "en": "to divide or use together with others",
+        "example": "Can we share this taxi to the airport?"
+      },
+      {
+        "id": "en-a2-describe",
+        "word": "describe",
+        "pos": "verb",
+        "it": "descrivere",
+        "en": "to say what someone or something is like",
+        "example": "Describe your hometown in three sentences."
+      }
+    ],
+    "B1": [
+      {
+        "id": "en-b1-afford",
+        "word": "afford",
+        "pos": "verb",
+        "it": "potersi permettere",
+        "en": "to have enough money for",
+        "example": "We cannot afford a larger flat."
+      },
+      {
+        "id": "en-b1-avoid",
+        "word": "avoid",
+        "pos": "verb",
+        "it": "evitare",
+        "en": "to keep away from",
+        "example": "I avoid driving at night."
+      },
+      {
+        "id": "en-b1-behave",
+        "word": "behave",
+        "pos": "verb",
+        "it": "comportarsi",
+        "en": "to act in a particular way",
+        "example": "How do they behave at school?"
+      },
+      {
+        "id": "en-b1-complain",
+        "word": "complain",
+        "pos": "verb",
+        "it": "lamentarsi",
+        "en": "to express dissatisfaction",
+        "example": "Guests often complain about the noise."
+      },
+      {
+        "id": "en-b1-depend",
+        "word": "depend",
+        "pos": "verb",
+        "it": "dipendere",
+        "en": "to rely on",
+        "example": "We depend on public transport."
+      },
+      {
+        "id": "en-b1-earn",
+        "word": "earn",
+        "pos": "verb",
+        "it": "guadagnare",
+        "en": "to receive money for work",
+        "example": "They earn enough to pay rent."
+      },
+      {
+        "id": "en-b1-encourage",
+        "word": "encourage",
+        "pos": "verb",
+        "it": "incoraggiare",
+        "en": "to give someone confidence",
+        "example": "Teachers encourage us to speak."
+      },
+      {
+        "id": "en-b1-improve",
+        "word": "improve",
+        "pos": "verb",
+        "it": "migliorare",
+        "en": "to make better",
+        "example": "I want to improve my writing."
+      },
+      {
+        "id": "en-b1-manage",
+        "word": "manage",
+        "pos": "verb",
+        "it": "riuscire",
+        "en": "to succeed despite difficulty",
+        "example": "Did you manage to finish?"
+      },
+      {
+        "id": "en-b1-offer",
+        "word": "offer",
+        "pos": "verb",
+        "it": "offrire",
+        "en": "to make something available",
+        "example": "We offer free delivery."
+      },
+      {
+        "id": "en-b1-prefer",
+        "word": "prefer",
+        "pos": "verb",
+        "it": "preferire",
+        "en": "to like one thing more",
+        "example": "I prefer tea to coffee."
+      },
+      {
+        "id": "en-b1-promise",
+        "word": "promise",
+        "pos": "verb",
+        "it": "promettere",
+        "en": "to give your word",
+        "example": "I promise to call tomorrow."
+      },
+      {
+        "id": "en-b1-refuse",
+        "word": "refuse",
+        "pos": "verb",
+        "it": "rifiutare",
+        "en": "to say no",
+        "example": "They refuse to give up."
+      },
+      {
+        "id": "en-b1-suggest",
+        "word": "suggest",
+        "pos": "verb",
+        "it": "suggerire",
+        "en": "to propose an idea",
+        "example": "I suggest taking a taxi."
+      },
+      {
+        "id": "en-b1-wonder",
+        "word": "wonder",
+        "pos": "verb",
+        "it": "chiedersi",
+        "en": "to ask yourself",
+        "example": "I wonder why she left."
+      },
+      {
+        "id": "en-b1-opinion",
+        "word": "opinion",
+        "pos": "noun",
+        "it": "opinione",
+        "en": "what someone thinks about a topic",
+        "example": "In my opinion, cycling is faster downtown."
+      },
+      {
+        "id": "en-b1-agree",
+        "word": "agree",
+        "pos": "verb",
+        "it": "essere d’accordo",
+        "en": "to share the same view",
+        "example": "Most colleagues agree with the new plan."
+      },
+      {
+        "id": "en-b1-disagree",
+        "word": "disagree",
+        "pos": "verb",
+        "it": "non essere d’accordo",
+        "en": "to have a different view",
+        "example": "I politely disagree with that point."
+      },
+      {
+        "id": "en-b1-reason",
+        "word": "reason",
+        "pos": "noun",
+        "it": "motivo / ragione",
+        "en": "a cause or explanation for something",
+        "example": "Give one clear reason for your choice."
+      },
+      {
+        "id": "en-b1-advantage",
+        "word": "advantage",
+        "pos": "noun",
+        "it": "vantaggio",
+        "en": "a positive feature or benefit",
+        "example": "Remote work offers a flexible schedule."
+      },
+      {
+        "id": "en-b1-disadvantage",
+        "word": "disadvantage",
+        "pos": "noun",
+        "it": "svantaggio",
+        "en": "a negative feature or drawback",
+        "example": "Long winters are one disadvantage here."
+      },
+      {
+        "id": "en-b1-believe",
+        "word": "believe",
+        "pos": "verb",
+        "it": "credere",
+        "en": "to think something is true",
+        "example": "I believe small changes add up."
+      },
+      {
+        "id": "en-b1-doubt",
+        "word": "doubt",
+        "pos": "verb / noun",
+        "it": "dubitare / dubbio",
+        "en": "to feel uncertain about something",
+        "example": "There is little doubt about the result."
+      },
+      {
+        "id": "en-b1-environment",
+        "word": "environment",
+        "pos": "noun",
+        "it": "ambiente",
+        "en": "the natural world around us",
+        "example": "Cleaner buses protect the local environment."
+      },
+      {
+        "id": "en-b1-climate",
+        "word": "climate",
+        "pos": "noun",
+        "it": "clima",
+        "en": "the typical weather pattern of a region",
+        "example": "The island has a mild coastal climate."
+      },
+      {
+        "id": "en-b1-pollution",
+        "word": "pollution",
+        "pos": "noun (u)",
+        "it": "inquinamento",
+        "en": "harmful waste in air, water, or soil",
+        "example": "Bike lanes help reduce air pollution."
+      },
+      {
+        "id": "en-b1-recycle",
+        "word": "recycle",
+        "pos": "verb",
+        "it": "riciclare",
+        "en": "to process waste for reuse",
+        "example": "Please recycle glass and paper separately."
+      },
+      {
+        "id": "en-b1-energy",
+        "word": "energy",
+        "pos": "noun (u)",
+        "it": "energia",
+        "en": "power used for heat, light, or machines",
+        "example": "Solar panels produce clean energy."
+      },
+      {
+        "id": "en-b1-waste",
+        "word": "waste",
+        "pos": "noun (u)",
+        "it": "rifiuti / spreco",
+        "en": "unwanted material or careless loss",
+        "example": "We aim to cut food waste by half."
+      },
+      {
+        "id": "en-b1-plastic",
+        "word": "plastic",
+        "pos": "noun (u)",
+        "it": "plastica",
+        "en": "a light synthetic material",
+        "example": "Bring a cloth bag instead of plastic."
+      },
+      {
+        "id": "en-b1-forest",
+        "word": "forest",
+        "pos": "noun",
+        "it": "foresta / bosco",
+        "en": "a large area covered with trees",
+        "example": "The trail passes through an old forest."
+      },
+      {
+        "id": "en-b1-wildlife",
+        "word": "wildlife",
+        "pos": "noun (u)",
+        "it": "fauna selvatica",
+        "en": "animals living in natural habitats",
+        "example": "Visitors must respect local wildlife."
+      },
+      {
+        "id": "en-b1-renewable",
+        "word": "renewable",
+        "pos": "adj",
+        "it": "rinnovabile",
+        "en": "able to be replaced naturally",
+        "example": "Wind is a reliable renewable source."
+      },
+      {
+        "id": "en-b1-protect",
+        "word": "protect",
+        "pos": "verb",
+        "it": "proteggere",
+        "en": "to keep safe from harm",
+        "example": "Rules protect rivers from chemical leaks."
+      },
+      {
+        "id": "en-b1-reduce",
+        "word": "reduce",
+        "pos": "verb",
+        "it": "ridurre",
+        "en": "to make smaller in amount",
+        "example": "Turn off lights to reduce electricity use."
+      },
+      {
+        "id": "en-b1-support",
+        "word": "support",
+        "pos": "verb / noun",
+        "it": "sostenere / supporto",
+        "en": "to help or agree with an idea",
+        "example": "Local shops support the community fair."
+      },
+      {
+        "id": "en-b1-solution",
+        "word": "solution",
+        "pos": "noun",
+        "it": "soluzione",
+        "en": "a way of solving a problem",
+        "example": "Sharing rides is one practical solution."
+      },
+      {
+        "id": "en-b1-experience",
+        "word": "experience",
+        "pos": "noun",
+        "it": "esperienza",
+        "en": "knowledge gained by doing something",
+        "example": "Teaching abroad was a useful experience."
+      },
+      {
+        "id": "en-b1-confident",
+        "word": "confident",
+        "pos": "adj",
+        "it": "sicuro di sé",
+        "en": "feeling sure of your ability",
+        "example": "She feels more confident speaking now."
+      },
+      {
+        "id": "en-b1-responsible",
+        "word": "responsible",
+        "pos": "adj",
+        "it": "responsabile",
+        "en": "having a duty to care or act",
+        "example": "Each member is responsible for one task."
+      },
+      {
+        "id": "en-b1-volunteer",
+        "word": "volunteer",
+        "pos": "noun / verb",
+        "it": "volontario / fare volontariato",
+        "en": "to offer unpaid help freely",
+        "example": "He volunteers at the town library."
+      },
+      {
+        "id": "en-b1-viewpoint",
+        "word": "viewpoint",
+        "pos": "noun",
+        "it": "punto di vista",
+        "en": "a particular way of judging something",
+        "example": "Try to see the issue from her viewpoint."
+      },
+      {
+        "id": "en-b1-replace",
+        "word": "replace",
+        "pos": "verb",
+        "it": "sostituire",
+        "en": "to put something else in place of another",
+        "example": "We replaced paper cups with glass mugs."
+      },
+      {
+        "id": "en-b1-notice",
+        "word": "notice",
+        "pos": "verb",
+        "it": "notare",
+        "en": "to become aware of something",
+        "example": "Did you notice the new bus stop?"
+      },
+      {
+        "id": "en-b1-develop",
+        "word": "develop",
+        "pos": "verb",
+        "it": "sviluppare",
+        "en": "to grow or improve gradually",
+        "example": "Reading regularly helps develop vocabulary."
+      }
+    ],
+    "B2": [
+      {
+        "id": "en-b2-approach",
+        "word": "approach",
+        "pos": "noun",
+        "it": "approccio",
+        "en": "a way of tackling a problem",
+        "example": "We tried a different approach."
+      },
+      {
+        "id": "en-b2-assumption",
+        "word": "assumption",
+        "pos": "noun",
+        "it": "supposizione",
+        "en": "an idea accepted without proof",
+        "example": "The plan rests on a risky assumption."
+      },
+      {
+        "id": "en-b2-benefit",
+        "word": "benefit",
+        "pos": "noun",
+        "it": "vantaggio",
+        "en": "a helpful effect",
+        "example": "Flexibility is a major benefit."
+      },
+      {
+        "id": "en-b2-challenge",
+        "word": "challenge",
+        "pos": "noun",
+        "it": "sfida",
+        "en": "a demanding task",
+        "example": "Finding staff remains a challenge."
+      },
+      {
+        "id": "en-b2-concern",
+        "word": "concern",
+        "pos": "noun",
+        "it": "preoccupazione",
+        "en": "a source of worry",
+        "example": "Safety is our main concern."
+      },
+      {
+        "id": "en-b2-demand",
+        "word": "demand",
+        "pos": "noun",
+        "it": "domanda di mercato",
+        "en": "the desire to buy goods",
+        "example": "Demand for bikes has risen."
+      },
+      {
+        "id": "en-b2-evidence",
+        "word": "evidence",
+        "pos": "noun",
+        "it": "prova",
+        "en": "facts supporting a conclusion",
+        "example": "We found no evidence of damage."
+      },
+      {
+        "id": "en-b2-impact",
+        "word": "impact",
+        "pos": "noun",
+        "it": "impatto",
+        "en": "a strong effect",
+        "example": "The strike had little impact."
+      },
+      {
+        "id": "en-b2-income",
+        "word": "income",
+        "pos": "noun",
+        "it": "reddito",
+        "en": "money received regularly",
+        "example": "Rent takes half my income."
+      },
+      {
+        "id": "en-b2-issue",
+        "word": "issue",
+        "pos": "noun",
+        "it": "questione",
+        "en": "a matter for discussion",
+        "example": "We raised the issue at lunch."
+      },
+      {
+        "id": "en-b2-outcome",
+        "word": "outcome",
+        "pos": "noun",
+        "it": "esito",
+        "en": "the result of a process",
+        "example": "Nobody predicted this outcome."
+      },
+      {
+        "id": "en-b2-policy",
+        "word": "policy",
+        "pos": "noun",
+        "it": "linea di condotta",
+        "en": "a formal plan of action",
+        "example": "The school changed its attendance policy."
+      },
+      {
+        "id": "en-b2-pressure",
+        "word": "pressure",
+        "pos": "noun",
+        "it": "pressione",
+        "en": "a force influencing decisions",
+        "example": "She works well under pressure."
+      },
+      {
+        "id": "en-b2-purpose",
+        "word": "purpose",
+        "pos": "noun",
+        "it": "scopo",
+        "en": "the reason for doing something",
+        "example": "What is the purpose of this survey?"
+      },
+      {
+        "id": "en-b2-trend",
+        "word": "trend",
+        "pos": "noun",
+        "it": "tendenza",
+        "en": "a general direction of change",
+        "example": "Sales show an upward trend."
+      },
+      {
+        "id": "en-b2-claim",
+        "word": "claim",
+        "pos": "noun / verb",
+        "it": "affermazione / sostenere",
+        "en": "a statement presented as true",
+        "example": "The article fails to support its main claim."
+      },
+      {
+        "id": "en-b2-argument",
+        "word": "argument",
+        "pos": "noun",
+        "it": "argomentazione",
+        "en": "a connected set of reasons",
+        "example": "Her argument builds on three case studies."
+      },
+      {
+        "id": "en-b2-justify",
+        "word": "justify",
+        "pos": "verb",
+        "it": "giustificare",
+        "en": "to show a decision is reasonable",
+        "example": "Rising costs do not justify poor service."
+      },
+      {
+        "id": "en-b2-evaluate",
+        "word": "evaluate",
+        "pos": "verb",
+        "it": "valutare",
+        "en": "to judge value or quality carefully",
+        "example": "We evaluated all three proposals fairly."
+      },
+      {
+        "id": "en-b2-contradict",
+        "word": "contradict",
+        "pos": "verb",
+        "it": "contraddire",
+        "en": "to state the opposite of something",
+        "example": "The new data contradict the earlier theory."
+      },
+      {
+        "id": "en-b2-confirm",
+        "word": "confirm",
+        "pos": "verb",
+        "it": "confermare",
+        "en": "to show something is accurate",
+        "example": "Two witnesses confirmed the departure time."
+      },
+      {
+        "id": "en-b2-interpret",
+        "word": "interpret",
+        "pos": "verb",
+        "it": "interpretare",
+        "en": "to explain the meaning of something",
+        "example": "Readers may interpret the chart differently."
+      },
+      {
+        "id": "en-b2-bias",
+        "word": "bias",
+        "pos": "noun",
+        "it": "pregiudizio / distorsione",
+        "en": "an unfair tilt in judgment or data",
+        "example": "Small samples often introduce selection bias."
+      },
+      {
+        "id": "en-b2-reliable",
+        "word": "reliable",
+        "pos": "adj",
+        "it": "affidabile",
+        "en": "consistently trustworthy or accurate",
+        "example": "Official records are usually more reliable."
+      },
+      {
+        "id": "en-b2-valid",
+        "word": "valid",
+        "pos": "adj",
+        "it": "valido / fondato",
+        "en": "logically sound and acceptable",
+        "example": "That is a valid concern worth checking."
+      },
+      {
+        "id": "en-b2-criteria",
+        "word": "criteria",
+        "pos": "noun (pl)",
+        "it": "criteri",
+        "en": "standards used to make a decision",
+        "example": "Cost and safety were our main criteria."
+      },
+      {
+        "id": "en-b2-factor",
+        "word": "factor",
+        "pos": "noun",
+        "it": "fattore",
+        "en": "one element that influences a result",
+        "example": "Sleep quality is a key factor in focus."
+      },
+      {
+        "id": "en-b2-consequence",
+        "word": "consequence",
+        "pos": "noun",
+        "it": "conseguenza",
+        "en": "a result of an action or choice",
+        "example": "Every delay has a clear consequence."
+      },
+      {
+        "id": "en-b2-alternative",
+        "word": "alternative",
+        "pos": "noun / adj",
+        "it": "alternativa",
+        "en": "another available option",
+        "example": "Rail is a cleaner alternative to flying."
+      },
+      {
+        "id": "en-b2-drawback",
+        "word": "drawback",
+        "pos": "noun",
+        "it": "inconveniente",
+        "en": "a disadvantage of a plan",
+        "example": "Speed is the main drawback of this method."
+      },
+      {
+        "id": "en-b2-perspective",
+        "word": "perspective",
+        "pos": "noun",
+        "it": "prospettiva",
+        "en": "a broad angle of understanding",
+        "example": "History adds useful perspective to debate."
+      },
+      {
+        "id": "en-b2-framework",
+        "word": "framework",
+        "pos": "noun",
+        "it": "quadro di riferimento",
+        "en": "a structure supporting rules or analysis",
+        "example": "The law sets a clear safety framework."
+      },
+      {
+        "id": "en-b2-relevant",
+        "word": "relevant",
+        "pos": "adj",
+        "it": "pertinente / rilevante",
+        "en": "closely connected to the topic",
+        "example": "Include only relevant evidence in your summary."
+      },
+      {
+        "id": "en-b2-significant",
+        "word": "significant",
+        "pos": "adj",
+        "it": "significativo",
+        "en": "large or important enough to matter",
+        "example": "The survey shows a significant shift."
+      },
+      {
+        "id": "en-b2-sufficient",
+        "word": "sufficient",
+        "pos": "adj",
+        "it": "sufficiente",
+        "en": "enough for a stated purpose",
+        "example": "One interview is not sufficient proof."
+      },
+      {
+        "id": "en-b2-demonstrate",
+        "word": "demonstrate",
+        "pos": "verb",
+        "it": "dimostrare",
+        "en": "to show clearly with proof",
+        "example": "The trials demonstrate steady progress."
+      },
+      {
+        "id": "en-b2-maintain",
+        "word": "maintain",
+        "pos": "verb",
+        "it": "mantenere / affermare",
+        "en": "to keep steady or continue asserting",
+        "example": "They maintain that the fee is fair."
+      },
+      {
+        "id": "en-b2-contrast",
+        "word": "contrast",
+        "pos": "noun / verb",
+        "it": "contrasto / contrapporre",
+        "en": "a clear difference between things",
+        "example": "The contrast between the two maps is stark."
+      },
+      {
+        "id": "en-b2-assess",
+        "word": "assess",
+        "pos": "verb",
+        "it": "esaminare / valutare",
+        "en": "to measure quality or risk",
+        "example": "Inspectors assess every bridge annually."
+      },
+      {
+        "id": "en-b2-emphasise",
+        "word": "emphasise",
+        "pos": "verb",
+        "it": "sottolineare",
+        "en": "to give special importance to",
+        "example": "The guide emphasises clear definitions."
+      },
+      {
+        "id": "en-b2-indicate",
+        "word": "indicate",
+        "pos": "verb",
+        "it": "indicare / segnalare",
+        "en": "to point to a likely fact",
+        "example": "Early figures indicate stable growth."
+      },
+      {
+        "id": "en-b2-debate",
+        "word": "debate",
+        "pos": "noun / verb",
+        "it": "dibattito / discutere",
+        "en": "a structured exchange of opposing views",
+        "example": "The policy sparked a lively public debate."
+      },
+      {
+        "id": "en-b2-limitation",
+        "word": "limitation",
+        "pos": "noun",
+        "it": "limitazione",
+        "en": "a boundary reducing certainty",
+        "example": "Every study should state its limitations."
+      },
+      {
+        "id": "en-b2-source",
+        "word": "source",
+        "pos": "noun",
+        "it": "fonte",
+        "en": "the origin of information or data",
+        "example": "Always check the original source directly."
+      },
+      {
+        "id": "en-b2-summary",
+        "word": "summary",
+        "pos": "noun",
+        "it": "sintesi / riassunto",
+        "en": "a brief statement of main points",
+        "example": "Write a concise summary before the appendix."
+      }
+    ],
+    "C1": [
+      {
+        "id": "en-c1-acknowledge",
+        "word": "acknowledge",
+        "pos": "verb",
+        "it": "riconoscere",
+        "en": "to accept that something is true",
+        "example": "We acknowledge the limitations of our sample."
+      },
+      {
+        "id": "en-c1-allocate",
+        "word": "allocate",
+        "pos": "verb",
+        "it": "assegnare",
+        "en": "to distribute for a purpose",
+        "example": "They allocate funds annually."
+      },
+      {
+        "id": "en-c1-anticipate",
+        "word": "anticipate",
+        "pos": "verb",
+        "it": "prevedere",
+        "en": "to expect in advance",
+        "example": "We anticipate further delays."
+      },
+      {
+        "id": "en-c1-clarify",
+        "word": "clarify",
+        "pos": "verb",
+        "it": "chiarire",
+        "en": "to make easier to understand",
+        "example": "Could you clarify your position?"
+      },
+      {
+        "id": "en-c1-convey",
+        "word": "convey",
+        "pos": "verb",
+        "it": "trasmettere",
+        "en": "to communicate an idea",
+        "example": "The images convey a sense of loss."
+      },
+      {
+        "id": "en-c1-derive",
+        "word": "derive",
+        "pos": "verb",
+        "it": "ricavare",
+        "en": "to obtain from a source",
+        "example": "They derive income from tourism."
+      },
+      {
+        "id": "en-c1-dismiss",
+        "word": "dismiss",
+        "pos": "verb",
+        "it": "respingere",
+        "en": "to reject as unworthy",
+        "example": "We cannot dismiss that possibility."
+      },
+      {
+        "id": "en-c1-enhance",
+        "word": "enhance",
+        "pos": "verb",
+        "it": "potenziare",
+        "en": "to increase quality or value",
+        "example": "The changes enhance readability."
+      },
+      {
+        "id": "en-c1-imply",
+        "word": "imply",
+        "pos": "verb",
+        "it": "sottintendere",
+        "en": "to suggest indirectly",
+        "example": "Silence does not imply consent."
+      },
+      {
+        "id": "en-c1-justify",
+        "word": "justify",
+        "pos": "verb",
+        "it": "giustificare",
+        "en": "to give adequate reasons for",
+        "example": "Can we justify the expense?"
+      },
+      {
+        "id": "en-c1-negotiate",
+        "word": "negotiate",
+        "pos": "verb",
+        "it": "negoziare",
+        "en": "to discuss terms for agreement",
+        "example": "Both parties agreed to negotiate."
+      },
+      {
+        "id": "en-c1-outline",
+        "word": "outline",
+        "pos": "verb",
+        "it": "delineare",
+        "en": "to describe the main features",
+        "example": "Please outline the proposed changes."
+      },
+      {
+        "id": "en-c1-retain",
+        "word": "retain",
+        "pos": "verb",
+        "it": "conservare",
+        "en": "to keep possession of",
+        "example": "Authors retain their rights."
+      },
+      {
+        "id": "en-c1-sustain",
+        "word": "sustain",
+        "pos": "verb",
+        "it": "mantenere",
+        "en": "to keep going over time",
+        "example": "Can we sustain this pace?"
+      },
+      {
+        "id": "en-c1-undermine",
+        "word": "undermine",
+        "pos": "verb",
+        "it": "minare",
+        "en": "to weaken gradually",
+        "example": "Repeated delays undermine confidence."
+      },
+      {
+        "id": "en-c1-compelling",
+        "word": "compelling",
+        "pos": "adj",
+        "it": "convincente",
+        "en": "strongly persuasive and hard to ignore",
+        "example": "They presented a compelling case for reform."
+      },
+      {
+        "id": "en-c1-coherent",
+        "word": "coherent",
+        "pos": "adj",
+        "it": "coerente",
+        "en": "logically connected and easy to follow",
+        "example": "Her essay develops a coherent thesis."
+      },
+      {
+        "id": "en-c1-empirical",
+        "word": "empirical",
+        "pos": "adj",
+        "it": "empirico",
+        "en": "based on observation or experiment",
+        "example": "We need empirical data, not speculation."
+      },
+      {
+        "id": "en-c1-preliminary",
+        "word": "preliminary",
+        "pos": "adj",
+        "it": "preliminare",
+        "en": "early and awaiting confirmation",
+        "example": "These findings remain strictly preliminary."
+      },
+      {
+        "id": "en-c1-robust",
+        "word": "robust",
+        "pos": "adj",
+        "it": "solido / robusto",
+        "en": "resilient and reliable across tests",
+        "example": "The design proved robust under heavy load."
+      },
+      {
+        "id": "en-c1-comprehensive",
+        "word": "comprehensive",
+        "pos": "adj",
+        "it": "esaustivo / completo",
+        "en": "covering all major aspects",
+        "example": "The report gives a comprehensive overview."
+      },
+      {
+        "id": "en-c1-subsequent",
+        "word": "subsequent",
+        "pos": "adj",
+        "it": "successivo",
+        "en": "coming after something in time",
+        "example": "Subsequent drafts fixed the timing error."
+      },
+      {
+        "id": "en-c1-prevailing",
+        "word": "prevailing",
+        "pos": "adj",
+        "it": "prevalente",
+        "en": "most common at a given time",
+        "example": "The results challenge the prevailing view."
+      },
+      {
+        "id": "en-c1-mitigate",
+        "word": "mitigate",
+        "pos": "verb",
+        "it": "mitigare / attenuare",
+        "en": "to reduce severity or harm",
+        "example": "Clear rules help mitigate operational risk."
+      },
+      {
+        "id": "en-c1-corroborate",
+        "word": "corroborate",
+        "pos": "verb",
+        "it": "corroborare",
+        "en": "to support with independent evidence",
+        "example": "Later tests corroborated the initial reading."
+      },
+      {
+        "id": "en-c1-facilitate",
+        "word": "facilitate",
+        "pos": "verb",
+        "it": "agevolare / facilitare",
+        "en": "to make a process smoother",
+        "example": "Short checklists facilitate peer review."
+      },
+      {
+        "id": "en-c1-attribute",
+        "word": "attribute",
+        "pos": "verb",
+        "it": "attribuire",
+        "en": "to assign a cause or author to",
+        "example": "Analysts attribute the dip to higher fares."
+      },
+      {
+        "id": "en-c1-comply",
+        "word": "comply",
+        "pos": "verb",
+        "it": "conformarsi / rispettare",
+        "en": "to act according to a rule",
+        "example": "All exports must comply with the licence."
+      },
+      {
+        "id": "en-c1-deviate",
+        "word": "deviate",
+        "pos": "verb",
+        "it": "discostarsi",
+        "en": "to move away from a standard",
+        "example": "Two sites deviated from the agreed format."
+      },
+      {
+        "id": "en-c1-endorse",
+        "word": "endorse",
+        "pos": "verb",
+        "it": "approvare / avallare",
+        "en": "to express formal support for",
+        "example": "The committee declined to endorse the bill."
+      },
+      {
+        "id": "en-c1-exemplify",
+        "word": "exemplify",
+        "pos": "verb",
+        "it": "esemplificare",
+        "en": "to serve as a clear example of",
+        "example": "This clause exemplifies formal register."
+      },
+      {
+        "id": "en-c1-hamper",
+        "word": "hamper",
+        "pos": "verb",
+        "it": "ostacolare",
+        "en": "to slow down or restrict progress",
+        "example": "Missing logs hampered the investigation."
+      },
+      {
+        "id": "en-c1-reconcile",
+        "word": "reconcile",
+        "pos": "verb",
+        "it": "conciliare / riconciliare",
+        "en": "to make conflicting accounts compatible",
+        "example": "We could not reconcile the two totals."
+      },
+      {
+        "id": "en-c1-scrutinise",
+        "word": "scrutinise",
+        "pos": "verb",
+        "it": "esaminare attentamente",
+        "en": "to inspect closely and critically",
+        "example": "Auditors scrutinise every expense claim."
+      },
+      {
+        "id": "en-c1-substantiate",
+        "word": "substantiate",
+        "pos": "verb",
+        "it": "comprovare / sostanziare",
+        "en": "to back up with firm proof",
+        "example": "Please substantiate that figure with a source."
+      },
+      {
+        "id": "en-c1-trigger",
+        "word": "trigger",
+        "pos": "verb / noun",
+        "it": "innescare / fattore scatenante",
+        "en": "to cause an event to start",
+        "example": "A late edit triggered the full rebuild."
+      },
+      {
+        "id": "en-c1-warrant",
+        "word": "warrant",
+        "pos": "verb",
+        "it": "giustificare / richiedere",
+        "en": "to make an action necessary or justified",
+        "example": "Minor typos do not warrant a rewrite."
+      },
+      {
+        "id": "en-c1-ambiguity",
+        "word": "ambiguity",
+        "pos": "noun",
+        "it": "ambiguità",
+        "en": "the presence of multiple readings",
+        "example": "Plain syntax reduces legal ambiguity."
+      },
+      {
+        "id": "en-c1-consensus",
+        "word": "consensus",
+        "pos": "noun",
+        "it": "consenso",
+        "en": "broad agreement among a group",
+        "example": "The panel reached consensus on the rubric."
+      },
+      {
+        "id": "en-c1-constraint",
+        "word": "constraint",
+        "pos": "noun",
+        "it": "vincolo / limite",
+        "en": "a condition that limits action",
+        "example": "Budget remains our tightest constraint."
+      },
+      {
+        "id": "en-c1-discrepancy",
+        "word": "discrepancy",
+        "pos": "noun",
+        "it": "discrepanza",
+        "en": "an unexpected difference between records",
+        "example": "Check the discrepancy in row forty."
+      },
+      {
+        "id": "en-c1-implication",
+        "word": "implication",
+        "pos": "noun",
+        "it": "implicazione",
+        "en": "a likely consequence or indirect meaning",
+        "example": "Consider the implication for older devices."
+      },
+      {
+        "id": "en-c1-nuance",
+        "word": "nuance",
+        "pos": "noun",
+        "it": "sfumatura",
+        "en": "a subtle shade of meaning",
+        "example": "Direct translation often loses tonal nuance."
+      },
+      {
+        "id": "en-c1-rationale",
+        "word": "rationale",
+        "pos": "noun",
+        "it": "motivazione logica",
+        "en": "the reasoned basis for a choice",
+        "example": "Document the rationale in the review note."
+      },
+      {
+        "id": "en-c1-threshold",
+        "word": "threshold",
+        "pos": "noun",
+        "it": "soglia",
+        "en": "the point where a new effect starts",
+        "example": "Raise an alert at the seventy-percent threshold."
+      }
+    ],
+    "C2": [
+      {
+        "id": "en-c2-ambivalent",
+        "word": "ambivalent",
+        "pos": "adj",
+        "it": "combattuto",
+        "en": "having conflicting feelings",
+        "example": "She remains ambivalent about leaving."
+      },
+      {
+        "id": "en-c2-arbitrary",
+        "word": "arbitrary",
+        "pos": "adj",
+        "it": "arbitrario",
+        "en": "lacking a consistent reason",
+        "example": "The distinction seems arbitrary."
+      },
+      {
+        "id": "en-c2-cursory",
+        "word": "cursory",
+        "pos": "adj",
+        "it": "superficiale",
+        "en": "done quickly without much care",
+        "example": "A cursory glance revealed several errors."
+      },
+      {
+        "id": "en-c2-elusive",
+        "word": "elusive",
+        "pos": "adj",
+        "it": "sfuggente",
+        "en": "hard to identify or achieve",
+        "example": "A lasting agreement proved elusive."
+      },
+      {
+        "id": "en-c2-equivocal",
+        "word": "equivocal",
+        "pos": "adj",
+        "it": "ambiguo",
+        "en": "open to conflicting interpretations",
+        "example": "The findings remain equivocal."
+      },
+      {
+        "id": "en-c2-flawed",
+        "word": "flawed",
+        "pos": "adj",
+        "it": "imperfetto",
+        "en": "containing a defect",
+        "example": "The argument is fundamentally flawed."
+      },
+      {
+        "id": "en-c2-inadvertent",
+        "word": "inadvertent",
+        "pos": "adj",
+        "it": "involontario",
+        "en": "unintentional",
+        "example": "An inadvertent omission changed the meaning."
+      },
+      {
+        "id": "en-c2-incongruous",
+        "word": "incongruous",
+        "pos": "adj",
+        "it": "fuori luogo",
+        "en": "out of keeping with the surroundings",
+        "example": "The neon sign looked incongruous in the chapel."
+      },
+      {
+        "id": "en-c2-meticulous",
+        "word": "meticulous",
+        "pos": "adj",
+        "it": "scrupoloso",
+        "en": "extremely attentive to detail",
+        "example": "She kept meticulous records."
+      },
+      {
+        "id": "en-c2-negligible",
+        "word": "negligible",
+        "pos": "adj",
+        "it": "trascurabile",
+        "en": "too small to matter",
+        "example": "The difference was negligible."
+      },
+      {
+        "id": "en-c2-plausible",
+        "word": "plausible",
+        "pos": "adj",
+        "it": "verosimile",
+        "en": "apparently reasonable",
+        "example": "They offered a plausible explanation."
+      },
+      {
+        "id": "en-c2-redundant",
+        "word": "redundant",
+        "pos": "adj",
+        "it": "superfluo",
+        "en": "no longer needed",
+        "example": "The update made that step redundant."
+      },
+      {
+        "id": "en-c2-scrupulous",
+        "word": "scrupulous",
+        "pos": "adj",
+        "it": "coscienzioso",
+        "en": "careful to act fairly and correctly",
+        "example": "He was scrupulous about crediting sources."
+      },
+      {
+        "id": "en-c2-tentative",
+        "word": "tentative",
+        "pos": "adj",
+        "it": "provvisorio",
+        "en": "subject to later confirmation",
+        "example": "We reached a tentative agreement."
+      },
+      {
+        "id": "en-c2-untenable",
+        "word": "untenable",
+        "pos": "adj",
+        "it": "insostenibile",
+        "en": "impossible to defend",
+        "example": "Her position became untenable."
+      },
+      {
+        "id": "en-c2-tenuous",
+        "word": "tenuous",
+        "pos": "adj",
+        "it": "labile / debole",
+        "en": "very weak or poorly supported",
+        "example": "The link between the two events is tenuous."
+      },
+      {
+        "id": "en-c2-specious",
+        "word": "specious",
+        "pos": "adj",
+        "it": "specioso / ingannevole",
+        "en": "seemingly true yet actually flawed",
+        "example": "That comparison rests on a specious analogy."
+      },
+      {
+        "id": "en-c2-salient",
+        "word": "salient",
+        "pos": "adj",
+        "it": "saliente / essenziale",
+        "en": "most noticeable or important",
+        "example": "Focus on the three most salient findings."
+      },
+      {
+        "id": "en-c2-cogent",
+        "word": "cogent",
+        "pos": "adj",
+        "it": "stringente / incisivo",
+        "en": "clear, logical, and convincing",
+        "example": "She delivered a cogent rebuttal in five lines."
+      },
+      {
+        "id": "en-c2-trenchant",
+        "word": "trenchant",
+        "pos": "adj",
+        "it": "tagliente / acuto",
+        "en": "vigorous and sharply articulated",
+        "example": "The review offered a trenchant critique."
+      },
+      {
+        "id": "en-c2-unequivocal",
+        "word": "unequivocal",
+        "pos": "adj",
+        "it": "inequivocabile",
+        "en": "leaving zero room for doubt",
+        "example": "The instruction was unequivocal."
+      },
+      {
+        "id": "en-c2-circumspect",
+        "word": "circumspect",
+        "pos": "adj",
+        "it": "circospetto / prudente",
+        "en": "cautious about risks or claims",
+        "example": "Researchers remained circumspect about timing."
+      },
+      {
+        "id": "en-c2-oblique",
+        "word": "oblique",
+        "pos": "adj",
+        "it": "obliquo / indiretto",
+        "en": "not stated directly or plainly",
+        "example": "His remark was an oblique reference to cuts."
+      },
+      {
+        "id": "en-c2-ostensible",
+        "word": "ostensible",
+        "pos": "adj",
+        "it": "apparente / dichiarato",
+        "en": "stated as true though possibly not",
+        "example": "The ostensible reason masked a delay."
+      },
+      {
+        "id": "en-c2-tangential",
+        "word": "tangential",
+        "pos": "adj",
+        "it": "marginale / tangenziale",
+        "en": "only loosely related to the point",
+        "example": "Leave tangential remarks for the footnote."
+      },
+      {
+        "id": "en-c2-disparate",
+        "word": "disparate",
+        "pos": "adj",
+        "it": "disparato / eterogeneo",
+        "en": "fundamentally different in kind",
+        "example": "The archive blends disparate source formats."
+      },
+      {
+        "id": "en-c2-ubiquitous",
+        "word": "ubiquitous",
+        "pos": "adj",
+        "it": "onnipresente",
+        "en": "found almost everywhere",
+        "example": "QR codes have become ubiquitous in stations."
+      },
+      {
+        "id": "en-c2-anomalous",
+        "word": "anomalous",
+        "pos": "adj",
+        "it": "anomalo",
+        "en": "departing sharply from the norm",
+        "example": "Flag any anomalous reading for re-testing."
+      },
+      {
+        "id": "en-c2-concomitant",
+        "word": "concomitant",
+        "pos": "adj",
+        "it": "concomitante",
+        "en": "naturally occurring alongside something",
+        "example": "Growth brought concomitant storage demands."
+      },
+      {
+        "id": "en-c2-provisional",
+        "word": "provisional",
+        "pos": "adj",
+        "it": "provvisorio",
+        "en": "accepted temporarily pending review",
+        "example": "Treat these bands as strictly provisional."
+      },
+      {
+        "id": "en-c2-intractable",
+        "word": "intractable",
+        "pos": "adj",
+        "it": "intrattabile / irrisolvibile",
+        "en": "extremely difficult to solve",
+        "example": "Legacy schema drift proved intractable."
+      },
+      {
+        "id": "en-c2-recalcitrant",
+        "word": "recalcitrant",
+        "pos": "adj",
+        "it": "riluttante / restio",
+        "en": "stubbornly resistant to authority",
+        "example": "A recalcitrant bug defied three patches."
+      },
+      {
+        "id": "en-c2-fastidious",
+        "word": "fastidious",
+        "pos": "adj",
+        "it": "scrupoloso / esigente",
+        "en": "paying extreme care to precision",
+        "example": "She is fastidious about source citations."
+      },
+      {
+        "id": "en-c2-perspicacious",
+        "word": "perspicacious",
+        "pos": "adj",
+        "it": "perspicace / acuto",
+        "en": "quick to notice subtle truths",
+        "example": "A perspicacious reader spotted the shift."
+      },
+      {
+        "id": "en-c2-verisimilitude",
+        "word": "verisimilitude",
+        "pos": "noun",
+        "it": "verosimiglianza",
+        "en": "the appearance of being true",
+        "example": "Concrete dialogue adds verisimilitude."
+      },
+      {
+        "id": "en-c2-caveat",
+        "word": "caveat",
+        "pos": "noun",
+        "it": "riserva / avvertenza",
+        "en": "a qualifying warning or limit",
+        "example": "Read the figure with one crucial caveat."
+      },
+      {
+        "id": "en-c2-corollary",
+        "word": "corollary",
+        "pos": "noun",
+        "it": "corollario",
+        "en": "a direct natural consequence",
+        "example": "Shorter payloads bring an obvious corollary."
+      },
+      {
+        "id": "en-c2-dichotomy",
+        "word": "dichotomy",
+        "pos": "noun",
+        "it": "dicotomia",
+        "en": "a sharp split into two opposites",
+        "example": "Avoid a false dichotomy between speed and rigor."
+      },
+      {
+        "id": "en-c2-equanimity",
+        "word": "equanimity",
+        "pos": "noun",
+        "it": "equilibrio / calma",
+        "en": "calm composure under pressure",
+        "example": "He fielded tough questions with equanimity."
+      },
+      {
+        "id": "en-c2-exegesis",
+        "word": "exegesis",
+        "pos": "noun",
+        "it": "esegesi",
+        "en": "close critical explanation of a text",
+        "example": "The note offers a brief exegesis of scope."
+      },
+      {
+        "id": "en-c2-hyperbole",
+        "word": "hyperbole",
+        "pos": "noun",
+        "it": "iperbole",
+        "en": "deliberate exaggeration for effect",
+        "example": "Strip hyperbole from technical summaries."
+      },
+      {
+        "id": "en-c2-litotes",
+        "word": "litotes",
+        "pos": "noun",
+        "it": "litote",
+        "en": "understatement using negated opposite",
+        "example": "“Not unhelpful” is a classic litotes."
+      },
+      {
+        "id": "en-c2-prevaricate",
+        "word": "prevaricate",
+        "pos": "verb",
+        "it": "tergiversare",
+        "en": "to avoid giving a direct answer",
+        "example": "Officials chose to prevaricate on deadlines."
+      },
+      {
+        "id": "en-c2-obfuscate",
+        "word": "obfuscate",
+        "pos": "verb",
+        "it": "offuscare / confondere",
+        "en": "to make deliberately unclear",
+        "example": "Dense jargon can obfuscate simple errors."
+      },
+      {
+        "id": "en-c2-elucidate",
+        "word": "elucidate",
+        "pos": "verb",
+        "it": "chiarire / delucidare",
+        "en": "to explain clearly and thoroughly",
+        "example": "Examples elucidate subtle modal contrasts."
+      }
+    ]
+  },
+  "listening": {
+    "A1": [
+      {
+        "id": "en-listen-a1-bc",
+        "title": "British Council — A1 Listening",
+        "provider": "British Council LearnEnglish",
+        "url": "https://learnenglish.britishcouncil.org/skills/listening/a1-listening",
+        "type": "dialogues",
+        "category": "audio",
+        "it": "Dialoghi brevi e lenti su presentazioni, shopping e situazioni quotidiane, con attività di comprensione.",
+        "en": "Short, slow dialogues on introductions, shopping, and daily situations with comprehension tasks.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-a1-voa",
+        "title": "VOA Learning English — Let's Learn English (Level 1)",
+        "provider": "VOA Learning English",
+        "url": "https://learningenglish.voanews.com/p/5609.html",
+        "type": "video course",
+        "category": "video",
+        "it": "Corso video per principianti in inglese americano con ritmo rallentato e frasi di base per la vita quotidiana.",
+        "en": "Beginner American English video series spoken at a slower pace with core everyday phrases.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-a1-bbc",
+        "title": "BBC Learning English — Beginner Course",
+        "provider": "BBC Learning English",
+        "url": "https://www.bbc.co.uk/learningenglish/english/easy_course",
+        "type": "course",
+        "category": "audio",
+        "it": "Percorso introduttivo gratuito della BBC con brevi ascolti, pronuncia chiara e lessico ad alta frequenza.",
+        "en": "Free BBC introductory course featuring short audio clips, clear pronunciation, and core vocabulary.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-a1-starting-out",
+        "title": "British Council — Starting Out",
+        "provider": "British Council LearnEnglish",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/general/video-series/starting-out",
+        "type": "video",
+        "category": "video",
+        "it": "Dialoghi quotidiani per principianti.",
+        "en": "Everyday dialogues for beginners.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-a1-film-finding-nemo",
+        "title": "Finding Nemo (2003)",
+        "provider": "IMDb",
+        "url": "https://www.imdb.com/title/tt0266543/",
+        "type": "film",
+        "category": "film",
+        "it": "Brevi scambi con supporto visivo. Potrebbe richiedere acquisto o abbonamento.",
+        "en": "Short exchanges with visual context. May require purchase or subscription.",
+        "license": "Copyrighted film; catalog link only"
+      }
+    ],
+    "A2": [
+      {
+        "id": "en-listen-a2-bc",
+        "title": "British Council — A2 Listening",
+        "provider": "British Council LearnEnglish",
+        "url": "https://learnenglish.britishcouncil.org/skills/listening/a2-listening",
+        "type": "dialogues",
+        "category": "audio",
+        "it": "Conversazioni brevi, annunci e messaggi vocali chiari su routine, viaggi e lavoro di base.",
+        "en": "Short conversations, announcements, and clear voice messages on routines, travel, and basic work.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-a2-voa",
+        "title": "VOA Learning English — Let’s Learn English (Level 2)",
+        "provider": "VOA Learning English",
+        "url": "https://learningenglish.voanews.com/p/6765.html",
+        "type": "audio & video",
+        "category": "video",
+        "it": "Storie ed episodi brevi parlati lentamente in inglese americano per consolidare il lessico elementare.",
+        "en": "Short stories and episodes spoken slowly in American English to consolidate elementary vocabulary.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-a2-bbc-tews",
+        "title": "BBC Learning English — The English We Speak",
+        "provider": "BBC Learning English",
+        "url": "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak",
+        "type": "podcast",
+        "category": "audio",
+        "it": "Puntate di 2-3 minuti dedicate alle espressioni idiomatiche più comuni dell’inglese parlato quotidiano.",
+        "en": "Two-to-three-minute episodes introducing common idioms and phrases used in everyday spoken English.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-a2-elllo",
+        "title": "ELLLO — Listening lessons",
+        "provider": "ELLLO",
+        "url": "https://www.elllo.org/",
+        "type": "audio",
+        "category": "audio",
+        "it": "Registrazioni per esercitare la comprensione.",
+        "en": "Recordings for listening practice.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-a2-film-toy-story",
+        "title": "Toy Story (1995)",
+        "provider": "IMDb",
+        "url": "https://www.imdb.com/title/tt0114709/",
+        "type": "film",
+        "category": "film",
+        "it": "Richieste semplici e descrizioni. Potrebbe richiedere acquisto o abbonamento.",
+        "en": "Simple requests and descriptions. May require purchase or subscription.",
+        "license": "Copyrighted film; catalog link only"
+      }
+    ],
+    "B1": [
+      {
+        "id": "en-listen-b1-bc",
+        "title": "British Council — B1 Listening",
+        "provider": "British Council LearnEnglish",
+        "url": "https://learnenglish.britishcouncil.org/skills/listening/b1-listening",
+        "type": "interviews",
+        "category": "audio",
+        "it": "Telefonate, brevi riunioni e interviste in inglese standard per cogliere i punti principali del discorso.",
+        "en": "Phone calls, short meetings, and interviews in standard English focused on main points.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-b1-bbc-6min",
+        "title": "BBC Learning English — 6 Minute English",
+        "provider": "BBC Learning English",
+        "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english",
+        "type": "podcast",
+        "category": "audio",
+        "it": "Discussioni settimanali di 6 minuti su scienza, società e cultura con focus sul lessico chiave.",
+        "en": "Weekly six-minute discussions on science, society, and culture with targeted key vocabulary.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-b1-voa",
+        "title": "VOA Learning English — As It Is",
+        "provider": "VOA Learning English",
+        "url": "https://learningenglish.voanews.com/z/3521",
+        "type": "news audio",
+        "category": "audio",
+        "it": "Notizie e approfondimenti in inglese americano intermedio con ritmo controllato e lessico spiegato.",
+        "en": "News and feature reports in intermediate American English with measured pacing and explained terms.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-b1-word-on-the-street",
+        "title": "British Council — Word on the Street",
+        "provider": "British Council LearnEnglish",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/general/video-series/word-street",
+        "type": "video",
+        "category": "video",
+        "it": "Scene e spiegazioni sull’inglese quotidiano.",
+        "en": "Scenes and explanations on everyday English.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-b1-film-the-terminal",
+        "title": "The Terminal (2004)",
+        "provider": "IMDb",
+        "url": "https://www.imdb.com/title/tt0362227/",
+        "type": "film",
+        "category": "film",
+        "it": "Viaggi e interazioni pratiche. Potrebbe richiedere acquisto o abbonamento.",
+        "en": "Travel and practical interactions. May require purchase or subscription.",
+        "license": "Copyrighted film; catalog link only"
+      }
+    ],
+    "B2": [
+      {
+        "id": "en-listen-b2-bc",
+        "title": "British Council — B2 Listening",
+        "provider": "British Council LearnEnglish",
+        "url": "https://learnenglish.britishcouncil.org/skills/listening/b2-listening",
+        "type": "lectures",
+        "category": "audio",
+        "it": "Trasmissioni, presentazioni e lezioni più estese su argomenti astratti, culturali o professionali.",
+        "en": "Extended broadcasts, presentations, and lectures covering abstract, cultural, or professional topics.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-b2-bbc-news",
+        "title": "BBC Learning English — News Review",
+        "provider": "BBC Learning English",
+        "url": "https://www.bbc.co.uk/learningenglish/english/course/newsreview",
+        "type": "news audio",
+        "category": "audio",
+        "it": "Analisi dei titoli della settimana per padroneggiare il registro giornalistico e il lessico di attualità.",
+        "en": "Weekly breakdown of global headlines to master journalistic register and current-affairs vocabulary.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-b2-teded",
+        "title": "TED-Ed — Animated Lessons",
+        "provider": "TED-Ed",
+        "url": "https://ed.ted.com/lessons",
+        "type": "video lessons",
+        "category": "video",
+        "it": "Brevi video educativi animati con ritmo naturale su scienza, storia, filosofia e cultura generale.",
+        "en": "Short animated educational videos at natural speed covering science, history, philosophy, and culture.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-b2-britain-great",
+        "title": "British Council — Britain is GREAT",
+        "provider": "British Council LearnEnglish",
+        "url": "https://learnenglish.britishcouncil.org/free-resources/general/video-series/britain-great",
+        "type": "video",
+        "category": "video",
+        "it": "Approfondimenti sulla cultura britannica.",
+        "en": "Explorations of British culture.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-b2-film-kings-speech",
+        "title": "The King's Speech (2010)",
+        "provider": "IMDb",
+        "url": "https://www.imdb.com/title/tt1504320/",
+        "type": "film",
+        "category": "film",
+        "it": "Dialogo formale, ritmo e registro. Potrebbe richiedere acquisto o abbonamento.",
+        "en": "Formal dialogue, speech rhythm and register. May require purchase or subscription.",
+        "license": "Copyrighted film; catalog link only"
+      }
+    ],
+    "C1": [
+      {
+        "id": "en-listen-c1-bc",
+        "title": "British Council — C1 Listening",
+        "provider": "British Council LearnEnglish",
+        "url": "https://learnenglish.britishcouncil.org/skills/listening/c1-listening",
+        "type": "academic",
+        "category": "audio",
+        "it": "Conferenze accademiche, dibattiti e interviste approfondite con lessico complesso e sfumature di registro.",
+        "en": "Academic lectures, debates, and in-depth interviews featuring complex vocabulary and register shifts.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-c1-npr-shortwave",
+        "title": "NPR — Short Wave",
+        "provider": "NPR",
+        "url": "https://www.npr.org/podcasts/510351/short-wave",
+        "type": "podcast",
+        "category": "audio",
+        "it": "Podcast quotidiano di divulgazione scientifica in inglese americano autentico e ritmo naturale.",
+        "en": "Daily science podcast delivered in authentic American English at natural broadcast speed.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-c1-teded",
+        "title": "TED-Ed — Science & Technology Lessons",
+        "provider": "TED-Ed",
+        "url": "https://ed.ted.com/lessons?category=science-technology",
+        "type": "video lessons",
+        "category": "video",
+        "it": "Lezioni animate di taglio accademico e divulgativo con lessico specialistico e domande critiche.",
+        "en": "Academic-style animated lessons featuring specialized terminology and critical-thinking prompts.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-c1-bbc-learning",
+        "title": "BBC Learning English",
+        "provider": "BBC Learning English",
+        "url": "https://www.bbc.co.uk/learningenglish/",
+        "type": "audio",
+        "category": "audio",
+        "it": "Approfondimenti sull’ascolto e sul lessico.",
+        "en": "Listening and vocabulary features.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-c1-film-social-network",
+        "title": "The Social Network (2010)",
+        "provider": "IMDb",
+        "url": "https://www.imdb.com/title/tt1285016/",
+        "type": "film",
+        "category": "film",
+        "it": "Conversazioni rapide e argomentazioni. Potrebbe richiedere acquisto o abbonamento.",
+        "en": "Rapid exchanges and argumentation. May require purchase or subscription.",
+        "license": "Copyrighted film; catalog link only"
+      }
+    ],
+    "C2": [
+      {
+        "id": "en-listen-c2-npr-podcasts",
+        "title": "NPR — Podcasts Directory",
+        "provider": "NPR",
+        "url": "https://www.npr.org/podcasts-and-shows",
+        "type": "podcast directory",
+        "category": "audio",
+        "it": "Catalogo di giornalismo investigativo, economia e cultura in inglese autentico ad alta densità lessicale.",
+        "en": "Directory of investigative journalism, economics, and culture shows in authentic, high-density English.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-c2-bbc-podcasts",
+        "title": "BBC Learning English — Podcasts Hub",
+        "provider": "BBC Learning English",
+        "url": "https://www.bbc.co.uk/learningenglish/english/podcasts",
+        "type": "podcast hub",
+        "category": "audio",
+        "it": "Raccolta di serie audio britanniche per rifinire ascolto idiomatico, prosodia e sfumature pragmatiche.",
+        "en": "Collection of British audio series to refine idiomatic comprehension, prosody, and pragmatic nuance.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-c2-bbc-radio4",
+        "title": "BBC Radio 4 Podcasts",
+        "provider": "BBC",
+        "url": "https://www.bbc.co.uk/sounds/podcasts",
+        "type": "audio",
+        "category": "audio",
+        "it": "Dibattiti e reportage in inglese autentico.",
+        "en": "Debates and reports in authentic English.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-c2-ted-talks",
+        "title": "TED Talks",
+        "provider": "TED",
+        "url": "https://www.ted.com/talks",
+        "type": "talks",
+        "category": "video",
+        "it": "Scegli un intervento specialistico. Individua una concessione e spiega come cambia la tesi di chi parla.",
+        "en": "Choose a specialist talk. Identify a concession and explain how it qualifies the speaker’s claim.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "en-listen-c2-film-tinker-tailor",
+        "title": "Tinker Tailor Soldier Spy (2011)",
+        "provider": "IMDb",
+        "url": "https://www.imdb.com/title/tt1340800/",
+        "type": "film",
+        "category": "film",
+        "it": "Significati impliciti, idiomi e accenti. Potrebbe richiedere acquisto o abbonamento.",
+        "en": "Implicit meaning, idioms and accents. May require purchase or subscription.",
+        "license": "Copyrighted film; catalog link only"
+      }
+    ]
+  }
+}

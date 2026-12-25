@@ -384,30 +384,6 @@
     "notes": "Audit can, imperative, continuous, likes, basic-linkers under content/en/. Keep line 1 and > quotes intact (examples.size===92); run npm run verify."
   },
   {
-    "id": "explain-de-batch-4",
-    "area": "i18n",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Draft 3 EN A1 explanations in German: definite-article, demonstratives, existence",
-    "notes": "Create sources/en/translations/de/items/{definite-article,demonstratives,existence}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
-  },
-  {
-    "id": "explain-es-batch-4",
-    "area": "i18n",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Draft 3 EN A1 explanations in Spanish: definite-article, demonstratives, existence",
-    "notes": "Create sources/en/translations/es/items/{definite-article,demonstratives,existence}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
-  },
-  {
-    "id": "explain-fr-batch-4",
-    "area": "i18n",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Draft 3 EN A1 explanations in French: definite-article, demonstratives, existence",
-    "notes": "Create sources/en/translations/fr/items/{definite-article,demonstratives,existence}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
-  },
-  {
     "id": "admin-conflict-modal-ui",
     "area": "admin",
     "status": "in_progress",
@@ -696,14 +672,6 @@
     "notes": "Round-trip search, priority and area through navigation. Resolve links to filtered tasks predictably, retain focus and reset invalid parameters. Cover back, forward and copied URLs."
   },
   {
-    "id": "credits-coverage",
-    "area": "docs",
-    "title": "Check research credits when adding a source",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Require a named author or organization, use scope, license reference and canonical URL for new reference records. Detect missing links between the contributor file, attribution register and course inventories."
-  },
-  {
     "id": "refactor-portal-js-modules",
     "area": "infra",
     "title": "Split scripts/studio/portal.js (2,562 lines) into focused modules",
@@ -726,14 +694,6 @@
     "status": "todo",
     "priority": "medium",
     "notes": "Decouple lesson reader, quiz runner, scorecard view, and Anki/backup tools while preserving scroll restoration and single-history-entry view navigation."
-  },
-  {
-    "id": "refactor-level-modules-data",
-    "area": "data",
-    "title": "Extract static vocab/listening tables from scripts/studio/level-modules.mjs",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Move EN/DE vocabulary (467 words) and listening directories into pure JSON data files under sources/ so level-modules.mjs stays pure lookup logic (<120 lines)."
   },
   {
     "id": "dedup-admin-index-router",

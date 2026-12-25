@@ -1,0 +1,729 @@
+{
+  "vocabulary": {
+    "A1": [
+      {
+        "id": "de-a1-sein",
+        "word": "sein",
+        "pos": "Verb",
+        "it": "essere",
+        "en": "to be",
+        "example": "Ich bin heute zu Hause."
+      },
+      {
+        "id": "de-a1-haben",
+        "word": "haben",
+        "pos": "Verb",
+        "it": "avere",
+        "en": "to have",
+        "example": "Wir haben zwei Bücher."
+      },
+      {
+        "id": "de-a1-werden",
+        "word": "werden",
+        "pos": "Verb",
+        "it": "diventare",
+        "en": "to become",
+        "example": "Es wird bald dunkel."
+      },
+      {
+        "id": "de-a1-koennen",
+        "word": "können",
+        "pos": "Modalverb",
+        "it": "potere / sapere",
+        "en": "can / to be able to",
+        "example": "Ich kann ein bisschen Deutsch."
+      },
+      {
+        "id": "de-a1-machen",
+        "word": "machen",
+        "pos": "Verb",
+        "it": "fare",
+        "en": "to do / make",
+        "example": "Was machst du am Wochenende?"
+      },
+      {
+        "id": "de-a1-gehen",
+        "word": "gehen",
+        "pos": "Verb",
+        "it": "andare",
+        "en": "to go",
+        "example": "Ich gehe in die Schule."
+      },
+      {
+        "id": "de-a1-kommen",
+        "word": "kommen",
+        "pos": "Verb",
+        "it": "venire",
+        "en": "to come",
+        "example": "Woher kommst du?"
+      },
+      {
+        "id": "de-a1-wissen",
+        "word": "wissen",
+        "pos": "Verb",
+        "it": "sapere",
+        "en": "to know (a fact)",
+        "example": "Ich weiß das nicht."
+      },
+      {
+        "id": "de-a1-sehen",
+        "word": "sehen",
+        "pos": "Verb",
+        "it": "vedere",
+        "en": "to see",
+        "example": "Wir sehen uns morgen."
+      },
+      {
+        "id": "de-a1-geben",
+        "word": "geben",
+        "pos": "Verb",
+        "it": "dare",
+        "en": "to give",
+        "example": "Gibt es hier einen Bahnhof?"
+      },
+      {
+        "id": "de-a1-tag",
+        "word": "der Tag",
+        "pos": "Nomen (m)",
+        "it": "il giorno",
+        "en": "the day",
+        "example": "Guten Tag!"
+      },
+      {
+        "id": "de-a1-jahr",
+        "word": "das Jahr",
+        "pos": "Nomen (n)",
+        "it": "l'anno",
+        "en": "the year",
+        "example": "Ich wohne seit einem Jahr hier."
+      },
+      {
+        "id": "de-a1-zeit",
+        "word": "die Zeit",
+        "pos": "Nomen (f)",
+        "it": "il tempo",
+        "en": "the time",
+        "example": "Hast du heute Zeit?"
+      },
+      {
+        "id": "de-a1-mensch",
+        "word": "der Mensch",
+        "pos": "Nomen (m)",
+        "it": "la persona",
+        "en": "the person / human",
+        "example": "Er ist ein netter Mensch."
+      },
+      {
+        "id": "de-a1-haus",
+        "word": "das Haus",
+        "pos": "Nomen (n)",
+        "it": "la casa",
+        "en": "the house",
+        "example": "Das Haus ist sehr groß."
+      },
+      {
+        "id": "de-a1-freund",
+        "word": "der Freund",
+        "pos": "Nomen (m)",
+        "it": "l'amico",
+        "en": "the friend",
+        "example": "Das ist mein Freund Lukas."
+      },
+      {
+        "id": "de-a1-wasser",
+        "word": "das Wasser",
+        "pos": "Nomen (n)",
+        "it": "l'acqua",
+        "en": "the water",
+        "example": "Ich trinke gern Wasser."
+      },
+      {
+        "id": "de-a1-brot",
+        "word": "das Brot",
+        "pos": "Nomen (n)",
+        "it": "il pane",
+        "en": "the bread",
+        "example": "Wir kaufen frisches Brot."
+      },
+      {
+        "id": "de-a1-buch",
+        "word": "das Buch",
+        "pos": "Nomen (n)",
+        "it": "il libro",
+        "en": "the book",
+        "example": "Das Buch liegt auf dem Tisch."
+      },
+      {
+        "id": "de-a1-schule",
+        "word": "die Schule",
+        "pos": "Nomen (f)",
+        "it": "la scuola",
+        "en": "the school",
+        "example": "Die Schule beginnt um acht Uhr."
+      },
+      {
+        "id": "de-a1-arbeit",
+        "word": "die Arbeit",
+        "pos": "Nomen (f)",
+        "it": "il lavoro",
+        "en": "the work / job",
+        "example": "Ich gehe jetzt zur Arbeit."
+      },
+      {
+        "id": "de-a1-familie",
+        "word": "die Familie",
+        "pos": "Nomen (f)",
+        "it": "la famiglia",
+        "en": "the family",
+        "example": "Meine Familie wohnt in Berlin."
+      },
+      {
+        "id": "de-a1-stadt",
+        "word": "die Stadt",
+        "pos": "Nomen (f)",
+        "it": "la città",
+        "en": "the city",
+        "example": "München ist eine schöne Stadt."
+      },
+      {
+        "id": "de-a1-strase",
+        "word": "die Straße",
+        "pos": "Nomen (f)",
+        "it": "la strada / via",
+        "en": "the street",
+        "example": "In welcher Straße wohnst du?"
+      },
+      {
+        "id": "de-a1-bahn",
+        "word": "der Bahnhof",
+        "pos": "Nomen (m)",
+        "it": "la stazione",
+        "en": "the train station",
+        "example": "Der Bahnhof ist nicht weit."
+      },
+      {
+        "id": "de-a1-zimmer",
+        "word": "das Zimmer",
+        "pos": "Nomen (n)",
+        "it": "la stanza",
+        "en": "the room",
+        "example": "Das Zimmer ist hell und ruhig."
+      },
+      {
+        "id": "de-a1-tisch",
+        "word": "der Tisch",
+        "pos": "Nomen (m)",
+        "it": "il tavolo",
+        "en": "the table",
+        "example": "Der Kaffee steht auf dem Tisch."
+      },
+      {
+        "id": "de-a1-essen",
+        "word": "essen",
+        "pos": "Verb",
+        "it": "mangiare",
+        "en": "to eat",
+        "example": "Was isst du zum Frühstück?"
+      },
+      {
+        "id": "de-a1-trinken",
+        "word": "trinken",
+        "pos": "Verb",
+        "it": "bere",
+        "en": "to drink",
+        "example": "Er trinkt einen Tee."
+      },
+      {
+        "id": "de-a1-sprechen",
+        "word": "sprechen",
+        "pos": "Verb",
+        "it": "parlare",
+        "en": "to speak",
+        "example": "Sprechen Sie Englisch?"
+      },
+      {
+        "id": "de-a1-lernen",
+        "word": "lernen",
+        "pos": "Verb",
+        "it": "imparare / studiare",
+        "en": "to learn / study",
+        "example": "Wir lernen jeden Tag Deutsch."
+      },
+      {
+        "id": "de-a1-wohnen",
+        "word": "wohnen",
+        "pos": "Verb",
+        "it": "abitare / vivere",
+        "en": "to live (reside)",
+        "example": "Ich wohne in Hamburg."
+      },
+      {
+        "id": "de-a1-kaufen",
+        "word": "kaufen",
+        "pos": "Verb",
+        "it": "comprare",
+        "en": "to buy",
+        "example": "Ich kaufe Äpfel und Milch."
+      },
+      {
+        "id": "de-a1-arbeiten",
+        "word": "arbeiten",
+        "pos": "Verb",
+        "it": "lavorare",
+        "en": "to work",
+        "example": "Sie arbeitet im Krankenhaus."
+      },
+      {
+        "id": "de-a1-gut",
+        "word": "gut",
+        "pos": "Adjektiv",
+        "it": "buono / bene",
+        "en": "good / well",
+        "example": "Das Essen schmeckt sehr gut."
+      },
+      {
+        "id": "de-a1-klein",
+        "word": "klein",
+        "pos": "Adjektiv",
+        "it": "piccolo",
+        "en": "small",
+        "example": "Unser Hund ist noch klein."
+      },
+      {
+        "id": "de-a1-gross",
+        "word": "groß",
+        "pos": "Adjektiv",
+        "it": "grande",
+        "en": "big / tall",
+        "example": "Das Zimmer ist sehr groß."
+      },
+      {
+        "id": "de-a1-neu",
+        "word": "neu",
+        "pos": "Adjektiv",
+        "it": "nuovo",
+        "en": "new",
+        "example": "Ich habe ein neues Handy."
+      },
+      {
+        "id": "de-a1-alt",
+        "word": "alt",
+        "pos": "Adjektiv",
+        "it": "vecchio / anziano",
+        "en": "old",
+        "example": "Wie alt bist du?"
+      },
+      {
+        "id": "de-a1-schnell",
+        "word": "schnell",
+        "pos": "Adjektiv / Adverb",
+        "it": "veloce",
+        "en": "fast",
+        "example": "Der Zug fährt sehr schnell."
+      },
+      {
+        "id": "de-a1-langsam",
+        "word": "langsam",
+        "pos": "Adjektiv / Adverb",
+        "it": "lento",
+        "en": "slow",
+        "example": "Bitte sprechen Sie etwas langsamer."
+      },
+      {
+        "id": "de-a1-heute",
+        "word": "heute",
+        "pos": "Adverb",
+        "it": "oggi",
+        "en": "today",
+        "example": "Heute scheint die Sonne."
+      },
+      {
+        "id": "de-a1-morgen",
+        "word": "morgen",
+        "pos": "Adverb",
+        "it": "domani",
+        "en": "tomorrow",
+        "example": "Wir fahren morgen nach Köln."
+      },
+      {
+        "id": "de-a1-gestern",
+        "word": "gestern",
+        "pos": "Adverb",
+        "it": "ieri",
+        "en": "yesterday",
+        "example": "Gestern hat es geregnet."
+      },
+      {
+        "id": "de-a1-woche",
+        "word": "die Woche",
+        "pos": "Nomen (f)",
+        "it": "la settimana",
+        "en": "the week",
+        "example": "Eine Woche hat sieben Tage."
+      },
+      {
+        "id": "de-a1-stunde",
+        "word": "die Stunde",
+        "pos": "Nomen (f)",
+        "it": "l’ora",
+        "en": "the hour",
+        "example": "Der Film dauert eine Stunde."
+      },
+      {
+        "id": "de-a1-geld",
+        "word": "das Geld",
+        "pos": "Nomen (n)",
+        "it": "il denaro",
+        "en": "the money",
+        "example": "Ich habe genug Geld dabei."
+      },
+      {
+        "id": "de-a1-ticket",
+        "word": "die Fahrkarte",
+        "pos": "Nomen (f)",
+        "it": "il biglietto",
+        "en": "the ticket",
+        "example": "Wo kaufe ich eine Fahrkarte?"
+      },
+      {
+        "id": "de-a1-kaffee",
+        "word": "der Kaffee",
+        "pos": "Nomen (m)",
+        "it": "il caffè",
+        "en": "the coffee",
+        "example": "Möchtest du einen Kaffee?"
+      },
+      {
+        "id": "de-a1-apfel",
+        "word": "der Apfel",
+        "pos": "Nomen (m)",
+        "it": "la mela",
+        "en": "the apple",
+        "example": "Der Apfel schmeckt frisch."
+      },
+      {
+        "id": "de-a1-lesen",
+        "word": "lesen",
+        "pos": "Verb",
+        "it": "leggere",
+        "en": "to read",
+        "example": "Er liest jeden Abend ein Buch."
+      },
+      {
+        "id": "de-a1-schreiben",
+        "word": "schreiben",
+        "pos": "Verb",
+        "it": "scrivere",
+        "en": "to write",
+        "example": "Ich schreibe eine kurze E-Mail."
+      },
+      {
+        "id": "de-a1-hoeren",
+        "word": "hören",
+        "pos": "Verb",
+        "it": "ascoltare / sentire",
+        "en": "to listen / hear",
+        "example": "Wir hören gern Musik."
+      },
+      {
+        "id": "de-a1-verstehen",
+        "word": "verstehen",
+        "pos": "Verb",
+        "it": "capire",
+        "en": "to understand",
+        "example": "Ich verstehe die Frage gut."
+      },
+      {
+        "id": "de-a1-helfen",
+        "word": "helfen",
+        "pos": "Verb",
+        "it": "aiutare",
+        "en": "to help",
+        "example": "Können Sie mir bitte helfen?"
+      },
+      {
+        "id": "de-a1-schlafen",
+        "word": "schlafen",
+        "pos": "Verb",
+        "it": "dormire",
+        "en": "to sleep",
+        "example": "Das Kind schläft schon."
+      }
+    ],
+    "A2": [
+      {
+        "id": "de-a2-reisen",
+        "word": "reisen",
+        "pos": "Verb",
+        "it": "viaggiare",
+        "en": "to travel",
+        "example": "Im Sommer reisen wir ans Meer."
+      },
+      {
+        "id": "de-a2-ankommen",
+        "word": "ankommen",
+        "pos": "Verb (trennbar)",
+        "it": "arrivare",
+        "en": "to arrive",
+        "example": "Der Bus kommt um zehn Uhr an."
+      },
+      {
+        "id": "de-a2-abfahren",
+        "word": "abfahren",
+        "pos": "Verb (trennbar)",
+        "it": "partire (veicolo)",
+        "en": "to depart",
+        "example": "Unser Zug fährt von Gleis vier ab."
+      },
+      {
+        "id": "de-a2-buchen",
+        "word": "buchen",
+        "pos": "Verb",
+        "it": "prenotare",
+        "en": "to book",
+        "example": "Wir haben ein Hotelzimmer gebucht."
+      },
+      {
+        "id": "de-a2-erklaeren",
+        "word": "erklären",
+        "pos": "Verb",
+        "it": "spiegare",
+        "en": "to explain",
+        "example": "Kannst du das noch einmal erklären?"
+      },
+      {
+        "id": "de-a2-entscheiden",
+        "word": "entscheiden",
+        "pos": "Verb",
+        "it": "decidere",
+        "en": "to decide",
+        "example": "Wir müssen heute entscheiden."
+      },
+      {
+        "id": "de-a2-vergessen",
+        "word": "vergessen",
+        "pos": "Verb",
+        "it": "dimenticare",
+        "en": "to forget",
+        "example": "Vergiss deinen Schlüssel nicht!"
+      },
+      {
+        "id": "de-a2-erinnern",
+        "word": "sich erinnern",
+        "pos": "Verb (reflexiv)",
+        "it": "ricordarsi",
+        "en": "to remember",
+        "example": "Ich erinnere mich gut an diesen Tag."
+      },
+      {
+        "id": "de-a2-waehlen",
+        "word": "wählen",
+        "pos": "Verb",
+        "it": "scegliere",
+        "en": "to choose",
+        "example": "Wähle eine freie Zeit aus."
+      },
+      {
+        "id": "de-a2-gesundheit",
+        "word": "die Gesundheit",
+        "pos": "Nomen (f)",
+        "it": "la salute",
+        "en": "health",
+        "example": "Schlaf ist wichtig für die Gesundheit."
+      },
+      {
+        "id": "de-a2-termin",
+        "word": "der Termin",
+        "pos": "Nomen (m)",
+        "it": "l’appuntamento",
+        "en": "the appointment",
+        "example": "Ich habe morgen einen Arzttermin."
+      },
+      {
+        "id": "de-a2-koffer",
+        "word": "der Koffer",
+        "pos": "Nomen (m)",
+        "it": "la valigia",
+        "en": "the suitcase",
+        "example": "Mein Koffer ist sehr schwer."
+      },
+      {
+        "id": "de-a2-wetter",
+        "word": "das Wetter",
+        "pos": "Nomen (n)",
+        "it": "il tempo atmosferico",
+        "en": "the weather",
+        "example": "Das Wetter ist heute windig."
+      },
+      {
+        "id": "de-a2-nachbar",
+        "word": "der Nachbar",
+        "pos": "Nomen (m)",
+        "it": "il vicino di casa",
+        "en": "the neighbour",
+        "example": "Unser Nachbar hilft oft im Garten."
+      },
+      {
+        "id": "de-a2-adresse",
+        "word": "die Adresse",
+        "pos": "Nomen (f)",
+        "it": "l’indirizzo",
+        "en": "the address",
+        "example": "Schreib bitte deine Adresse auf."
+      },
+      {
+        "id": "de-a2-rechnung",
+        "word": "die Rechnung",
+        "pos": "Nomen (f)",
+        "it": "il conto / la fattura",
+        "en": "the bill / invoice",
+        "example": "Die Rechnung, bitte!"
+      },
+      {
+        "id": "de-a2-wichtig",
+        "word": "wichtig",
+        "pos": "Adjektiv",
+        "it": "importante",
+        "en": "important",
+        "example": "Dieser Schritt ist sehr wichtig."
+      },
+      {
+        "id": "de-a2-moeglich",
+        "word": "möglich",
+        "pos": "Adjektiv",
+        "it": "possibile",
+        "en": "possible",
+        "example": "Ist eine Zahlung mit Karte möglich?"
+      },
+      {
+        "id": "de-a2-bereit",
+        "word": "bereit",
+        "pos": "Adjektiv",
+        "it": "pronto",
+        "en": "ready",
+        "example": "Seid ihr bereit für den Kurs?"
+      },
+      {
+        "id": "de-a2-trotzdem",
+        "word": "trotzdem",
+        "pos": "Adverb",
+        "it": "tuttavia / nonostante ciò",
+        "en": "nevertheless",
+        "example": "Es regnete; trotzdem gingen wir spazieren."
+      }
+    ],
+    "B1": [],
+    "B2": [],
+    "C1": [],
+    "C2": []
+  },
+  "listening": {
+    "A1": [
+      {
+        "id": "de-listen-a1-dw-nicos-weg",
+        "title": "Deutsche Welle — Nicos Weg (A1)",
+        "provider": "Deutsche Welle",
+        "url": "https://learngerman.dw.com/en/nicos-weg/c-36519789",
+        "type": "video course",
+        "category": "video",
+        "it": "Corso video gratuito a episodi con dialoghi quotidiani, trascrizioni e sottotitoli per principianti assoluti.",
+        "en": "Free episodic video course featuring everyday German dialogues, transcripts, and subtitles for complete beginners.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "de-listen-a1-slow-german",
+        "title": "Slow German — Absolute Beginners",
+        "provider": "Slow German",
+        "url": "https://slowgerman.com/category/absolute-beginners/",
+        "type": "podcast",
+        "category": "audio",
+        "it": "Brevi episodi audio letti lentamente con trascrizione su vita quotidiana, cultura e lessico di base.",
+        "en": "Short slow-paced audio episodes with transcripts covering daily life, culture, and beginner vocabulary.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "de-listen-a1-goethe-mwd",
+        "title": "Goethe-Institut — Mein Weg nach Deutschland",
+        "provider": "Goethe-Institut",
+        "url": "https://www.goethe.de/prj/mwd/en/index.html",
+        "type": "audio & video",
+        "category": "video",
+        "it": "Situazioni reali in Germania (lavoro, casa, trasporti) con brevi video ed esercizi gratuiti di comprensione.",
+        "en": "Real-life German situations (work, housing, transport) with short free videos and comprehension activities.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "de-listen-a1-dw-deutschtrainer",
+        "title": "Deutsche Welle — Deutschtrainer",
+        "provider": "Deutsche Welle",
+        "url": "https://learngerman.dw.com/en/deutschtrainer/c-56705009",
+        "type": "audio lessons",
+        "category": "audio",
+        "it": "100 brevi lezioni audio gratuite su lessico quotidiano, pronuncia e frasi essenziali per il livello A1.",
+        "en": "One hundred short free audio lessons covering everyday vocabulary, pronunciation, and core A1 phrases.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "de-listen-a1-dw-beginners",
+        "title": "Deutsche Welle — Beginners Directory",
+        "provider": "Deutsche Welle",
+        "url": "https://learngerman.dw.com/en/beginners/s-62078399",
+        "type": "course",
+        "category": "video",
+        "it": "Portale gratuito Deutsche Welle dedicato ai principianti assoluti (A1) con percorsi audio e video guidati.",
+        "en": "Free Deutsche Welle portal for A1 beginners gathering guided audio and video courses.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "de-listen-a1-easy-german",
+        "title": "Easy German — Street Interviews",
+        "provider": "Easy German",
+        "url": "https://www.youtube.com/@EasyGerman",
+        "type": "video",
+        "category": "video",
+        "it": "Brevi interviste per strada in Germania con sottotitoli in tedesco e inglese per abituare l’orecchio alla lingua reale.",
+        "en": "Short street interviews across Germany with dual German/English subtitles to train real-world listening.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      }
+    ],
+    "A2": [
+      {
+        "id": "de-listen-a2-dw-nicos-weg",
+        "title": "Deutsche Welle — Nicos Weg (A2)",
+        "provider": "Deutsche Welle",
+        "url": "https://learngerman.dw.com/en/nicos-weg/c-36519797",
+        "type": "video course",
+        "category": "video",
+        "it": "Seconda stagione del corso video gratuito a episodi con dialoghi quotidiani, trascrizioni ed esercizi A2.",
+        "en": "Second season of the free episodic video course with everyday dialogues, transcripts, and A2 exercises.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "de-listen-a2-easy-german-podcast",
+        "title": "The Easy German Podcast",
+        "provider": "Easy German",
+        "url": "https://www.easygerman.org/podcast",
+        "type": "podcast",
+        "category": "audio",
+        "it": "Episodi audio gratuiti in tedesco chiaro e naturale su vita quotidiana, viaggi, lavoro e cultura.",
+        "en": "Free audio episodes in clear, natural German exploring daily life, travel, work, and culture.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      },
+      {
+        "id": "de-listen-a2-slow-german",
+        "title": "Slow German — Podcast Archive",
+        "provider": "Slow German",
+        "url": "https://slowgerman.com/",
+        "type": "podcast",
+        "category": "audio",
+        "it": "Archivio di episodi audio gratuiti letti lentamente con trascrizione completa su attualità, storia e società.",
+        "en": "Free archive of slowly read German podcast episodes with full transcripts on culture, history, and society.",
+        "license": "Link esterno gratuito (nessun contenuto copiato)"
+      }
+    ],
+    "B1": [],
+    "B2": [],
+    "C1": [],
+    "C2": []
+  }
+}

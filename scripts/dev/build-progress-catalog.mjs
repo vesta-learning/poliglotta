@@ -7,7 +7,10 @@ import { resolve } from 'node:path'
 const OUT_PATH = resolve('packages/core/src/progress-catalog-v1.ts')
 const IDS_LOG = resolve('content/en/ids.log')
 const DATASET_JSON = resolve('dist/downloads/poliglotta-all.json')
-const LEVEL_MODULES = resolve('scripts/studio/level-modules.mjs')
+const LEVEL_MODULE_JSONS = [
+  resolve('sources/en/level-modules.json'),
+  resolve('sources/de/level-modules.json'),
+]
 const GERMAN_PREVIEW = resolve('scripts/landing/german-preview.mjs')
 
 function loadExisting() {
@@ -66,11 +69,14 @@ for (const lvl of Object.values(dataset.levels || {})) {
   }
 }
 
-// 3. Vocabulary IDs from level-modules.mjs and German starter IDs
-if (existsSync(LEVEL_MODULES)) {
-  const modSrc = readFileSync(LEVEL_MODULES, 'utf8')
-  for (const m of modSrc.matchAll(/["']?id["']?\s*:\s*["']([^"']+)["']/g)) {
-    if (!m[1].includes('-listen-')) vocab.push(m[1])
+// 3. Vocabulary IDs from sources/{en,de}/level-modules.json and German starter IDs
+for (const modPath of LEVEL_MODULE_JSONS) {
+  if (!existsSync(modPath)) continue
+  const modData = JSON.parse(readFileSync(modPath, 'utf8'))
+  for (const list of Object.values(modData.vocabulary || {})) {
+    for (const entry of list || []) {
+      if (entry?.id) vocab.push(entry.id)
+    }
   }
 }
 if (existsSync(GERMAN_PREVIEW)) {
