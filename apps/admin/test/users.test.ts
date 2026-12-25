@@ -659,3 +659,128 @@ test('admits the 2000th account, keeps sign-in working and prunes expired sessio
   expect(sql.prepare("SELECT token FROM sessioni WHERE token='expired'").get()).toBeUndefined()
   expect(sql.prepare("SELECT token FROM sessioni WHERE token='admin-tok'").get()).toBeDefined()
 })
+
+test('recovery rotates codes, revokes sessions across two devices, preserves progress, and revokes contributor token separately', async () => {
+  const { call, sql } = fixture()
+
+  const reg = (await (
+    await call('/api/auth/register', {
+      body: { username: 'two_device_user', password: 'initial-password-1' },
+    })
+  ).json()) as { token: string; recovery_code: string }
+
+  // Second device login
+  const devB = (await (
+    await call('/api/auth/login', {
+      body: { username: 'two_device_user', password: 'initial-password-1' },
+    })
+  ).json()) as { token: string }
+
+  // Save cloud progress from Device A
+  const progress = { progress: { 'polyglotta.studio.en.a1.v1': { scores: { 'be-positive': '9 / 10' } } } }
+  const saveRes = await call('/api/me/progress', {
+    token: reg.token,
+    method: 'PUT',
+    body: { payload: progress },
+  })
+  expect(saveRes.status).toBe(200)
+
+  // Issue personal contributor token (pg_pat_*)
+  const patRes = await call('/api/me/contrib-token', {
+    token: reg.token,
+    method: 'POST',
+    body: { name: 'Laptop helper' },
+  })
+  expect(patRes.status).toBe(201)
+  const pat = (await patRes.json()) as { id: string; token: string }
+
+  // Recover account -> rotates recovery code and invalidates both Device A and Device B sessions
+  const recRes = await call('/api/auth/recover', {
+    body: {
+      username: 'two_device_user',
+      recovery_code: reg.recovery_code,
+      new_password: 'rotated-password-2',
+    },
+  })
+  expect(recRes.status).toBe(200)
+  const rec = (await recRes.json()) as { token: string; recovery_code: string }
+  expect(rec.recovery_code).not.toBe(reg.recovery_code)
+
+  // Old recovery code rejected
+  expect(
+    (
+      await call('/api/auth/recover', {
+        body: {
+          username: 'two_device_user',
+          recovery_code: reg.recovery_code,
+          new_password: 'third-password-3',
+        },
+      })
+    ).status,
+  ).toBe(401)
+
+  // Old sessions from both devices rejected
+  expect((await call('/api/me', { token: reg.token })).status).toBe(401)
+  expect((await call('/api/me', { token: devB.token })).status).toBe(401)
+
+  // Saved study progress remains completely intact on recovered session
+  const restored = (await (await call('/api/me/progress', { token: rec.token })).json()) as { payload: unknown }
+  expect(restored.payload).toEqual(progress)
+
+  // Contributor token revocation is verified independently
+  expect((await call('/api/me/contrib-tokens', { token: rec.token })).status).toBe(200)
+  const revokeRes = await call(`/api/me/contrib-tokens/${pat.id}/revoke`, {
+    token: rec.token,
+    method: 'POST',
+    body: {},
+  })
+  expect(revokeRes.status).toBe(200)
+  expect((await call('/api/contrib/tasks', { token: pat.token })).status).toBe(401)
+
+  sql.close()
+})
+
+test('concurrent signup bursts enforce rate window, prune expired rate_limits, and guard the 2000-account cap', async () => {
+  const { call, sql } = fixture()
+
+  // Seed 20 expired rate-limit entries; fresh signup window prunes up to 16 boundedly
+  const insertExpired = sql.prepare('INSERT INTO rate_limits (key, count, reset_at) VALUES (?, 5, 1000)')
+  for (let i = 0; i < 20; i++) insertExpired.run(`auth_register:old-${i}`)
+
+  const burstHeaders = { 'CF-Connecting-IP': '198.51.100.42' }
+  const first = await call('/api/auth/register', {
+    headers: burstHeaders,
+    rateLimitMax: '2',
+    body: { username: 'burst_one', password: 'password123' },
+  })
+  expect(first.status).toBe(201)
+  const remainingExpired = (sql.prepare('SELECT count(*) AS n FROM rate_limits WHERE reset_at = 1000').get() as { n: number }).n
+  expect(remainingExpired).toBe(4)
+
+  const second = await call('/api/auth/register', {
+    headers: burstHeaders,
+    rateLimitMax: '2',
+    body: { username: 'burst_two', password: 'password123' },
+  })
+  expect(second.status).toBe(201)
+
+  const third = await call('/api/auth/register', {
+    headers: burstHeaders,
+    rateLimitMax: '2',
+    body: { username: 'burst_three', password: 'password123' },
+  })
+  expect(third.status).toBe(429)
+  expect(Number(third.headers.get('Retry-After'))).toBeGreaterThanOrEqual(1)
+
+  // Shared network: different IP still succeeds up to the 2000-account boundary
+  sql.exec(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i<1995)
+    INSERT INTO utenti SELECT 'cap'||i, 'cap'||i||'@example.org', 'unused', 'student', 0, '2026-01-01' FROM n`)
+  const results = await Promise.all([
+    call('/api/auth/register', { headers: { 'CF-Connecting-IP': '198.51.100.51' }, body: { username: 'cap_a', password: 'password123' } }),
+    call('/api/auth/register', { headers: { 'CF-Connecting-IP': '198.51.100.52' }, body: { username: 'cap_b', password: 'password123' } }),
+  ])
+  expect(results.map((r) => r.status).sort()).toEqual([201, 503])
+  expect((sql.prepare('SELECT count(*) AS n FROM utenti').get() as { n: number }).n).toBe(2000)
+
+  sql.close()
+})

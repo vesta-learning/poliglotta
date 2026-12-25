@@ -56,14 +56,6 @@
     "priority": "medium"
   },
   {
-    "id": "words-a2",
-    "area": "vocabulary",
-    "title": "Complete the A2 vocabulary target of 80 words",
-    "notes": "After words-a2-15 add the remaining 15 words. Check cross-level duplicates, search, Anki export and preservation of existing review dates.",
-    "status": "blocked",
-    "priority": "medium"
-  },
-  {
     "id": "practice-a2",
     "area": "practice",
     "title": "Build two A2 practice sets on past events and travel requests",
@@ -72,26 +64,10 @@
     "priority": "medium"
   },
   {
-    "id": "words-b1",
-    "area": "vocabulary",
-    "title": "Complete the B1 vocabulary target of 45 words",
-    "notes": "After words-b1-15 add the remaining 15 words. Check cross-level duplicates, search, Anki export and preservation of existing review dates.",
-    "status": "blocked",
-    "priority": "medium"
-  },
-  {
     "id": "practice-b1",
     "area": "practice",
     "title": "Build two B1 practice sets on narration and conditional choices",
     "notes": "Author at least six original items for each of the two targets. Include accepted variants, negative cases and feedback in IT and EN. Exercise ordering and scoring in Studio, exclude duplicates and flag ambiguous items for human review.",
-    "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "words-b2",
-    "area": "vocabulary",
-    "title": "Expand B2 vocabulary from 15 to 45",
-    "notes": "Add 30 original entries on argument and evidence in level-modules.mjs. Include IT/EN glosses, example, stable ID and pronunciation. Check search, TSV columns and preservation of existing SRS dates.",
     "status": "todo",
     "priority": "medium"
   },
@@ -104,26 +80,10 @@
     "priority": "medium"
   },
   {
-    "id": "words-c1",
-    "area": "vocabulary",
-    "title": "Expand C1 vocabulary from 15 to 45",
-    "notes": "Add 30 original entries on academic collocations in level-modules.mjs. Include IT/EN glosses, example, stable ID and pronunciation. Check search, TSV columns and preservation of existing SRS dates.",
-    "status": "todo",
-    "priority": "medium"
-  },
-  {
     "id": "practice-c1",
     "area": "practice",
     "title": "Build two C1 practice sets on inversion and hedging",
     "notes": "Author at least six original items for each of the two targets. Include accepted variants, negative cases and feedback in IT and EN. Exercise ordering and scoring in Studio, exclude duplicates and flag ambiguous items for human review.",
-    "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "words-c2",
-    "area": "vocabulary",
-    "title": "Expand C2 vocabulary from 15 to 45",
-    "notes": "Add 30 original entries on precision and register in level-modules.mjs. Include IT/EN glosses, example, stable ID and pronunciation. Check search, TSV columns and preservation of existing SRS dates.",
     "status": "todo",
     "priority": "medium"
   },
@@ -326,22 +286,6 @@
     "status": "blocked",
     "priority": "medium",
     "notes": "Depends on de-a2-teacher-review. Verify A1 progress survives switching levels. Require matching lesson and question IDs across the A2 hub, Studio, JSON and SQLite before enabling readyLevels."
-  },
-  {
-    "id": "words-a2-15",
-    "area": "vocabulary",
-    "title": "Expand A2 vocabulary from 50 to 65",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Add 15 distinct entries on travel, health and work. Check bilingual glosses, original examples, stable IDs, pronunciation and TSV round-trip. Include these entries in the 30-word target."
-  },
-  {
-    "id": "words-b1-15",
-    "area": "vocabulary",
-    "title": "Expand B1 vocabulary from 15 to 30",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Add 15 distinct entries on opinions and the environment. Check bilingual glosses, original examples, stable IDs, pronunciation and TSV round-trip. Include these entries in the 30-word target."
   },
   {
     "id": "contrib-git-pr-bridge",
@@ -814,22 +758,6 @@
     "status": "todo",
     "priority": "medium",
     "notes": "Assign durable keys to schema descriptions, table hints and task titles. Include neighboring context and interpolation placeholders. Verify locale switches and two occurrences of identical copy."
-  },
-  {
-    "id": "account-registration-abuse",
-    "area": "infra",
-    "title": "Check registration bursts and rate-limit retention",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Test simultaneous signup attempts around the rate window and the 2,000-account boundary. Bound expired rate-limit rows. Verify legitimate shared-network use, retry timing and continued guest access. Measure reads and writes per attempt."
-  },
-  {
-    "id": "account-recovery-device",
-    "area": "privacy",
-    "title": "Verify recovery and revocation across two devices",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Use disposable accounts. Rotate recovery code, reject the old code and old sessions, then verify saved study data is unchanged. Check token revocation separately. Never log codes or bearer values."
   },
   {
     "id": "download-schema-accessibility",

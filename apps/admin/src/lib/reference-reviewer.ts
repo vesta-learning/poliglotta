@@ -4,7 +4,7 @@ import type { AuthUser } from './http.ts'
 /** Reserved, non-loginable institutional teacher identity for UniversalCEFR reference calibration. */
 export const UNIVERSALCEFR_REVIEWER = Object.freeze({
   id: 'ref-universalcefr',
-  email: 'universalcefr@reference.poliglotta.local',
+  email: 'universalcefr@poliglotta.local',
   username: 'universalcefr',
   ruolo: 'teacher' as const,
   passwordHash: 'locked:no-login',

@@ -69,8 +69,8 @@ for (const lvl of Object.values(dataset.levels || {})) {
 // 3. Vocabulary IDs from level-modules.mjs and German starter IDs
 if (existsSync(LEVEL_MODULES)) {
   const modSrc = readFileSync(LEVEL_MODULES, 'utf8')
-  for (const m of modSrc.matchAll(/\bid:\s*'([^']+)'/g)) {
-    vocab.push(m[1])
+  for (const m of modSrc.matchAll(/["']?id["']?\s*:\s*["']([^"']+)["']/g)) {
+    if (!m[1].includes('-listen-')) vocab.push(m[1])
   }
 }
 if (existsSync(GERMAN_PREVIEW)) {

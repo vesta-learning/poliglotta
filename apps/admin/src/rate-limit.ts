@@ -42,6 +42,13 @@ export async function checkRateLimit(
         )
         .bind(key, now + windowMs)
         .run()
+      // Bound expired rate-limit rows per fresh window without scanning the whole table.
+      await db
+        .prepare(
+          'DELETE FROM rate_limits WHERE key IN (SELECT key FROM rate_limits WHERE reset_at <= ? ORDER BY reset_at LIMIT 16)',
+        )
+        .bind(now)
+        .run()
       return { allowed: true, retryAfterSec: 0 }
     }
 

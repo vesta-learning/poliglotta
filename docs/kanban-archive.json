@@ -1430,5 +1430,77 @@
     "status": "done",
     "priority": "high",
     "notes": "Published docs/universalcefr-rights.json covering all 25 pinned repos (20 research_only_nc, 3 research_only_sa_review, 2 deny_pending_clarification, 0 open_export_cc_by_allowed). Added non-loginable institutional teacher reviewer universalcefr (credibility 3.0, Elo 2400, XP 0, public_profile 0) in apps/admin/src/lib/reference-reviewer.ts."
+  },
+  {
+    "id": "words-a2",
+    "area": "vocabulary",
+    "title": "Complete the A2 vocabulary target of 80 words",
+    "notes": "Completed EN A2 target of 80 words in scripts/studio/level-modules.mjs; synced into append-only progress-catalog-v1.ts and verified via npm run verify.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "words-b1",
+    "area": "vocabulary",
+    "title": "Complete the B1 vocabulary target of 45 words",
+    "notes": "Completed EN B1 target of 45 words in scripts/studio/level-modules.mjs; synced into append-only progress-catalog-v1.ts and verified via npm run verify.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "words-b2",
+    "area": "vocabulary",
+    "title": "Expand B2 vocabulary from 15 to 45",
+    "notes": "Expanded EN B2 vocabulary from 15 to 45 curated entries on argument, evidence, and policy in scripts/studio/level-modules.mjs.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "words-c1",
+    "area": "vocabulary",
+    "title": "Expand C1 vocabulary from 15 to 45",
+    "notes": "Expanded EN C1 vocabulary from 15 to 45 curated entries on academic collocations and analytical prose in scripts/studio/level-modules.mjs.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "words-c2",
+    "area": "vocabulary",
+    "title": "Expand C2 vocabulary from 15 to 45",
+    "notes": "Expanded EN C2 vocabulary from 15 to 45 curated entries on precision, register, and nuance in scripts/studio/level-modules.mjs.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "words-a2-15",
+    "area": "vocabulary",
+    "title": "Expand A2 vocabulary from 50 to 65",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Expanded EN A2 vocabulary by +30 curated entries (travel, health, work, daily life) in scripts/studio/level-modules.mjs (50 -> 80 total, zero duplicate IDs)."
+  },
+  {
+    "id": "words-b1-15",
+    "area": "vocabulary",
+    "title": "Expand B1 vocabulary from 15 to 30",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Expanded EN B1 vocabulary by +30 curated entries (opinions, environment, volunteering) in scripts/studio/level-modules.mjs (15 -> 45 total, zero duplicate IDs)."
+  },
+  {
+    "id": "account-registration-abuse",
+    "area": "infra",
+    "title": "Check registration bursts and rate-limit retention",
+    "status": "done",
+    "priority": "high",
+    "notes": "Bounded expired rate_limits cleanup (max 16 rows per fresh window) in apps/admin/src/rate-limit.ts and added burst/concurrency tests around 429 Retry-After, shared-network IPs, and the 2,000-account atomic boundary in apps/admin/test/users.test.ts."
+  },
+  {
+    "id": "account-recovery-device",
+    "area": "privacy",
+    "title": "Verify recovery and revocation across two devices",
+    "status": "done",
+    "priority": "high",
+    "notes": "Added automated two-device recovery & revocation regression test in apps/admin/test/users.test.ts: rotates recovery code, rejects old code and both old device sessions, preserves saved cloud progress, and revokes pg_pat_* contributor tokens separately."
   }
 ]
