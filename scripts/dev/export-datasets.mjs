@@ -560,10 +560,10 @@ ORDER BY level;`
     if (!codeEl) return
     var text = codeEl.textContent || ''
     var done = function () {
-      btn.textContent = btn.dataset.copiedLabel || 'Copied!'
+      btn.setAttribute('aria-label', btn.dataset.copiedLabel || 'Copied!')
       btn.classList.add('is-copied')
       setTimeout(function () {
-        btn.textContent = btn.dataset.copyLabel || 'Copy'
+        btn.setAttribute('aria-label', btn.dataset.copyLabel || 'Copy')
         btn.classList.remove('is-copied')
       }, 1500)
     }

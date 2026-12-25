@@ -7,12 +7,12 @@ describe('public contribution guide', () => {
   it('covers every UI locale with localized contributor instructions', () => {
     expect(Object.keys(contributeCopy).sort()).toEqual(Object.keys(LANG_FLAGS).sort())
     for (const labels of Object.values(contributeCopy)) {
-      expect(labels).toHaveLength(18)
+      expect(labels).toHaveLength(14)
       expect(labels.every(label => label.length > 0)).toBe(true)
       expect(labels[7]).toContain('npm run -s kanban -- next')
       expect(labels[7]).toContain('npm run tracker:sync')
       expect(labels[7]).toContain('npm run verify')
-      expect(labels[12]).toContain('POLIGLOTTA_TOKEN')
+      expect(labels[6]).toContain('POLIGLOTTA_TOKEN')
     }
     expect(new Set(Object.values(contributeCopy).map(labels => labels[7])).size).toBe(15)
   })
@@ -24,7 +24,9 @@ describe('public contribution guide', () => {
     expect(html).toContain('poliglotta:language')
     expect(html).toContain('id="contribute-copy"')
     expect(html).toContain('navigator.clipboard.writeText')
-    expect(html).toContain('../roadmap/index.html')
+    expect(html).toContain('class="code-copy-btn"')
+    expect(html).not.toContain('GitHub · Fork')
+    expect(html).toContain('Authorization: Bearer')
     expect(html).toContain('../api/index.html')
     expect(html).toContain('CONTRIBUTING.md')
   })

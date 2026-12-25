@@ -36,20 +36,30 @@ const guide = {
  zh: ['源内容使用纯文本和 JSON，以便在 Git 中清晰审查每项修改：', '— 课程、解释和练习题库。', '— 课程卡片、练习库、应用、考试和场景。', '— 所有 {n} 种受支持界面语言的文本。', '发现错字、解释不清晰，或者想添加翻译？', '派生仓库', '并创建分支。', '编辑以下位置的源文件：', '或', '运行', '和测试套件，然后创建带有清晰说明的 PR。'],
 }
 
+const schema = {
+  en: ["Open Dataset · Schema v1", "Full Corpus JSON", "Full SQLite Dump", "JSON Schema", "SQLite Table Schema", "Table", "Key columns", "(includes", "Open with", ", then run", "All available levels, lessons, exercises and interface languages in one versioned JSON file.", "Normalized SQLite 3 database (meta.schema_version = 1) for sqlite3, DB Browser, Python or Datasette.", "Dataset not yet available"],
+  it: ["Dataset aperto · Schema v1", "Corpus completo in JSON", "Database SQLite completo", "Schema JSON", "Schema delle tabelle SQLite", "Tabella", "Colonne principali", "(include", "Apri con", ", poi esegui", "Tutti i livelli disponibili, le lezioni, gli esercizi e le lingue dell’interfaccia in un unico file JSON con versione.", "Database SQLite 3 normalizzato (meta.schema_version = 1), pronto per sqlite3, DB Browser, Python e Datasette.", "Dataset non ancora disponibile"],
+  fr: ["Données ouvertes · Schéma v1", "Corpus complet en JSON", "Base SQLite complète", "Schéma JSON", "Schéma des tables SQLite", "Table", "Colonnes principales", "(inclut", "Ouvrez avec", ", puis exécutez", "Tous les niveaux disponibles, cours, exercices et langues de l’interface dans un fichier JSON versionné.", "Base SQLite 3 normalisée (meta.schema_version = 1) pour sqlite3, DB Browser, Python ou Datasette.", "Données indisponibles pour le moment"],
+  de: ["Offener Datensatz · Schema v1", "Gesamtkorpus als JSON", "Vollständige SQLite-Datenbank", "JSON-Schema", "SQLite-Tabellenschema", "Tabelle", "Wichtige Spalten", "(enthält", "Öffnen mit", ", dann ausführen", "Alle verfügbaren Stufen, Lektionen, Übungen und Oberflächensprachen in einer versionierten JSON-Datei.", "Normalisierte SQLite-3-Datenbank (meta.schema_version = 1) für sqlite3, DB Browser, Python oder Datasette.", "Datensatz noch nicht verfügbar"],
+  es: ["Datos abiertos · Esquema v1", "Corpus completo en JSON", "Base SQLite completa", "Esquema JSON", "Esquema de tablas SQLite", "Tabla", "Columnas principales", "(incluye", "Abre con", " y ejecuta", "Todos los niveles disponibles, lecciones, ejercicios e idiomas de la interfaz en un archivo JSON con versión.", "Base SQLite 3 normalizada (meta.schema_version = 1) para sqlite3, DB Browser, Python o Datasette.", "Datos aún no disponibles"],
+  pt: ["Dados abertos · Esquema v1", "Corpus completo em JSON", "Base SQLite completa", "Esquema JSON", "Esquema das tabelas SQLite", "Tabela", "Colunas principais", "(inclui", "Abra com", " e depois execute", "Todos os níveis disponíveis, lições, exercícios e idiomas da interface num ficheiro JSON com versão.", "Base SQLite 3 normalizada (meta.schema_version = 1) para sqlite3, DB Browser, Python ou Datasette.", "Dados ainda indisponíveis"],
+  nl: ["Open gegevens · Schema v1", "Volledig corpus in JSON", "Volledige SQLite-database", "JSON-schema", "SQLite-tabelschema", "Tabel", "Belangrijkste kolommen", "(bevat", "Open met", " en voer daarna uit", "Alle beschikbare niveaus, lessen, oefeningen en interfacetalen in één JSON-bestand met versiebeheer.", "Genormaliseerde SQLite 3-database (meta.schema_version = 1) voor sqlite3, DB Browser, Python of Datasette.", "Gegevens nog niet beschikbaar"],
+  pl: ["Otwarte dane · Schemat v1", "Pełny korpus w JSON", "Pełna baza SQLite", "Schemat JSON", "Schemat tabel SQLite", "Tabela", "Główne kolumny", "(zawiera", "Otwórz za pomocą", ", a następnie wykonaj", "Wszystkie dostępne poziomy, lekcje, ćwiczenia i języki interfejsu w jednym wersjonowanym pliku JSON.", "Znormalizowana baza SQLite 3 (meta.schema_version = 1) dla sqlite3, DB Browser, Python lub Datasette.", "Dane jeszcze niedostępne"],
+  ru: ["Открытые данные · Схема v1", "Полный корпус в JSON", "Полная база SQLite", "Схема JSON", "Схема таблиц SQLite", "Таблица", "Основные столбцы", "(включает", "Откройте с помощью", ", затем выполните", "Все доступные уровни, уроки, упражнения и языки интерфейса в одном файле JSON с номером версии.", "Нормализованная база SQLite 3 (meta.schema_version = 1) для sqlite3, DB Browser, Python или Datasette.", "Данные пока недоступны"],
+  tr: ["Açık veri · Şema v1", "Tam derlem JSON", "Tam SQLite veritabanı", "JSON şeması", "SQLite tablo şeması", "Tablo", "Temel sütunlar", "(içerir", "Şununla açın", ", ardından çalıştırın", "Tüm seviyeler, dersler, alıştırmalar ve arayüz dilleri tek bir sürümlü JSON dosyasında.", "sqlite3, DB Browser, Python veya Datasette için normalleştirilmiş SQLite 3 veritabanı (meta.schema_version = 1).", "Veri henüz yok"],
+  ar: ["بيانات مفتوحة · المخطط v1", "المجموعة الكاملة بصيغة JSON", "قاعدة SQLite الكاملة", "مخطط JSON", "مخطط جداول SQLite", "الجدول", "الأعمدة الرئيسية", "(يتضمن", "افتح باستخدام", "، ثم نفّذ", "كل المستويات والدروس والتمارين ولغات الواجهة المتاحة في ملف JSON واحد برقم إصدار.", "قاعدة بيانات SQLite 3 مُطبّعة (meta.schema_version = 1) للاستخدام مع sqlite3 أو DB Browser أو Python أو Datasette.", "البيانات غير متاحة بعد"],
+  hi: ["खुला डेटासेट · स्कीमा v1", "पूरा संग्रह JSON में", "पूरा SQLite डेटाबेस", "JSON स्कीमा", "SQLite तालिका स्कीमा", "तालिका", "मुख्य कॉलम", "(शामिल है", "इससे खोलें", ", फिर चलाएँ", "सभी उपलब्ध स्तर, पाठ, अभ्यास और इंटरफ़ेस भाषाएँ एक संस्करणयुक्त JSON फ़ाइल में।", "sqlite3, DB Browser, Python या Datasette के लिए सामान्यीकृत SQLite 3 डेटाबेस (meta.schema_version = 1)।", "डेटासेट अभी उपलब्ध नहीं है"],
+  ja: ["オープンデータ · スキーマ v1", "全コーパス JSON", "SQLite データベース全体", "JSON スキーマ", "SQLite テーブル定義", "テーブル", "主な列", "(含む", "次のコマンドで開く", "、続けて実行", "全レベルのレッスン、練習問題、表示言語をバージョン付きの JSON ファイルにまとめました。", "sqlite3、DB Browser、Python、Datasette 用の正規化済み SQLite 3 データベース (meta.schema_version = 1)。", "データは準備中です"],
+  ko: ["공개 데이터 · 스키마 v1", "전체 말뭉치 JSON", "전체 SQLite 데이터베이스", "JSON 스키마", "SQLite 테이블 스키마", "테이블", "주요 열", "(포함", "다음 명령으로 열기", ", 이어서 실행", "모든 레벨, 수업, 연습 문제와 화면 언어를 버전 정보가 있는 JSON 파일 하나에 담았습니다.", "sqlite3, DB Browser, Python 또는 Datasette용 정규화된 SQLite 3 데이터베이스(meta.schema_version = 1).", "데이터 준비 중"],
+  zh: ["开放数据集 · 架构 v1", "完整语料库 JSON", "完整 SQLite 数据库", "JSON 架构", "SQLite 表结构", "表", "主要列", "(包含", "使用以下命令打开", "，然后运行", "所有可用级别、课程、练习和界面语言都在一个带版本号的 JSON 文件中。", "适用于 sqlite3、DB Browser、Python 或 Datasette 的规范化 SQLite 3 数据库 (meta.schema_version = 1)。", "数据集尚未提供"],
+}
+
 export const DOWNLOAD_LANGUAGE_SCRIPT = `(function () {
   var labels = ${JSON.stringify(labels)}
   var guide = ${JSON.stringify(guide)}
   var missing = ${JSON.stringify(MISSING_LABEL_I18N)}
   var course = document.querySelector('main').dataset.course
-  var italian = {
-    'Open Dataset · Schema v1':'Dataset aperto · Schema v1',
-    'Full Corpus JSON':'Corpus completo in JSON',
-    'Full SQLite Dump':'Database SQLite completo',
-    'Normalized SQLite 3 database with meta.schema_version = 1, ready for sqlite3, DB Browser, Python, or Datasette.':'Database SQLite 3 normalizzato (meta.schema_version = 1), pronto per sqlite3, DB Browser, Python e Datasette.',
-    'JSON Schema':'Schema JSON', 'SQLite Table Schema':'Schema delle tabelle SQLite',
-    'Table':'Tabella', 'Key columns':'Colonne principali', '(includes':'(include',
-    'Open with':'Apri con', ', then run':', poi esegui'
-  }
+  var schema = ${JSON.stringify(schema)}
   var walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT)
   var nodes = []
   while (walker.nextNode()) {
@@ -65,25 +75,29 @@ export const DOWNLOAD_LANGUAGE_SCRIPT = `(function () {
     document.querySelectorAll('[data-copy-code]').forEach(function (button) {
       button.dataset.copyLabel = translations[14]
       button.dataset.copiedLabel = translations[15]
-      button.textContent = button.classList.contains('is-copied') ? translations[15] : translations[14]
-      button.setAttribute('aria-label', translations[14])
+      button.setAttribute('aria-label', button.classList.contains('is-copied') ? translations[15] : translations[14])
     })
-    var countryNames = new Intl.DisplayNames([locale], {type:'language'})
+    var names = new Intl.DisplayNames([locale], {type:'language'})
+    function courseName(code) {
+      var name = names.of(code)
+      return name[0].toLocaleUpperCase(locale) + name.slice(1)
+    }
+    document.title = 'Poliglotta · ' + courseName(course) + ' · ' + translations[0]
+    document.querySelector('.dl-course-select').setAttribute('aria-label',translations[0]+' · '+courseName(course))
     document.querySelectorAll('.dl-course-select option').forEach(function (option) {
       var code = option.textContent.includes('🇬🇧') ? 'en' : 'de'
-      option.textContent = (code === 'en' ? '🇬🇧 ' : '🇩🇪 ') + countryNames.of(code)
+      option.textContent = (code === 'en' ? '🇬🇧 ' : '🇩🇪 ') + courseName(code)
     })
     nodes.forEach(function (entry) {
       var node = entry[0], original = entry[1]
       node.data = original
       if (locale === 'en') return
       var trimmed = original.trim()
-      if (locale === 'it') {
-        var value = italian[trimmed]
-        if (trimmed.startsWith('All available ')) value = 'Tutti i livelli disponibili del corso di ' + countryNames.of(course) + ', con lezioni, esercizi e lingue dell’interfaccia in un unico file JSON con versione.'
-        if (trimmed.startsWith('Dataset not yet available for ')) value = 'Dataset non ancora disponibile per il corso di ' + countryNames.of(course) + '.'
-        if (value) { node.data = original.replace(trimmed, value); return }
-      }
+      var schemaIndex = schema.en.indexOf(trimmed)
+      if (trimmed.startsWith('All available ')) schemaIndex = 10
+      if (trimmed.startsWith('Normalized SQLite 3')) schemaIndex = 11
+      if (trimmed.startsWith('Dataset not yet available for ')) schemaIndex = 12
+      if (schemaIndex >= 0) { node.data = original.replace(trimmed, schema[locale][schemaIndex]); return }
       var normalized = trimmed.replace(/^[, ]+|[, ]+$/g, '')
       var uiCount = normalized.match(/all (\\d+) supported UI languages/)
       var guideIndex = guide.en.indexOf(uiCount ? normalized.replace(uiCount[1], '{n}') : normalized)
@@ -102,7 +116,7 @@ export const DOWNLOAD_LANGUAGE_SCRIPT = `(function () {
       }
       if (/^Download /.test(trimmed)) { node.data = original.replace('Download', translations[9]); return }
       if (/Schema ↻|← Back| · Downloads$/.test(trimmed)) {
-        node.data = original.replace('Schema', translations[13]).replace('Back', translations[12]).replace('Downloads', translations[0]).replace('English', countryNames.of('en')).replace('German', countryNames.of('de')); return
+        node.data = original.replace('Schema', translations[13]).replace('Back', translations[12]).replace('Downloads', translations[0]).replace('English', courseName('en')).replace('German', courseName('de')); return
       }
       if (/^(JSON|SQLite 3|SHA-256|sha256|v1|github.com\\/vesta-learning\\/poliglotta)$/.test(trimmed)) return
       if (trimmed === '· sha256') return

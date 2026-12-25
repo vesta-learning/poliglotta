@@ -115,6 +115,7 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+.dl-card-featured.dl-flip-back {justify-content:flex-start}
 .dl-flip-back {
   transform: rotateY(180deg);
   pointer-events: none;

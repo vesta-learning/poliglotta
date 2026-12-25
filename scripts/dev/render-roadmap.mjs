@@ -10,7 +10,8 @@ import {roadmapLabels} from './roadmap-labels.mjs'
 import {MISSING_LABEL_I18N} from '../ui/locales-meta.js'
 const PAGE_CSS = `
 .rm-progress {width:100%;border-spacing:0;border:1px solid var(--rule);border-radius:.85rem;overflow:hidden;background:var(--card);margin-block:0 2rem;font-variant-numeric:tabular-nums}
-.rm-progress caption {text-align:start;font-weight:600;padding-block:0 .8rem}
+.rm-stats summary {cursor:pointer;font-weight:600;padding:1rem;background:var(--surface);border:1px solid var(--rule);border-radius:.75rem}
+.rm-stats[open] summary {margin-bottom:1rem}
 .rm-progress td,.rm-progress th {padding:.52rem clamp(.35rem,1.4vw,1.1rem);text-align:end;overflow-wrap:anywhere;font-size:.88rem}
 .rm-progress th:first-child {text-align:start;width:34%}
 .rm-progress thead {background:var(--surface);color:var(--muted)}
@@ -22,7 +23,6 @@ const PAGE_CSS = `
 .rm-track {flex:1;background:var(--surface);height:.43rem;border-radius:1rem;overflow:hidden}
 .rm-track i {display:block;background:var(--accent);height:100%;border-radius:inherit}
 .rm-summary {display:flex;flex-wrap:wrap;gap:.75rem 1.4rem;align-items:center;color:var(--muted)}
-.rm-summary a {margin-inline-start:auto}
 .rm-ov-card strong {font:normal 1.85rem var(--font-serif)}
 .rm-ov-card small {color:var(--muted);font-variant-numeric:tabular-nums}
 @media(max-width:36rem){
@@ -30,7 +30,6 @@ const PAGE_CSS = `
   .rm-progress th:first-child {width:31%}
   .rm-progress th:last-child {width:25%}
   .rm-bar {gap:.35rem}
-  .rm-summary a {margin-inline-start:0}
 }
 .rm-missing {display:block;margin-block:.6rem;font-weight:700;color:var(--accent)}
 
@@ -495,17 +494,8 @@ export async function exportRoadmap(root = '.') {
   const bodyHtml = `<section class="rm-hero" data-localized-page>
       <h1>${label(0)} &amp; Kanban</h1>
       <div class="rm-summary"><span>${label(1)} · <b>${openCount}</b></span><span>${label(2)} · <b>${stats.doneCount}</b></span>
-      <a href="tasks.json">${label(24)} ↗</a></div>
+      </div>
     </section>
-    <section class="rm-overview">
-      ${metric(21,stats.richA1+stats.richRest,stats.richA1Total+stats.richRestTotal,'A1–C2 · ')}
-      ${metric(22,stats.transDone,stats.transTotal)}
-      ${metric(23,stats.a1Reviewed,stats.a1Total,'A1 · ')}
-    </section>
-    <table class="rm-progress"><caption>${label(6)}</caption>
-      <thead><tr><th>${label(3)}</th><th>${label(4)}</th><th>${label(5)}</th><th>%</th></tr></thead>
-      <tbody>${areasDone.map(row).join('')}</tbody>
-    </table>
     <div class="rm-filters">
       <select id="rm-area" aria-label="Area"><option value="">Tutte le aree</option>${areaOptions}</select>
       <select id="rm-prio" aria-label="Priorità"><option value="">Tutte le priorità</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Bassa</option></select>
@@ -516,6 +506,18 @@ export async function exportRoadmap(root = '.') {
       ${boardHtml}
     </div>
 
+    <details class="rm-stats">
+      <summary>${label(6)}</summary>
+    <section class="rm-overview">
+      ${metric(21,stats.richA1+stats.richRest,stats.richA1Total+stats.richRestTotal,'A1–C2 · ')}
+      ${metric(22,stats.transDone,stats.transTotal)}
+      ${metric(23,stats.a1Reviewed,stats.a1Total,'A1 · ')}
+    </section>
+    <table class="rm-progress">
+      <thead><tr><th>${label(3)}</th><th>${label(4)}</th><th>${label(5)}</th><th>%</th></tr></thead>
+      <tbody>${areasDone.map(row).join('')}</tbody>
+    </table>
+    </details>
     <a id="contribute" class="rm-contribute" href="../contribute/index.html">${label(20)} <b aria-hidden="true">→</b></a>`
   const html = await renderStaticPage({
     baseDir,

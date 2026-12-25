@@ -418,3 +418,14 @@ describe('architectural contracts and invariants', () => {
     expect(mission).toContain('pierspad.webp')
   })
 })
+
+it('keeps credits available offline and links the three contribution paths', () => {
+  const mission = read('dist/mission/index.html')
+  expect(mission).toContain('Joseph Marvin Imperial')
+  expect(mission).toContain('Hermit Dave')
+  expect(mission).not.toContain('blob/main/CONTRIBUTORS.md')
+  const api = read('dist/api/index.html')
+  for (const link of ['../index.html','../downloads/index.html','../roadmap/index.html']) expect(api).toContain('href="'+link+'"')
+  expect(api).toContain('POLIGLOTTA_TOKEN')
+  expect(api).toContain('pg_pat_')
+})
