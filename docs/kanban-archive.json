@@ -1294,5 +1294,133 @@
     "status": "done",
     "priority": "medium",
     "notes": "scripts/dev/storage-forecast.py runs nine synthetic scenarios in memory and reports per-object space with dbstat, bytes per learner and reusable pages after session cleanup. Production usage remains under d1-headroom."
+  },
+  {
+    "id": "rich-content-en-a2-c2",
+    "area": "content",
+    "title": "Check bilingual coverage after the remaining 35 advanced lessons",
+    "status": "done",
+    "priority": "high",
+    "notes": "All 180/180 English CEFR lessons (A1 34, A2 36, B1 33, B2 32, C1 25, C2 20) now include matched bilingual IT/EN Markdown tables, standalone callouts, and self-checks."
+  },
+  {
+    "id": "grammar-c1-batch-2",
+    "area": "grammar",
+    "title": "Enrich C1 explanations for ellipsis, emphatic-do, extraposition",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Enriched ellipsis, emphatic-do, and extraposition in sources/en/pilot/C1.json with matched IT/EN tables, callouts, and self-checks."
+  },
+  {
+    "id": "grammar-c2-batch-2",
+    "area": "grammar",
+    "title": "Enrich C2 explanations for integrated-rewrite, ironic-understatement, modal-distance",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Enriched integrated-rewrite, ironic-understatement, and modal-distance in sources/en/pilot/C2.json with matched IT/EN tables, callouts, and self-checks."
+  },
+  {
+    "id": "grammar-c1-batch-4",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Enrich C1 explanations for concessive-fronting, conditional-inversion, dependent-prepositions",
+    "notes": "Enriched concessive-fronting, conditional-inversion, and dependent-prepositions in sources/en/pilot/C1.json with matched IT/EN tables, callouts, and self-checks."
+  },
+  {
+    "id": "grammar-c2-batch-3",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Enrich C2 explanations for compression-loss, conditional-scope, counterfactual-chain",
+    "notes": "Enriched compression-loss, conditional-scope, and counterfactual-chain in sources/en/pilot/C2.json with matched IT/EN tables, callouts, and self-checks."
+  },
+  {
+    "id": "grammar-c2-batch-4",
+    "area": "grammar",
+    "status": "done",
+    "priority": "medium",
+    "title": "Enrich C2 explanations for evidential-distance, focus-scope, information-flow",
+    "notes": "Enriched evidential-distance, focus-scope, and information-flow in sources/en/pilot/C2.json with matched IT/EN tables, callouts, and self-checks."
+  },
+  {
+    "id": "admin-root-redirect-live-check",
+    "area": "infra",
+    "status": "done",
+    "priority": "high",
+    "title": "Verify live https://staff.poliglotta.org/ returns 302 -> /admin after Worker deploy",
+    "notes": "Verified live: https://staff.poliglotta.org/ returns HTTP/2 302 Location: /admin, /admin returns HTTP/2 302 to Cloudflare Access login, and /api/health returns 200 ok."
+  },
+  {
+    "id": "progress-bitmap-codec",
+    "area": "performance",
+    "title": "Wire append-only versioned PGB1 bitmap manifest into cloud sync",
+    "status": "done",
+    "priority": "high",
+    "notes": "Generated append-only packages/core/src/progress-catalog-v1.ts (190 lessons, 5,602 questions, 117 vocab, 72 chapters) via scripts/dev/build-progress-catalog.mjs and wired packCloudProgress/unpackCloudProgress (PGB2. bitmap + PGZ1. + legacy JSON) into apps/admin/src/routes/users.ts. Verified >10x reduction on real catalog IDs."
+  },
+  {
+    "id": "grammar-c1-batch-5",
+    "area": "grammar",
+    "title": "Enrich C1 explanations for fronting, hedging, it-cleft",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Enriched fronting, hedging, and it-cleft in sources/en/pilot/C1.json with matched IT/EN tables, callouts, and self-checks."
+  },
+  {
+    "id": "grammar-c1-batch-6",
+    "area": "grammar",
+    "title": "Enrich C1 explanations for linker-register, mandative, modal-nuance",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Enriched linker-register, mandative, and modal-nuance in sources/en/pilot/C1.json with matched IT/EN tables, callouts, and self-checks."
+  },
+  {
+    "id": "grammar-c1-batch-7",
+    "area": "grammar",
+    "title": "Enrich C1 explanations for negative-inversion, nominalisation, past-reporting",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Enriched negative-inversion, nominalisation, and past-reporting in sources/en/pilot/C1.json with matched IT/EN tables, callouts, and self-checks."
+  },
+  {
+    "id": "grammar-c1-batch-8",
+    "area": "grammar",
+    "title": "Enrich C1 explanations for perfect-participle, substitution, unreal-time",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Enriched perfect-participle, substitution, and unreal-time in sources/en/pilot/C1.json with matched IT/EN tables, callouts, and self-checks."
+  },
+  {
+    "id": "grammar-c1-batch-9",
+    "area": "grammar",
+    "title": "Enrich C1 explanations for wh-cleft",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Enriched wh-cleft in sources/en/pilot/C1.json with matched IT/EN table, callouts, and self-check."
+  },
+  {
+    "id": "grammar-c2-batch-5",
+    "area": "grammar",
+    "title": "Enrich C2 explanations for narrative-viewpoint, parallelism, precision-edit",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Enriched narrative-viewpoint, parallelism, and precision-edit in sources/en/pilot/C2.json with matched IT/EN tables, callouts, and self-checks."
+  },
+  {
+    "id": "grammar-c2-batch-6",
+    "area": "grammar",
+    "title": "Enrich C2 explanations for reference-repair, register-shift, scope",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Enriched reference-repair, register-shift, and scope in sources/en/pilot/C2.json with matched IT/EN tables, callouts, and self-checks."
+  },
+  {
+    "id": "grammar-c2-batch-7",
+    "area": "grammar",
+    "title": "Enrich C2 explanations for stance-qualification",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Enriched stance-qualification in sources/en/pilot/C2.json with matched IT/EN table, callouts, and self-check."
   }
 ]

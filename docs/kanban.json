@@ -32,14 +32,6 @@
     "notes": "Wait for the first reviewed A1 batches in ar, hi, ja, ko, nl, pl, pt, ru, tr and zh. Check direction, English example order and provenance before scheduling additional levels."
   },
   {
-    "id": "rich-content-en-a2-c2",
-    "area": "content",
-    "title": "Check bilingual coverage after the remaining 35 advanced lessons",
-    "status": "blocked",
-    "priority": "high",
-    "notes": "A2 36/36, B1 33/33 and B2 32/32 are formatted. C1 is 6/25 and C2 is 4/20. Close after zero partial or plain lessons, matching examples in both languages and a spot check per chapter. Leave editorial verdicts separate."
-  },
-  {
     "id": "german-a1-a2-expansion",
     "area": "curriculum",
     "title": "Verify German A1 and A2 readiness across Studio and downloads",
@@ -336,22 +328,6 @@
     "notes": "Depends on de-a2-teacher-review. Verify A1 progress survives switching levels. Require matching lesson and question IDs across the A2 hub, Studio, JSON and SQLite before enabling readyLevels."
   },
   {
-    "id": "grammar-c1-batch-2",
-    "area": "grammar",
-    "title": "Enrich C1 explanations for ellipsis, emphatic-do, extraposition",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
-    "id": "grammar-c2-batch-2",
-    "area": "grammar",
-    "title": "Enrich C2 explanations for integrated-rewrite, ironic-understatement, modal-distance",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Edit only these 3 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
     "id": "words-a2-15",
     "area": "vocabulary",
     "title": "Expand A2 vocabulary from 50 to 65",
@@ -448,30 +424,6 @@
     "notes": "Audit can, imperative, continuous, likes, basic-linkers under content/en/. Keep line 1 and > quotes intact (examples.size===92); run npm run verify."
   },
   {
-    "id": "grammar-c1-batch-4",
-    "area": "grammar",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Enrich C1 explanations for concessive-fronting, conditional-inversion, dependent-prepositions",
-    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
-    "id": "grammar-c2-batch-3",
-    "area": "grammar",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Enrich C2 explanations for compression-loss, conditional-scope, counterfactual-chain",
-    "notes": "Edit only these 3 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
-    "id": "grammar-c2-batch-4",
-    "area": "grammar",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Enrich C2 explanations for evidential-distance, focus-scope, information-flow",
-    "notes": "Edit only these 3 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
     "id": "explain-de-batch-3",
     "area": "i18n",
     "status": "todo",
@@ -558,14 +510,6 @@
     "priority": "low",
     "title": "Create sources/it/SOURCES.md and CEFR A1 syllabus skeleton",
     "notes": "Follow docs/NEW_LANGUAGE_GUIDE.md to document CC BY 4.0 / public-domain Italian references and draft an unpublished A1 DAG skeleton (ready:false)."
-  },
-  {
-    "id": "admin-root-redirect-live-check",
-    "area": "infra",
-    "status": "todo",
-    "priority": "high",
-    "title": "Verify live https://staff.poliglotta.org/ returns 302 -> /admin after Worker deploy",
-    "notes": "After deploying apps/admin Worker, run curl -I https://staff.poliglotta.org/ and confirm HTTP 302 Location: /admin, /admin -> 302 Cloudflare Access, and /api/health -> 200 ok."
   },
   {
     "id": "admin-conflict-modal-ui",
@@ -728,14 +672,6 @@
     "notes": "Live D1 baseline: 319 KB (0 users). Shipped transparent PGZ1 deflate-raw+CRC32 storage (3.6x smaller on realistic snapshots) with a hard 64 KiB stored cap per user and raised the atomic signup trigger to 2,000 accounts (worst-case ~146 MB total < 30% of D1 Free 500 MB; typical 2 KiB snapshots ~21 MB). Investigate at 350 MB or 70% of a daily quota."
   },
   {
-    "id": "progress-bitmap-codec",
-    "area": "performance",
-    "title": "Wire append-only versioned PGB1 bitmap manifest into cloud sync",
-    "status": "in_progress",
-    "priority": "high",
-    "notes": "Core PGB1 codec (packages/core/src/progress-bitmap.ts) and tests shipped: 1-bit bitmaps, delta varints, lossless JSON tail, appendCatalogSlots tombstoning, and migrateProgressBitmap v1->v2 helper (64 KB -> 7.6 KB realistic, 8.4x smaller). Next: generate versioned progress-catalog-v1.json from content/en/ids.log + sources and enable lazy PGZ1->PGB1 upgrade on write in apps/admin."
-  },
-  {
     "id": "kv-read-cache",
     "area": "performance",
     "title": "Evaluate KV only after profiling",
@@ -862,70 +798,6 @@
     "status": "todo",
     "priority": "medium",
     "notes": "Classify each entry in sources/de/a2-draft.json as accepted, revise or defer. Compare A1 overlap, grammatical case, article, level and example accuracy. Record outstanding items by stable ID and keep A2 unavailable until accepted."
-  },
-  {
-    "id": "grammar-c1-batch-5",
-    "area": "grammar",
-    "title": "Enrich C1 explanations for fronting, hedging, it-cleft",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
-    "id": "grammar-c1-batch-6",
-    "area": "grammar",
-    "title": "Enrich C1 explanations for linker-register, mandative, modal-nuance",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
-    "id": "grammar-c1-batch-7",
-    "area": "grammar",
-    "title": "Enrich C1 explanations for negative-inversion, nominalisation, past-reporting",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
-    "id": "grammar-c1-batch-8",
-    "area": "grammar",
-    "title": "Enrich C1 explanations for perfect-participle, substitution, unreal-time",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
-    "id": "grammar-c1-batch-9",
-    "area": "grammar",
-    "title": "Enrich C1 explanations for wh-cleft",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Edit only these 1 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
-    "id": "grammar-c2-batch-5",
-    "area": "grammar",
-    "title": "Enrich C2 explanations for narrative-viewpoint, parallelism, precision-edit",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Edit only these 3 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
-    "id": "grammar-c2-batch-6",
-    "area": "grammar",
-    "title": "Enrich C2 explanations for reference-repair, register-shift, scope",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Edit only these 3 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
-  },
-  {
-    "id": "grammar-c2-batch-7",
-    "area": "grammar",
-    "title": "Enrich C2 explanations for stance-qualification",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Edit only these 1 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
   },
   {
     "id": "ui-suggestion-stale-source",

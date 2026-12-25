@@ -1,4 +1,4 @@
-import { packProgressEnvelope, unpackProgressEnvelope } from '@poliglotta/core'
+import { PROGRESS_CATALOG_V1, packCloudProgress, unpackCloudProgress } from '@poliglotta/core'
 import { generaSalt, generaToken, hashPassword } from '../auth.ts'
 import type { Env } from './auth.ts'
 import { formatReputation } from './reputation.ts'
@@ -408,7 +408,7 @@ export async function handleGetProgress(db: D1Database, utente: AuthUser): Promi
 
   let parsed: unknown = row.payload
   try {
-    parsed = await unpackProgressEnvelope(row.payload)
+    parsed = await unpackCloudProgress(row.payload, [PROGRESS_CATALOG_V1])
   } catch {
     parsed = row.payload
   }
@@ -442,7 +442,7 @@ export async function handleSaveProgress(
     return Response.json({ error: 'Progress payload supera il limite di 500 KB' }, { status: 413 })
   }
 
-  const stored = await packProgressEnvelope(value)
+  const stored = await packCloudProgress(value, PROGRESS_CATALOG_V1)
   if (new TextEncoder().encode(stored).byteLength > MAX_STORED_PROGRESS_BYTES) {
     return Response.json({ error: 'Progress compresso supera il limite di 64 KB' }, { status: 413 })
   }

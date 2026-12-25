@@ -194,13 +194,15 @@ test('cloud progress PUT/GET round-trips cleanly and enforces 500 KB cap', async
   })
   expect(hugeRes.status).toBe(413)
 
-  // Real repetitive progress snapshot compresses cleanly into PGZ1. envelope
+  // Real repetitive progress snapshot using canonical catalog IDs compresses into PGB2. bitmap envelope
+  const sampleLessonIds = (await import('@poliglotta/core')).PROGRESS_CATALOG_V1.lessons.slice(0, 34).filter((x): x is string => Boolean(x))
+  const sampleQIds = (await import('@poliglotta/core')).PROGRESS_CATALOG_V1.questions.slice(0, 400).filter((x): x is string => Boolean(x))
   const richProgress = {
     progress: {
       'polyglotta.studio.en.a1.v1': {
-        scores: Object.fromEntries(Array.from({ length: 34 }, (_, i) => [`lesson-${i}`, `${i % 10} / 10`])),
-        attempts: Object.fromEntries(Array.from({ length: 400 }, (_, i) => [`en-a1-q-${String(i).padStart(4, '0')}`, (i % 4) + 1])),
-        first: Object.fromEntries(Array.from({ length: 400 }, (_, i) => [`en-a1-q-${String(i).padStart(4, '0')}`, { at: 1767225600000 + i * 60000, ok: i % 3 !== 0 }])),
+        scores: Object.fromEntries(sampleLessonIds.map((slug, i) => [slug, `${i % 10} / 10`])),
+        attempts: Object.fromEntries(sampleQIds.map((qid, i) => [qid, (i % 4) + 1])),
+        first: Object.fromEntries(sampleQIds.map((qid, i) => [qid, { at: 1767225600000 + i * 60000, ok: i % 3 !== 0 }])),
       },
     },
   }
@@ -211,8 +213,8 @@ test('cloud progress PUT/GET round-trips cleanly and enforces 500 KB cap', async
   })
   expect(richRes.status).toBe(200)
   const storedRow = sql.prepare('SELECT payload FROM user_progress').get() as { payload: string }
-  expect(storedRow.payload.startsWith('PGZ1.')).toBe(true)
-  expect(storedRow.payload.length).toBeLessThan(JSON.stringify(richProgress).length / 3)
+  expect(storedRow.payload.startsWith('PGB2.')).toBe(true)
+  expect(storedRow.payload.length).toBeLessThan(JSON.stringify(richProgress).length / 10)
   const richBack = await call('/api/me/progress', { token: reg.token })
   expect(((await richBack.json()) as { payload: unknown }).payload).toEqual(richProgress)
 

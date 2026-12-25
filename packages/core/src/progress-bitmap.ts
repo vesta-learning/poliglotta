@@ -6,6 +6,9 @@ export const PROGRESS_ENVELOPE_PREFIX = 'PGZ1.'
 /** Versioned append-only bitmap + sparse binary progress codec. */
 export const PROGRESS_BITMAP_PREFIX = 'PGB1.'
 
+/** Cloud progress envelope where each `polyglotta.studio.*` snapshot is encoded as `PGB1.`. */
+export const PROGRESS_CLOUD_PREFIX = 'PGB2.'
+
 const BITMAP_FORMAT_VERSION = 1
 const DEFAULT_EPOCH_DAYS = 20_454 // 2026-01-01T00:00:00Z
 const ANCHOR_RE = /^b-(\d{1,4})$/
@@ -598,4 +601,72 @@ export async function migrateProgressBitmap(
 ): Promise<string> {
   const decoded = await decodeProgressBitmap(code, manifests)
   return encodeProgressBitmap(decoded.snapshot, targetManifest)
+}
+
+function isPlainRecord(v: unknown): v is Record<string, unknown> {
+  return Boolean(v) && typeof v === 'object' && !Array.isArray(v)
+}
+
+/**
+ * Picks the strictly smallest lossless cloud representation for `user_progress.payload`:
+ * - plain JSON (for tiny payloads)
+ * - `PGZ1.` (deflate-raw + CRC32 JSON)
+ * - `PGB2.` (each `polyglotta.studio.*` snapshot encoded via `PGB1.` bitmap + outer `deflate-raw` + CRC32)
+ */
+export async function packCloudProgress(
+  value: unknown,
+  manifest: ProgressCatalogManifest,
+): Promise<string> {
+  const jsonCandidate = await packProgressEnvelope(value)
+  if (!isPlainRecord(value)) return jsonCandidate
+
+  const progressMap = isPlainRecord(value.progress) ? value.progress : null
+  const target = progressMap ?? value
+  const keys = Object.keys(target)
+  const studioKeys = keys.filter((k) => /^polyglotta\.studio\./.test(k) && isPlainRecord(target[k]))
+  if (studioKeys.length === 0) return jsonCandidate
+
+  const encodedEntries: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(target)) {
+    if (studioKeys.includes(k)) {
+      encodedEntries[k] = await encodeProgressBitmap(v as StudioProgressSnapshot, manifest)
+    } else {
+      encodedEntries[k] = v
+    }
+  }
+  const wrapped = progressMap
+    ? { ...value, progress: encodedEntries }
+    : encodedEntries
+  const raw = enc.encode(JSON.stringify(wrapped))
+  const pgb2 = PROGRESS_CLOUD_PREFIX + toBase64Url(await deflate(appendCrc(raw)))
+  return pgb2.length < jsonCandidate.length ? pgb2 : jsonCandidate
+}
+
+/**
+ * Transparently decodes `PGB2.`, `PGB1.`, `PGZ1.`, or legacy plain JSON rows.
+ */
+export async function unpackCloudProgress(
+  stored: string,
+  manifests: ReadonlyMap<number, ProgressCatalogManifest> | ReadonlyArray<ProgressCatalogManifest>,
+): Promise<unknown> {
+  if (stored.startsWith(PROGRESS_CLOUD_PREFIX)) {
+    const raw = stripAndVerifyCrc(await inflate(fromBase64Url(stored.slice(PROGRESS_CLOUD_PREFIX.length))))
+    const parsed = JSON.parse(dec.decode(raw)) as unknown
+    if (!isPlainRecord(parsed)) return parsed
+    const hasInner = isPlainRecord(parsed.progress)
+    const target = hasInner ? (parsed.progress as Record<string, unknown>) : parsed
+    const restored: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(target)) {
+      if (typeof v === 'string' && v.startsWith(PROGRESS_BITMAP_PREFIX)) {
+        restored[k] = (await decodeProgressBitmap(v, manifests)).snapshot
+      } else {
+        restored[k] = v
+      }
+    }
+    return hasInner ? { ...parsed, progress: restored } : restored
+  }
+  if (stored.startsWith(PROGRESS_BITMAP_PREFIX)) {
+    return (await decodeProgressBitmap(stored, manifests)).snapshot
+  }
+  return unpackProgressEnvelope(stored)
 }
