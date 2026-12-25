@@ -191,15 +191,23 @@ describe('German A1 course syllabus & studio contract', () => {
       }
     }
 
-    expect(a1Mod.listening).toHaveLength(3)
-    const allowedDeHosts = new Set(['learngerman.dw.com', 'slowgerman.com', 'www.goethe.de'])
-    for (const item of a1Mod.listening) {
-      expect(item.id).toMatch(/^de-listen-a1-/)
+    expect(a1Mod.listening).toHaveLength(6)
+    expect(a2Mod.listening).toHaveLength(3)
+    const allowedDeHosts = new Set([
+      'learngerman.dw.com',
+      'slowgerman.com',
+      'www.goethe.de',
+      'www.easygerman.org',
+      'www.youtube.com',
+    ])
+    for (const item of [...a1Mod.listening, ...a2Mod.listening]) {
+      expect(item.id).toMatch(/^de-listen-a[12]-/)
       expect(item.url).toMatch(/^https:\/\//)
       expect(allowedDeHosts.has(new URL(item.url).hostname)).toBe(true)
       expect(item.license).toBe('Link esterno gratuito (nessun contenuto copiato)')
     }
     expect(a1Mod.attribution.listeningEn).toMatch(/free external links/i)
-    expect(getLevelModules('de', 'A2').listening).toHaveLength(0)
+    expect(getLevelModules('de', 'A2').listening).toHaveLength(3)
+    expect(getLevelModules('de', 'B1').listening).toHaveLength(0)
   })
 })

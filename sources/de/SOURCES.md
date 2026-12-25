@@ -28,7 +28,7 @@
 
 ## 2. Vocabulary & Frequency List Provenance
 
-Core vocabulary cards rendered in the 3-card Level Hub (`scripts/studio/level-modules.mjs`) currently cover **A1 (36 words)**.
+Core vocabulary cards rendered in the 3-card Level Hub (`scripts/studio/level-modules.mjs`) currently cover **A1 (56 words)** and **A2 (20 words)**.
 
 - **Selection references:**
   - **Goethe-Institut — *Start Deutsch 1 / A1 Wortliste*** (`https://www.goethe.de/en/spr/kup/prf/prf/sd1/inf.html`, reference only — zero copied excerpts)
@@ -37,11 +37,18 @@ Core vocabulary cards rendered in the 3-card Level Hub (`scripts/studio/level-mo
 
 ## 3. Immersive Listening Resources
 
-- **A1:** Original slow TTS dialogues (`Im Café`, `Sich vorstellen`) + 3 verified free external links in `DE_LISTENING.A1` (`scripts/studio/level-modules.mjs`):
+- **A1:** Original slow TTS dialogues (`Im Café`, `Sich vorstellen`) + 6 verified free external links in `DE_LISTENING.A1` (`scripts/studio/level-modules.mjs`):
   - [Deutsche Welle — Nicos Weg (A1)](https://learngerman.dw.com/en/nicos-weg/c-36519789) (DW, linked only)
   - [Slow German — Absolute Beginners](https://slowgerman.com/category/absolute-beginners/) (Slow German, linked only)
   - [Goethe-Institut — Mein Weg nach Deutschland](https://www.goethe.de/prj/mwd/en/index.html) (Goethe-Institut, linked only)
-- **A2–C2:** Pending expansion; query gaps with `npm run tracker:next -- --kind listening --course de`.
+  - [Deutsche Welle — Deutschtrainer](https://learngerman.dw.com/en/deutschtrainer/c-56705009) (DW, linked only)
+  - [Deutsche Welle — Beginners Directory](https://learngerman.dw.com/en/beginners/s-62078399) (DW, linked only)
+  - [Easy German — Street Interviews](https://www.youtube.com/@EasyGerman) (Easy German, linked only)
+- **A2:** 3 verified free external links in `DE_LISTENING.A2` (`scripts/studio/level-modules.mjs`):
+  - [Deutsche Welle — Nicos Weg (A2)](https://learngerman.dw.com/en/nicos-weg/c-36519797) (DW, linked only)
+  - [The Easy German Podcast](https://www.easygerman.org/podcast) (Easy German, linked only)
+  - [Slow German — Podcast Archive](https://slowgerman.com/) (Slow German, linked only)
+- **B1–C2:** Pending expansion; query gaps with `npm run tracker:next -- --kind listening --course de`.
 
 ## 4. Verification Notes
 

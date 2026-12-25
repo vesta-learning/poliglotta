@@ -1558,5 +1558,45 @@
     "status": "done",
     "priority": "high",
     "notes": "Added scripts/dev/d1-backup-verify.mjs (private export outside Git with 0600 mode, retention pruning, isolated SQLite restore, integrity_check, foreign_key_check, required table counts) and apps/site/test/d1-backup-verify.test.ts."
+  },
+  {
+    "id": "explain-de-batch-3",
+    "area": "i18n",
+    "status": "done",
+    "priority": "high",
+    "title": "Draft 3 EN A1 explanations in German: can, continuous, countability",
+    "notes": "Drafted German translations for can, continuous, and countability under sources/en/translations/de/items/ with exact tracker source_hash frontmatter, verbatim English quotes, Markdown tables/lists, and [!WARNING] callouts."
+  },
+  {
+    "id": "explain-es-batch-3",
+    "area": "i18n",
+    "status": "done",
+    "priority": "high",
+    "title": "Draft 3 EN A1 explanations in Spanish: can, continuous, countability",
+    "notes": "Drafted Spanish translations for can, continuous, and countability under sources/en/translations/es/items/ with exact tracker source_hash frontmatter, verbatim English quotes, Markdown tables/lists, and [!WARNING] callouts."
+  },
+  {
+    "id": "explain-fr-batch-3",
+    "area": "i18n",
+    "status": "done",
+    "priority": "high",
+    "title": "Draft 3 EN A1 explanations in French: can, continuous, countability",
+    "notes": "Drafted French translations for can, continuous, and countability under sources/en/translations/fr/items/ with exact tracker source_hash frontmatter, verbatim English quotes, Markdown tables/lists, and [!WARNING] callouts."
+  },
+  {
+    "id": "de-a2-listening-3",
+    "area": "listening",
+    "status": "done",
+    "priority": "medium",
+    "title": "Add 3 verified free German A2 listening links in DE_LISTENING.A2",
+    "notes": "Added 3 verified free German A2 listening links in DE_LISTENING.A2 (HTTP 200 checked: DW Nicos Weg A2, Easy German Podcast, Slow German Archive). Recorded in sources/de/SOURCES.md and verified in german-course.test.ts."
+  },
+  {
+    "id": "de-a1-listening-extra-3",
+    "area": "listening",
+    "status": "done",
+    "priority": "medium",
+    "title": "Add 3 more verified free German A1 listening links in DE_LISTENING.A1",
+    "notes": "Expanded DE_LISTENING.A1 from 3 to 6 verified free external links (HTTP 200 checked: DW Deutschtrainer, DW Beginners Directory, Easy German YouTube). Recorded in sources/de/SOURCES.md and verified in german-course.test.ts."
   }
 ]

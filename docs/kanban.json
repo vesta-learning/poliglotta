@@ -384,28 +384,12 @@
     "notes": "Audit can, imperative, continuous, likes, basic-linkers under content/en/. Keep line 1 and > quotes intact (examples.size===92); run npm run verify."
   },
   {
-    "id": "explain-de-batch-3",
-    "area": "i18n",
-    "status": "todo",
-    "priority": "high",
-    "title": "Draft 3 EN A1 explanations in German: can, continuous, countability",
-    "notes": "Create sources/en/translations/de/items/{can,continuous,countability}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
-  },
-  {
     "id": "explain-de-batch-4",
     "area": "i18n",
     "status": "todo",
     "priority": "medium",
     "title": "Draft 3 EN A1 explanations in German: definite-article, demonstratives, existence",
     "notes": "Create sources/en/translations/de/items/{definite-article,demonstratives,existence}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
-  },
-  {
-    "id": "explain-es-batch-3",
-    "area": "i18n",
-    "status": "todo",
-    "priority": "high",
-    "title": "Draft 3 EN A1 explanations in Spanish: can, continuous, countability",
-    "notes": "Create sources/en/translations/es/items/{can,continuous,countability}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
   },
   {
     "id": "explain-es-batch-4",
@@ -416,14 +400,6 @@
     "notes": "Create sources/en/translations/es/items/{definite-article,demonstratives,existence}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
   },
   {
-    "id": "explain-fr-batch-3",
-    "area": "i18n",
-    "status": "todo",
-    "priority": "high",
-    "title": "Draft 3 EN A1 explanations in French: can, continuous, countability",
-    "notes": "Create sources/en/translations/fr/items/{can,continuous,countability}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
-  },
-  {
     "id": "explain-fr-batch-4",
     "area": "i18n",
     "status": "todo",
@@ -432,28 +408,12 @@
     "notes": "Create sources/en/translations/fr/items/{definite-article,demonstratives,existence}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
   },
   {
-    "id": "de-a2-listening-3",
-    "area": "listening",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Add 3 verified free German A2 listening links in DE_LISTENING.A2",
-    "notes": "Add link-only free public German A2 resources (e.g. DW Nicos Weg A2, Easy German, Slow German) in scripts/studio/level-modules.mjs and document in sources/de/SOURCES.md."
-  },
-  {
     "id": "admin-conflict-modal-ui",
     "area": "admin",
     "status": "todo",
     "priority": "high",
     "title": "Connect cloud D1 content revisions to conflict recovery",
     "notes": "Remaining scope: pass base_revision on actual D1 PUT /api/items and /api/questions and integrate explicit conflict comparison/retry, with DOM and HTTP regression coverage. Local main-console baseline capture and 409 recovery are tracked separately in admin-local-conflict-recovery. Cloud review verdict submission uses a different route and must not be assumed protected by content revision headers."
-  },
-  {
-    "id": "de-a1-listening-extra-3",
-    "area": "listening",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Add 3 more verified free German A1 listening links in DE_LISTENING.A1",
-    "notes": "Expand scripts/studio/level-modules.mjs DE_LISTENING.A1 from 3 to 6 free, legal external links (no paywalls/logins) and record every URL, attribution, and reuse scope in sources/de/SOURCES.md. Verify: apps/site/test/german-course.test.ts."
   },
   {
     "id": "en-a2-qa-ch1",
