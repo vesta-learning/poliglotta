@@ -1,3 +1,4 @@
+import { packProgressEnvelope, unpackProgressEnvelope } from '@poliglotta/core'
 import { generaSalt, generaToken, hashPassword } from '../auth.ts'
 import type { Env } from './auth.ts'
 import { formatReputation } from './reputation.ts'
@@ -36,6 +37,8 @@ function normalizeRecoveryCode(code: string): string {
 
 export const SESSION_TTL_MS = 30 * 24 * 3600 * 1000
 const MAX_PROGRESS_BYTES = 500 * 1024
+// Stored byte cap after PGZ1 deflate compression: bounds D1 even at 2,000 accounts (2,000 * 64 KiB ~= 131 MB).
+const MAX_STORED_PROGRESS_BYTES = 64 * 1024
 const USERNAME_RE = /^[a-z0-9_-]{3,30}$/
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -405,7 +408,7 @@ export async function handleGetProgress(db: D1Database, utente: AuthUser): Promi
 
   let parsed: unknown = row.payload
   try {
-    parsed = JSON.parse(row.payload)
+    parsed = await unpackProgressEnvelope(row.payload)
   } catch {
     parsed = row.payload
   }
@@ -439,6 +442,11 @@ export async function handleSaveProgress(
     return Response.json({ error: 'Progress payload supera il limite di 500 KB' }, { status: 413 })
   }
 
+  const stored = await packProgressEnvelope(value)
+  if (new TextEncoder().encode(stored).byteLength > MAX_STORED_PROGRESS_BYTES) {
+    return Response.json({ error: 'Progress compresso supera il limite di 64 KB' }, { status: 413 })
+  }
+
   const expected = body && typeof body === 'object' && 'updated_at' in body
     ? (body as Record<string, unknown>).updated_at
     : null
@@ -451,10 +459,10 @@ export async function handleSaveProgress(
   const result = expected === null
     ? await db.prepare(
       'INSERT INTO user_progress (user_id, payload, updated_at) VALUES (?, ?, ?) ON CONFLICT(user_id) DO NOTHING',
-    ).bind(utente.id, serialized, now).run()
+    ).bind(utente.id, stored, now).run()
     : await db.prepare(
       'UPDATE user_progress SET payload = ?, updated_at = ? WHERE user_id = ? AND updated_at = ?',
-    ).bind(serialized, now, utente.id, expected).run()
+    ).bind(stored, now, utente.id, expected).run()
   if (!result.meta.changes) {
     return Response.json({ error: 'Cloud progress changed. Restore before syncing again.' }, { status: 409 })
   }

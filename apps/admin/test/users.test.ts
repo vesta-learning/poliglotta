@@ -194,6 +194,45 @@ test('cloud progress PUT/GET round-trips cleanly and enforces 500 KB cap', async
   })
   expect(hugeRes.status).toBe(413)
 
+  // Real repetitive progress snapshot compresses cleanly into PGZ1. envelope
+  const richProgress = {
+    progress: {
+      'polyglotta.studio.en.a1.v1': {
+        scores: Object.fromEntries(Array.from({ length: 34 }, (_, i) => [`lesson-${i}`, `${i % 10} / 10`])),
+        attempts: Object.fromEntries(Array.from({ length: 400 }, (_, i) => [`en-a1-q-${String(i).padStart(4, '0')}`, (i % 4) + 1])),
+        first: Object.fromEntries(Array.from({ length: 400 }, (_, i) => [`en-a1-q-${String(i).padStart(4, '0')}`, { at: 1767225600000 + i * 60000, ok: i % 3 !== 0 }])),
+      },
+    },
+  }
+  const richRes = await call('/api/me/progress', {
+    token: reg.token,
+    method: 'PUT',
+    body: { payload: richProgress, updated_at: updated.updated_at },
+  })
+  expect(richRes.status).toBe(200)
+  const storedRow = sql.prepare('SELECT payload FROM user_progress').get() as { payload: string }
+  expect(storedRow.payload.startsWith('PGZ1.')).toBe(true)
+  expect(storedRow.payload.length).toBeLessThan(JSON.stringify(richProgress).length / 3)
+  const richBack = await call('/api/me/progress', { token: reg.token })
+  expect(((await richBack.json()) as { payload: unknown }).payload).toEqual(richProgress)
+
+  // Legacy uncompressed JSON row remains readable without migration
+  sql.prepare('UPDATE user_progress SET payload = ?').run(JSON.stringify({ legacy: true }))
+  const legacyRes = await call('/api/me/progress', { token: reg.token })
+  expect(legacyRes.status).toBe(200)
+  expect(((await legacyRes.json()) as { payload: unknown }).payload).toEqual({ legacy: true })
+
+  // Incompressible payload exceeding 64 KiB stored cap -> 413
+  const rng = new Uint8Array(64 * 1024)
+  for (let i = 0; i < rng.length; i += 65_536) crypto.getRandomValues(rng.subarray(i, Math.min(i + 65_536, rng.length)))
+  const noisy = { data: Array.from(rng, (b) => b.toString(16).padStart(2, '0')).join('') }
+  const noisyRes = await call('/api/me/progress', {
+    token: reg.token,
+    method: 'PUT',
+    body: { payload: noisy, updated_at: updated.updated_at },
+  })
+  expect(noisyRes.status).toBe(413)
+
   sql.close()
 })
 
@@ -597,24 +636,24 @@ test('admin user activity, safe delete/anonymize, and contributor translator tok
 
 test('signup ceiling leaves existing profiles and sessions usable', async () => {
   const { call, sql } = fixture()
-  sql.exec(`WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<498)
+  sql.exec(`WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<1998)
     INSERT INTO utenti SELECT 'u'||i, 'u'||i||'@example.org', 'unused', 'student', 0, '2026-01-01' FROM n`)
   const result = await call('/api/auth/register', {body:{username:'over_limit',password:'password123'}})
   expect(result.status).toBe(503)
-  expect(sql.prepare('SELECT count(*) AS n FROM utenti').get()?.n).toBe(500)
+  expect(sql.prepare('SELECT count(*) AS n FROM utenti').get()?.n).toBe(2000)
   expect((await call('/api/me/progress',{token:'admin-tok'})).status).toBe(200)
 })
 
-test('admits the 500th account, keeps sign-in working and prunes expired sessions only', async () => {
+test('admits the 2000th account, keeps sign-in working and prunes expired sessions only', async () => {
   const { call, sql } = fixture()
-  sql.exec(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i<497)
+  sql.exec(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i<1997)
     INSERT INTO utenti SELECT 'user'||i, 'user'||i||'@example.org','unused','student',0,'2026-01-01' FROM n;
     INSERT INTO sessioni VALUES ('expired','admin-1','2020-01-01T00:00:00.000Z');`)
   const body = { username:'last_student', password:crypto.randomUUID() }
   expect((await call('/api/auth/register',{body})).status).toBe(201)
   expect((await call('/api/auth/register',{body:{...body,username:'over_limit'}})).status).toBe(503)
   expect((await call('/api/auth/login',{body})).status).toBe(200)
-  expect(sql.prepare("SELECT count(*) n FROM utenti").get()?.n).toBe(500)
+  expect(sql.prepare("SELECT count(*) n FROM utenti").get()?.n).toBe(2000)
   expect(sql.prepare("SELECT token FROM sessioni WHERE token='expired'").get()).toBeUndefined()
   expect(sql.prepare("SELECT token FROM sessioni WHERE token='admin-tok'").get()).toBeDefined()
 })

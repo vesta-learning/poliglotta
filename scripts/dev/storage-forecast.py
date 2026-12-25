@@ -14,13 +14,14 @@ def allocation(db):
     return pages * page, free * page
 
 
-def simulate(kib):
+def simulate(kib, users=2000):
     db = sqlite3.connect(":memory:")
     db.executescript("PRAGMA foreign_keys=ON;\n" + SCHEMA)
     baseline, _ = allocation(db)
-    payload = json.dumps({"progress": "x" * (kib * 1024 - len(json.dumps({"progress": ""})))})
-    assert len(payload.encode()) == kib * 1024
-    for i in range(1, 501):
+    payload_bytes = max(8, int(kib * 1024))
+    payload = json.dumps({"progress": "x" * (payload_bytes - len(json.dumps({"progress": ""})))})
+    assert len(payload.encode()) == payload_bytes
+    for i in range(1, users + 1):
         uid = f"{i:036d}"
         db.execute("INSERT INTO utenti VALUES (?,?,?,'student',0,?)",
                    (uid, f"student_{i}@example.org", "x" * 100, STAMP))
@@ -36,7 +37,7 @@ def simulate(kib):
              license,provenance_json,created_at,updated_at)
             VALUES (?,?,'translation','en','A1','sample','en','it',?,'CC-BY-4.0','{}',?,?)""",
                    (uid, uid, json.dumps({"text": "x" * 1024}), STAMP, STAMP))
-        if i in (50, 250, 500):
+        if i in (50, 250, 500, 2000):
             size, _ = allocation(db)
             result = dict(users=i, snapshot_KiB=kib, allocated_MB=round(size/1e6, 2),
                           bytes_per_user=(size-baseline)//i)
@@ -47,14 +48,15 @@ def simulate(kib):
                     raise
             print(json.dumps(result))
     db.execute("UPDATE sessioni SET expires_at='2001-01-01T00:00:00.000Z'")
-    for i in range(63):
+    inserts = (users * 2 + 15) // 16
+    for i in range(inserts):
         db.execute("INSERT INTO sessioni VALUES (?,?,'2099-01-01T00:00:00.000Z')", (f"new-{i}", uid))
-    assert db.execute("SELECT count(*) FROM sessioni").fetchone()[0] == 63
+    assert db.execute("SELECT count(*) FROM sessioni").fetchone()[0] == inserts
     size, reusable = allocation(db)
     print(json.dumps(dict(snapshot_KiB=kib, after_cleanup_bytes=size, reusable_bytes=reusable)))
     db.close()
 
 
 if __name__ == "__main__":
-    for snapshot in (10, 100, 500):
+    for snapshot in (0.5, 2, 10, 64):
         simulate(snapshot)

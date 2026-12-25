@@ -298,9 +298,11 @@ CREATE TABLE IF NOT EXISTS contribution_votes (
 CREATE INDEX IF NOT EXISTS contribution_votes_contrib ON contribution_votes(contribution_id);
 
 -- Bound public signups in the same statement as creation, even under concurrency.
-CREATE TRIGGER IF NOT EXISTS public_registration_capacity
+-- Safe with the 64 KiB compressed progress cap: 2,000 * 64 KiB ~= 131 MB worst-case (< 30% of D1 Free 500 MB).
+DROP TRIGGER IF EXISTS public_registration_capacity;
+CREATE TRIGGER public_registration_capacity
 BEFORE INSERT ON utenti
-WHEN NEW.ruolo = 'student' AND (SELECT count(*) FROM utenti) >= 500
+WHEN NEW.ruolo = 'student' AND (SELECT count(*) FROM utenti) >= 2000
 BEGIN
   SELECT RAISE(ABORT, 'registration_capacity');
 END;
