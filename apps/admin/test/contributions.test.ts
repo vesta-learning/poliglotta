@@ -203,3 +203,25 @@ test('student self-registers, connects Codex via personal pg_pat_* token, passes
 
   sql.close()
 })
+
+test('UI suggestions stay pending until a separate reviewer decides', async () => {
+  const { call } = fixture()
+  const body = {
+    kind: 'translation', course: 'ui', level: 'A1', target_id: 'ui.downloads.en.json',
+    source_locale: 'en', target_locale: 'it', license: 'CC-BY-4.0',
+    fields: { source: 'Full Corpus JSON', text: 'Corpus completo in JSON' },
+    provenance: { original_work: true, ai_assisted: false, attribution_note: 'Poliglotta UI translation' },
+  }
+  const submit = (data: unknown) => call('/api/contrib/submit', { token: 'tok-alice', body: data })
+  expect((await submit({ ...body, fields: { text: 'Senza originale' } })).status).toBe(400)
+  expect((await submit(body)).status).toBe(201)
+  expect((await submit(body)).status).toBe(200)
+  const list = await call('/api/contrib/submissions?course=ui&status=pending', { token: 'tok-teacher-1' })
+  const { submissions } = await list.json() as { submissions: { id: string; fields: unknown }[] }
+  expect(submissions).toHaveLength(1)
+  expect(submissions[0]?.fields).toEqual(body.fields)
+  const decide = (token: string) => call('/api/contrib/submissions/' + submissions[0]!.id + '/decision',
+    { token, body: { decision: 'approved' } })
+  expect((await decide('tok-alice')).status).toBe(403)
+  expect((await decide('tok-teacher-1')).status).toBe(200)
+})

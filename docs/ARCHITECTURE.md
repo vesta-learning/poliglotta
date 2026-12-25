@@ -134,6 +134,21 @@ Keep changes strictly inside one layer whenever possible so modifying content, s
 - Full Editorial Authoring Studio overhaul: `multi-gap` schema/grading/pack/UI support, shared `scripts/studio/editor-fields.js` helpers, editable exercise `Titolo` / `Traccia`, unified `.editor-submit-panel` (required reason) with red-flash validation, redesigned `.version-timeline` with `↺ Riparti da questa versione`, `+ Nuovo elemento` authoring persisted via `GET/POST /items/new`, and deduplicated `portal.css`.
 - Infrastructure hardening & Rich Content Engine: D1-backed fixed-window rate limiting (`apps/admin/src/rate-limit.ts`) on `/api/auth/register`, `login`, `recover`, and `/api/reports`, `GET /api/health` readiness check, security headers (`X-Content-Type-Options`, `Referrer-Policy`), local demo account seeder (`npm run admin:seed-demo`), debounced automatic cloud sync (`poliglotta:progress` + non-destructive login pull) and local Admin console launch in `scripts/ui/account.js`, unified English/German studio (`A1`–`C2` with preserved level on course switch, single `Studia` button, disabled empty levels, `session-banner` resume/discard, global `Ctrl+K` curriculum search, end-of-chapter/level progression bridges), and zero-`innerHTML` rich content engine (`scripts/studio/rich-content.js`) supporting tables, lists, callouts, safe figures, inline formatting, and Web Speech pronunciation across Studio and Admin Console.
 
+### Interface translation suggestions
+
+On Downloads and Roadmap, a missing string opens a suggestion dialog. Registered learners
+submit through the community API with their session. For assisted batches, use a personal
+contribution token from the account panel and declare the tool in provenance. Never share
+the account password or session with an agent.
+
+Use `kind=translation`, `course=ui`, a `ui.downloads.*` or `ui.roadmap.*` target,
+and `fields.source` plus `fields.text`. The current D1 schema requires a CEFR level,
+so these records use A1 as a compatibility value. They have no teaching level.
+A different teacher, editor or admin reviews proposals in the staff translation tab.
+Retrieve accepted entries through `GET /api/contrib/submissions?course=ui&status=approved`.
+Check each original against the current source, then apply approved strings together
+in a reviewed localization change. Approval alone never changes the static site.
+
 ### Contributor LLM Translation Workflow (4 Steps)
 1. **Issue personal token**: A `contributor` (or staff user) opens the account dialog → **Dona token LLM (Traduzioni)** → **Genera token traduttore** (`POST /api/me/translator-token`, scoped strictly to `translations:read,translations:write`).
 2. **Fetch missing items for one language**:

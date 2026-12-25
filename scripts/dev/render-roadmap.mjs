@@ -57,13 +57,13 @@ main {max-width: min(94rem, 100%)}
 }
 .rm-filters {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.85rem;
   margin-bottom: 1.35rem;
 }
-.rm-filters > * {flex:1 1 12rem;min-width:0;max-width:100%}
+.rm-filters > * {min-height:44px;flex:1 1 12rem;min-width:0;max-width:100%}
 .rm-col-shown {
   margin: 0;
   font: 500 0.76rem/1.2 var(--font-mono);
@@ -107,9 +107,10 @@ main {max-width: min(94rem, 100%)}
 }
 .rm-board {
   display: grid;
+  grid-auto-rows: 1fr;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1.1rem;
-  align-items: start;
+  align-items: stretch;
   margin-bottom: 2.25rem;
 }
 .rm-overview {
@@ -167,6 +168,7 @@ main {max-width: min(94rem, 100%)}
   padding: 0.2rem 0.55rem;
 }
 .rm-col-list {
+  flex: 1;
   min-width: 0;
   padding: .2rem;
   display: flex;
@@ -448,7 +450,7 @@ export async function exportRoadmap(root = '.') {
         <span class="pg-pill">${escapeHtml(t.area)}</span>
         <span class="${prioCls}">${escapeHtml(prioLabel[t.priority] || t.priority)}</span>
       </div>
-      <a class="rm-missing" href="https://github.com/vesta-learning/poliglotta/issues/new?title=${encodeURIComponent(t.id)}">⚠ Traduzione mancante · IT</a><h3 lang="en"><a href="#${escapeHtml(t.id)}">${escapeHtml(t.title)}</a></h3>
+      <a class="rm-missing" href="../contribute/index.html" aria-haspopup="dialog">⚠ Traduzione mancante · IT</a><h3 lang="en"><a href="#${escapeHtml(t.id)}">${escapeHtml(t.title)}</a></h3>
       <details><summary>Dettagli</summary>
       <code>npm run -s kanban -- ${escapeHtml(t.id)}</code>
       <p lang="en">${escapeHtml(t.notes)}</p>

@@ -1,4 +1,4 @@
-import { LICENSE_LABELS } from '../ui/footer-copy.mjs'
+import { CONTRIBUTE_LABELS, LICENSE_LABELS } from '../ui/footer-copy.mjs'
 import { createVerdictSync } from './verdict-sync.js'
 import { showVerdictConflict } from './conflict-dialog.js'
 import {finalSize} from './assessment.js'
@@ -37,6 +37,8 @@ const localeMeta={
 }
 const choiceUi=localStorage.getItem(STORAGE_KEYS.ui)||localStorage.getItem(STORAGE_KEYS.reviewUi)
 const ui=Object.hasOwn(locales,choiceUi)?choiceUi:'it'
+const contributeFooterLabel=document.querySelector('.site-footer [data-key="contributeLink"]')
+if(contributeFooterLabel)contributeFooterLabel.textContent=CONTRIBUTE_LABELS[ui]
 const licenseFooterLabel=document.querySelector('.site-footer [data-key="licenses"]')
 if(licenseFooterLabel)licenseFooterLabel.textContent=LICENSE_LABELS[ui]
 const t=(it,en,es)=>ui==='es'?es:ui==='en'?en:it
@@ -44,7 +46,7 @@ const ROLE_SECTIONS={
   admin:['review','users','queue','contributions','tools'],
   moderator:['users','queue','contributions','tools'],
   teacher:['review','contributions','tools'],
-  editor:['review','tools'],
+  editor:['review','contributions','tools'],
 }
 const ROLE_LABELS={
   admin:'Admin',

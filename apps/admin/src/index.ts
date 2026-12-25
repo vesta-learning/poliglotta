@@ -548,6 +548,9 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     <label>Lingua di partenza <select id="editorial-source"><option value="it">🇮🇹 Italiano · Italian</option><option value="en">🇬🇧 English</option><option value="es">🇪🇸 Español · Spanish</option></select></label>
     <button id="editorial-send">Proponi correzione</button>
     <button id="editorial-refresh">Aggiorna elenco</button>
+    <details><summary>Traduzioni dell’interfaccia</summary>
+      <div id="ui-suggestions"></div>
+    </details>
     <p id="editorial-status" role="status"></p>
     <details id="translator-keys" hidden>
       <summary>Agenti di traduzione</summary>
@@ -760,7 +763,36 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       for(const origin of ['https://poliglotta.org','https://www.poliglotta.org'])
         parentWindow.postMessage('desk-ready',origin);
     }else if(tokenSalvato)enterDesk();
+    async function loadSuggestions(){
+      const box = document.getElementById('ui-suggestions');
+      box.replaceChildren();
+      try {
+        for(const status of ['pending','crowd_ready']){
+          const {submissions} = await editorialCall('contrib/submissions?course=ui&status='+status);
+          for(const row of submissions){
+            const card = element(box,'article','');
+            element(card,'strong',row.target_id+' · '+row.source_locale+' → '+row.target_locale);
+            element(card,'p',row.fields.source);
+            element(card,'p',row.fields.text).dir='auto';
+            element(card,'small',(row.author_username || '')+' · '+row.license+(row.ai_assisted?' · AI '+(row.tool_name||''):''));
+            if(actor.id===row.user_id) continue;
+            for(const decision of ['approved','rejected']){
+              const label = decision==='approved'?'Approva':'Respingi';
+              element(card,'button',label,async()=>{
+                if(!confirm(label+'?'))return;
+                try{
+                  await editorialCall('contrib/submissions/'+row.id+'/decision',{decision});
+                  await loadSuggestions();
+                }catch(err){statusBox.textContent=err.message;}
+              });
+            }
+          }
+        }
+        if(!box.childElementCount)box.textContent='Nessuna proposta in attesa.';
+      } catch(err){box.textContent=err.message;}
+    }
     async function reloadChanges(){
+      await loadSuggestions();
       try{
         const {changes,drafts}=await editorialCall('editorial');
         queueBox.replaceChildren();

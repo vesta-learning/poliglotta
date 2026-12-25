@@ -40,6 +40,16 @@ export const DOWNLOAD_LANGUAGE_SCRIPT = `(function () {
   var labels = ${JSON.stringify(labels)}
   var guide = ${JSON.stringify(guide)}
   var missing = ${JSON.stringify(MISSING_LABEL_I18N)}
+  var course = document.querySelector('main').dataset.course
+  var italian = {
+    'Open Dataset · Schema v1':'Dataset aperto · Schema v1',
+    'Full Corpus JSON':'Corpus completo in JSON',
+    'Full SQLite Dump':'Database SQLite completo',
+    'Normalized SQLite 3 database with meta.schema_version = 1, ready for sqlite3, DB Browser, Python, or Datasette.':'Database SQLite 3 normalizzato (meta.schema_version = 1), pronto per sqlite3, DB Browser, Python e Datasette.',
+    'JSON Schema':'Schema JSON', 'SQLite Table Schema':'Schema delle tabelle SQLite',
+    'Table':'Tabella', 'Key columns':'Colonne principali', '(includes':'(include',
+    'Open with':'Apri con', ', then run':', poi esegui'
+  }
   var walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT)
   var nodes = []
   while (walker.nextNode()) {
@@ -68,6 +78,12 @@ export const DOWNLOAD_LANGUAGE_SCRIPT = `(function () {
       node.data = original
       if (locale === 'en') return
       var trimmed = original.trim()
+      if (locale === 'it') {
+        var value = italian[trimmed]
+        if (trimmed.startsWith('All available ')) value = 'Tutti i livelli disponibili del corso di ' + countryNames.of(course) + ', con lezioni, esercizi e lingue dell’interfaccia in un unico file JSON con versione.'
+        if (trimmed.startsWith('Dataset not yet available for ')) value = 'Dataset non ancora disponibile per il corso di ' + countryNames.of(course) + '.'
+        if (value) { node.data = original.replace(trimmed, value); return }
+      }
       var normalized = trimmed.replace(/^[, ]+|[, ]+$/g, '')
       var uiCount = normalized.match(/all (\\d+) supported UI languages/)
       var guideIndex = guide.en.indexOf(uiCount ? normalized.replace(uiCount[1], '{n}') : normalized)
@@ -89,9 +105,14 @@ export const DOWNLOAD_LANGUAGE_SCRIPT = `(function () {
         node.data = original.replace('Schema', translations[13]).replace('Back', translations[12]).replace('Downloads', translations[0]).replace('English', countryNames.of('en')).replace('German', countryNames.of('de')); return
       }
       if (/^(JSON|SQLite 3|SHA-256|sha256|v1|github.com\\/vesta-learning\\/poliglotta)$/.test(trimmed)) return
+      if (trimmed === '· sha256') return
       var anchor = document.createElement('a')
       anchor.className = 'dl-translation-missing missing'
-      anchor.href = 'https://github.com/vesta-learning/poliglotta/issues/new'
+      anchor.href = document.querySelector('.footer-link[href*="contribute/"]').href
+      anchor.setAttribute('aria-haspopup','dialog')
+      anchor.dataset.source = trimmed
+      var key = Array.from(trimmed).reduce(function(h,c){return Math.imul(h ^ c.codePointAt(0),16777619)},2166136261)
+      anchor.dataset.target = 'ui.downloads.' + course + '.' + (key >>> 0).toString(36)
       anchor.textContent = '⚠ ' + missing[locale] + ' · ' + locale.toUpperCase()
       var parent = node.parentElement
       var container = parent.closest('button, a') || parent

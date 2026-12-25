@@ -1,5 +1,5 @@
 const LOCALES = ['it', 'en', 'de', 'es', 'fr', 'pt', 'ja', 'zh', 'ar', 'hi', 'ko', 'nl', 'pl', 'ru', 'tr']
-const REVIEWER_ROLES = new Set(['teacher', 'moderator', 'admin'])
+const REVIEWER_ROLES = new Set(['teacher', 'editor', 'admin'])
 
 function formatFieldValue(value) {
   if (value === null || value === undefined) return ''
@@ -116,6 +116,7 @@ export function renderContribQueue({ main, add, button, view, api, user, t = def
     ['', t('Tutti i corsi', 'All courses', 'Todos los cursos')],
     ['en', 'EN'],
     ['de', 'DE'],
+    ['ui', 'UI'],
   ]) {
     const opt = add(courseSelect, 'option', lbl)
     opt.value = val
@@ -181,7 +182,7 @@ export function renderContribQueue({ main, add, button, view, api, user, t = def
       const card = add(list, 'article', '', 'portal-item-card contrib-card')
       const meta = add(card, 'div', '', 'portal-item-meta')
 
-      if (sub.level) {
+      if (sub.level && sub.course !== 'ui') {
         const levelPill = add(meta, 'span', String(sub.level).toUpperCase(), 'review-pill contrib-level-pill')
         levelPill.dataset.level = String(sub.level).toLowerCase()
       }

@@ -11,8 +11,9 @@ it('localizes downloads in every locale and marks unavailable text with clickabl
   for (const locale of Object.keys(LANG_FLAGS)) {
     window.dispatchEvent(new CustomEvent('poliglotta:language', { detail: locale }))
     const missing = Array.from(document.querySelectorAll<HTMLAnchorElement>('.dl-translation-missing'))
-    expect(missing.every(badge => badge.href.startsWith('https://github.com/vesta-learning/poliglotta/issues/'))).toBe(true)
-    expect(missing.length > 0).toBe(locale !== 'en')
+    expect(missing.every(badge => badge.dataset.target?.startsWith('ui.downloads.') && badge.dataset.source)).toBe(true)
+    expect(missing.length > 0).toBe(!['it','en'].includes(locale))
+    expect(document.querySelectorAll('.dl-card-level .dl-translation-missing')).toHaveLength(0)
     expect(document.querySelectorAll('.dl-guide-card .dl-translation-missing')).toHaveLength(0)
     expect(document.querySelector('.dl-level-counts')?.textContent?.trim().length).toBeGreaterThan(0)
     expect(document.querySelector('.dl-hero h1')?.textContent?.trim().length).toBeGreaterThan(0)

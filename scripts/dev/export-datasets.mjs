@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url'
 import { LOGO_INNER } from '../ui/brand.mjs'
 import { buildSiteFooterLinks, escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
 import { readSharedUiCss } from '../ui/assets.mjs'
-import { STATIC_LANGUAGE_SCRIPT } from '../ui/static-language.mjs'
 import { DOWNLOAD_LANGUAGE_SCRIPT } from './downloads-language.mjs'
 import { THEME_TOGGLE_SCRIPT } from '../ui/page-shell.mjs'
 
@@ -632,7 +631,7 @@ ORDER BY level;`
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">☾</button>
   </div>
 
-  <main data-mission>
+  <main data-mission data-course="${escapeHtml(course)}">
     <section class="dl-hero">
       <div class="dl-hero-heading">
         <h1>${escapeHtml(courseTitle)} · Downloads</h1>
@@ -704,10 +703,10 @@ ORDER BY level;`
   </main>
 
   ${renderFooterHtml({
-    links: buildSiteFooterLinks(rootPrefix, { includeDownloads: false }),
+    links: buildSiteFooterLinks(rootPrefix, { downloadsHref: "index.html" }),
   })}
 
-  <script>${themeScript};${DOWNLOAD_LANGUAGE_SCRIPT};${STATIC_LANGUAGE_SCRIPT}</script>
+  <script>${themeScript};${DOWNLOAD_LANGUAGE_SCRIPT}</script>
 </body>
 </html>
 `
@@ -795,7 +794,7 @@ export async function exportDatasets(root = '.') {
   const readUi = (file) => readFile(join(baseDir, 'scripts/ui', file), 'utf8')
   const css = [await readSharedUiCss(baseDir), await readUi('code-preview.css')].join('\n')
   const pageCss = await readFile(join(baseDir, 'scripts/dev/downloads.css'), 'utf8')
-  const themeInit = (await readUi('theme-init.js')).trim()
+  const themeInit = [await readUi('theme-init.js'), await readUi('select-menu.js')].join(';\n')
   const html = renderDownloadsPage({ css, pageCss, themeInit, manifest, allStats: allBundle.stats })
   await writeFile(join(outDir, 'index.html'), html, 'utf8')
 

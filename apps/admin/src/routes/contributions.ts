@@ -273,6 +273,10 @@ export async function handleContribSubmit(
       continue
     }
     const n = check.normalized
+    if (n.course === 'ui' && (n.kind !== 'translation' || !n.target_id.startsWith('ui.') || !n.fields.source || !n.fields.text)) {
+      rejected.push({ index: i, target_id: n.target_id, errors: ['UI translations require a ui.* key, fields.source and fields.text.'] })
+      continue
+    }
     const dup = await db
       .prepare(
         `SELECT id FROM community_contributions

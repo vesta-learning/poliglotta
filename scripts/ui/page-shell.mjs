@@ -1,5 +1,6 @@
 // Shared static page shell and canonical theme toggle script for generated pages
 // (Roadmap, Anki Guide, Manifesto, Downloads). Zero innerHTML anywhere.
+import { SUGGESTION_SCRIPT } from './suggestion.mjs'
 import { STATIC_LANGUAGE_SCRIPT } from './static-language.mjs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -53,7 +54,8 @@ export const THEME_TOGGLE_SCRIPT = `(function () {
   window.addEventListener('storage', function () { settings = readSettings(); apply() })
   window.addEventListener('pageshow', function () { settings = readSettings(); apply() })
 })()
-${STATIC_LANGUAGE_SCRIPT}`
+${STATIC_LANGUAGE_SCRIPT}
+${SUGGESTION_SCRIPT}`
 
 export async function renderStaticPage({
   baseDir,
@@ -73,7 +75,8 @@ export async function renderStaticPage({
   const combinedCss = [sharedCss, ...extraCss, pageCss].filter(Boolean).join('\n')
   const themeInit = (await readFile(join(baseDir, 'scripts/ui/theme-init.js'), 'utf8')).trim()
   const p = rootPrefix ? rootPrefix.replace(/\/+$/, '') + '/' : ''
-  const scriptBody = [THEME_TOGGLE_SCRIPT, extraScript].filter(Boolean).join(';\n')
+  const selectMenu = await readFile(join(baseDir, 'scripts/ui/select-menu.js'), 'utf8')
+  const scriptBody = [selectMenu, THEME_TOGGLE_SCRIPT, extraScript].filter(Boolean).join(';\n')
   const toggleLabel = lang.toLowerCase().startsWith('it') ? 'Cambia tema' : 'Switch theme'
 
   return `<!doctype html>
