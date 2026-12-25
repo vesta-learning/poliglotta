@@ -430,6 +430,49 @@ const DE_A1_VOCAB = [
   { id: 'de-a1-arbeiten', word: 'arbeiten', pos: 'Verb', it: 'lavorare', en: 'to work', example: 'Sie arbeitet im Krankenhaus.' },
   { id: 'de-a1-gut', word: 'gut', pos: 'Adjektiv', it: 'buono / bene', en: 'good / well', example: 'Das Essen schmeckt sehr gut.' },
   { id: 'de-a1-klein', word: 'klein', pos: 'Adjektiv', it: 'piccolo', en: 'small', example: 'Unser Hund ist noch klein.' },
+  { id: 'de-a1-gross', word: 'groß', pos: 'Adjektiv', it: 'grande', en: 'big / tall', example: 'Das Zimmer ist sehr groß.' },
+  { id: 'de-a1-neu', word: 'neu', pos: 'Adjektiv', it: 'nuovo', en: 'new', example: 'Ich habe ein neues Handy.' },
+  { id: 'de-a1-alt', word: 'alt', pos: 'Adjektiv', it: 'vecchio / anziano', en: 'old', example: 'Wie alt bist du?' },
+  { id: 'de-a1-schnell', word: 'schnell', pos: 'Adjektiv / Adverb', it: 'veloce', en: 'fast', example: 'Der Zug fährt sehr schnell.' },
+  { id: 'de-a1-langsam', word: 'langsam', pos: 'Adjektiv / Adverb', it: 'lento', en: 'slow', example: 'Bitte sprechen Sie etwas langsamer.' },
+  { id: 'de-a1-heute', word: 'heute', pos: 'Adverb', it: 'oggi', en: 'today', example: 'Heute scheint die Sonne.' },
+  { id: 'de-a1-morgen', word: 'morgen', pos: 'Adverb', it: 'domani', en: 'tomorrow', example: 'Wir fahren morgen nach Köln.' },
+  { id: 'de-a1-gestern', word: 'gestern', pos: 'Adverb', it: 'ieri', en: 'yesterday', example: 'Gestern hat es geregnet.' },
+  { id: 'de-a1-woche', word: 'die Woche', pos: 'Nomen (f)', it: 'la settimana', en: 'the week', example: 'Eine Woche hat sieben Tage.' },
+  { id: 'de-a1-stunde', word: 'die Stunde', pos: 'Nomen (f)', it: 'l’ora', en: 'the hour', example: 'Der Film dauert eine Stunde.' },
+  { id: 'de-a1-geld', word: 'das Geld', pos: 'Nomen (n)', it: 'il denaro', en: 'the money', example: 'Ich habe genug Geld dabei.' },
+  { id: 'de-a1-ticket', word: 'die Fahrkarte', pos: 'Nomen (f)', it: 'il biglietto', en: 'the ticket', example: 'Wo kaufe ich eine Fahrkarte?' },
+  { id: 'de-a1-kaffee', word: 'der Kaffee', pos: 'Nomen (m)', it: 'il caffè', en: 'the coffee', example: 'Möchtest du einen Kaffee?' },
+  { id: 'de-a1-apfel', word: 'der Apfel', pos: 'Nomen (m)', it: 'la mela', en: 'the apple', example: 'Der Apfel schmeckt frisch.' },
+  { id: 'de-a1-lesen', word: 'lesen', pos: 'Verb', it: 'leggere', en: 'to read', example: 'Er liest jeden Abend ein Buch.' },
+  { id: 'de-a1-schreiben', word: 'schreiben', pos: 'Verb', it: 'scrivere', en: 'to write', example: 'Ich schreibe eine kurze E-Mail.' },
+  { id: 'de-a1-hoeren', word: 'hören', pos: 'Verb', it: 'ascoltare / sentire', en: 'to listen / hear', example: 'Wir hören gern Musik.' },
+  { id: 'de-a1-verstehen', word: 'verstehen', pos: 'Verb', it: 'capire', en: 'to understand', example: 'Ich verstehe die Frage gut.' },
+  { id: 'de-a1-helfen', word: 'helfen', pos: 'Verb', it: 'aiutare', en: 'to help', example: 'Können Sie mir bitte helfen?' },
+  { id: 'de-a1-schlafen', word: 'schlafen', pos: 'Verb', it: 'dormire', en: 'to sleep', example: 'Das Kind schläft schon.' },
+]
+
+const DE_A2_VOCAB = [
+  { id: 'de-a2-reisen', word: 'reisen', pos: 'Verb', it: 'viaggiare', en: 'to travel', example: 'Im Sommer reisen wir ans Meer.' },
+  { id: 'de-a2-ankommen', word: 'ankommen', pos: 'Verb (trennbar)', it: 'arrivare', en: 'to arrive', example: 'Der Bus kommt um zehn Uhr an.' },
+  { id: 'de-a2-abfahren', word: 'abfahren', pos: 'Verb (trennbar)', it: 'partire (veicolo)', en: 'to depart', example: 'Unser Zug fährt von Gleis vier ab.' },
+  { id: 'de-a2-buchen', word: 'buchen', pos: 'Verb', it: 'prenotare', en: 'to book', example: 'Wir haben ein Hotelzimmer gebucht.' },
+  { id: 'de-a2-erklaeren', word: 'erklären', pos: 'Verb', it: 'spiegare', en: 'to explain', example: 'Kannst du das noch einmal erklären?' },
+  { id: 'de-a2-entscheiden', word: 'entscheiden', pos: 'Verb', it: 'decidere', en: 'to decide', example: 'Wir müssen heute entscheiden.' },
+  { id: 'de-a2-vergessen', word: 'vergessen', pos: 'Verb', it: 'dimenticare', en: 'to forget', example: 'Vergiss deinen Schlüssel nicht!' },
+  { id: 'de-a2-erinnern', word: 'sich erinnern', pos: 'Verb (reflexiv)', it: 'ricordarsi', en: 'to remember', example: 'Ich erinnere mich gut an diesen Tag.' },
+  { id: 'de-a2-waehlen', word: 'wählen', pos: 'Verb', it: 'scegliere', en: 'to choose', example: 'Wähle eine freie Zeit aus.' },
+  { id: 'de-a2-gesundheit', word: 'die Gesundheit', pos: 'Nomen (f)', it: 'la salute', en: 'health', example: 'Schlaf ist wichtig für die Gesundheit.' },
+  { id: 'de-a2-termin', word: 'der Termin', pos: 'Nomen (m)', it: 'l’appuntamento', en: 'the appointment', example: 'Ich habe morgen einen Arzttermin.' },
+  { id: 'de-a2-koffer', word: 'der Koffer', pos: 'Nomen (m)', it: 'la valigia', en: 'the suitcase', example: 'Mein Koffer ist sehr schwer.' },
+  { id: 'de-a2-wetter', word: 'das Wetter', pos: 'Nomen (n)', it: 'il tempo atmosferico', en: 'the weather', example: 'Das Wetter ist heute windig.' },
+  { id: 'de-a2-nachbar', word: 'der Nachbar', pos: 'Nomen (m)', it: 'il vicino di casa', en: 'the neighbour', example: 'Unser Nachbar hilft oft im Garten.' },
+  { id: 'de-a2-adresse', word: 'die Adresse', pos: 'Nomen (f)', it: 'l’indirizzo', en: 'the address', example: 'Schreib bitte deine Adresse auf.' },
+  { id: 'de-a2-rechnung', word: 'die Rechnung', pos: 'Nomen (f)', it: 'il conto / la fattura', en: 'the bill / invoice', example: 'Die Rechnung, bitte!' },
+  { id: 'de-a2-wichtig', word: 'wichtig', pos: 'Adjektiv', it: 'importante', en: 'important', example: 'Dieser Schritt ist sehr wichtig.' },
+  { id: 'de-a2-moeglich', word: 'möglich', pos: 'Adjektiv', it: 'possibile', en: 'possible', example: 'Ist eine Zahlung mit Karte möglich?' },
+  { id: 'de-a2-bereit', word: 'bereit', pos: 'Adjektiv', it: 'pronto', en: 'ready', example: 'Seid ihr bereit für den Kurs?' },
+  { id: 'de-a2-trotzdem', word: 'trotzdem', pos: 'Adverb', it: 'tuttavia / nonostante ciò', en: 'nevertheless', example: 'Es regnete; trotzdem gingen wir spazieren.' },
 ]
 
 const FREE_EXT_LICENSE = 'Link esterno gratuito (nessun contenuto copiato)'
@@ -821,16 +864,18 @@ export function getCourseVocabularyIndex(courseCode) {
   const isDe = courseCode === 'de'
   const out = []
   if (isDe) {
-    for (const v of DE_A1_VOCAB) {
-      out.push({
-        id: v.id,
-        level: 'A1',
-        word: v.word,
-        pos: v.pos,
-        it: v.it,
-        en: v.en,
-        example: v.example,
-      })
+    for (const [level, list] of [['A1', DE_A1_VOCAB], ['A2', DE_A2_VOCAB]]) {
+      for (const v of list) {
+        out.push({
+          id: v.id,
+          level,
+          word: v.word,
+          pos: v.pos,
+          it: v.it,
+          en: v.en,
+          example: v.example,
+        })
+      }
     }
     return out
   }
@@ -858,7 +903,7 @@ export function getLevelModules(courseCode, level) {
     const deListening = DE_LISTENING[lvl] || []
     const hasDeListening = deListening.length > 0
     return {
-      vocabulary: lvl === 'A1' ? DE_A1_VOCAB : [],
+      vocabulary: lvl === 'A1' ? DE_A1_VOCAB : lvl === 'A2' ? DE_A2_VOCAB : [],
       listening: deListening,
       attribution: {
         vocabIt: 'Selezione ispirata a Goethe-Institut A1 Wortliste e FrequencyWords (OpenSubtitles, CC BY-SA 4.0). Definizioni ed esempi originali Poliglotta (CC BY 4.0).',

@@ -1,0 +1,65 @@
+// @vitest-environment happy-dom
+import { existsSync, readFileSync } from 'node:fs'
+import { expect, test } from 'vitest'
+import { buildSiteFooterLinks } from '../../../scripts/ui/html.mjs'
+
+const STATIC_PUBLIC_PAGES = [
+  'dist/index.html',
+  'dist/en/index.html',
+  'dist/de/index.html',
+  'dist/downloads/index.html',
+  'dist/roadmap/index.html',
+  'dist/contribute/index.html',
+  'dist/licenses/index.html',
+  'dist/mission/index.html',
+  'dist/api/index.html',
+]
+
+function footerHrefs(html: string): string[] {
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  return Array.from(doc.querySelectorAll('footer.site-footer a.footer-link')).map(
+    (a) => a.getAttribute('href') || '',
+  )
+}
+
+test('static public pages share consistent footer links with zero private admin leakage', () => {
+  for (const page of STATIC_PUBLIC_PAGES) {
+    expect(existsSync(page), `missing built page: ${page}`).toBe(true)
+    const html = readFileSync(page, 'utf8')
+    const hrefs = footerHrefs(html)
+    expect(hrefs.length, `${page} footer link count`).toBeGreaterThanOrEqual(3)
+    for (const href of hrefs) {
+      expect(href, `${page} invalid href`).not.toBe('')
+      expect(href, `${page} leaked admin route`).not.toMatch(/^\/admin\b|\/verdicts\b|polyglotta-editor/)
+    }
+    expect(
+      hrefs.some((h) => h.includes('licenses')),
+      `${page} missing licenses link in footer: ${hrefs.join(', ')}`,
+    ).toBe(true)
+    expect(
+      hrefs.some((h) => h.includes('github.com/vesta-learning/poliglotta')),
+      `${page} missing GitHub link in footer`,
+    ).toBe(true)
+  }
+})
+
+test('staff and public buildSiteFooterLinks expose matching destinations without private routes', () => {
+  const publicLinks = buildSiteFooterLinks('')
+  const staffLinks = buildSiteFooterLinks('https://poliglotta.org')
+  expect(publicLinks.length).toBe(staffLinks.length)
+  for (const link of [...publicLinks, ...staffLinks]) {
+    expect(link.href).not.toMatch(/^\/admin\b|\/verdicts\b|polyglotta-editor/)
+  }
+  expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/licenses'))).toBe(true)
+  expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/downloads'))).toBe(true)
+  expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/roadmap'))).toBe(true)
+})
+
+test('studio client constructs matching footer links including German level pages', () => {
+  const src = readFileSync('scripts/studio/client.js', 'utf8')
+  for (const marker of ['rmLink', 'dlLink', 'msLink', 'contributeLink', 'licenseLink', 'ghLink', 'authorLink']) {
+    expect(src, `missing Studio footer link: ${marker}`).toContain(marker)
+  }
+  expect(existsSync('dist/en/a1/index.html')).toBe(true)
+  expect(existsSync('dist/de/a1/index.html')).toBe(true)
+})

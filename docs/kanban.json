@@ -8,12 +8,28 @@
     "notes": "A1 baseline is 4/38 structures and 14/902 questions reviewed. Require named reviewer decisions for each chapter, separate revision IDs for questions and lessons, and explicit unresolved counts for A2–C2. Rich formatting does not imply acceptance."
   },
   {
-    "id": "review-ui-translations",
+    "id": "review-ui-translations-west-eu",
     "area": "i18n",
-    "title": "Review the 485 draft UI translations in translations.json",
+    "title": "Review draft UI translations for IT, ES, FR, DE, PT, NL",
     "status": "todo",
     "priority": "medium",
-    "notes": "Start with one locale. Verify placeholders, context, plurals and truncation in the rendered component. Record accepted and returned keys separately. Baseline 0 reviewed. A populated label alone cannot close this review."
+    "notes": "Promote reviewed strings from draft to reviewed in translations.json for Western European locales (checking glossary consistency and length)."
+  },
+  {
+    "id": "review-ui-translations-slavic-tr",
+    "area": "i18n",
+    "title": "Review draft UI translations for PL, RU, TR",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Promote reviewed strings from draft to reviewed in translations.json for Polish, Russian, and Turkish (checking diacritics and UI fit)."
+  },
+  {
+    "id": "review-ui-translations-asia-rtl",
+    "area": "i18n",
+    "title": "Review draft UI translations for AR, HI, JA, KO, ZH",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Promote reviewed strings from draft to reviewed in translations.json for Arabic (RTL), Hindi, Japanese, Korean, and Simplified Chinese."
   },
   {
     "id": "translate-explanations-de-es-fr",
@@ -416,44 +432,12 @@
     "notes": "Create sources/en/translations/fr/items/{definite-article,demonstratives,existence}.md with current source_hash frontmatter and verbatim English > quotes. Run npm run tracker:sync && node scripts/dev/check-stale-translations.mjs."
   },
   {
-    "id": "de-a2-vocab-20",
-    "area": "vocabulary",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Add 20 high-frequency German A2 vocabulary entries in level-modules.mjs",
-    "notes": "Create DE_A2_VOCAB with 20 unique de-a2-* entries (noun articles der/die/das, IT/EN glosses, original examples), wire into getLevelModules and getCourseVocabularyIndex, and log in sources/de/SOURCES.md."
-  },
-  {
     "id": "de-a2-listening-3",
     "area": "listening",
     "status": "todo",
     "priority": "medium",
     "title": "Add 3 verified free German A2 listening links in DE_LISTENING.A2",
     "notes": "Add link-only free public German A2 resources (e.g. DW Nicos Weg A2, Easy German, Slow German) in scripts/studio/level-modules.mjs and document in sources/de/SOURCES.md."
-  },
-  {
-    "id": "es-sources-and-syllabus",
-    "area": "curriculum",
-    "status": "todo",
-    "priority": "low",
-    "title": "Create sources/es/SOURCES.md and CEFR A1 syllabus skeleton",
-    "notes": "Follow docs/NEW_LANGUAGE_GUIDE.md to document CC BY 4.0 / public-domain Spanish references and draft an unpublished A1 DAG skeleton (ready:false)."
-  },
-  {
-    "id": "fr-sources-and-syllabus",
-    "area": "curriculum",
-    "status": "todo",
-    "priority": "low",
-    "title": "Create sources/fr/SOURCES.md and CEFR A1 syllabus skeleton",
-    "notes": "Follow docs/NEW_LANGUAGE_GUIDE.md to document CC BY 4.0 / public-domain French references and draft an unpublished A1 DAG skeleton (ready:false)."
-  },
-  {
-    "id": "it-sources-and-syllabus",
-    "area": "curriculum",
-    "status": "todo",
-    "priority": "low",
-    "title": "Create sources/it/SOURCES.md and CEFR A1 syllabus skeleton",
-    "notes": "Follow docs/NEW_LANGUAGE_GUIDE.md to document CC BY 4.0 / public-domain Italian references and draft an unpublished A1 DAG skeleton (ready:false)."
   },
   {
     "id": "admin-conflict-modal-ui",
@@ -470,14 +454,6 @@
     "priority": "medium",
     "title": "Add 3 more verified free German A1 listening links in DE_LISTENING.A1",
     "notes": "Expand scripts/studio/level-modules.mjs DE_LISTENING.A1 from 3 to 6 free, legal external links (no paywalls/logins) and record every URL, attribution, and reuse scope in sources/de/SOURCES.md. Verify: apps/site/test/german-course.test.ts."
-  },
-  {
-    "id": "de-a1-vocab-20",
-    "area": "vocabulary",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Expand DE_A1_VOCAB from 36 to 56 high-frequency German A1 entries",
-    "notes": "Add 20 distinct A1 words (everyday verbs, time expressions, food, numbers/places) with article/plural notes and simple DE/IT/EN glosses in scripts/studio/level-modules.mjs. Verify: apps/site/test/german-course.test.ts."
   },
   {
     "id": "en-a2-qa-ch1",
@@ -510,14 +486,6 @@
     "priority": "medium",
     "title": "Draft Portuguese A1 articles, adjectives and linkers",
     "notes": "After explain-pt, cover articles-basic, adjectives and basic-linkers. Compare examples with en, retain stable IDs and record provenance. Verify three new pt rows without changing editorial approval."
-  },
-  {
-    "id": "i18n-footer-parity-contract",
-    "area": "i18n",
-    "status": "todo",
-    "priority": "high",
-    "title": "Test footer destinations across public and staff pages",
-    "notes": "The staff builder already uses buildSiteFooterLinks. Compare resolved targets and labels in public, staff and Studio footers including nested German downloads. Switch locale and check keyboard order. Keep private routes out of public HTML."
   },
   {
     "id": "i18n-audit-mission-anki-api-pages",
@@ -598,14 +566,6 @@
     "status": "todo",
     "priority": "high",
     "notes": "Use two independent browser contexts. Back up guest answers and SRS dates, simulate storage refusal, restore into a fresh browser, then switch between two test accounts. Assert no cross-account entries and no silent deletion."
-  },
-  {
-    "id": "d1-recovery-drill",
-    "area": "infra",
-    "title": "Automate private backup and restore checks",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Schedule encrypted off-site exports with retention, restore to isolated SQLite and check integrity and counts. Keep personal data out of Git."
   },
   {
     "id": "d1-headroom",

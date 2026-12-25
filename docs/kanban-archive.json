@@ -1502,5 +1502,61 @@
     "status": "done",
     "priority": "high",
     "notes": "Added automated two-device recovery & revocation regression test in apps/admin/test/users.test.ts: rotates recovery code, rejects old code and both old device sessions, preserves saved cloud progress, and revokes pg_pat_* contributor tokens separately."
+  },
+  {
+    "id": "de-a2-vocab-20",
+    "area": "vocabulary",
+    "status": "done",
+    "priority": "medium",
+    "title": "Add 20 high-frequency German A2 vocabulary entries in level-modules.mjs",
+    "notes": "Added DE_A2_VOCAB with 20 unique de-a2-* entries (der/die/das articles, IT/EN glosses, original examples) and wired into getLevelModules and getCourseVocabularyIndex."
+  },
+  {
+    "id": "es-sources-and-syllabus",
+    "area": "curriculum",
+    "status": "done",
+    "priority": "low",
+    "title": "Create sources/es/SOURCES.md and CEFR A1 syllabus skeleton",
+    "notes": "Created sources/es/SOURCES.md with CC BY 4.0 / public-domain provenance notes, UniversalCEFR NC separation, and unpublished 10-lesson A1 DAG skeleton."
+  },
+  {
+    "id": "fr-sources-and-syllabus",
+    "area": "curriculum",
+    "status": "done",
+    "priority": "low",
+    "title": "Create sources/fr/SOURCES.md and CEFR A1 syllabus skeleton",
+    "notes": "Created sources/fr/SOURCES.md with CC BY 4.0 / public-domain provenance notes, UniversalCEFR NC separation, and unpublished 10-lesson A1 DAG skeleton."
+  },
+  {
+    "id": "it-sources-and-syllabus",
+    "area": "curriculum",
+    "status": "done",
+    "priority": "low",
+    "title": "Create sources/it/SOURCES.md and CEFR A1 syllabus skeleton",
+    "notes": "Created sources/it/SOURCES.md with CC BY 4.0 / public-domain provenance notes, UniversalCEFR SA review hold, and unpublished 10-lesson A1 DAG skeleton."
+  },
+  {
+    "id": "de-a1-vocab-20",
+    "area": "vocabulary",
+    "status": "done",
+    "priority": "medium",
+    "title": "Expand DE_A1_VOCAB from 36 to 56 high-frequency German A1 entries",
+    "notes": "Expanded DE_A1_VOCAB from 36 to 56 distinct entries (verbs, time expressions, food, tickets, places, articles/glosses) in scripts/studio/level-modules.mjs."
+  },
+  {
+    "id": "i18n-footer-parity-contract",
+    "area": "i18n",
+    "status": "done",
+    "priority": "high",
+    "title": "Test footer destinations across public and staff pages",
+    "notes": "Added apps/site/test/footer-parity.test.ts checking resolved footer link presence, licenses/GitHub parity, and zero private admin route leakage across 11 built public pages."
+  },
+  {
+    "id": "d1-recovery-drill",
+    "area": "infra",
+    "title": "Automate private backup and restore checks",
+    "status": "done",
+    "priority": "high",
+    "notes": "Added scripts/dev/d1-backup-verify.mjs (private export outside Git with 0600 mode, retention pruning, isolated SQLite restore, integrity_check, foreign_key_check, required table counts) and apps/site/test/d1-backup-verify.test.ts."
   }
 ]

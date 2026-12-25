@@ -1,7 +1,7 @@
 export const roadmapLabels = {
   en: [
     "Roadmap", "Open tasks", "Completed tasks", "Area", "Closed",
-    "Total", "Tasks completed (not a quality score)", "All areas", "All priorities", "High",
+    "Total", "Tasks completed", "All areas", "All priorities", "High",
     "Medium", "Low", "Search tasks", "To do", "In progress",
     "Blocked", "Details", "Show more", "Show less", "No matching tasks",
     "I want to contribute", "English lessons with enriched explanations", "Translations", "Human review", "Tasks JSON",
@@ -9,7 +9,7 @@ export const roadmapLabels = {
   ],
   it: [
     "Roadmap", "Attività aperte", "Attività completate", "Area", "Chiuse",
-    "Totale", "Attività completate (non è un punteggio di qualità)", "Tutte le aree", "Tutte le priorità", "Alta",
+    "Totale", "Attività completate", "Tutte le aree", "Tutte le priorità", "Alta",
     "Media", "Bassa", "Cerca attività", "Da fare", "In corso",
     "Bloccata", "Dettagli", "Mostra altro", "Mostra meno", "Nessuna attività corrispondente",
     "Voglio contribuire", "Lezioni di inglese con spiegazioni arricchite", "Traduzioni", "Revisione umana", "Attività JSON",
@@ -17,7 +17,7 @@ export const roadmapLabels = {
   ],
   fr: [
     "Feuille de route", "Tâches ouvertes", "Tâches terminées", "Domaine", "Clôturées",
-    "Total", "Tâches terminées (ceci n’est pas une note de qualité)", "Tous les domaines", "Toutes les priorités", "Haute",
+    "Total", "Tâches terminées", "Tous les domaines", "Toutes les priorités", "Haute",
     "Moyenne", "Basse", "Rechercher des tâches", "À faire", "En cours",
     "Bloquée", "Détails", "Afficher plus", "Afficher moins", "Aucune tâche correspondante",
     "Je veux contribuer", "Leçons d’anglais avec explications enrichies", "Traductions", "Révision humaine", "Tâches JSON",
@@ -25,7 +25,7 @@ export const roadmapLabels = {
   ],
   es: [
     "Hoja de ruta", "Tareas abiertas", "Tareas completadas", "Área", "Cerradas",
-    "Total", "Tareas completadas (no es una puntuación de calidad)", "Todas las áreas", "Todas las prioridades", "Alta",
+    "Total", "Tareas completadas", "Todas las áreas", "Todas las prioridades", "Alta",
     "Media", "Baja", "Buscar tareas", "Por hacer", "En curso",
     "Bloqueada", "Detalles", "Mostrar más", "Mostrar menos", "No hay tareas coincidentes",
     "Quiero contribuir", "Lecciones de inglés con explicaciones ampliadas", "Traducciones", "Revisión humana", "Tareas JSON",
@@ -33,7 +33,7 @@ export const roadmapLabels = {
   ],
   de: [
     "Roadmap", "Offene Aufgaben", "Abgeschlossene Aufgaben", "Bereich", "Abgeschlossen",
-    "Gesamt", "Abgeschlossene Aufgaben (keine Qualitätsbewertung)", "Alle Bereiche", "Alle Prioritäten", "Hoch",
+    "Gesamt", "Abgeschlossene Aufgaben", "Alle Bereiche", "Alle Prioritäten", "Hoch",
     "Mittel", "Niedrig", "Aufgaben suchen", "Zu erledigen", "In Arbeit",
     "Blockiert", "Details", "Mehr anzeigen", "Weniger anzeigen", "Keine passenden Aufgaben",
     "Ich möchte mitwirken", "Englischlektionen mit erweiterten Erklärungen", "Übersetzungen", "Menschliche Prüfung", "Aufgaben als JSON",
@@ -41,7 +41,7 @@ export const roadmapLabels = {
   ],
   pt: [
     "Roteiro", "Tarefas abertas", "Tarefas concluídas", "Área", "Encerradas",
-    "Total", "Tarefas concluídas (não é uma avaliação de qualidade)", "Todas as áreas", "Todas as prioridades", "Alta",
+    "Total", "Tarefas concluídas", "Todas as áreas", "Todas as prioridades", "Alta",
     "Média", "Baixa", "Pesquisar tarefas", "A fazer", "Em andamento",
     "Bloqueada", "Detalhes", "Mostrar mais", "Mostrar menos", "Nenhuma tarefa correspondente",
     "Quero contribuir", "Aulas de inglês com explicações ampliadas", "Traduções", "Revisão humana", "Tarefas em JSON",
@@ -49,7 +49,7 @@ export const roadmapLabels = {
   ],
   nl: [
     "Roadmap", "Openstaande taken", "Voltooide taken", "Gebied", "Afgerond",
-    "Totaal", "Voltooide taken (geen kwaliteitsscore)", "Alle gebieden", "Alle prioriteiten", "Hoog",
+    "Totaal", "Voltooide taken", "Alle gebieden", "Alle prioriteiten", "Hoog",
     "Middel", "Laag", "Taken zoeken", "Te doen", "In uitvoering",
     "Geblokkeerd", "Details", "Meer tonen", "Minder tonen", "Geen passende taken",
     "Ik wil bijdragen", "Engelse lessen met uitgebreide uitleg", "Vertalingen", "Menselijke beoordeling", "Taken als JSON",
@@ -57,7 +57,7 @@ export const roadmapLabels = {
   ],
   pl: [
     "Plan rozwoju", "Otwarte zadania", "Ukończone zadania", "Obszar", "Zamknięte",
-    "Razem", "Ukończone zadania (nie jest to ocena jakości)", "Wszystkie obszary", "Wszystkie priorytety", "Wysoki",
+    "Razem", "Ukończone zadania", "Wszystkie obszary", "Wszystkie priorytety", "Wysoki",
     "Średni", "Niski", "Szukaj zadań", "Do zrobienia", "W toku",
     "Zablokowane", "Szczegóły", "Pokaż więcej", "Pokaż mniej", "Brak pasujących zadań",
     "Chcę pomóc", "Lekcje angielskiego z rozszerzonymi wyjaśnieniami", "Tłumaczenia", "Weryfikacja przez człowieka", "Zadania w JSON",
@@ -65,7 +65,7 @@ export const roadmapLabels = {
   ],
   ru: [
     "План развития", "Открытые задачи", "Выполненные задачи", "Область", "Закрыто",
-    "Всего", "Выполненные задачи (не оценка качества)", "Все области", "Все приоритеты", "Высокий",
+    "Всего", "Выполненные задачи", "Все области", "Все приоритеты", "Высокий",
     "Средний", "Низкий", "Поиск задач", "К выполнению", "В работе",
     "Заблокировано", "Подробности", "Показать больше", "Показать меньше", "Подходящих задач нет",
     "Хочу помочь", "Уроки английского с расширенными объяснениями", "Переводы", "Проверка человеком", "Задачи в JSON",
@@ -73,7 +73,7 @@ export const roadmapLabels = {
   ],
   tr: [
     "Yol haritası", "Açık görevler", "Tamamlanan görevler", "Alan", "Kapatılan",
-    "Toplam", "Tamamlanan görevler (kalite puanı değildir)", "Tüm alanlar", "Tüm öncelikler", "Yüksek",
+    "Toplam", "Tamamlanan görevler", "Tüm alanlar", "Tüm öncelikler", "Yüksek",
     "Orta", "Düşük", "Görev ara", "Yapılacak", "Devam ediyor",
     "Engellendi", "Ayrıntılar", "Daha fazla göster", "Daha az göster", "Eşleşen görev yok",
     "Katkıda bulunmak istiyorum", "Zenginleştirilmiş açıklamalarla İngilizce dersleri", "Çeviriler", "İnsan incelemesi", "JSON görevleri",
@@ -81,7 +81,7 @@ export const roadmapLabels = {
   ],
   ar: [
     "خارطة الطريق", "المهام المفتوحة", "المهام المكتملة", "المجال", "المغلقة",
-    "الإجمالي", "المهام المكتملة (ليست مقياسًا للجودة)", "جميع المجالات", "جميع الأولويات", "عالية",
+    "الإجمالي", "المهام المكتملة", "جميع المجالات", "جميع الأولويات", "عالية",
     "متوسطة", "منخفضة", "البحث عن مهام", "قيد الانتظار", "قيد التنفيذ",
     "متعطلة", "التفاصيل", "عرض المزيد", "عرض أقل", "لا توجد مهام مطابقة",
     "أريد المساهمة", "دروس الإنجليزية ذات الشروحات الموسعة", "الترجمات", "المراجعة البشرية", "المهام بصيغة JSON",
@@ -89,7 +89,7 @@ export const roadmapLabels = {
   ],
   hi: [
     "कार्ययोजना", "खुले कार्य", "पूर्ण कार्य", "क्षेत्र", "बंद",
-    "कुल", "पूर्ण कार्य (गुणवत्ता का स्कोर नहीं)", "सभी क्षेत्र", "सभी प्राथमिकताएँ", "उच्च",
+    "कुल", "पूर्ण कार्य", "सभी क्षेत्र", "सभी प्राथमिकताएँ", "उच्च",
     "मध्यम", "निम्न", "कार्य खोजें", "करना बाकी", "प्रगति में",
     "अवरुद्ध", "विवरण", "अधिक दिखाएँ", "कम दिखाएँ", "कोई मेल खाता कार्य नहीं",
     "मैं योगदान देना चाहता हूँ", "विस्तृत व्याख्याओं वाले अंग्रेज़ी पाठ", "अनुवाद", "मानवीय समीक्षा", "कार्य JSON",
@@ -97,7 +97,7 @@ export const roadmapLabels = {
   ],
   ja: [
     "ロードマップ", "未完了のタスク", "完了したタスク", "分野", "終了",
-    "合計", "タスクの完了数（品質評価ではありません）", "すべての分野", "すべての優先度", "高",
+    "合計", "タスクの完了数", "すべての分野", "すべての優先度", "高",
     "中", "低", "タスクを検索", "未着手", "進行中",
     "保留中", "詳細", "もっと表示", "表示を減らす", "一致するタスクはありません",
     "貢献したい", "解説を充実させた英語レッスン", "翻訳", "人によるレビュー", "タスクのJSON",
@@ -105,7 +105,7 @@ export const roadmapLabels = {
   ],
   ko: [
     "로드맵", "미완료 작업", "완료된 작업", "영역", "종료",
-    "전체", "완료된 작업 (품질 점수 아님)", "모든 영역", "모든 우선순위", "높음",
+    "전체", "완료된 작업", "모든 영역", "모든 우선순위", "높음",
     "보통", "낮음", "작업 검색", "할 일", "진행 중",
     "차단됨", "세부정보", "더 보기", "접기", "일치하는 작업이 없습니다",
     "기여하고 싶어요", "풍부한 설명이 추가된 영어 수업", "번역", "사람의 검토", "작업 JSON",
@@ -113,7 +113,7 @@ export const roadmapLabels = {
   ],
   zh: [
     "路线图", "未完成任务", "已完成任务", "领域", "已关闭",
-    "总计", "已完成任务（并非质量评分）", "所有领域", "所有优先级", "高",
+    "总计", "已完成任务", "所有领域", "所有优先级", "高",
     "中", "低", "搜索任务", "待办", "进行中",
     "受阻", "详情", "显示更多", "显示更少", "没有匹配的任务",
     "我要参与", "已扩充讲解的英语课程", "翻译", "人工审核", "任务 JSON",

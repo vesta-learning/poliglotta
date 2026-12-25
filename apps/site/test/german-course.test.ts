@@ -175,13 +175,15 @@ describe('German A1 course syllabus & studio contract', () => {
     expect(Object.keys(courses.A2.exam)).toHaveLength(0)
   })
 
-  it('ships 36 unique German A1 vocabulary words and 3 verified free A1 listening links', () => {
+  it('ships 56 unique German A1 and 20 A2 vocabulary words and 3 verified free A1 listening links', () => {
     const a1Mod = getLevelModules('de', 'A1')
-    expect(a1Mod.vocabulary).toHaveLength(36)
-    expect(getCourseVocabularyIndex('de')).toHaveLength(36)
+    const a2Mod = getLevelModules('de', 'A2')
+    expect(a1Mod.vocabulary).toHaveLength(56)
+    expect(a2Mod.vocabulary).toHaveLength(20)
+    expect(getCourseVocabularyIndex('de')).toHaveLength(76)
     const ids = new Set<string>()
-    for (const entry of a1Mod.vocabulary) {
-      expect(entry.id).toMatch(/^de-a1-/)
+    for (const entry of [...a1Mod.vocabulary, ...a2Mod.vocabulary]) {
+      expect(entry.id).toMatch(/^de-(a1|a2)-/)
       expect(ids.has(entry.id), `duplicate de vocab id: ${entry.id}`).toBe(false)
       ids.add(entry.id)
       for (const field of ['word', 'pos', 'it', 'en', 'example'] as const) {
