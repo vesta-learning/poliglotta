@@ -61,7 +61,10 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
     `SELECT u.id, u.email, u.password_hash, u.ruolo, u.trusted, p.username
      FROM utenti u
      LEFT JOIN user_profiles p ON p.user_id = u.id
-     WHERE (LOWER(u.email) = ? OR LOWER(p.username) = ?)
+     WHERE u.id IN (
+       SELECT id FROM utenti WHERE LOWER(email) = ?
+       UNION ALL SELECT user_id FROM user_profiles WHERE LOWER(username) = ?
+     )
        AND u.id NOT IN (SELECT editor FROM suspended_editors)`,
   )
     .bind(lookup, lookup)

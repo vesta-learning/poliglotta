@@ -1,3 +1,4 @@
+import { initializeLocalSchema } from '../studio/local-schema.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { createServer } from 'node:http'
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
@@ -153,7 +154,7 @@ export function studioServer(
   options = {},
 ) {
   const db = new DatabaseSync(dbFile)
-  db.exec(readFileSync(new URL('../../apps/admin/schema.sql', import.meta.url), 'utf8'))
+  initializeLocalSchema(db)
   db.exec(`CREATE TABLE IF NOT EXISTS simulation_events(
     seq INTEGER PRIMARY KEY, report TEXT NOT NULL, actor TEXT NOT NULL, status TEXT NOT NULL, at TEXT NOT NULL
   );

@@ -137,7 +137,7 @@ export async function handleRegister(req: Request, env: Env): Promise<Response> 
     if (message.includes('registration_capacity')) {
       return Response.json({ error: 'Registrazioni temporaneamente chiuse. Puoi continuare come ospite.' }, { status: 503 })
     }
-    if (message.includes('UNIQUE') || message.includes('constraint')) {
+    if (/UNIQUE constraint failed: (utenti\.email|user_profiles\.username)/i.test(message)) {
       return Response.json({ error: 'Username o email già registrati' }, { status: 409 })
     }
     throw err

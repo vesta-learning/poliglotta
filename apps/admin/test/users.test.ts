@@ -604,3 +604,17 @@ test('signup ceiling leaves existing profiles and sessions usable', async () => 
   expect(sql.prepare('SELECT count(*) AS n FROM utenti').get()?.n).toBe(500)
   expect((await call('/api/me/progress',{token:'admin-tok'})).status).toBe(200)
 })
+
+test('admits the 500th account, keeps sign-in working and prunes expired sessions only', async () => {
+  const { call, sql } = fixture()
+  sql.exec(`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i<497)
+    INSERT INTO utenti SELECT 'user'||i, 'user'||i||'@example.org','unused','student',0,'2026-01-01' FROM n;
+    INSERT INTO sessioni VALUES ('expired','admin-1','2020-01-01T00:00:00.000Z');`)
+  const body = { username:'last_student', password:crypto.randomUUID() }
+  expect((await call('/api/auth/register',{body})).status).toBe(201)
+  expect((await call('/api/auth/register',{body:{...body,username:'over_limit'}})).status).toBe(503)
+  expect((await call('/api/auth/login',{body})).status).toBe(200)
+  expect(sql.prepare("SELECT count(*) n FROM utenti").get()?.n).toBe(500)
+  expect(sql.prepare("SELECT token FROM sessioni WHERE token='expired'").get()).toBeUndefined()
+  expect(sql.prepare("SELECT token FROM sessioni WHERE token='admin-tok'").get()).toBeDefined()
+})

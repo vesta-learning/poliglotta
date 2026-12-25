@@ -319,3 +319,35 @@ it('exposes an authenticated verdict baseline and rejects stale first saves and 
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+it('upgrades a staff-only preview and registers a student while preserving existing sessions', async () => {
+  const { DatabaseSync } = await import('node:sqlite')
+  const dir = mkdtempSync(join(tmpdir(), 'pg-legacy-'))
+  writeFileSync(join(dir,'index.html'), '<script id="data">{"packets":[],"records":[]}</script>')
+  const old = new DatabaseSync(join(dir, 'simulation.sqlite'))
+  old.exec(`CREATE TABLE utenti (id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL,
+    ruolo TEXT NOT NULL CHECK (ruolo IN ('admin', 'editor')), trusted INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
+    INSERT INTO utenti VALUES ('staff','staff@example.org','unused','editor',1,'2026-01-01');
+    CREATE TABLE sessioni(token TEXT PRIMARY KEY,user_id TEXT REFERENCES utenti(id) ON DELETE CASCADE, expires_at TEXT);
+    INSERT INTO sessioni VALUES ('existing','staff','2099-01-01');`)
+  old.close()
+  const { server, db } = studioServer(dir)
+  try {
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    const address = server.address()
+    if (!address || typeof address === 'string') throw Error()
+    const register = () => fetch('http://127.0.0.1:'+address.port+'/api/auth/register', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:'learner_test',password:crypto.randomUUID()})
+    })
+    expect((await register()).status).toBe(201)
+    expect((await register()).status).toBe(409)
+    expect(db.prepare("SELECT user_id FROM sessioni WHERE token='existing'").get()?.user_id).toBe('staff')
+    expect(db.prepare('PRAGMA foreign_key_check').all()).toEqual([])
+  } finally {
+    server.close()
+    await once(server, "close")
+    rmSync(dir,{recursive:true,force:true})
+  }
+})

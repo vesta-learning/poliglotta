@@ -36,6 +36,12 @@ function fixture() {
 test('student self-registers, connects Codex via personal pg_pat_* token, passes CC BY 4.0 check, and gets crowd + teacher + chained trust settlement', async () => {
   const { call, sql } = fixture()
 
+  const signup = await call('/api/auth/register', {
+    body: { username: 'student_agent', password: crypto.randomUUID() },
+  })
+  expect(signup.status).toBe(201)
+  const student = await signup.json() as { token: string; user: { id: string } }
+
   // 1. Public discovery guide exposes schema & CC BY 4.0 rules
   const guideRes = await call('/api/contrib/guide')
   expect(guideRes.status).toBe(200)
@@ -46,7 +52,7 @@ test('student self-registers, connects Codex via personal pg_pat_* token, passes
 
   // 2. Student Alice issues a personal pg_pat_* contributor token (NO contributor role required!)
   const tokRes = await call('/api/me/contrib-token', {
-    token: 'tok-alice',
+    token: student.token,
     body: { name: 'codex-desktop' },
   })
   expect(tokRes.status).toBe(201)
@@ -54,7 +60,7 @@ test('student self-registers, connects Codex via personal pg_pat_* token, passes
   expect(tok.token.startsWith('pg_pat_')).toBe(true)
 
   // List tokens never leaks token_hash
-  const listTokRes = await call('/api/me/contrib-tokens', { token: 'tok-alice' })
+  const listTokRes = await call('/api/me/contrib-tokens', { token: student.token })
   const listTok = (await listTokRes.json()) as { tokens: Record<string, unknown>[] }
   expect(listTok.tokens).toHaveLength(1)
   expect(listTok.tokens[0]?.token_hash).toBeUndefined()
@@ -107,7 +113,7 @@ test('student self-registers, connects Codex via personal pg_pat_* token, passes
     rejected_count: number
     submitted: { id: string }[]
   }
-  expect(subBody.attributed_to).toBe('alice')
+  expect(subBody.attributed_to).toBe(student.user.id)
   expect(subBody.submitted_count).toBe(1)
   expect(subBody.rejected_count).toBe(3)
   const contribId = subBody.submitted[0]!.id
@@ -124,7 +130,7 @@ test('student self-registers, connects Codex via personal pg_pat_* token, passes
   // Give peers enough reputation weight to cross quorum (4.0)
   sql.prepare("INSERT OR REPLACE INTO user_reputation VALUES ('bob', 2.0, 500, 3, 5, 0, 0, '2026-01-01')").run()
   sql.prepare("INSERT OR REPLACE INTO user_reputation VALUES ('carol', 2.0, 500, 3, 5, 0, 0, '2026-01-01')").run()
-  sql.prepare("INSERT OR REPLACE INTO user_reputation VALUES ('alice', 1.5, 200, 2, 2, 0, 0, '2026-01-01')").run()
+  sql.prepare("INSERT OR REPLACE INTO user_reputation VALUES (?, 1.5, 200, 2, 2, 0, 0, '2026-01-01')").run(student.user.id)
 
   const vBob = await call(`/api/contrib/submissions/${contribId}/vote`, {
     token: 'tok-bob',
@@ -197,7 +203,7 @@ test('student self-registers, connects Codex via personal pg_pat_* token, passes
   expect(ledger.events.some((e) => e.kind === 'chain_hop_1' && e.depth === 1)).toBe(true)
 
   // 8. Revoking personal token immediately locks it out
-  const revRes = await call(`/api/me/contrib-tokens/${tok.id}/revoke`, { token: 'tok-alice', method: 'POST' })
+  const revRes = await call(`/api/me/contrib-tokens/${tok.id}/revoke`, { token: student.token, method: 'POST' })
   expect(revRes.status).toBe(200)
   expect((await call('/api/contrib/tasks', { token: tok.token })).status).toBe(401)
 

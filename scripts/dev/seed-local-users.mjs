@@ -1,9 +1,10 @@
+import { initializeLocalSchema } from '../studio/local-schema.mjs'
 // Create or rotate two local demo accounts (student_demo and admin_demo) in privateDir/simulation.sqlite.
 // Passwords are generated at runtime and printed to stdout only — never saved in tracked files.
 // Usage: node scripts/dev/seed-local-users.mjs [--reset]
 import { DatabaseSync } from 'node:sqlite'
 import { randomBytes, randomUUID, webcrypto } from 'node:crypto'
-import { mkdirSync, readFileSync } from 'node:fs'
+import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { privateDir } from '../studio/private.mjs'
 
@@ -33,7 +34,7 @@ const accounts = [
 mkdirSync(privateDir, { recursive: true, mode: 0o700 })
 const dbPath = join(privateDir, 'simulation.sqlite')
 const db = new DatabaseSync(dbPath)
-db.exec(readFileSync(new URL('../../apps/admin/schema.sql', import.meta.url), 'utf8'))
+initializeLocalSchema(db)
 
 const now = new Date().toISOString()
 console.log(`Seeded local demo accounts in ${dbPath}:\n`)

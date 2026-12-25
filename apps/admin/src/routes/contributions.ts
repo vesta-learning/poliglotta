@@ -118,19 +118,23 @@ export async function authenticateContribActor(
   const hash = await sha256Hex(raw)
   const row = await db
     .prepare(
-      `SELECT t.id AS token_id, u.id, u.email, u.ruolo, u.trusted
+      `SELECT t.id AS token_id, t.last_used_at, u.id, u.email, u.ruolo, u.trusted
        FROM contributor_tokens t
        JOIN utenti u ON u.id = t.user_id
        WHERE t.token_hash = ? AND t.revoked_at IS NULL
          AND u.id NOT IN (SELECT editor FROM suspended_editors)`,
     )
     .bind(hash)
-    .first<{ token_id: string; id: string; email: string; ruolo: AuthUser['ruolo']; trusted: number }>()
+    .first<{ token_id: string; last_used_at: string | null; id: string; email: string; ruolo: AuthUser['ruolo']; trusted: number }>()
   if (!row) return null
-  await db
-    .prepare('UPDATE contributor_tokens SET last_used_at = ? WHERE id = ?')
-    .bind(new Date().toISOString(), row.token_id)
-    .run()
+  // The account panel only needs approximate activity. Avoid a D1 write per API request.
+  const now = new Date()
+  const cutoff = new Date(now.getTime() - 60_000).toISOString()
+  if (!row.last_used_at || row.last_used_at < cutoff) {
+    await db.prepare(`UPDATE contributor_tokens SET last_used_at = ?
+      WHERE id = ? AND revoked_at IS NULL AND (last_used_at IS NULL OR last_used_at < ?)`)
+      .bind(now.toISOString(), row.token_id, cutoff).run()
+  }
   return {
     user: { id: row.id, email: row.email, ruolo: row.ruolo, ruoli: await assignedRoles(db, row), trusted: Boolean(row.trusted) },
     tokenId: row.token_id,

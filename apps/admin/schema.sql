@@ -304,3 +304,19 @@ WHEN NEW.ruolo = 'student' AND (SELECT count(*) FROM utenti) >= 500
 BEGIN
   SELECT RAISE(ABORT, 'registration_capacity');
 END;
+
+-- Match the account lookup expressions used by registration, login and recovery.
+CREATE INDEX IF NOT EXISTS utenti_email_lookup ON utenti(LOWER(email));
+CREATE INDEX IF NOT EXISTS profiles_username_lookup ON user_profiles(LOWER(username));
+CREATE INDEX IF NOT EXISTS sessions_by_user ON sessioni(user_id);
+CREATE INDEX IF NOT EXISTS sessions_expiry ON sessioni(expires_at);
+
+-- Bound cleanup work per successful login. Active sessions are never evicted.
+CREATE TRIGGER IF NOT EXISTS prune_expired_sessions
+AFTER INSERT ON sessioni
+BEGIN
+  DELETE FROM sessioni WHERE token IN (
+    SELECT token FROM sessioni WHERE expires_at < strftime('%Y-%m-%dT%H:%M:%fZ','now')
+    ORDER BY expires_at LIMIT 16
+  );
+END;

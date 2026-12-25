@@ -123,6 +123,56 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     storage.clear()
   })
 
+  it('localizes registration errors, preserves input and dismisses the timed notice', async () => {
+    vi.useFakeTimers()
+    try {
+      const languages = 'ar de en es fr hi it ja ko nl pl pt ru tr zh'.split(' ')
+      const labels = new Set()
+      for (const locale of languages) {
+        storage.setItem('polyglotta.ui', locale)
+        let code = 409
+        const {dialog} = mountAccountScript(async () => new Response('{}', {status:code}))
+        const open = (window as unknown as {poliglottaOpenAccount:(tab:string)=>void}).poliglottaOpenAccount
+        open('register')
+        const input = dialog.querySelector<HTMLInputElement>('[name=username]')!
+        input.value = 'learner'
+        const suggest = dialog.querySelector<HTMLButtonElement>('.account-pw-suggest')!
+        labels.add(suggest.textContent)
+        suggest.click()
+        const form = dialog.querySelector('form')!
+        const notice = dialog.querySelector<HTMLElement>('.account-status')!
+        const submit = async () => {
+          form.dispatchEvent(new Event('submit',{cancelable:true}))
+          await vi.advanceTimersByTimeAsync(10)
+          expect(notice.hidden).toBe(false)
+          expect(notice.querySelector('.account-countdown')).not.toBeNull()
+          return notice.textContent
+        }
+        const duplicate = await submit()
+        code = 503
+        expect(await submit()).not.toBe(duplicate)
+        await vi.advanceTimersByTimeAsync(6000)
+        expect(notice.hidden).toBe(true)
+        expect(input.value).toBe('learner')
+        dialog.close()
+      }
+      expect(labels.size).toBe(15)
+    } finally {vi.useRealTimers()}
+  })
+
+  it('shows token activity and an environment variable instead of embedding credentials', async () => {
+    seedSession()
+    const {trigger,dialog} = mountAccountScript(async input => new Response(JSON.stringify(
+      String(input).endsWith('/api/me/contrib-tokens') ? {tokens:[{name:'fixture',last_used_at:null}]} : {}
+    )))
+    trigger.click()
+    const panel = Array.from(dialog.querySelectorAll('details')).find(el=>el.textContent?.includes('POLIGLOTTA_TOKEN'))!
+    panel.open = true
+    panel.dispatchEvent(new Event('toggle'))
+    await vi.waitFor(()=>expect(panel.textContent).toContain('Ultimo utilizzo · Mai'))
+    expect(panel.textContent).toContain('Authorization: Bearer ${POLIGLOTTA_TOKEN}')
+  })
+
   it('derives learning grades and complete language badges from qualifying assessments', () => {
     seedSession()
     const version = JSON.stringify([{slug:'lesson',chapter:'chapter'}])

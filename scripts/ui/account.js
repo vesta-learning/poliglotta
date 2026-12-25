@@ -394,6 +394,16 @@
     if (!node) return
     node.textContent = msg || ''
     node.className = 'account-status' + (kind ? ' is-' + kind : '')
+    if (node.closest('.account-auth')) {
+      clearTimeout(node.dismissTimer)
+      node.hidden = !msg
+      if (!msg) return
+      el(node, 'span', '', 'account-countdown')
+      node.dismissTimer = setTimeout(function () {
+        node.hidden = true
+        node.replaceChildren()
+      }, 6000)
+    }
   }
 
   function unreachableMessage() {
@@ -515,6 +525,21 @@
 
   var ACCOUNT_I18N = {
     en: {
+      suggest: "Suggest password",
+      show: "Show",
+      hide: "Hide",
+      chars: "characters",
+      upper: "Uppercase",
+      lower: "Lowercase",
+      digit: "Number",
+      special: "Special",
+      mismatch: "Passwords do not match.",
+      taken: "Username taken.",
+      capacity: "Registration temporarily closed.",
+      retry: "Try again later.",
+      invalid: "Invalid username.",
+      lastUsed: "Last used",
+      never: "Never",
       titleGuest: 'Poliglotta Account',
       titleProfile: 'Account profile',
       close: 'Close',
@@ -545,6 +570,21 @@
       clearLocalOnSignOut: 'Clear local progress on this browser',
     },
     it: {
+      suggest: "Suggerisci password",
+      show: "Mostra",
+      hide: "Nascondi",
+      chars: "caratteri",
+      upper: "Maiuscola",
+      lower: "Minuscola",
+      digit: "Numero",
+      special: "Speciale",
+      mismatch: "Le password non coincidono.",
+      taken: "Nome utente già in uso.",
+      capacity: "Registrazioni temporaneamente chiuse.",
+      retry: "Riprova tra poco.",
+      invalid: "Nome utente non valido.",
+      lastUsed: "Ultimo utilizzo",
+      never: "Mai",
       titleGuest: 'Account Poliglotta',
       titleProfile: 'Profilo account',
       close: 'Chiudi',
@@ -575,6 +615,21 @@
       clearLocalOnSignOut: 'Cancella progressi locali su questo browser',
     },
     fr: {
+      suggest: "Suggérer un mot de passe",
+      show: "Afficher",
+      hide: "Masquer",
+      chars: "caractères",
+      upper: "Majuscule",
+      lower: "Minuscule",
+      digit: "Chiffre",
+      special: "Symbole",
+      mismatch: "Les mots de passe diffèrent.",
+      taken: "Nom déjà utilisé.",
+      capacity: "Inscriptions temporairement fermées.",
+      retry: "Réessayez plus tard.",
+      invalid: "Nom invalide.",
+      lastUsed: "Dernière utilisation",
+      never: "Jamais",
       titleGuest: 'Compte Poliglotta',
       titleProfile: 'Profil du compte',
       close: 'Fermer',
@@ -605,6 +660,21 @@
       clearLocalOnSignOut: 'Effacer les progrès locaux sur ce navigateur',
     },
     es: {
+      suggest: "Sugerir contraseña",
+      show: "Mostrar",
+      hide: "Ocultar",
+      chars: "caracteres",
+      upper: "Mayúscula",
+      lower: "Minúscula",
+      digit: "Número",
+      special: "Símbolo",
+      mismatch: "Las contraseñas no coinciden.",
+      taken: "Usuario en uso.",
+      capacity: "Registro cerrado temporalmente.",
+      retry: "Inténtalo más tarde.",
+      invalid: "Usuario no válido.",
+      lastUsed: "Último uso",
+      never: "Nunca",
       titleGuest: 'Cuenta de Poliglotta',
       titleProfile: 'Perfil de cuenta',
       close: 'Cerrar',
@@ -635,6 +705,21 @@
       clearLocalOnSignOut: 'Borrar el progreso local en este navegador',
     },
     de: {
+      suggest: "Passwort vorschlagen",
+      show: "Anzeigen",
+      hide: "Verbergen",
+      chars: "Zeichen",
+      upper: "Großbuchstabe",
+      lower: "Kleinbuchstabe",
+      digit: "Zahl",
+      special: "Sonderzeichen",
+      mismatch: "Passwörter stimmen nicht überein.",
+      taken: "Benutzername vergeben.",
+      capacity: "Registrierung vorübergehend geschlossen.",
+      retry: "Später erneut versuchen.",
+      invalid: "Ungültiger Benutzername.",
+      lastUsed: "Zuletzt verwendet",
+      never: "Nie",
       titleGuest: 'Poliglotta-Konto',
       titleProfile: 'Kontoprofil',
       close: 'Schließen',
@@ -665,6 +750,21 @@
       clearLocalOnSignOut: 'Lokalen Fortschritt in diesem Browser löschen',
     },
     pt: {
+      suggest: "Sugerir senha",
+      show: "Mostrar",
+      hide: "Ocultar",
+      chars: "caracteres",
+      upper: "Maiúscula",
+      lower: "Minúscula",
+      digit: "Número",
+      special: "Símbolo",
+      mismatch: "As senhas não coincidem.",
+      taken: "Nome em uso.",
+      capacity: "Registos temporariamente encerrados.",
+      retry: "Tente mais tarde.",
+      invalid: "Nome inválido.",
+      lastUsed: "Última utilização",
+      never: "Nunca",
       titleGuest: 'Conta Poliglotta',
       titleProfile: 'Perfil da conta',
       close: 'Fechar',
@@ -695,6 +795,21 @@
       clearLocalOnSignOut: 'Limpar progresso local neste navegador',
     },
     nl: {
+      suggest: "Wachtwoord voorstellen",
+      show: "Tonen",
+      hide: "Verbergen",
+      chars: "tekens",
+      upper: "Hoofdletter",
+      lower: "Kleine letter",
+      digit: "Cijfer",
+      special: "Symbool",
+      mismatch: "Wachtwoorden verschillen.",
+      taken: "Naam in gebruik.",
+      capacity: "Registratie tijdelijk gesloten.",
+      retry: "Probeer het later opnieuw.",
+      invalid: "Ongeldige gebruikersnaam.",
+      lastUsed: "Laatst gebruikt",
+      never: "Nooit",
       titleGuest: 'Poliglotta-account',
       titleProfile: 'Accountprofiel',
       close: 'Sluiten',
@@ -725,6 +840,21 @@
       clearLocalOnSignOut: 'Lokale voortgang in deze browser wissen',
     },
     pl: {
+      suggest: "Zaproponuj hasło",
+      show: "Pokaż",
+      hide: "Ukryj",
+      chars: "znaków",
+      upper: "Wielka litera",
+      lower: "Mała litera",
+      digit: "Cyfra",
+      special: "Symbol",
+      mismatch: "Hasła się różnią.",
+      taken: "Nazwa zajęta.",
+      capacity: "Rejestracja tymczasowo zamknięta.",
+      retry: "Spróbuj później.",
+      invalid: "Nieprawidłowa nazwa.",
+      lastUsed: "Ostatnie użycie",
+      never: "Nigdy",
       titleGuest: 'Konto Poliglotta',
       titleProfile: 'Profil konta',
       close: 'Zamknij',
@@ -755,6 +885,21 @@
       clearLocalOnSignOut: 'Wyczyść lokalne postępy w tej przeglądarce',
     },
     ru: {
+      suggest: "Предложить пароль",
+      show: "Показать",
+      hide: "Скрыть",
+      chars: "символов",
+      upper: "Заглавная",
+      lower: "Строчная",
+      digit: "Цифра",
+      special: "Спецсимвол",
+      mismatch: "Пароли не совпадают.",
+      taken: "Имя занято.",
+      capacity: "Регистрация временно закрыта.",
+      retry: "Попробуйте позже.",
+      invalid: "Недопустимое имя.",
+      lastUsed: "Последнее использование",
+      never: "Никогда",
       titleGuest: 'Аккаунт Poliglotta',
       titleProfile: 'Профиль аккаунта',
       close: 'Закрыть',
@@ -785,6 +930,21 @@
       clearLocalOnSignOut: 'Очистить локальный прогресс в этом браузере',
     },
     tr: {
+      suggest: "Şifre öner",
+      show: "Göster",
+      hide: "Gizle",
+      chars: "karakter",
+      upper: "Büyük harf",
+      lower: "Küçük harf",
+      digit: "Sayı",
+      special: "Simge",
+      mismatch: "Şifreler uyuşmuyor.",
+      taken: "Kullanıcı adı alınmış.",
+      capacity: "Kayıt geçici olarak kapalı.",
+      retry: "Daha sonra tekrar deneyin.",
+      invalid: "Geçersiz kullanıcı adı.",
+      lastUsed: "Son kullanım",
+      never: "Hiç",
       titleGuest: 'Poliglotta Hesabı',
       titleProfile: 'Hesap profili',
       close: 'Kapat',
@@ -815,6 +975,21 @@
       clearLocalOnSignOut: 'Bu tarayıcıdaki yerel ilerlemeyi temizle',
     },
     ar: {
+      suggest: "اقتراح كلمة مرور",
+      show: "إظهار",
+      hide: "إخفاء",
+      chars: "حرفًا",
+      upper: "حرف كبير",
+      lower: "حرف صغير",
+      digit: "رقم",
+      special: "رمز",
+      mismatch: "كلمتا المرور غير متطابقتين.",
+      taken: "اسم المستخدم محجوز.",
+      capacity: "التسجيل مغلق مؤقتًا.",
+      retry: "حاول لاحقًا.",
+      invalid: "اسم المستخدم غير صالح.",
+      lastUsed: "آخر استخدام",
+      never: "أبدًا",
       titleGuest: 'حساب Poliglotta',
       titleProfile: 'ملف الحساب',
       close: 'إغلاق',
@@ -845,6 +1020,21 @@
       clearLocalOnSignOut: 'مسح التقدم المحلي في هذا المتصفح',
     },
     hi: {
+      suggest: "पासवर्ड सुझाएँ",
+      show: "दिखाएँ",
+      hide: "छिपाएँ",
+      chars: "अक्षर",
+      upper: "बड़ा अक्षर",
+      lower: "छोटा अक्षर",
+      digit: "अंक",
+      special: "चिह्न",
+      mismatch: "पासवर्ड मेल नहीं खाते।",
+      taken: "नाम पहले से उपयोग में है।",
+      capacity: "पंजीकरण अस्थायी रूप से बंद है।",
+      retry: "बाद में प्रयास करें।",
+      invalid: "अमान्य नाम।",
+      lastUsed: "अंतिम उपयोग",
+      never: "कभी नहीं",
       titleGuest: 'Poliglotta खाता',
       titleProfile: 'खाता प्रोफ़ाइल',
       close: 'बंद करें',
@@ -875,6 +1065,21 @@
       clearLocalOnSignOut: 'इस ब्राउज़र की स्थानीय प्रगति हटाएँ',
     },
     ja: {
+      suggest: "パスワードを提案",
+      show: "表示",
+      hide: "隠す",
+      chars: "文字",
+      upper: "大文字",
+      lower: "小文字",
+      digit: "数字",
+      special: "記号",
+      mismatch: "パスワードが一致しません。",
+      taken: "使用済みのユーザー名です。",
+      capacity: "登録は一時停止中です。",
+      retry: "後でもう一度お試しください。",
+      invalid: "ユーザー名が無効です。",
+      lastUsed: "最終使用",
+      never: "未使用",
       titleGuest: 'Poliglotta アカウント',
       titleProfile: 'アカウントプロフィール',
       close: '閉じる',
@@ -905,6 +1110,21 @@
       clearLocalOnSignOut: 'このブラウザのローカル進捗を消去',
     },
     ko: {
+      suggest: "비밀번호 추천",
+      show: "보기",
+      hide: "숨기기",
+      chars: "자",
+      upper: "대문자",
+      lower: "소문자",
+      digit: "숫자",
+      special: "기호",
+      mismatch: "비밀번호가 다릅니다.",
+      taken: "이미 사용 중인 이름입니다.",
+      capacity: "가입이 일시 중단되었습니다.",
+      retry: "나중에 다시 시도하세요.",
+      invalid: "잘못된 이름입니다.",
+      lastUsed: "마지막 사용",
+      never: "사용 안 함",
       titleGuest: 'Poliglotta 계정',
       titleProfile: '계정 프로필',
       close: '닫기',
@@ -935,6 +1155,21 @@
       clearLocalOnSignOut: '이 브라우저의 로컬 진행률 삭제',
     },
     zh: {
+      suggest: "建议密码",
+      show: "显示",
+      hide: "隐藏",
+      chars: "个字符",
+      upper: "大写字母",
+      lower: "小写字母",
+      digit: "数字",
+      special: "符号",
+      mismatch: "两次密码不一致。",
+      taken: "用户名已被使用。",
+      capacity: "暂时关闭注册。",
+      retry: "请稍后再试。",
+      invalid: "用户名无效。",
+      lastUsed: "上次使用",
+      never: "从未使用",
       titleGuest: 'Poliglotta 账户',
       titleProfile: '账户资料',
       close: '关闭',
@@ -1083,16 +1318,7 @@
   }
 
   function renderAuthView(shell) {
-    el(
-      shell,
-      'p',
-      t(
-        'Ospite gratuito nel browser. L’account serve solo per sincronizzare.',
-        'Free in this browser. Sign in only to sync across devices.'
-      ),
-      'account-note'
-    )
-
+    shell.classList.add('account-auth')
     var tabs = el(shell, 'div', '', 'account-tabs')
     tabs.setAttribute('role', 'tablist')
 
@@ -1119,6 +1345,7 @@
     var form = el(shell, 'form', '', 'account-form')
     var status = el(shell, 'p', '', 'account-status')
     status.setAttribute('role', 'status')
+    status.hidden = true
 
     var generateStrongPassword = function () {
       var upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
@@ -1188,17 +1415,17 @@
       var setShown = function (shown) {
         inp.type = shown ? 'text' : 'password'
         eye.setAttribute('aria-pressed', String(shown))
-        var txt = shown ? t('Nascondi password', 'Hide password') : t('Mostra password', 'Show password')
-        eye.setAttribute('aria-label', txt)
+        var txt = shown ? msg('hide') : msg('show')
+        eye.setAttribute('aria-label', txt + ' · ' + opts.labelText)
         eye.title = txt
         eye.replaceChildren(eyeSvg(shown))
       }
       setShown(false)
       eye.onclick = function () { setShown(inp.type === 'password') }
       if (opts.withSuggest) {
-        var sug = el(head, 'button', t('Suggerisci password', 'Suggest password'), 'account-pw-suggest')
+        var sug = el(head, 'button', msg('suggest'), 'account-pw-suggest')
         sug.type = 'button'
-        sug.title = t('Genera una password sicura', 'Generate a strong password')
+        sug.title = msg('suggest')
         sug.onclick = function () {
           var pw = generateStrongPassword()
           inp.value = pw
@@ -1217,7 +1444,7 @@
       idInput.name = 'identifier'
       idInput.required = true
       idInput.autocomplete = 'username'
-      idInput.placeholder = t('es. giulia_en', 'e.g. giulia_en')
+      idInput.placeholder = 'giulia_en'
 
       var pwInput = makePasswordField(form, {
         labelText: msg('password'),
@@ -1356,7 +1583,7 @@
       userInput.minLength = 3
       userInput.maxLength = 30
       userInput.autocomplete = 'username'
-      userInput.placeholder = t('es. giulia_en', 'e.g. giulia_en')
+      userInput.placeholder = 'giulia_en'
 
       var regPw2Input = null
       var regPwInput = makePasswordField(form, {
@@ -1376,11 +1603,11 @@
 
       var rulesBar = el(form, 'div', '', 'account-pw-rules')
       var ruleSpecs = [
-        [t('8–64 caratteri', '8–64 chars'), function (v) { return v.length >= 8 && v.length <= 64 }],
-        [t('Maiuscola', 'Uppercase'), function (v) { return /[A-Z]/.test(v) }],
-        [t('Minuscola', 'Lowercase'), function (v) { return /[a-z]/.test(v) }],
-        [t('Numero', 'Number'), function (v) { return /\d/.test(v) }],
-        [t('Speciale', 'Special'), function (v) { return /[^A-Za-z0-9]/.test(v) }],
+        ['8–64 ' + msg('chars'), function (v) { return v.length >= 8 && v.length <= 64 }],
+        [msg('upper'), function (v) { return /[A-Z]/.test(v) }],
+        [msg('lower'), function (v) { return /[a-z]/.test(v) }],
+        [msg('digit'), function (v) { return /\d/.test(v) }],
+        [msg('special'), function (v) { return /[^A-Za-z0-9]/.test(v) }],
       ]
       var ruleEls = ruleSpecs.map(function (spec) {
         return el(rulesBar, 'span', '○ ' + spec[0], 'account-pw-rule')
@@ -1403,16 +1630,6 @@
         maxLength: 64,
       })
 
-      el(
-        form,
-        'small',
-        t(
-          'Nessuna email richiesta. Salva il codice di recupero mostrato subito dopo.',
-          'No email collected. Save the recovery code shown right after signup.'
-        ),
-        'account-hint'
-      )
-
       var submitReg = el(form, 'button', msg('submitRegister'), 'primary account-submit')
       submitReg.type = 'submit'
 
@@ -1423,15 +1640,15 @@
         var confirmPassword = regPw2Input.value
         if (!username || !password) return
         if (password.length < 8 || password.length > 64 || !/\d/.test(password)) {
-          setStatus(status, t('Usa 8–64 caratteri con almeno 1 numero.', 'Use 8–64 characters including at least 1 number.'), 'error')
+          setStatus(status, '8–64 ' + msg('chars') + ' · 1 ' + msg('digit'), 'error')
           return
         }
         if (password !== confirmPassword) {
-          setStatus(status, t('Le password non coincidono.', 'Passwords do not match.'), 'error')
+          setStatus(status, msg('mismatch'), 'error')
           return
         }
         submitReg.disabled = true
-        setStatus(status, t('Registrazione in corso…', 'Creating account…'), '')
+        setStatus(status, msg('submitRegister') + '…', '')
         try {
           var out = await apiFetch('/api/auth/register', {
             method: 'POST',
@@ -1439,12 +1656,8 @@
             body: { username: username, password: password },
           })
           if (!out.res.ok) {
-            var errMsg = (out.data && out.data.error) || (
-              out.res.status >= 500 || out.res.status === 404
-                ? unreachableMessage()
-                : t('Impossibile creare l’account.', 'Unable to create account.')
-            )
-            setStatus(status, errMsg, 'error')
+            var reason = {400:'invalid',409:'taken',503:'capacity'}[out.res.status] || 'retry'
+            setStatus(status, msg(reason), 'error')
             return
           }
           if (out.data && out.data.token) {
@@ -1715,6 +1928,7 @@
         'Generate a personal token (pg_pat_...) to connect Codex, Claude, or ChatGPT: translates and submits CC BY 4.0 contributions credited to your account, pending community and teacher approval.'
       )
     )
+    el(codexSec, 'code', 'Authorization: Bearer ${POLIGLOTTA_TOKEN}').dir = 'ltr'
     var codexName = el(codexSec, 'input')
     codexName.type = 'text'
     codexName.placeholder = t('es. codex-laptop', 'e.g. codex-laptop')
@@ -1740,6 +1954,8 @@
         active.forEach(function (tk) {
           var row = el(codexList, 'div', tk.name + ' ')
           row.style.marginTop = '0.25rem'
+          var used = tk.last_used_at ? new Date(tk.last_used_at).toLocaleString(uiLangCode()) : msg('never')
+          el(row, 'small', msg('lastUsed') + ' · ' + used + ' ')
           var rev = el(row, 'button', t('Revoca', 'Revoke'), 'account-mini-btn')
           rev.type = 'button'
           rev.onclick = async function () {

@@ -95,6 +95,12 @@ The shared footer links to `/licenses/` for the software and content terms. The 
 
 The public site serves static course content and downloads. Keep full descriptive keys in compact JSON. The public SQLite export is a teaching dataset, never a backup of D1. No KV or R2 subscription is required.
 
+The local preview upgrades legacy staff-only account tables transactionally when the server starts. Existing users and sessions survive the migration. If a local signup fails, check that the preview API is running on port 8791. The local and production account databases are independent.
+
+Run `python3 scripts/dev/storage-forecast.py` for an offline SQLite estimate. The fixture creates 50, 250 and 500 accounts with two sessions, 20 votes and one 1 KiB suggestion per learner. At 500 accounts, 10, 100 and 500 KiB progress snapshots used approximately 11, 56 and 261 MB respectively. Real D1 usage also depends on page allocation, concurrent activity, revision history and retained contributions. Reusable pages do not imply a smaller database file.
+
+The contributor token activity timestamp has one-minute granularity to avoid writing on every request. Each new session removes up to 16 expired sessions using the expiry index. Account lookups use indexes on normalized usernames and email addresses. The registration limiter defaults to 30 attempts per client per 15 minutes. This limits bursts but does not reserve storage.
+
 Public student registrations stop at 500 total accounts via the atomic `public_registration_capacity` trigger. Existing sign-ins and guest study remain available. This is a conservative admission limit. At 500 KiB per snapshot, 500 full snapshots use 256 MB before SQLite overhead, indexes, roles, votes and revision history. Monitor all D1 databases together, individual database size and daily row usage. Review growth at 350 MB or 70% of a daily quota. A signup limit cannot bound voting or editorial growth. See [D1 limits](https://developers.cloudflare.com/d1/platform/limits/) and [pricing](https://developers.cloudflare.com/d1/platform/pricing/).
 
 Before migrations, export the remote database with Wrangler D1 export into private storage outside Git and the build tree. Protect stdout as it may contain a temporary download URL. Restore into an isolated SQLite database, check table counts, run `PRAGMA integrity_check` and `PRAGMA foreign_key_check`, then rehearse schema application. Never replace production from an unverified dump. A one-time export does not provide ongoing disaster recovery.
