@@ -208,6 +208,9 @@ it('keeps the contributor CLI, editable queue and tracker in sync', () => {
   const source = JSON.parse(readFileSync('docs/kanban.json','utf8'))
   expect(source.every((task:{status:string})=>task.status!=='done')).toBe(true)
   source.push(...JSON.parse(readFileSync('docs/kanban-archive.json','utf8')))
+  const scorecard = readFileSync('docs/SCORECARD.md','utf8')
+  const count = (status:string) => source.filter((task:{status:string}) => task.status === status).length
+  expect(scorecard).toContain(`**${count('done')}** done · **${count('in_progress')}** in progress · **${count('todo')}** planned · **${count('blocked')}** blocked | ${source.length} tracked milestones`)
   const ready = JSON.parse(execFileSync('node',['scripts/dev/kanban.mjs'],{encoding:'utf8'}))
   expect(ready.every((task:{status:string})=>task.status==='todo')).toBe(true)
   const next = execFileSync('node',['scripts/dev/kanban.mjs','next'],{encoding:'utf8'})
@@ -238,4 +241,23 @@ it('ships unique bilingual vocabulary and links pronunciation assets when built'
       }
     }
   }
+})
+
+it('matches tracker lessons per level and reconciles generated revision counts with the manifest', () => {
+  const tracker = new DatabaseSync('docs/tracker.sqlite', {readOnly:true})
+  const dataset = new DatabaseSync('dist/downloads/poliglotta-all.sqlite', {readOnly:true})
+  try {
+    const {files} = JSON.parse(readFileSync('dist/downloads/manifest.json','utf8'))
+    const levels = tracker.prepare("SELECT level,lessons_count FROM curriculum_levels WHERE language='en' ORDER BY level").all()
+    expect(dataset.prepare('SELECT level,COUNT(*) lessons_count FROM lessons GROUP BY level ORDER BY level').all()).toEqual(levels)
+    const totals = dataset.prepare('SELECT SUM(lessons_count) lessons_count,SUM(records_count) records_count FROM levels').get()
+    for (const file of files) {
+      const expected = file.scope === 'all' ? totals : dataset.prepare('SELECT lessons_count,records_count FROM levels WHERE level=?').get(file.scope)
+      expect(file).toMatchObject(expected!)
+      if (file.format === 'json') {
+        const bundle = JSON.parse(readFileSync('dist/downloads/'+file.filename,'utf8'))
+        expect(bundle.stats).toMatchObject(expected!)
+      }
+    }
+  } finally { tracker.close(); dataset.close() }
 })

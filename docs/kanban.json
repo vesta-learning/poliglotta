@@ -2,50 +2,50 @@
   {
     "id": "editorial-review-a1-c2",
     "area": "content",
-    "title": "Human editorial review of draft A1-C2 lessons and question pools",
-    "status": "in_progress",
+    "title": "Audit sign-off by level and item type before releasing lessons",
+    "status": "blocked",
     "priority": "high",
-    "notes": "Use the review counts in docs/SCORECARD.md. Human sign-off required."
+    "notes": "A1 baseline is 4/38 structures and 14/902 questions reviewed. Require named reviewer decisions for each chapter, separate revision IDs for questions and lessons, and explicit unresolved counts for A2–C2. Rich formatting does not imply acceptance."
   },
   {
     "id": "review-ui-translations",
     "area": "i18n",
-    "title": "Review draft UI strings tracked in translations.json",
-    "status": "in_progress",
+    "title": "Review the 485 draft UI translations in translations.json",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Use the review counts in docs/SCORECARD.md. Human sign-off required."
+    "notes": "Start with one locale. Verify placeholders, context, plurals and truncation in the rendered component. Record accepted and returned keys separately. Baseline 0 reviewed. A populated label alone cannot close this review."
   },
   {
     "id": "translate-explanations-de-es-fr",
     "area": "i18n",
-    "title": "Translate English grammar explanations into German (de), Spanish (es), and French (fr)",
+    "title": "Validate German, Spanish and French explanation coverage",
     "status": "blocked",
     "priority": "high",
-    "notes": "Roll-up pending the related language or level batches. Landing UI keys are complete, but content/en/in/{de,es,fr} explanations are not yet translated."
+    "notes": "Six English A1 drafts exist per language. Check content_translations for complete, stale and missing rows per level. Require preserved English examples, human review and a tested missing state before publishing any translation."
   },
   {
     "id": "translate-explanations-ja-zh-others",
     "area": "i18n",
-    "title": "Translate grammar explanations for Japanese (ja), Chinese (zh), and remaining UI locales",
+    "title": "Validate explanation coverage for the ten remaining locales",
     "status": "blocked",
     "priority": "medium",
-    "notes": "Roll-up pending the related language or level batches. Extends explanation coverage beyond en/it to ar, hi, ja, ko, nl, pl, pt, ru, tr, zh."
+    "notes": "Wait for the first reviewed A1 batches in ar, hi, ja, ko, nl, pl, pt, ru, tr and zh. Check direction, English example order and provenance before scheduling additional levels."
   },
   {
     "id": "rich-content-en-a2-c2",
     "area": "content",
-    "title": "Enrich English A2-C2 lessons with structured tables, lists, and callouts",
+    "title": "Check bilingual coverage after the remaining 35 advanced lessons",
     "status": "blocked",
     "priority": "high",
-    "notes": "Check bilingual coverage and editorial consistency after all remaining English lessons are enriched."
+    "notes": "A2 36/36, B1 33/33 and B2 32/32 are formatted. C1 is 6/25 and C2 is 4/20. Close after zero partial or plain lessons, matching examples in both languages and a spot check per chapter. Leave editorial verdicts separate."
   },
   {
     "id": "german-a1-a2-expansion",
     "area": "curriculum",
-    "title": "Promote German A1 migration and wire A2 draft once reviewed",
-    "status": "todo",
+    "title": "Verify German A1 and A2 readiness across Studio and downloads",
+    "status": "blocked",
     "priority": "medium",
-    "notes": "Umbrella tracker: split into de-a1-grammar-migration, de-a2-wire-studio, de-a2-vocab-20, de-a2-listening-3, de-a1-vocab-20, de-a1-listening-extra-3. Keep ready:false for A2 until human-reviewed."
+    "notes": "Depends on de-a1-grammar-migration, de-a2-wire-studio, vocabulary and listening batches. Compare lesson IDs across the hub, Studio, TSV and datasets. No empty A2 routes or publication before teacher acceptance."
   },
   {
     "id": "additional-courses-it-de-es-ja-zh",
@@ -58,168 +58,168 @@
   {
     "id": "practice-a1",
     "area": "practice",
-    "title": "Add two new English A1 exercise families",
-    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "title": "Build two A1 practice sets on articles and subject agreement",
+    "notes": "Author at least six original items for each of the two targets. Include accepted variants, negative cases and feedback in IT and EN. Exercise ordering and scoring in Studio, exclude duplicates and flag ambiguous items for human review.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "words-a2",
     "area": "vocabulary",
-    "title": "Expand English A2 vocabulary by 30 distinct entries",
-    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
-    "status": "todo",
+    "title": "Complete the A2 vocabulary target of 80 words",
+    "notes": "After words-a2-15 add the remaining 15 words. Check cross-level duplicates, search, Anki export and preservation of existing review dates.",
+    "status": "blocked",
     "priority": "medium"
   },
   {
     "id": "practice-a2",
     "area": "practice",
-    "title": "Add two new English A2 exercise families",
-    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "title": "Build two A2 practice sets on past events and travel requests",
+    "notes": "Author at least six original items for each of the two targets. Include accepted variants, negative cases and feedback in IT and EN. Exercise ordering and scoring in Studio, exclude duplicates and flag ambiguous items for human review.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "words-b1",
     "area": "vocabulary",
-    "title": "Expand English B1 vocabulary by 30 distinct entries",
-    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
-    "status": "todo",
+    "title": "Complete the B1 vocabulary target of 45 words",
+    "notes": "After words-b1-15 add the remaining 15 words. Check cross-level duplicates, search, Anki export and preservation of existing review dates.",
+    "status": "blocked",
     "priority": "medium"
   },
   {
     "id": "practice-b1",
     "area": "practice",
-    "title": "Add two new English B1 exercise families",
-    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "title": "Build two B1 practice sets on narration and conditional choices",
+    "notes": "Author at least six original items for each of the two targets. Include accepted variants, negative cases and feedback in IT and EN. Exercise ordering and scoring in Studio, exclude duplicates and flag ambiguous items for human review.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "words-b2",
     "area": "vocabulary",
-    "title": "Expand English B2 vocabulary by 30 distinct entries",
-    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
+    "title": "Expand B2 vocabulary from 15 to 45",
+    "notes": "Add 30 original entries on argument and evidence in level-modules.mjs. Include IT/EN glosses, example, stable ID and pronunciation. Check search, TSV columns and preservation of existing SRS dates.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "practice-b2",
     "area": "practice",
-    "title": "Add two new English B2 exercise families",
-    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "title": "Build two B2 practice sets on argument structure and reported speech",
+    "notes": "Author at least six original items for each of the two targets. Include accepted variants, negative cases and feedback in IT and EN. Exercise ordering and scoring in Studio, exclude duplicates and flag ambiguous items for human review.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "words-c1",
     "area": "vocabulary",
-    "title": "Expand English C1 vocabulary by 30 distinct entries",
-    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
+    "title": "Expand C1 vocabulary from 15 to 45",
+    "notes": "Add 30 original entries on academic collocations in level-modules.mjs. Include IT/EN glosses, example, stable ID and pronunciation. Check search, TSV columns and preservation of existing SRS dates.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "practice-c1",
     "area": "practice",
-    "title": "Add two new English C1 exercise families",
-    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "title": "Build two C1 practice sets on inversion and hedging",
+    "notes": "Author at least six original items for each of the two targets. Include accepted variants, negative cases and feedback in IT and EN. Exercise ordering and scoring in Studio, exclude duplicates and flag ambiguous items for human review.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "words-c2",
     "area": "vocabulary",
-    "title": "Expand English C2 vocabulary by 30 distinct entries",
-    "notes": "scripts/studio/level-modules.mjs · Add bilingual glosses and original examples. Check IDs, audio and TSV export.",
+    "title": "Expand C2 vocabulary from 15 to 45",
+    "notes": "Add 30 original entries on precision and register in level-modules.mjs. Include IT/EN glosses, example, stable ID and pronunciation. Check search, TSV columns and preservation of existing SRS dates.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "practice-c2",
     "area": "practice",
-    "title": "Add two new English C2 exercise families",
-    "notes": "content/en/questions and content/en/in for A1, sources/en for higher levels. Check every answer and both explanations.",
+    "title": "Build two C2 practice sets on register shifts and scope",
+    "notes": "Author at least six original items for each of the two targets. Include accepted variants, negative cases and feedback in IT and EN. Exercise ordering and scoring in Studio, exclude duplicates and flag ambiguous items for human review.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "explain-ja",
     "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in ja",
-    "notes": "Run npm run tracker:missing -- --locale ja --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "title": "Draft ja explanations for three A1 forms of be",
+    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/ja/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "explain-zh",
     "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in zh",
-    "notes": "Run npm run tracker:missing -- --locale zh --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "title": "Draft zh explanations for three A1 forms of be",
+    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/zh/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "explain-ar",
     "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in ar",
-    "notes": "Run npm run tracker:missing -- --locale ar --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "title": "Draft ar explanations for three A1 forms of be",
+    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/ar/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "explain-hi",
     "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in hi",
-    "notes": "Run npm run tracker:missing -- --locale hi --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "title": "Draft hi explanations for three A1 forms of be",
+    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/hi/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "explain-ko",
     "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in ko",
-    "notes": "Run npm run tracker:missing -- --locale ko --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "title": "Draft ko explanations for three A1 forms of be",
+    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/ko/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "explain-nl",
     "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in nl",
-    "notes": "Run npm run tracker:missing -- --locale nl --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "title": "Draft nl explanations for three A1 forms of be",
+    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/nl/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "explain-pl",
     "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in pl",
-    "notes": "Run npm run tracker:missing -- --locale pl --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "title": "Draft pl explanations for three A1 forms of be",
+    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/pl/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "explain-pt",
     "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in pt",
-    "notes": "Run npm run tracker:missing -- --locale pt --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "title": "Draft pt explanations for three A1 forms of be",
+    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/pt/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "explain-ru",
     "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in ru",
-    "notes": "Run npm run tracker:missing -- --locale ru --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "title": "Draft ru explanations for three A1 forms of be",
+    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/ru/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
     "status": "todo",
     "priority": "medium"
   },
   {
     "id": "explain-tr",
     "area": "i18n",
-    "title": "Draft the first three missing English A1 explanations in tr",
-    "notes": "Run npm run tracker:missing -- --locale tr --level A1 --limit 3. Follow docs/NEW_LANGUAGE_GUIDE.md. Keep draft status.",
+    "title": "Draft tr explanations for three A1 forms of be",
+    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/tr/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
     "status": "todo",
     "priority": "medium"
   },
@@ -330,50 +330,50 @@
   {
     "id": "de-a2-wire-studio",
     "area": "curriculum",
-    "title": "Wire reviewed German A2 lessons from sources/de/a2-draft.json into Studio",
-    "status": "todo",
+    "title": "Enable German A2 after syllabus review",
+    "status": "blocked",
     "priority": "medium",
-    "notes": "After human review of sources/de/a2-draft.json, flip A2 ready:true via scripts/landing/german-preview.mjs & scripts/studio/build.mjs and update portals/datasets."
+    "notes": "Depends on de-a2-teacher-review. Verify A1 progress survives switching levels. Require matching lesson and question IDs across the A2 hub, Studio, JSON and SQLite before enabling readyLevels."
   },
   {
     "id": "grammar-c1-batch-2",
     "area": "grammar",
-    "title": "Enrich 3 more plain English C1 lessons via tracker:next",
+    "title": "Enrich C1 explanations for ellipsis, emphatic-do, extraposition",
     "status": "todo",
     "priority": "medium",
-    "notes": "Run npm run tracker:next -- --kind rich --level C1 --limit 3. Add bilingual IT/EN Markdown table, standalone callouts, and self-check in sources/en/pilot/C1.json."
+    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
   },
   {
     "id": "grammar-c2-batch-2",
     "area": "grammar",
-    "title": "Enrich 3 more plain English C2 lessons via tracker:next",
+    "title": "Enrich C2 explanations for integrated-rewrite, ironic-understatement, modal-distance",
     "status": "todo",
     "priority": "medium",
-    "notes": "Run npm run tracker:next -- --kind rich --level C2 --limit 3. Add bilingual IT/EN Markdown table, standalone callouts, and self-check in sources/en/pilot/C2.json."
+    "notes": "Edit only these 3 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
   },
   {
     "id": "words-a2-15",
     "area": "vocabulary",
-    "title": "Add 15 more English A2 vocabulary entries (travel, health, work)",
+    "title": "Expand A2 vocabulary from 50 to 65",
     "status": "todo",
     "priority": "medium",
-    "notes": "Add 15 unique en-a2-* entries in scripts/studio/level-modules.mjs with bilingual glosses & original examples; verify TSV export."
+    "notes": "Add 15 distinct entries on travel, health and work. Check bilingual glosses, original examples, stable IDs, pronunciation and TSV round-trip. Include these entries in the 30-word target."
   },
   {
     "id": "words-b1-15",
     "area": "vocabulary",
-    "title": "Add 15 more English B1 vocabulary entries (opinions, environment)",
+    "title": "Expand B1 vocabulary from 15 to 30",
     "status": "todo",
     "priority": "medium",
-    "notes": "Add 15 unique en-b1-* entries in scripts/studio/level-modules.mjs with bilingual glosses & original examples; verify TSV export."
+    "notes": "Add 15 distinct entries on opinions and the environment. Check bilingual glosses, original examples, stable IDs, pronunciation and TSV round-trip. Include these entries in the 30-word target."
   },
   {
     "id": "contrib-git-pr-bridge",
     "area": "api",
     "status": "todo",
     "priority": "high",
-    "title": "Export approved D1 community contributions into Git PR-ready patches",
-    "notes": "Scope: add scripts/dev/export-contrib-patch.mjs reading approved rows from D1/SQLite contrib_submissions export JSON and emitting a unified diff / branch-ready file map for content/<iso>/** and sources/<iso>/translations/** preserving line 1 and > quotes. Verify: unit test in apps/site/test/ + npm run audit:public."
+    "title": "Export approved contributions as a reviewable patch",
+    "notes": "Read approved community_contributions from the authenticated API or an offline export. Validate source version, target allowlist, locale, license and placeholders. Produce a deterministic dry-run patch and reject stale, conflicting or unapproved rows. Never push automatically."
   },
   {
     "id": "cloud-sync-conflict-merge",
@@ -382,14 +382,6 @@
     "priority": "high",
     "title": "Merge remote cloud progress non-destructively using session.js mergeProgress",
     "notes": "Scope: wire scripts/ui/account.js cloud sync pull/push to merge remote progress with local state using scripts/studio/session.js mergeProgress (union completed lessons, keep newer bookmarks, union deduped testHistory, preserve SRS objects) instead of blind overwrite. Verify: Vitest coverage in apps/site/test/account-contrib.test.ts. Envelope normalization, existing snapshot preservation and restore-session guards are tracked separately in account-cloud-envelope-restore. Remaining work includes validated per-entry merge, GET-merge-before-PUT, account-switch guards for uploads and server-side concurrent-write protection; do not infer SRS recency from dueAt."
-  },
-  {
-    "id": "contrib-onboarding-wizard",
-    "area": "docs",
-    "status": "todo",
-    "priority": "high",
-    "title": "Add step-by-step learner & LLM contributor guide card inside dist/api/",
-    "notes": "Scope: add a clear 3-step visual onboarding card inside dist/api/ (guest signup -> mint pg_pat_* -> copy-paste LLM prompt or Fork+Kanban PR) using DOM APIs only and linking directly to /roadmap/ and /downloads/. Verify: apps/site/test/contracts.test.ts + npm run verify."
   },
   {
     "id": "qa-en-a1-ch1-intro",
@@ -460,24 +452,24 @@
     "area": "grammar",
     "status": "todo",
     "priority": "medium",
-    "title": "Enrich 3 plain EN C1 lessons: concessive-fronting, conditional-inversion, dependent-prepositions",
-    "notes": "Edit sources/en/pilot/C1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for concessive-fronting, conditional-inversion, dependent-prepositions. Run npm run tracker:sync && npm run verify."
+    "title": "Enrich C1 explanations for concessive-fronting, conditional-inversion, dependent-prepositions",
+    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
   },
   {
     "id": "grammar-c2-batch-3",
     "area": "grammar",
     "status": "todo",
-    "priority": "low",
-    "title": "Enrich 3 plain EN C2 lessons: compression-loss, conditional-scope, counterfactual-chain",
-    "notes": "Edit sources/en/pilot/C2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for compression-loss, conditional-scope, counterfactual-chain. Run npm run tracker:sync && npm run verify."
+    "priority": "medium",
+    "title": "Enrich C2 explanations for compression-loss, conditional-scope, counterfactual-chain",
+    "notes": "Edit only these 3 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
   },
   {
     "id": "grammar-c2-batch-4",
     "area": "grammar",
     "status": "todo",
-    "priority": "low",
-    "title": "Enrich 3 plain EN C2 lessons: evidential-distance, focus-scope, information-flow",
-    "notes": "Edit sources/en/pilot/C2.json adding bilingual IT/EN tables, standalone callouts, and self-checks for evidential-distance, focus-scope, information-flow. Run npm run tracker:sync && npm run verify."
+    "priority": "medium",
+    "title": "Enrich C2 explanations for evidential-distance, focus-scope, information-flow",
+    "notes": "Edit only these 3 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
   },
   {
     "id": "explain-de-batch-3",
@@ -584,22 +576,6 @@
     "notes": "Remaining scope: pass base_revision on actual D1 PUT /api/items and /api/questions and integrate explicit conflict comparison/retry, with DOM and HTTP regression coverage. Local main-console baseline capture and 409 recovery are tracked separately in admin-local-conflict-recovery. Cloud review verdict submission uses a different route and must not be assumed protected by content revision headers."
   },
   {
-    "id": "contrib-e2e-smoke",
-    "area": "api",
-    "status": "todo",
-    "priority": "high",
-    "title": "Add end-to-end Vitest smoke for signup -> pg_pat_* -> submit -> vote -> verdict -> Elo",
-    "notes": "In apps/admin/test/contributions.test.ts, cover the full learner + AI contributor loop: register account, mint pg_pat_* token, fetch /api/contrib/tasks, submit CC BY 4.0 draft, cast weighted vote from a second user, issue teacher verdict, verify Elo ledger delta."
-  },
-  {
-    "id": "contrib-token-ui-expiry",
-    "area": "api",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Show last_used_at, copyable curl/prompt snippet, and revoke confirmation for pg_pat_* tokens",
-    "notes": "Enhance the personal token panel in scripts/ui/account.js using pure DOM APIs so contributors immediately see token activity and a ready-to-paste Authorization header snippet. Verify: apps/site/test/account-contrib.test.ts."
-  },
-  {
     "id": "de-a1-listening-extra-3",
     "area": "listening",
     "status": "todo",
@@ -640,52 +616,20 @@
     "notes": "Run headless Chromium screenshots with polyglotta.ui=ar on desktop and 390x844 mobile; verify dir=ltr isolation on code/example spans, mirrored breadcrumbs/arrows, and zero horizontal overflow."
   },
   {
-    "id": "downloads-schema-smoke",
-    "area": "quality",
-    "status": "todo",
-    "priority": "low",
-    "title": "Verify dist/downloads/ JSON and SQLite exports match tracker.sqlite counts",
-    "notes": "Run npm run export:datasets and cross-check record counts between dist/downloads/manifest.json, SQLite tables, and docs/tracker.sqlite. Add assertion to apps/site/test/downloads.test.ts if missing."
-  },
-  {
-    "id": "tracker-sync-ci-guard",
-    "area": "infra",
-    "status": "todo",
-    "priority": "medium",
-    "title": "Guard docs/SCORECARD.md task counts against drift from docs/kanban.json",
-    "notes": "Add a fast test in apps/site/test/downloads.test.ts verifying kanban.json status totals match the summary line inside docs/SCORECARD.md so PRs never forget npm run tracker:sync."
-  },
-  {
     "id": "explain-pt-batch-2",
     "area": "i18n",
-    "status": "todo",
+    "status": "blocked",
     "priority": "medium",
-    "title": "Draft 3 more English A1 grammar explanations in Portuguese (pt)",
-    "notes": "Follow explain-pt using npm run tracker:missing -- --locale pt --level A1 --limit 10; record CC BY 4.0 provenance and run npm run tracker:sync."
+    "title": "Draft Portuguese A1 articles, adjectives and linkers",
+    "notes": "After explain-pt, cover articles-basic, adjectives and basic-linkers. Compare examples with en, retain stable IDs and record provenance. Verify three new pt rows without changing editorial approval."
   },
   {
     "id": "i18n-footer-parity-contract",
     "area": "i18n",
     "status": "todo",
     "priority": "high",
-    "title": "Unify Admin Console footer with buildSiteFooterLinks and enforce parity test",
-    "notes": "scripts/studio/build.mjs lines 221-230 build a disconnected hardcoded Italian footer (Architettura & Contratti, Dataset & Schema, Manifesto, CC BY 4.0 · MIT, Area Staff · Console editoriale). Align links with scripts/ui/html.mjs buildSiteFooterLinks (localize labels) and add a Vitest check in apps/site/test/contracts.test.ts so no page drifts again."
-  },
-  {
-    "id": "i18n-audit-downloads-page",
-    "area": "i18n",
-    "status": "todo",
-    "priority": "high",
-    "title": "Localize /downloads/ page body across all 15 UI locales (not just footer)",
-    "notes": "Verified visually 2026-12-24 with polyglotta.ui=es: footer translated (Hoja de ruta, Manifiesto) while body stayed hardcoded in English (Levels, Download A1 JSON, Repository & Contributing, Schema flip cards). Localize scripts/dev/export-datasets.mjs via client-side i18n tokens driven by polyglotta.ui."
-  },
-  {
-    "id": "i18n-audit-roadmap-page",
-    "area": "i18n",
-    "status": "todo",
-    "priority": "high",
-    "title": "Localize /roadmap/ headings, filters, status pills, and AI guide across 15 locales",
-    "notes": "scripts/dev/render-roadmap.mjs mixes Italian body copy with localized footer links when switching polyglotta.ui. Add structured locale dictionary keyed by polyglotta.ui (keeping task titles/IDs canonical or explicitly marked) and test switching en/es/it/ar."
+    "title": "Test footer destinations across public and staff pages",
+    "notes": "The staff builder already uses buildSiteFooterLinks. Compare resolved targets and labels in public, staff and Studio footers including nested German downloads. Switch locale and check keyboard order. Keep private routes out of public HTML."
   },
   {
     "id": "i18n-audit-mission-anki-api-pages",
@@ -725,7 +669,7 @@
     "status": "todo",
     "priority": "medium",
     "title": "Expand scripts/ui/account.js from IT/EN-only t() to full 15-locale coverage",
-    "notes": "Account signup/login, recovery code, pg_pat_* token panel, cloud sync, and community votes drawer currently use binary IT/EN strings. Move copy to shared UI dictionary supporting all 15 locales."
+    "notes": "Registration labels and common validation messages now have 15 locales. Audit remaining login, recovery, sync conflict, API token, crowd vote and profile flows. Include network errors and screen-reader labels in each supported locale."
   },
   {
     "id": "en-rights-audit",
@@ -746,26 +690,26 @@
   {
     "id": "editor-acceptance",
     "area": "admin",
-    "title": "Finish editorial usability review",
-    "status": "in_progress",
+    "title": "Observe a teacher completing four editorial tasks",
+    "status": "todo",
     "priority": "high",
-    "notes": "Have teachers test multi-blank edits, restoration, translation drafts and keyboard access on desktop and phones."
+    "notes": "Use a test course and two staff sessions. Capture successful multi-blank edits, keyboard-only navigation, restoration after a stale save and translation review. Record outcomes per task and retest failures with the reviewer."
   },
   {
     "id": "dataset-completeness",
     "area": "data",
-    "title": "Measure dataset completeness",
+    "title": "Reconcile authored material and generated study records",
     "status": "todo",
     "priority": "high",
-    "notes": "Reconcile exported lesson, item and explanation counts against source by language and level. Publish gaps."
+    "notes": "The tracker counts 3,050 source records and the English package contains 6,976 revision IDs. Describe each transformation by level and item type. Account for generated variants, explain exclusions and fail on dropped or orphaned IDs. A matching lesson count alone is insufficient."
   },
   {
     "id": "guest-continuity",
     "area": "study",
-    "title": "Prove guest continuity",
-    "status": "in_progress",
+    "title": "Verify guest recovery after storage pressure and account switches",
+    "status": "todo",
     "priority": "high",
-    "notes": "Exercise offline work, storage limits, backup import, account switching and two-device conflicts without lost progress."
+    "notes": "Use two independent browser contexts. Back up guest answers and SRS dates, simulate storage refusal, restore into a fresh browser, then switch between two test accounts. Assert no cross-account entries and no silent deletion."
   },
   {
     "id": "d1-recovery-drill",
@@ -778,10 +722,10 @@
   {
     "id": "d1-headroom",
     "area": "infra",
-    "title": "Measure free-tier capacity",
+    "title": "Measure D1 usage and forecast signup capacity",
     "status": "in_progress",
     "priority": "high",
-    "notes": "Track D1 bytes and daily reads and writes. Simulate realistic growth before raising the signup ceiling."
+    "notes": "Local SQLite simulation at 500 accounts used 10.71, 56.02 and 260.86 MB at 10, 100 and 500 KiB per snapshot. Compare real database size, daily rows read and rows written with the limits. Investigate at 350 MB or 70% of a daily quota. Keep the 500-account cap pending evidence."
   },
   {
     "id": "kv-read-cache",
@@ -802,10 +746,10 @@
   {
     "id": "translation-coverage-ui",
     "area": "quality",
-    "title": "Audit all locale switches",
+    "title": "Track missing UI strings separately from lesson translations",
     "status": "in_progress",
     "priority": "high",
-    "notes": "Exercise every public screen in all supported locales. Flag every untranslated field and verify suggestion links."
+    "notes": "Build a 15-locale page matrix. Count absent, fallback, stale and reviewed strings separately. Include drawer errors, metadata, accessibility labels and RTL. Verify a suggestion preserves page, locale, source and key. Link the remaining audits."
   },
   {
     "id": "cefr-rights-matrix",
@@ -827,9 +771,9 @@
     "id": "cefr-normalize",
     "area": "data",
     "title": "Build a reproducible reference importer",
-    "status": "todo",
+    "status": "blocked",
     "priority": "high",
-    "notes": "Read approved pinned revisions only. Preserve language, source ID, label including intermediate bands, document granularity, reference vs learner text and licence. Validate UTF-8, report missing fields and duplicates. Keep raw material out of Git, D1 and public assets until cleared."
+    "notes": "Requires a cleared subset from cefr-rights-matrix. Read approved pinned revisions only. Preserve language, source ID, label including intermediate bands, document granularity, reference vs learner text and licence. Validate UTF-8, report missing fields and duplicates. Keep raw material out of Git, D1 and public assets until cleared."
   },
   {
     "id": "cefr-learner-privacy",
@@ -843,17 +787,17 @@
     "id": "cefr-reference-split",
     "area": "quality",
     "title": "Freeze independent difficulty references before adding generated items",
-    "status": "todo",
+    "status": "blocked",
     "priority": "high",
-    "notes": "Group variants, passages and common source documents before splitting. Hold out entire sources when feasible. Publish overlap checks, counts per level and missing bands. Never expose held-out test answers in drills."
+    "notes": "Requires cefr-normalize and cefr-learner-privacy. Group variants, passages and common source documents before splitting. Hold out entire sources when feasible. Publish overlap checks, counts per level and missing bands. Never expose held-out test answers in drills."
   },
   {
     "id": "cefr-pilot-evaluation",
     "area": "quality",
     "title": "Calibrate a bilingual English pilot against cleared references",
-    "status": "todo",
+    "status": "blocked",
     "priority": "high",
-    "notes": "Start with A1 and A2. Two reviewers independently compare comprehension demand and CEFR descriptors. Resolve disagreements, record item difficulty, discrimination and distractor performance by level. Report sample sizes and uncertainty before changing pass criteria."
+    "notes": "Requires cefr-reference-split and cefr-explanation-rubric. Start with A1 and A2. Two reviewers independently compare comprehension demand and CEFR descriptors. Resolve disagreements, record item difficulty, discrimination and distractor performance by level. Report sample sizes and uncertainty before changing pass criteria."
   },
   {
     "id": "cefr-explanation-rubric",
@@ -902,5 +846,141 @@
     "notes": "Trace the 65,037 JSON rows in 24 public language repositories against the 505,807 instances reported in the 2025 paper. Check restricted sources, non-JSON files, deduplication and granularity before comparing coverage. Keep the 2025 paper and later ComplexityMT benchmark separate.",
     "status": "todo",
     "priority": "high"
+  },
+  {
+    "id": "de-a2-teacher-review",
+    "area": "curriculum",
+    "title": "Review the German A2 draft with a teacher",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Classify each entry in sources/de/a2-draft.json as accepted, revise or defer. Compare A1 overlap, grammatical case, article, level and example accuracy. Record outstanding items by stable ID and keep A2 unavailable until accepted."
+  },
+  {
+    "id": "grammar-c1-batch-5",
+    "area": "grammar",
+    "title": "Enrich C1 explanations for fronting, hedging, it-cleft",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
+  },
+  {
+    "id": "grammar-c1-batch-6",
+    "area": "grammar",
+    "title": "Enrich C1 explanations for linker-register, mandative, modal-nuance",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
+  },
+  {
+    "id": "grammar-c1-batch-7",
+    "area": "grammar",
+    "title": "Enrich C1 explanations for negative-inversion, nominalisation, past-reporting",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
+  },
+  {
+    "id": "grammar-c1-batch-8",
+    "area": "grammar",
+    "title": "Enrich C1 explanations for perfect-participle, substitution, unreal-time",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Edit only these 3 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
+  },
+  {
+    "id": "grammar-c1-batch-9",
+    "area": "grammar",
+    "title": "Enrich C1 explanations for wh-cleft",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Edit only these 1 entries in sources/en/pilot/C1.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
+  },
+  {
+    "id": "grammar-c2-batch-5",
+    "area": "grammar",
+    "title": "Enrich C2 explanations for narrative-viewpoint, parallelism, precision-edit",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Edit only these 3 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
+  },
+  {
+    "id": "grammar-c2-batch-6",
+    "area": "grammar",
+    "title": "Enrich C2 explanations for reference-repair, register-shift, scope",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Edit only these 3 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
+  },
+  {
+    "id": "grammar-c2-batch-7",
+    "area": "grammar",
+    "title": "Enrich C2 explanations for stance-qualification",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Edit only these 1 entries in sources/en/pilot/C2.json. Add matched IT/EN examples, a comparison table, one standalone callout and a self-check. Preserve IDs and answers. Confirm rich status for each slug after tracker:sync and run verify. Keep draft status."
+  },
+  {
+    "id": "ui-suggestion-stale-source",
+    "area": "i18n",
+    "title": "Detect stale interface suggestions at review time",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Change the original after a proposal is sent. Show old and current text, block automatic inclusion and require a new review. Test duplicates, repeated strings and a removed key."
+  },
+  {
+    "id": "ui-suggestion-pagination",
+    "area": "admin",
+    "title": "Page through all pending and approved UI suggestions",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Seed 125 suggestions in two locales with tied timestamps. Verify deterministic ordering, no missing or repeated IDs and independent status filters. Exercise keyboard navigation and stale decisions."
+  },
+  {
+    "id": "ui-suggestion-context",
+    "area": "i18n",
+    "title": "Replace fragment keys with stable component keys",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Assign durable keys to schema descriptions, table hints and task titles. Include neighboring context and interpolation placeholders. Verify locale switches and two occurrences of identical copy."
+  },
+  {
+    "id": "account-registration-abuse",
+    "area": "infra",
+    "title": "Check registration bursts and rate-limit retention",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Test simultaneous signup attempts around the rate window and the 500-account boundary. Bound expired rate-limit rows. Verify legitimate shared-network use, retry timing and continued guest access. Measure reads and writes per attempt."
+  },
+  {
+    "id": "account-recovery-device",
+    "area": "privacy",
+    "title": "Verify recovery and revocation across two devices",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Use disposable accounts. Rotate recovery code, reject the old code and old sessions, then verify saved study data is unchanged. Check token revocation separately. Never log codes or bearer values."
+  },
+  {
+    "id": "download-schema-accessibility",
+    "area": "accessibility",
+    "title": "Test schema flipping and copy failure with a keyboard",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Verify inert faces, visible focus, restored focus on Back and no unintended flip while copying. Cover denied clipboard permissions, long filenames and 320 px RTL layouts."
+  },
+  {
+    "id": "roadmap-filter-state",
+    "area": "ui",
+    "title": "Preserve roadmap filters when returning from a task",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Round-trip search, priority and area through navigation. Resolve links to filtered tasks predictably, retain focus and reset invalid parameters. Cover back, forward and copied URLs."
+  },
+  {
+    "id": "credits-coverage",
+    "area": "docs",
+    "title": "Check research credits when adding a source",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Require a named author or organization, use scope, license reference and canonical URL for new reference records. Detect missing links between the contributor file, attribution register and course inventories."
   }
 ]

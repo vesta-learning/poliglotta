@@ -1037,7 +1037,7 @@
     "status": "done",
     "priority": "medium",
     "title": "Enrich 3 plain EN C1 lessons: agreement-complex, bound-relatives, complex-np",
-    "notes": "Edit sources/en/pilot/C1.json adding bilingual IT/EN tables, standalone callouts, and self-checks for agreement-complex, bound-relatives, complex-np. Run npm run tracker:sync && npm run verify. Verified bilingual tables, contextual caveats and self-checks for subject heads, quantified relatives and complex noun phrases. Exercises and pending teacher review preserved."
+    "notes": "Bilingual guides for agreement-complex, bound-relatives and complex-np landed in bf04173. Tracker marks all three rich. Human review remains open."
   },
   {
     "id": "grammar-a2-batch-7",
@@ -1222,5 +1222,77 @@
     "notes": "Provide a dedicated localized page with a copyable prompt, human review rules and token safety guidance.",
     "status": "done",
     "priority": "high"
+  },
+  {
+    "id": "contrib-e2e-smoke",
+    "area": "api",
+    "status": "done",
+    "priority": "high",
+    "title": "Add end-to-end Vitest smoke for signup -> pg_pat_* -> submit -> vote -> verdict -> Elo",
+    "notes": "apps/admin/test/contributions.test.ts registers a new learner over HTTP, issues and revokes a personal token, submits a mixed batch, verifies voting, staff decision and Elo settlement."
+  },
+  {
+    "id": "contrib-onboarding-wizard",
+    "area": "docs",
+    "status": "done",
+    "priority": "high",
+    "title": "Add step-by-step learner & LLM contributor guide card inside dist/api/",
+    "notes": "The API quick start links signup, token generation, the contribution guide, Kanban and downloads. Contribute provides the fork prompt. apps/site/test/contracts.test.ts exercises the entry points."
+  },
+  {
+    "id": "tracker-sync-ci-guard",
+    "area": "infra",
+    "status": "done",
+    "priority": "medium",
+    "title": "Guard docs/SCORECARD.md task counts against drift from docs/kanban.json",
+    "notes": "apps/site/test/downloads.test.ts compares the four scorecard totals to both Kanban files and checks every SQLite task against source."
+  },
+  {
+    "id": "downloads-schema-smoke",
+    "area": "quality",
+    "status": "done",
+    "priority": "low",
+    "title": "Verify dist/downloads/ JSON and SQLite exports match tracker.sqlite counts",
+    "notes": "apps/site/test/downloads.test.ts compares all six level lesson counts to tracker curriculum_levels and generated revision counts across the manifest, JSON and SQLite. Tracker source records are a separate measurement."
+  },
+  {
+    "id": "i18n-audit-downloads-page",
+    "area": "i18n",
+    "status": "done",
+    "priority": "high",
+    "title": "Localize /downloads/ page body across all 15 UI locales (not just footer)",
+    "notes": "Downloads switches all 15 locales, including the JSON and SQLite faces, file counts and repository guide. apps/site/test/downloads-i18n.test.ts checks missing badges and labels. Linguistic review remains separate."
+  },
+  {
+    "id": "i18n-audit-roadmap-page",
+    "area": "i18n",
+    "status": "done",
+    "priority": "high",
+    "title": "Localize /roadmap/ headings, filters, status pills, and AI guide across 15 locales",
+    "notes": "apps/site/test/roadmap-locales.test.ts switches all 15 locales and verifies headings, filters, summary and explicit English-source markers. Contribution instructions moved to the localized guide."
+  },
+  {
+    "id": "contrib-token-ui-expiry",
+    "area": "api",
+    "status": "done",
+    "priority": "medium",
+    "title": "Show last_used_at, copyable curl/prompt snippet, and revoke confirmation for pg_pat_* tokens",
+    "notes": "Account shows last use or never and a Bearer environment variable example. apps/site/test/account-contrib.test.ts covers the panel. Activity writes are coalesced within one minute. Personal tokens remain revocable without claiming an automatic expiry."
+  },
+  {
+    "id": "account-auth-locales",
+    "area": "i18n",
+    "title": "Localize password rules and registration failures",
+    "status": "done",
+    "priority": "medium",
+    "notes": "apps/site/test/account-contrib.test.ts switches 15 locales and verifies 409 and 503, retained form values and timed dismissal. The countdown respects reduced motion. Registration preserves keyboard focus."
+  },
+  {
+    "id": "d1-storage-load-fixture",
+    "area": "performance",
+    "title": "Build a reproducible D1 storage forecast fixture",
+    "status": "done",
+    "priority": "medium",
+    "notes": "scripts/dev/storage-forecast.py runs nine synthetic scenarios in memory and reports per-object space with dbstat, bytes per learner and reusable pages after session cleanup. Production usage remains under d1-headroom."
   }
 ]
