@@ -5,7 +5,7 @@ import {readingDock} from '../ui/reading-dock.js'
 import {renderRichBlocks, createAudioButton, setPronunciations} from './rich-content.js'
 import {COURSE_CATALOG, COURSE_LABEL_I18N, COURSE_SOON_I18N, courseBaseLabel} from '../ui/courses.mjs'
 import {STORAGE_KEYS, getApiOrigin, readSessionToken, readWindowFallback, writeWindowFallback, readReadingSettings, readUiLang, writeUiLang} from '../ui/storage.js'
-import {LICENSE_LABELS} from '../ui/footer-copy.mjs'
+import {CONTRIBUTE_LABELS, LICENSE_LABELS} from '../ui/footer-copy.mjs'
 import {MISSING_LABEL_I18N} from '../ui/locales-meta.js'
 import {UI_STRINGS, CONTRIBUTE_CTA, SNACKBAR_MESSAGES} from './ui-strings.js'
 import {renderLevelHub, renderAssessmentsView, renderVocabularyView, renderListeningView, readFlagMap, saveFlagMap} from './level-hub.js'
@@ -388,6 +388,9 @@ const msLink=add(footerLinks,'a','','footer-link')
 msLink.href=sitePrefix+'mission/index.html'
 msLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['circle',{cx:'12',cy:'12',r:'9'}],['polygon',{points:'16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'}]]))
 add(msLink,'span','Manifesto')
+const contributeLink=add(footerLinks,'a','','footer-link')
+contributeLink.href=sitePrefix+'contribute/index.html'
+const contributeText=add(contributeLink,'span',CONTRIBUTE_LABELS.it)
 const licenseLink=add(footerLinks,'a','','footer-link')
 licenseLink.href=sitePrefix+'licenses/index.html'
 licenseLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'}],['path',{d:'m9 12 2 2 4-4'}]]))
@@ -794,18 +797,9 @@ function scorecard() {
   const ratio=res=>res.total?res.correct+' / '+res.total:t('empty')
   const it=state.lang==='it'
 
-  const topbar=line('div','','lesson-topbar')
-  const topbarMeta=add(topbar,'div','','lesson-topbar-meta')
-  topbarMeta.append(shareButton(
-    'Poliglotta · '+level+' · '+t('scorecard'),
-    it?done+' su '+total+' lezioni completate in '+(courseMeta.it||courseMeta.native)+' '+level+'.':done+' of '+total+' lessons completed in '+(courseMeta.en||courseMeta.native)+' '+level+'.'
-  ))
-  add(topbarMeta,'span',t('scorecard'),'lesson-pill')
-
   const placement=placementRow()
-  const guide=line('section','','map-progress-card')
-  add(guide,'p',it?'Il cerchio conta le lezioni praticate. Il primo tentativo misura la precisione iniziale. Ripeti a distanza per verificare cosa ricordi.':'The ring counts lessons practised. First attempts show initial accuracy. Try again later to check retention.')
   if(placement){
+    const guide=line('section','','map-progress-card')
     add(guide,'strong',(it?'Test di livello · ':'Placement test · ')+placement.correct+' / '+placement.total)
     for(const slug of placement.review.filter(x=>Object.hasOwn(data.en,x)))
       button(guide,'● '+lesson(slug).title,()=>go('lesson',slug),'review-dot')
@@ -848,6 +842,10 @@ function scorecard() {
   if(stats.action==='done'&&total>0) add(heroActions,'span',t('done'),'sc-badge sc-badge-good')
   if(state.tests.final) add(heroActions,'span',t('last')+' · '+state.tests.final,'sc-badge')
 
+  heroActions.append(shareButton(
+    'Poliglotta · '+level+' · '+t('scorecard'),
+    it?done+' su '+total+' lezioni completate in '+(courseMeta.it||courseMeta.native)+' '+level+'.':done+' of '+total+' lessons completed in '+(courseMeta.en||courseMeta.native)+' '+level+'.'
+  ))
   // 4 KPI summary cards with inline SVG icons
   const kpis=line('div','','sc-kpis')
   const kpiIcon=(paths)=>svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'},paths)
@@ -2222,6 +2220,7 @@ function render() {
   main.dataset.agentPage=state.page
   document.documentElement.lang = state.lang
   document.documentElement.dataset.uiLang = selectedUi
+  contributeText.textContent = CONTRIBUTE_LABELS[selectedUi]
   licenseLinkText.textContent = LICENSE_LABELS[selectedUi]
   dlLinkText.textContent = data.localeUi?.[selectedUi]?.downloads || 'Download & Dataset'
   window.dispatchEvent(new CustomEvent('poliglotta:lang',{detail:selectedUi}))

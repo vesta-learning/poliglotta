@@ -11,9 +11,9 @@ it: [
 'Ranking meritocratico: Elo, credibilità e verifica dei docenti premiano i contributi più accurati.',
 'Dati portabili e trasparenti: file standard JSON, SQLite, Markdown e YAML versionati su Git.',
 'Licenze aperte e compatibilità','Puoi usare, condividere, adattare e ridistribuire codice e contenuti rispettando queste due licenze:',
-'Contenuti didattici e dataset — CC BY 4.0','Lezioni, spiegazioni, esercizi, liste di frequenza originali e dump JSON/SQLite: Creative Commons Attribution 4.0 International.',
-'Testo completo CC BY 4.0 ↗','Software e codice sorgente — MIT','Interfaccia web, Studio, script di build, tracker e strumenti di esportazione: licenza MIT.','Testo completo MIT ↗',
-'Le fonti linguistiche e le liste esterne sono documentate nel registro delle attribuzioni con le relative licenze e il loro ambito di utilizzo. Non copiamo testi o banche di esami protetti da copyright.',
+'Contenuti didattici e dataset — CC BY 4.0','Puoi tradurre, adattare e distribuire anche a fini commerciali lezioni, esercizi, programmi, traduzioni e dataset originali. Cita Poliglotta e gli autori indicati, collega la licenza e segnala le modifiche. Non imporre ulteriori restrizioni.',
+'Testo completo CC BY 4.0 ↗','Software e codice sorgente — MIT','La licenza MIT copre il codice del sito, Studio, le API, le librerie, la configurazione e gli strumenti di build ed esportazione. Puoi usarlo, modificarlo e venderlo. Conserva l’avviso di copyright e il testo della licenza nelle copie o parti sostanziali.','Testo completo MIT ↗',
+'Le fonti linguistiche e le liste esterne sono documentate nel registro delle attribuzioni con le relative licenze e il loro ambito di utilizzo. Le risorse di terzi mantengono le proprie condizioni. I link agli ascolti non concedono diritti sugli audio o sui testi.',
 'Autore e contributori','Poliglotta è un progetto indipendente ideato e mantenuto da Pierpaolo Spadafora.','Visita pierspad ↗','Contributori su GitHub ↗','Ringraziamo tutte le persone che contribuiscono al progetto.','Studio autonomo: integra le lezioni con libri, podcast e conversazioni reali, seguendo il tuo ritmo.','Contribuisci'
 ],
 en: [
@@ -24,8 +24,8 @@ en: [
 'Merit-based ranking: Elo, credibility and teacher verification reward accurate contributions.',
 'Portable, transparent data: standard JSON, SQLite, Markdown and YAML files versioned in Git.',
 'Open licenses and compatibility','Use, share, adapt and redistribute code and content under these two licenses:',
-'Educational content and datasets — CC BY 4.0','Lessons, explanations, exercises, original frequency lists and JSON/SQLite exports: Creative Commons Attribution 4.0 International.',
-'Full CC BY 4.0 text ↗','Software and source code — MIT','Web interface, Studio, build scripts, tracker and export tools: MIT license.','Full MIT text ↗',
+'Educational content and datasets — CC BY 4.0','You may share and adapt original lessons, exercises, curricula, translations and datasets commercially. Credit Poliglotta and the named authors, link the license and indicate changes. Do not add restrictions.',
+'Full CC BY 4.0 text ↗','Software and source code — MIT','You may use, modify and sell the website code, Studio, APIs, libraries, configuration, build and export tools. Keep the copyright and permission notices in all copies or substantial portions.','Full MIT text ↗',
 'Language sources and external lists are documented in the attribution register with their licenses and reuse scope. We do not copy copyrighted texts or exam banks.',
 'Author and contributors','Poliglotta is an independent project created and maintained by Pierpaolo Spadafora.','Visit pierspad ↗','GitHub contributors ↗','We thank everyone who contributes to the project.','Independent study: supplement the lessons with books, podcasts and real conversations at your own pace.','Contribute'
 ],

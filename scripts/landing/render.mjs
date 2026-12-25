@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { LOGO_INNER } from '../ui/brand.mjs'
 import { COURSE_CATALOG, renderCourseSwitcherHtml } from '../ui/courses.mjs'
 import { buildSiteFooterLinks, escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
-import { LICENSE_LABELS } from '../ui/footer-copy.mjs'
+import { CONTRIBUTE_LABELS, LICENSE_LABELS } from '../ui/footer-copy.mjs'
 import { readSharedUiCss } from '../ui/assets.mjs'
 
 const icon = (name) => ICONS[name] || ''
@@ -16,7 +16,7 @@ export async function landing(root, section = false, counts = null, course = 'en
   for (const file of (await readdir(join(root, 'locales'))).sort()) {
     if (/^[a-z]{2}\.json$/.test(file)) locales[file.slice(0, 2)] = JSON.parse(await read('locales/' + file))
   }
-  for (const [code, copy] of Object.entries(locales)) copy.licenses = LICENSE_LABELS[code]
+  for (const [code, copy] of Object.entries(locales)) Object.assign(copy, { licenses: LICENSE_LABELS[code], contributeLink: CONTRIBUTE_LABELS[code] })
   const tr = (k) => '<span data-key="' + k + '">' + escape(locales.it[k] || '⚑ ' + k) + '</span>'
   const options = Object.entries(locales)
     .map(([code, x]) => '<option value="' + code + '">' + escape(x.name) + '</option>')
@@ -166,6 +166,7 @@ export async function landing(root, section = false, counts = null, course = 'en
           labelHtml: '<span data-key="downloads">' + escape(locales.it.downloads || 'Download & Dataset') + '</span>',
           external: true,
         },
+        { href: (section ? '../' : '') + 'contribute/index.html', icon: ICONS.dataset, labelHtml: tr('contributeLink') },
         { href: (section ? '../' : '') + 'licenses/index.html', icon: ICONS.license, labelHtml: tr('licenses') },
         { href: 'https://pierspad.com', icon: ICONS.author, label: 'pierspad', external: true },
       ]
