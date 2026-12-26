@@ -1,5 +1,7 @@
 // Shared level hub, assessment list, vocabulary and external listening resources.
 import { UI_STRINGS } from "./ui-strings.js"
+import { renderProvenancePill, renderStatusPill } from "./question-ui.js"
+import { buildLevelAssessmentPool } from "./assessment.js"
 
 const DAY_MS = 24 * 60 * 60 * 1000
 const TEN_MIN_MS = 10 * 60 * 1000
@@ -227,7 +229,7 @@ export function renderLevelHub(ctx) {
 
   const makeCard = ({
     titleText, badgeText, pct, desc, btnLabel, onOpen, iconPaths,
-    disabled = false, extraPlay = null, showBar = true, isSoon = false,
+    disabled = false, extraPlay = null, showBar = true, isSoon = false, status = 'draft',
   }) => {
     const card = add(grid, 'section', '', 'hub-card' + (disabled ? ' is-disabled' : '') + (isSoon ? ' is-soon' : ''))
     if (!disabled) {
@@ -254,6 +256,9 @@ export function renderLevelHub(ctx) {
       ),
     )
     add(head, 'h2', titleText)
+    if (!isSoon && status !== 'reviewed' && status !== 'verified') {
+      head.append(renderStatusPill(status, 0, ctx.selectedUi || ctx.state.lang))
+    }
     add(card, 'p', desc, 'hub-card-desc')
     const meta = add(card, 'div', '', 'hub-card-meta')
     if (isSoon) {
@@ -273,6 +278,10 @@ export function renderLevelHub(ctx) {
     if (extraPlay) foot.append(extraPlay)
   }
 
+  const allGrammarReviewed = gTotal > 0 && data.path.every((x) => {
+    const st = data.en?.[x.slug]?.status || data.it?.[x.slug]?.status
+    return st === 'reviewed' || st === 'verified'
+  })
   makeCard({
     titleText: u('grammar'),
     badgeText: gDone + ' / ' + gTotal + ' ' + u('lessonsUnit'),
@@ -281,6 +290,7 @@ export function renderLevelHub(ctx) {
     btnLabel: u('openGrammar'),
     onOpen: () => go('map'),
     iconPaths: [['path', { d: 'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15' }]],
+    status: allGrammarReviewed ? 'verified' : 'draft',
   })
   makeCard({
     titleText: u('vocabulary'),
@@ -320,23 +330,200 @@ export function renderLevelHub(ctx) {
 }
 
 export function renderAssessmentsView(ctx) {
-  const { state, add, line, button, u, assessmentItems, openAssessment } = ctx
-  const head = line('div', '', 'tools-head')
+  const {
+    data, state, level, add, line, button, u, assessmentItems, openAssessment,
+    startReadiness, coursePrefix, isHttp,
+  } = ctx
+  const isIt = state.lang === 'it'
+  const items = assessmentItems()
+  const head = line('div', '', 'tools-head assessments-head')
   add(head, 'h1', u('assessments'))
   add(head, 'p', u('assessmentsDesc'))
-  const items = assessmentItems()
-  if (!items.length) {
+
+  if (!items.length && !(data?.assessmentBank?.length)) {
     add(head, 'p', u('comingSoon'))
     return
   }
-  const list = line('div', '', 'assessment-list')
-  for (const item of items) {
-    const row = add(list, 'section', '', 'assessment-row')
-    const info = add(row, 'div')
-    add(info, 'h2', item.label + ' · ' + item.size)
-    add(info, 'span', state.tests[item.scope] || '—', 'sc-badge')
-    const resume = state.run?.mode === item.mode && state.run.scope === item.scope && state.run.position < state.run.queue.length
-    button(row, resume ? u('resume') : u('startTest'), () => openAssessment(item), 'primary')
+
+  // Provenance summary & Readiness Hero (shown whenever we have a level pool)
+  const pool = typeof buildLevelAssessmentPool === 'function' ? buildLevelAssessmentPool(data) : []
+  const unseenCount = pool.filter((e) => !state.attempts?.[e.id]).length
+  const meta = data?.assessmentMeta || {
+    poliglottaCount: (data?.assessmentBank || []).filter((x) => x?.provenance?.source !== 'universalcefr').length,
+    universalcefrCount: (data?.assessmentBank || []).filter((x) => x?.provenance?.source === 'universalcefr').length,
+    universalcefrStatus: 'awaiting_author_permission',
+  }
+  const readinessHistory = Array.isArray(state.readiness) ? state.readiness : []
+  const latest = readinessHistory.at(-1) || null
+
+  if (typeof startReadiness === 'function' && pool.length >= 10) {
+    const hero = line('section', '', 'readiness-hero')
+    const heroTop = add(hero, 'div', '', 'readiness-hero-top')
+    const heroText = add(heroTop, 'div', '', 'readiness-hero-text')
+    add(heroText, 'h2', u('readinessTitle').replace('{level}', level))
+    add(heroText, 'p', u('unseenCount').replace('{n}', String(unseenCount)), 'readiness-unseen')
+
+    if (latest) {
+      const statusLabel = latest.status === 'ready'
+        ? u('statusReady')
+        : latest.status === 'borderline'
+          ? u('statusBorderline')
+          : u('statusNeedsWork')
+      const badge = add(heroTop, 'span', `${latest.pct}% · ${statusLabel}`, `report-verdict-pill is-${latest.status}`)
+      badge.title = `${latest.score} (${latest.form})`
+    }
+
+    // Provenance inventory strip
+    const provBar = add(hero, 'div', '', 'readiness-provenance-strip')
+    add(provBar, 'span', u('provenanceTitle') + ':', 'readiness-provenance-label')
+    const pgWrap = add(provBar, 'span', '', 'readiness-prov-chip')
+    pgWrap.append(renderProvenancePill({ source: 'poliglotta' }, state.lang))
+    add(pgWrap, 'span', String(meta.poliglottaCount || pool.length) + ' item', 'readiness-prov-count')
+    if (meta.universalcefrCount > 0) {
+      const ucWrap = add(provBar, 'span', '', 'readiness-prov-chip is-separate')
+      ucWrap.append(renderProvenancePill({ source: 'universalcefr' }, state.lang))
+      add(ucWrap, 'span', String(meta.universalcefrCount) + ' item', 'readiness-prov-count')
+    }
+
+    // Subset selector state
+    let selectedForm = 'fresh'
+    const formCounts = new Map()
+    for (const r of readinessHistory) {
+      formCounts.set(r.form, (formCounts.get(r.form) || 0) + 1)
+    }
+    const subsetRow = add(hero, 'div', '', 'readiness-subsets')
+    const subsets = [
+      { id: 'fresh', label: u('subsetFresh') },
+      { id: 'set-a', label: u('subsetSetA') },
+      { id: 'set-b', label: u('subsetSetB') },
+      { id: 'set-c', label: u('subsetSetC') },
+    ]
+    const subsetBtns = subsets.map((s) => {
+      const count = formCounts.get(s.id) || 0
+      const btn = button(
+        subsetRow,
+        count > 0 ? `${s.label} ✓` : s.label,
+        () => {
+          selectedForm = s.id
+          subsetBtns.forEach(({ el, id }) => {
+            const active = id === selectedForm
+            el.classList.toggle('is-active', active)
+            el.setAttribute('aria-pressed', String(active))
+          })
+        },
+        'readiness-subset-pill' + (s.id === selectedForm ? ' is-active' : ''),
+      )
+      btn.setAttribute('aria-pressed', String(s.id === selectedForm))
+      return { el: btn, id: s.id }
+    })
+
+    // 3 Mode cards: Quick (25), Level exam (50 · Recommended), Full final (100)
+    const modeGrid = add(hero, 'div', '', 'readiness-modes')
+    const quickSize = Math.min(25, pool.length)
+    const stdSize = Math.min(50, pool.length)
+    const fullItem = items.find((it) => it.mode === 'final')
+    const modes = [
+      {
+        mode: 'quick',
+        size: quickSize,
+        title: u('readinessQuick'),
+        desc: isIt
+          ? 'Controllo veloce multi-formato su tutti i capitoli.'
+          : 'Fast multi-format check across all chapters.',
+        badge: `${quickSize} ${u('questionsUnit')}`,
+        recommended: false,
+      },
+      {
+        mode: 'standard',
+        size: stdSize,
+        title: u('readinessStandard'),
+        desc: isIt
+          ? 'Mix equilibrato di scelta multipla, multi-blank, gap e correzione errori.'
+          : 'Balanced mix of MCQ, multi-blank, typed gaps, and error spotting.',
+        badge: `${stdSize} ${u('questionsUnit')}`,
+        recommended: true,
+      },
+    ]
+    if (fullItem) {
+      modes.push({
+        mode: 'final',
+        size: fullItem.size,
+        title: u('readinessFull'),
+        desc: isIt
+          ? 'Copre l’intero livello con le domande dedicate finali.'
+          : 'Covers the entire level including dedicated final-only items.',
+        badge: `${fullItem.size} ${u('questionsUnit')}`,
+        recommended: false,
+        fullItem,
+      })
+    }
+
+    for (const m of modes) {
+      const card = add(modeGrid, 'article', '', 'readiness-mode-card' + (m.recommended ? ' is-recommended' : ''))
+      const mHead = add(card, 'div', '', 'readiness-mode-head')
+      add(mHead, 'strong', m.title)
+      if (m.recommended) add(mHead, 'span', u('recommended'), 'readiness-rec-pill')
+      add(card, 'span', m.badge, 'readiness-mode-count')
+      add(card, 'p', m.desc, 'readiness-mode-desc')
+
+      const resumeScope = m.mode === 'final' ? 'final' : `readiness-${m.size}-${selectedForm}`
+      const isPaused = m.mode === 'final'
+        ? state.run?.mode === 'final' && state.run.position < state.run.queue.length
+        : state.run?.mode === 'readiness' && state.run.meta?.size === m.size && state.run.position < state.run.queue.length
+      void resumeScope
+
+      const launch = () => {
+        if (m.fullItem) openAssessment(m.fullItem)
+        else startReadiness({ mode: m.mode, size: m.size, form: selectedForm })
+      }
+      const foot = add(card, 'div', '', 'readiness-mode-foot')
+      button(foot, isPaused ? u('resume') : u('startTest'), launch, m.recommended ? 'primary' : '')
+    }
+
+    if (readinessHistory.length > 0) {
+      const hist = add(hero, 'div', '', 'readiness-history')
+      add(hist, 'span', u('recentAttempts') + ':', 'readiness-history-label')
+      for (const entry of readinessHistory.slice(-5).reverse()) {
+        const pill = add(
+          hist,
+          'span',
+          `${entry.form.toUpperCase()} · ${entry.total} ${u('questionsUnit')} · ${entry.pct}%`,
+          `readiness-history-pill is-${entry.status}`,
+        )
+        pill.title = entry.score
+      }
+    }
+  }
+
+  // Chapter checks grid
+  const chapterItems = items.filter((item) => item.mode === 'chapter')
+  if (chapterItems.length > 0) {
+    add(line('div', '', 'sc-section-head'), 'h2', u('chapterChecksHeading'))
+    const list = line('div', '', 'assessment-chapters-grid')
+    chapterItems.forEach((item, idx) => {
+      const row = add(list, 'section', '', 'assessment-row')
+      const info = add(row, 'div', '', 'assessment-row-info')
+      const top = add(info, 'div', '', 'assessment-row-head')
+      add(top, 'span', String(idx + 1).padStart(2, '0'), 'chapter-num')
+      add(top, 'h3', item.label)
+      const metaRow = add(info, 'div', '', 'assessment-row-meta')
+      add(metaRow, 'span', `${item.size} ${u('questionsUnit')}`, 'sc-badge')
+      if (state.tests[item.scope]) {
+        add(metaRow, 'span', state.tests[item.scope], 'sc-badge sc-badge-good')
+      }
+      const resume = state.run?.mode === item.mode && state.run.scope === item.scope && state.run.position < state.run.queue.length
+      button(row, resume ? u('resume') : u('startTest'), () => openAssessment(item), resume ? 'primary' : '')
+    })
+  }
+
+  // Cross-level placement shortcut
+  if (data?.course === 'en' || !data?.course) {
+    const banner = line('section', '', 'placement-shortcut-card')
+    const bText = add(banner, 'div', '', 'placement-shortcut-text')
+    add(bText, 'strong', u('placementShortcut'))
+    add(bText, 'p', u('placementShortcutDesc'))
+    const link = add(banner, 'a', u('startTest') + ' →', 'lesson-back placement-shortcut-btn')
+    link.href = isHttp ? (coursePrefix || '../') + 'placement/' : '../placement/index.html'
   }
 }
 

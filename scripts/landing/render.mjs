@@ -174,9 +174,12 @@ export async function landing(root, section = false, counts = null, course = 'en
     links: footerLinks,
   })
 
-  const ogTitle = section ? 'Poliglotta · English' : 'Poliglotta'
+  const isDe = course === 'de'
+  const ogTitle = section ? (isDe ? 'Poliglotta · Deutsch' : 'Poliglotta · English') : 'Poliglotta'
   const ogDesc = section
-    ? 'Corso gratuito e open source di grammatica inglese CEFR A1–C2 con spiegazioni bilingue e ripasso mirato.'
+    ? (isDe
+      ? 'Corso gratuito e open source di grammatica tedesca CEFR A1 con spiegazioni bilingue e lessico ad alta frequenza.'
+      : 'Corso gratuito e open source di grammatica inglese CEFR A1–C2 con spiegazioni bilingue e ripasso mirato.')
     : 'Impara la grammatica con spiegazioni chiare nella tua lingua. Open source, gratuito e pensato per lo studio quotidiano.'
   const ogTags =
     '<meta property="og:title" content="' +
@@ -198,7 +201,7 @@ export async function landing(root, section = false, counts = null, course = 'en
     css +
     '</style>' +
     themeInit +
-    '</head><body><header><a class="logo" href="' +
+    '</head><body><a class="skip-link" href="#main-content">Salta al contenuto</a><header><a class="logo" href="' +
     (section ? '../index.html' : counts ? 'index.html' : './') +
     '">' +
     LOGO_INNER +
@@ -210,7 +213,7 @@ export async function landing(root, section = false, counts = null, course = 'en
     icon('globe') +
     '<select aria-label="Lingua" id="ui">' +
     options +
-    '</select></label></div></header><main>' +
+    '</select></label></div></header><main id="main-content" tabindex="-1">' +
     body +
     '</main>' +
     footer +
@@ -220,6 +223,8 @@ export async function landing(root, section = false, counts = null, course = 'en
     (await read('scripts/landing/language.js')) +
     '\n' +
     (await read('scripts/landing/progress.js')) +
+    '\n' +
+    (await read('scripts/ui/ux-polish.js')) +
     (counts ? '\n' + (await read('scripts/ui/select-menu.js')) + '\n' + (await read('scripts/ui/account.js')) : '') +
     '</script></body></html>'
   )

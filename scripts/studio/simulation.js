@@ -1,3 +1,31 @@
+function iconBtn(parent, paths, label, onClick, cls = '', tooltip = '') {
+  const b = document.createElement('button')
+  b.type = 'button'
+  b.className = cls ? `portal-icon-btn ${cls}` : 'portal-icon-btn'
+  if (tooltip) b.title = tooltip
+  const ns = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(ns, 'svg')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('fill', 'none')
+  svg.setAttribute('stroke', 'currentColor')
+  svg.setAttribute('stroke-width', '1.9')
+  svg.setAttribute('stroke-linecap', 'round')
+  svg.setAttribute('stroke-linejoin', 'round')
+  svg.setAttribute('aria-hidden', 'true')
+  svg.setAttribute('class', 'portal-action-icon')
+  for (const d of paths) {
+    const p = document.createElementNS(ns, 'path')
+    p.setAttribute('d', d)
+    svg.append(p)
+  }
+  const span = document.createElement('span')
+  span.textContent = label
+  b.append(svg, span)
+  b.onclick = onClick
+  parent.append(b)
+  return b
+}
+
 export function simulation({add,button,main,view,review,byId,openCounts,score,de,t}) {
   view('')
   const head=add(main,'div','','portal-page-head')
@@ -5,7 +33,6 @@ export function simulation({add,button,main,view,review,byId,openCounts,score,de
   const h=add(titleWrap,'h1',t('Segnalazioni','Reports','Avisos')+' · '+(de?'Deutsch':'English'))
   h.tabIndex=-1
   h.focus({preventScroll:true})
-  add(titleWrap,'p',t('Verifica il problema e risolvi: il corso resta invariato.','Review the card first. Resolving leaves the course unchanged.','Revisa la ficha primero. El curso no cambia.'),'portal-page-sub')
   const toggleBtn=button(head,t('+ Nuova segnalazione','+ New report','+ Nuevo aviso'),()=>{
     const open=formPanel.hidden
     formPanel.hidden=!open
@@ -113,9 +140,43 @@ export function simulation({add,button,main,view,review,byId,openCounts,score,de
         }
         add(box,'p',row.messaggio,'portal-item-note')
         const actions=add(box,'div','','portal-item-actions')
-        button(actions, t('Apri in revisione','Review card','Revisar ficha'), () => review(row.domanda_id),'primary')
-        button(actions, open ? t('Risolvi','Resolve','Resolver') : t('Riapri','Reopen','Reabrir'), () =>
-          load({ id: row.id, status: open ? 'resolved' : 'open' }),'portal-btn-secondary')
+        iconBtn(
+          actions,
+          ['M12 20h9','M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z'],
+          t('Apri in revisione','Review card','Revisar ficha'),
+          () => review(row.domanda_id),
+          'primary',
+          t('Apri questa voce nell’editor per ispezionarla o correggerla','Open this record in the editor to inspect or fix it','Abre esta ficha en el editor'),
+        )
+        iconBtn(
+          actions,
+          open
+            ? ['M22 11.08V12a10 10 0 1 1-5.93-9.14','m9 11 3 3L22 4']
+            : ['M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8','M3 3v5h5'],
+          open ? t('Risolvi','Resolve','Resolver') : t('Riapri','Reopen','Reabrir'),
+          () => load({ id: row.id, status: open ? 'resolved' : 'open' }),
+          'portal-btn-secondary',
+          open
+            ? t('Segna come risolta senza modificare il testo pubblicato','Mark resolved without altering published content','Marcar como resuelto')
+            : t('Riapri questa segnalazione','Reopen this report','Reabrir este aviso'),
+        )
+        iconBtn(
+          actions,
+          ['M3 6h18','M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6','M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'],
+          t('Elimina','Delete','Eliminar'),
+          async () => {
+            if (!confirm(t('Eliminare definitivamente questa segnalazione?','Delete this report permanently?','¿Eliminar este aviso definitivamente?'))) return
+            try {
+              const delRes = await fetch('/reports/' + encodeURIComponent(row.id), { method: 'DELETE' })
+              if (delRes.ok) load()
+              else message.textContent = t('Eliminazione non riuscita.','Delete failed.','Error al eliminar.')
+            } catch {
+              message.textContent = t('Database locale non raggiungibile.','Local database unreachable.','Base de datos local inaccesible.')
+            }
+          },
+          'portal-btn-danger-ghost',
+          t('Elimina definitivamente segnalazioni errate o duplicate','Permanently delete invalid or duplicate reports','Eliminar avisos duplicados o erróneos'),
+        )
       }
       if(!list.childElementCount){
         add(list,'div',t('Nessuna segnalazione in questa vista.','No reports in this view.','No hay avisos en esta vista.'),'portal-empty')

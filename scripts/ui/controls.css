@@ -970,7 +970,7 @@ select:not([multiple]):focus-visible {
 
 .course-switcher-select {
   min-height: 2.75rem;
-  max-width: 14.5rem;
+  max-width: 11.2rem;
 }
 
 select option:disabled,

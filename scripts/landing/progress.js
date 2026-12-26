@@ -116,28 +116,53 @@ if(document.querySelector('.volumes [data-level]')){
   window.addEventListener('poliglotta:lang',updateLabels)
   download.onclick=()=>{
    const courses={}
-   if(!isGerman)for(const level of ['a1','a2','b1','b2','c1','c2']){
+   const legacyEnRe=/^polyglotta\.studio\.([a-z0-9]+)\.v1$/
+   const multiRe=/^polyglotta\.studio\.([a-z]{2,5})\.([a-z0-9]+)\.v1$/
+   const pickBackup=(state,course,lvl)=>{
+    const {scores,tests,attempts,pending,first,applications,schedule,testHistory,bookmarks,readiness}=state
+    const entry={
+     format:'polyglotta-'+course+'-'+lvl+'-1',
+     schemaVersion:1,
+     scores,tests,attempts,pending,first,applications,schedule,
+    }
+    if(testHistory&&typeof testHistory==='object'&&Object.keys(testHistory).length)entry.testHistory=testHistory
+    if(bookmarks&&typeof bookmarks==='object'&&Object.keys(bookmarks).length)entry.bookmarks=bookmarks
+    if(Array.isArray(readiness)&&readiness.length)entry.readiness=readiness
     try{
-     const state=JSON.parse(localStorage.getItem('polyglotta.studio.'+level+'.v1'))
-     if(!state)continue
-     const {scores,tests,attempts,pending,first,applications,schedule}=state
-     courses[level]={format:'polyglotta-en-'+level+'-1',scores,tests,attempts,pending,first,applications,schedule}
+     const vocab=JSON.parse(localStorage.getItem('polyglotta.vocab.'+course+'.'+lvl+'.v1')||'null')
+     if(vocab&&typeof vocab==='object'&&!Array.isArray(vocab)&&Object.keys(vocab).length)entry.vocab=vocab
+    }catch{}
+    return entry
+   }
+   for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i)
+    if(!key)continue
+    let course=null,lvl=null
+    const multi=multiRe.exec(key)
+    if(multi){course=multi[1];lvl=multi[2]}
+    else{
+     const legacy=legacyEnRe.exec(key)
+     if(legacy){course='en';lvl=legacy[1]}
+    }
+    if(!course||!lvl)continue
+    if(section&&portalCourse&&course!==portalCourse)continue
+    try{
+     const state=JSON.parse(localStorage.getItem(key))
+     if(!state||typeof state!=='object')continue
+     courses[course==='en'?lvl:(course+'-'+lvl)]=pickBackup(state,course,lvl)
     }catch{}
    }
-   const link=document.createElement('a')
    if(!section||isGerman){
-    courses.de=JSON.parse(localStorage.getItem(germanKey)||'{}')
-    for(const level of ['a1','a2','b1','b2','c1','c2']){
-     try{
-      const state=JSON.parse(localStorage.getItem('polyglotta.studio.de.'+level+'.v1'))
-      if(!state)continue
-      const {scores,tests,attempts,pending,first,applications,schedule}=state
-      courses['de-'+level]={format:'polyglotta-de-'+level+'-1',scores,tests,attempts,pending,first,applications,schedule}
-     }catch{}
-    }
+    try{courses.de=JSON.parse(localStorage.getItem(germanKey)||'{}')}catch{courses.de={}}
    }
+   const link=document.createElement('a')
    link.download='poliglotta-'+(portalCourse||'all')+'-progress.json'
-   link.href=URL.createObjectURL(new Blob([JSON.stringify({format:'polyglotta-progress-collection-1',courses},null,2)],{type:'application/json'}))
+   link.href=URL.createObjectURL(new Blob([JSON.stringify({
+    format:'polyglotta-progress-collection-1',
+    schemaVersion:1,
+    exportedAt:new Date().toISOString(),
+    courses,
+   },null,2)],{type:'application/json'}))
    link.click()
    setTimeout(()=>URL.revokeObjectURL(link.href),1000)
   }

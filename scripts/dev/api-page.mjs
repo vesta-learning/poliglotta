@@ -49,8 +49,59 @@ const PAGE_CSS = `
 .api-card h2 svg {
   width: 1.2rem;
   height: 1.2rem;
-  color: var(--accent);
+  color: var(--ink);
   flex-shrink: 0;
+}
+.http-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.1rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 0.35rem;
+  font: 700 0.72rem/1.1 var(--font-mono);
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+}
+.http-get {
+  color: #065f46;
+  background: #d1fae5;
+  border-color: #6ee7b7;
+}
+.http-post {
+  color: #075985;
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+}
+.http-put {
+  color: #92400e;
+  background: #fef3c7;
+  border-color: #fcd34d;
+}
+.http-delete {
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+:root[data-theme='dark'] .http-get {
+  color: #6ee7b7;
+  background: color-mix(in srgb, #10b981 18%, transparent);
+  border-color: color-mix(in srgb, #10b981 45%, transparent);
+}
+:root[data-theme='dark'] .http-post {
+  color: #7dd3fc;
+  background: color-mix(in srgb, #0ea5e9 18%, transparent);
+  border-color: color-mix(in srgb, #0ea5e9 45%, transparent);
+}
+:root[data-theme='dark'] .http-put {
+  color: #fcd34d;
+  background: color-mix(in srgb, #f59e0b 18%, transparent);
+  border-color: color-mix(in srgb, #f59e0b 45%, transparent);
+}
+:root[data-theme='dark'] .http-delete {
+  color: #fca5a5;
+  background: color-mix(in srgb, #ef4444 18%, transparent);
+  border-color: color-mix(in srgb, #ef4444 45%, transparent);
 }
 .api-card p, .api-card li {
   color: var(--muted);
@@ -153,34 +204,39 @@ export async function exportApiPage(root = '.') {
   await mkdir(outDir, { recursive: true })
   const bodyHtml = `<section class="api-hero">
       <h1>API aperte &amp; integrazione LLM</h1>
-      <p>Collega Codex, Claude o qualsiasi agente al tuo account Poliglotta per tradurre batch di lezioni, inviare esercizi CC BY 4.0 e votare i contributi della comunità.</p>
     </section>
 
     <section class="api-grid">
       <article class="api-card">
-        <h2>${ICONS.api}<span>Avvio rapido in 3 passi</span></h2>
+        <h2>${ICONS.api}<span>Come collegare uno script o un assistente AI</span></h2>
         <ol>
-          <li>Crea un account (o accedi) dalla <a href="../index.html">pagina iniziale</a>.</li>
-          <li>Apri <strong>Connetti il tuo LLM (Codex / AI)</strong> e genera un token personale <code>pg_pat_...</code> (revocabile in qualsiasi momento).</li>
-          <li>Passa il token come <code>POLIGLOTTA_TOKEN</code> e punta l’agente a <code>https://staff.poliglotta.org/api/contrib/guide</code>.</li>
+          <li><strong>Crea un token personale:</strong> accedi dalla <a href="../index.html">pagina iniziale</a>, apri la tua <a href="../account/index.html">Area privata</a> → <strong>Token contributi API</strong> e genera un token <code>pg_pat_…</code> (revocabile in qualsiasi momento).</li>
+          <li><strong>Passalo al tuo strumento:</strong> salva il token nella variabile d’ambiente <code>POLIGLOTTA_TOKEN</code> del tuo terminale o del tuo agente AI (mai in chat o su Git) e invialo nell’header <code>Authorization: Bearer $POLIGLOTTA_TOKEN</code>.</li>
+          <li><strong>Leggi cosa manca e invia bozze:</strong> consulta le regole in <code>GET /api/contrib/guide</code>, recupera i compiti aperti con <code>GET /api/contrib/tasks</code> e invia le tue proposte tramite <code>POST /api/contrib/submit</code>.</li>
         </ol>
         <div class="api-actions">
-          <a class="api-btn" href="../llms.txt">${ICONS.fileText}<span>Apri llms.txt</span></a>
+          <a class="api-btn" href="https://github.com/vesta-learning/poliglotta/blob/main/apps/site/public/llms.txt" target="_blank" rel="noopener noreferrer">${ICONS.fileText}<span>Leggi llms.txt su GitHub ↗</span></a>
         </div>
       </article>
 
       <article class="api-card">
-        <h2>${ICONS.terminal}<span>Esempio con CLI unificata</span></h2>
+        <h2>${ICONS.terminal}<span>Esempio pratico da terminale</span></h2>
         <div class="code-copy-wrap">
-          <pre id="api-cli-example"><code>export POLIGLOTTA_TOKEN="pg_pat_..."
-node scripts/dev/translation-agent.mjs guide
+          <pre id="api-cli-example"><code># 1. Imposta il tuo token personale (creato in Area privata)
+export POLIGLOTTA_TOKEN="pg_pat_..."
+
+# 2. Scarica l'elenco dei compiti aperti (es. spagnolo)
 node scripts/dev/translation-agent.mjs tasks --locale es
+
+# 3. Controlla che drafts.json rispetti la licenza CC BY 4.0
 node scripts/dev/translation-agent.mjs verify-cc &lt; drafts.json
+
+# 4. Invia le bozze nella coda di revisione umana
 node scripts/dev/translation-agent.mjs submit-contrib &lt; drafts.json</code></pre>
           <button type="button" class="code-copy-btn" data-copy-target="api-cli-example" aria-label="Copia comandi CLI">${copyIcon}</button>
         </div>
         <span class="api-copy-status" id="api-copy-status" role="status"></span>
-        <p>Tutti gli invii restano attribuiti al tuo account e richiedono validazione automatica CC BY 4.0 prima di entrare in coda.</p>
+        <p>Ogni proposta inviata con questo token è firmata con il tuo username e verificata per licenza CC BY 4.0. Nulla viene pubblicato automaticamente: la bozza entra in coda di revisione e i punti reputazione arrivano solo dopo l’approvazione umana.</p>
       </article>
 
       <article class="api-card api-card-wide">
@@ -189,12 +245,12 @@ node scripts/dev/translation-agent.mjs submit-contrib &lt; drafts.json</code></p
           <table class="api-table">
             <thead><tr><th>Metodo</th><th>Path</th><th>Accesso</th><th>Descrizione</th></tr></thead>
             <tbody>
-              <tr><td><code>GET</code></td><td><code>/api/contrib/guide</code></td><td>Pubblico</td><td>Specifica machine-readable, schema canonico e regole CC BY 4.0.</td></tr>
-              <tr><td><code>GET</code></td><td><code>/api/contrib/tasks</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Attività aperte da tradurre o creare (filtri <code>locale</code>, <code>course</code>, <code>level</code>).</td></tr>
-              <tr><td><code>POST</code></td><td><code>/api/contrib/submit</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Invio singolo o batch (max 25) con verifica provenance e licenza.</td></tr>
-              <tr><td><code>GET</code></td><td><code>/api/contrib/submissions</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Elenco contributi con affidabilità bayesiana della comunità.</td></tr>
-              <tr><td><code>POST</code></td><td><code>/api/contrib/submissions/:id/vote</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Voto pesato della comunità (<code>approve</code> / <code>reject</code>, vietato l’autovoto).</td></tr>
-              <tr><td><code>POST</code></td><td><code>/api/contrib/submissions/:id/decision</code></td><td>Docente / Editor / Admin</td><td>Verdetto finale che aggiorna XP, credibilità, Elo e catena di fiducia a 2 salti.</td></tr>
+              <tr><td><span class="http-badge http-get">GET</span></td><td><code>/api/contrib/guide</code></td><td>Pubblico</td><td>Specifica machine-readable, schema canonico e regole CC BY 4.0.</td></tr>
+              <tr><td><span class="http-badge http-get">GET</span></td><td><code>/api/contrib/tasks</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Attività aperte da tradurre o creare (filtri <code>locale</code>, <code>course</code>, <code>level</code>).</td></tr>
+              <tr><td><span class="http-badge http-post">POST</span></td><td><code>/api/contrib/submit</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Invio singolo o batch (max 25) con verifica provenance e licenza.</td></tr>
+              <tr><td><span class="http-badge http-get">GET</span></td><td><code>/api/contrib/submissions</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Elenco contributi con affidabilità bayesiana della comunità.</td></tr>
+              <tr><td><span class="http-badge http-post">POST</span></td><td><code>/api/contrib/submissions/:id/vote</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Voto pesato della comunità (<code>approve</code> / <code>reject</code>, vietato l’autovoto).</td></tr>
+              <tr><td><span class="http-badge http-post">POST</span></td><td><code>/api/contrib/submissions/:id/decision</code></td><td>Docente / Editor / Admin</td><td>Verdetto finale che aggiorna XP, credibilità, Elo e catena di fiducia a 2 salti.</td></tr>
             </tbody>
           </table>
         </div>

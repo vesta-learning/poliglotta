@@ -1638,5 +1638,109 @@
     "status": "done",
     "priority": "medium",
     "notes": "Extracted all EN/DE static vocab (446 words) and listening directories (39 links) out of scripts/studio/level-modules.mjs (1,000+ -> 58 lines) into sources/{en,de}/level-modules.json. Updated build-progress-catalog.mjs to read the JSON files directly."
+  },
+  {
+    "id": "perf-lazy-exercise-index",
+    "area": "performance",
+    "title": "Externalize the 503 KB inline exerciseIndex from per-level Studio HTML",
+    "status": "done",
+    "priority": "high",
+    "notes": "Moved the global exerciseIndex out of every EN/DE Studio HTML file into dist/downloads/exercise-index.json (atomic write + CORS header), lazy-loaded by client.js only for cross-level/course exercise ID lookups."
+  },
+  {
+    "id": "fix-storage-ts-category-paths",
+    "area": "admin",
+    "title": "Fix taxonomy <category>/ path lookup and unchecked putFile() in apps/admin/src/backend/storage.ts",
+    "status": "done",
+    "priority": "high",
+    "notes": "Updated FsBackend and GitHubBackend to resolve content/<lang>/taxonomy/<category>/<slug>.yaml with segment validation, and checked putRes.ok in GitHubBackend.putFile()."
+  },
+  {
+    "id": "ci-verify-parity-gate",
+    "area": "infra",
+    "title": "Align .github/workflows/ci.yml with npm run verify and remove duplicate test steps",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added review-english.mjs, assessment:check, and catalog:check to .github/workflows/ci.yml, removed the duplicate links-and-parity.test.ts step, and removed the redundant check-stale-translations.mjs step."
+  },
+  {
+    "id": "admin-zt-fail-closed-and-toctou",
+    "area": "security",
+    "title": "Make Zero Trust fail-closed in prod, add atomic TOCTOU claims, and revoke tokens on suspension",
+    "status": "done",
+    "priority": "high",
+    "notes": "Added fail-closed 503 for partial CF Access config or REQUIRE_ADMIN_ACCESS=1, guarded /api/editorial/decision, PUT /api/items, PUT /api/questions, and proposal approve/reject, added atomic RETURNING claims in proposals.ts/revisions.ts with storage rollback, and revoked agent/contributor/elevated tokens on suspension, demotion, recovery, password change, and logout-all."
+  },
+  {
+    "id": "de-skip-unready-level-bundles",
+    "area": "performance",
+    "title": "Stop generating full ~1.1 MB Studio bundles for unready German A2-C2 levels",
+    "status": "done",
+    "priority": "low",
+    "notes": "build.mjs now emits lightweight static placeholder pages via renderStaticPage() for unready German A2-C2 levels and removes stale section subdirectories."
+  },
+  {
+    "id": "admin-d1-numbered-migrations",
+    "area": "infra",
+    "title": "Switch release.yml from flat schema.sql execution to numbered wrangler d1 migrations + pre-deploy backup",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added baseline apps/admin/migrations/0001_initial_schema.sql mirroring schema.sql, added pre-deploy remote D1 export backup in .github/workflows/release.yml, and documented migration workflow in docs/DEVELOPMENT.md."
+  },
+  {
+    "id": "compat-css-color-mix-fallbacks",
+    "area": "ui",
+    "title": "Add fallback CSS declarations before color-mix() rules for older browsers",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added progressive solid/rgba fallback declarations before every color-mix() rule in scripts/ui/components.css."
+  },
+  {
+    "id": "compat-no-js-static-reading-fallback",
+    "area": "accessibility",
+    "title": "Provide graceful no-JS reading fallback notice and static syllabus links",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added bilingual <noscript class=\"pg-noscript\"> fallback notice in scripts/studio/page.html linking to open datasets, roadmap, manifesto, and licenses."
+  },
+  {
+    "id": "a11y-focus-trap-and-modal-restore",
+    "area": "accessibility",
+    "title": "Add consistent focus trapping and focus restoration to all modals and popovers",
+    "status": "done",
+    "priority": "high",
+    "notes": "Exported trapFocus() from scripts/ui/dom.js, wired it into conflict-dialog.js, suggestion.mjs, and shortcuts dialog, and prevented initial Studio h1 focus from hijacking the first Tab off .skip-link."
+  },
+  {
+    "id": "a11y-keyboard-shortcuts-help-and-conflicts",
+    "area": "accessibility",
+    "title": "Document keyboard shortcuts in Studio/Admin and prevent single-key input conflicts",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added bilingual ? keyboard shortcut legend dialog in scripts/studio/client.js and added e.isComposing/modifier guards on single-key shortcuts in both client.js and portal.js."
+  },
+  {
+    "id": "perf-shared-studio-client-chunk",
+    "area": "performance",
+    "title": "Extract shared Studio JS/CSS assets from per-level HTML into cacheable static files",
+    "status": "done",
+    "priority": "high",
+    "notes": "Externalized shared Studio CSS and bundled JS into content-hashed dist/assets/studio.<hash>.css and dist/assets/studio-client.<hash>.js with immutable Cache-Control headers and file:// fallback, keeping private portal/packets inline."
+  },
+  {
+    "id": "sec-rate-limit-and-audit-log-retention",
+    "area": "security",
+    "title": "Add automated cleanup and retention caps for rate_limits and security audit tables in D1",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added bounded pruneExpiredAuthState() in apps/admin/src/rate-limit.ts cleaning expired sessioni, admin_elevations, and admin_elevated_sessions alongside rate_limits."
+  },
+  {
+    "id": "arch-json-schema-versioning-all-sources",
+    "area": "data",
+    "title": "Attach formal JSON Schema files and schema_version checks to all sources/ datasets",
+    "status": "done",
+    "priority": "high",
+    "notes": "Published Draft 2020-12 JSON Schemas under schemas/, stamped schema_version: 1 on sources/{en,de}/level-modules.json, and wired scripts/dev/check-schemas.mjs into verify.mjs and ci.yml."
   }
 ]

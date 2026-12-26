@@ -10,6 +10,7 @@ import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { fileURLToPath } from 'node:url'
 import { LESSONS as DE_LESSONS } from '../landing/german-preview.mjs'
+import { collectCourseQuestionStats } from '../studio/assessment-banks.mjs'
 import { getLevelModules } from '../studio/level-modules.mjs'
 import { COURSE_CATALOG, getPlannedCourses } from '../ui/courses.mjs'
 
@@ -466,6 +467,24 @@ function initSchema(db) {
       has_sources_doc INTEGER NOT NULL,
       PRIMARY KEY(language, level)
     );
+
+    CREATE TABLE IF NOT EXISTS question_type_stats (
+      language TEXT NOT NULL,
+      level TEXT NOT NULL,
+      mcq_3plus INTEGER NOT NULL,
+      mcq_2 INTEGER NOT NULL,
+      mg_bank INTEGER NOT NULL,
+      mg_select INTEGER NOT NULL,
+      mg_type INTEGER NOT NULL,
+      gap INTEGER NOT NULL,
+      order_q INTEGER NOT NULL,
+      transform_q INTEGER NOT NULL,
+      error_id INTEGER NOT NULL,
+      total INTEGER NOT NULL,
+      assessment_bank INTEGER NOT NULL,
+      gaps_note TEXT NOT NULL,
+      PRIMARY KEY(language, level)
+    );
   `)
 }
 
@@ -629,6 +648,7 @@ function renderScorecard({
   itemSummary,
   enrichmentRows,
   moduleRows,
+  questionStats,
 }) {
   const explainCount = locales.filter((l) => l.explain_available === 1).length
   const uiCompleteCount = locales.filter((l) => l.ui_keys_done === l.ui_keys_total).length
@@ -660,7 +680,27 @@ function renderScorecard({
   lines.push(`| Roadmap progress | **${doneTasks.length}** done · **${inProgressTasks.length}** in progress · **${plannedTasks.length}** planned · **${blockedTasks.length}** blocked | ${tasks.length} tracked milestones |`)
   lines.push(`| Rich content (EN A1) | **${meta.en_a1_rich_done}/${meta.en_a1_rich_total}** lessons rich | Table, list, and/or callout in both IT & EN |`)
   lines.push(`| Level modules | **${meta.vocab_total}** vocab words · **${meta.listening_total}** listening items | Across ready courses & CEFR levels |`)
+  if (questionStats?.grandTotal) {
+    const gt = questionStats.grandTotal
+    lines.push(`| Question bank total | **${gt.total}** items (${gt.assessmentBankCount} in assessment banks) | ${gt.mcq3Plus} MCQ 3–4 opt · ${gt.mcq2} MCQ 2 opt · ${gt.mgBank + gt.mgSelect + gt.mgType} multi-gap · ${gt.errorId} error-id |`)
+  }
   lines.push('')
+  if (questionStats?.rows?.length) {
+    lines.push('## Question Bank Coverage by Level & Type')
+    lines.push('')
+    lines.push('| Course | Level | MCQ 3–4 | MCQ 2 | MG drag | MG select | MG type | Gap | Order | Transform | Error-ID | Ass. Bank | Total | Focus / Gaps |')
+    lines.push('|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|')
+    for (const r of questionStats.rows) {
+      lines.push(
+        `| \`${r.language}\` | ${r.level} | ${r.mcq3Plus} | ${r.mcq2} | ${r.mgBank} | ${r.mgSelect} | ${r.mgType} | ${r.gap} | ${r.order} | ${r.transform} | ${r.errorId} | ${r.assessmentBankCount} | ${r.total} | ${r.gaps.length ? r.gaps.join(', ') : '—'} |`,
+      )
+    }
+    const gt = questionStats.grandTotal
+    lines.push(
+      `| **All** | **ALL** | **${gt.mcq3Plus}** | **${gt.mcq2}** | **${gt.mgBank}** | **${gt.mgSelect}** | **${gt.mgType}** | **${gt.gap}** | **${gt.order}** | **${gt.transform}** | **${gt.errorId}** | **${gt.assessmentBankCount}** | **${gt.total}** | ${gt.gaps.length ? gt.gaps.join(', ') : '—'} |`,
+    )
+    lines.push('')
+  }
   lines.push('## Rich Content & Level Modules')
   lines.push('')
   lines.push('| Course | Level | Rich | Partial | Plain | Vocab Words | Listening Items | `SOURCES.md` |')
@@ -821,6 +861,7 @@ function runSync() {
   const itemSummary = summarizeItemTranslations(itemTranslations.rows, locales)
   const enrichmentRows = scanLessonEnrichment()
   const moduleRows = scanLevelModules()
+  const questionStats = collectCourseQuestionStats(ROOT)
 
   const enA1Rows = enrichmentRows.filter((r) => r.language === 'en' && r.level === 'A1')
   const enAllRows = enrichmentRows.filter((r) => r.language === 'en')
@@ -902,6 +943,9 @@ function runSync() {
       const insMod = db.prepare(
         'INSERT INTO level_modules (language, level, vocab_count, listening_count, has_sources_doc) VALUES (?, ?, ?, ?, ?)',
       )
+      const insQStats = db.prepare(
+        'INSERT INTO question_type_stats (language, level, mcq_3plus, mcq_2, mg_bank, mg_select, mg_type, gap, order_q, transform_q, error_id, total, assessment_bank, gaps_note) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      )
       db.exec('BEGIN TRANSACTION')
       try {
         for (const row of itemTranslations.rows) {
@@ -933,6 +977,24 @@ function runSync() {
         for (const row of moduleRows) {
           insMod.run(row.language, row.level, row.vocab_count, row.listening_count, row.has_sources_doc)
         }
+        for (const row of questionStats.rows) {
+          insQStats.run(
+            row.language,
+            row.level,
+            row.mcq3Plus,
+            row.mcq2,
+            row.mgBank,
+            row.mgSelect,
+            row.mgType,
+            row.gap,
+            row.order,
+            row.transform,
+            row.errorId,
+            row.total,
+            row.assessmentBankCount,
+            row.gaps.join(', '),
+          )
+        }
         db.exec('COMMIT')
       } catch (err) {
         db.exec('ROLLBACK')
@@ -953,6 +1015,7 @@ function runSync() {
       itemSummary,
       enrichmentRows,
       moduleRows,
+      questionStats,
     })
     writeFileSync(tempScorecardPath, scorecard, 'utf8')
   })
@@ -982,6 +1045,12 @@ function runStatus() {
         "SELECT id, area, status, priority, title FROM roadmap_tasks WHERE status != 'done' ORDER BY CASE status WHEN 'in_progress' THEN 1 WHEN 'blocked' THEN 2 ELSE 3 END, CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END, id",
       )
       .all()
+    let qStatsRows = []
+    try {
+      qStatsRows = db
+        .prepare('SELECT language, level, mcq_3plus, mcq_2, mg_bank, mg_select, gap, order_q, transform_q, error_id, assessment_bank, total, gaps_note FROM question_type_stats ORDER BY language, level')
+        .all()
+    } catch {}
 
     console.log(`\n${meta.brand} Tracker — synced ${meta.updated_at}`)
     console.log(
@@ -1005,6 +1074,17 @@ function runStatus() {
       const ui = `${r.ui_keys_done}/${r.ui_keys_total}`
       const exp = r.explain_available ? 'yes' : 'missing'
       console.log(`  ${pad(r.locale, 8)} ${pad(r.name, 14)} ${pad(ui, 10)} ${pad(exp, 10)} ${r.status}`)
+    }
+
+    if (qStatsRows.length) {
+      console.log('\nQuestion bank coverage by level & type:')
+      console.log(`  ${pad('Course', 7)} ${pad('Lvl', 5)} ${pad('MCQ3+', 6)} ${pad('MCQ2', 6)} ${pad('MGd', 5)} ${pad('MGs', 5)} ${pad('Gap', 5)} ${pad('Ord', 5)} ${pad('Trn', 5)} ${pad('Err', 5)} ${pad('Bank', 5)} ${pad('Tot', 6)} Gaps`)
+      console.log(`  ${'-'.repeat(92)}`)
+      for (const q of qStatsRows) {
+        console.log(
+          `  ${pad(q.language.toUpperCase(), 7)} ${pad(q.level, 5)} ${pad(q.mcq_3plus, 6)} ${pad(q.mcq_2, 6)} ${pad(q.mg_bank, 5)} ${pad(q.mg_select, 5)} ${pad(q.gap, 5)} ${pad(q.order_q, 5)} ${pad(q.transform_q, 5)} ${pad(q.error_id, 5)} ${pad(q.assessment_bank, 5)} ${pad(q.total, 6)} ${q.gaps_note || '—'}`,
+        )
+      }
     }
 
     console.log('\nOpen roadmap tasks:')

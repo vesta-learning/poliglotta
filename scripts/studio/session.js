@@ -1,3 +1,4 @@
+import {groupBy, sortedCopy} from '../ui/compat.js'
 import {finalSize} from './assessment.js'
 import {validTiming} from './rotation.js'
 
@@ -20,7 +21,7 @@ function rotateByFamilyExposure(questions, attempts, size) {
     const k = familyKey(q)
     familyAttempts.set(k, (familyAttempts.get(k) || 0) + count(q))
   }
-  const ranked = questions.toSorted((a, b) => {
+  const ranked = sortedCopy(questions, (a, b) => {
     const diff = count(a) - count(b)
     if (diff !== 0) return diff
     return (familyAttempts.get(familyKey(a)) || 0) - (familyAttempts.get(familyKey(b)) || 0)
@@ -62,7 +63,7 @@ export function chapterQueue(items, exam, lessons, attempts, shuffle, preferRota
 /** Prefer unseen items, then rotate formats rather than exhausting a single one. */
 export function practice(questions, attempts, size=10) {
   const count = q => attempts[q.id] || 0
-  const byExposure = Map.groupBy(questions.toSorted((a,b)=>count(a)-count(b)),count)
+  const byExposure = groupBy(sortedCopy(questions, (a,b)=>count(a)-count(b)),count)
   const selected = []
   for (const pool of byExposure.values()) {
     if (pool[0].family) {
@@ -83,7 +84,7 @@ export function practice(questions, attempts, size=10) {
       }
       continue
     }
-    const groups = Map.groupBy(pool, q=>q.task || q.type)
+    const groups = groupBy(pool, q=>q.task || q.type)
     while (groups.size) {
       for (const [format, family] of groups) {
         selected.push(family.pop())
@@ -126,7 +127,43 @@ function cleanVocab(raw) {
 }
 
 const MAX_TEST_HISTORY = 20
+const MAX_READINESS_HISTORY = 30
 const ANCHOR_RE = /^b-\d{1,4}$/
+const READINESS_MODES = new Set(['quick', 'standard', 'final'])
+const READINESS_FORMS = new Set(['fresh', 'set-a', 'set-b', 'set-c'])
+const READINESS_STATUSES = new Set(['ready', 'borderline', 'needs-work'])
+
+function isValidReadinessEntry(e) {
+  return (
+    isPlainObject(e) &&
+    READINESS_MODES.has(e.mode) &&
+    READINESS_FORMS.has(e.form) &&
+    READINESS_STATUSES.has(e.status) &&
+    Number.isSafeInteger(e.ok) &&
+    Number.isSafeInteger(e.total) &&
+    e.total > 0 &&
+    e.ok >= 0 &&
+    e.ok <= e.total &&
+    e.score === `${e.ok} / ${e.total}` &&
+    Number.isSafeInteger(e.pct) &&
+    e.pct >= 0 &&
+    e.pct <= 100 &&
+    Number.isSafeInteger(e.at) &&
+    e.at > 0 &&
+    e.at <= 8640000000000000
+  )
+}
+
+function cleanReadiness(raw) {
+  if (!Array.isArray(raw)) return undefined
+  const clean = raw
+    .filter(isValidReadinessEntry)
+    .slice(-MAX_READINESS_HISTORY)
+    .map(({ mode, form, score, ok, total, pct, status, at }) => ({
+      mode, form, score, ok, total, pct, status, at,
+    }))
+  return clean.length > 0 ? clean : undefined
+}
 
 function cleanTestHistory(raw) {
   if (!isPlainObject(raw)) return undefined
@@ -171,25 +208,88 @@ function cleanBookmarks(raw) {
   return count > 0 ? out : undefined
 }
 
+export const BACKUP_SCHEMA_VERSION = 1
+export const COLLECTION_SCHEMA_VERSION = 1
+const BACKUP_MIGRATORS = Object.freeze({})
+const escapeRe = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/**
+ * Validates, unwraps (from a multi-course collection if present), and migrates
+ * a parsed backup JSON payload to BACKUP_SCHEMA_VERSION.
+ */
+export function migrateProgressBackup(raw, code = 'a1', course = 'en') {
+  if (!isPlainObject(raw)) throw Error('Invalid progress')
+  let file = raw
+  if (typeof raw.format === 'string') {
+    const colMatch = /^polyglotta-progress-collection-(\d+)$/.exec(raw.format)
+    if (colMatch) {
+      const colVersion = raw.schemaVersion ?? Number(colMatch[1])
+      if (!Number.isSafeInteger(colVersion) || colVersion < 1 || colVersion > COLLECTION_SCHEMA_VERSION) {
+        throw Error('Invalid progress')
+      }
+      if (!isPlainObject(raw.courses)) throw Error('Invalid progress')
+      const primaryKey = course === 'en' ? code : `${course}-${code}`
+      const altKey = `${course}-${code}`
+      const picked = Object.hasOwn(raw.courses, primaryKey)
+        ? raw.courses[primaryKey]
+        : Object.hasOwn(raw.courses, altKey)
+          ? raw.courses[altKey]
+          : undefined
+      if (!isPlainObject(picked)) throw Error('Invalid progress')
+      file = picked
+    }
+  }
+  if (typeof file.format !== 'string') throw Error('Invalid progress')
+  const fmtRe = new RegExp(`^polyglotta-${escapeRe(course)}-${escapeRe(code)}-(\\d+)$`)
+  const fmtMatch = fmtRe.exec(file.format)
+  if (!fmtMatch) throw Error('Invalid progress')
+  let version = file.schemaVersion ?? Number(fmtMatch[1])
+  if (!Number.isSafeInteger(version) || version < 1 || version > BACKUP_SCHEMA_VERSION) {
+    throw Error('Invalid progress')
+  }
+  let current = file
+  while (version < BACKUP_SCHEMA_VERSION) {
+    const migrate = BACKUP_MIGRATORS[version]
+    if (typeof migrate !== 'function') throw Error('Invalid progress')
+    current = migrate(current, code, course)
+    if (!isPlainObject(current)) throw Error('Invalid progress')
+    version++
+  }
+  return {
+    ...current,
+    format: `polyglotta-${course}-${code}-${BACKUP_SCHEMA_VERSION}`,
+    schemaVersion: BACKUP_SCHEMA_VERSION,
+  }
+}
+
 export function backup(state, code='a1', course='en', vocab) {
-  const {scores, tests, attempts, pending, first, applications, schedule, testHistory, bookmarks}=state
+  const {scores, tests, attempts, pending, first, applications, schedule, testHistory, bookmarks, readiness}=state
   const safeVocab = cleanVocab(vocab)
   const safeHistory = cleanTestHistory(testHistory)
   const safeBookmarks = cleanBookmarks(bookmarks)
+  const safeReadiness = cleanReadiness(readiness)
   return JSON.stringify({
-    format:'polyglotta-'+course+'-'+code+'-1',
+    format:'polyglotta-'+course+'-'+code+'-'+BACKUP_SCHEMA_VERSION,
+    schemaVersion: BACKUP_SCHEMA_VERSION,
     scores, tests, attempts, pending, first, applications, schedule,
     ...(safeVocab ? {vocab: safeVocab} : {}),
     ...(safeHistory ? {testHistory: safeHistory} : {}),
     ...(safeBookmarks ? {bookmarks: safeBookmarks} : {}),
+    ...(safeReadiness ? {readiness: safeReadiness} : {}),
   })
 }
 
-function validateProgressFile(text, path, lessons, code='a1', course='en') {
+function validateProgressFile(text, path, lessons, code='a1', course='en', extraQuestionIds=[]) {
   const payload = JSON.parse(text)
-  const file = payload?.format==='polyglotta-progress-collection-1' ? payload.courses?.[course==='en'?code:(course+'-'+code)] : payload
-  const chapters = Map.groupBy(path,x=>x.chapter)
+  const file = migrateProgressBackup(payload, code, course)
+  const chapters = groupBy(path,x=>x.chapter)
   const ids = new Set(path.flatMap(({slug})=>lessons[slug].questions.map(q=>q.id)))
+  if (extraQuestionIds && typeof extraQuestionIds[Symbol.iterator] === 'function') {
+    for (const entry of extraQuestionIds) {
+      const id = typeof entry === 'string' ? entry : entry?.id
+      if (typeof id === 'string' && id.length > 0) ids.add(id)
+    }
+  }
   const hasLesson = slug => Object.hasOwn(lessons,slug)
   const score = (value,total) => typeof value==='string' &&
     new RegExp('^(0|[1-9][0-9]*) / '+total+'$').test(value) && parseInt(value,10)<=total
@@ -197,8 +297,7 @@ function validateProgressFile(text, path, lessons, code='a1', course='en') {
     return isPlainObject(obj) &&
       Object.entries(obj).every(([key,v])=>test(key,v))
   }
-  if (file?.format!=='polyglotta-'+course+'-'+code+'-1' ||
-    !valid(file.scores,(key,v)=>hasLesson(key)&&score(v,course==='en'?10:Math.min(10,lessons[key].questions.length))) ||
+  if (!valid(file.scores,(key,v)=>hasLesson(key)&&score(v,course==='en'?10:Math.min(10,lessons[key].questions.length))) ||
     !valid(file.tests,(key,v)=>key==='final'?(score(v,path.length*2)||score(v,finalSize(path.length))||score(v,path.length)):
       chapters.has(key)&&((course==='en'&&score(v,chapterSize(chapters.get(key).length)))||score(v,chapters.get(key).length*2)||score(v,chapters.get(key).length))) ||
     !valid(file.attempts,(key,v)=>ids.has(key)&&Number.isSafeInteger(v)&&v>=0&&v<1000000) ||
@@ -219,14 +318,15 @@ function validateProgressFile(text, path, lessons, code='a1', course='en') {
           : ((course==='en'&&score(e.score,chapterSize(chapters.get(key).length)))||score(e.score,chapters.get(key).length*2)||score(e.score,chapters.get(key).length))) &&
         Number.isSafeInteger(e.at) && e.at>0 && e.at<=8640000000000000))) ||
     (file.bookmarks!==undefined&&!valid(file.bookmarks,(slug,v)=>hasLesson(slug)&&typeof v==='string'&&ANCHOR_RE.test(v))) ||
+    (file.readiness!==undefined&&(!Array.isArray(file.readiness)||!file.readiness.every(isValidReadinessEntry))) ||
     !Array.isArray(file.pending) || !file.pending.every(s=>typeof s==='string'&&hasLesson(s))) {
     throw Error('Invalid progress')
   }
   return file
 }
 
-export function previewProgressImport(state, text, path, lessons, code='a1', course='en') {
-  const file = validateProgressFile(text, path, lessons, code, course)
+export function previewProgressImport(state, text, path, lessons, code='a1', course='en', extraQuestionIds=[]) {
+  const file = validateProgressFile(text, path, lessons, code, course, extraQuestionIds)
   const localScores = state.scores || {}
   const localTests = state.tests || {}
   const localAttempts = state.attempts || {}
@@ -263,8 +363,44 @@ export function previewProgressImport(state, text, path, lessons, code='a1', cou
 
 // Only merge recognised aggregate fields. A file cannot change the active quiz,
 // user answers, preferences or course material. Local scores win conflicts.
-export function mergeProgress(state, text, path, lessons, code='a1', course='en') {
-  const file = validateProgressFile(text, path, lessons, code, course)
+/**
+ * Safely migrates a saved browser studio state when the level's curriculum path
+ * changes (e.g. German A1 expanding from 5 to 10 lessons), preserving all learner
+ * progress without triggering a storage collision warning.
+ * Returns null if the parsed payload does not look like a valid studio state.
+ */
+export function migrateCurriculumState(saved, currentPath) {
+  if (!isPlainObject(saved)) return null
+  if (!isPlainObject(saved.scores) && !isPlainObject(saved.attempts) && !isPlainObject(saved.tests)) {
+    return null
+  }
+  const validSlugs = new Set((Array.isArray(currentPath) ? currentPath : []).map(x => x?.slug).filter(Boolean))
+  const pending = Array.isArray(saved.pending)
+    ? saved.pending.filter(s => typeof s === 'string' && validSlugs.has(s))
+    : []
+  const nextSlug = typeof saved.slug === 'string' && validSlugs.has(saved.slug) ? saved.slug : undefined
+  const nextPage = saved.page === 'lesson' && !nextSlug ? 'hub' : (saved.page || 'hub')
+  const migrated = {
+    lang: saved.lang,
+    page: nextPage,
+    ...(nextSlug ? { slug: nextSlug } : {}),
+    scores: isPlainObject(saved.scores) ? { ...saved.scores } : {},
+    tests: isPlainObject(saved.tests) ? { ...saved.tests } : {},
+    attempts: isPlainObject(saved.attempts) ? { ...saved.attempts } : {},
+    pending,
+    ...(isPlainObject(saved.first) ? { first: { ...saved.first } } : {}),
+    ...(isPlainObject(saved.applications) ? { applications: { ...saved.applications } } : {}),
+    ...(isPlainObject(saved.schedule) ? { schedule: { ...saved.schedule } } : {}),
+    ...(isPlainObject(saved.testHistory) ? { testHistory: { ...saved.testHistory } } : {}),
+    ...(isPlainObject(saved.bookmarks) ? { bookmarks: { ...saved.bookmarks } } : {}),
+    ...(Array.isArray(saved.readiness) ? { readiness: saved.readiness.slice() } : {}),
+    version: JSON.stringify(currentPath),
+  }
+  return { state: migrated, migrated: true }
+}
+
+export function mergeProgress(state, text, path, lessons, code='a1', course='en', extraQuestionIds=[]) {
+  const file = validateProgressFile(text, path, lessons, code, course, extraQuestionIds)
   const attempts = {...state.attempts}
   for (const [id,n] of Object.entries(file.attempts)) attempts[id]=Math.max(attempts[id]||0,n)
   const first={...state.first}
@@ -304,7 +440,22 @@ export function mergeProgress(state, text, path, lessons, code='a1', course='en'
   }
   const hasBookmarks = file.bookmarks !== undefined || state.bookmarks !== undefined
   const bookmarks = hasBookmarks ? {...(file.bookmarks || {}), ...(isPlainObject(state.bookmarks) ? state.bookmarks : {})} : undefined
-  return {...state, ...(file.schedule?{schedule}:{}), ...(file.applications?{applications}:{}), ...(file.first||state.first?{first}:{}), ...(hasVocab?{vocab}:{}), ...(hasHistory?{testHistory}:{}), ...(hasBookmarks?{bookmarks}:{}), attempts, scores:{...file.scores,...state.scores},tests:{...file.tests,...state.tests},
+  const hasReadiness = file.readiness !== undefined || state.readiness !== undefined
+  let readiness
+  if (hasReadiness) {
+    const seen = new Set()
+    const merged = []
+    for (const e of [...(Array.isArray(file.readiness) ? file.readiness : []), ...(Array.isArray(state.readiness) ? state.readiness : [])]) {
+      if (!isValidReadinessEntry(e)) continue
+      const k = `${e.at}|${e.mode}|${e.form}`
+      if (seen.has(k)) continue
+      seen.add(k)
+      merged.push({ mode: e.mode, form: e.form, score: e.score, ok: e.ok, total: e.total, pct: e.pct, status: e.status, at: e.at })
+    }
+    merged.sort((a, b) => a.at - b.at)
+    if (merged.length) readiness = merged.slice(-MAX_READINESS_HISTORY)
+  }
+  return {...state, ...(file.schedule?{schedule}:{}), ...(file.applications?{applications}:{}), ...(file.first||state.first?{first}:{}), ...(hasVocab?{vocab}:{}), ...(hasHistory?{testHistory}:{}), ...(hasBookmarks?{bookmarks}:{}), ...(readiness?{readiness}:{}), attempts, scores:{...file.scores,...state.scores},tests:{...file.tests,...state.tests},
     pending:[...new Set([...state.pending,...file.pending])]}
 }
 

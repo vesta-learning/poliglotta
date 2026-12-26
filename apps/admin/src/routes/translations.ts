@@ -16,7 +16,7 @@ async function body(req: Request): Promise<Record<string, any>> {
 
 export async function editorial(req: Request, db: D1Database, user: SessionUser) {
   if(!hasRole(user, REVIEWER_ROLES)) return forbidden()
-  const admin = user.ruolo === 'admin'
+  const admin = hasRole(user, 'admin')
   const path = new URL(req.url).pathname
   if(req.method === 'GET' && path === '/api/editorial') {
     const changes = await db.prepare(`SELECT * FROM editorial_changes WHERE ? OR author=?
@@ -49,9 +49,10 @@ export async function editorial(req: Request, db: D1Database, user: SessionUser)
   const guard = source ? `author<>? AND (status='pending' OR (status='approved' AND ?='rejected'))
     AND (?='rejected' OR NOT EXISTS (SELECT 1 FROM editorial_changes c WHERE c.status='approved'
        AND c.record_id=editorial_changes.record_id AND c.source_locale=editorial_changes.source_locale))`
-    : `status='pending' AND change_id IN (SELECT id FROM editorial_changes WHERE status='approved')`
+    : `status='pending' AND change_id IN (SELECT id FROM editorial_changes WHERE status='approved')
+       AND NOT EXISTS (SELECT 1 FROM agent_tokens t WHERE t.id=translation_drafts.agent_id AND t.created_by=?)`
   const result = await db.prepare(`UPDATE ${table} SET status=?,reviewed_by=? WHERE id=? AND ${guard}`)
-    .bind(data.status,user.id,data.id,...(source ? [user.id,data.status,data.status] : [])).run()
+    .bind(data.status,user.id,data.id,...(source ? [user.id,data.status,data.status] : [user.id])).run()
   if(!result.meta.changes) {
     return fail('Serve un altro amministratore, oppure esiste già una versione approvata. Aggiorna la coda.',409)
   }

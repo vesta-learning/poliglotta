@@ -1,4 +1,4 @@
-> Archivio storico. Per lo stato attuale consultare [PROJECT.md](PROJECT.md).
+> **Archivio storico.** Questo documento risale al prototipo iniziale (dicembre 2026). Per l'architettura vigente e i comandi attuali consultare [ARCHITECTURE.md](ARCHITECTURE.md) e [DEVELOPMENT.md](DEVELOPMENT.md).
 
 # Poliglotta — consegna del lavoro
 

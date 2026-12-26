@@ -355,12 +355,13 @@ function isPlainParagraphBlock(block) {
 }
 
 export function renderRichBlocks(container, markdown, options = {}) {
-  const { targetLang = 'en', uiLang = 'it', isLesson = true } = options
+  const { targetLang = 'en', uiLang = 'it', isLesson = true, enableAudio = false } = options
   const raw = String(markdown ?? '').trim()
   if (!raw) return
   const blocks = raw.split(/\n\n+/).map((b) => b.trim()).filter(Boolean)
   let sawLead = false
   let sawExampleHeading = false
+  let activeExampleGrid = null
   let anchorIdx = 0
   const tagAnchor = (el) => {
     if (isLesson && el && el.dataset) {
@@ -374,6 +375,9 @@ export function renderRichBlocks(container, markdown, options = {}) {
     const lines = block.split(/\r?\n/)
     const first = lines[0].trim()
     const beforeLen = container.children.length
+    const isQuoteBlock = lines.every((l) => /^\s*>\s?/.test(l))
+    const isCalloutBlock = /^(?:>\s*)?\[!(TIP|NOTE|WARNING|COMPARE)\]\s*/i.test(first)
+    if (!isQuoteBlock || isCalloutBlock) activeExampleGrid = null
 
     // 1. Callout block: > [!TIP|NOTE|WARNING|COMPARE] or standalone [!TIP|NOTE|WARNING|COMPARE]
     const calloutMatch = first.match(/^(?:>\s*)?\[!(TIP|NOTE|WARNING|COMPARE)\]\s*(.*)$/i)
@@ -459,6 +463,11 @@ export function renderRichBlocks(container, markdown, options = {}) {
           container.append(h)
           sawExampleHeading = true
         }
+        if (!activeExampleGrid) {
+          activeExampleGrid = document.createElement('div')
+          activeExampleGrid.className = 'lesson-examples-grid'
+          container.append(activeExampleGrid)
+        }
         const card = document.createElement('div')
         card.className = 'example-card'
         const row = document.createElement('div')
@@ -469,8 +478,10 @@ export function renderRichBlocks(container, markdown, options = {}) {
         sentence.dir = targetLang === 'ar' ? 'rtl' : 'ltr'
         sentence.style.unicodeBidi = 'isolate'
         row.append(sentence)
-        const audioBtn = createAudioButton(quoteText, targetLang, uiLang)
-        if (audioBtn) row.append(audioBtn)
+        if (enableAudio) {
+          const audioBtn = createAudioButton(quoteText, targetLang, uiLang)
+          if (audioBtn) row.append(audioBtn)
+        }
         const badge = document.createElement('span')
         badge.className = 'example-card-badge'
         badge.textContent = targetLang.toUpperCase()
@@ -483,7 +494,7 @@ export function renderRichBlocks(container, markdown, options = {}) {
           card.append(note)
           i++
         }
-        container.append(card)
+        activeExampleGrid.append(card)
         tagAnchor(card)
       } else {
         const bq = document.createElement('blockquote')
@@ -508,4 +519,141 @@ export function renderRichBlocks(container, markdown, options = {}) {
     container.append(p)
     tagAnchor(p)
   }
+}
+
+/**
+ * Extracts structured references from a `## Fonti` or `## References` Markdown section.
+ */
+export function extractMarkdownSources(body) {
+  const text = String(body || '')
+  if (!text) return []
+  const lines = text.split(/\r?\n/)
+  let inSources = false
+  const out = []
+  for (const raw of lines) {
+    const line = raw.trim()
+    if (/^#{2,3}\s+(fonti|references|sources|riferimenti)\b/i.test(line)) {
+      inSources = true
+      continue
+    }
+    if (inSources && /^#{1,3}\s+/.test(line)) break
+    if (!inSources) continue
+    const bullet = /^[-*]\s+(.+)$/.exec(line)
+    if (!bullet) continue
+    const content = bullet[1].trim()
+    const mdLink = /^\[([^\]]+)\]\(([^)\s]+)\)(?:\s*[—–-]\s*(.+))?$/.exec(content)
+    if (mdLink) {
+      const url = isSafeMediaUrl(mdLink[2]) ? mdLink[2].trim() : ''
+      out.push({ title: mdLink[1].trim(), url, note: (mdLink[3] || '').trim() })
+      continue
+    }
+    const parenUrl = /^(.+?)\s*\((https:\/\/[^)\s]+)\)(?:\s*[—–-]\s*(.+))?$/.exec(content)
+    if (parenUrl) {
+      out.push({ title: parenUrl[1].trim(), url: parenUrl[2].trim(), note: (parenUrl[3] || '').trim() })
+      continue
+    }
+    out.push({ title: content, url: '', note: '' })
+  }
+  return out
+}
+
+/**
+ * Renders a Wikipedia-style "Fonti e riferimenti" card using safe DOM APIs only.
+ * @param {HTMLElement} parent
+ * @param {{ sources?: Array<Record<string, unknown>>, body?: string, lang?: string, onPropose?: () => void }} [opts]
+ */
+export function renderSourcesBlock(parent, { sources = [], body = '', lang = 'it', onPropose } = {}) {
+  if (!parent) return null
+  const isIt = lang === 'it'
+  const merged = []
+  const seen = new Set()
+  const addEntry = (raw) => {
+    if (!raw || typeof raw !== 'object') return
+    const title = String(raw.title || raw.label || '').trim()
+    const rawUrl = String(raw.url || '').trim()
+    const url = isSafeMediaUrl(rawUrl) ? rawUrl : ''
+    const note = String(raw.note || raw.section || '').trim()
+    const license = String(raw.license || '').trim()
+    if (!title && !url) return
+    const dedup = (url || title).toLowerCase()
+    if (seen.has(dedup)) return
+    seen.add(dedup)
+    merged.push({ title: title || url, url, note, license })
+  }
+  if (Array.isArray(sources)) sources.forEach(addEntry)
+  extractMarkdownSources(body).forEach(addEntry)
+
+  const section = document.createElement('section')
+  section.className = 'pg-sources-card'
+  section.setAttribute('aria-label', isIt ? 'Fonti e riferimenti' : 'Sources and references')
+
+  const head = document.createElement('div')
+  head.className = 'pg-sources-head'
+  const h2 = document.createElement('h2')
+  h2.textContent = isIt ? 'Fonti e riferimenti' : 'Sources & references'
+  head.append(h2)
+
+  const countBadge = document.createElement('span')
+  countBadge.className = 'pg-sources-count' + (merged.length ? ' is-sourced' : ' is-empty')
+  countBadge.textContent = merged.length
+    ? (isIt ? `${merged.length} ${merged.length === 1 ? 'fonte' : 'fonti'}` : `${merged.length} ${merged.length === 1 ? 'source' : 'sources'}`)
+    : (isIt ? '0 fonti · Da verificare' : '0 sources · Needs verification')
+  head.append(countBadge)
+  section.append(head)
+
+  if (merged.length) {
+    const list = document.createElement('ol')
+    list.className = 'pg-sources-list'
+    for (const item of merged) {
+      const li = document.createElement('li')
+      if (item.url) {
+        const a = document.createElement('a')
+        a.href = item.url
+        a.target = '_blank'
+        a.rel = 'noopener noreferrer'
+        a.textContent = item.title
+        li.append(a)
+      } else {
+        const strong = document.createElement('strong')
+        strong.textContent = item.title
+        li.append(strong)
+      }
+      if (item.license) {
+        const lic = document.createElement('span')
+        lic.className = 'pg-sources-license'
+        lic.textContent = item.license
+        li.append(lic)
+      }
+      if (item.note) {
+        const span = document.createElement('span')
+        span.className = 'pg-sources-note'
+        span.textContent = ` — ${item.note}`
+        li.append(span)
+      }
+      list.append(li)
+    }
+    section.append(list)
+  } else {
+    const empty = document.createElement('p')
+    empty.className = 'pg-sources-empty'
+    empty.textContent = isIt
+      ? 'Nessuna fonte verificata collegata a questa voce. Puoi renderla affidabile proponendo una fonte linguistica controllabile (grammatiche open, descrittori CEFR, corpora).'
+      : 'No verified sources linked to this entry yet. Help verify it by proposing an authoritative reference (open grammars, CEFR descriptors, corpora).'
+    section.append(empty)
+  }
+
+  if (typeof onPropose === 'function') {
+    const foot = document.createElement('div')
+    foot.className = 'pg-sources-foot'
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'pg-sources-btn'
+    btn.textContent = isIt ? '+ Proponi una fonte / correzione' : '+ Propose a source / edit'
+    btn.onclick = onPropose
+    foot.append(btn)
+    section.append(foot)
+  }
+
+  parent.append(section)
+  return section
 }

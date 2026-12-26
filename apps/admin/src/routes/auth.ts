@@ -1,4 +1,4 @@
-import { generaSalt, generaToken, hashPassword, verificaPassword } from '../auth.ts'
+import { constantTimeEqual, generaSalt, generaToken, hashPassword, verificaPassword } from '../auth.ts'
 import type { AccessEnv } from '../access.ts'
 import { assignedRoles, jsonError } from '../lib/http.ts'
 import { verifyTotpWebCrypto } from '../totp.ts'
@@ -14,7 +14,7 @@ export async function handleBootstrap(req: Request, env: Env): Promise<Response>
   const bootstrapSecret = env.BOOTSTRAP_ADMIN_PASSWORD
   if (!bootstrapSecret) return Response.json({ error: 'Bootstrap disabilitato' }, { status: 403 })
 
-  if (!password || password !== bootstrapSecret) {
+  if (!password || !constantTimeEqual(password, bootstrapSecret)) {
     return jsonError('Password di bootstrap errata', 401)
   }
 
@@ -39,7 +39,7 @@ export async function handleBootstrap(req: Request, env: Env): Promise<Response>
 }
 
 export async function handleLogin(req: Request, env: Env): Promise<Response> {
-  const { email, username, identifier, password, totp_code, totp } = (await req.json()) as {
+  let body: {
     email?: string
     username?: string
     identifier?: string
@@ -47,6 +47,12 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
     totp_code?: string
     totp?: string
   }
+  try {
+    body = (await req.json()) as typeof body
+  } catch {
+    return jsonError('JSON non valido', 400)
+  }
+  const { email, username, identifier, password, totp_code, totp } = body
   const rawTotp =
     typeof totp_code === 'string' && totp_code.trim()
       ? totp_code.trim()

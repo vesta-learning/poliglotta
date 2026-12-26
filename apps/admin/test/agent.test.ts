@@ -115,7 +115,11 @@ test('only approved sources reach a translator, drafts require separate human re
   expect((await call(jobs,agent.token,'POST',draft)).status).toBe(409)
   const state=await (await call('/api/editorial','owner')).json() as {drafts:{id:string;status:string}[]}
   expect(state.drafts[0]?.status).toBe('pending')
-  expect((await decide({kind:'translation',id:state.drafts[0]?.id,status:'approved'})).status).toBe(200)
+  // Token owner cannot self-approve their own agent's translation draft; a second admin must review it.
+  expect((await decide({kind:'translation',id:state.drafts[0]?.id,status:'approved'},'owner')).status).toBe(409)
+  sql.prepare("INSERT INTO utenti VALUES('second-admin','second@poliglotta.local','unused','admin',1,'now')").run()
+  sql.prepare("INSERT INTO sessioni VALUES('second-admin','second-admin','2099-01-01')").run()
+  expect((await decide({kind:'translation',id:state.drafts[0]?.id,status:'approved'},'second-admin')).status).toBe(200)
   expect((await decide({...decision,status:'rejected'})).status).toBe(200)
   expect(await (await call(jobs,agent.token)).json()).toEqual({jobs:[]})
   await call('/api/admin/agent-tokens/'+agent.id+'/revoke','owner','POST')

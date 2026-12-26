@@ -1,7 +1,9 @@
-type Actor = { id: string; ruolo: string }
+import { hasRole, revokeUserApiTokens, type AuthUser } from '../lib/http.ts'
+
+type Actor = Pick<AuthUser, 'id' | 'ruolo'> & { ruoli?: string[] }
 
 export async function listEditors(db: D1Database, user: Actor) {
-  if (user.ruolo !== 'admin') return Response.json({ error: 'Solo amministratori' }, { status: 403 })
+  if (!hasRole(user as AuthUser, 'admin')) return Response.json({ error: 'Solo amministratori' }, { status: 403 })
   const { results } = await db
     .prepare(
       `
@@ -29,7 +31,7 @@ export async function listEditors(db: D1Database, user: Actor) {
 }
 
 export async function changeEditor(db: D1Database, user: Actor, id: string, req: Request) {
-  if (user.ruolo !== 'admin' || user.id === id)
+  if (!hasRole(user as AuthUser, 'admin') || user.id === id)
     return Response.json({ error: 'Accesso negato' }, { status: 403 })
   const data = (await req.json().catch(() => null)) as { action?: unknown; reason?: unknown } | null
   const reason = typeof data?.reason === 'string' ? data.reason.trim() : ''
@@ -52,5 +54,8 @@ export async function changeEditor(db: D1Database, user: Actor, id: string, req:
     .bind(data.action, reason, new Date().toISOString(), user.id, id, Number(data.action === 'reinstate'))
     .first()
   if (!event) return Response.json({ error: 'Editor assente o stato già cambiato' }, { status: 409 })
+  if (data.action === 'suspend') {
+    await revokeUserApiTokens(db, id, { agent: true, contributor: true, adminElevation: true })
+  }
   return Response.json(event)
 }

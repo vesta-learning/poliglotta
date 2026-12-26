@@ -78,8 +78,10 @@ export async function renderStaticPage({
   const themeInit = (await readFile(join(baseDir, 'scripts/ui/theme-init.js'), 'utf8')).trim()
   const p = rootPrefix ? rootPrefix.replace(/\/+$/, '') + '/' : ''
   const selectMenu = await readFile(join(baseDir, 'scripts/ui/select-menu.js'), 'utf8')
-  const scriptBody = [selectMenu, THEME_TOGGLE_SCRIPT, extraScript].filter(Boolean).join(';\n')
+  const uxPolish = await readFile(join(baseDir, 'scripts/ui/ux-polish.js'), 'utf8')
+  const scriptBody = [selectMenu, uxPolish, THEME_TOGGLE_SCRIPT, extraScript].filter(Boolean).join(';\n')
   const toggleLabel = lang.toLowerCase().startsWith('it') ? 'Cambia tema' : 'Switch theme'
+  const skipLabel = lang.toLowerCase().startsWith('it') ? 'Salta al contenuto' : 'Skip to main content'
 
   const crumbsHtml = Array.isArray(crumbs) && crumbs.length
     ? `<span id="shell-crumbs" class="shell-crumbs">${crumbs.map((c, idx) => {
@@ -104,6 +106,7 @@ export async function renderStaticPage({
   <script>${themeInit}</script>
 </head>
 <body class="static-page">
+  <a class="skip-link" href="#main-content">${escapeHtml(skipLabel)}</a>
   <header>
     <a class="logo" href="${escapeHtml(p)}index.html">${LOGO_INNER}</a>
     ${crumbsHtml}
@@ -112,7 +115,7 @@ export async function renderStaticPage({
   <div class="floating-controls">
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="${escapeHtml(toggleLabel)}">☾</button>
   </div>
-  <main>
+  <main id="main-content" tabindex="-1">
     ${bodyHtml}
   </main>
   ${renderFooterHtml({ links: buildSiteFooterLinks(rootPrefix, footerOpts) })}

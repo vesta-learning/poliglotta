@@ -158,28 +158,15 @@ export function flashInvalidFields(elements) {
   } catch {}
 }
 
+import { svgEl } from '../ui/dom.js'
+
 export function clearInvalidState(el) {
   if (!el) return
   el.classList.remove('is-invalid', 'is-flash-error')
 }
 
 export function makeSvgIcon(paths, cls = '', opts = {}) {
-  const ns = 'http://www.w3.org/2000/svg'
-  const svg = document.createElementNS(ns, 'svg')
-  svg.setAttribute('viewBox', opts.viewBox || '0 0 24 24')
-  svg.setAttribute('fill', opts.fill || 'none')
-  svg.setAttribute('stroke', opts.stroke || 'currentColor')
-  svg.setAttribute('stroke-width', String(opts.strokeWidth || '2'))
-  svg.setAttribute('stroke-linecap', 'round')
-  svg.setAttribute('stroke-linejoin', 'round')
-  svg.setAttribute('aria-hidden', 'true')
-  if (cls) svg.setAttribute('class', cls)
-  for (const d of paths) {
-    const p = document.createElementNS(ns, 'path')
-    p.setAttribute('d', d)
-    svg.append(p)
-  }
-  return svg
+  return svgEl(paths, cls, opts)
 }
 
 export function renderVerdictPills({

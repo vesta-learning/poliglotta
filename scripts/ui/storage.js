@@ -95,3 +95,33 @@ export function writeUiLang(code) {
   } catch {}
   writeWindowFallback({ ui: code })
 }
+
+const STUDY_PROGRESS_PREFIX_RE = /^polyglotta\.(studio|vocab|listening|placement|last)\./
+const STUDY_PROGRESS_EXACT_KEYS = new Set([
+  'polyglotta.placement',
+  'polyglotta.de.done.v1',
+  STORAGE_KEYS.votes,
+  'polyglotta.lastSyncAt',
+  'polyglotta.cloudRevision',
+])
+
+export function isStudyProgressKey(key) {
+  return typeof key === 'string' && (STUDY_PROGRESS_PREFIX_RE.test(key) || STUDY_PROGRESS_EXACT_KEYS.has(key))
+}
+
+/**
+ * @param {Pick<Storage, 'length' | 'key' | 'removeItem'> | null} [storageObj]
+ * @returns {string[]}
+ */
+export function clearLocalStudyProgressStorage(storageObj = typeof localStorage !== 'undefined' ? localStorage : null) {
+  if (!storageObj) return []
+  const removed = []
+  try {
+    for (let i = 0; i < storageObj.length; i++) {
+      const key = storageObj.key(i)
+      if (isStudyProgressKey(key)) removed.push(key)
+    }
+    for (const key of removed) storageObj.removeItem(key)
+  } catch {}
+  return removed
+}

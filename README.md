@@ -1,7 +1,7 @@
 <h1 align="center">
   <img src="docs/logo.svg" alt="" height="42" align="absmiddle" /> Poliglotta &nbsp;&nbsp;
   <a href="https://poliglotta.org">
-    <img src="docs/cta-site.svg" width="225" align="absmiddle" alt="Open poliglotta.org" />
+    <img src="docs/cta-site.svg" width="265" align="absmiddle" alt="Open poliglotta.org" />
   </a>
 </h1>
 
@@ -30,7 +30,7 @@
 ## What you can do
 
 - **Structured courses by proficiency level:** follow ordered learning paths organized with each language's official framework (`CEFR`, `JLPT`, `HSK 3.0`, `TRKI`), with prerequisites, clear explanations, examples, and tests.
-- **Grammar, Vocabulary & Immersive Listening:** every level hub combines grammar lessons, high-frequency core word lists with pronunciation audio, and short dialogues plus curated free listening resources.
+- **Grammar, Vocabulary, Listening & Assessments:** every level hub combines grammar lessons, high-frequency core word lists with pronunciation audio, curated listening resources, and multi-format assessments (4-option MCQ, drag/select multi-gap, typed gap, error-ID) with provenance labels and structured didactic feedback.
 - **Privacy-first study:** progress, ratings, and theme stay locally in your browser. Export or restore a JSON backup, generate Anki TSV decks, or create an optional **email-free** account (`username` + `password` + one-time recovery code) to sync across devices.
 - **Comfortable interface:** switch freely between light, paper, and dark themes, RTL-ready layouts, and 15 interface languages while keeping your UI language, explanation language, and studied language independent.
 - **Open datasets:** download structured **JSON** and **SQLite** dumps (with schema guides) directly from the **Downloads** page.
@@ -51,7 +51,8 @@
 | [New Language & Sourcing Guide](docs/NEW_LANGUAGE_GUIDE.md) | Step-by-step blueprint for humans and LLMs to add or expand any language. |
 | [Sources & Attributions](sources/common/ATTRIBUTIONS.md) | Provenance, frequency-list credits, and external listening links. |
 | [Assessment Guide](docs/ASSESSMENT_GUIDE.md) | How practice, chapter checks, final level tests, rotation, and backups work. |
-| [Scorecard & Roadmap](docs/SCORECARD.md) | Auto-generated translation coverage, rich-content progress, and open tasks. |
+| [Editorial Standard & Governance](docs/EDITORIAL_STANDARD.md) | Draft/Sourced/Verified lifecycle, manual teacher approval, 4–5 option MCQ rule, and open-culture guarantees. |
+| [Scorecard & Roadmap](docs/SCORECARD.md) | Auto-generated question-type coverage, translation matrix, rich-content progress, and open tasks. |
 | [Reputation System](docs/REPUTATION.md) | Weighted voting, teacher verdicts, XP, credibility, and avatar rings. |
 | [Licensing Guide](docs/LICENSE.md) | Full dual-license terms (**MIT** for code, **CC BY 4.0** for content & datasets). |
 | [Contributors](CONTRIBUTORS.md) | Opt-in list of people who directly contribute to Poliglotta. |

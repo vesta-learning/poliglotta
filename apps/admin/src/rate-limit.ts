@@ -13,6 +13,22 @@ function clientIdentifier(req: Request): string {
   return 'local'
 }
 
+export async function pruneExpiredAuthState(db: D1Database, nowIso = new Date().toISOString()): Promise<void> {
+  if (!db || typeof db.prepare !== 'function') return
+  const statements = [
+    'DELETE FROM admin_elevated_sessions WHERE session_token IN (SELECT session_token FROM admin_elevated_sessions WHERE expires_at <= ? ORDER BY expires_at LIMIT 32)',
+    'DELETE FROM admin_elevations WHERE nonce IN (SELECT nonce FROM admin_elevations WHERE expires_at <= ? ORDER BY expires_at LIMIT 32)',
+    'DELETE FROM sessioni WHERE token IN (SELECT token FROM sessioni WHERE expires_at <= ? ORDER BY expires_at LIMIT 32)',
+  ]
+  for (const sql of statements) {
+    try {
+      await db.prepare(sql).bind(nowIso).run()
+    } catch {
+      // Ignore missing optional tables on minimal test schemas.
+    }
+  }
+}
+
 export async function checkRateLimit(
   db: D1Database,
   bucket: string,
@@ -49,6 +65,7 @@ export async function checkRateLimit(
         )
         .bind(now)
         .run()
+      await pruneExpiredAuthState(db, new Date(now).toISOString())
       return { allowed: true, retryAfterSec: 0 }
     }
 

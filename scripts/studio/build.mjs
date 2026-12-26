@@ -4,7 +4,8 @@ import {spanish} from './review-ui.js'
 import {getLevelModules, getCourseVocabularyIndex} from './level-modules.mjs'
 import {LOGO_INNER} from '../ui/brand.mjs'
 import {getCourseMeta} from '../ui/courses.mjs'
-import {buildSiteFooterLinks, renderFooterHtml} from '../ui/html.mjs'
+import {buildSiteFooterLinks, escapeHtml, renderFooterHtml} from '../ui/html.mjs'
+import {renderStaticPage} from '../ui/page-shell.mjs'
 import {readSharedUiCss} from '../ui/assets.mjs'
 import { text } from 'node:stream/consumers'
 // Local, isolated review build. Never place this output under apps/site.
@@ -19,9 +20,16 @@ import {exportMissionPage} from '../dev/mission-page.mjs'
 import {exportApiPage} from '../dev/api-page.mjs'
 import {exportAccountPage} from '../dev/account-page.mjs'
 import {exportStaffPage} from '../dev/staff-page.mjs'
+import {exportGovernancePage} from '../dev/governance-page.mjs'
 import { readFile, readdir, mkdir, writeFile, rename, rm, lstat, copyFile, link } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { caricaCorso } from '@poliglotta/content'
+import {
+  collectCourseQuestionStats,
+  loadCourseAssessmentBanks,
+  loadEnglishAssessmentBanks,
+  validateAssessmentBank,
+} from './assessment-banks.mjs'
 
 const curriculum = JSON.parse(await text(process.stdin))
 const path = curriculum.filter(r=>r.level==='A1').map(({chapter,slug})=>({chapter,slug}))
@@ -106,6 +114,23 @@ for(const level of Object.keys(variants)){
 }
 attachScenarios(courses,await read('sources/en/scenarios.txt'))
 attachFeedback(courses,await read('sources/en/feedback.txt'))
+const validSlugsByLevel = Object.fromEntries(
+  Object.entries(courses).map(([lvl, c]) => [lvl, new Set(c.path.map((r) => r.slug))]),
+)
+const enAssessmentBanks = await loadEnglishAssessmentBanks('.')
+validateAssessmentBank(enAssessmentBanks.poliglottaBank, { validSlugsByLevel, expectedSource: 'poliglotta' })
+validateAssessmentBank(enAssessmentBanks.universalBank, { validSlugsByLevel, expectedSource: 'universalcefr' })
+for (const [lvl, course] of Object.entries(courses)) {
+  const poliglottaLevel = enAssessmentBanks.poliglotta.filter((item) => item.level === lvl)
+  const universalLevel = enAssessmentBanks.universalcefr.filter((item) => item.level === lvl)
+  course.assessmentBank = [...poliglottaLevel, ...universalLevel]
+  course.assessmentMeta = {
+    poliglottaCount: poliglottaLevel.length,
+    universalcefrCount: universalLevel.length,
+    universalcefrStatus: enAssessmentBanks.meta.universalcefrStatus,
+    universalcefrLearnerDisplay: enAssessmentBanks.meta.universalcefrLearnerDisplay,
+  }
+}
 validateSeparation(courses,pilot)
 for(const course of Object.values(courses)){
   course.examNotes={}
@@ -123,7 +148,7 @@ for(const [level,data] of Object.entries(courses)){
   const versionRows=lang=>level==='A1'?Object.fromEntries(Object.entries(data[lang]).map(([slug,item])=>[
     slug,{...item,questions:item.questions.map(({family,...q})=>q)}
   ])):data[lang]
-  data.quizRevision=fingerprint([data.exam,versionRows('en'),versionRows('it')])
+  data.quizRevision=fingerprint([data.exam,versionRows('en'),versionRows('it'),data.assessmentBank||[]])
   const enChapters = data.chapterNames || ['Introductions','Objects','Habits','Conversation','People and things','Home and shopping','A day in your life','Actions']
   const titleIt = data.path[0].chapter+' · '+data.path.at(-1).chapter
   const titleEn = enChapters[0]+' · '+enChapters.at(-1)
@@ -188,10 +213,36 @@ const studioCss = [await readSharedUiCss('.'), await read('scripts/studio/studio
 const themeInit = (await read('scripts/ui/theme-init.js')).trim()
 const accountClient = await read('scripts/ui/account.js')
 const portalCss = await read('scripts/studio/portal.css')
+const studioClientBundle = outputFiles[0].text + '\n' + accountClient
+const cssHash = createHash('sha256').update(studioCss).digest('hex').slice(0, 12)
+const jsHash = createHash('sha256').update(studioClientBundle).digest('hex').slice(0, 12)
+const studioCssFile = 'studio.' + cssHash + '.css'
+const studioJsFile = 'studio-client.' + jsHash + '.js'
+await mkdir('dist/assets', { recursive: true })
+for (const entry of await readdir('dist/assets')) {
+  if (/^studio(?:-client)?\.[a-f0-9]+\.(?:css|js)$/.test(entry) && entry !== studioCssFile && entry !== studioJsFile) {
+    await rm('dist/assets/' + entry, { force: true })
+  }
+}
+for (const [name, content] of [[studioCssFile, studioCss], [studioJsFile, studioClientBundle]]) {
+  const tmp = 'dist/assets/' + name + '.' + process.pid + '.tmp'
+  await writeFile(tmp, content)
+  await rename(tmp, 'dist/assets/' + name)
+}
 const pageHtml = (await read('scripts/studio/page.html')).replace('<!--BRAND-->', LOGO_INNER)
 const template = pageHtml
   .replace('/*CSS*/', () => studioCss)
   .replace('/*THEME*/', () => themeInit)
+const fileAssetBootstrap =
+  ";(function(){if(location.protocol!=='file:')return;var l=document.getElementById('pg-studio-css');if(l)l.href='../../assets/" +
+  studioCssFile +
+  "';var s=document.createElement('script');s.src='../../assets/" +
+  studioJsFile +
+  "';s.defer=true;document.head.appendChild(s)})()"
+const distTemplate = pageHtml
+  .replace('<style>/*CSS*/</style>', () => '<link id="pg-studio-css" rel="stylesheet" href="/assets/' + studioCssFile + '">')
+  .replace('/*THEME*/', () => themeInit + fileAssetBootstrap)
+  .replace('<script>/*CLIENT*/</script>', () => '<script id="pg-studio-js" src="/assets/' + studioJsFile + '"></script>')
 const portalTemplate = pageHtml
   .replace('/*CSS*/', () => studioCss + '\n' + portalCss)
   .replace('/*THEME*/', () => themeInit)
@@ -199,14 +250,15 @@ const exerciseIndex=[...records.map(r=>({...r,course:'en'})),...german.records.m
   .filter(r=>r.type==='Pratica'||r.type==='Capitolo'||r.type==='Finale')
   .filter(r=>!r.id.endsWith('-check'))
   .map(({id,slug,level,course})=>({id,slug,level,course}))
-function renderStudioPage(courseData,level){
+function renderStudioPage(courseData,level,useExternalAssets=false){
   const courseTitle=courseData.courseMeta?.native||'English'
-  const enriched={...courseData,exerciseIndex,localeUi,levelModules:getLevelModules(courseData.course||'en',level),allVocabulary:getCourseVocabularyIndex(courseData.course||'en')}
-  enriched.clips=buildClips(enriched)
-  return template
+  const enriched={...courseData,localeUi,levelModules:getLevelModules(courseData.course||'en',level),allVocabulary:getCourseVocabularyIndex(courseData.course||'en')}
+  enriched.clips=process.env.POLIGLOTTA_ESPEAK==='1'?buildClips(enriched):{}
+  const base=useExternalAssets?distTemplate:template
+  return base
     .replace('<a class="languages" href="../index.html">English</a>',()=>'<a class="languages" href="../index.html">'+courseTitle+'</a>')
     .replace('/*DATA*/',()=>JSON.stringify(enriched).replaceAll('<','\\u003c'))
-    .replace('/*CLIENT*/',()=>(outputFiles[0].text+'\n'+accountClient).replaceAll('</script','<\\/script'))
+    .replace('/*CLIENT*/',()=>studioClientBundle.replaceAll('</script','<\\/script'))
     .replace('Poliglotta · English A1','Poliglotta · '+courseTitle+' '+level)
 }
 // Serve direct section URLs even on static hosts that fall back to the landing
@@ -236,10 +288,9 @@ for(const [level,data] of Object.entries(courses)){
   data.course='en'
   data.courseMeta=getCourseMeta('en',level)
   data.revisions=Object.fromEntries(records.filter(r=>r.level===level).map(r=>[r.id,r.revision]))
-  const html=renderStudioPage(data,level)
   await mkdir(privateDir+'/en/'+level.toLowerCase(),{recursive:true,mode:0o700})
-  await writeFile(privateDir+'/en/'+level.toLowerCase()+'/index.html',html,{mode:0o600})
-  await writeLevelEntries('dist/en/'+level.toLowerCase(),html)
+  await writeFile(privateDir+'/en/'+level.toLowerCase()+'/index.html',renderStudioPage(data,level,false),{mode:0o600})
+  await writeLevelEntries('dist/en/'+level.toLowerCase(),renderStudioPage(data,level,true))
 }
 function portalPage(payload,header,iconHref='favicon.svg'){
   const footer=renderFooterHtml({links:buildSiteFooterLinks('https://poliglotta.org')})
@@ -267,9 +318,45 @@ await mkdir('dist/de',{recursive:true})
 const deCounts=Object.fromEntries(LEVELS.map(l=>[l.code,{...l,lessons:l.code==='A1'?LESSONS.length:0}]))
 await writeFile('dist/de/index.html',await landing('.',true,deCounts,'de'))
 const germanCourses=buildGermanCourses(data.ui,allLocales,data.rules,german.records,fingerprint)
+const deAssessmentBanks=await loadCourseAssessmentBanks('de','.')
 for(const {code} of LEVELS){
   const dir='dist/de/'+code.toLowerCase()
-  await writeLevelEntries(dir,renderStudioPage(germanCourses[code],code))
+  const deMeta=getCourseMeta('de',code)
+  if((deMeta.readyLevels||['a1']).includes(code.toLowerCase())){
+    const dePg=deAssessmentBanks.poliglotta.filter(item=>item.level===code)
+    const deUc=deAssessmentBanks.universalcefr.filter(item=>item.level===code)
+    germanCourses[code].assessmentBank=[...dePg,...deUc]
+    germanCourses[code].assessmentMeta={
+      poliglottaCount:dePg.length,
+      universalcefrCount:deUc.length,
+      universalcefrStatus:deAssessmentBanks.meta.universalcefrStatus,
+      universalcefrLearnerDisplay:deAssessmentBanks.meta.universalcefrLearnerDisplay,
+    }
+    await writeLevelEntries(dir,renderStudioPage(germanCourses[code],code,true))
+  }else{
+    await mkdir(dir,{recursive:true})
+    for(const section of ['grammar','vocabulary','listening','assessments']){
+      await rm(dir+'/'+section,{recursive:true,force:true})
+    }
+    const stubHtml=await renderStaticPage({
+      baseDir:'.',
+      lang:'it',
+      title:'Poliglotta · Deutsch '+code,
+      crumb:'Deutsch '+code,
+      rootPrefix:'../..',
+      bodyHtml:`<section class="pg-card" style="max-width:42rem;margin:3rem auto;text-align:center;display:grid;gap:1rem;padding:2.2rem 1.8rem">
+        <p class="pg-pill" style="justify-self:center" data-level="${escapeHtml(code.toLowerCase())}">CEFR ${escapeHtml(code)} · In preparazione</p>
+        <h1 style="margin:0">Deutsch · ${escapeHtml(code)}</h1>
+        <p style="margin:0;color:var(--muted)">Questo livello del corso di tedesco è pianificato e non contiene ancora lezioni verificate. Puoi iniziare subito da Deutsch A1 oppure contribuire al curriculum aperto.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.7rem;margin-top:0.4rem">
+          <a class="pg-btn pg-btn-primary" href="../a1/index.html">Apri Deutsch A1</a>
+          <a class="pg-btn" href="../index.html">Indice tedesco</a>
+          <a class="pg-btn" href="../../contribute/index.html">Contribuisci</a>
+        </div>
+      </section>`,
+    })
+    await writeFile(dir+'/index.html',stubHtml)
+  }
 }
 const faviconSvg = await read('apps/site/public/favicon.svg')
 // The assessment loads on its own route, keeping course home pages small.
@@ -295,12 +382,29 @@ async function placement(course,name,bank,size,written=0,rules=[]){
 }
 const bank={}
 for(const [level,course] of Object.entries(courses)){
-  bank[level]=course.path.flatMap(({slug,chapter})=>course.en[slug].questions
-    .filter(q=>q.type==='mcq'||q.type==='error-id')
-    .map(({id,prompt,options,answer,wrong_token,accept})=>({id,slug,chapter,prompt,options,answer:accept?true:answer,wrong_token,accept,it:course.it[slug].title,en:course.en[slug].title})))
+  const richItems=(course.assessmentBank||[]).map((item)=>({
+    ...item,
+    chapter:course.path.find((r)=>r.slug===item.slug)?.chapter||'',
+    answer:item.type==='mcq'?item.answer:true,
+    it:course.it[item.slug].title,
+    en:course.en[item.slug].title,
+  }))
+  // Keep placement lean (~400 KB): use the 30 rich multi-format items per level directly,
+  // topping up from legacy items only if a level ever has fewer than 30 rich items.
+  const needed = Math.max(0, 30 - richItems.length)
+  const legacyItems = needed > 0
+    ? course.path.flatMap(({slug,chapter})=>course.en[slug].questions
+        .filter(q=>q.type==='mcq'||q.type==='error-id')
+        .map(({id,type,prompt,options,answer,wrong_token,accept})=>({
+          id,slug,chapter,type,prompt,options,answer:accept?true:answer,wrong_token,accept,
+          provenance:{source:'poliglotta',license:'CC-BY-4.0',bank:'curriculum-practice-v1'},
+          it:course.it[slug].title,en:course.en[slug].title,
+        }))).slice(0, needed)
+    : []
+  bank[level]=[...richItems,...legacyItems]
 }
 await placement('en','English',bank,30,10,data.rules)
-await placement('de','Deutsch',{A1:LESSONS.map(q=>({id:q.id,slug:q.id,prompt:q.question,options:q.options,answer:q.answer,it:q.titleIt,en:q.titleEn}))},LESSONS.length)
+await placement('de','Deutsch',{A1:LESSONS.map(q=>({id:q.id,slug:q.id,type:'mcq',prompt:q.question,options:q.options,answer:q.answer,provenance:{source:'poliglotta',license:'CC-BY-4.0',bank:'de-starter-v1'},it:q.titleIt,en:q.titleEn}))},LESSONS.length)
 await writeFile('dist/favicon.svg', faviconSvg)
 await writeFile(privateDir+'/favicon.svg', faviconSvg, {mode:0o600})
 await copyFile('scripts/ui/pierspad.webp', 'dist/pierspad.webp')
@@ -324,7 +428,8 @@ for(const [level,rows] of Map.groupBy(curriculum,row=>row.level)){
     await writeFile(privateDir+'/review/'+id+'.html',page)
   }
 }
-const home=portalPage({german,curriculum,pilot,records,counts,packets},
+const questionStats = collectCourseQuestionStats('.')
+const home=portalPage({german,curriculum,pilot,records,counts,packets,questionStats},
   '<div class="portal-header-end">'+
     '<form class="portal-logout" action="/logout" method="post"><button type="submit" class="portal-logout-btn" title="Esci dalla sessione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Esci</span></button></form>'+
   '</div>')
@@ -335,7 +440,15 @@ const reviewIndex=Object.fromEntries([...records,...german.records].map(({id,lev
 const reviewIndexTmp='dist/downloads/review-index.json.'+process.pid+'.tmp'
 await writeFile(reviewIndexTmp,JSON.stringify(reviewIndex))
 await rename(reviewIndexTmp,'dist/downloads/review-index.json')
-await writeFile('dist/_headers','/downloads/review-index.json\n  Access-Control-Allow-Origin: *\n')
+const exerciseIndexTmp='dist/downloads/exercise-index.json.'+process.pid+'.tmp'
+await writeFile(exerciseIndexTmp,JSON.stringify(exerciseIndex))
+await rename(exerciseIndexTmp,'dist/downloads/exercise-index.json')
+await writeFile(
+  'dist/_headers',
+  '/downloads/review-index.json\n  Access-Control-Allow-Origin: *\n' +
+    '/downloads/exercise-index.json\n  Access-Control-Allow-Origin: *\n' +
+    '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n',
+)
 await exportAnkiGuide('.')
 await exportRoadmap('.')
 await exportContribute('.')
@@ -343,4 +456,5 @@ await exportMissionPage('.')
 await exportApiPage('.')
 await exportAccountPage('.')
 await exportStaffPage('.')
+await exportGovernancePage('.')
 console.log('Studio → dist/index.html',records.length,'records in',packets.length,'chapter packets')

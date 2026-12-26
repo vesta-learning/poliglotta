@@ -1,3 +1,5 @@
+> **Archivio storico (dicembre 2026 — fase prototipo privato).** Questo documento conserva le note di progettazione originali prima della pubblicazione del repository pubblico. Per l'architettura vigente, i comandi, lo stato dei corsi e le priorità aperte consultare [ARCHITECTURE.md](ARCHITECTURE.md), [DEVELOPMENT.md](DEVELOPMENT.md), [SCORECARD.md](SCORECARD.md), [ASSESSMENT_GUIDE.md](ASSESSMENT_GUIDE.md) e [kanban.json](kanban.json).
+
 # Polyglotta · progetto e roadmap
 
 Aggiornato il 21 dicembre 2026. Questa pagina è il punto di riferimento. Aggiornare stato, decisioni e criteri nella stessa modifica al codice. Per le versioni precedenti usare Git. Le specifiche in superpowers e il prompt di consegna descrivono il prototipo originario.

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://poliglotta.org/schemas/assessment-bank.schema.json",
+  "title": "Poliglotta Assessment Bank",
+  "description": "Provenance-separated, language- and framework-agnostic assessment bank dataset (schema_version 1).",
+  "type": "object",
+  "required": ["schema_version", "source", "license", "items"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1 },
+    "bank": { "type": "string", "minLength": 1 },
+    "created": { "type": "string" },
+    "description": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "level", "slug", "type", "prompt"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "level": { "type": "string", "minLength": 1 },
+          "slug": { "type": "string", "minLength": 1 },
+          "difficulty": { "type": "integer", "minimum": 1 },
+          "skill": { "type": "string" },
+          "type": { "enum": ["mcq", "gap", "multi-gap", "error-id", "order"] },
+          "prompt": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

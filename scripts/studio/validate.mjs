@@ -64,6 +64,27 @@ export function validateSeparation(courses,pilot) {
     }
   }
   if(clashes.length)throw Error(clashes.join('\n'))
+  // Ensure newly authored assessmentBank sentences do not duplicate existing practice/exam stems.
+  const bankClashes=[]
+  for(const course of Object.values(courses)){
+    for(const item of course.assessmentBank||[]){
+      let full=''
+      if(item.type==='mcq')full=item.prompt.replace('___',item.options[item.answer])
+      else if(item.type==='multi-gap'){
+        let bi=0
+        full=item.prompt.replace(/___/g,()=>item.blanks[bi++]?.accept?.[0]||'')
+      }else if(item.type==='gap')full=item.prompt.replace('___',item.accept[0])
+      else if(item.type==='error-id'){
+        const ws=item.prompt.trim().split(/\s+/)
+        ws[item.wrong_token]=item.accept[0]
+        full=ws.join(' ')
+      }
+      const sentence=key(full)
+      if(sentence && exposed.has(sentence))bankClashes.push(item.id+' overlaps '+exposed.get(sentence))
+      else if(sentence)exposed.set(sentence,item.id)
+    }
+  }
+  if(bankClashes.length)throw Error(bankClashes.join('\n'))
 }
 
 export function attachScenarios(courses,source) {

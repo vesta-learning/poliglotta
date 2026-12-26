@@ -1,3 +1,4 @@
+import { hasRole } from '../lib/http.ts'
 import type { ContentStorage } from '../backend/storage.ts'
 import { sha256Hex } from '../lib/http.ts'
 
@@ -90,7 +91,7 @@ export async function recordRevision(db: D1Database, input: RecordRevisionInput)
 }
 
 export async function handleListRevisions(req: Request, db: D1Database, utente: any): Promise<Response> {
-  if (utente.ruolo !== 'admin') {
+  if (!hasRole(utente, 'admin')) {
     return Response.json({ error: 'Accesso negato' }, { status: 403 })
   }
 
@@ -129,7 +130,7 @@ export async function handleRollbackRevision(
   storage: ContentStorage,
   utente: any,
 ): Promise<Response> {
-  if (utente.ruolo !== 'admin') {
+  if (!hasRole(utente, 'admin')) {
     return Response.json({ error: 'Accesso negato' }, { status: 403 })
   }
 
@@ -149,21 +150,34 @@ export async function handleRollbackRevision(
   const rawReason = typeof body.reason === 'string' ? body.reason.trim() : ''
   const reason = rawReason || 'Rollback manuale'
 
+  const now = new Date().toISOString()
+  const claimed = await db
+    .prepare(
+      'UPDATE content_revisions SET reverted_at = ?, reverted_by = ?, revert_reason = ? WHERE id = ? AND reverted_at IS NULL RETURNING id',
+    )
+    .bind(now, utente.id, reason, id)
+    .first()
+  if (!claimed) {
+    return Response.json({ error: 'Revisione già annullata' }, { status: 409 })
+  }
+
   const hasPrev = rev.prev_payload !== null
   if (hasPrev) {
     const parsedPrev = JSON.parse(rev.prev_payload!)
-    if (rev.tipo === 'item') {
-      await storage.salvaItem(rev.item_slug, parsedPrev)
-    } else {
-      await storage.salvaPool(rev.item_slug, parsedPrev)
+    try {
+      if (rev.tipo === 'item') {
+        await storage.salvaItem(rev.item_slug, parsedPrev)
+      } else {
+        await storage.salvaPool(rev.item_slug, parsedPrev)
+      }
+    } catch (err) {
+      await db
+        .prepare('UPDATE content_revisions SET reverted_at = NULL, reverted_by = NULL, revert_reason = NULL WHERE id = ?')
+        .bind(id)
+        .run()
+      throw err
     }
   }
-
-  const now = new Date().toISOString()
-  await db
-    .prepare('UPDATE content_revisions SET reverted_at = ?, reverted_by = ?, revert_reason = ? WHERE id = ?')
-    .bind(now, utente.id, reason, id)
-    .run()
 
   return Response.json({
     reverted: id,
@@ -181,7 +195,7 @@ export async function handleRollbackByAuthor(
   storage: ContentStorage,
   utente: any,
 ): Promise<Response> {
-  if (utente.ruolo !== 'admin') {
+  if (!hasRole(utente, 'admin')) {
     return Response.json({ error: 'Accesso negato' }, { status: 403 })
   }
 
@@ -202,18 +216,29 @@ export async function handleRollbackByAuthor(
   const revertedIds: string[] = []
 
   for (const rev of revisions) {
+    const claimed = await db
+      .prepare(
+        'UPDATE content_revisions SET reverted_at = ?, reverted_by = ?, revert_reason = ? WHERE id = ? AND reverted_at IS NULL RETURNING id',
+      )
+      .bind(now, utente.id, reason, rev.id)
+      .first()
+    if (!claimed) continue
     if (rev.prev_payload !== null) {
       const parsedPrev = JSON.parse(rev.prev_payload)
-      if (rev.tipo === 'item') {
-        await storage.salvaItem(rev.item_slug, parsedPrev)
-      } else {
-        await storage.salvaPool(rev.item_slug, parsedPrev)
+      try {
+        if (rev.tipo === 'item') {
+          await storage.salvaItem(rev.item_slug, parsedPrev)
+        } else {
+          await storage.salvaPool(rev.item_slug, parsedPrev)
+        }
+      } catch (err) {
+        await db
+          .prepare('UPDATE content_revisions SET reverted_at = NULL, reverted_by = NULL, revert_reason = NULL WHERE id = ?')
+          .bind(rev.id)
+          .run()
+        throw err
       }
     }
-    await db
-      .prepare('UPDATE content_revisions SET reverted_at = ?, reverted_by = ?, revert_reason = ? WHERE id = ?')
-      .bind(now, utente.id, reason, rev.id)
-      .run()
     revertedIds.push(rev.id)
   }
 

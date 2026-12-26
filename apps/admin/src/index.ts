@@ -22,7 +22,7 @@ import { FsBackend, GitHubBackend, type ContentStorage } from './backend/storage
 import { handleBootstrap, handleCreaInvito, handleLogin, handleRiscattaInvito, type Env } from './routes/auth.ts'
 import { handleGetItem, handleGetQuestions, handleSalvaItem, handleSalvaQuestions } from './routes/items.ts'
 import { handleApproveProposal, handleListProposals, handleRejectProposal } from './routes/proposals.ts'
-import { handleCreaSegnalazione, handleListSegnalazioni, handleRisolviSegnalazione } from './routes/reports.ts'
+import { handleCreaSegnalazione, handleEliminaSegnalazione, handleListSegnalazioni, handleRisolviSegnalazione } from './routes/reports.ts'
 import { handleListRevisions, handleRollbackByAuthor, handleRollbackRevision } from './routes/revisions.ts'
 import {
   handleAdminElevateComplete,
@@ -219,7 +219,12 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     const sessionToken = auth?.sessionToken ?? null
 
     if (path.startsWith('/api/editorial')) {
-      return utente ? editorial(req, env.DB, utente) : Response.json({ error: 'Login richiesto' }, { status: 401 })
+      if (!utente) return Response.json({ error: 'Login richiesto' }, { status: 401 })
+      if (path === '/api/editorial/decision' && method === 'POST') {
+        const gate = await requireAdminZeroTrust(req, env, utente, sessionToken)
+        if (gate) return gate
+      }
+      return editorial(req, env.DB, utente)
     }
     if (path.startsWith('/api/admin/agent-tokens')) {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
@@ -435,7 +440,11 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const slug = itemMatch[1]!
       if (method === 'GET') return await handleGetItem(slug, storage)
-      if (method === 'PUT') return await handleSalvaItem(slug, req, storage, env.DB, utente)
+      if (method === 'PUT') {
+        const gate = await requireAdminZeroTrust(req, env, utente, sessionToken)
+        if (gate) return gate
+        return await handleSalvaItem(slug, req, storage, env.DB, utente)
+      }
     }
 
     const qMatch = path.match(/^\/api\/questions\/([a-z0-9-]+)$/)
@@ -443,7 +452,11 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const slug = qMatch[1]!
       if (method === 'GET') return await handleGetQuestions(slug, storage)
-      if (method === 'PUT') return await handleSalvaQuestions(slug, req, storage, env.DB, utente)
+      if (method === 'PUT') {
+        const gate = await requireAdminZeroTrust(req, env, utente, sessionToken)
+        if (gate) return gate
+        return await handleSalvaQuestions(slug, req, storage, env.DB, utente)
+      }
     }
 
     // API Proposte
@@ -454,11 +467,15 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     const propApproveMatch = path.match(/^\/api\/proposals\/([a-z0-9-]+)\/approve$/)
     if (propApproveMatch && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+      const gate = await requireAdminZeroTrust(req, env, utente, sessionToken)
+      if (gate) return gate
       return await handleApproveProposal(propApproveMatch[1]!, env.DB, storage, utente)
     }
     const propRejectMatch = path.match(/^\/api\/proposals\/([a-z0-9-]+)\/reject$/)
     if (propRejectMatch && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+      const gate = await requireAdminZeroTrust(req, env, utente, sessionToken)
+      if (gate) return gate
       return await handleRejectProposal(propRejectMatch[1]!, env.DB, utente)
     }
 
@@ -494,7 +511,11 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     }
     const reportResolveMatch = path.match(/^\/api\/reports\/([a-z0-9-]+)\/resolve$/)
     if (reportResolveMatch && method === 'POST') {
-      return await handleRisolviSegnalazione(reportResolveMatch[1]!, env.DB, utente)
+      return await handleRisolviSegnalazione(reportResolveMatch[1]!, env.DB, utente, req)
+    }
+    const reportDelMatch = path.match(/^\/api\/reports\/([a-z0-9-]+)$/)
+    if (reportDelMatch && method === 'DELETE') {
+      return await handleEliminaSegnalazione(reportDelMatch[1]!, env.DB, utente)
     }
 
     // API Voti, Reputazione e Revisione linguistica

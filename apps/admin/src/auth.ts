@@ -38,7 +38,16 @@ export async function hashPassword(password: string, saltHex: string): Promise<s
   return Array.from(new Uint8Array(derivedBits), b => b.toString(16).padStart(2, '0')).join('')
 }
 
+export function constantTimeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false
+  let diff = 0
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  }
+  return diff === 0
+}
+
 export async function verificaPassword(password: string, hashSalvato: string, saltHex: string): Promise<boolean> {
   const hashCalcolato = await hashPassword(password, saltHex)
-  return hashCalcolato === hashSalvato
+  return constantTimeEqual(hashCalcolato, hashSalvato)
 }

@@ -29,14 +29,24 @@ export const FOOTER_CSS = `
 
 /* Keep clear of the floating theme/language dock on wide screens. */
 body:has(> .floating-controls) > .site-footer {
-  padding-inline: max(4.75rem, calc((100% - var(--footer-max)) / 2 + var(--footer-pad)));
+  padding-inline: max(5.5rem, calc((100% - var(--footer-max)) / 2 + var(--footer-pad)));
 }
 
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 0.75rem 1.85rem;
+  gap: 0.7rem 1.45rem;
   flex-wrap: wrap;
+}
+
+.footer-sep {
+  display: inline-block;
+  width: 1px;
+  height: 1rem;
+  background: var(--footer-rule);
+  opacity: 0.65;
+  flex-shrink: 0;
+  margin-inline: 0.15rem;
 }
 
 /* One row whenever all links fit; balanced 2×4 grid only when they do not. */
@@ -46,7 +56,7 @@ body:has(> .floating-controls) > .site-footer {
   flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
-  gap: 0.55rem clamp(0.85rem, 1.8cqi, 2rem);
+  gap: 0.55rem clamp(0.75rem, 1.5cqi, 1.5rem);
 }
 
 .footer-avatar {
@@ -112,6 +122,9 @@ body:has(> .floating-controls) > .site-footer {
 }
 
 @container (max-width: 62rem) {
+  .footer-sep {
+    display: none;
+  }
   .site-footer:not(:has(.footer-actions)) .footer-links {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, max-content));
@@ -122,6 +135,9 @@ body:has(> .floating-controls) > .site-footer {
 }
 
 @container (max-width: 48rem) {
+  .footer-sep {
+    display: none;
+  }
   .footer-links,
   .site-footer:not(:has(.footer-actions)) .footer-links {
     display: flex;
@@ -132,6 +148,9 @@ body:has(> .floating-controls) > .site-footer {
 }
 
 @media (max-width: 50rem) {
+  .footer-sep {
+    display: none;
+  }
   .site-footer,
   .downloads-footer,
   body:has(> .floating-controls) > .site-footer {

@@ -10,6 +10,9 @@ function run(label, cmd, args) {
 run('Build local studio preview', 'npm', ['run', 'studio'])
 run('Audit English review records','node',['scripts/dev/review-english.mjs'])
 run('Validate content catalog', 'npm', ['run', 'validate'])
+run('Validate assessment banks across all courses', 'npm', ['run', 'assessment:check'])
+run('Validate versioned JSON schemas and source datasets', 'npm', ['run', 'schemas:check'])
+run('Verify append-only progress catalog coverage', 'npm', ['run', 'catalog:check'])
 run('Typecheck all workspaces', 'npm', ['run', 'typecheck'])
 run('Test i18n tooling', 'python3', ['-B', 'scripts/test_i18n.py'])
 run('Check i18n consistency', 'python3', ['scripts/i18n.py', 'check'])
@@ -46,7 +49,6 @@ for (const file of cssDriftTargets) {
     process.exit(1)
   }
 }
-
 
 const footerCssDriftTargets = [
   'scripts/ui/shell.css',

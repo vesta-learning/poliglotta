@@ -45,11 +45,13 @@ export const ICONS = {
 export function buildSiteFooterLinks(rootPrefix = '', opts = {}) {
   const p = rootPrefix ? rootPrefix.replace(/\/+$/, '') + '/' : ''
   const links = [
-    { href: 'https://github.com/vesta-learning/poliglotta', icon: ICONS.github, label: 'GitHub', external: true },
-    { href: `${p}roadmap/index.html`, icon: ICONS.roadmap, label: 'Roadmap' },
+    { group: 'project', href: 'https://github.com/vesta-learning/poliglotta', icon: ICONS.github, label: 'GitHub', external: true },
+    { group: 'project', href: `${p}roadmap/index.html`, icon: ICONS.roadmap, label: 'Roadmap' },
+    { group: 'project', href: `${p}mission/index.html`, icon: ICONS.mission, label: 'Manifesto' },
   ]
   if (opts.includeDownloads !== false) {
     links.push({
+      group: 'resources',
       href: opts.downloadsHref || `${p}downloads/index.html`,
       icon: ICONS.download,
       ...(opts.downloadsLabelHtml ? { labelHtml: opts.downloadsLabelHtml } : { label: 'Download & Dataset' }),
@@ -59,11 +61,10 @@ export function buildSiteFooterLinks(rootPrefix = '', opts = {}) {
   const avatarSrc = escapeHtml(opts.avatarSrc || `${p}pierspad.webp`)
   const avatarIcon = `<img class="footer-avatar" src="${avatarSrc}" alt="" width="18" height="18" loading="lazy">`
   links.push(
-    { href: `${p}api/index.html`, icon: ICONS.api, labelHtml: '<span data-key="apiLink">API &amp; Integrazione</span>' },
-    { href: `${p}mission/index.html`, icon: ICONS.mission, label: 'Manifesto' },
-    { href: `${p}contribute/index.html`, icon: ICONS.dataset, labelHtml: '<span data-key="contributeLink">Contribuisci</span>' },
-    { href: `${p}licenses/index.html`, icon: ICONS.license, labelHtml: '<span data-key="licenses">Licenze</span>' },
-    { href: 'https://pierspad.com', icon: avatarIcon, label: 'pierspad', external: true },
+    { group: 'resources', href: `${p}api/index.html`, icon: ICONS.api, labelHtml: '<span data-key="apiLink">API &amp; Integrazione</span>' },
+    { group: 'resources', href: `${p}contribute/index.html`, icon: ICONS.dataset, labelHtml: '<span data-key="contributeLink">Contribuisci</span>' },
+    { group: 'meta', href: `${p}licenses/index.html`, icon: ICONS.license, labelHtml: '<span data-key="licenses">Licenze</span>' },
+    { group: 'meta', href: 'https://pierspad.com', icon: avatarIcon, label: 'pierspad', external: true },
   )
   return links
 }
@@ -77,11 +78,16 @@ export const SHARED_UI_CSS_FILES = [
 
 export function renderFooterHtml({ links = [], actionsHtml = '', extraClass = '' }) {
   const cls = extraClass ? `site-footer ${extraClass}` : 'site-footer'
+  let lastGroup = null
   const linkMarkup = links
     .map((item) => {
+      const sep = lastGroup && item.group && item.group !== lastGroup
+        ? '<span class="footer-sep" aria-hidden="true"></span>'
+        : ''
+      if (item.group) lastGroup = item.group
       const attrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : ''
       const content = item.labelHtml != null ? item.labelHtml : `<span>${escapeHtml(item.label || '')}</span>`
-      return `<a class="footer-link" href="${escapeHtml(item.href)}"${attrs}>${item.icon || ''}${content}</a>`
+      return `${sep}<a class="footer-link" href="${escapeHtml(item.href)}"${attrs}>${item.icon || ''}${content}</a>`
     })
     .join('')
   return `<footer class="${escapeHtml(cls)}"><div class="footer-links">${linkMarkup}</div>${actionsHtml}</footer>`

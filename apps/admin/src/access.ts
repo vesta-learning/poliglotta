@@ -9,6 +9,7 @@ export interface AccessEnv {
   CF_ACCESS_TEAM_DOMAIN?: string
   CF_ACCESS_AUD?: string
   ADMIN_ACCESS_EMAIL?: string
+  REQUIRE_ADMIN_ACCESS?: string
   SITE_ORIGIN?: string
   /** Test-only override to avoid live HTTPS fetches during offline unit tests. */
   CF_ACCESS_JWKS_JSON?: string
@@ -42,6 +43,15 @@ export function isAdminAccessConfigured(env: AccessEnv): boolean {
       env.CF_ACCESS_AUD?.trim() &&
       env.ADMIN_ACCESS_EMAIL?.trim(),
   )
+}
+
+export function isAdminAccessPartiallyConfigured(env: AccessEnv): boolean {
+  const present = [
+    env.CF_ACCESS_TEAM_DOMAIN?.trim(),
+    env.CF_ACCESS_AUD?.trim(),
+    env.ADMIN_ACCESS_EMAIL?.trim(),
+  ].filter(Boolean).length
+  return present > 0 && present < 3
 }
 
 function base64UrlToBytes(input: string): Uint8Array {
@@ -201,7 +211,19 @@ export async function requireAdminZeroTrust(
   utente: AuthUser,
   sessionToken: string | null,
 ): Promise<Response | null> {
-  if (!isAdminAccessConfigured(env) || !hasRole(utente, 'admin')) {
+  if (!hasRole(utente, 'admin')) {
+    return null
+  }
+  if (!isAdminAccessConfigured(env)) {
+    if (env.REQUIRE_ADMIN_ACCESS === '1' || isAdminAccessPartiallyConfigured(env)) {
+      return Response.json(
+        {
+          error: 'Configurazione Cloudflare Zero Trust incompleta',
+          admin_access_required: true,
+        },
+        { status: 503 },
+      )
+    }
     return null
   }
   const elevated = await isSessionAdminElevated(env.DB, sessionToken)

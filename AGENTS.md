@@ -64,7 +64,7 @@ npm run tracker:missing -- --locale de --level A1 --limit 25
 | Course catalog & switcher | `scripts/ui/courses.mjs` | Canonical list of target courses, native frameworks, `readyLevels`, `getCourseMeta`, `getPlannedCourses`, and header `Corso:` switcher |
 | Account & sharing UI | `scripts/ui/account.js` | Email-free signup/login (`username` + `password` + `PG-...` recovery code), cloud auto-sync, avatar level rings |
 | Landing & course data | `scripts/landing/` | Home catalog (`render.mjs`), German course data (`german-preview.mjs`) feeding the unified Studio engine |
-| Study studio & level hub | `scripts/studio/client.js`, `level-hub.js`, `ui-strings.js`, `rich-content.js`, `level-modules.mjs`, `studio.css`, `build.mjs` | 3-card Level Hub (Grammar, Vocabulary, Immersive Listening), localized studio copy, rich Markdown renderer + Web Speech TTS, search, Anki TSV, backup |
+| Study studio & level hub | `scripts/studio/client.js`, `level-hub.js`, `question-ui.js`, `assessment-banks.mjs`, `ui-strings.js`, `rich-content.js`, `level-modules.mjs`, `studio.css`, `build.mjs` | 4-card Level Hub (Grammar, Vocabulary, Immersive Listening, Assessments), multi-format interactive question UI + provenance capsules, framework-agnostic assessment bank validator & telemetry, localized studio copy, rich Markdown renderer + Web Speech TTS, search, Anki TSV, versioned backup |
 | Local Admin / Teacher Console | `scripts/studio/admin-server.mjs`, `portal.js`, `portal.css`, `versions.js` | Role-gated 5-tab console (`LOCAL_AUTO_LOGIN=1` in `./0_start.sh`), WYSIWYG editor, version timeline, `303` logout |
 | Cloud Admin Worker & D1 | `apps/admin/` | Auth/recovery, rate limiting, `/api/health`, progress sync, leaderboard, weighted voting, verdicts, revisions, `/api/agent/*` |
 | Static Astro site | `apps/site/` | Zero-JS static theory pages and Vitest test suite (`apps/site/test/`) |
@@ -83,6 +83,11 @@ npm run tracker:next -- --kind rich         # Query next un-enriched lessons, vo
 npm run tracker:missing -- --locale de      # Query missing/stale lesson translations in docs/tracker.sqlite
 npm run admin:seed-demo                     # Seed local demo learner/admin accounts for testing
 npm run export:datasets                     # Regenerate dist/downloads/ JSON, SQLite, manifest, and guide page
+npm run assessment:stats                    # Per-course × per-level × per-type question coverage and gaps
+npm run assessment:check                    # Validate all sources/<iso>/assessments/*.json banks
+npm run assessment:init -- --lang <iso>     # Scaffold provenance-separated assessment banks for a course
+npm run catalog:sync                        # Append new IDs into packages/core/src/progress-catalog-v1.ts
+npm run catalog:check                       # Verify append-only slots and full coverage in progress catalog
 npm run release:sync-tags -- --dry-run      # Preview semantic-release tag alignment after history rewrites
 npm run screenshots -- --out <dir>          # Headless Chromium desktop (light/dark) and mobile screenshots
 npm run audit:public                        # Scan tracked files for local paths, emails, keys, or secret files

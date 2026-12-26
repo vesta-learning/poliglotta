@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://poliglotta.org/schemas/progress-backup.schema.json",
+  "title": "Poliglotta Progress Backup",
+  "description": "Portable guest-first JSON progress backup and multi-course collection formats (schema_version 1).",
+  "type": "object",
+  "required": ["format", "schema_version"],
+  "properties": {
+    "format": {
+      "enum": ["polyglotta-progress-1", "polyglotta-progress-collection-1"]
+    },
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "course": { "type": "string" },
+    "level": { "type": "string" },
+    "exportedAt": { "type": "string" },
+    "state": { "type": "object" },
+    "entries": { "type": "object" }
+  }
+}

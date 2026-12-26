@@ -312,9 +312,12 @@
         var k = localStorage.key(i)
         if (!k) continue
         if (
-          /^polyglotta\.(studio|vocab|listening)\./.test(k) ||
+          /^polyglotta\.(studio|vocab|listening|placement|last)\./.test(k) ||
           k === 'polyglotta.placement' ||
-          k === 'polyglotta.votes.v1'
+          k === 'polyglotta.de.done.v1' ||
+          k === 'polyglotta.votes.v1' ||
+          k === 'polyglotta.lastSyncAt' ||
+          k === 'polyglotta.cloudRevision'
         ) {
           remove.push(k)
         }

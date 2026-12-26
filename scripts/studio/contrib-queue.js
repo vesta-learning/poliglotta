@@ -74,7 +74,7 @@ function matchesQuery(sub, query) {
 
 export function renderContribQueue({ main, add, button, view, api, user, t = defaultT }) {
   view('')
-  const isReviewer = Boolean(user && REVIEWER_ROLES.has(user.ruolo))
+  const isReviewer = Boolean(user && (REVIEWER_ROLES.has(user.ruolo) || (Array.isArray(user.ruoli) && user.ruoli.some((r) => REVIEWER_ROLES.has(r)))))
   let allSubmissions = []
   let requestSeq = 0
 
@@ -83,16 +83,6 @@ export function renderContribQueue({ main, add, button, view, api, user, t = def
   const h = add(titleBox, 'h1', t('Contributi comunità & API', 'Community & API Contributions', 'Contribuciones de la comunidad y API'))
   h.tabIndex = -1
   h.focus({ preventScroll: true })
-  add(
-    titleBox,
-    'p',
-    t(
-      'Rivedi proposte inviate da studenti e strumenti API, controlla la provenienza CC BY 4.0 e regola Elo e catena di fiducia.',
-      'Review proposals sent by learners and API tools, verify CC BY 4.0 provenance, and settle Elo and trust chains.',
-      'Revisa propuestas enviadas por estudiantes y herramientas API, verifica la procedencia CC BY 4.0 y liquida Elo.',
-    ),
-    'portal-page-sub',
-  )
   const refreshBtn = button(head, t('Aggiorna', 'Refresh', 'Actualizar'), () => load(), 'portal-btn-secondary')
 
   const toolbar = add(main, 'div', '', 'portal-toolbar portal-toolbar-wrap')

@@ -32,6 +32,7 @@ export const SUGGESTION_SCRIPT = `;(function(){
     const words = labels[locale]
     const task = badge.closest('.rm-card')
     const source = task ? task.querySelector('h3').textContent : badge.dataset.source
+    const trigger = document.activeElement
     const dialog = document.createElement('dialog')
     dialog.className = 'translation-dialog'
     dialog.setAttribute('aria-label',words[0])
@@ -90,7 +91,18 @@ export const SUGGESTION_SCRIPT = `;(function(){
       }
     }
     add('button',words[6]).onclick = () => dialog.close()
-    dialog.onclose = () => dialog.remove()
+    dialog.addEventListener('keydown', function(ev){
+      if (ev.key !== 'Tab') return
+      const items = Array.from(dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+      if (!items.length) { ev.preventDefault(); return }
+      const first = items[0], last = items[items.length - 1]
+      if (ev.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        ev.preventDefault(); last.focus()
+      } else if (!ev.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        ev.preventDefault(); first.focus()
+      }
+    })
+    dialog.onclose = () => { dialog.remove(); if (trigger && trigger.isConnected && trigger.focus) trigger.focus() }
     document.body.append(dialog)
     dialog.showModal()
   })

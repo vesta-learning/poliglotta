@@ -35,9 +35,15 @@ export async function authenticateAgent(req: Request, db: D1Database): Promise<A
   if (!raw.startsWith('pg_agent_')) return null
   const hash = await sha256Hex(raw)
   const row = await db
-    .prepare('SELECT id, name, scopes FROM agent_tokens WHERE token_hash = ? AND revoked_at IS NULL')
+    .prepare(
+      `SELECT t.id, t.name, t.scopes, t.created_by
+       FROM agent_tokens t
+       LEFT JOIN utenti u ON u.id = t.created_by
+       WHERE t.token_hash = ? AND t.revoked_at IS NULL
+         AND (t.created_by IS NULL OR (u.id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM suspended_editors s WHERE s.editor = u.id)))`,
+    )
     .bind(hash)
-    .first<{ id: string; name: string; scopes: string }>()
+    .first<{ id: string; name: string; scopes: string; created_by: string | null }>()
   if (!row) return null
   return {
     id: row.id,
@@ -398,7 +404,11 @@ export async function handleAgentPromoteUser(
   if (!target) {
     return Response.json({ error: 'Utente non trovato' }, { status: 404 })
   }
-  if (target.ruolo === 'admin') {
+  const hasAdminRow = await db
+    .prepare("SELECT 1 FROM user_roles WHERE user_id = ? AND role = 'admin' LIMIT 1")
+    .bind(userId)
+    .first()
+  if (target.ruolo === 'admin' || hasAdminRow) {
     return Response.json({ error: 'Impossibile modificare un account admin tramite agente' }, { status: 403 })
   }
   let nextRole = target.ruolo
@@ -459,9 +469,16 @@ export async function handleAgentGrantBonus(
   if (xpDelta === 0 && credDelta === 0) {
     return Response.json({ error: 'Specifica un xp_delta o credibility_delta diverso da 0' }, { status: 400 })
   }
-  const exists = await db.prepare('SELECT id FROM utenti WHERE id = ?').bind(userId).first<{ id: string }>()
+  const exists = await db.prepare('SELECT id, ruolo FROM utenti WHERE id = ?').bind(userId).first<{ id: string; ruolo: string }>()
   if (!exists) {
     return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  }
+  const hasAdminRow = await db
+    .prepare("SELECT 1 FROM user_roles WHERE user_id = ? AND role = 'admin' LIMIT 1")
+    .bind(userId)
+    .first()
+  if (exists.ruolo === 'admin' || hasAdminRow) {
+    return Response.json({ error: 'Impossibile modificare un account admin tramite agente' }, { status: 403 })
   }
   const current = await ensureReputation(db, userId)
   const nextXp = Math.max(0, Math.floor((Number(current.xp) || 0) + xpDelta))

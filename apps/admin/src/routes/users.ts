@@ -8,6 +8,7 @@ import {
   assignedRoles,
   parseRoles,
   hasRole,
+  revokeUserApiTokens,
   sha256Hex,
   randomHex,
   TRANSLATOR_TOKEN_ROLES,
@@ -216,6 +217,10 @@ export async function handleRecoverAccount(req: Request, env: Env): Promise<Resp
       row.id,
     ),
     env.DB.prepare('DELETE FROM user_totp WHERE user_id = ?').bind(row.id),
+    env.DB
+      .prepare('DELETE FROM admin_elevated_sessions WHERE session_token IN (SELECT token FROM sessioni WHERE user_id = ?)')
+      .bind(row.id),
+    env.DB.prepare('UPDATE agent_tokens SET revoked_at = ? WHERE created_by = ? AND revoked_at IS NULL').bind(now, row.id),
     env.DB.prepare('DELETE FROM sessioni WHERE user_id = ?').bind(row.id),
     env.DB.prepare('INSERT INTO sessioni (token, user_id, expires_at) VALUES (?, ?, ?)').bind(
       token,
@@ -636,12 +641,13 @@ export async function handleAdminListUsers(
   const q = url.searchParams.get('q')?.trim().toLowerCase() ?? ''
   const results = await fetchUsersWithReputation(db, { q, limit: 200 })
 
+  const isAdminCaller = hasRole(utente, 'admin')
   return Response.json(
     {
       users: await Promise.all(results.map(async (row) => ({
         id: row.id,
         username: row.username ?? null,
-        email: row.email,
+        ...(isAdminCaller ? { email: row.email } : {}),
         ruolo: row.ruolo,
         trusted: Boolean(row.trusted),
         public_profile: Boolean(row.public_profile),
@@ -676,14 +682,33 @@ export async function handleAdminSetUserRole(
   }
 
   const ruolo = ruoli.at(-1)!
-  const target = await db.prepare('SELECT id FROM utenti WHERE id = ?').bind(userId).first()
+  const target = await db.prepare('SELECT id, ruolo FROM utenti WHERE id = ?').bind(userId).first<{ id: string; ruolo: string }>()
   if (!target) return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  if (userId === utente.id && !ruoli.includes('admin')) {
+    const adminCount = await db
+      .prepare(
+        "SELECT COUNT(*) AS n FROM utenti u WHERE (u.ruolo = 'admin' OR EXISTS (SELECT 1 FROM user_roles ur WHERE ur.user_id = u.id AND ur.role = 'admin')) AND NOT EXISTS (SELECT 1 FROM suspended_editors s WHERE s.editor = u.id)",
+      )
+      .first<{ n: number }>()
+    if ((Number(adminCount?.n) || 0) <= 1) {
+      return Response.json({ error: 'Impossibile rimuovere il ruolo admin dall’unico amministratore attivo' }, { status: 400 })
+    }
+  }
   await db.batch([
     db.prepare('UPDATE utenti SET ruolo = ? WHERE id = ?').bind(ruolo, userId),
     db.prepare('DELETE FROM user_roles WHERE user_id = ?').bind(userId),
     ...ruoli.filter(role => role !== ruolo).map(role =>
       db.prepare('INSERT INTO user_roles(user_id, role) VALUES (?, ?)').bind(userId, role)),
   ])
+  const stillAdmin = ruoli.includes('admin')
+  const stillTranslator = ruoli.some(r => TRANSLATOR_TOKEN_ROLES.has(r))
+  if (!stillAdmin || !stillTranslator) {
+    await revokeUserApiTokens(db, userId, {
+      agent: !stillTranslator,
+      contributor: false,
+      adminElevation: !stillAdmin,
+    })
+  }
   return Response.json({ id: userId, ruolo, ruoli })
 }
 

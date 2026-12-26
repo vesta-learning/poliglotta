@@ -110,15 +110,14 @@ export function courseBaseLabel(course) {
 
 export function renderCourseSwitcherHtml(currentCourse, rootPrefix = '..', uiLang = 'it') {
   const label = COURSE_LABEL_I18N[uiLang] || COURSE_LABEL_I18N.en
-  const soon = COURSE_SOON_I18N[uiLang] || COURSE_SOON_I18N.en
   const ariaLabel = label.replace(/[:：\s]+$/, '')
   const options = COURSE_CATALOG.map((course) => {
-    const base = courseBaseLabel(course)
+    const base = `${course.flag} ${course.native}`
     const selected = course.code === currentCourse ? ' selected' : ''
     if (course.ready) {
       return `<option value="${escapeHtml(course.code)}"${selected}>${escapeHtml(base)}</option>`
     }
-    return `<option value="${escapeHtml(course.code)}" disabled data-soon-base="${escapeHtml(base)}">${escapeHtml(base + ' · ' + soon)}</option>`
+    return `<option value="${escapeHtml(course.code)}" disabled data-soon-base="${escapeHtml(base)}">${escapeHtml(base)}</option>`
   }).join('')
   return (
     `<label class="course-switcher" data-course-root="${escapeHtml(rootPrefix)}">` +

@@ -1,3 +1,5 @@
+import { trapFocus } from '../ui/dom.js'
+
 const text = {
   it: ['Modifiche concorrenti', 'La versione sul server è cambiata. La tua proposta resta conservata qui e nelle versioni locali.', 'Versione sul server', 'La tua proposta', 'Aggiorna confronto', 'Salva la mia versione', 'Chiudi e conserva la proposta', 'Operazione non riuscita. Riprova.'],
   en: ['Concurrent changes', 'The server version changed. Your proposal is preserved here and in local versions.', 'Server version', 'Your proposal', 'Refresh comparison', 'Save my version', 'Close and keep proposal', 'Operation failed. Try again.'],
@@ -95,7 +97,8 @@ function openConflictDialog({
     else throw new Error('Retry failed')
   }))
   button(labels[6], () => dialog.close())
-  dialog.addEventListener('close', () => { dialog.remove(); previous?.focus() })
+  const releaseTrap = trapFocus(dialog, previous)
+  dialog.addEventListener('close', () => { releaseTrap(); dialog.remove() })
   parent.append(dialog)
   dialog.showModal()
   heading.tabIndex = -1

@@ -183,7 +183,7 @@ describe('architectural contracts and invariants', () => {
     expect(client).toContain('course-switcher')
     expect(client).toContain('targetCourse?.readyLevels?.includes(code)')
     expect(client).toContain("stage-play-btn")
-    expect(client).toContain("chapter-play-btn")
+    expect(client).toContain("chapter-title-btn")
     expect(client).toContain("params.get('start')==='1'")
     expect(client).toContain("scenario-card")
     expect(client).toContain("map-empty-card")
@@ -363,7 +363,9 @@ describe('architectural contracts and invariants', () => {
       expect(html, label).not.toContain('Poliglotta · GitHub')
     }
     expect(homeHtml).toContain('>GitHub<')
-    expect(studioHtml).toContain('add(ghLink, "span", "GitHub")')
+    const jsMatch = studioHtml.match(/src="\/assets\/(studio-client\.[a-f0-9]+\.js)"/)
+    const studioJs = jsMatch ? read('dist/assets/' + jsMatch[1]) : studioHtml
+    expect(studioJs).toContain('add(ghLink, "span", "GitHub")')
 
     const portal = read('scripts/studio/portal.js')
     expect(portal).toContain('review-secondary review-eval-card')
@@ -435,11 +437,11 @@ it('separates CONTRIBUTORS.md and CREDITS.md, links both from Manifesto, and wir
   const contributors = read('CONTRIBUTORS.md')
   expect(contributors).toContain('CREDITS.md')
   const api = read('dist/api/index.html')
-  const apiMain = api.match(/<main>[\s\S]*?<\/main>/)?.[0] || ''
+  const apiMain = api.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || ''
   for (const link of ['../index.html','../downloads/index.html','../roadmap/index.html']) expect(api).toContain('href="'+link+'"')
   expect(apiMain).not.toContain('href="../downloads/index.html"')
   expect(apiMain).not.toContain('href="../roadmap/index.html"')
-  expect(apiMain).toContain('href="../llms.txt"')
+  expect(apiMain).toContain('https://github.com/vesta-learning/poliglotta/blob/main/apps/site/public/llms.txt')
   expect(apiMain).toContain('data-copy-target="api-cli-example"')
   expect(api).toContain('POLIGLOTTA_TOKEN')
   expect(api).toContain('pg_pat_')

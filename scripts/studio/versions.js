@@ -469,6 +469,7 @@ export function versionPanel({
     const controls = {}
     const editors = {}
     const trackers = {}
+    const mdSyncers = {}
     let blanksState = (() => {
       const promptInit = pending?.values?.prompt ?? current.prompt ?? ''
       const rawBlanks = pending?.values?.blanks ?? current.blanks
@@ -1638,6 +1639,139 @@ export function versionPanel({
         blanksPreviewEl.hidden = true
       }
 
+      // Wikipedia-style Markdown + Live Preview editor (default mode) synchronized with hidden & WYSIWYG.
+      const wikiWrap = add(field, 'div', '', 'wiki-editor-wrap')
+      const mdToolbar = add(wikiWrap, 'div', '', 'wiki-md-toolbar')
+      mdToolbar.setAttribute('role', 'toolbar')
+      mdToolbar.setAttribute('aria-label', 'Tag Markdown rapidi')
+      const wikiSplit = add(wikiWrap, 'div', '', 'wiki-editor-split')
+      const mdPane = add(wikiSplit, 'div', '', 'wiki-md-pane')
+      const mdArea = add(mdPane, 'textarea', '', 'wiki-md-input')
+      mdArea.rows = isLesson ? 10 : 5
+      mdArea.maxLength = 12000
+      mdArea.value = hidden.value
+      mdArea.setAttribute('aria-label', fieldLabel(record, k) + ' (Markdown)')
+      if (langKeys.includes(k)) mdArea.lang = k
+      const previewPane = add(wikiSplit, 'div', '', 'wiki-md-preview-pane')
+      add(previewPane, 'span', 'Anteprima live', 'wiki-md-preview-label')
+      const livePreview = add(previewPane, 'div', '', 'wiki-md-preview')
+      if (langKeys.includes(k)) livePreview.lang = k
+
+      const refreshLivePreview = () => {
+        livePreview.replaceChildren()
+        if (typeof renderRichText === 'function') {
+          renderRichText(livePreview, mdArea.value)
+        } else {
+          livePreview.textContent = mdArea.value
+        }
+      }
+      refreshLivePreview()
+
+      const applyMdValue = (nextVal) => {
+        const clamped = String(nextVal || '').slice(0, 12000)
+        if (mdArea.value !== clamped) mdArea.value = clamped
+        hidden.value = clamped
+        markdownToWysiwyg(wysiwyg, clamped, renderRichText)
+        refreshLivePreview()
+        clearInvalidState(wysiwyg)
+        clearInvalidState(mdArea)
+        if (k === 'prompt' && !isLesson) syncBlankDerivedFields()
+      }
+      mdSyncers[k] = (val) => {
+        mdArea.value = val
+        refreshLivePreview()
+      }
+
+      const wrapMdSelection = (before, after, placeholder) => {
+        const start = mdArea.selectionStart ?? mdArea.value.length
+        const end = mdArea.selectionEnd ?? start
+        const selected = mdArea.value.slice(start, end) || placeholder
+        const next = mdArea.value.slice(0, start) + before + selected + after + mdArea.value.slice(end)
+        applyMdValue(next)
+        mdArea.focus()
+        const cursorStart = start + before.length
+        mdArea.setSelectionRange?.(cursorStart, cursorStart + selected.length)
+        hidden.dispatchEvent(new Event('input'))
+        commitHistory()
+      }
+
+      const insertMdBlock = (snippet) => {
+        const start = mdArea.selectionStart ?? mdArea.value.length
+        const end = mdArea.selectionEnd ?? start
+        const prefix = start > 0 && mdArea.value[start - 1] !== '\n' ? '\n' : ''
+        const inserted = prefix + snippet
+        const next = mdArea.value.slice(0, start) + inserted + mdArea.value.slice(end)
+        applyMdValue(next)
+        mdArea.focus()
+        const pos = start + inserted.length
+        mdArea.setSelectionRange?.(pos, pos)
+        hidden.dispatchEvent(new Event('input'))
+        commitHistory()
+      }
+
+      const mdButtons = [
+        { label: 'B', title: 'Grassetto (**testo**)', cls: 'is-bold', run: () => wrapMdSelection('**', '**', 'testo') },
+        { label: 'I', title: 'Corsivo (*testo*)', cls: 'is-italic', run: () => wrapMdSelection('*', '*', 'testo') },
+        { label: 'Codice', title: 'Codice inline (`esempio`)', run: () => wrapMdSelection('`', '`', 'esempio') },
+        { label: 'H2', title: 'Titolo di sezione (##)', run: () => insertMdBlock('## Sottotitolo\n') },
+        {
+          label: 'Tabella',
+          title: 'Inserisci tabella Markdown',
+          run: () => insertMdBlock('| Forma | Esempio | Nota |\n| --- | --- | --- |\n| ... | ... | ... |\n'),
+        },
+        { label: 'Callout', title: 'Inserisci riquadro consiglio [!TIP]', run: () => insertMdBlock('[!TIP] Consiglio pratico…\n') },
+        { label: 'Lista', title: 'Inserisci elenco puntato', run: () => insertMdBlock('- Punto 1\n- Punto 2\n') },
+        { label: 'Esempio', title: 'Inserisci esempio quotato (>)', run: () => insertMdBlock('> Esempio nella lingua studiata.\n') },
+        {
+          label: '+ Fonte',
+          title: 'Inserisci sezione fonti verificabili',
+          run: () => insertMdBlock('## Fonti\n- [Titolo fonte](https://example.org) — sezione / nota\n'),
+        },
+      ]
+      for (const spec of mdButtons) {
+        const b = keepSelection(button(mdToolbar, spec.label, spec.run, 'wiki-md-btn' + (spec.cls ? ' ' + spec.cls : '')))
+        b.title = spec.title
+      }
+
+      mdArea.addEventListener('focus', () => {
+        activePlain = true
+        updateToolbarState()
+      })
+      mdArea.addEventListener('blur', () => flushHistory())
+      mdArea.addEventListener('input', () => {
+        clearInvalidState(mdArea)
+        clearInvalidState(wysiwyg)
+        hidden.value = mdArea.value
+        markdownToWysiwyg(wysiwyg, mdArea.value, renderRichText)
+        refreshLivePreview()
+        if (k === 'prompt' && !isLesson) syncBlankDerivedFields()
+        hidden.dispatchEvent(new Event('input'))
+        scheduleHistory()
+      })
+
+      // Compact mode switch in field header (default: Markdown + live preview).
+      const modeToggle = add(head, 'div', '', 'wiki-mode-toggle')
+      let editorMode = 'md'
+      const mdModeBtn = button(modeToggle, 'Markdown + Anteprima', () => setMode('md'), 'wiki-mode-btn is-active')
+      const visModeBtn = button(modeToggle, 'Visuale', () => setMode('visual'), 'wiki-mode-btn')
+      const setMode = (mode) => {
+        editorMode = mode
+        const isMd = mode === 'md'
+        if (isMd) {
+          mdArea.value = hidden.value
+          refreshLivePreview()
+        } else {
+          markdownToWysiwyg(wysiwyg, hidden.value, renderRichText)
+        }
+        wikiWrap.hidden = !isMd
+        wysiwyg.hidden = isMd
+        mdModeBtn.classList.toggle('is-active', isMd)
+        visModeBtn.classList.toggle('is-active', !isMd)
+        mdModeBtn.setAttribute('aria-pressed', String(isMd))
+        visModeBtn.setAttribute('aria-pressed', String(!isMd))
+      }
+      setMode('md')
+
       if (!activeEditor) activeEditor = wysiwyg
       wysiwyg.addEventListener('focus', () => {
         activeEditor = wysiwyg
@@ -1655,6 +1789,10 @@ export function versionPanel({
           return
         }
         hidden.value = nextMd
+        if (editorMode === 'md' || mdArea.value !== nextMd) {
+          mdArea.value = nextMd
+          refreshLivePreview()
+        }
         if (k === 'prompt' && !isLesson) syncBlankDerivedFields()
         hidden.dispatchEvent(new Event('input'))
         scheduleHistory()
@@ -1692,7 +1830,10 @@ export function versionPanel({
         isRich: true,
         onRestore: (val) => {
           markdownToWysiwyg(wysiwyg, val, renderRichText)
+          mdArea.value = val
+          refreshLivePreview()
           clearInvalidState(wysiwyg)
+          clearInvalidState(mdArea)
           hidden.value = val
           if (k === 'prompt' && !isLesson) {
             previousBlankPrompt = val
@@ -1790,6 +1931,7 @@ export function versionPanel({
           if (editors[k]) {
             markdownToWysiwyg(editors[k], nextVal, renderRichText)
             clearInvalidState(editors[k])
+            mdSyncers[k]?.(nextVal)
           } else {
             clearInvalidState(controls[k])
           }

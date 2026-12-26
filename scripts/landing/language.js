@@ -140,7 +140,7 @@ function choose(code){
  }
  if(courseSelect){
   courseSelect.querySelectorAll('option[data-soon-base]').forEach(opt=>{
-   opt.textContent=opt.dataset.soonBase+' · '+(t.soon||'Coming soon')
+   opt.textContent=opt.dataset.soonBase
   })
  }
  list()

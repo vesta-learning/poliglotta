@@ -2,7 +2,7 @@
 
 ## Lavoro locale
 
-Dalla cartella poliglotta esegui `sh start.sh`. Apri [Studio](http://127.0.0.1:4173/) oppure [Redazione](http://127.0.0.1:8791/). Ctrl+C chiude entrambi. Per un solo servizio usa `./0_start.sh --home` o `./0_start.sh --admin`. L'accesso diretto locale serve alle prove sul proprio computer. La console online richiede un account autorizzato.
+Dalla cartella poliglotta esegui `./0_start.sh`. Apri [Studio](http://127.0.0.1:4173/) oppure [Redazione](http://127.0.0.1:8791/). Ctrl+C chiude entrambi. Per un solo servizio usa `./0_start.sh --home` o `./0_start.sh --admin`. L'accesso diretto locale serve alle prove sul proprio computer. La console online richiede un account autorizzato.
 
 1. Scegli in alto la lingua del corso e in basso quella delle spiegazioni. Controlla la lingua effettiva del campo, in particolare quando il sistema usa l'inglese di riserva.
 2. Premi **Modifica**. Mantieni separati consegna, risposta e distrattori perché servono alla correzione. Nella spiegazione puoi alternare esempi, paragrafi, enfasi e immagini con testo alternativo. Controlla il risultato con **Anteprima**.

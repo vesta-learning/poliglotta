@@ -1,3 +1,4 @@
+import { groupBy } from '../ui/compat.js'
 import { votes, importVotes } from './ballots.js'
 import { assign, batch, collect } from './assignments.js'
 // Private exchange only. Imported voices have no privileges, including AI.
@@ -153,7 +154,6 @@ export function inbox({ main, records, byId, add, button, review, view }) {
   const h = add(titleWrap, 'h1', 'Proposte e segnalazioni')
   h.tabIndex = -1
   h.focus({ preventScroll: true })
-  add(titleWrap, 'p', 'Importa i contributi esportati dagli studenti e valuta le modifiche.', 'portal-page-sub')
   file(
     head,
     '↑ Importa contributi',
@@ -289,7 +289,7 @@ export function inbox({ main, records, byId, add, button, review, view }) {
     list.replaceChildren()
     jobs.replaceChildren()
     create.textContent = 'Crea lotto · ' + selected.size
-    const grouped = Map.groupBy(
+    const grouped = groupBy(
       store.read().filter((x) => x.job),
       (x) => x.job.id,
     )

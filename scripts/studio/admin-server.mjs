@@ -261,6 +261,7 @@ export function studioServer(
     try {
       const parsedUrl = new URL(req.url || '/', origin)
       const path = parsedUrl.pathname
+      if (req.headers.host !== origin.slice(7)) return send(403)
       // Local Cloudflare D1 simulator: delegate learner/account/sync/reputation API routes to apps/admin Worker.
       if (
         path.startsWith('/api/auth/') ||
@@ -321,7 +322,7 @@ export function studioServer(
         res.end(Buffer.from(await workerRes.arrayBuffer()))
         return
       }
-      if (req.headers.host !== origin.slice(7) || !['GET', 'POST', 'PATCH', 'DELETE'].includes(req.method)) return send(403)
+      if (!['GET', 'POST', 'PATCH', 'DELETE'].includes(req.method)) return send(403)
       const post = req.method === 'POST'
       const mutating = post || req.method === 'PATCH' || req.method === 'DELETE'
       if (path === '/favicon.svg' && !post) {
@@ -595,6 +596,9 @@ export function studioServer(
       const localUserSuspMatch = path.match(/^\/local-users\/([a-zA-Z0-9_-]+)\/suspend$/)
       if (localUserSuspMatch && post) {
         const uid = localUserSuspMatch[1]
+        const target = db.prepare('SELECT id, ruolo FROM utenti WHERE id = ?').get(uid)
+        if (!target) return json({ error: 'Utente non trovato' }, 404)
+        if (target.ruolo === 'admin') return json({ error: 'Non puoi sospendere un account admin' }, 403)
         const parsed = JSON.parse(body || '{}')
         const action = parsed.action === 'reinstate' ? 'reinstate' : 'suspend'
         const reason = String(parsed.reason || 'Azione locale').trim().slice(0, 500)
@@ -673,6 +677,12 @@ export function studioServer(
         const info = db.prepare('DELETE FROM teacher_verdicts').run()
         return json({ cleared: Number(info.changes) || 0 })
       }
+      const verdictDelMatch = path.match(/^\/verdicts\/([a-zA-Z0-9_.:-]+)$/)
+      if (verdictDelMatch && req.method === 'DELETE') {
+        const recordId = decodeURIComponent(verdictDelMatch[1])
+        const info = db.prepare('DELETE FROM teacher_verdicts WHERE record_id = ?').run(recordId)
+        return json({ cleared: Number(info.changes) || 0, record_id: recordId })
+      }
       if (path === '/verdicts/confidence' && req.method === 'GET') {
         const result = await handleReviewConfidence(new Request(origin + req.url), d1, {
           id: String(sessionUser || 'local-admin'), email: String(sessionUser || 'local-admin'), ruolo: 'admin', trusted: true,
@@ -724,13 +734,20 @@ export function studioServer(
           }
         }
         db.prepare(
-          "INSERT OR IGNORE INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, 'local-only', 'admin', 1, ?)",
+          "INSERT OR IGNORE INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, 'locked:local-only', 'admin', 1, ?)",
         ).run(teacherId, teacherId.includes('@') ? teacherId : `${teacherId}@local.test`, new Date().toISOString())
         const result = await handleTeacherVerdict(new Request(origin + '/api/review/verdict', {
           method: 'POST', body: JSON.stringify({ record_id: recordId, verdict, edited_payload: editedPayload, note }),
         }), d1, { id: teacherId, email: teacherId, ruolo: 'admin', trusted: true })
         const payload = await result.json()
         return json({ ...payload, created_at: new Date().toISOString() }, result.status)
+      }
+      const reportDelMatch = path.match(/^\/reports\/([a-zA-Z0-9_-]+)$/)
+      if (reportDelMatch && req.method === 'DELETE') {
+        const id = decodeURIComponent(reportDelMatch[1])
+        const info = db.prepare('DELETE FROM segnalazioni WHERE id = ?').run(id)
+        if (!info.changes) return json({ error: 'Segnalazione non trovata' }, 404)
+        return json({ deleted: true, id })
       }
       if (path === '/reports') {
         if (post) {

@@ -1,3 +1,4 @@
+import {groupBy} from '../ui/compat.js'
 import {calendar} from './rotation.js'
 // A judgement applies only to the exact revision the reviewer saw.
 export const verdicts=['Da leggere','Sembra corretto','Da correggere','Ambiguo','Livello da verificare','Sospendere']
@@ -17,9 +18,9 @@ export function editorialReport(records,curriculum,notes) {
   const current=new Set(records.map(token))
   const stale=Object.keys(notes).filter(key=>!current.has(key)).length
   const chapters=new Map(curriculum.map(row=>[row.slug,row.chapter]))
-  const levels=Array.from(Map.groupBy(records,r=>r.level),([level,items])=>({
+  const levels=Array.from(groupBy(records,r=>r.level),([level,items])=>({
     level,...summarize(items,notes),
-    chapters:Array.from(Map.groupBy(items,r=>chapters.get(r.slug)),([chapter,rows])=>({
+    chapters:Array.from(groupBy(items,r=>chapters.get(r.slug)),([chapter,rows])=>({
       chapter,...summarize(rows,notes)
     }))
   }))
@@ -28,11 +29,11 @@ export function editorialReport(records,curriculum,notes) {
 
 // Group only when the author supplied a family. No inferred results for old attempts.
 export function studyReport(path,lessons,state) {
-  const byChapter=Map.groupBy(path,r=>r.chapter)
+  const byChapter=groupBy(path,r=>r.chapter)
   const chapters=[]
   for(const [chapter,items] of byChapter) {
     const questions=items.flatMap(r=>lessons[r.slug].questions)
-    const groups=Map.groupBy(questions,q=>q.family||q.id)
+    const groups=groupBy(questions,q=>q.family||q.id)
     const seen=questions.filter(q=>state.attempts[q.id]>0).length
     const frames=[...groups.values()].filter(arr=>arr.some(q=>state.attempts[q.id]>0)).length
     const complete=items.filter(r=>state.scores[r.slug]).length
@@ -56,7 +57,7 @@ export function observe(state,id,ok,now=Date.now()) {
   }
 }
 export function evidence(questions,state) {
-  const groups=Map.groupBy(questions,q=>q.family||q.id)
+  const groups=groupBy(questions,q=>q.family||q.id)
   const first=[],delayed=[]
   for(const items of groups.values()){
     const tried=items.filter(q=>state.attempts[q.id])

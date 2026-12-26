@@ -110,3 +110,24 @@ npm run tracker:sync && npm run verify
 ```
 
 All checks (`studio`, `review-english`, `validate`, `typecheck`, Python `i18n`, Vitest, `audit:public`, and CSS token/select drift checks) must pass before committing.
+
+---
+
+## 6. Multi-Language Assessment Banks (`sources/<iso>/assessments/`)
+
+Every language course uses the same language- and framework-agnostic assessment engine (`scripts/studio/assessment-banks.mjs`):
+
+```bash
+# Scaffold provenance-separated banks (poliglotta-<iso>.json & universalcefr-<iso>.json)
+npm run assessment:init -- --lang de --framework cefr
+npm run assessment:init -- --lang ja --framework jlpt
+npm run assessment:init -- --lang zh --framework hsk
+
+# Validate every assessment bank across all languages
+npm run assessment:check
+
+# Print per-course × per-level × per-type question coverage and gaps
+npm run assessment:stats
+```
+
+Keep original Poliglotta items (`CC BY 4.0`) strictly separate from UniversalCEFR research/partner items (`learner_display_allowed: false` until rights are cleared). The Studio build (`scripts/studio/build.mjs`), SQLite tracker (`question_type_stats`), `docs/SCORECARD.md`, and Admin Scorecard read the same single source of truth automatically.

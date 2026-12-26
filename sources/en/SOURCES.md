@@ -78,6 +78,8 @@ The additional English A1–C2 vocabulary cards, glosses, examples and A1 practi
 
 The German, Spanish and French drafts for `be-positive`, `be-negative` and `be-questions` adapt Poliglotta's own English explanations and preserve their English example lines. Original source: [Poliglotta English A1 explanations](https://github.com/vesta-learning/poliglotta/tree/main/content/en/in/en/taxonomy/foundations), CC BY 4.0. Reuse scope: translated explanations and adapted summary tables under `sources/en/translations/`; no third-party textbook material. These AI-assisted drafts require human linguistic review and remain unpublished as reviewed theory.
 
-## Assessment research
+## Assessment research & separated banks
 
-[Cambridge Exams via UniversalCEFR](https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en), Xia, Kochmar and Briscoe (2016), CC BY-NC-SA 4.0. Bibliographic reference only. No passages, exam questions or answer keys imported. See [UniversalCEFR](../../docs/UNIVERSALCEFR.md) for all corpus credits, review and calibration requirements.
+- **Original Poliglotta multi-format assessment bank (`CC BY 4.0`):** [`sources/en/assessments/poliglotta-en.json`](assessments/poliglotta-en.json) — 180 original items (30 per CEFR level `A1`–`C2`: 10 four-option MCQs, 6 drag-bank multi-gaps, 6 select multi-gaps, 4 typed gaps, and 4 error-identification items) with structured bilingual didactic feedback (`rule`, `why`, `contrast`, `tip`). Schema and renderability validator: [`sources/en/assessments/schema.mjs`](assessments/schema.mjs).
+- **UniversalCEFR separated partner slot (0 items redistributed):** [`sources/en/assessments/universalcefr-en.json`](assessments/universalcefr-en.json) — kept physically separate with `learner_display_allowed: false` pending author permission and rights clarification.
+- [Cambridge Exams via UniversalCEFR](https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en), Xia, Kochmar and Briscoe (2016), CC BY-NC-SA 4.0. Bibliographic reference only. No passages, exam questions or answer keys imported. See [UniversalCEFR](../../docs/UNIVERSALCEFR.md) for all corpus credits, review and calibration requirements.

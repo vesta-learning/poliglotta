@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://poliglotta.org/schemas/level-modules.schema.json",
+  "title": "Poliglotta Course Level Modules",
+  "description": "Per-course vocabulary and curated external listening directory grouped by proficiency level (schema_version 1).",
+  "type": "object",
+  "required": ["schema_version", "vocabulary", "listening"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "vocabulary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id", "word", "pos", "it", "en", "example"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "word": { "type": "string", "minLength": 1 },
+            "pos": { "type": "string", "minLength": 1 },
+            "it": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 },
+            "example": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "listening": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["id", "title", "url", "it", "en"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "title": { "type": "string", "minLength": 1 },
+            "provider": { "type": "string" },
+            "url": { "type": "string", "pattern": "^https://" },
+            "type": { "type": "string" },
+            "category": { "type": "string" },
+            "it": { "type": "string", "minLength": 1 },
+            "en": { "type": "string", "minLength": 1 },
+            "license": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

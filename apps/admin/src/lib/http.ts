@@ -85,3 +85,31 @@ const ROLE_WEIGHTS: Record<UserRole, number> = { student: 1, contributor: 1.5, m
 export function roleVoteWeight(user: AuthUser): number {
   return Math.max(...(user.ruoli ?? [user.ruolo]).map(role => ROLE_WEIGHTS[role]))
 }
+
+export async function revokeUserApiTokens(
+  db: D1Database,
+  userId: string,
+  opts: { agent?: boolean; contributor?: boolean; adminElevation?: boolean } = {},
+): Promise<void> {
+  const { agent = true, contributor = true, adminElevation = true } = opts
+  const now = new Date().toISOString()
+  const stmts: D1PreparedStatement[] = []
+  if (adminElevation) {
+    stmts.push(
+      db
+        .prepare('DELETE FROM admin_elevated_sessions WHERE session_token IN (SELECT token FROM sessioni WHERE user_id = ?)')
+        .bind(userId),
+    )
+  }
+  if (agent) {
+    stmts.push(
+      db.prepare('UPDATE agent_tokens SET revoked_at = ? WHERE created_by = ? AND revoked_at IS NULL').bind(now, userId),
+    )
+  }
+  if (contributor) {
+    stmts.push(
+      db.prepare('UPDATE contributor_tokens SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL').bind(now, userId),
+    )
+  }
+  if (stmts.length) await db.batch(stmts)
+}
