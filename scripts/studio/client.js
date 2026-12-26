@@ -5,7 +5,7 @@ import {readingDock} from '../ui/reading-dock.js'
 import {renderRichBlocks, createAudioButton, setPronunciations} from './rich-content.js'
 import {COURSE_CATALOG, COURSE_LABEL_I18N, COURSE_SOON_I18N, courseBaseLabel} from '../ui/courses.mjs'
 import {STORAGE_KEYS, getApiOrigin, readSessionToken, readWindowFallback, writeWindowFallback, readReadingSettings, readUiLang, writeUiLang} from '../ui/storage.js'
-import {CONTRIBUTE_LABELS, LICENSE_LABELS} from '../ui/footer-copy.mjs'
+import {API_LABELS, CONTRIBUTE_LABELS, LICENSE_LABELS} from '../ui/footer-copy.mjs'
 import {MISSING_LABEL_I18N} from '../ui/locales-meta.js'
 import {UI_STRINGS, CONTRIBUTE_CTA, SNACKBAR_MESSAGES} from './ui-strings.js'
 import {renderLevelHub, renderAssessmentsView, renderVocabularyView, renderListeningView, readFlagMap, saveFlagMap} from './level-hub.js'
@@ -384,12 +384,17 @@ const dlLink=add(footerLinks,'a','','footer-link')
 dlLink.href=isHttp?resolveFromLevel(courseMeta.downloadsHref):courseMeta.downloadsHref
 dlLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}]]))
 const dlLinkText=add(dlLink,'span','Download & Dataset')
+const apiLink=add(footerLinks,'a','','footer-link')
+apiLink.href=sitePrefix+'api/index.html'
+apiLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'m8 6-6 6 6 6'}],['path',{d:'m16 6 6 6-6 6'}],['path',{d:'m14 4-4 16'}]]))
+const apiLinkText=add(apiLink,'span',API_LABELS.it)
 const msLink=add(footerLinks,'a','','footer-link')
 msLink.href=sitePrefix+'mission/index.html'
 msLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['circle',{cx:'12',cy:'12',r:'9'}],['polygon',{points:'16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'}]]))
 add(msLink,'span','Manifesto')
 const contributeLink=add(footerLinks,'a','','footer-link')
 contributeLink.href=sitePrefix+'contribute/index.html'
+contributeLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['ellipse',{cx:'12',cy:'5',rx:'8',ry:'3'}],['path',{d:'M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3'}]]))
 const contributeText=add(contributeLink,'span',CONTRIBUTE_LABELS.it)
 const licenseLink=add(footerLinks,'a','','footer-link')
 licenseLink.href=sitePrefix+'licenses/index.html'
@@ -2220,6 +2225,7 @@ function render() {
   main.dataset.agentPage=state.page
   document.documentElement.lang = state.lang
   document.documentElement.dataset.uiLang = selectedUi
+  apiLinkText.textContent = API_LABELS[selectedUi]
   contributeText.textContent = CONTRIBUTE_LABELS[selectedUi]
   licenseLinkText.textContent = LICENSE_LABELS[selectedUi]
   dlLinkText.textContent = data.localeUi?.[selectedUi]?.downloads || 'Download & Dataset'

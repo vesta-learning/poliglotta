@@ -1,5 +1,5 @@
 // Generates the public Poliglotta Manifesto and License pages.
-import { mkdir, writeFile, readFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { MISSION_COPY } from '../ui/mission-copy.mjs'
 import { ICONS, escapeHtml } from '../ui/html.mjs'
@@ -158,38 +158,17 @@ const PAGE_CSS = `
 }
 `
 
-// The credits file uses headings, paragraphs, lists and source links only.
-function renderCredits(markdown) {
-  function inline(line) {
-    return escapeHtml(line).replace(/\[([^\]]+)\]\((https:\/\/[^)]+|[a-zA-Z0-9_./-]+)\)/g, (_, title, path) => {
-      const url = path.startsWith('https://') ? path : 'https://github.com/vesta-learning/poliglotta/blob/main/' + path
-      return `<a href="${url}">${title}</a>`
-    })
-  }
-  return markdown.trim().split(/\n\n+/).map(block => {
-    if (block.startsWith('# ')) return ''
-    if (block.startsWith('### ')) return `<h4>${inline(block.slice(4))}</h4>`
-    if (block.startsWith('## ')) return `<h3>${inline(block.slice(3))}</h3>`
-    if (block.startsWith('- ')) return '<ul>' + block.split('\n').map(line => '<li>' + inline(line.slice(2)) + '</li>').join('') + '</ul>'
-    return `<p>${inline(block)}</p>`
-  }).join('\n')
-}
-
 export async function exportMissionPage(root = '.') {
   const baseDir = resolve(root)
   const outDir = join(baseDir, 'dist', 'mission')
   await mkdir(outDir, { recursive: true })
-  const credits = await readFile(join(baseDir, 'CONTRIBUTORS.md'), 'utf8')
   const text = MISSION_COPY.it
   const t = (key, tag = 'span') => `<${tag} data-mission="${key}">${escapeHtml(text[key])}</${tag}>`
   const bodyHtml = `<section class="ms-hero">${t('title','h1')}</section>
     <section class="ms-grid">
       <article class="ms-card"><h2>${HEADING_ICONS.mission}${t('mission')}</h2><ul class="ms-list">${['open','privacy','study','independent'].map(k=>t(k,'li')).join('')}</ul></article>
       <article class="ms-card"><h2>${HEADING_ICONS.community}${t('community')}</h2><ul class="ms-list">${['contribute','ranking','portable'].map(k=>t(k,'li')).join('')}</ul></article>
-      <article class="ms-card ms-card-wide"><h2>${HEADING_ICONS.author}${t('author')}</h2>${t('authorBody','p')}${t('thanks','p')}<div class="ms-actions"><a class="ms-btn" href="https://pierspad.com" target="_blank" rel="noopener noreferrer"><img class="footer-avatar" src="../pierspad.webp" alt="" width="18" height="18">${t('visit')}</a><a class="ms-btn" href="https://github.com/vesta-learning/poliglotta/graphs/contributors" target="_blank" rel="noopener noreferrer">${ICONS.github}${t('contributors')}</a></div>
-        <details class="ms-credits"><summary>CONTRIBUTORS.md · EN</summary>
-          <div lang="en" dir="ltr">${renderCredits(credits)}</div>
-        </details>
+      <article class="ms-card ms-card-wide"><h2>${HEADING_ICONS.author}${t('author')}</h2>${t('authorBody','p')}${t('thanks','p')}<div class="ms-actions"><a class="ms-btn" href="https://pierspad.com" target="_blank" rel="noopener noreferrer"><img class="footer-avatar" src="../pierspad.webp" alt="" width="18" height="18">${t('visit')}</a><a class="ms-btn" href="https://github.com/vesta-learning/poliglotta/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener noreferrer">${ICONS.github}${t('contributors')}</a><a class="ms-btn" href="https://github.com/vesta-learning/poliglotta/blob/main/CREDITS.md" target="_blank" rel="noopener noreferrer">${ICONS.credits}<span>CREDITS.md ↗</span></a></div>
       </article>
     </section>`
   const html = await renderStaticPage({
@@ -197,7 +176,7 @@ export async function exportMissionPage(root = '.') {
     title: text.title,
     crumb: 'Manifesto',
     rootPrefix: '..',
-    pageCss: PAGE_CSS + '.ms-credits summary{cursor:pointer;color:var(--accent);font-weight:600;padding-block:1rem}.ms-credits li{margin-block:.45rem}.ms-credits h3{margin-top:1.75rem}',
+    pageCss: PAGE_CSS,
     bodyHtml,
     extraScript: `window.addEventListener('poliglotta:language', function(event) {
       var copy = ${JSON.stringify(MISSION_COPY)}[event.detail]

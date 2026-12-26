@@ -1,12 +1,31 @@
-# <img src="docs/logo.svg" alt="Poliglotta" height="42" align="absmiddle"> Poliglotta
+<h1 align="center">
+  <img src="docs/logo.svg" alt="" height="42" align="absmiddle" /> Poliglotta &nbsp;&nbsp;
+  <a href="https://poliglotta.org">
+    <img src="docs/cta-site.svg" width="225" align="absmiddle" alt="Open poliglotta.org" />
+  </a>
+</h1>
 
-[![CI](https://github.com/vesta-learning/poliglotta/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vesta-learning/poliglotta/actions/workflows/ci.yml) [![Release & Deploy](https://github.com/vesta-learning/poliglotta/actions/workflows/release.yml/badge.svg)](https://github.com/vesta-learning/poliglotta/actions/workflows/release.yml) [![Release](https://img.shields.io/github/v/release/vesta-learning/poliglotta?label=release&sort=semver&cacheSeconds=300)](https://github.com/vesta-learning/poliglotta/releases/latest) [![Site](https://img.shields.io/badge/site-poliglotta.org-152c53)](https://poliglotta.org) [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-176b4f)](docs/LICENSE.md)
+<p align="center">
+  Free, open-source platform to <strong>learn languages</strong> calmly and at your own pace — zero ads, zero paywalls, and no account required.
+</p>
 
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=github&style=flat)](https://github.com/sponsors/pierspad) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-yellow?logo=buymeacoffee)](https://buymeacoffee.com/pierspad) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi)](https://ko-fi.com/pierspad)
+<p align="center">
+  <a href="https://github.com/vesta-learning/poliglotta/actions/workflows/ci.yml"><img src="https://github.com/vesta-learning/poliglotta/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+  <a href="https://github.com/vesta-learning/poliglotta/actions/workflows/release.yml"><img src="https://github.com/vesta-learning/poliglotta/actions/workflows/release.yml/badge.svg" alt="Release &amp; Deploy" /></a>
+  <a href="https://github.com/vesta-learning/poliglotta/releases/latest"><img src="https://img.shields.io/github/v/release/vesta-learning/poliglotta?label=release&sort=semver&cacheSeconds=300" alt="Release" /></a>
+  <a href="docs/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-176b4f" alt="License: MIT + CC BY 4.0" /></a>
+</p>
 
-**Poliglotta** is a free, open-source platform to **learn languages** ([poliglotta.org](https://poliglotta.org)). Study calmly and at your own pace—with zero ads, zero paywalls, and no account required.
+<p align="center">
+  <a href="https://github.com/sponsors/pierspad"><img src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=github&style=flat" alt="GitHub Sponsors" /></a>
+  <a href="https://buymeacoffee.com/pierspad"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-yellow?logo=buymeacoffee" alt="Buy Me a Coffee" /></a>
+  <a href="https://ko-fi.com/pierspad"><img src="https://img.shields.io/badge/Ko--fi-Support-ff5e5b?logo=ko-fi" alt="Ko-fi" /></a>
+</p>
 
-**Want to contribute?** [Open the Kanban](docs/kanban.json) or run `npm run -s kanban -- next`. [Follow the clone-to-PR guide for people and coding agents](CONTRIBUTING.md).
+<p align="center">
+  <strong>Want to contribute?</strong> <a href="docs/kanban.json">Open the Kanban</a> or run <code>npm run -s kanban -- next</code>.
+  <a href="CONTRIBUTING.md">Follow the clone-to-PR guide for people and coding agents</a>.
+</p>
 
 ## What you can do
 
@@ -35,7 +54,8 @@
 | [Scorecard & Roadmap](docs/SCORECARD.md) | Auto-generated translation coverage, rich-content progress, and open tasks. |
 | [Reputation System](docs/REPUTATION.md) | Weighted voting, teacher verdicts, XP, credibility, and avatar rings. |
 | [Licensing Guide](docs/LICENSE.md) | Full dual-license terms (**MIT** for code, **CC BY 4.0** for content & datasets). |
-| [Credits](docs/CREDITS.md) | Teachers, translators, and contributors who help build Poliglotta. |
+| [Contributors](CONTRIBUTORS.md) | Opt-in list of people who directly contribute to Poliglotta. |
+| [Credits](CREDITS.md) | Research references, external resources, and software acknowledgements. |
 | [Agent Instructions](AGENTS.md) | Token-saving tracker workflow, design-token rules, and safety gates. |
 
 ## License

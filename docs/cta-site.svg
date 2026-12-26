@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 88" width="460" height="88" role="img" aria-label="poliglotta.org">
+  <defs>
+    <linearGradient id="pgBtnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d45235"/>
+      <stop offset="55%" stop-color="#ad371e"/>
+      <stop offset="100%" stop-color="#872814"/>
+    </linearGradient>
+    <filter id="pgShadow" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#152c53" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect x="6" y="6" width="448" height="72" rx="36" fill="url(#pgBtnGrad)" stroke="#ffb9a2" stroke-opacity="0.45" stroke-width="2" filter="url(#pgShadow)"/>
+  <circle cx="52" cy="42" r="20" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.52)" stroke-width="2"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="52" cy="42" r="10"/>
+    <path d="M42 42h20"/>
+    <path d="M52 32a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/>
+  </g>
+  <text x="90" y="52" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="31" font-weight="800" fill="#ffffff" letter-spacing="0.4">poliglotta.org</text>
+  <g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+    <path d="M398 34h14v14"/>
+    <path d="M412 34 396 50"/>
+  </g>
+</svg>

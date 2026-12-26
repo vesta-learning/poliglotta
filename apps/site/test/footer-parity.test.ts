@@ -53,11 +53,12 @@ test('staff and public buildSiteFooterLinks expose matching destinations without
   expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/licenses'))).toBe(true)
   expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/downloads'))).toBe(true)
   expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/roadmap'))).toBe(true)
+  expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/api/index.html'))).toBe(true)
 })
 
 test('studio client constructs matching footer links including German level pages', () => {
   const src = readFileSync('scripts/studio/client.js', 'utf8')
-  for (const marker of ['rmLink', 'dlLink', 'msLink', 'contributeLink', 'licenseLink', 'ghLink', 'authorLink']) {
+  for (const marker of ['rmLink', 'dlLink', 'apiLink', 'msLink', 'contributeLink', 'licenseLink', 'ghLink', 'authorLink']) {
     expect(src, `missing Studio footer link: ${marker}`).toContain(marker)
   }
   expect(existsSync('dist/en/a1/index.html')).toBe(true)

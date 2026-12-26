@@ -89,7 +89,7 @@ The local console ranks open reports (+3 each) and current verdicts (suspend +12
 
 ## Public participation pages
 
-The shared footer links to `/licenses/` for the software and content terms. The manifesto credits the [contributors](https://github.com/vesta-learning/poliglotta/graphs/contributors). Roadmap and Studio direct readers to `/contribute/` for human roles, the Git workflow, and the personal-token API workflow. The technical contract remains on `/api/`. A scoped token authenticates a proposal and grants no publishing authority. Keep AI credentials out of prompts and Git.
+The shared footer links to `/licenses/` for the software and content terms and to `/api/` for the open API & LLM integration guide. The manifesto links to [`CONTRIBUTORS.md`](../CONTRIBUTORS.md) for direct project contributors and [`CREDITS.md`](../CREDITS.md) for research, source, and software acknowledgements. Roadmap and Studio direct readers to `/contribute/` for human roles, the Git workflow, and the personal-token API workflow. The technical contract remains on `/api/`. A scoped token authenticates a proposal and grants no publishing authority. Keep AI credentials out of prompts and Git.
 
 ## Storage and recovery
 

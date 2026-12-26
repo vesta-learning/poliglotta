@@ -340,8 +340,12 @@ describe('architectural contracts and invariants', () => {
     expect(licenses).toContain('CC BY 4.0')
     expect(licenses).toContain('MIT')
     expect(mission).not.toContain('id="license"')
-    expect(mission).not.toContain('href="../api/index.html"')
-    expect(mission).toContain('https://github.com/vesta-learning/poliglotta/graphs/contributors')
+    const missionMain = mission.match(/<main>[\s\S]*?<\/main>/)?.[0] || ''
+    expect(missionMain).not.toContain('href="../api/index.html"')
+    expect(mission).toContain('href="../api/index.html"')
+    expect(mission).toContain('https://github.com/vesta-learning/poliglotta/blob/main/CONTRIBUTORS.md')
+    expect(mission).toContain('https://github.com/vesta-learning/poliglotta/blob/main/CREDITS.md')
+    expect(mission).not.toContain('ms-credits')
     expect(mission).toContain('pierspad.com')
     expect(mission).not.toContain('innerHTML')
 
@@ -419,13 +423,23 @@ describe('architectural contracts and invariants', () => {
   })
 })
 
-it('keeps credits available offline and links the three contribution paths', () => {
+it('separates CONTRIBUTORS.md and CREDITS.md, links both from Manifesto, and wires API copy controls', () => {
   const mission = read('dist/mission/index.html')
-  expect(mission).toContain('Joseph Marvin Imperial')
-  expect(mission).toContain('Hermit Dave')
-  expect(mission).not.toContain('blob/main/CONTRIBUTORS.md')
+  expect(mission).toContain('blob/main/CONTRIBUTORS.md')
+  expect(mission).toContain('blob/main/CREDITS.md')
+  expect(mission).not.toContain('<details class="ms-credits">')
+  const credits = read('CREDITS.md')
+  expect(credits).toContain('Joseph Marvin Imperial')
+  expect(credits).toContain('Hermit Dave')
+  const contributors = read('CONTRIBUTORS.md')
+  expect(contributors).toContain('CREDITS.md')
   const api = read('dist/api/index.html')
+  const apiMain = api.match(/<main>[\s\S]*?<\/main>/)?.[0] || ''
   for (const link of ['../index.html','../downloads/index.html','../roadmap/index.html']) expect(api).toContain('href="'+link+'"')
+  expect(apiMain).not.toContain('href="../downloads/index.html"')
+  expect(apiMain).not.toContain('href="../roadmap/index.html"')
+  expect(apiMain).toContain('href="../llms.txt"')
+  expect(apiMain).toContain('data-copy-target="api-cli-example"')
   expect(api).toContain('POLIGLOTTA_TOKEN')
   expect(api).toContain('pg_pat_')
 })

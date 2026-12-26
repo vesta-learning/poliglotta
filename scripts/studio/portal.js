@@ -1,4 +1,4 @@
-import { CONTRIBUTE_LABELS, LICENSE_LABELS } from '../ui/footer-copy.mjs'
+import { API_LABELS, CONTRIBUTE_LABELS, LICENSE_LABELS } from '../ui/footer-copy.mjs'
 import { createVerdictSync } from './verdict-sync.js'
 import { showVerdictConflict } from './conflict-dialog.js'
 import {finalSize} from './assessment.js'
@@ -37,6 +37,8 @@ const localeMeta={
 }
 const choiceUi=localStorage.getItem(STORAGE_KEYS.ui)||localStorage.getItem(STORAGE_KEYS.reviewUi)
 const ui=Object.hasOwn(locales,choiceUi)?choiceUi:'it'
+const apiFooterLabel=document.querySelector('.site-footer [data-key="apiLink"]')
+if(apiFooterLabel)apiFooterLabel.textContent=API_LABELS[ui]
 const contributeFooterLabel=document.querySelector('.site-footer [data-key="contributeLink"]')
 if(contributeFooterLabel)contributeFooterLabel.textContent=CONTRIBUTE_LABELS[ui]
 const licenseFooterLabel=document.querySelector('.site-footer [data-key="licenses"]')

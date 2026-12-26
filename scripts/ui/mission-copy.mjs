@@ -14,7 +14,7 @@ it: [
 'Contenuti didattici e dataset — CC BY 4.0','Puoi tradurre, adattare e distribuire anche a fini commerciali lezioni, esercizi, programmi, traduzioni e dataset originali. Cita Poliglotta e gli autori indicati, collega la licenza e segnala le modifiche. Non imporre ulteriori restrizioni.',
 'Testo completo CC BY 4.0 ↗','Software e codice sorgente — MIT','La licenza MIT copre il codice del sito, Studio, le API, le librerie, la configurazione e gli strumenti di build ed esportazione. Puoi usarlo, modificarlo e venderlo. Conserva l’avviso di copyright e il testo della licenza nelle copie o parti sostanziali.','Testo completo MIT ↗',
 'Le fonti linguistiche e le liste esterne sono documentate nel registro delle attribuzioni con le relative licenze e il loro ambito di utilizzo. Le risorse di terzi mantengono le proprie condizioni. I link agli ascolti non concedono diritti sugli audio o sui testi.',
-'Autore e contributori','Poliglotta è un progetto indipendente ideato e mantenuto da Pierpaolo Spadafora.','Visita pierspad ↗','Contributori su GitHub ↗','Ringraziamo tutte le persone che contribuiscono al progetto.','Studio autonomo: integra le lezioni con libri, podcast e conversazioni reali, seguendo il tuo ritmo.','Contribuisci'
+'Autore e contributori','Poliglotta è un progetto indipendente ideato e mantenuto da Pierpaolo Spadafora.','Visita pierspad ↗','Contributori al progetto ↗','Ringraziamo tutte le persone che contribuiscono al progetto.','Studio autonomo: integra le lezioni con libri, podcast e conversazioni reali, seguendo il tuo ritmo.','Contribuisci'
 ],
 en: [
 'Manifesto','The Poliglotta Manifesto','Our mission','Free, open datasets: a reusable archive of language content, lessons and exercises for every language.',
@@ -27,7 +27,7 @@ en: [
 'Educational content and datasets — CC BY 4.0','You may share and adapt original lessons, exercises, curricula, translations and datasets commercially. Credit Poliglotta and the named authors, link the license and indicate changes. Do not add restrictions.',
 'Full CC BY 4.0 text ↗','Software and source code — MIT','You may use, modify and sell the website code, Studio, APIs, libraries, configuration, build and export tools. Keep the copyright and permission notices in all copies or substantial portions.','Full MIT text ↗',
 'Language sources and external lists are documented in the attribution register with their licenses and reuse scope. We do not copy copyrighted texts or exam banks.',
-'Author and contributors','Poliglotta is an independent project created and maintained by Pierpaolo Spadafora.','Visit pierspad ↗','GitHub contributors ↗','We thank everyone who contributes to the project.','Independent study: supplement the lessons with books, podcasts and real conversations at your own pace.','Contribute'
+'Author and contributors','Poliglotta is an independent project created and maintained by Pierpaolo Spadafora.','Visit pierspad ↗','Project contributors ↗','We thank everyone who contributes to the project.','Independent study: supplement the lessons with books, podcasts and real conversations at your own pace.','Contribute'
 ],
 de: [
 'Manifest','Das Poliglotta-Manifest','Unsere Mission','Freie, offene Datensätze: ein wiederverwendbares Archiv mit Sprachinhalten, Lektionen und Übungen für jede Sprache.',
@@ -40,7 +40,7 @@ de: [
 'Lerninhalte und Datensätze — CC BY 4.0','Lektionen, Erklärungen, Übungen, eigene Häufigkeitslisten und JSON/SQLite-Exporte: Creative Commons Attribution 4.0 International.',
 'Vollständiger CC-BY-4.0-Text ↗','Software und Quellcode — MIT','Weboberfläche, Studio, Build-Skripte, Tracker und Exportwerkzeuge: MIT-Lizenz.','Vollständiger MIT-Text ↗',
 'Sprachquellen und externe Listen sind mit Lizenzen und Nutzungsumfang im Quellenverzeichnis dokumentiert. Urheberrechtlich geschützte Texte oder Prüfungsaufgaben werden nicht kopiert.',
-'Autor und Mitwirkende','Poliglotta ist ein unabhängiges Projekt von Pierpaolo Spadafora, der es entwickelt und pflegt.','pierspad besuchen ↗','Mitwirkende auf GitHub ↗','Wir danken allen, die zum Projekt beitragen.','Selbstständiges Lernen: Ergänze die Lektionen durch Bücher, Podcasts und echte Gespräche in deinem eigenen Tempo.','Mitwirken'
+'Autor und Mitwirkende','Poliglotta ist ein unabhängiges Projekt von Pierpaolo Spadafora, der es entwickelt und pflegt.','pierspad besuchen ↗','Projektmitwirkende ↗','Wir danken allen, die zum Projekt beitragen.','Selbstständiges Lernen: Ergänze die Lektionen durch Bücher, Podcasts und echte Gespräche in deinem eigenen Tempo.','Mitwirken'
 ],
 es: [
 'Manifiesto','Manifiesto de Poliglotta','Nuestra misión','Datos abiertos y gratuitos: un archivo reutilizable de contenidos lingüísticos, lecciones y ejercicios para cada idioma.',
@@ -53,7 +53,7 @@ es: [
 'Contenidos educativos y datos — CC BY 4.0','Lecciones, explicaciones, ejercicios, listas de frecuencia originales y exportaciones JSON/SQLite: Creative Commons Attribution 4.0 International.',
 'Texto completo CC BY 4.0 ↗','Software y código fuente — MIT','Interfaz web, Studio, scripts de compilación, seguimiento y herramientas de exportación: licencia MIT.','Texto completo MIT ↗',
 'Las fuentes lingüísticas y listas externas se documentan en el registro de atribuciones con sus licencias y alcance de uso. No copiamos textos ni bancos de exámenes protegidos.',
-'Autor y colaboradores','Poliglotta es un proyecto independiente creado y mantenido por Pierpaolo Spadafora.','Visitar pierspad ↗','Colaboradores en GitHub ↗','Agradecemos a todas las personas que contribuyen al proyecto.','Estudio autónomo: complementa las lecciones con libros, pódcast y conversaciones reales a tu ritmo.','Contribuir'
+'Autor y colaboradores','Poliglotta es un proyecto independiente creado y mantenido por Pierpaolo Spadafora.','Visitar pierspad ↗','Colaboradores del proyecto ↗','Agradecemos a todas las personas que contribuyen al proyecto.','Estudio autónomo: complementa las lecciones con libros, pódcast y conversaciones reales a tu ritmo.','Contribuir'
 ],
 fr: [
 'Manifeste','Le manifeste de Poliglotta','Notre mission','Données ouvertes et gratuites : une archive réutilisable de contenus linguistiques, de leçons et d’exercices pour chaque langue.',
@@ -66,7 +66,7 @@ fr: [
 'Contenus pédagogiques et données — CC BY 4.0','Leçons, explications, exercices, listes de fréquence originales et exports JSON/SQLite : Creative Commons Attribution 4.0 International.',
 'Texte intégral CC BY 4.0 ↗','Logiciel et code source — MIT','Interface web, Studio, scripts de compilation, suivi et outils d’export : licence MIT.','Texte intégral MIT ↗',
 'Les sources linguistiques et listes externes figurent dans le registre des attributions avec leurs licences et leur périmètre d’utilisation. Aucun texte ni banque d’examens protégés ne sont copiés.',
-'Auteur et contributeurs','Poliglotta est un projet indépendant créé et maintenu par Pierpaolo Spadafora.','Visiter pierspad ↗','Contributeurs sur GitHub ↗','Nous remercions toutes les personnes qui contribuent au projet.','Apprentissage autonome : complète les leçons avec des livres, des podcasts et de vraies conversations à ton rythme.','Contribuer'
+'Auteur et contributeurs','Poliglotta est un projet indépendant créé et maintenu par Pierpaolo Spadafora.','Visiter pierspad ↗','Contributeurs du projet ↗','Nous remercions toutes les personnes qui contribuent au projet.','Apprentissage autonome : complète les leçons avec des livres, des podcasts et de vraies conversations à ton rythme.','Contribuer'
 ],
 pt: [
 'Manifesto','Manifesto da Poliglotta','A nossa missão','Dados abertos e gratuitos: um arquivo reutilizável de conteúdos linguísticos, lições e exercícios para cada língua.',
@@ -79,7 +79,7 @@ pt: [
 'Conteúdos educativos e dados — CC BY 4.0','Lições, explicações, exercícios, listas de frequência originais e exportações JSON/SQLite: Creative Commons Attribution 4.0 International.',
 'Texto completo CC BY 4.0 ↗','Software e código-fonte — MIT','Interface web, Studio, scripts de compilação, acompanhamento e ferramentas de exportação: licença MIT.','Texto completo MIT ↗',
 'As fontes linguísticas e listas externas estão documentadas no registo de atribuições com licenças e âmbito de utilização. Não copiamos textos nem bancos de exames protegidos.',
-'Autor e colaboradores','A Poliglotta é um projeto independente criado e mantido por Pierpaolo Spadafora.','Visitar pierspad ↗','Colaboradores no GitHub ↗','Agradecemos a todas as pessoas que contribuem para o projeto.','Estudo autónomo: complementa as lições com livros, podcasts e conversas reais, ao teu ritmo.','Contribuir'
+'Autor e colaboradores','A Poliglotta é um projeto independente criado e mantido por Pierpaolo Spadafora.','Visitar pierspad ↗','Colaboradores do projeto ↗','Agradecemos a todas as pessoas que contribuem para o projeto.','Estudo autónomo: complementa as lições com livros, podcasts e conversas reais, ao teu ritmo.','Contribuir'
 ],
 nl: [
 'Manifest','Het Poliglotta-manifest','Onze missie','Gratis, open datasets: een herbruikbaar archief met taalinhoud, lessen en oefeningen voor elke taal.',
@@ -92,7 +92,7 @@ nl: [
 'Lesmateriaal en datasets — CC BY 4.0','Lessen, uitleg, oefeningen, eigen frequentielijsten en JSON/SQLite-exports: Creative Commons Attribution 4.0 International.',
 'Volledige CC BY 4.0-tekst ↗','Software en broncode — MIT','Webinterface, Studio, buildscripts, tracker en exporttools: MIT-licentie.','Volledige MIT-tekst ↗',
 'Taalbronnen en externe lijsten staan met hun licenties en gebruiksomvang in het bronnenregister. We kopiëren geen auteursrechtelijk beschermde teksten of examenbanken.',
-'Auteur en bijdragers','Poliglotta is een onafhankelijk project, gemaakt en onderhouden door Pierpaolo Spadafora.','Bezoek pierspad ↗','Bijdragers op GitHub ↗','We bedanken iedereen die bijdraagt aan het project.','Zelfstandig leren: vul de lessen aan met boeken, podcasts en echte gesprekken in je eigen tempo.','Bijdragen'
+'Auteur en bijdragers','Poliglotta is een onafhankelijk project, gemaakt en onderhouden door Pierpaolo Spadafora.','Bezoek pierspad ↗','Projectbijdragers ↗','We bedanken iedereen die bijdraagt aan het project.','Zelfstandig leren: vul de lessen aan met boeken, podcasts en echte gesprekken in je eigen tempo.','Bijdragen'
 ],
 pl: [
 'Manifest','Manifest Poliglotta','Nasza misja','Otwarte i bezpłatne dane: archiwum treści językowych, lekcji i ćwiczeń do ponownego wykorzystania dla każdego języka.',
@@ -105,7 +105,7 @@ pl: [
 'Treści edukacyjne i dane — CC BY 4.0','Lekcje, wyjaśnienia, ćwiczenia, autorskie listy frekwencyjne i eksporty JSON/SQLite: Creative Commons Attribution 4.0 International.',
 'Pełny tekst CC BY 4.0 ↗','Oprogramowanie i kod źródłowy — MIT','Interfejs WWW, Studio, skrypty budowania, narzędzie śledzenia i eksportu: licencja MIT.','Pełny tekst MIT ↗',
 'Źródła językowe i zewnętrzne listy opisano w rejestrze atrybucji wraz z licencjami i zakresem wykorzystania. Nie kopiujemy chronionych tekstów ani banków zadań egzaminacyjnych.',
-'Autor i współtwórcy','Poliglotta to niezależny projekt tworzony i utrzymywany przez Pierpaolo Spadaforę.','Odwiedź pierspad ↗','Współtwórcy na GitHubie ↗','Dziękujemy wszystkim osobom, które współtworzą projekt.','Samodzielna nauka: uzupełniaj lekcje książkami, podcastami i prawdziwymi rozmowami we własnym tempie.','Współtwórz'
+'Autor i współtwórcy','Poliglotta to niezależny projekt tworzony i utrzymywany przez Pierpaolo Spadaforę.','Odwiedź pierspad ↗','Współtwórcy projektu ↗','Dziękujemy wszystkim osobom, które współtworzą projekt.','Samodzielna nauka: uzupełniaj lekcje książkami, podcastami i prawdziwymi rozmowami we własnym tempie.','Współtwórz'
 ],
 ru: [
 'Манифест','Манифест Poliglotta','Наша миссия','Открытые бесплатные данные: архив языковых материалов, уроков и упражнений для любого языка с возможностью повторного использования.',
@@ -118,7 +118,7 @@ ru: [
 'Учебные материалы и данные — CC BY 4.0','Уроки, объяснения, упражнения, авторские частотные списки и экспорт JSON/SQLite: Creative Commons Attribution 4.0 International.',
 'Полный текст CC BY 4.0 ↗','Программы и исходный код — MIT','Веб-интерфейс, Studio, скрипты сборки, трекер и средства экспорта: лицензия MIT.','Полный текст MIT ↗',
 'Языковые источники и внешние списки указаны в реестре атрибуции вместе с лицензиями и условиями использования. Защищённые тексты и банки экзаменационных заданий не копируются.',
-'Автор и участники','Poliglotta — независимый проект, созданный и поддерживаемый Пьерпаоло Спадафорой.','Посетить pierspad ↗','Участники на GitHub ↗','Мы благодарим всех, кто вносит вклад в проект.','Самостоятельное обучение: дополняйте уроки книгами, подкастами и живым общением в своём темпе.','Внести вклад'
+'Автор и участники','Poliglotta — независимый проект, созданный и поддерживаемый Пьерпаоло Спадафорой.','Посетить pierspad ↗','Участники проекта ↗','Мы благодарим всех, кто вносит вклад в проект.','Самостоятельное обучение: дополняйте уроки книгами, подкастами и живым общением в своём темпе.','Внести вклад'
 ],
 tr: [
 'Manifesto','Poliglotta Manifestosu','Misyonumuz','Ücretsiz, açık veri kümeleri: her dil için yeniden kullanılabilir dil içerikleri, dersler ve alıştırmalar arşivi.',
@@ -131,7 +131,7 @@ tr: [
 'Eğitim içerikleri ve veri kümeleri — CC BY 4.0','Dersler, açıklamalar, alıştırmalar, özgün sıklık listeleri ve JSON/SQLite dışa aktarımları: Creative Commons Attribution 4.0 International.',
 'CC BY 4.0 tam metni ↗','Yazılım ve kaynak kodu — MIT','Web arayüzü, Studio, derleme betikleri, takip ve dışa aktarma araçları: MIT lisansı.','MIT tam metni ↗',
 'Dil kaynakları ve harici listeler lisansları ve kullanım kapsamlarıyla atıf kaydında belgelenir. Telifli metinler veya sınav soru bankaları kopyalanmaz.',
-'Yazar ve katkıda bulunanlar','Poliglotta, Pierpaolo Spadafora tarafından oluşturulan ve sürdürülen bağımsız bir projedir.','pierspad’u ziyaret edin ↗','GitHub katkıda bulunanlar ↗','Projeye katkı sağlayan herkese teşekkür ederiz.','Bağımsız öğrenme: dersleri kitaplar, podcast’ler ve gerçek konuşmalarla kendi hızınızda tamamlayın.','Katkıda bulun'
+'Yazar ve katkıda bulunanlar','Poliglotta, Pierpaolo Spadafora tarafından oluşturulan ve sürdürülen bağımsız bir projedir.','pierspad’u ziyaret edin ↗','Proje katkıda bulunanları ↗','Projeye katkı sağlayan herkese teşekkür ederiz.','Bağımsız öğrenme: dersleri kitaplar, podcast’ler ve gerçek konuşmalarla kendi hızınızda tamamlayın.','Katkıda bulun'
 ],
 ar: [
 'البيان','بيان Poliglotta','رسالتنا','بيانات مفتوحة ومجانية: أرشيف قابل لإعادة الاستخدام من المحتوى اللغوي والدروس والتمارين لكل لغة.',
@@ -144,7 +144,7 @@ ar: [
 'المحتوى التعليمي والبيانات — CC BY 4.0','الدروس والشروح والتمارين وقوائم التكرار الأصلية وتصديرات JSON/SQLite: المشاع الإبداعي نَسب المُصنَّف 4.0 دولي.',
 'النص الكامل لـ CC BY 4.0 ↗','البرمجيات والشفرة المصدرية — MIT','واجهة الويب وStudio ونصوص البناء وأدوات التتبع والتصدير: ترخيص MIT.','النص الكامل لـ MIT ↗',
 'تُوثق المصادر اللغوية والقوائم الخارجية في سجل الإسناد مع تراخيصها ونطاق استخدامها. لا ننسخ النصوص أو بنوك الامتحانات المحمية بحقوق النشر.',
-'المؤلف والمساهمون','Poliglotta مشروع مستقل أنشأه ويصونه بييرباولو سبادافورا.','زيارة pierspad ↗','المساهمون على GitHub ↗','نشكر كل من يساهم في المشروع.','التعلم الذاتي: أكمل الدروس بالكتب والبودكاست والمحادثات الحقيقية وفق وتيرتك الخاصة.','ساهم'
+'المؤلف والمساهمون','Poliglotta مشروع مستقل أنشأه ويصونه بييرباولو سبادافورا.','زيارة pierspad ↗','المساهمون في المشروع ↗','نشكر كل من يساهم في المشروع.','التعلم الذاتي: أكمل الدروس بالكتب والبودكاست والمحادثات الحقيقية وفق وتيرتك الخاصة.','ساهم'
 ],
 hi: [
 'घोषणापत्र','Poliglotta का घोषणापत्र','हमारा मिशन','खुले और निःशुल्क डेटासेट: हर भाषा के लिए दोबारा उपयोग योग्य भाषा सामग्री, पाठ और अभ्यास का संग्रह।',
@@ -157,7 +157,7 @@ hi: [
 'शिक्षण सामग्री और डेटासेट — CC BY 4.0','पाठ, व्याख्याएँ, अभ्यास, मौलिक आवृत्ति सूचियाँ और JSON/SQLite निर्यात: क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0 अंतरराष्ट्रीय।',
 'CC BY 4.0 का पूरा पाठ ↗','सॉफ़्टवेयर और स्रोत कोड — MIT','वेब इंटरफ़ेस, Studio, बिल्ड स्क्रिप्ट, ट्रैकर और निर्यात उपकरण: MIT लाइसेंस।','MIT का पूरा पाठ ↗',
 'भाषा स्रोत और बाहरी सूचियाँ उनके लाइसेंस और उपयोग के दायरे सहित श्रेय रजिस्टर में दर्ज हैं। हम कॉपीराइट वाले पाठ या परीक्षा प्रश्न बैंक की नकल नहीं करते।',
-'लेखक और योगदानकर्ता','Poliglotta पियरपाओलो स्पादाफोरा द्वारा बनाया और संचालित एक स्वतंत्र प्रोजेक्ट है।','pierspad पर जाएँ ↗','GitHub पर योगदानकर्ता ↗','हम प्रोजेक्ट में योगदान देने वाले सभी लोगों का धन्यवाद करते हैं।','स्वतंत्र अध्ययन: अपनी गति से किताबों, पॉडकास्ट और वास्तविक बातचीत के साथ पाठों को पूरक बनाएँ।','योगदान दें'
+'लेखक और योगदानकर्ता','Poliglotta पियरपाओलो स्पादाफोरा द्वारा बनाया और संचालित एक स्वतंत्र प्रोजेक्ट है।','pierspad पर जाएँ ↗','प्रोजेक्ट योगदानकर्ता ↗','हम प्रोजेक्ट में योगदान देने वाले सभी लोगों का धन्यवाद करते हैं।','स्वतंत्र अध्ययन: अपनी गति से किताबों, पॉडकास्ट और वास्तविक बातचीत के साथ पाठों को पूरक बनाएँ।','योगदान दें'
 ],
 ja: [
 'マニフェスト','Poliglottaのマニフェスト','私たちの使命','無料のオープンデータ：あらゆる言語の教材、レッスン、練習問題を再利用できるアーカイブ。',
@@ -170,7 +170,7 @@ ja: [
 '教材とデータセット — CC BY 4.0','レッスン、説明、練習問題、独自の頻度リスト、JSON/SQLiteエクスポート：クリエイティブ・コモンズ 表示 4.0 国際。',
 'CC BY 4.0の全文 ↗','ソフトウェアとソースコード — MIT','ウェブ画面、Studio、ビルドスクリプト、トラッカー、エクスポートツール：MITライセンス。','MITの全文 ↗',
 '言語資料と外部リストは、ライセンスと利用範囲とともに出典一覧に記録しています。著作権で保護された文章や試験問題集はコピーしません。',
-'作者と貢献者','PoliglottaはPierpaolo Spadaforaが制作・保守する独立したプロジェクトです。','pierspadを見る ↗','GitHubの貢献者 ↗','プロジェクトに貢献するすべての方に感謝します。','自律的な学習：本やポッドキャスト、実際の会話も取り入れ、自分のペースで学びましょう。','貢献する'
+'作者と貢献者','PoliglottaはPierpaolo Spadaforaが制作・保守する独立したプロジェクトです。','pierspadを見る ↗','プロジェクトの貢献者 ↗','プロジェクトに貢献するすべての方に感謝します。','自律的な学習：本やポッドキャスト、実際の会話も取り入れ、自分のペースで学びましょう。','貢献する'
 ],
 ko: [
 '선언문','Poliglotta 선언문','우리의 사명','무료 개방형 데이터: 모든 언어의 학습 자료, 수업, 연습 문제를 재사용할 수 있는 아카이브.',
@@ -183,7 +183,7 @@ ko: [
 '교육 자료와 데이터 — CC BY 4.0','수업, 설명, 연습 문제, 자체 빈도 목록, JSON/SQLite 내보내기: 크리에이티브 커먼즈 저작자표시 4.0 국제.',
 'CC BY 4.0 전문 ↗','소프트웨어와 소스 코드 — MIT','웹 인터페이스, Studio, 빌드 스크립트, 추적 및 내보내기 도구: MIT 라이선스.','MIT 전문 ↗',
 '언어 자료와 외부 목록은 라이선스 및 사용 범위와 함께 출처 기록에 명시합니다. 저작권으로 보호되는 글이나 시험 문제 은행은 복사하지 않습니다.',
-'제작자와 기여자','Poliglotta는 Pierpaolo Spadafora가 만들고 유지하는 독립 프로젝트입니다.','pierspad 방문 ↗','GitHub 기여자 ↗','프로젝트에 기여하는 모든 분께 감사드립니다.','자율 학습: 책, 팟캐스트, 실제 대화를 활용하여 자신의 속도로 학습을 이어가세요.','기여하기'
+'제작자와 기여자','Poliglotta는 Pierpaolo Spadafora가 만들고 유지하는 독립 프로젝트입니다.','pierspad 방문 ↗','프로젝트 기여자 ↗','프로젝트에 기여하는 모든 분께 감사드립니다.','자율 학습: 책, 팟캐스트, 실제 대화를 활용하여 자신의 속도로 학습을 이어가세요.','기여하기'
 ],
 zh: [
 '宣言','Poliglotta 宣言','我们的使命','免费开放的数据：为每种语言提供可重复使用的语言资料、课程和练习档案。',
@@ -196,7 +196,7 @@ zh: [
 '教学内容与数据集 — CC BY 4.0','课程、解释、练习、原创词频表和 JSON/SQLite 导出：知识共享署名 4.0 国际许可。',
 'CC BY 4.0 全文 ↗','软件与源代码 — MIT','网页界面、Studio、构建脚本、跟踪及导出工具：MIT 许可。','MIT 全文 ↗',
 '语言来源和外部列表均在署名记录中注明许可及使用范围。我们不复制受版权保护的文本或考试题库。',
-'作者与贡献者','Poliglotta 是由 Pierpaolo Spadafora 创建并维护的独立项目。','访问 pierspad ↗','GitHub 贡献者 ↗','感谢每一位为项目作出贡献的人。','自主学习：结合书籍、播客和真实对话，按自己的节奏补充课程学习。','参与贡献'
+'作者与贡献者','Poliglotta 是由 Pierpaolo Spadafora 创建并维护的独立项目。','访问 pierspad ↗','项目贡献者 ↗','感谢每一位为项目作出贡献的人。','自主学习：结合书籍、播客和真实对话，按自己的节奏补充课程学习。','参与贡献'
 ],
 }
 /** @type {Record<string, Record<string, string>>} */

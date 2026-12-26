@@ -33,3 +33,21 @@ export const CONTRIBUTE_LABELS = {
   "ko": "기여하기",
   "zh": "参与贡献"
 }
+
+export const API_LABELS = {
+  "it": "API & Integrazione",
+  "en": "API & Integration",
+  "de": "API & Integration",
+  "es": "API e Integración",
+  "fr": "API & Intégration",
+  "pt": "API e Integração",
+  "nl": "API & Integratie",
+  "pl": "API i integracja",
+  "ru": "API и интеграция",
+  "tr": "API ve Entegrasyon",
+  "ar": "API والتكامل",
+  "hi": "API और एकीकरण",
+  "ja": "API と連携",
+  "ko": "API 및 연동",
+  "zh": "API 与集成"
+}

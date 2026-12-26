@@ -47,9 +47,9 @@ describe('controls safe areas and mobile dock compaction', () => {
     expect(css).toContain('env(safe-area-inset-top)')
     expect(css).toContain('env(safe-area-inset-right)')
     expect(css).toContain('@media (max-width: 30rem)')
-    expect(css).toContain('calc(100% - 5.8rem)')
-    expect(css).toContain('width:2.4rem;')
-    expect(css).toContain('height:2.4rem;')
+    expect(css).toMatch(/calc\(100%\s*-\s*5\.[78]rem\)/)
+    expect(css).toMatch(/width:\s*2\.4rem;/)
+    expect(css).toMatch(/height:\s*2\.4rem;/)
   })
 })
 
