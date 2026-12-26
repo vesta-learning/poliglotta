@@ -49,6 +49,9 @@ const PAGE_CSS = `
 .ac-qr-host { display: grid; gap: 0.65rem; }
 .ac-qr-wrap { display: inline-flex; padding: 0.6rem; border-radius: 0.6rem; border: 1px solid var(--rule); background: #fff; width: fit-content; }
 .ac-qr-svg { display: block; }
+.ac-manual-meta { color: var(--muted); font: 500 0.78rem/1.45 var(--font-mono); }
+.ac-top-callout { margin: 0 0 1.15rem; }
+.ac-zt-box { border-top: 1px solid var(--rule); padding-top: 0.85rem; margin-top: 0.25rem; display: grid; gap: 0.55rem; }
 .ac-status { margin: 0; font-size: 0.86rem; color: var(--muted); }
 .ac-status:empty { display: none; }
 .ac-status.is-ok { color: var(--good); font-weight: 600; }

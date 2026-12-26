@@ -26,8 +26,10 @@ import { handleCreaSegnalazione, handleListSegnalazioni, handleRisolviSegnalazio
 import { handleListRevisions, handleRollbackByAuthor, handleRollbackRevision } from './routes/revisions.ts'
 import {
   handleAdminElevateComplete,
+  handleAdminElevateExchange,
   handleAdminElevateStart,
   handleChangePassword,
+  handleChangeUsername,
   handleDeleteMyAccount,
   handleLogoutAll,
   handleRotateRecoveryCode,
@@ -206,6 +208,11 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
       return await handleAdminElevateComplete(req, env)
     }
+    if (path === '/api/auth/admin-elevate/exchange' && method === 'POST') {
+      const rl = await checkRateLimit(env.DB, 'admin-elevate-exchange', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
+      if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
+      return await handleAdminElevateExchange(req, env)
+    }
 
     const auth = await autentica(req, env.DB)
     const utente = auth?.user ?? null
@@ -300,17 +307,23 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
       return await handleChangePassword(req, env.DB, utente, sessionToken)
     }
+    if (path === '/api/me/username' && method === 'POST') {
+      if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+      const rl = await checkRateLimit(env.DB, 'me-username', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
+      if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
+      return await handleChangeUsername(req, env.DB, utente, sessionToken)
+    }
     if (path === '/api/me/recovery-code' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'me-recovery', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleRotateRecoveryCode(req, env.DB, utente)
+      return await handleRotateRecoveryCode(req, env.DB, utente, sessionToken)
     }
     if (path === '/api/me/totp/setup' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'totp-setup', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleTotpSetup(req, env.DB, utente)
+      return await handleTotpSetup(req, env.DB, utente, sessionToken)
     }
     if (path === '/api/me/totp/verify' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
@@ -322,7 +335,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'totp-disable', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleTotpDisable(req, env.DB, utente)
+      return await handleTotpDisable(req, env.DB, utente, sessionToken)
     }
     if (path === '/api/me/profile' && (method === 'PUT' || method === 'POST')) {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })

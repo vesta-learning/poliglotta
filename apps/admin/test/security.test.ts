@@ -309,3 +309,219 @@ test('Cloudflare Zero Trust Access gates admin mutations while leaving students 
 
   sql.close()
 })
+
+test('Zero Trust mode=login auto-bootstraps sole admin, exchanges one-time code, and allows elevated credential recovery', async () => {
+  const { sql, DB } = createTestDb()
+  const { env, signJwt } = await makeAccessFixture('admin@example.org')
+  const runtime = { DB, ...env }
+
+  // Missing or wrong-email JWT is rejected
+  const noJwt = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/admin-elevate?mode=login'),
+    runtime,
+  )
+  expect(noJwt.status).toBe(403)
+  const wrongJwt = await signJwt({ email: 'intruder@example.org' })
+  const badLogin = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/admin-elevate?mode=login', {
+      headers: { 'Cf-Access-Jwt-Assertion': wrongJwt },
+    }),
+    runtime,
+  )
+  expect(badLogin.status).toBe(403)
+
+  // Valid JWT auto-bootstraps the sole admin (no default password in DB)
+  const validJwt = await signJwt()
+  const ztRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/admin-elevate?mode=login', {
+      headers: { 'Cf-Access-Jwt-Assertion': validJwt },
+    }),
+    runtime,
+  )
+  expect(ztRes.status).toBe(302)
+  const location = ztRes.headers.get('Location') || ''
+  const match = location.match(/^https:\/\/poliglotta\.org\/account\/#zt_code=([a-f0-9]{64})$/)
+  expect(match).not.toBeNull()
+  const code = match![1]!
+
+  // One-time exchange succeeds and returns elevated admin session
+  const exRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/admin-elevate/exchange', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code }),
+    }),
+    runtime,
+  )
+  expect(exRes.status).toBe(200)
+  const ex = (await exRes.json()) as {
+    token: string
+    admin_elevated: boolean
+    user: { id: string; username: string; email: string; ruoli: string[] }
+  }
+  expect(ex.admin_elevated).toBe(true)
+  expect(ex.user.username).toBe('admin')
+  expect(ex.user.ruoli).toContain('admin')
+
+  // Code cannot be exchanged twice
+  const exReuse = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/admin-elevate/exchange', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code }),
+    }),
+    runtime,
+  )
+  expect(exReuse.status).toBe(400)
+
+  // /api/me reports has_password: false before setting a personal password
+  const meBefore = (await (
+    await worker.fetch(
+      new Request('https://staff.poliglotta.org/api/me', {
+        headers: { Authorization: `Bearer ${ex.token}` },
+      }),
+      runtime,
+    )
+  ).json()) as { user: { security: { has_password: boolean; admin_zt_verified: boolean } } }
+  expect(meBefore.user.security.has_password).toBe(false)
+  expect(meBefore.user.security.admin_zt_verified).toBe(true)
+
+  // Elevated admin sets password without current_password
+  const setPw = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/password', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${ex.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ new_password: 'brand-new-admin-pass' }),
+    }),
+    runtime,
+  )
+  expect(setPw.status).toBe(200)
+
+  // Elevated admin changes username without password (rejects invalid)
+  const badUn = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/username', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${ex.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'a!' }),
+    }),
+    runtime,
+  )
+  expect(badUn.status).toBe(400)
+  const okUn = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/username', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${ex.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'chief_admin' }),
+    }),
+    runtime,
+  )
+  expect(okUn.status).toBe(200)
+  expect(await okUn.json()).toEqual({ ok: true, username: 'chief_admin' })
+
+  // Duplicate username returns 409
+  const regOther = (await (
+    await worker.fetch(
+      new Request('https://staff.poliglotta.org/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: 'regular_user', password: 'password-1234' }),
+      }),
+      runtime,
+    )
+  ).json()) as { token: string }
+  const dupUn = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/username', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${ex.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'regular_user' }),
+    }),
+    runtime,
+  )
+  expect(dupUn.status).toBe(409)
+
+  // Non-elevated user still requires password for username/password/totp/recovery changes
+  for (const [path, payload] of [
+    ['/api/me/username', { username: 'new_regular' }],
+    ['/api/me/password', { new_password: 'other-password-99' }],
+    ['/api/me/totp/setup', {}],
+    ['/api/me/totp/disable', {}],
+    ['/api/me/recovery-code', {}],
+  ] as const) {
+    const res = await worker.fetch(
+      new Request(`https://staff.poliglotta.org${path}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${regOther.token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }),
+      runtime,
+    )
+    expect(res.status).toBe(401)
+  }
+
+  // Elevated admin can start/verify/disable TOTP and rotate recovery code without old password or lost phone
+  const setupRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/totp/setup', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${ex.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    }),
+    runtime,
+  )
+  expect(setupRes.status).toBe(200)
+  const setupData = (await setupRes.json()) as { secret: string }
+  const codeNow = await totpCodeWebCrypto(setupData.secret)
+  expect(
+    (
+      await worker.fetch(
+        new Request('https://staff.poliglotta.org/api/me/totp/verify', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${ex.token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: codeNow }),
+        }),
+        runtime,
+      )
+    ).status,
+  ).toBe(200)
+  const rotRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/recovery-code', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${ex.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    }),
+    runtime,
+  )
+  expect(rotRes.status).toBe(200)
+  expect(((await rotRes.json()) as { recovery_code: string }).recovery_code).toMatch(/^PG-/)
+  const disRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/totp/disable', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${ex.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    }),
+    runtime,
+  )
+  expect(disRes.status).toBe(200)
+
+  // Normal login with new username & password works, and non-elevated session requires password for changes
+  const normalLoginRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier: 'chief_admin', password: 'brand-new-admin-pass' }),
+    }),
+    runtime,
+  )
+  expect(normalLoginRes.status).toBe(200)
+  const normalAdmin = (await normalLoginRes.json()) as { token: string }
+  const blockedNoPw = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/username', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${normalAdmin.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'another_admin' }),
+    }),
+    runtime,
+  )
+  expect(blockedNoPw.status).toBe(401)
+
+  sql.close()
+})

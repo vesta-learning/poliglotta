@@ -67,6 +67,10 @@ if (root) {
     return rings[Math.max(0, Math.min(rings.length - 1, (Number(level) || 1) - 1))]
   }
 
+  function formatBase32Manual(secret) {
+    return String(secret || '').toUpperCase().replace(/[^A-Z2-7]/g, '').replace(/(.{4})/g, '$1 ').trim()
+  }
+
   async function api(path, opts = {}) {
     const session = readSession()
     const headers = { ...(opts.headers || {}) }
@@ -167,7 +171,7 @@ if (root) {
     home.href = '../index.html'
   }
 
-  function renderGuestAuth(initialTab = 'login') {
+  function renderGuestAuth(initialTab = 'login', flashError = '') {
     root.replaceChildren()
     const hero = el(root, 'section', '', 'ac-hero')
     el(hero, 'h1', t('Area privata', 'Private account'))
@@ -181,6 +185,10 @@ if (root) {
     )
 
     const card = el(root, 'section', '', 'ac-card ac-auth-card')
+    if (flashError) {
+      const errBanner = el(card, 'p', flashError, 'ac-status is-error')
+      errBanner.setAttribute('role', 'alert')
+    }
     const tabs = el(card, 'div', '', 'ac-tabs')
     let activeTab = initialTab
     const formHost = el(card, 'div')
@@ -389,19 +397,45 @@ if (root) {
     }
 
     renderForm()
+
+    const ztBox = el(card, 'div', '', 'ac-zt-box')
+    el(
+      ztBox,
+      'small',
+      t(
+        'Sei l’amministratore? Accesso diretto / ripristino protetto da Cloudflare Zero Trust (nessuna password predefinita).',
+        'Are you the administrator? Direct sign-in / recovery protected by Cloudflare Zero Trust (no default password).',
+      ),
+      'ac-muted',
+    )
+    const ztLink = el(
+      ztBox,
+      'a',
+      t('Accesso / Ripristino Admin (Cloudflare Zero Trust) →', 'Admin Sign in / Recovery (Cloudflare Zero Trust) →'),
+      'ac-btn',
+    )
+    ztLink.href = getApiOrigin() + '/api/auth/admin-elevate?mode=login'
   }
 
-  function renderDashboard(user) {
+  function renderDashboard(user, flashMessage = '') {
     root.replaceChildren()
     const sec = user.security || {}
     const rep = user.reputation || {}
     const roles = Array.isArray(user.ruoli) ? user.ruoli : [user.ruolo || 'student']
     const displayName = user.username ? '@' + user.username : user.email
     const initial = String(user.username || user.email || '?').slice(0, 1).toUpperCase()
+    const ztBypass = Boolean(sec.admin_zt_verified)
+    const hasPassword = sec.has_password !== false
+    const hasRealEmail = user.email && !String(user.email).endsWith('@users.poliglotta.local')
 
     const hero = el(root, 'section', '', 'ac-hero')
     el(hero, 'h1', t('Area privata', 'Private account'))
     el(hero, 'p', t('Gestisci profilo, sicurezza, 2FA (TOTP), sessioni, token LLM ed eliminazione dell’account.', 'Manage your profile, security, TOTP 2FA, sessions, LLM tokens, and account deletion.'))
+
+    if (flashMessage) {
+      const topNote = el(root, 'p', flashMessage, 'ac-callout ac-top-callout')
+      topNote.setAttribute('role', 'status')
+    }
 
     const grid = el(root, 'div', '', 'ac-grid')
 
@@ -412,10 +446,25 @@ if (root) {
     avatar.setAttribute('aria-hidden', 'true')
     const idMeta = el(idTop, 'div', '', 'ac-identity-meta')
     el(idMeta, 'h2', displayName)
+    if (hasRealEmail) el(idMeta, 'small', user.email, 'ac-muted')
     const badges = el(idMeta, 'div', '', 'ac-badges')
     for (const r of roles) el(badges, 'span', r, 'ac-pill')
     el(badges, 'span', `Lv. ${rep.level || 1} · ${rep.xp || 0} XP`, 'ac-pill')
     el(badges, 'span', sec.totp_enabled ? t('2FA attiva', '2FA active') : t('2FA non attiva', '2FA off'), 'ac-pill ' + (sec.totp_enabled ? 'is-good' : 'is-warn'))
+    if (sec.admin_zt_verified) {
+      el(badges, 'span', t('Zero Trust verificato', 'Zero Trust verified'), 'ac-pill is-good')
+    }
+    if (!hasPassword) {
+      el(
+        idCard,
+        'p',
+        t(
+          'Non hai ancora una password personale impostata su questo account. Impostala ora nella scheda Sicurezza qui sotto.',
+          'No personal password is set on this account yet. Set one in the Security card below.',
+        ),
+        'ac-callout',
+      )
+    }
 
     const idActions = el(idTop, 'div', '', 'ac-identity-actions')
     if (hasStaffRole(user)) {
@@ -526,12 +575,17 @@ if (root) {
 
     if (!sec.totp_enabled) {
       const setupForm = el(totpBox, 'form', '', 'ac-form')
-      const pwLbl = el(setupForm, 'label', t('Password attuale per attivare la 2FA', 'Current password to enable 2FA'))
-      const pwInp = el(pwLbl, 'input')
-      pwInp.type = 'password'
-      pwInp.required = true
-      pwInp.autocomplete = 'current-password'
-      const startBtn = el(setupForm, 'button', t('Attiva 2FA (TOTP)', 'Enable 2FA (TOTP)'), 'ac-btn is-primary')
+      let pwInp = null
+      if (ztBypass) {
+        el(setupForm, 'small', t('Sessione Zero Trust attiva: non serve la password attuale per configurare la 2FA.', 'Zero Trust session active: current password is not required to set up 2FA.'), 'ac-muted')
+      } else {
+        const pwLbl = el(setupForm, 'label', t('Password attuale per attivare la 2FA', 'Current password to enable 2FA'))
+        pwInp = el(pwLbl, 'input')
+        pwInp.type = 'password'
+        pwInp.required = true
+        pwInp.autocomplete = 'current-password'
+      }
+      const startBtn = el(setupForm, 'button', ztBypass ? t('Avvia configurazione 2FA (TOTP)', 'Start 2FA (TOTP) setup') : t('Attiva 2FA (TOTP)', 'Enable 2FA (TOTP)'), 'ac-btn is-primary')
       startBtn.type = 'submit'
       const qrHost = el(totpBox, 'div', '', 'ac-qr-host')
       qrHost.hidden = true
@@ -541,28 +595,41 @@ if (root) {
         startBtn.disabled = true
         setStatus(totpStatus, '')
         try {
-          const out = await api('/api/me/totp/setup', { method: 'POST', body: { password: pwInp.value } })
+          const out = await api('/api/me/totp/setup', {
+            method: 'POST',
+            body: pwInp ? { password: pwInp.value } : {},
+          })
           if (!out.ok) {
             setStatus(totpStatus, out.data?.error || t('Impossibile avviare 2FA.', 'Unable to start 2FA.'), 'error')
             return
           }
-          pwInp.value = ''
+          if (pwInp) pwInp.value = ''
           setupForm.hidden = true
           qrHost.hidden = false
           qrHost.replaceChildren()
           el(qrHost, 'p', t('1. Scansiona il codice QR con la tua app (generato 100% in locale nel browser):', '1. Scan the QR code with your app (generated 100% locally in your browser):'))
           const qrWrap = el(qrHost, 'div', '', 'ac-qr-wrap')
           qrWrap.append(renderOfflineQrSvg(out.data.otpauth_uri))
-          el(qrHost, 'small', t('Oppure inserisci manualmente il segreto Base32:', 'Or enter the Base32 secret manually:'), 'ac-muted')
+          el(qrHost, 'small', t('Se il QR non funziona, inserisci manualmente questa chiave Base32:', 'If QR scanning fails, enter this Base32 key manually:'), 'ac-muted')
           const secretRow = el(qrHost, 'div', '', 'ac-copy-row')
-          const secretEl = el(secretRow, 'code', out.data.secret, 'ac-code-box')
+          const secretEl = el(secretRow, 'code', formatBase32Manual(out.data.secret), 'ac-code-box')
           secretEl.dir = 'ltr'
-          const copySecret = el(secretRow, 'button', t('Copia', 'Copy'), 'ac-btn')
+          const copySecret = el(secretRow, 'button', t('Copia chiave', 'Copy key'), 'ac-btn')
           copySecret.type = 'button'
           copySecret.onclick = () => {
             navigator.clipboard?.writeText(out.data.secret)
-            copySecret.textContent = t('Copiato', 'Copied')
+            copySecret.textContent = t('Copiata', 'Copied')
+            setTimeout(() => { copySecret.textContent = t('Copia chiave', 'Copy key') }, 1600)
           }
+          el(
+            qrHost,
+            'small',
+            t(
+              'Parametri manuali: Tipo TOTP (basato sul tempo) · 6 cifre · 30s · SHA-1 · Emittente: Poliglotta',
+              'Manual settings: Type TOTP (time-based) · 6 digits · 30s · SHA-1 · Issuer: Poliglotta',
+            ),
+            'ac-manual-meta',
+          )
 
           const verifyForm = el(qrHost, 'form', '', 'ac-form')
           const codeLbl = el(verifyForm, 'label', t('2. Inserisci il codice a 6 cifre generato dall’app:', '2. Enter the 6-digit code shown in your app:'))
@@ -586,7 +653,7 @@ if (root) {
                 setStatus(totpStatus, vr.data?.error || t('Codice non valido.', 'Invalid code.'), 'error')
                 return
               }
-              await loadAccount()
+              await loadAccount(t('2FA (TOTP) attivata correttamente.', '2FA (TOTP) enabled successfully.'))
             } finally {
               verifyBtn.disabled = false
             }
@@ -599,20 +666,31 @@ if (root) {
       }
     } else {
       const disForm = el(totpBox, 'form', '', 'ac-form')
-      el(disForm, 'p', t('La tua app di autenticazione TOTP è attiva ad ogni accesso.', 'Your TOTP authenticator app is required on every login.'), 'ac-muted')
-      const pwLbl = el(disForm, 'label', t('Password attuale', 'Current password'))
-      const pwInp = el(pwLbl, 'input')
-      pwInp.type = 'password'
-      pwInp.required = true
-      pwInp.autocomplete = 'current-password'
-      const codeLbl = el(disForm, 'label', t('Codice TOTP a 6 cifre', '6-digit TOTP code'))
-      const codeInp = el(codeLbl, 'input')
-      codeInp.type = 'text'
-      codeInp.inputMode = 'numeric'
-      codeInp.pattern = '[0-9]{6}'
-      codeInp.maxLength = 6
-      codeInp.required = true
-      codeInp.autocomplete = 'one-time-code'
+      el(
+        disForm,
+        'p',
+        ztBypass
+          ? t('Sessione Zero Trust attiva: puoi disattivare la 2FA anche se hai perso l’app di autenticazione.', 'Zero Trust session active: you can disable 2FA even if you lost your authenticator app.')
+          : t('La tua app di autenticazione TOTP è attiva ad ogni accesso.', 'Your TOTP authenticator app is required on every login.'),
+        'ac-muted',
+      )
+      let pwInp = null
+      let codeInp = null
+      if (!ztBypass) {
+        const pwLbl = el(disForm, 'label', t('Password attuale', 'Current password'))
+        pwInp = el(pwLbl, 'input')
+        pwInp.type = 'password'
+        pwInp.required = true
+        pwInp.autocomplete = 'current-password'
+        const codeLbl = el(disForm, 'label', t('Codice TOTP a 6 cifre', '6-digit TOTP code'))
+        codeInp = el(codeLbl, 'input')
+        codeInp.type = 'text'
+        codeInp.inputMode = 'numeric'
+        codeInp.pattern = '[0-9]{6}'
+        codeInp.maxLength = 6
+        codeInp.required = true
+        codeInp.autocomplete = 'one-time-code'
+      }
       const disBtn = el(disForm, 'button', t('Disattiva 2FA', 'Disable 2FA'), 'ac-btn')
       disBtn.type = 'submit'
       disForm.onsubmit = async (e) => {
@@ -621,33 +699,87 @@ if (root) {
         try {
           const out = await api('/api/me/totp/disable', {
             method: 'POST',
-            body: { password: pwInp.value, totp_code: codeInp.value.trim() },
+            body: ztBypass ? {} : { password: pwInp.value, totp_code: codeInp.value.trim() },
           })
           if (!out.ok) {
             setStatus(totpStatus, out.data?.error || t('Impossibile disattivare 2FA.', 'Unable to disable 2FA.'), 'error')
             return
           }
-          await loadAccount()
+          await loadAccount(t('2FA (TOTP) disattivata.', '2FA (TOTP) disabled.'))
         } finally {
           disBtn.disabled = false
         }
       }
     }
 
-    // Password change
+    // Username change
+    const unSec = el(secCard, 'details', '', 'ac-details')
+    el(unSec, 'summary', t('Cambia username', 'Change username'))
+    const unForm = el(unSec, 'form', '', 'ac-form')
+    el(
+      unForm,
+      'small',
+      t('Username attuale: ', 'Current username: ') + (user.username ? '@' + user.username : t('nessuno', 'none')),
+      'ac-muted',
+    )
+    const newUn = el(el(unForm, 'label', t('Nuovo username (3–30 caratteri: a-z, 0-9, _, -)', 'New username (3–30 chars: a-z, 0-9, _, -)')), 'input')
+    newUn.type = 'text'; newUn.required = true; newUn.pattern = '[a-zA-Z0-9_-]{3,30}'; newUn.autocomplete = 'username'
+    newUn.value = user.username || ''
+    let unPw = null
+    let unTotp = null
+    if (ztBypass) {
+      el(unForm, 'small', t('Sessione Zero Trust attiva: non serve la vecchia password.', 'Zero Trust session active: old password not required.'), 'ac-muted')
+    } else {
+      unPw = el(el(unForm, 'label', t('Password attuale', 'Current password')), 'input')
+      unPw.type = 'password'; unPw.required = true; unPw.autocomplete = 'current-password'
+      if (sec.totp_enabled) {
+        unTotp = el(el(unForm, 'label', t('Codice TOTP (6 cifre)', 'TOTP code (6 digits)')), 'input')
+        unTotp.type = 'text'; unTotp.inputMode = 'numeric'; unTotp.pattern = '[0-9]{6}'; unTotp.maxLength = 6; unTotp.required = true
+      }
+    }
+    const unBtn = el(unForm, 'button', t('Salva username', 'Save username'), 'ac-btn')
+    unBtn.type = 'submit'
+    const unStatus = el(unSec, 'p', '', 'ac-status')
+    unForm.onsubmit = async (e) => {
+      e.preventDefault()
+      unBtn.disabled = true
+      try {
+        const out = await api('/api/me/username', {
+          method: 'POST',
+          body: {
+            username: newUn.value.trim().replace(/^@+/, ''),
+            ...(unPw ? { password: unPw.value } : {}),
+            ...(unTotp ? { totp_code: unTotp.value.trim() } : {}),
+          },
+        })
+        if (out.ok) {
+          await loadAccount(t(`Username aggiornato a @${out.data.username}.`, `Username updated to @${out.data.username}.`))
+        } else {
+          setStatus(unStatus, out.data?.error || t('Errore.', 'Error.'), 'error')
+        }
+      } finally { unBtn.disabled = false }
+    }
+
+    // Password set / change
     const pwSec = el(secCard, 'details', '', 'ac-details')
-    el(pwSec, 'summary', t('Cambia password', 'Change password'))
+    if (!hasPassword) pwSec.open = true
+    el(pwSec, 'summary', hasPassword ? t('Cambia password', 'Change password') : t('Imposta password', 'Set password'))
     const pwForm = el(pwSec, 'form', '', 'ac-form')
-    const curPw = el(el(pwForm, 'label', t('Password attuale', 'Current password')), 'input')
-    curPw.type = 'password'; curPw.required = true; curPw.autocomplete = 'current-password'
+    let curPw = null
+    let pwTotp = null
+    if (ztBypass) {
+      el(pwForm, 'small', t('Sessione Zero Trust attiva: non serve la vecchia password.', 'Zero Trust session active: old password not required.'), 'ac-muted')
+    } else {
+      curPw = el(el(pwForm, 'label', t('Password attuale', 'Current password')), 'input')
+      curPw.type = 'password'; curPw.required = true; curPw.autocomplete = 'current-password'
+    }
     const newPw = el(el(pwForm, 'label', t('Nuova password (min. 8 caratteri)', 'New password (min. 8 chars)')), 'input')
     newPw.type = 'password'; newPw.required = true; newPw.minLength = 8; newPw.autocomplete = 'new-password'
-    let pwTotp = null
-    if (sec.totp_enabled) {
+    if (!ztBypass && sec.totp_enabled) {
       pwTotp = el(el(pwForm, 'label', t('Codice TOTP (6 cifre)', 'TOTP code (6 digits)')), 'input')
       pwTotp.type = 'text'; pwTotp.inputMode = 'numeric'; pwTotp.pattern = '[0-9]{6}'; pwTotp.maxLength = 6; pwTotp.required = true
     }
-    const pwBtn = el(pwForm, 'button', t('Aggiorna password', 'Update password'), 'ac-btn')
+    const pwBtn = el(pwForm, 'button', hasPassword ? t('Aggiorna password', 'Update password') : t('Salva nuova password', 'Save new password'), 'ac-btn')
     pwBtn.type = 'submit'
     const pwStatus = el(pwSec, 'p', '', 'ac-status')
     pwForm.onsubmit = async (e) => {
@@ -657,14 +789,16 @@ if (root) {
         const out = await api('/api/me/password', {
           method: 'POST',
           body: {
-            current_password: curPw.value,
+            ...(curPw ? { current_password: curPw.value } : {}),
             new_password: newPw.value,
             ...(pwTotp ? { totp_code: pwTotp.value.trim() } : {}),
           },
         })
         if (out.ok) {
-          curPw.value = ''; newPw.value = ''; if (pwTotp) pwTotp.value = ''
-          setStatus(pwStatus, t('Password aggiornata. Le altre sessioni sono state chiuse.', 'Password updated. All other sessions were closed.'), 'ok')
+          if (curPw) curPw.value = ''
+          newPw.value = ''
+          if (pwTotp) pwTotp.value = ''
+          await loadAccount(t('Password aggiornata. Le altre sessioni sono state chiuse.', 'Password updated. All other sessions were closed.'))
         } else {
           setStatus(pwStatus, out.data?.error || t('Errore.', 'Error.'), 'error')
         }
@@ -675,12 +809,17 @@ if (root) {
     const recSec = el(secCard, 'details', '', 'ac-details')
     el(recSec, 'summary', t('Rigenera codice di recupero', 'Regenerate recovery code'))
     const recForm = el(recSec, 'form', '', 'ac-form')
-    const recPw = el(el(recForm, 'label', t('Password attuale', 'Current password')), 'input')
-    recPw.type = 'password'; recPw.required = true
+    let recPw = null
     let recTotp = null
-    if (sec.totp_enabled) {
-      recTotp = el(el(recForm, 'label', t('Codice TOTP (6 cifre)', 'TOTP code (6 digits)')), 'input')
-      recTotp.type = 'text'; recTotp.inputMode = 'numeric'; recTotp.pattern = '[0-9]{6}'; recTotp.maxLength = 6; recTotp.required = true
+    if (ztBypass) {
+      el(recForm, 'small', t('Sessione Zero Trust attiva: non serve la vecchia password.', 'Zero Trust session active: old password not required.'), 'ac-muted')
+    } else {
+      recPw = el(el(recForm, 'label', t('Password attuale', 'Current password')), 'input')
+      recPw.type = 'password'; recPw.required = true
+      if (sec.totp_enabled) {
+        recTotp = el(el(recForm, 'label', t('Codice TOTP (6 cifre)', 'TOTP code (6 digits)')), 'input')
+        recTotp.type = 'text'; recTotp.inputMode = 'numeric'; recTotp.pattern = '[0-9]{6}'; recTotp.maxLength = 6; recTotp.required = true
+      }
     }
     const recBtn = el(recForm, 'button', t('Genera nuovo codice PG-…', 'Generate new PG-… code'), 'ac-btn')
     recBtn.type = 'submit'
@@ -691,13 +830,17 @@ if (root) {
       try {
         const out = await api('/api/me/recovery-code', {
           method: 'POST',
-          body: { password: recPw.value, ...(recTotp ? { totp_code: recTotp.value.trim() } : {}) },
+          body: {
+            ...(recPw ? { password: recPw.value } : {}),
+            ...(recTotp ? { totp_code: recTotp.value.trim() } : {}),
+          },
         })
         if (!out.ok) {
           setStatus(recOut, out.data?.error || t('Errore.', 'Error.'), 'error')
           return
         }
-        recPw.value = ''; if (recTotp) recTotp.value = ''
+        if (recPw) recPw.value = ''
+        if (recTotp) recTotp.value = ''
         recOut.replaceChildren()
         const row = el(recOut, 'div', '', 'ac-copy-row')
         el(row, 'code', out.data.recovery_code, 'ac-code-box').dir = 'ltr'
@@ -851,7 +994,34 @@ if (root) {
     }
   }
 
-  async function loadAccount() {
+  async function loadAccount(flashMessage = '') {
+    const ztMatch = String(location.hash || '').match(/^#zt_code=([a-f0-9]{64})$/)
+    if (ztMatch) {
+      history.replaceState(null, '', location.pathname + location.search)
+      root.replaceChildren()
+      el(root, 'p', t('Verifica accesso Cloudflare Zero Trust in corso…', 'Verifying Cloudflare Zero Trust sign-in…'), 'ac-muted')
+      try {
+        const ex = await api('/api/auth/admin-elevate/exchange', {
+          method: 'POST',
+          auth: false,
+          body: { code: ztMatch[1] },
+        })
+        if (!ex.ok || !ex.data?.token) {
+          renderGuestAuth('login', ex.data?.error || t('Codice Zero Trust scaduto o non valido.', 'Zero Trust code expired or invalid.'))
+          return
+        }
+        writeSession(ex.data)
+        await loadAccount(
+          t(
+            'Accesso Admin Zero Trust verificato — puoi ora impostare o aggiornare username, password, codice di recupero e 2FA (TOTP).',
+            'Zero Trust admin sign-in verified — you can now set or update your username, password, recovery code, and 2FA (TOTP).',
+          ),
+        )
+      } catch {
+        renderGuestAuth('login', t('API non raggiungibile.', 'API unreachable.'))
+      }
+      return
+    }
     const session = readSession()
     if (!session) {
       renderGuestAuth(new URLSearchParams(location.search).get('tab') || 'login')
@@ -872,9 +1042,9 @@ if (root) {
       }
       // Keep local session metadata synced (roles, username)
       writeSession({ ...session, user: { ...session.user, ...out.data.user } })
-      renderDashboard(out.data.user)
+      renderDashboard(out.data.user, flashMessage)
     } catch {
-      renderDashboard(session.user || { username: 'offline', ruolo: 'student' })
+      renderDashboard(session.user || { username: 'offline', ruolo: 'student' }, flashMessage)
     }
   }
 

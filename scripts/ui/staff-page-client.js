@@ -508,6 +508,7 @@ if (root) {
         t('Accedi con il tuo account Poliglotta per aprire gli strumenti staff assegnati al tuo ruolo.', 'Sign in with your Poliglotta account to open the staff tools assigned to your role.'),
         [
           [t('Vai all’accesso →', 'Go to Sign in →'), '../account/index.html?next=staff', true],
+          [t('Accesso Admin (Zero Trust) →', 'Admin Sign in (Zero Trust) →'), getApiOrigin() + '/api/auth/admin-elevate?mode=login', false],
           [t('Pagina iniziale', 'Home'), '../index.html', false],
         ],
       )

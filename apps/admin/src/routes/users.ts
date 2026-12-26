@@ -227,7 +227,7 @@ export async function handleGetMe(
 ): Promise<Response> {
   const row = await db
     .prepare(
-      `SELECT u.id, u.email, u.ruolo, u.trusted,
+      `SELECT u.id, u.email, u.password_hash, u.ruolo, u.trusted,
               p.username, p.public_profile, p.website_url, p.github_url, p.linkedin_url, p.bio, p.recovery_hash, l.studying, l.known,
               r.credibility, r.xp, r.votes_aligned, r.votes_misaligned, r.teacher_agreements,
               t.enabled AS totp_enabled
@@ -242,6 +242,7 @@ export async function handleGetMe(
     .first<{
       id: string
       email: string
+      password_hash: string
       ruolo: UserRole
       trusted: number
       username: string | null
@@ -296,9 +297,11 @@ export async function handleGetMe(
       reputation,
       security: {
         totp_enabled: Boolean(row.totp_enabled),
+        has_password: Boolean(row.password_hash && !row.password_hash.startsWith('locked:')),
         has_recovery_code: Boolean(row.recovery_hash),
         admin_access_required: adminAccessRequired,
         admin_elevated: adminAccessRequired ? elevation.elevated : isAdmin,
+        admin_zt_verified: elevation.elevated,
         admin_elevated_until: elevation.expiresAt,
       },
     },

@@ -3,14 +3,26 @@
  * recovery code rotation, logout-all, self-service account deletion,
  * and Cloudflare Zero Trust Access admin elevation.
  */
-import { isAdminAccessConfigured, verifyCloudflareAccessJwt, type AccessEnv } from '../access.ts'
-import { generaSalt, hashPassword, verificaPassword } from '../auth.ts'
-import { hasRole, randomHex, readJsonObject, sha256Hex, type AuthUser } from '../lib/http.ts'
+import { isAdminAccessConfigured, isSessionAdminElevated, verifyCloudflareAccessJwt, type AccessEnv } from '../access.ts'
+import { generaSalt, generaToken, hashPassword, verificaPassword } from '../auth.ts'
+import { assignedRoles, hasRole, randomHex, readJsonObject, sha256Hex, type AuthUser, type UserRole } from '../lib/http.ts'
 import { buildOtpAuthUri, generateBase32Secret, verifyTotpWebCrypto } from '../totp.ts'
-import { deleteOrAnonymizeUser, generateRecoveryCode, normalizeRecoveryCode } from './users.ts'
+import { deleteOrAnonymizeUser, generateRecoveryCode, normalizeRecoveryCode, SESSION_TTL_MS } from './users.ts'
 
 const ELEVATION_NONCE_TTL_MS = 5 * 60 * 1000
+const EXCHANGE_CODE_TTL_MS = 2 * 60 * 1000
 const ELEVATION_SESSION_TTL_MS = 8 * 60 * 60 * 1000
+const USERNAME_RE = /^[a-z0-9_-]{3,30}$/
+
+async function isAdminElevatedBypass(
+  db: D1Database,
+  utente: AuthUser,
+  sessionToken: string | null,
+): Promise<boolean> {
+  if (!hasRole(utente, 'admin') || !sessionToken) return false
+  const elev = await isSessionAdminElevated(db, sessionToken)
+  return elev.elevated
+}
 
 async function loadPasswordAndProfile(db: D1Database, userId: string) {
   return await db
@@ -77,11 +89,14 @@ export async function handleTotpSetup(
   req: Request,
   db: D1Database,
   utente: AuthUser,
+  sessionToken: string | null = null,
 ): Promise<Response> {
   const body = await readJsonObject(req)
   const password = typeof body?.password === 'string' ? body.password : ''
   const user = await loadPasswordAndProfile(db, utente.id)
-  if (!user || !(await verifyCurrentPassword(user.password_hash, password))) {
+  if (!user) return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  const bypass = await isAdminElevatedBypass(db, utente, sessionToken)
+  if (!bypass && !(await verifyCurrentPassword(user.password_hash, password))) {
     return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
   }
   const existing = await db
@@ -148,15 +163,20 @@ export async function handleTotpDisable(
   req: Request,
   db: D1Database,
   utente: AuthUser,
+  sessionToken: string | null = null,
 ): Promise<Response> {
   const body = await readJsonObject(req)
   const password = typeof body?.password === 'string' ? body.password : ''
   const user = await loadPasswordAndProfile(db, utente.id)
-  if (!user || !(await verifyCurrentPassword(user.password_hash, password))) {
-    return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
+  if (!user) return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  const bypass = await isAdminElevatedBypass(db, utente, sessionToken)
+  if (!bypass) {
+    if (!(await verifyCurrentPassword(user.password_hash, password))) {
+      return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
+    }
+    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code ?? body?.code)
+    if (!totpCheck.ok) return totpCheck.response
   }
-  const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code ?? body?.code)
-  if (!totpCheck.ok) return totpCheck.response
   await db.prepare('DELETE FROM user_totp WHERE user_id = ?').bind(utente.id).run()
   return Response.json({ enabled: false })
 }
@@ -174,11 +194,15 @@ export async function handleChangePassword(
     return Response.json({ error: 'La nuova password deve avere tra 8 e 128 caratteri' }, { status: 400 })
   }
   const user = await loadPasswordAndProfile(db, utente.id)
-  if (!user || !(await verifyCurrentPassword(user.password_hash, currentPassword))) {
-    return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
+  if (!user) return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  const bypass = await isAdminElevatedBypass(db, utente, currentSessionToken)
+  if (!bypass) {
+    if (!(await verifyCurrentPassword(user.password_hash, currentPassword))) {
+      return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
+    }
+    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code)
+    if (!totpCheck.ok) return totpCheck.response
   }
-  const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code)
-  if (!totpCheck.ok) return totpCheck.response
 
   const salt = generaSalt()
   const newHash = await hashPassword(newPassword, salt)
@@ -192,19 +216,72 @@ export async function handleChangePassword(
   return Response.json({ ok: true })
 }
 
+export async function handleChangeUsername(
+  req: Request,
+  db: D1Database,
+  utente: AuthUser,
+  sessionToken: string | null = null,
+): Promise<Response> {
+  const body = await readJsonObject(req)
+  const rawUsername = typeof body?.username === 'string' ? body.username : ''
+  const username = rawUsername.trim().toLowerCase().replace(/^@+/, '')
+  if (!USERNAME_RE.test(username)) {
+    return Response.json(
+      { error: 'Username non valido: usare 3-30 caratteri (a-z, 0-9, _, -)' },
+      { status: 400 },
+    )
+  }
+  const user = await loadPasswordAndProfile(db, utente.id)
+  if (!user) return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  const bypass = await isAdminElevatedBypass(db, utente, sessionToken)
+  if (!bypass) {
+    const password = typeof body?.password === 'string' ? body.password : ''
+    if (!(await verifyCurrentPassword(user.password_hash, password))) {
+      return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
+    }
+    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code)
+    if (!totpCheck.ok) return totpCheck.response
+  }
+
+  const taken = await db
+    .prepare('SELECT user_id FROM user_profiles WHERE LOWER(username) = ? AND user_id != ?')
+    .bind(username, utente.id)
+    .first<{ user_id: string }>()
+  if (taken) {
+    return Response.json({ error: 'Username già in uso' }, { status: 409 })
+  }
+
+  const now = new Date().toISOString()
+  await db
+    .prepare(
+      `INSERT INTO user_profiles (user_id, username, public_profile, updated_at)
+       VALUES (?, ?, 0, ?)
+       ON CONFLICT(user_id) DO UPDATE SET username = excluded.username, updated_at = excluded.updated_at`,
+    )
+    .bind(utente.id, username, now)
+    .run()
+
+  return Response.json({ ok: true, username })
+}
+
 export async function handleRotateRecoveryCode(
   req: Request,
   db: D1Database,
   utente: AuthUser,
+  sessionToken: string | null = null,
 ): Promise<Response> {
   const body = await readJsonObject(req)
   const password = typeof body?.password === 'string' ? body.password : ''
   const user = await loadPasswordAndProfile(db, utente.id)
-  if (!user || !(await verifyCurrentPassword(user.password_hash, password))) {
-    return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
+  if (!user) return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  const bypass = await isAdminElevatedBypass(db, utente, sessionToken)
+  if (!bypass) {
+    if (!(await verifyCurrentPassword(user.password_hash, password))) {
+      return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
+    }
+    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code)
+    if (!totpCheck.ok) return totpCheck.response
   }
-  const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code)
-  if (!totpCheck.ok) return totpCheck.response
 
   const recoveryCode = generateRecoveryCode()
   const recoveryHash = await sha256Hex(normalizeRecoveryCode(recoveryCode))
@@ -316,11 +393,94 @@ export async function handleAdminElevateComplete(
   env: AccessEnv & { DB: D1Database },
 ): Promise<Response> {
   const siteOrigin = (env.SITE_ORIGIN || 'https://poliglotta.org').replace(/\/+$/, '')
+  const url = new URL(req.url)
+
+  // Direct Zero Trust admin login & emergency credential recovery (no default password).
+  if (url.searchParams.get('mode') === 'login') {
+    if (!isAdminAccessConfigured(env)) {
+      return Response.json({ error: 'Cloudflare Zero Trust non configurato sul Worker' }, { status: 403 })
+    }
+    const jwtCheck = await verifyCloudflareAccessJwt(req, env)
+    if (!jwtCheck.ok) {
+      return Response.json({ error: jwtCheck.reason }, { status: 403 })
+    }
+
+    let adminRow = await env.DB.prepare(
+      `SELECT id, email, ruolo, trusted
+       FROM utenti
+       WHERE ruolo = 'admin' AND LOWER(email) = ? AND id NOT IN (SELECT editor FROM suspended_editors)
+       LIMIT 1`,
+    )
+      .bind(jwtCheck.email.toLowerCase())
+      .first<{ id: string; email: string; ruolo: string; trusted: number }>()
+
+    if (!adminRow) {
+      adminRow = await env.DB.prepare(
+        `SELECT id, email, ruolo, trusted
+         FROM utenti
+         WHERE ruolo = 'admin' AND id NOT IN (SELECT editor FROM suspended_editors)
+         ORDER BY created_at ASC
+         LIMIT 1`,
+      ).first<{ id: string; email: string; ruolo: string; trusted: number }>()
+    }
+
+    const nowIso = new Date().toISOString()
+    if (!adminRow) {
+      const id = 'u-' + crypto.randomUUID()
+      const takenAdmin = await env.DB.prepare('SELECT user_id FROM user_profiles WHERE LOWER(username) = ?')
+        .bind('admin')
+        .first<{ user_id: string }>()
+      const username = takenAdmin ? `admin-${id.slice(2, 6)}` : 'admin'
+      await env.DB.batch([
+        env.DB.prepare(
+          "INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, 'locked:zt-bootstrap', 'admin', 1, ?)",
+        ).bind(id, jwtCheck.email, nowIso),
+        env.DB.prepare(
+          'INSERT INTO user_profiles (user_id, username, public_profile, updated_at) VALUES (?, ?, 0, ?)',
+        ).bind(id, username, nowIso),
+      ])
+      adminRow = { id, email: jwtCheck.email, ruolo: 'admin', trusted: 1 }
+    }
+
+    const sessionToken = generaToken()
+    const sessionExpiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString()
+    const elevatedUntil = new Date(Date.now() + ELEVATION_SESSION_TTL_MS).toISOString()
+    const exchangeCode = randomHex(32)
+    const exchangeExpiresAt = new Date(Date.now() + EXCHANGE_CODE_TTL_MS).toISOString()
+
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM admin_elevations WHERE expires_at <= ?').bind(nowIso),
+      env.DB.prepare('INSERT INTO sessioni (token, user_id, expires_at) VALUES (?, ?, ?)').bind(
+        sessionToken,
+        adminRow.id,
+        sessionExpiresAt,
+      ),
+      env.DB.prepare(
+        `INSERT INTO admin_elevated_sessions (session_token, verified_email, verified_at, expires_at)
+         VALUES (?, ?, ?, ?)
+         ON CONFLICT(session_token) DO UPDATE SET
+           verified_email = excluded.verified_email,
+           verified_at = excluded.verified_at,
+           expires_at = excluded.expires_at`,
+      ).bind(sessionToken, jwtCheck.email, nowIso, elevatedUntil),
+      env.DB.prepare(
+        'INSERT INTO admin_elevations (nonce, session_token, user_id, expires_at) VALUES (?, ?, ?, ?)',
+      ).bind(exchangeCode, sessionToken, adminRow.id, exchangeExpiresAt),
+    ])
+
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: `${siteOrigin}/account/#zt_code=${exchangeCode}`,
+        'Cache-Control': 'no-store',
+      },
+    })
+  }
+
   if (!isAdminAccessConfigured(env)) {
     return new Response(null, { status: 302, headers: { Location: `${siteOrigin}/staff/` } })
   }
 
-  const url = new URL(req.url)
   const nonce = (url.searchParams.get('nonce') || '').trim()
   if (!/^[a-f0-9]{64}$/.test(nonce)) {
     return Response.json({ error: 'Nonce di elevazione non valido' }, { status: 400 })
@@ -358,4 +518,67 @@ export async function handleAdminElevateComplete(
     status: 302,
     headers: { Location: `${siteOrigin}/staff/?elevated=1` },
   })
+}
+
+export async function handleAdminElevateExchange(
+  req: Request,
+  env: AccessEnv & { DB: D1Database },
+): Promise<Response> {
+  const body = await readJsonObject(req)
+  const code = typeof body?.code === 'string' ? body.code.trim() : ''
+  if (!/^[a-f0-9]{64}$/.test(code)) {
+    return Response.json({ error: 'Codice di accesso non valido' }, { status: 400 })
+  }
+
+  const row = await env.DB.prepare(
+    'DELETE FROM admin_elevations WHERE nonce = ? RETURNING session_token, user_id, expires_at',
+  )
+    .bind(code)
+    .first<{ session_token: string; user_id: string; expires_at: string }>()
+
+  if (!row || !(Date.parse(row.expires_at) > Date.now())) {
+    return Response.json({ error: 'Codice di accesso scaduto o già usato' }, { status: 400 })
+  }
+
+  const userRow = await env.DB.prepare(
+    `SELECT s.expires_at, u.id, u.email, u.ruolo, u.trusted, p.username
+     FROM sessioni s
+     JOIN utenti u ON u.id = s.user_id
+     LEFT JOIN user_profiles p ON p.user_id = u.id
+     WHERE s.token = ? AND u.id NOT IN (SELECT editor FROM suspended_editors)`,
+  )
+    .bind(row.session_token)
+    .first<{
+      expires_at: string
+      id: string
+      email: string
+      ruolo: UserRole
+      trusted: number
+      username: string | null
+    }>()
+
+  if (!userRow || !(Date.parse(userRow.expires_at) > Date.now())) {
+    return Response.json({ error: 'Sessione non valida o scaduta' }, { status: 401 })
+  }
+
+  const ruoli = await assignedRoles(env.DB, userRow)
+  if (!ruoli.includes('admin')) {
+    return Response.json({ error: 'Accesso riservato all’amministratore' }, { status: 403 })
+  }
+
+  return Response.json(
+    {
+      token: row.session_token,
+      expiresAt: userRow.expires_at,
+      admin_elevated: true,
+      user: {
+        id: userRow.id,
+        email: userRow.email,
+        username: userRow.username ?? null,
+        ruolo: userRow.ruolo,
+        ruoli,
+      },
+    },
+    { headers: { 'Cache-Control': 'no-store' } },
+  )
 }
