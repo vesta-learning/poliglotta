@@ -1,5 +1,6 @@
 ---
 import { LICENSE_LABELS } from '../../../../scripts/ui/footer-copy.mjs'
+import { FOOTER_CSS } from '../../../../scripts/ui/footer-css.mjs'
 import {pilcrow} from "../../../../scripts/ui/brand.mjs"
 import '../stili/globale.css'
 import { creaT, ID_STRINGHE, infoLingua, via, type Stringhe } from '../i18n.ts'
@@ -28,6 +29,7 @@ const infoStudiata = studiata ? infoLingua(studiata) : null
     {descrizione && <meta name="description" content={descrizione} />}
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style is:global set:html={FOOTER_CSS} />
   </head>
   <body data-veicolare={veicolare} data-studiata={studiata}>
     <header class="testata">

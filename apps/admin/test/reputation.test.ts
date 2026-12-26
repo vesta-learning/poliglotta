@@ -375,13 +375,14 @@ test('RBAC enforces 401 unauthenticated and 403 for non-reviewers, and admin HTM
     expect((await call('/api/review/queue', { token: tok })).status).toBe(200)
   }
 
-  // Admin HTML tab + buttons + zero innerHTML
-  const html = await (await call('/admin')).text()
-  expect(html).toContain('Revisione linguistica')
-  expect(html).toContain('Conferma: è giusto')
-  expect(html).toContain('È sbagliato')
-  expect(html).toContain('Modifica')
-  expect(html).not.toContain('innerHTML')
+  // Worker /admin redirects to unified /staff/ which includes Revisione linguistica without innerHTML
+  const redir = await call('/admin')
+  expect(redir.status).toBe(302)
+  expect(redir.headers.get('Location')).toBe('https://poliglotta.org/staff/')
+  const { readFileSync } = await import('node:fs')
+  const staffSrc = readFileSync('scripts/ui/staff-page-client.js', 'utf8')
+  expect(staffSrc).toContain('Revisione linguistica')
+  expect(staffSrc).not.toContain('innerHTML')
 
   sql.close()
 })

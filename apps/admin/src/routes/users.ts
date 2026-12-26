@@ -1,4 +1,5 @@
 import { PROGRESS_CATALOG_V1, packCloudProgress, unpackCloudProgress } from '@poliglotta/core'
+import { isAdminAccessConfigured, isSessionAdminElevated, type AccessEnv } from '../access.ts'
 import { generaSalt, generaToken, hashPassword } from '../auth.ts'
 import type { Env } from './auth.ts'
 import { formatReputation } from './reputation.ts'
@@ -31,7 +32,7 @@ export function generateRecoveryCode(): string {
   return `PG-${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8, 12)}-${raw.slice(12, 16)}`
 }
 
-function normalizeRecoveryCode(code: string): string {
+export function normalizeRecoveryCode(code: string): string {
   return code.trim().toUpperCase().replace(/\s+/g, '')
 }
 
@@ -201,6 +202,7 @@ export async function handleRecoverAccount(req: Request, env: Env): Promise<Resp
       now,
       row.id,
     ),
+    env.DB.prepare('DELETE FROM user_totp WHERE user_id = ?').bind(row.id),
     env.DB.prepare('DELETE FROM sessioni WHERE user_id = ?').bind(row.id),
     env.DB.prepare('INSERT INTO sessioni (token, user_id, expires_at) VALUES (?, ?, ?)').bind(
       token,
@@ -217,16 +219,23 @@ export async function handleRecoverAccount(req: Request, env: Env): Promise<Resp
   })
 }
 
-export async function handleGetMe(db: D1Database, utente: AuthUser): Promise<Response> {
+export async function handleGetMe(
+  db: D1Database,
+  utente: AuthUser,
+  env: AccessEnv = {},
+  sessionToken: string | null = null,
+): Promise<Response> {
   const row = await db
     .prepare(
       `SELECT u.id, u.email, u.ruolo, u.trusted,
-              p.username, p.public_profile, p.website_url, p.github_url, p.linkedin_url, p.bio, l.studying, l.known,
-              r.credibility, r.xp, r.votes_aligned, r.votes_misaligned, r.teacher_agreements
+              p.username, p.public_profile, p.website_url, p.github_url, p.linkedin_url, p.bio, p.recovery_hash, l.studying, l.known,
+              r.credibility, r.xp, r.votes_aligned, r.votes_misaligned, r.teacher_agreements,
+              t.enabled AS totp_enabled
        FROM utenti u
        LEFT JOIN user_profiles p ON p.user_id = u.id
        LEFT JOIN user_reputation r ON r.user_id = u.id
        LEFT JOIN profile_languages l ON l.user_id = u.id
+       LEFT JOIN user_totp t ON t.user_id = u.id
        WHERE u.id = ?`,
     )
     .bind(utente.id)
@@ -241,6 +250,7 @@ export async function handleGetMe(db: D1Database, utente: AuthUser): Promise<Res
       github_url: string | null
       linkedin_url: string | null
       bio: string | null
+      recovery_hash: string | null
       studying: string | null
       known: string | null
       credibility: number | null
@@ -248,6 +258,7 @@ export async function handleGetMe(db: D1Database, utente: AuthUser): Promise<Res
       votes_aligned: number | null
       votes_misaligned: number | null
       teacher_agreements: number | null
+      totp_enabled: number | null
     }>()
 
   if (!row) {
@@ -261,13 +272,19 @@ export async function handleGetMe(db: D1Database, utente: AuthUser): Promise<Res
     votes_misaligned: row.votes_misaligned ?? 0,
     teacher_agreements: row.teacher_agreements ?? 0,
   })
+  const ruoli = await assignedRoles(db, row)
+  const isAdmin = ruoli.includes('admin')
+  const adminAccessRequired = isAdmin && isAdminAccessConfigured(env)
+  const elevation = isAdmin
+    ? await isSessionAdminElevated(db, sessionToken)
+    : { elevated: false, expiresAt: null }
 
   return Response.json({
     user: {
       id: row.id,
       email: row.email,
       ruolo: row.ruolo,
-      ruoli: await assignedRoles(db, row),
+      ruoli,
       trusted: Boolean(row.trusted),
       username: row.username ?? null,
       public_profile: Boolean(row.public_profile),
@@ -277,6 +294,13 @@ export async function handleGetMe(db: D1Database, utente: AuthUser): Promise<Res
       bio: row.bio ?? null,
       ...(row.studying ? { languages: { studying: JSON.parse(row.studying), known: JSON.parse(row.known || "[]") } } : {}),
       reputation,
+      security: {
+        totp_enabled: Boolean(row.totp_enabled),
+        has_recovery_code: Boolean(row.recovery_hash),
+        admin_access_required: adminAccessRequired,
+        admin_elevated: adminAccessRequired ? elevation.elevated : isAdmin,
+        admin_elevated_until: elevation.expiresAt,
+      },
     },
   })
 }
@@ -653,31 +677,16 @@ export async function handleAdminGetUserActivity(
   )
 }
 
-export async function handleAdminDeleteUser(
-  userId: string,
+export async function deleteOrAnonymizeUser(
   db: D1Database,
-  utente: AuthUser,
-): Promise<Response> {
-  if (!hasRole(utente, 'admin')) {
-    return Response.json({ error: 'Permessi admin richiesti' }, { status: 403 })
-  }
-  if (userId === utente.id) {
-    return Response.json({ error: 'Non puoi eliminare il tuo stesso account admin' }, { status: 400 })
-  }
-
-  const target = await db
-    .prepare('SELECT id, ruolo FROM utenti WHERE id = ?')
-    .bind(userId)
-    .first<{ id: string; ruolo: UserRole }>()
-
-  if (!target) {
-    return Response.json({ error: 'Utente non trovato' }, { status: 404 })
-  }
-  if (target.ruolo === 'admin') {
-    return Response.json({ error: 'Non puoi eliminare un altro account admin' }, { status: 403 })
-  }
-
+  userId: string,
+  actorId: string,
+  reason: string,
+): Promise<{ deleted: string; mode: 'hard' | 'anonymized' }> {
   await db.batch([
+    db.prepare('DELETE FROM admin_elevations WHERE user_id = ?').bind(userId),
+    db.prepare('DELETE FROM admin_elevated_sessions WHERE session_token IN (SELECT token FROM sessioni WHERE user_id = ?)').bind(userId),
+    db.prepare('DELETE FROM user_totp WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM sessioni WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM user_roles WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM user_profiles WHERE user_id = ?').bind(userId),
@@ -706,18 +715,51 @@ export async function handleAdminDeleteUser(
   if (hasHistory) {
     const now = new Date().toISOString()
     await db
-      .prepare("UPDATE utenti SET email = ?, password_hash = 'deleted', ruolo = 'student', trusted = 0 WHERE id = ?")
+      .prepare("UPDATE utenti SET email = ?, password_hash = 'locked:deleted', ruolo = 'student', trusted = 0 WHERE id = ?")
       .bind(`deleted-${userId}@deleted.local`, userId)
       .run()
     await db
       .prepare('INSERT INTO editor_events (actor, editor, action, reason, created_at) VALUES (?, ?, ?, ?, ?)')
-      .bind(utente.id, userId, 'suspend', 'Account eliminato e anonimizzato dall’amministratore', now)
+      .bind(actorId, userId, 'suspend', reason, now)
       .run()
-    return Response.json({ deleted: userId, mode: 'anonymized' })
+    return { deleted: userId, mode: 'anonymized' }
   }
 
   await db.prepare('DELETE FROM utenti WHERE id = ?').bind(userId).run()
-  return Response.json({ deleted: userId, mode: 'hard' })
+  return { deleted: userId, mode: 'hard' }
+}
+
+export async function handleAdminDeleteUser(
+  userId: string,
+  db: D1Database,
+  utente: AuthUser,
+): Promise<Response> {
+  if (!hasRole(utente, 'admin')) {
+    return Response.json({ error: 'Permessi admin richiesti' }, { status: 403 })
+  }
+  if (userId === utente.id) {
+    return Response.json({ error: 'Non puoi eliminare il tuo stesso account admin' }, { status: 400 })
+  }
+
+  const target = await db
+    .prepare('SELECT id, ruolo FROM utenti WHERE id = ?')
+    .bind(userId)
+    .first<{ id: string; ruolo: UserRole }>()
+
+  if (!target) {
+    return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  }
+  if (target.ruolo === 'admin') {
+    return Response.json({ error: 'Non puoi eliminare un altro account admin' }, { status: 403 })
+  }
+
+  const result = await deleteOrAnonymizeUser(
+    db,
+    userId,
+    utente.id,
+    'Account eliminato e anonimizzato dall’amministratore',
+  )
+  return Response.json(result)
 }
 
 export async function handleCreateContributorTranslatorToken(

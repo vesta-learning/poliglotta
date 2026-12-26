@@ -17,6 +17,8 @@ import {exportRoadmap} from '../dev/render-roadmap.mjs'
 import {exportContribute} from "../dev/contribute-page.mjs"
 import {exportMissionPage} from '../dev/mission-page.mjs'
 import {exportApiPage} from '../dev/api-page.mjs'
+import {exportAccountPage} from '../dev/account-page.mjs'
+import {exportStaffPage} from '../dev/staff-page.mjs'
 import { readFile, readdir, mkdir, writeFile, rename, rm, lstat, copyFile, link } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { caricaCorso } from '@poliglotta/content'
@@ -339,4 +341,6 @@ await exportRoadmap('.')
 await exportContribute('.')
 await exportMissionPage('.')
 await exportApiPage('.')
+await exportAccountPage('.')
+await exportStaffPage('.')
 console.log('Studio → dist/index.html',records.length,'records in',packets.length,'chapter packets')

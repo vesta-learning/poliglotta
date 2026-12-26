@@ -1,8 +1,10 @@
 import { generaSalt, generaToken, hashPassword, verificaPassword } from '../auth.ts'
+import type { AccessEnv } from '../access.ts'
 import { assignedRoles, jsonError } from '../lib/http.ts'
+import { verifyTotpWebCrypto } from '../totp.ts'
 import { SESSION_TTL_MS, type UserRole } from './users.ts'
 
-export interface Env {
+export interface Env extends AccessEnv {
   DB: D1Database
   BOOTSTRAP_ADMIN_PASSWORD?: string
 }
@@ -37,12 +39,20 @@ export async function handleBootstrap(req: Request, env: Env): Promise<Response>
 }
 
 export async function handleLogin(req: Request, env: Env): Promise<Response> {
-  const { email, username, identifier, password } = (await req.json()) as {
+  const { email, username, identifier, password, totp_code, totp } = (await req.json()) as {
     email?: string
     username?: string
     identifier?: string
     password?: string
+    totp_code?: string
+    totp?: string
   }
+  const rawTotp =
+    typeof totp_code === 'string' && totp_code.trim()
+      ? totp_code.trim()
+      : typeof totp === 'string' && totp.trim()
+        ? totp.trim()
+        : ''
   const rawLogin =
     typeof identifier === 'string' && identifier.trim()
       ? identifier.trim()
@@ -91,6 +101,31 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
     return jsonError('Credenziali non valide', 401)
   }
 
+  const totpRow = await env.DB.prepare(
+    'SELECT secret, enabled, last_step FROM user_totp WHERE user_id = ? AND enabled = 1',
+  )
+    .bind(user.id)
+    .first<{ secret: string; enabled: number; last_step: number | null }>()
+
+  if (totpRow) {
+    if (!rawTotp) {
+      return Response.json(
+        { error: 'Inserisci il codice a 6 cifre della tua app di autenticazione', totp_required: true },
+        { status: 401 },
+      )
+    }
+    const verified = await verifyTotpWebCrypto(totpRow.secret, rawTotp, { lastStep: totpRow.last_step })
+    if (!verified.valid || verified.step === undefined) {
+      return Response.json(
+        { error: 'Codice TOTP non valido o già utilizzato', totp_required: true },
+        { status: 401 },
+      )
+    }
+    await env.DB.prepare('UPDATE user_totp SET last_step = ? WHERE user_id = ?')
+      .bind(verified.step, user.id)
+      .run()
+  }
+
   const token = generaToken()
   const expiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString()
   const session = await env.DB.prepare(
@@ -111,6 +146,7 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
         ruolo: user.ruolo,
         ruoli: await assignedRoles(env.DB, user),
         trusted: Boolean(user.trusted),
+        totp_enabled: Boolean(totpRow),
       },
     }),
   )

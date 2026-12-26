@@ -13,6 +13,8 @@ const STATIC_PUBLIC_PAGES = [
   'dist/licenses/index.html',
   'dist/mission/index.html',
   'dist/api/index.html',
+  'dist/account/index.html',
+  'dist/staff/index.html',
 ]
 
 function footerHrefs(html: string): string[] {
@@ -63,4 +65,31 @@ test('studio client constructs matching footer links including German level page
   }
   expect(existsSync('dist/en/a1/index.html')).toBe(true)
   expect(existsSync('dist/de/a1/index.html')).toBe(true)
+})
+
+test('every surface consumes FOOTER_CSS from scripts/ui/footer-css.mjs with zero duplicated rules', () => {
+  const footerCss = readFileSync('scripts/ui/footer-css.mjs', 'utf8')
+  expect(footerCss).toContain('container-type: inline-size;')
+  expect(footerCss).toContain('flex-wrap: nowrap;')
+  expect(footerCss).toContain('grid-template-columns: repeat(4, minmax(0, max-content));')
+
+  for (const consumer of [
+    'scripts/ui/assets.mjs',
+    'apps/site/src/layouts/Base.astro',
+  ]) {
+    expect(readFileSync(consumer, 'utf8'), consumer).toContain('FOOTER_CSS')
+  }
+
+  for (const forbidden of [
+    'scripts/ui/shell.css',
+    'scripts/ui/controls.css',
+    'scripts/landing/home.css',
+    'scripts/studio/portal.css',
+    'scripts/studio/studio.css',
+    'apps/site/src/stili/globale.css',
+    'apps/admin/src/index.ts',
+  ]) {
+    const src = readFileSync(forbidden, 'utf8')
+    expect(src, `duplicated footer CSS in ${forbidden}`).not.toMatch(/^\s*\.site-footer\s*[,{]|^\s*\.footer-links\s*[,{]/m)
+  }
 })

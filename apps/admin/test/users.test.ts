@@ -482,10 +482,14 @@ test('admin user list, search, and role promotion enforce RBAC', async () => {
   }
   expect(meAfter.user.ruolo).toBe('moderator')
 
-  // Admin HTML includes Utenti & Ruoli tab without innerHTML
-  const html = await (await call('/admin')).text()
-  expect(html).toContain('Utenti &amp; Ruoli')
-  expect(html).not.toContain('innerHTML')
+  // Worker /admin redirects to unified /staff/ which includes Utenti & Ruoli without innerHTML
+  const redir = await call('/admin')
+  expect(redir.status).toBe(302)
+  expect(redir.headers.get('Location')).toBe('https://poliglotta.org/staff/')
+  const { readFileSync } = await import('node:fs')
+  const staffSrc = readFileSync('scripts/ui/staff-page-client.js', 'utf8')
+  expect(staffSrc).toContain('Utenti & Ruoli')
+  expect(staffSrc).not.toContain('innerHTML')
 
   sql.close()
 })

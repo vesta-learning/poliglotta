@@ -444,6 +444,13 @@
     controls.append(trigger)
   }
 
+  function siteRootPrefix() {
+    var icon = document.querySelector('link[rel="icon"]')
+    var href = icon ? icon.getAttribute('href') || '' : ''
+    if (href.endsWith('favicon.svg')) return href.slice(0, href.length - 'favicon.svg'.length)
+    return '/'
+  }
+
   var dashboard = document.createElement('button')
   dashboard.type = 'button'
   dashboard.className = 'account-btn account-console-link'
@@ -452,18 +459,11 @@
   dashboard.onclick = function () {
     var apiBase = getApiBase()
     var local = /^http:\/\/(127\.0\.0\.1|localhost)(:[0-9]+)?$/i.test(apiBase)
-    var target = new URL(local ? '/#hub' : '/admin#desk', apiBase)
-    var win = window.open(target.href, '_blank')
-    if (!win || local) return
-    function ready(event) {
-      if (event.origin !== target.origin || event.source !== win || event.data !== 'desk-ready') return
-      window.removeEventListener('message', ready)
-      var current = readSession()
-      if (current && target.origin === DEFAULT_API_ORIGIN)
-        win.postMessage({type:'desk-session',token:current.token},target.origin)
+    if (local) {
+      window.open(new URL('/#hub', apiBase).href, '_blank')
+      return
     }
-    window.addEventListener('message',ready)
-    setTimeout(function(){window.removeEventListener('message',ready)},15000)
+    location.assign(siteRootPrefix() + 'staff/index.html')
   }
 
   var dialog = document.createElement('dialog')
@@ -1452,6 +1452,17 @@
         autocomplete: 'current-password',
       })
 
+      var totpLabel = el(form, 'label', t('Codice 2FA (6 cifre)', '2FA code (6 digits)'))
+      totpLabel.hidden = true
+      var totpInput = el(totpLabel, 'input')
+      totpInput.type = 'text'
+      totpInput.name = 'totp_code'
+      totpInput.inputMode = 'numeric'
+      totpInput.pattern = '[0-9]{6}'
+      totpInput.maxLength = 6
+      totpInput.autocomplete = 'one-time-code'
+      totpInput.placeholder = '000000'
+
       var forgotBtn = el(form, 'button', msg('forgotPassword'), 'account-link')
       forgotBtn.type = 'button'
       forgotBtn.onclick = function () {
@@ -1473,16 +1484,24 @@
         e.preventDefault()
         var identifier = idInput.value.trim()
         var password = pwInput.value
+        var totpCode = totpInput.value.trim()
         if (!identifier || !password) return
         submitLogin.disabled = true
         setStatus(status, t('Accesso in corso…', 'Signing in…'), '')
         try {
+          var loginPayload = { identifier: identifier, email: identifier, password: password }
+          if (totpCode) loginPayload.totp_code = totpCode
           var out = await apiFetch('/api/auth/login', {
             method: 'POST',
             auth: false,
-            body: { identifier: identifier, email: identifier, password: password },
+            body: loginPayload,
           })
           if (!out.res.ok) {
+            if (out.data && out.data.totp_required) {
+              totpLabel.hidden = false
+              totpInput.required = true
+              totpInput.focus()
+            }
             var errMsg = (out.data && out.data.error) || (
               out.res.status === 429
                 ? t('Troppe richieste. Riprova tra poco.', 'Too many requests. Please try again shortly.')
@@ -1814,6 +1833,9 @@
       .catch(function () {})
 
     // Cloud Sync section
+    var privateLink = el(shell, 'a', t('Area privata, 2FA & sicurezza →', 'Private account, 2FA & security →'), 'account-console-link')
+    privateLink.href = siteRootPrefix() + 'account/index.html'
+
     var syncSec = el(shell, 'div', '', 'account-section')
     el(syncSec, 'h3', msg('syncHeading'))
     var syncNoteText = t(

@@ -322,3 +322,30 @@ BEGIN
     ORDER BY expires_at LIMIT 16
   );
 END;
+
+-- Optional RFC 6238 TOTP 2FA secrets for any registered user (recommended for staff/admin).
+CREATE TABLE IF NOT EXISTS user_totp (
+  user_id TEXT PRIMARY KEY REFERENCES utenti(id) ON DELETE CASCADE,
+  secret TEXT NOT NULL,
+  enabled INTEGER NOT NULL DEFAULT 0,
+  last_step INTEGER,
+  created_at TEXT NOT NULL,
+  verified_at TEXT
+);
+
+-- Short-lived one-time nonces binding a Poliglotta session to a Cloudflare Zero Trust Access elevation.
+CREATE TABLE IF NOT EXISTS admin_elevations (
+  nonce TEXT PRIMARY KEY,
+  session_token TEXT NOT NULL REFERENCES sessioni(token) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES utenti(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS admin_elevations_expires ON admin_elevations(expires_at);
+
+-- Sessions verified via Cloudflare Zero Trust Access JWT for privileged admin-only operations.
+CREATE TABLE IF NOT EXISTS admin_elevated_sessions (
+  session_token TEXT PRIMARY KEY REFERENCES sessioni(token) ON DELETE CASCADE,
+  verified_email TEXT NOT NULL,
+  verified_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);

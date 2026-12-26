@@ -131,17 +131,6 @@
   padding: 0.3rem;
 }
 
-.site-footer {
-  padding-inline: max(4.75rem, calc((100% - var(--max-width)) / 2 + var(--pad-x)));
-}
-
-@media (max-width: 50rem) {
-  .site-footer {
-    padding-inline: var(--pad-x);
-    padding-bottom: max(1.5rem, calc(1rem + env(safe-area-inset-bottom)));
-  }
-}
-
 .language-picker.no-search .language-options {
   top: calc(100% + 0.35rem);
   width: auto;
@@ -512,6 +501,10 @@
   flex-direction: column;
   gap: 0.75rem;
   flex: 1;
+}
+
+.account-form label[hidden] {
+  display: none;
 }
 
 .account-form label {

@@ -47,4 +47,22 @@ for (const file of cssDriftTargets) {
   }
 }
 
+
+const footerCssDriftTargets = [
+  'scripts/ui/shell.css',
+  'scripts/ui/controls.css',
+  'scripts/landing/home.css',
+  'scripts/studio/portal.css',
+  'scripts/studio/studio.css',
+  'apps/site/src/stili/globale.css',
+  'apps/admin/src/index.ts',
+]
+for (const file of footerCssDriftTargets) {
+  const src = readFileSync(file, 'utf8')
+  if (/^\s*\.site-footer\s*[,{]|^\s*\.footer-links\s*[,{]/m.test(src)) {
+    console.error(`Footer CSS drift detected in ${file}! Define footer styles only in scripts/ui/footer-css.mjs.`)
+    process.exit(1)
+  }
+}
+
 console.log(`OK — all ${requiredHexes.length} shared palette + CEFR tokens match across landing, studio, and Astro (zero drift).`)

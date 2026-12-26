@@ -24,6 +24,8 @@ const HTML_PAGES = [
   'licenses/index.html',
   'contribute/index.html',
   'api/index.html',
+  'account/index.html',
+  'staff/index.html',
 ] as const
 
 const DYNAMIC_STUDIO_HASHES = new Set(['studio', 'search', 'progress', 'tools', 'contribute'])
