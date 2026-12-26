@@ -7,6 +7,7 @@ const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 const SVG_NS = 'http://www.w3.org/2000/svg'
 
 const ICONS = {
+  home: ['M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5.5v-6.5h-5V22H4a1 1 0 0 1-1-1z'],
   back: ['M19 12H5', 'm12 19-7-7 7-7'],
   logout: ['M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4', 'M16 17l5-5-5-5', 'M21 12H9'],
   shieldUser: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'm9 12 2 2 4-4'],
@@ -81,10 +82,10 @@ if (root) {
     const host = document.getElementById('dash-header-end')
     if (!host) return
     host.replaceChildren()
-    const study = el(host, 'a', '', 'dash-header-btn')
+    const study = el(host, 'a', '', 'dash-header-btn is-home')
     study.href = '../index.html'
-    study.append(makeIcon('back'))
-    el(study, 'span', t('Torna allo studio', 'Back to studio'))
+    study.append(makeIcon('home'))
+    el(study, 'span', 'Home page')
     if (signedIn) {
       const logout = el(host, 'button', '', 'dash-header-btn is-logout')
       logout.type = 'button'
@@ -137,54 +138,37 @@ if (root) {
     }
   }
 
-  function renderZeroTrustBanner(container, user) {
+  function appendSecurityCapsules(pillsHost, user) {
     const sec = user.security || {}
-    const banner = el(container, 'div', '', 'st-security-banner')
-    const info = el(banner, 'div', '', 'st-banner-copy')
-    const actions = el(banner, 'div', '', 'st-actions')
-
     if (sec.admin_access_required) {
       if (sec.admin_elevated) {
-        banner.classList.add('is-good')
-        const until = sec.admin_elevated_until ? new Date(sec.admin_elevated_until).toLocaleString() : ''
-        const title = el(info, 'strong')
-        title.append(makeIcon('shieldUser'))
-        el(title, 'span', t('Cloudflare Zero Trust verificato', 'Cloudflare Zero Trust verified'))
-        if (until) el(info, 'small', t('Sessione elevata fino a: ', 'Elevated until: ') + until)
+        const zt = el(pillsHost, 'span', '', 'dash-role-pill is-zt-ok')
+        if (sec.admin_elevated_until) {
+          zt.title = t('Elevata fino a: ', 'Elevated until: ') + new Date(sec.admin_elevated_until).toLocaleString()
+        }
+        zt.append(makeIcon('shieldUser'))
+        el(zt, 'span', 'Zero Trust')
       } else {
-        banner.classList.add('is-warn')
-        const title = el(info, 'strong')
-        title.append(makeIcon('shieldAlert'))
-        el(title, 'span', t('Verifica Zero Trust richiesta per azioni admin', 'Zero Trust required for admin actions'))
-        const elevBtn = el(actions, 'button', '', 'st-btn is-primary')
-        elevBtn.type = 'button'
-        elevBtn.append(makeIcon('shieldUser'))
-        el(elevBtn, 'span', t('Verifica Zero Trust', 'Verify Zero Trust'))
-        elevBtn.onclick = async () => {
-          elevBtn.disabled = true
+        const ztBtn = el(pillsHost, 'button', '', 'dash-role-pill is-zt-warn')
+        ztBtn.type = 'button'
+        ztBtn.append(makeIcon('shieldAlert'))
+        el(ztBtn, 'span', t('Verifica Zero Trust', 'Verify Zero Trust'))
+        ztBtn.onclick = async () => {
+          ztBtn.disabled = true
           try {
             const out = await api('/api/auth/zt-start', { method: 'POST' })
-            if (out.ok && out.data?.elevate_url) {
-              location.assign(out.data.elevate_url)
-            } else {
-              el(info, 'small', out.data?.error || t('Impossibile avviare la verifica.', 'Unable to start verification.'))
-            }
+            if (out.ok && out.data?.elevate_url) location.assign(out.data.elevate_url)
           } finally {
-            elevBtn.disabled = false
+            ztBtn.disabled = false
           }
         }
       }
-    } else {
-      const title = el(info, 'strong')
-      title.append(makeIcon('shieldUser'))
-      el(title, 'span', t('Protezione admin locale / RBAC', 'Admin protection: RBAC active'))
     }
-
     if (!sec.totp_enabled) {
-      const totpLink = el(actions, 'a', '', 'st-btn')
+      const totpLink = el(pillsHost, 'a', '', 'dash-role-pill is-zt-warn')
       totpLink.href = '../account/index.html#security'
       totpLink.append(makeIcon('key'))
-      el(totpLink, 'span', t('Attiva 2FA', 'Enable 2FA'))
+      el(totpLink, 'span', '2FA off')
     }
   }
 
@@ -274,7 +258,7 @@ if (root) {
       list.replaceChildren()
       const out = await api('/api/proposals')
       if (!out.ok) { setStatus(status, out.data?.error || t('Errore.', 'Error.'), 'error'); return }
-      const rows = Array.isArray(out.data?.proposals) ? out.data.proposals : Array.isArray(out.data) ? out.data : []
+      const rows = Array.isArray(out.data?.proposte) ? out.data.proposte : Array.isArray(out.data?.proposals) ? out.data.proposals : Array.isArray(out.data) ? out.data : []
       if (!rows.length) { el(list, 'p', t('Nessuna proposta in attesa.', 'No pending proposals.'), 'st-muted'); return }
       for (const p of rows) {
         const row = el(list, 'div', '', 'st-row')
@@ -313,8 +297,8 @@ if (root) {
         el(row, 'small', `${t('Licenza', 'License')}: ${s.license} · CC: ${s.cc_status} · +${s.votes_up || 0}/-${s.votes_down || 0}`, 'st-muted')
         if (s.status === 'pending' || s.status === 'crowd_ready') {
           const acts = el(row, 'div', '', 'st-actions')
-          for (const [dec, label] of [['approve', t('Approva', 'Approve')], ['reject', t('Rifiuta', 'Reject')]]) {
-            const db = el(acts, 'button', label, 'st-btn' + (dec === 'approve' ? ' is-primary' : ''))
+          for (const [dec, label] of [['approved', t('Approva', 'Approve')], ['rejected', t('Rifiuta', 'Reject')]]) {
+            const db = el(acts, 'button', label, 'st-btn' + (dec === 'approved' ? ' is-primary' : ''))
             db.type = 'button'
             db.onclick = async () => {
               const r = await api(`/api/contrib/submissions/${encodeURIComponent(s.id)}/decision`, {
@@ -343,7 +327,7 @@ if (root) {
       list.replaceChildren()
       const out = await api('/api/reports')
       if (!out.ok) { setStatus(status, out.data?.error || t('Errore.', 'Error.'), 'error'); return }
-      const rows = Array.isArray(out.data?.reports) ? out.data.reports : Array.isArray(out.data) ? out.data : []
+      const rows = Array.isArray(out.data?.segnalazioni) ? out.data.segnalazioni : Array.isArray(out.data?.reports) ? out.data.reports : Array.isArray(out.data) ? out.data : []
       if (!rows.length) { el(list, 'p', t('Nessuna segnalazione aperta.', 'No open reports.'), 'st-muted'); return }
       for (const r of rows) {
         const row = el(list, 'div', '', 'st-row')
@@ -541,28 +525,28 @@ if (root) {
     const isAdmin = roles.includes('admin')
     const isStaff = hasAny(roles, ['teacher', 'editor', 'moderator', 'admin'])
     const tiles = [
-      { key: 'account', icon: 'shieldUser', title: t('Area privata', 'Private account'), href: '../account/index.html' },
+      { key: 'account', icon: 'shieldUser', tone: 'personal', title: t('Area privata', 'Private account'), href: '../account/index.html' },
     ]
     if (!isStaff) {
-      tiles.push({ key: 'contribute', icon: 'contrib', title: t('Contribuisci', 'Contribute'), href: '../contribute/index.html' })
+      tiles.push({ key: 'contribute', icon: 'contrib', tone: 'editorial', title: t('Contribuisci', 'Contribute'), href: '../contribute/index.html' })
       return tiles
     }
     if (hasAny(roles, ['teacher', 'editor', 'admin'])) {
-      tiles.push({ key: 'review', icon: 'review', title: t('Revisione', 'Review'), render: buildReviewTab })
+      tiles.push({ key: 'review', icon: 'review', tone: 'editorial', title: t('Revisione', 'Review'), render: buildReviewTab })
     }
     if (isAdmin) {
-      tiles.push({ key: 'proposals', icon: 'proposals', title: t('Proposte', 'Proposals'), render: buildProposalsTab })
+      tiles.push({ key: 'proposals', icon: 'proposals', tone: 'admin', title: t('Proposte', 'Proposals'), render: buildProposalsTab })
     }
-    tiles.push({ key: 'contrib', icon: 'contrib', title: t('Contributi API', 'API Contributions'), render: buildContributionsTab })
+    tiles.push({ key: 'contrib', icon: 'contrib', tone: 'editorial', title: t('Contributi API', 'API Contributions'), render: buildContributionsTab })
     if (hasAny(roles, ['moderator', 'admin'])) {
-      tiles.push({ key: 'reports', icon: 'reports', title: t('Segnalazioni', 'Reports'), render: buildReportsTab })
-      tiles.push({ key: 'users', icon: 'users', title: t('Utenti', 'Users'), render: (h) => buildUsersTab(h, isAdmin) })
+      tiles.push({ key: 'reports', icon: 'reports', tone: 'moderation', title: t('Segnalazioni', 'Reports'), render: buildReportsTab })
+      tiles.push({ key: 'users', icon: 'users', tone: 'moderation', title: t('Utenti', 'Users'), render: (h) => buildUsersTab(h, isAdmin) })
     }
     if (isAdmin) {
-      tiles.push({ key: 'revisions', icon: 'revisions', title: t('Revisioni', 'Revisions'), render: buildRevisionsTab })
-      tiles.push({ key: 'invites', icon: 'key', title: t('Inviti & Token', 'Invites & Tokens'), render: buildInvitesAndTokensTab })
+      tiles.push({ key: 'revisions', icon: 'revisions', tone: 'admin', title: t('Revisioni', 'Revisions'), render: buildRevisionsTab })
+      tiles.push({ key: 'invites', icon: 'key', tone: 'admin', title: t('Inviti & Token', 'Invites & Tokens'), render: buildInvitesAndTokensTab })
     }
-    tiles.push({ key: 'guide', icon: 'guide', title: t('Guida', 'Guide'), render: buildGuideTab })
+    tiles.push({ key: 'guide', icon: 'guide', tone: 'editorial', title: t('Guida', 'Guide'), render: buildGuideTab })
     return tiles
   }
 
@@ -576,22 +560,24 @@ if (root) {
 
     const head = el(root, 'div', '', 'dash-hub-head-bar')
     el(head, 'h1', 'Dashboard')
-    const rolePill = el(head, 'span', '', 'dash-role-pill')
+    const pills = el(head, 'div', '', 'dash-hub-pills')
+    const rolePill = el(pills, 'span', '', 'dash-role-pill')
     rolePill.append(makeIcon('badge'))
     el(rolePill, 'span', roles.join(' · '))
-
-    if (isAdmin) renderZeroTrustBanner(root, activeUser)
+    if (isAdmin) appendSecurityCapsules(pills, activeUser)
 
     const grid = el(root, 'div', '', 'dash-hub-grid')
     for (const tile of activeTiles) {
       if (tile.href) {
         const card = el(grid, 'a', '', 'dash-hub-card')
         card.href = tile.href
+        card.dataset.tone = tile.tone || 'personal'
         card.append(makeIcon(tile.icon, 'dash-hub-icon'))
         el(card, 'h2', tile.title)
       } else {
         const card = el(grid, 'button', '', 'dash-hub-card')
         card.type = 'button'
+        card.dataset.tone = tile.tone || 'personal'
         card.append(makeIcon(tile.icon, 'dash-hub-icon'))
         el(card, 'h2', tile.title)
         card.onclick = () => {

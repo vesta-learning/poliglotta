@@ -213,6 +213,23 @@ button.crumb-current:not(:disabled):hover {
   background: color-mix(in srgb, var(--bad) 8%, transparent);
 }
 
+.dash-header-btn.is-home {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.dash-header-btn.is-home svg {
+  opacity: 1;
+}
+
+.dash-header-btn.is-home:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  filter: brightness(1.07);
+}
+
 main {
   flex: 1 0 auto;
   width: 100%;

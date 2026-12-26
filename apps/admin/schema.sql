@@ -349,3 +349,10 @@ CREATE TABLE IF NOT EXISTS admin_elevated_sessions (
   verified_at TEXT NOT NULL,
   expires_at TEXT NOT NULL
 );
+
+-- Compact 16x16 pixel-art avatars (max 16 RGB colors, <= 357 bytes each).
+CREATE TABLE IF NOT EXISTS user_avatars (
+  user_id TEXT PRIMARY KEY REFERENCES utenti(id) ON DELETE CASCADE,
+  pixel_art TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);

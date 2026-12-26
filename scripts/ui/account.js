@@ -1264,6 +1264,49 @@
     return (document.documentElement.lang || 'it').toLowerCase().slice(0, 2)
   }
 
+  function renderPixelArtSvg(px) {
+    if (typeof px !== 'string' || !/^PX1:[0-9a-f]{6}(?:[0-9a-f]{6}){0,15}:[0-9a-f]{256}$/.test(px)) return null
+    var parts = px.split(':')
+    var palHex = parts[1]
+    var data = parts[2]
+    var palette = []
+    for (var i = 0; i < palHex.length; i += 6) palette.push('#' + palHex.slice(i, i + 6))
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('viewBox', '0 0 16 16')
+    svg.setAttribute('shape-rendering', 'crispEdges')
+    svg.setAttribute('class', 'avatar-px-svg')
+    svg.setAttribute('aria-hidden', 'true')
+    for (var idx = 0; idx < 256; idx++) {
+      var ci = parseInt(data[idx], 16)
+      var color = palette[ci] || palette[0]
+      var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
+      r.setAttribute('x', String(idx % 16))
+      r.setAttribute('y', String(Math.floor(idx / 16)))
+      r.setAttribute('width', '1')
+      r.setAttribute('height', '1')
+      r.setAttribute('fill', color)
+      svg.append(r)
+    }
+    return svg
+  }
+
+  function createLogoutIcon() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('fill', 'none')
+    svg.setAttribute('stroke', 'currentColor')
+    svg.setAttribute('stroke-width', '1.9')
+    svg.setAttribute('stroke-linecap', 'round')
+    svg.setAttribute('stroke-linejoin', 'round')
+    svg.setAttribute('aria-hidden', 'true')
+    ;['M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4', 'M16 17l5-5-5-5', 'M21 12H9'].forEach(function (d) {
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+      p.setAttribute('d', d)
+      svg.append(p)
+    })
+    return svg
+  }
+
   function updateTrigger(evt) {
     var session = readSession()
     trigger.replaceChildren()
@@ -1274,7 +1317,9 @@
     if (session) {
       var handle = userHandle(session)
       var rep = cachedRep && cachedRepKey === handle ? cachedRep : defaultReputation()
-      var ring = el(trigger, 'span', userInitial(session), 'avatar-ring ' + rep.ring)
+      var pxSvg = renderPixelArtSvg(session.user && session.user.avatar_px)
+      var ring = el(trigger, 'span', pxSvg ? '' : userInitial(session), 'avatar-ring ' + rep.ring)
+      if (pxSvg) ring.append(pxSvg)
       ring.setAttribute('aria-hidden', 'true')
       el(trigger, 'span', handle, 'account-btn-handle')
       trigger.classList.add('signed-in')
@@ -1310,6 +1355,7 @@
     dialog.lang = uiLang
     dialog.replaceChildren()
     var session = readSession()
+    dialog.classList.toggle('is-menu', Boolean(session && !pendingRecovery))
 
     var shell = el(dialog, 'div', '', 'account-shell')
     var head = el(shell, 'div', '', 'account-head')
@@ -1812,59 +1858,39 @@
     var handle = userHandle(session)
     var role = userRole(session)
     var initialRep = cachedRep && cachedRepKey === handle ? cachedRep : defaultReputation()
-    renderLearningProfile(shell)
 
-    // Reputation & Avatar Ring card
-    var repCard = el(shell, 'div', '', 'account-rep-card')
-    var repTop = el(repCard, 'div', '', 'account-rep-top')
-    var avatar = el(repTop, 'span', userInitial(session), 'avatar-ring is-lg ' + initialRep.ring)
+    // Sleek dropdown header (avatar + @handle + level/role, NO email)
+    var menuHead = el(shell, 'div', '', 'account-menu-head')
+    var pxSvg = renderPixelArtSvg(user.avatar_px)
+    var avatar = el(menuHead, 'span', pxSvg ? '' : userInitial(session), 'avatar-ring is-lg ' + initialRep.ring)
+    if (pxSvg) avatar.append(pxSvg)
     avatar.setAttribute('aria-hidden', 'true')
-
-    var repMeta = el(repTop, 'div', '', 'account-rep-meta')
-    el(repMeta, 'span', handle, 'account-handle')
+    var repMeta = el(menuHead, 'div', '', 'account-menu-meta')
+    el(repMeta, 'strong', handle)
     var badges = el(repMeta, 'div', '', 'account-rep-badges')
     el(badges, 'span', role, 'account-role-badge')
-    var badgePill = el(badges, 'span', 'Lv. ' + initialRep.level + ' · ' + initialRep.badge, 'level-badge-pill')
-    if (user.email) el(repMeta, 'small', String(user.email), 'account-email')
+    var badgePill = el(badges, 'span', 'Lv. ' + initialRep.level + ' · ' + initialRep.xp + ' XP', 'level-badge-pill')
 
-    var xpWrap = el(repCard, 'div', '', 'account-xp-wrap')
-    var xpLabelRow = el(xpWrap, 'div', '', 'account-xp-label')
-    el(xpLabelRow, 'span', t('XP contributi', 'Contribution XP'))
-    var xpValueText = el(xpLabelRow, 'span', initialRep.xp + ' / ' + initialRep.nextLevelXp + ' XP')
-    var xpTrack = el(xpWrap, 'div', '', 'account-xp-track')
-    xpTrack.setAttribute('role', 'progressbar')
-    var xpFill = el(xpTrack, 'div', '', 'account-xp-fill')
+    // Primary dropdown menu navigation
+    var menuList = el(shell, 'nav', '', 'account-menu-list')
+    menuList.setAttribute('aria-label', t('Menu account', 'Account menu'))
+    var dashLink = el(menuList, 'a', '', 'account-menu-item')
+    dashLink.href = siteRootPrefix() + 'staff/index.html'
+    dashLink.append(createDashboardIcon())
+    el(dashLink, 'span', t('Dashboard', 'Dashboard'))
+    var privateLink = el(menuList, 'a', '', 'account-menu-item')
+    privateLink.href = siteRootPrefix() + 'account/index.html'
+    privateLink.append(createShieldUserIcon())
+    el(privateLink, 'span', t('Area privata', 'Private account'))
+    el(shell, 'div', '', 'account-menu-divider')
 
-    var statsRow = el(repCard, 'div', '', 'account-rep-stats')
-    var multBox = el(statsRow, 'div', '', 'account-rep-stat')
-    var multVal = el(multBox, 'strong', initialRep.multiplier.toFixed(2) + '×')
-    el(multBox, 'small', t('Affidabilità', 'Credibility'))
-    var votesBox = el(statsRow, 'div', '', 'account-rep-stat')
-    var votesVal = el(votesBox, 'strong', String(initialRep.votesAligned))
-    el(votesBox, 'small', t('Voti allineati', 'Aligned votes'))
-    var eloBox = el(statsRow, 'div', '', 'account-rep-stat')
-    var eloVal = el(eloBox, 'strong', '1000')
-    el(eloBox, 'small', 'Elo')
-
-    function applyReputation(rep, eloRating) {
+    // Quietly refresh reputation & avatar
+    function applyReputation(rep) {
       avatar.className = 'avatar-ring is-lg ' + rep.ring
-      badgePill.textContent = 'Lv. ' + rep.level + ' · ' + rep.badge
-      xpValueText.textContent = rep.xp + ' / ' + rep.nextLevelXp + ' XP'
-      var span = Math.max(1, rep.nextLevelXp - rep.levelStartXp)
-      var pct = Math.max(0, Math.min(100, Math.round(((rep.xp - rep.levelStartXp) / span) * 100)))
-      xpFill.style.width = pct + '%'
-      xpTrack.setAttribute('aria-valuemin', String(rep.levelStartXp))
-      xpTrack.setAttribute('aria-valuemax', String(rep.nextLevelXp))
-      xpTrack.setAttribute('aria-valuenow', String(Math.min(rep.xp, rep.nextLevelXp)))
-      multVal.textContent = rep.multiplier.toFixed(2) + '×'
-      votesVal.textContent = String(rep.votesAligned)
-      if (typeof eloRating === 'number' && Number.isFinite(eloRating)) {
-        eloVal.textContent = String(Math.round(eloRating))
-      }
+      badgePill.textContent = 'Lv. ' + rep.level + ' · ' + rep.xp + ' XP'
     }
     applyReputation(initialRep)
 
-    // Fetch live reputation quietly; gracefully keep Lv. 1 fallback if offline or not deployed
     apiFetch('/api/reputation/me', { method: 'GET' })
       .then(function (out) {
         if (!out || !out.res || !out.res.ok || !out.data) return
@@ -1873,23 +1899,14 @@
         var rep = normalizeReputation(out.data)
         cachedRep = rep
         cachedRepKey = handle
-        var eloRating = out.data.elo && typeof out.data.elo.rating === 'number' ? out.data.elo.rating : 1000
-        applyReputation(rep, eloRating)
+        applyReputation(rep)
         updateTrigger()
       })
       .catch(function () {})
 
-    // Quick navigation to unified Dashboard Hub & Private Area
-    var quickNav = el(shell, 'div', '', 'account-quick-nav')
-    var dashLink = el(quickNav, 'a', '', 'account-console-link')
-    dashLink.href = siteRootPrefix() + 'staff/index.html'
-    dashLink.append(createDashboardIcon())
-    el(dashLink, 'span', t('Dashboard', 'Dashboard'))
-    var privateLink = el(quickNav, 'a', '', 'account-console-link is-secondary')
-    privateLink.href = siteRootPrefix() + 'account/index.html'
-    privateLink.append(createShieldUserIcon())
-    el(privateLink, 'span', t('Area privata', 'Private account'))
+    renderLearningProfile(shell)
 
+    // Compact cloud sync controls
     var syncSec = el(shell, 'div', '', 'account-section')
     el(syncSec, 'h3', msg('syncHeading'))
     var syncNoteText = t(
@@ -2464,25 +2481,43 @@
       }catch{ranking.textContent=unreachableMessage()}
     }
     board.ontoggle=function(){if(board.open)scope.onchange()}
-    // Sign out footer
+    el(shell, 'div', '', 'account-menu-divider')
     var foot = el(shell, 'div', '', 'account-foot')
     var clearLocalWrap = el(foot, 'label', '', 'account-check account-signout-clear')
     var clearLocalCheck = el(clearLocalWrap, 'input')
     clearLocalCheck.type = 'checkbox'
     clearLocalCheck.checked = false
     el(clearLocalWrap, 'span', msg('clearLocalOnSignOut'))
-    var signOutBtn = el(foot, 'button', msg('signOut'), 'account-signout')
+    var signOutBtn = el(foot, 'button', '', 'account-menu-item is-logout account-signout')
     signOutBtn.type = 'button'
+    signOutBtn.append(createLogoutIcon())
+    el(signOutBtn, 'span', msg('signOut'))
     signOutBtn.onclick = async function () {
       signOutBtn.disabled = true
       try {
         await apiFetch('/api/auth/logout', { method: 'POST' })
       } catch (e) {}
       var shouldClearLocal = clearLocalCheck.checked
+      try { localStorage.removeItem('polyglotta.savedContribTokens.v1') } catch (e) {}
       clearSession()
       if (shouldClearLocal) clearLocalStudyProgress()
-      renderDialog()
+      dialog.close()
+      updateTrigger()
     }
+  }
+
+  function positionMenuDropdown() {
+    if (!dialog.classList.contains('is-menu')) {
+      dialog.style.top = ''
+      dialog.style.left = ''
+      return
+    }
+    var rect = trigger.getBoundingClientRect()
+    var width = Math.min(336, Math.max(240, window.innerWidth - 24))
+    var left = Math.max(12, Math.min(window.innerWidth - width - 12, rect.right - width))
+    var top = Math.max(12, Math.min(window.innerHeight - 160, rect.bottom + 8))
+    dialog.style.top = Math.round(top) + 'px'
+    dialog.style.left = Math.round(left) + 'px'
   }
 
   function openAccount(tab) {
@@ -2492,9 +2527,19 @@
       lastOpener = document.activeElement
       dialog.showModal()
     }
+    positionMenuDropdown()
   }
 
-  trigger.onclick = function () { openAccount() }
+  trigger.onclick = function () {
+    if (dialog.open && dialog.classList.contains('is-menu')) {
+      dialog.close()
+      return
+    }
+    openAccount()
+  }
+  window.addEventListener('resize', function () {
+    if (dialog.open && dialog.classList.contains('is-menu')) positionMenuDropdown()
+  })
   window.poliglottaOpenAccount = openAccount
   window.addEventListener('poliglotta:lang', updateTrigger)
   window.addEventListener('poliglotta:progress', scheduleAutoSync)

@@ -275,6 +275,42 @@ test('profile update validates https URLs, upserts legacy accounts, and toggles 
       body: { linkedin_url: 'ftp://linkedin.com/in/test' },
     })).status,
   ).toBe(400)
+
+  // Schemeless URLs normalize automatically to https://
+  const normRes = await call('/api/me/profile', {
+    token: pubReg.token,
+    method: 'PUT',
+    body: { website_url: 'mario.example.org', github_url: 'github.com/mario-dev' },
+  })
+  expect(normRes.status).toBe(200)
+  const normData = (await normRes.json()) as { profile: { website_url: string; github_url: string } }
+  expect(normData.profile.website_url).toBe('https://mario.example.org')
+  expect(normData.profile.github_url).toBe('https://github.com/mario-dev')
+
+  // Bare GitHub username normalizes to https://github.com/<user>
+  const ghUserRes = await call('/api/me/profile', {
+    token: pubReg.token,
+    method: 'PUT',
+    body: { github_url: 'octocat' },
+  })
+  expect(ghUserRes.status).toBe(200)
+  expect(((await ghUserRes.json()) as { profile: { github_url: string } }).profile.github_url).toBe('https://github.com/octocat')
+
+  // Compact 16x16 pixel-art avatar saves, returns via /api/me, rejects invalid strings, and clears on null
+  const samplePx = 'PX1:112233ffffff:' + '01'.repeat(128)
+  expect(
+    (await call('/api/me/profile', { token: pubReg.token, method: 'PUT', body: { avatar_px: 'invalid' } })).status,
+  ).toBe(400)
+  expect(
+    (await call('/api/me/profile', { token: pubReg.token, method: 'PUT', body: { avatar_px: samplePx } })).status,
+  ).toBe(200)
+  const mePx = (await (await call('/api/me', { token: pubReg.token })).json()) as { user: { avatar_px: string | null } }
+  expect(mePx.user.avatar_px).toBe(samplePx)
+  expect(
+    (await call('/api/me/profile', { token: pubReg.token, method: 'PUT', body: { avatar_px: null } })).status,
+  ).toBe(200)
+  const meCleared = (await (await call('/api/me', { token: pubReg.token })).json()) as { user: { avatar_px: string | null } }
+  expect(meCleared.user.avatar_px).toBeNull()
   expect(
     (await call('/api/me/profile', {
       token: pubReg.token,
@@ -506,7 +542,7 @@ test('email-free registration issues a one-time recovery code that rotates on ac
     recovery_code: string
     user: { id: string; username: string; ruolo: string }
   }
-  expect(regBody.recovery_code).toMatch(/^PG-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/)
+  expect(regBody.recovery_code).toMatch(/^PG-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/)
   expect(regBody.user.username).toBe('privacy_user')
   expect(regBody.user.ruolo).toBe('student')
 
@@ -533,7 +569,7 @@ test('email-free registration issues a one-time recovery code that rotates on ac
   })
   expect(recRes.status).toBe(200)
   const recBody = (await recRes.json()) as { token: string; recovery_code: string }
-  expect(recBody.recovery_code).toMatch(/^PG-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/)
+  expect(recBody.recovery_code).toMatch(/^PG-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/)
   expect(recBody.recovery_code).not.toBe(regBody.recovery_code)
 
   // Old session and old recovery code are invalidated

@@ -23,13 +23,13 @@ export type { AuthUser, UserRole }
 const RECOVERY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
 export function generateRecoveryCode(): string {
-  const bytes = new Uint8Array(16)
+  const bytes = new Uint8Array(24)
   crypto.getRandomValues(bytes)
   let raw = ''
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 24; i++) {
     raw += RECOVERY_ALPHABET[bytes[i]! % RECOVERY_ALPHABET.length]
   }
-  return `PG-${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8, 12)}-${raw.slice(12, 16)}`
+  return `PG-${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8, 12)}-${raw.slice(12, 16)}-${raw.slice(16, 20)}-${raw.slice(20, 24)}`
 }
 
 export function normalizeRecoveryCode(code: string): string {
@@ -53,17 +53,30 @@ function isValidHttpsUrl(value: string): boolean {
   }
 }
 
+const PIXEL_ART_RE = /^PX1:[0-9a-f]{6}(?:[0-9a-f]{6}){0,15}:[0-9a-f]{256}$/
+
 function parseOptionalUrl(
   value: unknown,
   field: string,
+  opts: { defaultHost?: string } = {},
 ): { ok: true; value: string | null | undefined } | { ok: false; error: string } {
   if (value === undefined) return { ok: true, value: undefined }
   if (value === null) return { ok: true, value: null }
   if (typeof value !== 'string') {
-    return { ok: false, error: `${field} deve essere una stringa URL https:// valida` }
+    return { ok: false, error: `${field} deve essere una stringa URL valida` }
   }
-  const trimmed = value.trim()
+  let trimmed = value.trim()
   if (!trimmed) return { ok: true, value: null }
+  // Reject explicit non-https schemes (e.g. http:, javascript:, data:)
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+    if (!/^https:\/\//i.test(trimmed)) {
+      return { ok: false, error: `${field} deve essere un URL https:// valido` }
+    }
+  } else if (opts.defaultHost === 'github.com' && /^@?[a-zA-Z0-9-]{1,39}$/.test(trimmed)) {
+    trimmed = `https://github.com/${trimmed.replace(/^@+/, '')}`
+  } else if (trimmed.includes('.')) {
+    trimmed = `https://${trimmed.replace(/^\/+/, '')}`
+  }
   if (trimmed.length > 500 || !isValidHttpsUrl(trimmed)) {
     return { ok: false, error: `${field} deve essere un URL https:// valido` }
   }
@@ -230,12 +243,14 @@ export async function handleGetMe(
       `SELECT u.id, u.email, u.password_hash, u.ruolo, u.trusted,
               p.username, p.public_profile, p.website_url, p.github_url, p.linkedin_url, p.bio, p.recovery_hash, l.studying, l.known,
               r.credibility, r.xp, r.votes_aligned, r.votes_misaligned, r.teacher_agreements,
-              t.enabled AS totp_enabled
+              t.enabled AS totp_enabled,
+              a.pixel_art AS avatar_px
        FROM utenti u
        LEFT JOIN user_profiles p ON p.user_id = u.id
        LEFT JOIN user_reputation r ON r.user_id = u.id
        LEFT JOIN profile_languages l ON l.user_id = u.id
        LEFT JOIN user_totp t ON t.user_id = u.id
+       LEFT JOIN user_avatars a ON a.user_id = u.id
        WHERE u.id = ?`,
     )
     .bind(utente.id)
@@ -260,6 +275,7 @@ export async function handleGetMe(
       votes_misaligned: number | null
       teacher_agreements: number | null
       totp_enabled: number | null
+      avatar_px: string | null
     }>()
 
   if (!row) {
@@ -293,6 +309,7 @@ export async function handleGetMe(
       github_url: row.github_url ?? null,
       linkedin_url: row.linkedin_url ?? null,
       bio: row.bio ?? null,
+      avatar_px: row.avatar_px ?? null,
       ...(row.studying ? { languages: { studying: JSON.parse(row.studying), known: JSON.parse(row.known || "[]") } } : {}),
       reputation,
       security: {
@@ -329,8 +346,19 @@ export async function handleUpdateProfile(
   const websiteParsed = parseOptionalUrl(body.website_url, 'website_url')
   if (!websiteParsed.ok) return Response.json({ error: websiteParsed.error }, { status: 400 })
 
-  const githubParsed = parseOptionalUrl(body.github_url, 'github_url')
+  const githubParsed = parseOptionalUrl(body.github_url, 'github_url', { defaultHost: 'github.com' })
   if (!githubParsed.ok) return Response.json({ error: githubParsed.error }, { status: 400 })
+
+  let avatarPxInput: string | null | undefined
+  if (body.avatar_px !== undefined) {
+    if (body.avatar_px === null || body.avatar_px === '') {
+      avatarPxInput = null
+    } else if (typeof body.avatar_px === 'string' && PIXEL_ART_RE.test(body.avatar_px.trim())) {
+      avatarPxInput = body.avatar_px.trim()
+    } else {
+      return Response.json({ error: 'Formato avatar pixel-art non valido' }, { status: 400 })
+    }
+  }
 
   const linkedinParsed = parseOptionalUrl(body.linkedin_url, 'linkedin_url')
   if (!linkedinParsed.ok) return Response.json({ error: linkedinParsed.error }, { status: 400 })
@@ -398,16 +426,29 @@ export async function handleUpdateProfile(
          updated_at = excluded.updated_at`,
     )
     .bind(utente.id, username, publicProfile ? 1 : 0, websiteUrl, githubUrl, linkedinUrl, bio, now)
+  const stmts: D1PreparedStatement[] = [profile]
   if (body.languages !== undefined) {
     const langs = body.languages as { studying?: unknown; known?: unknown } | null
     const valid = (codes: unknown): codes is string[] => Array.isArray(codes) && codes.length <= 50 &&
       codes.every(code => typeof code === 'string' && /^[a-z]{2,3}$/.test(code))
     if (!valid(langs?.studying) || !valid(langs?.known))
       return Response.json({ error: 'Usa codici ISO delle lingue' }, { status: 400 })
-    await db.batch([profile, db.prepare(
+    stmts.push(db.prepare(
       'INSERT OR REPLACE INTO profile_languages (user_id, studying, known) VALUES (?, ?, ?)',
-    ).bind(utente.id, JSON.stringify([...new Set(langs.studying)]), JSON.stringify([...new Set(langs.known)]))])
-  } else await profile.run()
+    ).bind(utente.id, JSON.stringify([...new Set(langs.studying)]), JSON.stringify([...new Set(langs.known)])))
+  }
+  if (avatarPxInput !== undefined) {
+    if (avatarPxInput === null) {
+      stmts.push(db.prepare('DELETE FROM user_avatars WHERE user_id = ?').bind(utente.id))
+    } else {
+      stmts.push(db.prepare(
+        `INSERT INTO user_avatars (user_id, pixel_art, updated_at) VALUES (?, ?, ?)
+         ON CONFLICT(user_id) DO UPDATE SET pixel_art = excluded.pixel_art, updated_at = excluded.updated_at`,
+      ).bind(utente.id, avatarPxInput, now))
+    }
+  }
+  if (stmts.length === 1) await profile.run()
+  else await db.batch(stmts)
 
 
   return Response.json({
@@ -419,6 +460,7 @@ export async function handleUpdateProfile(
       github_url: githubUrl,
       linkedin_url: linkedinUrl,
       bio,
+      ...(avatarPxInput !== undefined ? { avatar_px: avatarPxInput } : {}),
       updated_at: now,
     },
   })
@@ -717,14 +759,13 @@ export async function deleteOrAnonymizeUser(
 
   if (hasHistory) {
     const now = new Date().toISOString()
-    await db
-      .prepare("UPDATE utenti SET email = ?, password_hash = 'locked:deleted', ruolo = 'student', trusted = 0 WHERE id = ?")
-      .bind(`deleted-${userId}@deleted.local`, userId)
-      .run()
-    await db
-      .prepare('INSERT INTO editor_events (actor, editor, action, reason, created_at) VALUES (?, ?, ?, ?, ?)')
-      .bind(actorId, userId, 'suspend', reason, now)
-      .run()
+    await db.batch([
+      db.prepare('DELETE FROM user_avatars WHERE user_id = ?').bind(userId),
+      db.prepare("UPDATE utenti SET email = ?, password_hash = 'locked:deleted', ruolo = 'student', trusted = 0 WHERE id = ?")
+        .bind(`deleted-${userId}@deleted.local`, userId),
+      db.prepare('INSERT INTO editor_events (actor, editor, action, reason, created_at) VALUES (?, ?, ?, ?, ?)')
+        .bind(actorId, userId, 'suspend', reason, now),
+    ])
     return { deleted: userId, mode: 'anonymized' }
   }
 

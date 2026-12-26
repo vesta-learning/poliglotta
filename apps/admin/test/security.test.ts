@@ -153,7 +153,7 @@ test('password change revokes other sessions, recovery code rotates, and logout-
   })
   expect(rot.status).toBe(200)
   const rotData = (await rot.json()) as { recovery_code: string }
-  expect(rotData.recovery_code).toMatch(/^PG-/)
+  expect(rotData.recovery_code).toMatch(/^PG-([A-Z0-9]{4}-){5}[A-Z0-9]{4}$/)
   expect(rotData.recovery_code).not.toBe(reg.recovery_code)
 
   expect((await call('/api/auth/logout-all', { token: reg.token, method: 'POST' })).status).toBe(200)
@@ -180,16 +180,19 @@ test('self-service account deletion supports hard delete, anonymized delete, and
   })).json()) as { token: string; user: { id: string } }
 
   expect(
-    (await call('/api/me/delete', { token: fresh.token, body: { password: 'wrong', confirm_username: 'bye_fresh' } })).status,
+    (await call('/api/me/delete', { token: fresh.token, body: { password: 'wrong', confirm_username: 'BYE_FRESH-DELETE' } })).status,
   ).toBe(401)
   expect(
-    (await call('/api/me/delete', { token: fresh.token, body: { password: 'password-1234', confirm_username: 'nope' } })).status,
+    (await call('/api/me/delete', { token: fresh.token, body: { password: 'password-1234', confirm_username: 'bye_fresh' } })).status,
+  ).toBe(400)
+  expect(
+    (await call('/api/me/delete', { token: fresh.token, body: { password: 'password-1234', confirm_username: 'DELETE' } })).status,
   ).toBe(400)
 
   const delFresh = await call('/api/me', {
     method: 'DELETE',
     token: fresh.token,
-    body: { password: 'password-1234', confirm_username: 'bye_fresh' },
+    body: { password: 'password-1234', confirm_username: 'BYE_FRESH-DELETE' },
   })
   expect(delFresh.status).toBe(200)
   expect(await delFresh.json()).toEqual({ deleted: true, id: fresh.user.id, mode: 'hard' })
@@ -207,7 +210,7 @@ test('self-service account deletion supports hard delete, anonymized delete, and
 
   const delHist = await call('/api/me/delete', {
     token: hist.token,
-    body: { password: 'password-1234', confirm_username: 'bye_hist' },
+    body: { password: 'password-1234', confirm_username: 'BYE_HIST-DELETE' },
   })
   expect(delHist.status).toBe(200)
   expect(await delHist.json()).toEqual({ deleted: true, id: hist.user.id, mode: 'anonymized' })

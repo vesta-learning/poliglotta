@@ -7,23 +7,26 @@ import { renderStaticPage } from '../ui/page-shell.mjs'
 const PAGE_CSS = `
 .dash-hub-head-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-block: 0.85rem 0.35rem; margin-bottom: 0.75rem; }
 .dash-hub-head-bar h1 { font: normal clamp(2rem, 4.4vw, 2.85rem)/1.08 var(--font-serif); letter-spacing: -0.03em; margin: 0; }
-.dash-role-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font: 650 0.76rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
-.dash-role-pill svg { width: 0.92rem; height: 0.92rem; color: var(--accent); flex-shrink: 0; }
+.dash-hub-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.dash-role-pill { display: inline-flex; align-items: center; gap: 0.38rem; padding: 0.3rem 0.72rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font: 650 0.74rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; }
+.dash-role-pill svg { width: 0.9rem; height: 0.9rem; color: var(--accent); flex-shrink: 0; }
+.dash-role-pill.is-zt-ok { border-color: color-mix(in srgb, var(--good) 50%, var(--rule)); background: color-mix(in srgb, var(--good) 12%, var(--surface)); color: var(--good); }
+.dash-role-pill.is-zt-ok svg { color: var(--good); }
+.dash-role-pill.is-zt-warn { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); cursor: pointer; }
+.dash-role-pill.is-zt-warn:hover { filter: brightness(1.06); text-decoration: none; }
+.dash-role-pill.is-zt-warn svg { color: var(--accent); }
 .dash-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin: 1.1rem 0 2.5rem; }
-.dash-hub-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.65rem; min-height: 8.2rem; text-align: center; padding: 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0.75rem; color: var(--ink); text-decoration: none; cursor: pointer; font: inherit; transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease; }
-.dash-hub-card:hover { background: var(--surface); border-color: var(--accent); color: var(--ink); transform: translateY(-1px); text-decoration: none; }
+.dash-hub-card { --card-tone: var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.65rem; min-height: 8.2rem; text-align: center; padding: 1.5rem 1.25rem; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--card-tone); border-radius: 0.75rem; color: var(--ink); text-decoration: none; cursor: pointer; font: inherit; transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease; }
+.dash-hub-card[data-tone="personal"] { --card-tone: var(--accent); }
+.dash-hub-card[data-tone="editorial"] { --card-tone: var(--cefr-a2); }
+.dash-hub-card[data-tone="moderation"] { --card-tone: var(--cefr-b1); }
+.dash-hub-card[data-tone="admin"] { --card-tone: var(--cefr-c2); }
+.dash-hub-card:hover { background: color-mix(in srgb, var(--card-tone) 6%, var(--surface)); border-color: var(--card-tone); color: var(--ink); transform: translateY(-1px); text-decoration: none; }
 .dash-hub-card h2 { margin: 0; font: normal 1.35rem/1.2 var(--font-serif); color: var(--ink); }
-.dash-hub-icon { width: 1.75rem; height: 1.75rem; color: var(--accent); flex-shrink: 0; }
+.dash-hub-icon { width: 1.75rem; height: 1.75rem; color: var(--card-tone); flex-shrink: 0; }
 .dash-hub-grid .dash-hub-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 0.55rem); width: 100%; justify-self: center; }
 .st-section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.5rem 0 1rem; }
 .st-section-head h1 { font: normal clamp(1.75rem, 3.6vw, 2.3rem)/1.12 var(--font-serif); letter-spacing: -0.025em; margin: 0; }
-.st-security-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; padding: 0.85rem 1.1rem; margin-bottom: 1rem; border-radius: 0.75rem; border: 1px solid var(--rule); background: var(--surface); }
-.st-security-banner.is-good { border-color: color-mix(in srgb, var(--good) 50%, var(--rule)); background: color-mix(in srgb, var(--good) 10%, var(--surface)); }
-.st-security-banner.is-warn { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
-.st-banner-copy { display: grid; gap: 0.2rem; min-width: 0; flex: 1 1 18rem; }
-.st-banner-copy strong { display: inline-flex; align-items: center; gap: 0.45rem; }
-.st-banner-copy svg { width: 1rem; height: 1rem; flex-shrink: 0; }
-.st-banner-copy small { color: var(--muted); font-size: 0.84rem; }
 .st-card { background: var(--card); border: 1px solid var(--rule); border-radius: 0.85rem; padding: 1.35rem 1.5rem; display: grid; gap: 0.85rem; margin-bottom: 2rem; }
 .st-notice-card { max-width: 34rem; margin: 2rem auto; text-align: center; justify-items: center; }
 .st-card h2 { font: normal 1.35rem/1.2 var(--font-serif); margin: 0; }

@@ -443,6 +443,115 @@
   backdrop-filter: blur(3px);
 }
 
+.account-dialog.is-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(21rem, calc(100vw - 1.5rem));
+  height: auto;
+  max-height: min(34rem, calc(100dvh - 5rem));
+  border-radius: 0.75rem;
+  box-shadow: 0 14px 40px color-mix(in srgb, #000 22%, transparent);
+}
+
+.account-dialog.is-menu::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.account-dialog.is-menu .account-shell {
+  min-height: 0;
+  padding: 0.75rem;
+  gap: 0.55rem;
+}
+
+.account-dialog.is-menu .account-head {
+  display: none;
+}
+
+.account-menu-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.25rem 0.35rem 0.55rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.account-menu-meta {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.account-menu-meta strong {
+  font: 650 0.92rem/1.2 var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-menu-list {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.account-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.35rem;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.88rem/1.2 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.account-menu-item:hover {
+  background: var(--hover);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.account-menu-item svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.account-menu-item.is-logout {
+  width: 100%;
+  color: var(--bad);
+}
+
+.account-menu-item.is-logout:hover {
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
+  color: var(--bad);
+}
+
+.account-menu-divider {
+  height: 1px;
+  background: var(--rule);
+  margin: 0.1rem 0;
+}
+
+.avatar-ring {
+  overflow: hidden;
+}
+
+.avatar-px-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
 .account-shell {
   box-sizing: border-box;
   min-height: 100%;

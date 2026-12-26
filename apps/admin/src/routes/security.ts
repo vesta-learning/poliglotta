@@ -206,13 +206,22 @@ export async function handleChangePassword(
 
   const salt = generaSalt()
   const newHash = await hashPassword(newPassword, salt)
-  const statements = [
+  const now = new Date().toISOString()
+  await db.batch([
     db.prepare('UPDATE utenti SET password_hash = ? WHERE id = ?').bind(`${salt}:${newHash}`, utente.id),
+    currentSessionToken
+      ? db
+          .prepare('DELETE FROM admin_elevated_sessions WHERE session_token IN (SELECT token FROM sessioni WHERE user_id = ? AND token != ?)')
+          .bind(utente.id, currentSessionToken)
+      : db
+          .prepare('DELETE FROM admin_elevated_sessions WHERE session_token IN (SELECT token FROM sessioni WHERE user_id = ?)')
+          .bind(utente.id),
+    db.prepare('UPDATE agent_tokens SET revoked_at = ? WHERE created_by = ? AND revoked_at IS NULL').bind(now, utente.id),
+    db.prepare('UPDATE contributor_tokens SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL').bind(now, utente.id),
     currentSessionToken
       ? db.prepare('DELETE FROM sessioni WHERE user_id = ? AND token != ?').bind(utente.id, currentSessionToken)
       : db.prepare('DELETE FROM sessioni WHERE user_id = ?').bind(utente.id),
-  ]
-  await db.batch(statements)
+  ])
   return Response.json({ ok: true })
 }
 
@@ -308,7 +317,15 @@ export async function handleRotateRecoveryCode(
 }
 
 export async function handleLogoutAll(db: D1Database, utente: AuthUser): Promise<Response> {
-  await db.prepare('DELETE FROM sessioni WHERE user_id = ?').bind(utente.id).run()
+  const now = new Date().toISOString()
+  await db.batch([
+    db
+      .prepare('DELETE FROM admin_elevated_sessions WHERE session_token IN (SELECT token FROM sessioni WHERE user_id = ?)')
+      .bind(utente.id),
+    db.prepare('UPDATE agent_tokens SET revoked_at = ? WHERE created_by = ? AND revoked_at IS NULL').bind(now, utente.id),
+    db.prepare('UPDATE contributor_tokens SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL').bind(now, utente.id),
+    db.prepare('DELETE FROM sessioni WHERE user_id = ?').bind(utente.id),
+  ])
   return Response.json({ ok: true })
 }
 
@@ -328,13 +345,12 @@ export async function handleDeleteMyAccount(
   const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code)
   if (!totpCheck.ok) return totpCheck.response
 
-  const expectedUsername = (user.username || '').toLowerCase()
-  const confirmed =
-    confirmUsername.toUpperCase() === 'DELETE' ||
-    (expectedUsername && confirmUsername.toLowerCase().replace(/^@+/, '') === expectedUsername)
+  const expectedUsername = (user.username || '').toUpperCase()
+  const requiredToken = expectedUsername ? `${expectedUsername}-DELETE` : 'DELETE'
+  const confirmed = confirmUsername.toUpperCase().replace(/^@+/, '') === requiredToken
   if (!confirmed) {
     return Response.json(
-      { error: 'Conferma digitando il tuo username o DELETE' },
+      { error: `Conferma digitando "${requiredToken}"` },
       { status: 400 },
     )
   }
