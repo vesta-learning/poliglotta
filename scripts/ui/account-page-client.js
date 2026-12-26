@@ -1,11 +1,33 @@
-// Private User Area (/account/index.html) client.
-// Pure DOM APIs only and offline SVG QR code via qrcode-generator.
+// Redesigned Private Area (/account/index.html) client.
+// Pure DOM APIs only, offline SVG QR code via qrcode-generator,
+// live Public Profile Preview card with Draft capsule, and calm 4-tab layout.
 import qrcode from 'qrcode-generator'
 import { getApiOrigin, readCloudSession, STORAGE_KEYS } from './storage.js'
 
-const STAFF_ROLES = new Set(['teacher', 'editor', 'moderator', 'admin'])
 const EXCLUDED_CLEAR_KEYS = new Set([STORAGE_KEYS.ui, STORAGE_KEYS.reading, STORAGE_KEYS.apiOrigin])
 const SVG_NS = 'http://www.w3.org/2000/svg'
+
+const ICONS = {
+  back: ['M19 12H5', 'm12 19-7-7 7-7'],
+  logout: ['M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4', 'M16 17l5-5-5-5', 'M21 12H9'],
+  user: ['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2', 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],
+  shield: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'm9 12 2 2 4-4'],
+  lock: ['M7 11V7a5 5 0 0 1 10 0v4', 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z'],
+  key: ['M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4'],
+  trash: ['M3 6h18', 'M8 6V4h8v2', 'M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6', 'M10 11v6', 'M14 11v6'],
+  globe: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', 'M2 12h20', 'M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'],
+  github: ['M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22'],
+  edit: ['M12 20h9', 'M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z'],
+  check: ['m5 13 4 4L19 7'],
+  copy: ['M9 9h10v10H9z', 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'],
+  eye: ['M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+  eyeOff: ['M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94', 'M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19', 'M1 1l22 22'],
+  at: ['M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94'],
+  refresh: ['M3 12a9 9 0 1 0 3-6.7L3 8', 'M3 3v5h5'],
+  sparkles: ['M12 3l2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7z'],
+  lang: ['M5 8l6 6', 'M4 14l6-6 2-3', 'M2 5h12', 'M7 2h1', 'm22 22-5-10-5 10', 'M14 18h6'],
+  badge: ['M12 2l3 7h7l-5.5 4.5L18.5 21 12 17l-6.5 4 2-7.5L2 9h7z'],
+}
 
 const root = document.getElementById('account-page-root')
 if (root) {
@@ -18,6 +40,39 @@ if (root) {
     if (className) node.className = className
     if (parent) parent.append(node)
     return node
+  }
+
+  function makeIcon(key, className = '') {
+    const svg = document.createElementNS(SVG_NS, 'svg')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('fill', 'none')
+    svg.setAttribute('stroke', 'currentColor')
+    svg.setAttribute('stroke-width', '1.9')
+    svg.setAttribute('stroke-linecap', 'round')
+    svg.setAttribute('stroke-linejoin', 'round')
+    svg.setAttribute('aria-hidden', 'true')
+    if (className) svg.setAttribute('class', className)
+    for (const d of ICONS[key] || []) {
+      const p = document.createElementNS(SVG_NS, 'path')
+      p.setAttribute('d', d)
+      svg.append(p)
+    }
+    return svg
+  }
+
+  function makeLabelWithIcon(parent, iconKey, text) {
+    const lbl = el(parent, 'label')
+    const row = el(lbl, 'span', '', 'ac-label-row')
+    row.append(makeIcon(iconKey))
+    el(row, 'span', text)
+    return lbl
+  }
+
+  function makeCardHead(parent, iconKey, titleText) {
+    const head = el(parent, 'div', '', 'ac-card-head')
+    head.append(makeIcon(iconKey))
+    el(head, 'h2', titleText)
+    return head
   }
 
   function setStatus(node, text, kind = '') {
@@ -56,12 +111,6 @@ if (root) {
     } catch {}
   }
 
-  function hasStaffRole(user) {
-    if (!user) return false
-    const roles = Array.isArray(user.ruoli) ? user.ruoli : [user.ruolo || user.role]
-    return roles.some((r) => STAFF_ROLES.has(String(r || '').toLowerCase()))
-  }
-
   function avatarRingClass(level) {
     const rings = ['ring-slate', 'ring-copper', 'ring-bronze', 'ring-silver', 'ring-emerald', 'ring-gold', 'ring-royal']
     return rings[Math.max(0, Math.min(rings.length - 1, (Number(level) || 1) - 1))]
@@ -69,6 +118,34 @@ if (root) {
 
   function formatBase32Manual(secret) {
     return String(secret || '').toUpperCase().replace(/[^A-Z2-7]/g, '').replace(/(.{4})/g, '$1 ').trim()
+  }
+
+  function safeHttpsUrl(raw) {
+    const s = String(raw || '').trim()
+    if (!s) return ''
+    try {
+      const u = new URL(s)
+      return u.protocol === 'https:' && u.hostname ? u.href : ''
+    } catch {
+      return ''
+    }
+  }
+
+  function shortUrlLabel(href) {
+    try {
+      const u = new URL(href)
+      const path = u.pathname.replace(/\/+$/, '')
+      return u.hostname + (path && path !== '/' ? path : '')
+    } catch {
+      return href
+    }
+  }
+
+  function parseIsoList(raw) {
+    return String(raw || '')
+      .split(/[,\s]+/)
+      .map((s) => s.trim().toLowerCase())
+      .filter((s) => /^[a-z]{2,3}$/.test(s))
   }
 
   async function api(path, opts = {}) {
@@ -87,6 +164,41 @@ if (root) {
     return { ok: res.ok, status: res.status, data }
   }
 
+  function updateHeaderCrumb() {
+    const host = document.getElementById('shell-crumbs')
+    if (!host) return
+    host.replaceChildren()
+    el(host, 'span', '/', 'crumb').setAttribute('aria-hidden', 'true')
+    const dash = el(host, 'a', 'Dashboard', 'crumb-link')
+    dash.href = '../staff/index.html'
+    el(host, 'span', '/', 'crumb').setAttribute('aria-hidden', 'true')
+    const cur = el(host, 'span', t('Area privata', 'Private account'), 'crumb-current')
+    cur.setAttribute('aria-current', 'page')
+  }
+
+  function renderHeaderActions(signedIn) {
+    updateHeaderCrumb()
+    const host = document.getElementById('dash-header-end')
+    if (!host) return
+    host.replaceChildren()
+    const study = el(host, 'a', '', 'dash-header-btn')
+    study.href = '../index.html'
+    study.append(makeIcon('back'))
+    el(study, 'span', t('Torna allo studio', 'Back to studio'))
+    if (signedIn) {
+      const logout = el(host, 'button', '', 'dash-header-btn is-logout')
+      logout.type = 'button'
+      logout.append(makeIcon('logout'))
+      el(logout, 'span', t('Esci', 'Sign out'))
+      logout.onclick = async () => {
+        logout.disabled = true
+        try { await api('/api/auth/logout', { method: 'POST' }) } catch {}
+        clearSession()
+        renderGuestAuth('login')
+      }
+    }
+  }
+
   function renderOfflineQrSvg(uri) {
     const qr = qrcode(0, 'M')
     qr.addData(uri)
@@ -96,10 +208,10 @@ if (root) {
     const size = count + margin * 2
     const svg = document.createElementNS(SVG_NS, 'svg')
     svg.setAttribute('viewBox', `0 0 ${size} ${size}`)
-    svg.setAttribute('width', '196')
-    svg.setAttribute('height', '196')
+    svg.setAttribute('width', '184')
+    svg.setAttribute('height', '184')
     svg.setAttribute('role', 'img')
-    svg.setAttribute('aria-label', t('Codice QR per app di autenticazione TOTP', 'QR code for TOTP authenticator app'))
+    svg.setAttribute('aria-label', t('Codice QR per app TOTP', 'QR code for TOTP app'))
     svg.classList.add('ac-qr-svg')
     const bg = document.createElementNS(SVG_NS, 'rect')
     bg.setAttribute('width', String(size))
@@ -109,9 +221,7 @@ if (root) {
     let pathData = ''
     for (let r = 0; r < count; r++) {
       for (let c = 0; c < count; c++) {
-        if (qr.isDark(r, c)) {
-          pathData += `M${c + margin},${r + margin}h1v1h-1z`
-        }
+        if (qr.isDark(r, c)) pathData += `M${c + margin},${r + margin}h1v1h-1z`
       }
     }
     const path = document.createElementNS(SVG_NS, 'path')
@@ -123,31 +233,33 @@ if (root) {
 
   function nextTargetAfterAuth() {
     const next = new URLSearchParams(location.search).get('next')
-    if (next === 'staff') return '../staff/index.html'
+    if (next === 'staff' || next === 'dashboard') return '../staff/index.html'
     return ''
   }
 
   function renderRecoveryNotice(code, onDone) {
+    renderHeaderActions(true)
     root.replaceChildren()
     const card = el(root, 'section', '', 'ac-card ac-recovery-card')
-    el(card, 'h1', t('Salva il codice di recupero', 'Save your recovery code'))
+    makeCardHead(card, 'key', t('Salva il codice di recupero', 'Save your recovery code'))
     el(
       card,
       'p',
       t(
-        'Questo codice viene mostrato una sola volta. Conservalo al sicuro (es. password manager): serve a reimpostare password e 2FA senza email.',
-        'This code is shown only once. Save it securely (e.g. a password manager): you need it to reset your password and 2FA without email.',
+        'Mostrato una sola volta. Conservalo al sicuro per ripristinare password e 2FA.',
+        'Shown once. Save it securely to reset your password and 2FA.',
       ),
     )
     const row = el(card, 'div', '', 'ac-copy-row')
-    const codeBox = el(row, 'code', code, 'ac-code-box')
-    codeBox.dir = 'ltr'
-    const copyBtn = el(row, 'button', t('Copia', 'Copy'), 'ac-btn')
+    el(row, 'code', code, 'ac-code-box').dir = 'ltr'
+    const copyBtn = el(row, 'button', '', 'ac-btn')
     copyBtn.type = 'button'
+    copyBtn.append(makeIcon('copy'))
+    const copyLbl = el(copyBtn, 'span', t('Copia', 'Copy'))
     copyBtn.onclick = () => {
       navigator.clipboard?.writeText(code)
-      copyBtn.textContent = t('Copiato', 'Copied')
-      setTimeout(() => { copyBtn.textContent = t('Copia', 'Copy') }, 1600)
+      copyLbl.textContent = t('Copiato', 'Copied')
+      setTimeout(() => { copyLbl.textContent = t('Copia', 'Copy') }, 1600)
     }
     const contBtn = el(card, 'button', t('Ho salvato il codice, continua', 'I saved it, continue'), 'ac-btn is-primary')
     contBtn.type = 'button'
@@ -155,35 +267,22 @@ if (root) {
   }
 
   function renderDeletedNotice() {
+    renderHeaderActions(false)
     root.replaceChildren()
-    const card = el(root, 'section', '', 'ac-card')
-    el(card, 'h1', t('Account eliminato', 'Account deleted'))
-    el(
-      card,
-      'p',
-      t(
-        'Il tuo account e tutte le sessioni attive sono stati rimossi. Puoi continuare a studiare liberamente come ospite.',
-        'Your account and all active sessions have been removed. You can keep studying freely as a guest.',
-      ),
-    )
-    const actions = el(card, 'div', '', 'ac-actions')
-    const home = el(actions, 'a', t('Torna alla pagina iniziale', 'Back to Home'), 'ac-btn is-primary')
+    const card = el(root, 'section', '', 'ac-card ac-notice-card')
+    makeCardHead(card, 'check', t('Account eliminato', 'Account deleted'))
+    el(card, 'p', t('Account e sessioni rimossi. Puoi continuare come ospite.', 'Account and sessions removed. You can continue as a guest.'))
+    const home = el(card, 'a', t('Torna alla pagina iniziale', 'Back to Home'), 'ac-btn is-primary')
     home.href = '../index.html'
   }
 
   function renderGuestAuth(initialTab = 'login', flashError = '') {
+    renderHeaderActions(false)
     root.replaceChildren()
     const shell = el(root, 'div', '', 'ac-auth-shell')
-    const hero = el(shell, 'section', '', 'ac-hero')
+    const hero = el(shell, 'section', '', 'ac-auth-hero')
     el(hero, 'h1', t('Area privata', 'Private account'))
-    el(
-      hero,
-      'p',
-      t(
-        'Accedi o crea un account senza email per sincronizzare i progressi, attivare la 2FA (TOTP), gestire i token LLM o eliminare il tuo account.',
-        'Sign in or create an email-free account to sync progress, enable TOTP 2FA, manage LLM tokens, or delete your account.',
-      ),
-    )
+    el(hero, 'p', t('Account senza email per sincronizzazione, 2FA e token AI.', 'Email-free account for sync, 2FA, and AI tokens.'))
 
     const card = el(shell, 'section', '', 'ac-card ac-auth-card')
     if (flashError) {
@@ -290,7 +389,7 @@ if (root) {
           }
         }
       } else if (activeTab === 'register') {
-        const uLabel = el(form, 'label', t('Username (3–30 caratteri: a-z, 0-9, _, -)', 'Username (3–30 chars: a-z, 0-9, _, -)'))
+        const uLabel = el(form, 'label', t('Username (a-z, 0-9, _, -)', 'Username (a-z, 0-9, _, -)'))
         const uInput = el(uLabel, 'input')
         uInput.type = 'text'
         uInput.required = true
@@ -312,7 +411,6 @@ if (root) {
         p2Input.minLength = 8
         p2Input.autocomplete = 'new-password'
 
-        el(form, 'small', t('Nessuna email richiesta. Riceverai un codice di recupero monouso.', 'No email required. You will receive a one-time recovery code.'), 'ac-muted')
         const submit = el(form, 'button', t('Crea account', 'Create account'), 'ac-btn is-primary')
         submit.type = 'submit'
 
@@ -323,7 +421,6 @@ if (root) {
             return
           }
           submit.disabled = true
-          setStatus(status, t('Creazione in corso…', 'Creating account…'))
           try {
             const out = await api('/api/auth/register', {
               method: 'POST',
@@ -352,7 +449,6 @@ if (root) {
         }
       } else {
         el(form, 'h2', t('Recupera accesso', 'Recover access'), 'ac-recover-head')
-
         const uLabel = el(form, 'label', t('Username', 'Username'))
         const uInput = el(uLabel, 'input')
         uInput.type = 'text'
@@ -415,25 +511,14 @@ if (root) {
     renderForm()
 
     const ztBox = el(card, 'div', '', 'ac-zt-box')
-    el(
-      ztBox,
-      'small',
-      t(
-        'Sei l’amministratore? Accesso diretto / ripristino protetto da Cloudflare Zero Trust (nessuna password predefinita).',
-        'Are you the administrator? Direct sign-in / recovery protected by Cloudflare Zero Trust (no default password).',
-      ),
-      'ac-muted',
-    )
-    const ztLink = el(
-      ztBox,
-      'a',
-      t('Accesso / Ripristino Admin (Cloudflare Zero Trust) →', 'Admin Sign in / Recovery (Cloudflare Zero Trust) →'),
-      'ac-btn',
-    )
+    const ztLink = el(ztBox, 'a', '', 'ac-btn')
     ztLink.href = getApiOrigin() + '/api/auth/admin-elevate?mode=login'
+    ztLink.append(makeIcon('shield'))
+    el(ztLink, 'span', t('Accesso Admin (Cloudflare Zero Trust) →', 'Admin Sign in (Cloudflare Zero Trust) →'))
   }
 
   function renderDashboard(user, flashMessage = '') {
+    renderHeaderActions(true)
     root.replaceChildren()
     const sec = user.security || {}
     const rep = user.reputation || {}
@@ -444,578 +529,672 @@ if (root) {
     const hasPassword = sec.has_password !== false
     const hasRealEmail = user.email && !String(user.email).endsWith('@users.poliglotta.local')
 
-    const hero = el(root, 'section', '', 'ac-hero')
-    el(hero, 'h1', t('Area privata', 'Private account'))
-    el(hero, 'p', t('Gestisci profilo, sicurezza, 2FA (TOTP), sessioni, token LLM ed eliminazione dell’account.', 'Manage your profile, security, TOTP 2FA, sessions, LLM tokens, and account deletion.'))
+    const saved = {
+      public_profile: Boolean(user.public_profile),
+      bio: String(user.bio || ''),
+      github_url: String(user.github_url || ''),
+      website_url: String(user.website_url || ''),
+      studying: Array.isArray(user.languages?.studying) ? user.languages.studying.join(', ') : '',
+      known: Array.isArray(user.languages?.known) ? user.languages.known.join(', ') : '',
+    }
+    let draft = { ...saved }
+    let savedFlash = false
+
+    const shell = el(root, 'div', '', 'ac-shell')
 
     if (flashMessage) {
-      const topNote = el(root, 'p', flashMessage, 'ac-callout ac-top-callout')
+      const topNote = el(shell, 'p', flashMessage, 'ac-callout')
       topNote.setAttribute('role', 'status')
-    }
-
-    const grid = el(root, 'div', '', 'ac-grid')
-
-    // 1. Identity & Roles Card
-    const idCard = el(grid, 'section', '', 'ac-card ac-card-wide')
-    const idTop = el(idCard, 'div', '', 'ac-identity-row')
-    const avatar = el(idTop, 'span', initial, 'avatar-ring is-lg ' + avatarRingClass(rep.level))
-    avatar.setAttribute('aria-hidden', 'true')
-    const idMeta = el(idTop, 'div', '', 'ac-identity-meta')
-    el(idMeta, 'h2', displayName)
-    if (hasRealEmail) el(idMeta, 'small', user.email, 'ac-muted')
-    const badges = el(idMeta, 'div', '', 'ac-badges')
-    for (const r of roles) el(badges, 'span', r, 'ac-pill')
-    el(badges, 'span', `Lv. ${rep.level || 1} · ${rep.xp || 0} XP`, 'ac-pill')
-    el(badges, 'span', sec.totp_enabled ? t('2FA attiva', '2FA active') : t('2FA non attiva', '2FA off'), 'ac-pill ' + (sec.totp_enabled ? 'is-good' : 'is-warn'))
-    if (sec.admin_zt_verified) {
-      el(badges, 'span', t('Zero Trust verificato', 'Zero Trust verified'), 'ac-pill is-good')
+      topNote.prepend(makeIcon('check'))
     }
     if (!hasPassword) {
-      el(
-        idCard,
-        'p',
-        t(
-          'Non hai ancora una password personale impostata su questo account. Impostala ora nella scheda Sicurezza qui sotto.',
-          'No personal password is set on this account yet. Set one in the Security card below.',
-        ),
-        'ac-callout',
+      const pwAlert = el(shell, 'p', '', 'ac-callout')
+      pwAlert.append(makeIcon('lock'))
+      el(pwAlert, 'span', t('Imposta una password personale nella scheda Sicurezza.', 'Set a personal password in the Security tab.'))
+    }
+
+    // 1. Real-time Public Profile Preview Card
+    const preview = el(shell, 'section', '', 'ac-preview-card')
+    preview.setAttribute('aria-label', t('Anteprima profilo pubblico', 'Public profile preview'))
+    const pHead = el(preview, 'div', '', 'ac-preview-head')
+    const avatar = el(pHead, 'span', initial, 'avatar-ring is-lg ' + avatarRingClass(rep.level))
+    avatar.setAttribute('aria-hidden', 'true')
+    const pMeta = el(pHead, 'div', '', 'ac-preview-meta')
+    const nameRow = el(pMeta, 'div', '', 'ac-preview-name-row')
+    el(nameRow, 'h1', displayName)
+    if (hasRealEmail) el(pMeta, 'small', user.email, 'ac-muted')
+    const badges = el(pMeta, 'div', '', 'ac-badges')
+    for (const r of roles) {
+      const rp = el(badges, 'span', '', 'ac-pill')
+      rp.append(makeIcon('badge'))
+      el(rp, 'span', r)
+    }
+    el(badges, 'span', `Lv. ${rep.level || 1} · ${rep.xp || 0} XP`, 'ac-pill')
+    const totpPill = el(badges, 'span', '', 'ac-pill ' + (sec.totp_enabled ? 'is-good' : 'is-warn'))
+    totpPill.append(makeIcon('shield'))
+    el(totpPill, 'span', sec.totp_enabled ? '2FA' : t('2FA off', '2FA off'))
+    if (sec.admin_zt_verified) {
+      const ztPill = el(badges, 'span', '', 'ac-pill is-good')
+      ztPill.append(makeIcon('check'))
+      el(ztPill, 'span', 'Zero Trust')
+    }
+
+    const pState = el(pHead, 'div', '', 'ac-preview-state')
+    const draftPill = el(pState, 'span', '', 'ac-draft-pill')
+    draftPill.hidden = true
+    draftPill.append(makeIcon('edit'))
+    el(draftPill, 'span', t('Draft', 'Draft'))
+
+    const savedPill = el(pState, 'span', '', 'ac-saved-pill')
+    savedPill.hidden = true
+    savedPill.append(makeIcon('check'))
+    el(savedPill, 'span', t('Salvato', 'Saved'))
+
+    const visPill = el(pState, 'span', '', 'ac-pill')
+    const visIconHost = el(visPill, 'span')
+    const visText = el(visPill, 'span')
+
+    const bioOut = el(preview, 'p', '', 'ac-preview-bio')
+    const linksOut = el(preview, 'div', '', 'ac-preview-links')
+    const pFoot = el(preview, 'div', '', 'ac-preview-foot')
+    const pHint = el(pFoot, 'span', '', 'ac-preview-hint')
+    pHint.append(makeIcon('eye'))
+    el(pHint, 'span', t('Anteprima vista pubblica', 'Public profile preview'))
+    const pActions = el(pFoot, 'div', '', 'ac-actions')
+    const quickDiscard = el(pActions, 'button', '', 'ac-btn')
+    quickDiscard.type = 'button'
+    quickDiscard.hidden = true
+    quickDiscard.append(makeIcon('refresh'))
+    el(quickDiscard, 'span', t('Ripristina', 'Discard'))
+    const quickSave = el(pActions, 'button', '', 'ac-btn is-primary')
+    quickSave.type = 'button'
+    quickSave.hidden = true
+    quickSave.append(makeIcon('check'))
+    el(quickSave, 'span', t('Salva', 'Save'))
+
+    function isProfileDirty() {
+      return (
+        draft.public_profile !== saved.public_profile ||
+        draft.bio.trim() !== saved.bio.trim() ||
+        draft.github_url.trim() !== saved.github_url.trim() ||
+        draft.website_url.trim() !== saved.website_url.trim() ||
+        parseIsoList(draft.studying).join(',') !== parseIsoList(saved.studying).join(',') ||
+        parseIsoList(draft.known).join(',') !== parseIsoList(saved.known).join(',')
       )
     }
 
-    const idActions = el(idTop, 'div', '', 'ac-identity-actions')
-    if (hasStaffRole(user)) {
-      const staffLink = el(idActions, 'a', t('Apri Area Staff →', 'Open Staff Area →'), 'ac-btn is-primary')
-      staffLink.href = '../staff/index.html'
-    }
-    const signOutBtn = el(idActions, 'button', t('Esci', 'Sign out'), 'ac-btn')
-    signOutBtn.type = 'button'
-    signOutBtn.onclick = async () => {
-      signOutBtn.disabled = true
-      try { await api('/api/auth/logout', { method: 'POST' }) } catch {}
-      clearSession()
-      renderGuestAuth('login')
-    }
+    function refreshPreview() {
+      const dirty = isProfileDirty()
+      preview.classList.toggle('is-draft', dirty)
+      draftPill.hidden = !dirty
+      savedPill.hidden = dirty || !savedFlash
+      quickDiscard.hidden = !dirty
+      quickSave.hidden = !dirty
 
-    // 2. Public Profile & Languages
-    const profCard = el(grid, 'section', '', 'ac-card')
-    el(profCard, 'h2', t('Profilo & lingue', 'Profile & languages'))
-    const profForm = el(profCard, 'form', '', 'ac-form')
-    const pubLabel = el(profForm, 'label', '', 'ac-check')
-    const pubCheck = el(pubLabel, 'input')
-    pubCheck.type = 'checkbox'
-    pubCheck.checked = Boolean(user.public_profile)
-    el(pubLabel, 'span', t('Mostra nella classifica pubblica', 'Show in public leaderboard'))
+      visIconHost.replaceChildren(makeIcon(draft.public_profile ? 'eye' : 'eyeOff'))
+      visText.textContent = draft.public_profile ? t('Pubblico', 'Public') : t('Privato', 'Private')
 
-    const bioLbl = el(profForm, 'label', t('Bio (max 240 caratteri)', 'Bio (max 240 chars)'))
-    const bioInp = el(bioLbl, 'textarea')
-    bioInp.maxLength = 240
-    bioInp.rows = 2
-    bioInp.value = user.bio || ''
+      const bioTrim = draft.bio.trim()
+      bioOut.textContent = bioTrim || t('Nessuna bio ancora.', 'No bio yet.')
+      bioOut.classList.toggle('is-empty', !bioTrim)
 
-    const webLbl = el(profForm, 'label', t('Sito web (https://)', 'Website (https://)'))
-    const webInp = el(webLbl, 'input')
-    webInp.type = 'url'
-    webInp.value = user.website_url || ''
-    webInp.placeholder = 'https://example.org'
-
-    const ghLbl = el(profForm, 'label', t('GitHub (https://)', 'GitHub (https://)'))
-    const ghInp = el(ghLbl, 'input')
-    ghInp.type = 'url'
-    ghInp.value = user.github_url || ''
-    ghInp.placeholder = 'https://github.com/username'
-
-    const studLbl = el(profForm, 'label', t('Lingue che studi (codici ISO, es. en, de)', 'Studying (ISO codes, e.g. en, de)'))
-    const studInp = el(studLbl, 'input')
-    studInp.type = 'text'
-    studInp.value = (user.languages?.studying || []).join(', ')
-
-    const knownLbl = el(profForm, 'label', t('Lingue conosciute (codici ISO, es. it, en)', 'Known (ISO codes, e.g. it, en)'))
-    const knownInp = el(knownLbl, 'input')
-    knownInp.type = 'text'
-    knownInp.value = (user.languages?.known || []).join(', ')
-
-    const profSave = el(profForm, 'button', t('Salva profilo', 'Save profile'), 'ac-btn is-primary')
-    profSave.type = 'submit'
-    const profStatus = el(profCard, 'p', '', 'ac-status')
-    profStatus.setAttribute('role', 'status')
-
-    const parseIsoList = (raw) =>
-      raw
-        .split(/[,\s]+/)
-        .map((s) => s.trim().toLowerCase())
-        .filter((s) => /^[a-z]{2,3}$/.test(s))
-
-    profForm.onsubmit = async (e) => {
-      e.preventDefault()
-      profSave.disabled = true
-      try {
-        const out = await api('/api/me/profile', {
-          method: 'PUT',
-          body: {
-            public_profile: pubCheck.checked,
-            bio: bioInp.value.trim() || null,
-            website_url: webInp.value.trim() || null,
-            github_url: ghInp.value.trim() || null,
-            languages: {
-              studying: parseIsoList(studInp.value),
-              known: parseIsoList(knownInp.value),
-            },
-          },
-        })
-        setStatus(profStatus, out.ok ? t('Profilo salvato.', 'Profile saved.') : (out.data?.error || t('Errore salvataggio.', 'Save failed.')), out.ok ? 'ok' : 'error')
-      } catch {
-        setStatus(profStatus, t('API non raggiungibile.', 'API unreachable.'), 'error')
-      } finally {
-        profSave.disabled = false
+      linksOut.replaceChildren()
+      const gh = safeHttpsUrl(draft.github_url)
+      if (gh) {
+        const a = el(linksOut, 'a', '', 'ac-link-chip')
+        a.href = gh; a.target = '_blank'; a.rel = 'noopener noreferrer'
+        a.append(makeIcon('github'))
+        el(a, 'span', shortUrlLabel(gh))
       }
-    }
-
-    // 3. Security & TOTP 2FA
-    const secCard = el(grid, 'section', '', 'ac-card')
-    el(secCard, 'h2', t('Sicurezza & 2FA (TOTP)', 'Security & 2FA (TOTP)'))
-    if (hasStaffRole(user) && !sec.totp_enabled) {
-      el(
-        secCard,
-        'p',
-        t(
-          'Consigliato per account staff/admin: attiva un’app di autenticazione (Aegis, FreeOTP, Bitwarden, Google Authenticator).',
-          'Recommended for staff/admin accounts: enable an authenticator app (Aegis, FreeOTP, Bitwarden, Google Authenticator).',
-        ),
-        'ac-callout',
-      )
-    }
-
-    const totpStatus = el(secCard, 'p', '', 'ac-status')
-    totpStatus.setAttribute('role', 'status')
-    const totpBox = el(secCard, 'div', '', 'ac-form')
-
-    if (!sec.totp_enabled) {
-      const setupForm = el(totpBox, 'form', '', 'ac-form')
-      let pwInp = null
-      if (ztBypass) {
-        el(setupForm, 'small', t('Sessione Zero Trust attiva: non serve la password attuale per configurare la 2FA.', 'Zero Trust session active: current password is not required to set up 2FA.'), 'ac-muted')
-      } else {
-        const pwLbl = el(setupForm, 'label', t('Password attuale per attivare la 2FA', 'Current password to enable 2FA'))
-        pwInp = el(pwLbl, 'input')
-        pwInp.type = 'password'
-        pwInp.required = true
-        pwInp.autocomplete = 'current-password'
+      const web = safeHttpsUrl(draft.website_url)
+      if (web) {
+        const a = el(linksOut, 'a', '', 'ac-link-chip')
+        a.href = web; a.target = '_blank'; a.rel = 'noopener noreferrer'
+        a.append(makeIcon('globe'))
+        el(a, 'span', shortUrlLabel(web))
       }
-      const startBtn = el(setupForm, 'button', ztBypass ? t('Avvia configurazione 2FA (TOTP)', 'Start 2FA (TOTP) setup') : t('Attiva 2FA (TOTP)', 'Enable 2FA (TOTP)'), 'ac-btn is-primary')
-      startBtn.type = 'submit'
-      const qrHost = el(totpBox, 'div', '', 'ac-qr-host')
-      qrHost.hidden = true
+      for (const code of parseIsoList(draft.studying)) {
+        el(linksOut, 'span', `${t('Studia', 'Studying')}: ${code.toUpperCase()}`, 'ac-lang-chip is-studying')
+      }
+      for (const code of parseIsoList(draft.known)) {
+        el(linksOut, 'span', `${t('Sa', 'Knows')}: ${code.toUpperCase()}`, 'ac-lang-chip')
+      }
+      linksOut.hidden = linksOut.children.length === 0
+    }
 
-      setupForm.onsubmit = async (e) => {
-        e.preventDefault()
-        startBtn.disabled = true
-        setStatus(totpStatus, '')
+    // 2. Calm 4-Tab Section Navigation
+    const nav = el(shell, 'nav', '', 'ac-section-nav')
+    nav.setAttribute('aria-label', t('Sezioni area privata', 'Private account sections'))
+    const panelHost = el(shell, 'div', '', 'ac-panel')
+
+    const hashTab = String(location.hash || '').replace(/^#+/, '').toLowerCase()
+    const validTabs = new Set(['profile', 'security', 'tokens', 'delete'])
+    let activeTab = validTabs.has(hashTab) ? hashTab : (!hasPassword ? 'security' : 'profile')
+
+    const navDefs = [
+      ['profile', 'user', t('Profilo', 'Profile')],
+      ['security', 'shield', t('Sicurezza', 'Security')],
+      ['tokens', 'sparkles', t('Token AI', 'AI Tokens')],
+      ['delete', 'trash', t('Elimina account', 'Delete account')],
+    ]
+    const navBtns = {}
+    let saveProfileRef = null
+    let resetFormRef = null
+
+    quickSave.onclick = () => { if (saveProfileRef) saveProfileRef() }
+    quickDiscard.onclick = () => {
+      draft = { ...saved }
+      if (resetFormRef) resetFormRef()
+      refreshPreview()
+    }
+
+    function renderProfileTab(host) {
+      const card = el(host, 'section', '', 'ac-card')
+      const form = el(card, 'form', '', 'ac-form ac-form-2col')
+
+      const pubLabel = el(form, 'label', '', 'ac-check ac-span-2')
+      const pubCheck = el(pubLabel, 'input')
+      pubCheck.type = 'checkbox'
+      pubCheck.checked = draft.public_profile
+      el(pubLabel, 'span', t('Visibile in classifica pubblica', 'Show in public leaderboard'))
+
+      const bioLbl = makeLabelWithIcon(form, 'edit', t('Bio', 'Bio'))
+      bioLbl.classList.add('ac-span-2')
+      const bioInp = el(bioLbl, 'textarea')
+      bioInp.maxLength = 240; bioInp.rows = 2
+      bioInp.value = draft.bio
+      bioInp.placeholder = t('Una riga su di te…', 'One line about you…')
+
+      const ghLbl = makeLabelWithIcon(form, 'github', 'GitHub (https://)')
+      const ghInp = el(ghLbl, 'input')
+      ghInp.type = 'url'; ghInp.value = draft.github_url
+      ghInp.placeholder = 'https://github.com/username'
+
+      const webLbl = makeLabelWithIcon(form, 'globe', t('Sito web (https://)', 'Website (https://)'))
+      const webInp = el(webLbl, 'input')
+      webInp.type = 'url'; webInp.value = draft.website_url
+      webInp.placeholder = 'https://example.org'
+
+      const studLbl = makeLabelWithIcon(form, 'lang', t('Lingue che studi (ISO)', 'Studying (ISO)'))
+      const studInp = el(studLbl, 'input')
+      studInp.type = 'text'; studInp.value = draft.studying
+      studInp.placeholder = 'en, de'
+
+      const knownLbl = makeLabelWithIcon(form, 'lang', t('Lingue conosciute (ISO)', 'Known (ISO)'))
+      const knownInp = el(knownLbl, 'input')
+      knownInp.type = 'text'; knownInp.value = draft.known
+      knownInp.placeholder = 'it, en'
+
+      const actions = el(form, 'div', '', 'ac-actions ac-span-2')
+      const saveBtn = el(actions, 'button', '', 'ac-btn is-primary')
+      saveBtn.type = 'submit'
+      saveBtn.append(makeIcon('check'))
+      el(saveBtn, 'span', t('Salva profilo', 'Save profile'))
+      const resetBtn = el(actions, 'button', '', 'ac-btn')
+      resetBtn.type = 'button'
+      resetBtn.append(makeIcon('refresh'))
+      el(resetBtn, 'span', t('Ripristina', 'Discard'))
+      const profStatus = el(card, 'p', '', 'ac-status')
+      profStatus.setAttribute('role', 'status')
+
+      function syncDraft() {
+        savedFlash = false
+        draft = {
+          public_profile: pubCheck.checked,
+          bio: bioInp.value,
+          github_url: ghInp.value,
+          website_url: webInp.value,
+          studying: studInp.value,
+          known: knownInp.value,
+        }
+        resetBtn.disabled = !isProfileDirty()
+        refreshPreview()
+      }
+
+      resetFormRef = () => {
+        pubCheck.checked = draft.public_profile
+        bioInp.value = draft.bio
+        ghInp.value = draft.github_url
+        webInp.value = draft.website_url
+        studInp.value = draft.studying
+        knownInp.value = draft.known
+        resetBtn.disabled = true
+        setStatus(profStatus, '')
+      }
+
+      for (const inp of [pubCheck, bioInp, ghInp, webInp, studInp, knownInp]) {
+        inp.addEventListener('input', syncDraft)
+        inp.addEventListener('change', syncDraft)
+      }
+      resetBtn.disabled = !isProfileDirty()
+      resetBtn.onclick = () => {
+        draft = { ...saved }
+        resetFormRef()
+        refreshPreview()
+      }
+
+      async function doSave() {
+        saveBtn.disabled = true
+        quickSave.disabled = true
         try {
-          const out = await api('/api/me/totp/setup', {
-            method: 'POST',
-            body: pwInp ? { password: pwInp.value } : {},
-          })
+          const payload = {
+            public_profile: draft.public_profile,
+            bio: draft.bio.trim() || null,
+            github_url: draft.github_url.trim() || null,
+            website_url: draft.website_url.trim() || null,
+            languages: {
+              studying: parseIsoList(draft.studying),
+              known: parseIsoList(draft.known),
+            },
+          }
+          const out = await api('/api/me/profile', { method: 'PUT', body: payload })
           if (!out.ok) {
-            setStatus(totpStatus, out.data?.error || t('Impossibile avviare 2FA.', 'Unable to start 2FA.'), 'error')
+            setStatus(profStatus, out.data?.error || t('Errore salvataggio.', 'Save failed.'), 'error')
             return
           }
-          if (pwInp) pwInp.value = ''
-          setupForm.hidden = true
-          qrHost.hidden = false
-          qrHost.replaceChildren()
-          el(qrHost, 'p', t('1. Scansiona il codice QR con la tua app (generato 100% in locale nel browser):', '1. Scan the QR code with your app (generated 100% locally in your browser):'))
-          const qrWrap = el(qrHost, 'div', '', 'ac-qr-wrap')
-          qrWrap.append(renderOfflineQrSvg(out.data.otpauth_uri))
-          el(qrHost, 'small', t('Se il QR non funziona, inserisci manualmente questa chiave Base32:', 'If QR scanning fails, enter this Base32 key manually:'), 'ac-muted')
-          const secretRow = el(qrHost, 'div', '', 'ac-copy-row')
-          const secretEl = el(secretRow, 'code', formatBase32Manual(out.data.secret), 'ac-code-box')
-          secretEl.dir = 'ltr'
-          const copySecret = el(secretRow, 'button', t('Copia chiave', 'Copy key'), 'ac-btn')
-          copySecret.type = 'button'
-          copySecret.onclick = () => {
-            navigator.clipboard?.writeText(out.data.secret)
-            copySecret.textContent = t('Copiata', 'Copied')
-            setTimeout(() => { copySecret.textContent = t('Copia chiave', 'Copy key') }, 1600)
+          saved.public_profile = payload.public_profile
+          saved.bio = payload.bio || ''
+          saved.github_url = payload.github_url || ''
+          saved.website_url = payload.website_url || ''
+          saved.studying = payload.languages.studying.join(', ')
+          saved.known = payload.languages.known.join(', ')
+          draft = { ...saved }
+          savedFlash = true
+          resetBtn.disabled = true
+          const curSession = readSession()
+          if (curSession) writeSession({ ...curSession, user: { ...curSession.user, ...payload } })
+          setStatus(profStatus, t('Profilo salvato.', 'Profile saved.'), 'ok')
+          refreshPreview()
+        } catch {
+          setStatus(profStatus, t('API non raggiungibile.', 'API unreachable.'), 'error')
+        } finally {
+          saveBtn.disabled = false
+          quickSave.disabled = false
+        }
+      }
+      saveProfileRef = doSave
+      form.onsubmit = (e) => { e.preventDefault(); doSave() }
+    }
+
+    function renderSecurityTab(host) {
+      const grid = el(host, 'div', '', 'ac-sec-grid')
+
+      // Card A: 2FA (TOTP)
+      const totpCard = el(grid, 'section', '', 'ac-card')
+      makeCardHead(totpCard, 'shield', t('2FA (TOTP)', '2FA (TOTP)'))
+      const totpStatus = el(totpCard, 'p', '', 'ac-status')
+      totpStatus.setAttribute('role', 'status')
+      if (!sec.totp_enabled) {
+        const setupForm = el(totpCard, 'form', '', 'ac-form')
+        let pwInp = null
+        if (!ztBypass) {
+          pwInp = el(el(setupForm, 'label', t('Password attuale', 'Current password')), 'input')
+          pwInp.type = 'password'; pwInp.required = true; pwInp.autocomplete = 'current-password'
+        }
+        const startBtn = el(setupForm, 'button', '', 'ac-btn is-primary')
+        startBtn.type = 'submit'
+        startBtn.append(makeIcon('shield'))
+        el(startBtn, 'span', t('Attiva 2FA', 'Enable 2FA'))
+        const qrHost = el(totpCard, 'div', '', 'ac-qr-host')
+        qrHost.hidden = true
+
+        setupForm.onsubmit = async (e) => {
+          e.preventDefault()
+          startBtn.disabled = true
+          setStatus(totpStatus, '')
+          try {
+            const out = await api('/api/me/totp/setup', { method: 'POST', body: pwInp ? { password: pwInp.value } : {} })
+            if (!out.ok) {
+              setStatus(totpStatus, out.data?.error || t('Impossibile avviare 2FA.', 'Unable to start 2FA.'), 'error')
+              return
+            }
+            if (pwInp) pwInp.value = ''
+            setupForm.hidden = true
+            qrHost.hidden = false
+            qrHost.replaceChildren()
+            const qrWrap = el(qrHost, 'div', '', 'ac-qr-wrap')
+            qrWrap.append(renderOfflineQrSvg(out.data.otpauth_uri))
+            const secretRow = el(qrHost, 'div', '', 'ac-copy-row')
+            el(secretRow, 'code', formatBase32Manual(out.data.secret), 'ac-code-box').dir = 'ltr'
+            const copySecret = el(secretRow, 'button', '', 'ac-btn')
+            copySecret.type = 'button'
+            copySecret.append(makeIcon('copy'))
+            const copyText = el(copySecret, 'span', t('Copia chiave', 'Copy key'))
+            copySecret.onclick = () => {
+              navigator.clipboard?.writeText(out.data.secret)
+              copyText.textContent = t('Copiata', 'Copied')
+              setTimeout(() => { copyText.textContent = t('Copia chiave', 'Copy key') }, 1600)
+            }
+            el(qrHost, 'small', 'TOTP · 6 cifre · 30s · SHA-1 · Poliglotta', 'ac-manual-meta')
+
+            const verifyForm = el(qrHost, 'form', '', 'ac-form')
+            const codeInp = el(el(verifyForm, 'label', t('Codice a 6 cifre', '6-digit code')), 'input')
+            codeInp.type = 'text'; codeInp.inputMode = 'numeric'; codeInp.pattern = '[0-9]{6}'; codeInp.maxLength = 6; codeInp.required = true; codeInp.autocomplete = 'one-time-code'; codeInp.placeholder = '000000'
+            const verifyBtn = el(verifyForm, 'button', t('Verifica e attiva', 'Verify & enable'), 'ac-btn is-primary')
+            verifyBtn.type = 'submit'
+            verifyForm.onsubmit = async (ev) => {
+              ev.preventDefault()
+              verifyBtn.disabled = true
+              try {
+                const vr = await api('/api/me/totp/verify', { method: 'POST', body: { code: codeInp.value.trim() } })
+                if (!vr.ok) {
+                  setStatus(totpStatus, vr.data?.error || t('Codice non valido.', 'Invalid code.'), 'error')
+                  return
+                }
+                await loadAccount(t('2FA attivata.', '2FA enabled.'))
+              } finally { verifyBtn.disabled = false }
+            }
+          } catch {
+            setStatus(totpStatus, t('API non raggiungibile.', 'API unreachable.'), 'error')
+          } finally { startBtn.disabled = false }
+        }
+      } else {
+        const disForm = el(totpCard, 'form', '', 'ac-form')
+        let pwInp = null
+        let codeInp = null
+        if (!ztBypass) {
+          pwInp = el(el(disForm, 'label', t('Password attuale', 'Current password')), 'input')
+          pwInp.type = 'password'; pwInp.required = true; pwInp.autocomplete = 'current-password'
+          codeInp = el(el(disForm, 'label', t('Codice TOTP (6 cifre)', '6-digit TOTP code')), 'input')
+          codeInp.type = 'text'; codeInp.inputMode = 'numeric'; codeInp.pattern = '[0-9]{6}'; codeInp.maxLength = 6; codeInp.required = true
+        }
+        const disBtn = el(disForm, 'button', t('Disattiva 2FA', 'Disable 2FA'), 'ac-btn')
+        disBtn.type = 'submit'
+        disForm.onsubmit = async (e) => {
+          e.preventDefault()
+          disBtn.disabled = true
+          try {
+            const out = await api('/api/me/totp/disable', {
+              method: 'POST',
+              body: ztBypass ? {} : { password: pwInp.value, totp_code: codeInp.value.trim() },
+            })
+            if (!out.ok) { setStatus(totpStatus, out.data?.error || t('Errore.', 'Error.'), 'error'); return }
+            await loadAccount(t('2FA disattivata.', '2FA disabled.'))
+          } finally { disBtn.disabled = false }
+        }
+      }
+
+      // Card B: Password
+      const pwCard = el(grid, 'section', '', 'ac-card')
+      makeCardHead(pwCard, 'lock', hasPassword ? t('Password', 'Password') : t('Imposta password', 'Set password'))
+      const pwForm = el(pwCard, 'form', '', 'ac-form')
+      let curPw = null
+      let pwTotp = null
+      if (!ztBypass) {
+        curPw = el(el(pwForm, 'label', t('Password attuale', 'Current password')), 'input')
+        curPw.type = 'password'; curPw.required = true; curPw.autocomplete = 'current-password'
+      }
+      const newPw = el(el(pwForm, 'label', t('Nuova password (min. 8)', 'New password (min. 8)')), 'input')
+      newPw.type = 'password'; newPw.required = true; newPw.minLength = 8; newPw.autocomplete = 'new-password'
+      if (!ztBypass && sec.totp_enabled) {
+        pwTotp = el(el(pwForm, 'label', t('Codice TOTP (6 cifre)', '6-digit TOTP code')), 'input')
+        pwTotp.type = 'text'; pwTotp.inputMode = 'numeric'; pwTotp.pattern = '[0-9]{6}'; pwTotp.maxLength = 6; pwTotp.required = true
+      }
+      const pwBtn = el(pwForm, 'button', hasPassword ? t('Aggiorna password', 'Update password') : t('Salva password', 'Save password'), 'ac-btn is-primary')
+      pwBtn.type = 'submit'
+      const pwStatus = el(pwCard, 'p', '', 'ac-status')
+      pwForm.onsubmit = async (e) => {
+        e.preventDefault()
+        pwBtn.disabled = true
+        try {
+          const out = await api('/api/me/password', {
+            method: 'POST',
+            body: {
+              ...(curPw ? { current_password: curPw.value } : {}),
+              new_password: newPw.value,
+              ...(pwTotp ? { totp_code: pwTotp.value.trim() } : {}),
+            },
+          })
+          if (out.ok) {
+            await loadAccount(t('Password aggiornata.', 'Password updated.'))
+          } else {
+            setStatus(pwStatus, out.data?.error || t('Errore.', 'Error.'), 'error')
           }
-          el(
-            qrHost,
-            'small',
-            t(
-              'Parametri manuali: Tipo TOTP (basato sul tempo) · 6 cifre · 30s · SHA-1 · Emittente: Poliglotta',
-              'Manual settings: Type TOTP (time-based) · 6 digits · 30s · SHA-1 · Issuer: Poliglotta',
-            ),
-            'ac-manual-meta',
-          )
+        } finally { pwBtn.disabled = false }
+      }
 
-          const verifyForm = el(qrHost, 'form', '', 'ac-form')
-          const codeLbl = el(verifyForm, 'label', t('2. Inserisci il codice a 6 cifre generato dall’app:', '2. Enter the 6-digit code shown in your app:'))
-          const codeInp = el(codeLbl, 'input')
-          codeInp.type = 'text'
-          codeInp.inputMode = 'numeric'
-          codeInp.pattern = '[0-9]{6}'
-          codeInp.maxLength = 6
-          codeInp.required = true
-          codeInp.autocomplete = 'one-time-code'
-          codeInp.placeholder = '000000'
-          const verifyBtn = el(verifyForm, 'button', t('Verifica e attiva 2FA', 'Verify & enable 2FA'), 'ac-btn is-primary')
-          verifyBtn.type = 'submit'
+      // Card C: Username
+      const unCard = el(grid, 'section', '', 'ac-card')
+      makeCardHead(unCard, 'at', t('Username', 'Username'))
+      const unForm = el(unCard, 'form', '', 'ac-form')
+      const newUn = el(el(unForm, 'label', t('Nuovo username', 'New username')), 'input')
+      newUn.type = 'text'; newUn.required = true; newUn.pattern = '[a-zA-Z0-9_-]{3,30}'; newUn.autocomplete = 'username'
+      newUn.value = user.username || ''
+      let unPw = null
+      let unTotp = null
+      if (!ztBypass) {
+        unPw = el(el(unForm, 'label', t('Password attuale', 'Current password')), 'input')
+        unPw.type = 'password'; unPw.required = true; unPw.autocomplete = 'current-password'
+        if (sec.totp_enabled) {
+          unTotp = el(el(unForm, 'label', t('Codice TOTP (6 cifre)', '6-digit TOTP code')), 'input')
+          unTotp.type = 'text'; unTotp.inputMode = 'numeric'; unTotp.pattern = '[0-9]{6}'; unTotp.maxLength = 6; unTotp.required = true
+        }
+      }
+      const unBtn = el(unForm, 'button', t('Salva username', 'Save username'), 'ac-btn')
+      unBtn.type = 'submit'
+      const unStatus = el(unCard, 'p', '', 'ac-status')
+      unForm.onsubmit = async (e) => {
+        e.preventDefault()
+        unBtn.disabled = true
+        try {
+          const out = await api('/api/me/username', {
+            method: 'POST',
+            body: {
+              username: newUn.value.trim().replace(/^@+/, ''),
+              ...(unPw ? { password: unPw.value } : {}),
+              ...(unTotp ? { totp_code: unTotp.value.trim() } : {}),
+            },
+          })
+          if (out.ok) {
+            await loadAccount(t(`Username aggiornato a @${out.data.username}.`, `Username updated to @${out.data.username}.`))
+          } else {
+            setStatus(unStatus, out.data?.error || t('Errore.', 'Error.'), 'error')
+          }
+        } finally { unBtn.disabled = false }
+      }
 
-          verifyForm.onsubmit = async (ev) => {
-            ev.preventDefault()
-            verifyBtn.disabled = true
-            try {
-              const vr = await api('/api/me/totp/verify', { method: 'POST', body: { code: codeInp.value.trim() } })
-              if (!vr.ok) {
-                setStatus(totpStatus, vr.data?.error || t('Codice non valido.', 'Invalid code.'), 'error')
-                return
-              }
-              await loadAccount(t('2FA (TOTP) attivata correttamente.', '2FA (TOTP) enabled successfully.'))
-            } finally {
-              verifyBtn.disabled = false
+      // Card D: Recovery code & sessions
+      const recCard = el(grid, 'section', '', 'ac-card')
+      makeCardHead(recCard, 'key', t('Recupero & Sessioni', 'Recovery & Sessions'))
+      const recForm = el(recCard, 'form', '', 'ac-form')
+      let recPw = null
+      let recTotp = null
+      if (!ztBypass) {
+        recPw = el(el(recForm, 'label', t('Password attuale', 'Current password')), 'input')
+        recPw.type = 'password'; recPw.required = true
+        if (sec.totp_enabled) {
+          recTotp = el(el(recForm, 'label', t('Codice TOTP (6 cifre)', '6-digit TOTP code')), 'input')
+          recTotp.type = 'text'; recTotp.inputMode = 'numeric'; recTotp.pattern = '[0-9]{6}'; recTotp.maxLength = 6; recTotp.required = true
+        }
+      }
+      const recBtn = el(recForm, 'button', t('Nuovo codice PG-…', 'New PG-… code'), 'ac-btn')
+      recBtn.type = 'submit'
+      const recOut = el(recCard, 'div', '', 'ac-status')
+      recForm.onsubmit = async (e) => {
+        e.preventDefault()
+        recBtn.disabled = true
+        try {
+          const out = await api('/api/me/recovery-code', {
+            method: 'POST',
+            body: {
+              ...(recPw ? { password: recPw.value } : {}),
+              ...(recTotp ? { totp_code: recTotp.value.trim() } : {}),
+            },
+          })
+          if (!out.ok) { setStatus(recOut, out.data?.error || t('Errore.', 'Error.'), 'error'); return }
+          if (recPw) recPw.value = ''
+          if (recTotp) recTotp.value = ''
+          recOut.replaceChildren()
+          const row = el(recOut, 'div', '', 'ac-copy-row')
+          el(row, 'code', out.data.recovery_code, 'ac-code-box').dir = 'ltr'
+          const cp = el(row, 'button', '', 'ac-btn')
+          cp.type = 'button'
+          cp.append(makeIcon('copy'))
+          const cpTxt = el(cp, 'span', t('Copia', 'Copy'))
+          cp.onclick = () => {
+            navigator.clipboard?.writeText(out.data.recovery_code)
+            cpTxt.textContent = t('Copiato', 'Copied')
+          }
+        } finally { recBtn.disabled = false }
+      }
+      const logoutAllBtn = el(recCard, 'button', '', 'ac-btn')
+      logoutAllBtn.type = 'button'
+      logoutAllBtn.append(makeIcon('logout'))
+      el(logoutAllBtn, 'span', t('Disconnetti tutti i dispositivi', 'Sign out all devices'))
+      logoutAllBtn.onclick = async () => {
+        logoutAllBtn.disabled = true
+        try { await api('/api/auth/logout-all', { method: 'POST' }) } catch {}
+        clearSession()
+        renderGuestAuth('login')
+      }
+    }
+
+    function renderTokensTab(host) {
+      const tokCard = el(host, 'section', '', 'ac-card')
+      makeCardHead(tokCard, 'sparkles', t('Token personali AI (pg_pat_…)', 'Personal AI tokens (pg_pat_…)'))
+      const tokForm = el(tokCard, 'form', '', 'ac-inline-form')
+      const tokName = el(tokForm, 'input')
+      tokName.type = 'text'; tokName.maxLength = 60
+      tokName.placeholder = t('Nome dispositivo (es. codex-laptop)', 'Device name (e.g. codex-laptop)')
+      const tokCreate = el(tokForm, 'button', t('Genera token', 'Create token'), 'ac-btn is-primary')
+      tokCreate.type = 'submit'
+      const tokOut = el(tokCard, 'div', '', 'ac-status')
+      const tokList = el(tokCard, 'div', '', 'ac-token-list')
+
+      async function refreshTokens() {
+        tokList.replaceChildren()
+        try {
+          const out = await api('/api/me/contrib-tokens')
+          if (!out.ok || !Array.isArray(out.data?.tokens)) return
+          const active = out.data.tokens.filter((tk) => !tk.revoked_at)
+          if (!active.length) { el(tokList, 'small', t('Nessun token attivo.', 'No active tokens.'), 'ac-muted'); return }
+          for (const tk of active) {
+            const row = el(tokList, 'div', '', 'ac-token-row')
+            el(row, 'strong', tk.name)
+            el(row, 'small', tk.last_used_at ? new Date(tk.last_used_at).toLocaleString() : t('Mai usato', 'Never used'), 'ac-muted')
+            const rev = el(row, 'button', t('Revoca', 'Revoke'), 'ac-btn')
+            rev.type = 'button'
+            rev.onclick = async () => {
+              rev.disabled = true
+              await api('/api/me/contrib-tokens/' + encodeURIComponent(tk.id) + '/revoke', { method: 'POST' })
+              await refreshTokens()
             }
           }
-        } catch {
-          setStatus(totpStatus, t('API non raggiungibile.', 'API unreachable.'), 'error')
-        } finally {
-          startBtn.disabled = false
-        }
+        } catch {}
       }
-    } else {
-      const disForm = el(totpBox, 'form', '', 'ac-form')
-      el(
-        disForm,
-        'p',
-        ztBypass
-          ? t('Sessione Zero Trust attiva: puoi disattivare la 2FA anche se hai perso l’app di autenticazione.', 'Zero Trust session active: you can disable 2FA even if you lost your authenticator app.')
-          : t('La tua app di autenticazione TOTP è attiva ad ogni accesso.', 'Your TOTP authenticator app is required on every login.'),
-        'ac-muted',
-      )
-      let pwInp = null
-      let codeInp = null
-      if (!ztBypass) {
-        const pwLbl = el(disForm, 'label', t('Password attuale', 'Current password'))
-        pwInp = el(pwLbl, 'input')
-        pwInp.type = 'password'
-        pwInp.required = true
-        pwInp.autocomplete = 'current-password'
-        const codeLbl = el(disForm, 'label', t('Codice TOTP a 6 cifre', '6-digit TOTP code'))
-        codeInp = el(codeLbl, 'input')
-        codeInp.type = 'text'
-        codeInp.inputMode = 'numeric'
-        codeInp.pattern = '[0-9]{6}'
-        codeInp.maxLength = 6
-        codeInp.required = true
-        codeInp.autocomplete = 'one-time-code'
-      }
-      const disBtn = el(disForm, 'button', t('Disattiva 2FA', 'Disable 2FA'), 'ac-btn')
-      disBtn.type = 'submit'
-      disForm.onsubmit = async (e) => {
+      refreshTokens()
+
+      tokForm.onsubmit = async (e) => {
         e.preventDefault()
-        disBtn.disabled = true
+        tokCreate.disabled = true
         try {
-          const out = await api('/api/me/totp/disable', {
+          const out = await api('/api/me/contrib-token', { method: 'POST', body: { name: tokName.value.trim() || undefined } })
+          if (!out.ok || !out.data?.token) { setStatus(tokOut, out.data?.error || t('Errore.', 'Error.'), 'error'); return }
+          tokName.value = ''
+          tokOut.replaceChildren()
+          const row = el(tokOut, 'div', '', 'ac-copy-row')
+          el(row, 'code', out.data.token, 'ac-code-box').dir = 'ltr'
+          const cp = el(row, 'button', '', 'ac-btn')
+          cp.type = 'button'
+          cp.append(makeIcon('copy'))
+          const cpTxt = el(cp, 'span', t('Copia', 'Copy'))
+          cp.onclick = () => {
+            navigator.clipboard?.writeText(out.data.token)
+            cpTxt.textContent = t('Copiato', 'Copied')
+          }
+          await refreshTokens()
+        } finally { tokCreate.disabled = false }
+      }
+    }
+
+    function renderDeleteTab(host) {
+      const dangerCard = el(host, 'section', '', 'ac-card ac-danger-card')
+      makeCardHead(dangerCard, 'trash', t('Elimina account', 'Delete account'))
+      el(
+        dangerCard,
+        'p',
+        t(
+          'Rimuove profilo, progressi, 2FA, token e sessioni. I contributi CC BY 4.0 già approvati restano attribuiti in forma anonima.',
+          'Removes your profile, progress, 2FA, tokens, and sessions. Approved CC BY 4.0 contributions remain attributed anonymously.',
+        ),
+      )
+      const delForm = el(dangerCard, 'form', '', 'ac-form')
+      const delPw = el(el(delForm, 'label', t('Password attuale', 'Current password')), 'input')
+      delPw.type = 'password'; delPw.required = true; delPw.autocomplete = 'current-password'
+      let delTotp = null
+      if (sec.totp_enabled) {
+        delTotp = el(el(delForm, 'label', t('Codice TOTP (6 cifre)', '6-digit TOTP code')), 'input')
+        delTotp.type = 'text'; delTotp.inputMode = 'numeric'; delTotp.pattern = '[0-9]{6}'; delTotp.maxLength = 6; delTotp.required = true
+      }
+      const expectedConfirm = user.username || 'DELETE'
+      const delConfirm = el(el(delForm, 'label', t(`Digita "${expectedConfirm}" (o DELETE)`, `Type "${expectedConfirm}" (or DELETE)`)), 'input')
+      delConfirm.type = 'text'; delConfirm.required = true; delConfirm.autocomplete = 'off'
+      const delLocalLbl = el(delForm, 'label', '', 'ac-check')
+      const delLocal = el(delLocalLbl, 'input')
+      delLocal.type = 'checkbox'
+      el(delLocalLbl, 'span', t('Rimuovi anche i progressi locali', 'Also clear local progress'))
+      const delBtn = el(delForm, 'button', '', 'ac-btn is-danger')
+      delBtn.type = 'submit'
+      delBtn.append(makeIcon('trash'))
+      el(delBtn, 'span', t('Elimina definitivamente', 'Permanently delete'))
+      const delStatus = el(dangerCard, 'p', '', 'ac-status')
+      delStatus.setAttribute('role', 'status')
+
+      delForm.onsubmit = async (e) => {
+        e.preventDefault()
+        delBtn.disabled = true
+        try {
+          const out = await api('/api/me/delete', {
             method: 'POST',
-            body: ztBypass ? {} : { password: pwInp.value, totp_code: codeInp.value.trim() },
+            body: {
+              password: delPw.value,
+              confirm_username: delConfirm.value.trim(),
+              ...(delTotp ? { totp_code: delTotp.value.trim() } : {}),
+            },
           })
-          if (!out.ok) {
-            setStatus(totpStatus, out.data?.error || t('Impossibile disattivare 2FA.', 'Unable to disable 2FA.'), 'error')
-            return
-          }
-          await loadAccount(t('2FA (TOTP) disattivata.', '2FA (TOTP) disabled.'))
-        } finally {
-          disBtn.disabled = false
-        }
+          if (!out.ok) { setStatus(delStatus, out.data?.error || t('Impossibile eliminare.', 'Unable to delete.'), 'error'); return }
+          clearSession()
+          if (delLocal.checked) clearLocalStudyProgress()
+          renderDeletedNotice()
+        } catch {
+          setStatus(delStatus, t('API non raggiungibile.', 'API unreachable.'), 'error')
+        } finally { delBtn.disabled = false }
       }
     }
 
-    // Username change
-    const unSec = el(secCard, 'details', '', 'ac-details')
-    el(unSec, 'summary', t('Cambia username', 'Change username'))
-    const unForm = el(unSec, 'form', '', 'ac-form')
-    el(
-      unForm,
-      'small',
-      t('Username attuale: ', 'Current username: ') + (user.username ? '@' + user.username : t('nessuno', 'none')),
-      'ac-muted',
-    )
-    const newUn = el(el(unForm, 'label', t('Nuovo username (3–30 caratteri: a-z, 0-9, _, -)', 'New username (3–30 chars: a-z, 0-9, _, -)')), 'input')
-    newUn.type = 'text'; newUn.required = true; newUn.pattern = '[a-zA-Z0-9_-]{3,30}'; newUn.autocomplete = 'username'
-    newUn.value = user.username || ''
-    let unPw = null
-    let unTotp = null
-    if (ztBypass) {
-      el(unForm, 'small', t('Sessione Zero Trust attiva: non serve la vecchia password.', 'Zero Trust session active: old password not required.'), 'ac-muted')
-    } else {
-      unPw = el(el(unForm, 'label', t('Password attuale', 'Current password')), 'input')
-      unPw.type = 'password'; unPw.required = true; unPw.autocomplete = 'current-password'
-      if (sec.totp_enabled) {
-        unTotp = el(el(unForm, 'label', t('Codice TOTP (6 cifre)', 'TOTP code (6 digits)')), 'input')
-        unTotp.type = 'text'; unTotp.inputMode = 'numeric'; unTotp.pattern = '[0-9]{6}'; unTotp.maxLength = 6; unTotp.required = true
+    function activateTab(key) {
+      activeTab = key
+      for (const [k, btn] of Object.entries(navBtns)) btn.classList.toggle('is-active', k === key)
+      panelHost.replaceChildren()
+      if (key === 'profile') renderProfileTab(panelHost)
+      else if (key === 'security') renderSecurityTab(panelHost)
+      else if (key === 'tokens') renderTokensTab(panelHost)
+      else if (key === 'delete') renderDeleteTab(panelHost)
+    }
+
+    for (const [key, iconKey, label] of navDefs) {
+      const btn = el(nav, 'button', '', 'ac-nav-btn' + (key === 'delete' ? ' is-danger' : ''))
+      btn.type = 'button'
+      btn.append(makeIcon(iconKey))
+      el(btn, 'span', label)
+      btn.onclick = () => {
+        history.replaceState(null, '', '#' + key)
+        activateTab(key)
       }
-    }
-    const unBtn = el(unForm, 'button', t('Salva username', 'Save username'), 'ac-btn')
-    unBtn.type = 'submit'
-    const unStatus = el(unSec, 'p', '', 'ac-status')
-    unForm.onsubmit = async (e) => {
-      e.preventDefault()
-      unBtn.disabled = true
-      try {
-        const out = await api('/api/me/username', {
-          method: 'POST',
-          body: {
-            username: newUn.value.trim().replace(/^@+/, ''),
-            ...(unPw ? { password: unPw.value } : {}),
-            ...(unTotp ? { totp_code: unTotp.value.trim() } : {}),
-          },
-        })
-        if (out.ok) {
-          await loadAccount(t(`Username aggiornato a @${out.data.username}.`, `Username updated to @${out.data.username}.`))
-        } else {
-          setStatus(unStatus, out.data?.error || t('Errore.', 'Error.'), 'error')
-        }
-      } finally { unBtn.disabled = false }
+      navBtns[key] = btn
     }
 
-    // Password set / change
-    const pwSec = el(secCard, 'details', '', 'ac-details')
-    if (!hasPassword) pwSec.open = true
-    el(pwSec, 'summary', hasPassword ? t('Cambia password', 'Change password') : t('Imposta password', 'Set password'))
-    const pwForm = el(pwSec, 'form', '', 'ac-form')
-    let curPw = null
-    let pwTotp = null
-    if (ztBypass) {
-      el(pwForm, 'small', t('Sessione Zero Trust attiva: non serve la vecchia password.', 'Zero Trust session active: old password not required.'), 'ac-muted')
-    } else {
-      curPw = el(el(pwForm, 'label', t('Password attuale', 'Current password')), 'input')
-      curPw.type = 'password'; curPw.required = true; curPw.autocomplete = 'current-password'
-    }
-    const newPw = el(el(pwForm, 'label', t('Nuova password (min. 8 caratteri)', 'New password (min. 8 chars)')), 'input')
-    newPw.type = 'password'; newPw.required = true; newPw.minLength = 8; newPw.autocomplete = 'new-password'
-    if (!ztBypass && sec.totp_enabled) {
-      pwTotp = el(el(pwForm, 'label', t('Codice TOTP (6 cifre)', 'TOTP code (6 digits)')), 'input')
-      pwTotp.type = 'text'; pwTotp.inputMode = 'numeric'; pwTotp.pattern = '[0-9]{6}'; pwTotp.maxLength = 6; pwTotp.required = true
-    }
-    const pwBtn = el(pwForm, 'button', hasPassword ? t('Aggiorna password', 'Update password') : t('Salva nuova password', 'Save new password'), 'ac-btn')
-    pwBtn.type = 'submit'
-    const pwStatus = el(pwSec, 'p', '', 'ac-status')
-    pwForm.onsubmit = async (e) => {
-      e.preventDefault()
-      pwBtn.disabled = true
-      try {
-        const out = await api('/api/me/password', {
-          method: 'POST',
-          body: {
-            ...(curPw ? { current_password: curPw.value } : {}),
-            new_password: newPw.value,
-            ...(pwTotp ? { totp_code: pwTotp.value.trim() } : {}),
-          },
-        })
-        if (out.ok) {
-          if (curPw) curPw.value = ''
-          newPw.value = ''
-          if (pwTotp) pwTotp.value = ''
-          await loadAccount(t('Password aggiornata. Le altre sessioni sono state chiuse.', 'Password updated. All other sessions were closed.'))
-        } else {
-          setStatus(pwStatus, out.data?.error || t('Errore.', 'Error.'), 'error')
-        }
-      } finally { pwBtn.disabled = false }
-    }
-
-    // Rotate recovery code
-    const recSec = el(secCard, 'details', '', 'ac-details')
-    el(recSec, 'summary', t('Rigenera codice di recupero', 'Regenerate recovery code'))
-    const recForm = el(recSec, 'form', '', 'ac-form')
-    let recPw = null
-    let recTotp = null
-    if (ztBypass) {
-      el(recForm, 'small', t('Sessione Zero Trust attiva: non serve la vecchia password.', 'Zero Trust session active: old password not required.'), 'ac-muted')
-    } else {
-      recPw = el(el(recForm, 'label', t('Password attuale', 'Current password')), 'input')
-      recPw.type = 'password'; recPw.required = true
-      if (sec.totp_enabled) {
-        recTotp = el(el(recForm, 'label', t('Codice TOTP (6 cifre)', 'TOTP code (6 digits)')), 'input')
-        recTotp.type = 'text'; recTotp.inputMode = 'numeric'; recTotp.pattern = '[0-9]{6}'; recTotp.maxLength = 6; recTotp.required = true
-      }
-    }
-    const recBtn = el(recForm, 'button', t('Genera nuovo codice PG-…', 'Generate new PG-… code'), 'ac-btn')
-    recBtn.type = 'submit'
-    const recOut = el(recSec, 'div', '', 'ac-status')
-    recForm.onsubmit = async (e) => {
-      e.preventDefault()
-      recBtn.disabled = true
-      try {
-        const out = await api('/api/me/recovery-code', {
-          method: 'POST',
-          body: {
-            ...(recPw ? { password: recPw.value } : {}),
-            ...(recTotp ? { totp_code: recTotp.value.trim() } : {}),
-          },
-        })
-        if (!out.ok) {
-          setStatus(recOut, out.data?.error || t('Errore.', 'Error.'), 'error')
-          return
-        }
-        if (recPw) recPw.value = ''
-        if (recTotp) recTotp.value = ''
-        recOut.replaceChildren()
-        const row = el(recOut, 'div', '', 'ac-copy-row')
-        el(row, 'code', out.data.recovery_code, 'ac-code-box').dir = 'ltr'
-        const cp = el(row, 'button', t('Copia', 'Copy'), 'ac-btn')
-        cp.type = 'button'
-        cp.onclick = () => {
-          navigator.clipboard?.writeText(out.data.recovery_code)
-          cp.textContent = t('Copiato', 'Copied')
-        }
-        el(recOut, 'small', t('Mostrato una sola volta: sostituisce il codice precedente.', 'Shown once: replaces the previous code.'), 'ac-muted')
-      } finally { recBtn.disabled = false }
-    }
-
-    // Sessions logout-all
-    const sessRow = el(secCard, 'div', '', 'ac-actions')
-    const logoutAllBtn = el(sessRow, 'button', t('Disconnetti tutti i dispositivi', 'Sign out all devices'), 'ac-btn')
-    logoutAllBtn.type = 'button'
-    logoutAllBtn.onclick = async () => {
-      logoutAllBtn.disabled = true
-      try { await api('/api/auth/logout-all', { method: 'POST' }) } catch {}
-      clearSession()
-      renderGuestAuth('login')
-    }
-
-    // 4. Personal LLM Tokens (pg_pat_*)
-    const tokCard = el(grid, 'section', '', 'ac-card ac-card-wide')
-    el(tokCard, 'h2', t('Token personali LLM (Codex / AI)', 'Personal LLM tokens (Codex / AI)'))
-    el(tokCard, 'p', t('Crea token revocabili pg_pat_… da usare come variabile POLIGLOTTA_TOKEN per inviare traduzioni o contributi CC BY 4.0.', 'Create revocable pg_pat_… tokens to use as POLIGLOTTA_TOKEN for CC BY 4.0 translations and contributions.'), 'ac-muted')
-    const tokForm = el(tokCard, 'form', '', 'ac-inline-form')
-    const tokName = el(tokForm, 'input')
-    tokName.type = 'text'
-    tokName.maxLength = 60
-    tokName.placeholder = t('Nome dispositivo (es. codex-laptop)', 'Device name (e.g. codex-laptop)')
-    const tokCreate = el(tokForm, 'button', t('Genera token', 'Create token'), 'ac-btn is-primary')
-    tokCreate.type = 'submit'
-    const tokOut = el(tokCard, 'div', '', 'ac-status')
-    const tokList = el(tokCard, 'div', '', 'ac-token-list')
-
-    async function refreshTokens() {
-      tokList.replaceChildren()
-      try {
-        const out = await api('/api/me/contrib-tokens')
-        if (!out.ok || !Array.isArray(out.data?.tokens)) return
-        const active = out.data.tokens.filter((tk) => !tk.revoked_at)
-        if (!active.length) {
-          el(tokList, 'small', t('Nessun token attivo.', 'No active tokens.'), 'ac-muted')
-          return
-        }
-        for (const tk of active) {
-          const row = el(tokList, 'div', '', 'ac-token-row')
-          el(row, 'strong', tk.name)
-          el(row, 'small', tk.last_used_at ? new Date(tk.last_used_at).toLocaleString() : t('Mai usato', 'Never used'), 'ac-muted')
-          const rev = el(row, 'button', t('Revoca', 'Revoke'), 'ac-btn')
-          rev.type = 'button'
-          rev.onclick = async () => {
-            rev.disabled = true
-            await api('/api/me/contrib-tokens/' + encodeURIComponent(tk.id) + '/revoke', { method: 'POST' })
-            await refreshTokens()
-          }
-        }
-      } catch {}
-    }
-    refreshTokens()
-
-    tokForm.onsubmit = async (e) => {
-      e.preventDefault()
-      tokCreate.disabled = true
-      try {
-        const out = await api('/api/me/contrib-token', {
-          method: 'POST',
-          body: { name: tokName.value.trim() || undefined },
-        })
-        if (!out.ok || !out.data?.token) {
-          setStatus(tokOut, out.data?.error || t('Errore generazione token.', 'Token creation failed.'), 'error')
-          return
-        }
-        tokName.value = ''
-        tokOut.replaceChildren()
-        const row = el(tokOut, 'div', '', 'ac-copy-row')
-        el(row, 'code', out.data.token, 'ac-code-box').dir = 'ltr'
-        const cp = el(row, 'button', t('Copia', 'Copy'), 'ac-btn')
-        cp.type = 'button'
-        cp.onclick = () => {
-          navigator.clipboard?.writeText(out.data.token)
-          cp.textContent = t('Copiato', 'Copied')
-        }
-        el(tokOut, 'small', t('Mostrato una sola volta. Usalo come POLIGLOTTA_TOKEN.', 'Shown once. Use as POLIGLOTTA_TOKEN.'), 'ac-muted')
-        await refreshTokens()
-      } finally { tokCreate.disabled = false }
-    }
-
-    // 5. Danger Zone — Account Deletion
-    const dangerCard = el(grid, 'section', '', 'ac-card ac-card-wide ac-danger-card')
-    el(dangerCard, 'h2', t('Zona pericolosa — Elimina account', 'Danger zone — Delete account'))
-    el(
-      dangerCard,
-      'p',
-      t(
-        'Elimina definitivamente il tuo profilo, i progressi cloud, i segreti 2FA, i token e tutte le sessioni attive. Se hai già contributi CC BY 4.0 approvati o storico editoriale, l’account viene anonimizzato e bloccato in modo irreversibile per preservare l’attribuzione.',
-        'Permanently removes your profile, cloud progress, 2FA secrets, tokens, and active sessions. If you have approved CC BY 4.0 contributions or editorial history, the account is irreversibly anonymized and locked to preserve attribution.',
-      ),
-    )
-    const delForm = el(dangerCard, 'form', '', 'ac-form')
-    const delPw = el(el(delForm, 'label', t('Password attuale', 'Current password')), 'input')
-    delPw.type = 'password'; delPw.required = true; delPw.autocomplete = 'current-password'
-    let delTotp = null
-    if (sec.totp_enabled) {
-      delTotp = el(el(delForm, 'label', t('Codice TOTP (6 cifre)', 'TOTP code (6 digits)')), 'input')
-      delTotp.type = 'text'; delTotp.inputMode = 'numeric'; delTotp.pattern = '[0-9]{6}'; delTotp.maxLength = 6; delTotp.required = true
-    }
-    const expectedConfirm = user.username || 'DELETE'
-    const delConfirm = el(
-      el(delForm, 'label', t(`Digita "${expectedConfirm}" (o DELETE) per confermare`, `Type "${expectedConfirm}" (or DELETE) to confirm`)),
-      'input',
-    )
-    delConfirm.type = 'text'; delConfirm.required = true; delConfirm.autocomplete = 'off'
-    const delLocalLbl = el(delForm, 'label', '', 'ac-check')
-    const delLocal = el(delLocalLbl, 'input')
-    delLocal.type = 'checkbox'
-    el(delLocalLbl, 'span', t('Elimina anche i progressi locali in questo browser', 'Also delete local progress in this browser'))
-
-    const delBtn = el(delForm, 'button', t('Elimina definitivamente il mio account', 'Permanently delete my account'), 'ac-btn is-danger')
-    delBtn.type = 'submit'
-    const delStatus = el(dangerCard, 'p', '', 'ac-status')
-    delStatus.setAttribute('role', 'status')
-
-    delForm.onsubmit = async (e) => {
-      e.preventDefault()
-      delBtn.disabled = true
-      try {
-        const out = await api('/api/me/delete', {
-          method: 'POST',
-          body: {
-            password: delPw.value,
-            confirm_username: delConfirm.value.trim(),
-            ...(delTotp ? { totp_code: delTotp.value.trim() } : {}),
-          },
-        })
-        if (!out.ok) {
-          setStatus(delStatus, out.data?.error || t('Impossibile eliminare l’account.', 'Unable to delete account.'), 'error')
-          return
-        }
-        clearSession()
-        if (delLocal.checked) clearLocalStudyProgress()
-        renderDeletedNotice()
-      } catch {
-        setStatus(delStatus, t('API non raggiungibile.', 'API unreachable.'), 'error')
-      } finally {
-        delBtn.disabled = false
-      }
-    }
+    refreshPreview()
+    activateTab(activeTab)
   }
 
   async function loadAccount(flashMessage = '') {
     const ztMatch = String(location.hash || '').match(/^#zt_code=([a-f0-9]{64})$/)
     if (ztMatch) {
       history.replaceState(null, '', location.pathname + location.search)
+      renderHeaderActions(false)
       root.replaceChildren()
-      el(root, 'p', t('Verifica accesso Cloudflare Zero Trust in corso…', 'Verifying Cloudflare Zero Trust sign-in…'), 'ac-muted')
+      el(root, 'p', t('Verifica Zero Trust in corso…', 'Verifying Zero Trust…'), 'ac-muted')
       try {
         const ex = await api('/api/auth/zt-exchange', {
           method: 'POST',
@@ -1023,16 +1202,11 @@ if (root) {
           body: { code: ztMatch[1] },
         })
         if (!ex.ok || !ex.data?.token) {
-          renderGuestAuth('login', ex.data?.error || t('Codice Zero Trust scaduto o non valido.', 'Zero Trust code expired or invalid.'))
+          renderGuestAuth('login', ex.data?.error || t('Codice scaduto o non valido.', 'Code expired or invalid.'))
           return
         }
         writeSession(ex.data)
-        await loadAccount(
-          t(
-            'Accesso Admin Zero Trust verificato — puoi ora impostare o aggiornare username, password, codice di recupero e 2FA (TOTP).',
-            'Zero Trust admin sign-in verified — you can now set or update your username, password, recovery code, and 2FA (TOTP).',
-          ),
-        )
+        await loadAccount(t('Zero Trust verificato.', 'Zero Trust verified.'))
       } catch {
         renderGuestAuth('login', t('API non raggiungibile.', 'API unreachable.'))
       }
@@ -1043,8 +1217,9 @@ if (root) {
       renderGuestAuth(new URLSearchParams(location.search).get('tab') || 'login')
       return
     }
+    renderHeaderActions(true)
     root.replaceChildren()
-    el(root, 'p', t('Caricamento area privata…', 'Loading private account…'), 'ac-muted')
+    el(root, 'p', t('Caricamento…', 'Loading…'), 'ac-muted')
     try {
       const out = await api('/api/me')
       if (out.status === 401) {
@@ -1056,7 +1231,6 @@ if (root) {
         renderGuestAuth('login')
         return
       }
-      // Keep local session metadata synced (roles, username)
       writeSession({ ...session, user: { ...session.user, ...out.data.user } })
       renderDashboard(out.data.user, flashMessage)
     } catch {

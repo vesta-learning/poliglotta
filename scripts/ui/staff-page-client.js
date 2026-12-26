@@ -1,10 +1,26 @@
-// Unified Role-Gated Staff & Admin Area (/staff/index.html) client.
-// Pure DOM APIs only (never injects raw HTML strings). Replaces the duplicate Worker /admin page.
+// Unified Role-Gated Dashboard Hub (/staff/index.html) client.
+// Pure DOM APIs only. Every authenticated user lands here and sees cards for their role.
 import { getApiOrigin, readCloudSession, STORAGE_KEYS } from './storage.js'
 
-const STAFF_ROLES = new Set(['teacher', 'editor', 'moderator', 'admin'])
 const ALL_ROLES = ['student', 'contributor', 'moderator', 'teacher', 'editor', 'admin']
 const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+const SVG_NS = 'http://www.w3.org/2000/svg'
+
+const ICONS = {
+  back: ['M19 12H5', 'm12 19-7-7 7-7'],
+  logout: ['M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4', 'M16 17l5-5-5-5', 'M21 12H9'],
+  shieldUser: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'm9 12 2 2 4-4'],
+  review: ['M12 20h9', 'M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z'],
+  proposals: ['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z', 'M14 2v6h6', 'M9 15l2 2 4-4'],
+  contrib: ['M16 3h5v5', 'M8 3H3v5', 'M12 22v-8.3a4 4 0 0 0-1.17-2.83L3 3', 'm15 9 6-6'],
+  reports: ['M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z', 'M4 22v-7'],
+  users: ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M22 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75'],
+  revisions: ['M3 12a9 9 0 1 0 3-6.7L3 8', 'M3 3v5h5', 'M12 7v5l3 2'],
+  key: ['M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4'],
+  guide: ['M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15'],
+  shieldAlert: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', 'M12 8v4', 'M12 16h.01'],
+  badge: ['M12 2l3 7h7l-5.5 4.5L18.5 21 12 17l-6.5 4 2-7.5L2 9h7z'],
+}
 
 const root = document.getElementById('staff-page-root')
 if (root) {
@@ -17,6 +33,24 @@ if (root) {
     if (className) node.className = className
     if (parent) parent.append(node)
     return node
+  }
+
+  function makeIcon(key, className = '') {
+    const svg = document.createElementNS(SVG_NS, 'svg')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('fill', 'none')
+    svg.setAttribute('stroke', 'currentColor')
+    svg.setAttribute('stroke-width', '1.9')
+    svg.setAttribute('stroke-linecap', 'round')
+    svg.setAttribute('stroke-linejoin', 'round')
+    svg.setAttribute('aria-hidden', 'true')
+    if (className) svg.setAttribute('class', className)
+    for (const d of ICONS[key] || []) {
+      const p = document.createElementNS(SVG_NS, 'path')
+      p.setAttribute('d', d)
+      svg.append(p)
+    }
+    return svg
   }
 
   function setStatus(node, text, kind = '') {
@@ -43,7 +77,55 @@ if (root) {
     return { ok: res.ok, status: res.status, data }
   }
 
+  function renderHeaderActions(signedIn) {
+    const host = document.getElementById('dash-header-end')
+    if (!host) return
+    host.replaceChildren()
+    const study = el(host, 'a', '', 'dash-header-btn')
+    study.href = '../index.html'
+    study.append(makeIcon('back'))
+    el(study, 'span', t('Torna allo studio', 'Back to studio'))
+    if (signedIn) {
+      const logout = el(host, 'button', '', 'dash-header-btn is-logout')
+      logout.type = 'button'
+      logout.append(makeIcon('logout'))
+      el(logout, 'span', t('Esci', 'Sign out'))
+      logout.onclick = async () => {
+        logout.disabled = true
+        try { await api('/api/auth/logout', { method: 'POST' }) } catch {}
+        try {
+          localStorage.removeItem(STORAGE_KEYS.session)
+          sessionStorage.removeItem('polyglotta.cloudRevision')
+        } catch {}
+        location.assign('../account/index.html')
+      }
+    }
+  }
+
+  function setHeaderCrumbs(sectionLabel = '', onHub = null) {
+    const host = document.getElementById('shell-crumbs')
+    if (!host) return
+    host.replaceChildren()
+    el(host, 'span', '/', 'crumb').setAttribute('aria-hidden', 'true')
+    if (!sectionLabel) {
+      const cur = el(host, 'span', 'Dashboard', 'crumb-current')
+      cur.setAttribute('aria-current', 'page')
+      return
+    }
+    const dashBtn = el(host, 'button', 'Dashboard', 'crumb-link')
+    dashBtn.type = 'button'
+    dashBtn.onclick = () => {
+      if (onHub) onHub()
+      else location.hash = '#hub'
+    }
+    el(host, 'span', '/', 'crumb').setAttribute('aria-hidden', 'true')
+    const cur = el(host, 'span', sectionLabel, 'crumb-current')
+    cur.setAttribute('aria-current', 'page')
+  }
+
   function renderAccessNotice(titleText, bodyText, links = []) {
+    setHeaderCrumbs('')
+    renderHeaderActions(false)
     root.replaceChildren()
     const card = el(root, 'section', '', 'st-card st-notice-card')
     el(card, 'h1', titleText)
@@ -65,14 +147,19 @@ if (root) {
       if (sec.admin_elevated) {
         banner.classList.add('is-good')
         const until = sec.admin_elevated_until ? new Date(sec.admin_elevated_until).toLocaleString() : ''
-        el(info, 'strong', t('Cloudflare Zero Trust verificato', 'Cloudflare Zero Trust verified'))
-        el(info, 'small', t('Sessione admin elevata fino a: ', 'Admin session elevated until: ') + until)
+        const title = el(info, 'strong')
+        title.append(makeIcon('shieldUser'))
+        el(title, 'span', t('Cloudflare Zero Trust verificato', 'Cloudflare Zero Trust verified'))
+        if (until) el(info, 'small', t('Sessione elevata fino a: ', 'Elevated until: ') + until)
       } else {
         banner.classList.add('is-warn')
-        el(info, 'strong', t('Verifica Cloudflare Zero Trust richiesta per azioni admin', 'Cloudflare Zero Trust required for admin actions'))
-        el(info, 'small', t('Puoi consultare le sezioni, ma cambi ruolo, inviti, token agenti e rollback richiedono il pass Zero Trust.', 'Read views work now; role changes, invites, agent tokens, and rollbacks require Zero Trust elevation.'))
-        const elevBtn = el(actions, 'button', t('Verifica Cloudflare Zero Trust →', 'Verify Cloudflare Zero Trust →'), 'st-btn is-primary')
+        const title = el(info, 'strong')
+        title.append(makeIcon('shieldAlert'))
+        el(title, 'span', t('Verifica Zero Trust richiesta per azioni admin', 'Zero Trust required for admin actions'))
+        const elevBtn = el(actions, 'button', '', 'st-btn is-primary')
         elevBtn.type = 'button'
+        elevBtn.append(makeIcon('shieldUser'))
+        el(elevBtn, 'span', t('Verifica Zero Trust', 'Verify Zero Trust'))
         elevBtn.onclick = async () => {
           elevBtn.disabled = true
           try {
@@ -88,21 +175,22 @@ if (root) {
         }
       }
     } else {
-      el(info, 'strong', t('Protezione admin locale / RBAC', 'Admin protection: RBAC active'))
-      el(info, 'small', t('Per abilitare Cloudflare Zero Trust imposta CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD e ADMIN_ACCESS_EMAIL sul Worker.', 'To enable Cloudflare Zero Trust, configure CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD, and ADMIN_ACCESS_EMAIL on the Worker.'))
+      const title = el(info, 'strong')
+      title.append(makeIcon('shieldUser'))
+      el(title, 'span', t('Protezione admin locale / RBAC', 'Admin protection: RBAC active'))
     }
 
     if (!sec.totp_enabled) {
-      const totpLink = el(actions, 'a', t('Attiva 2FA (TOTP)', 'Enable 2FA (TOTP)'), 'st-btn')
-      totpLink.href = '../account/index.html'
+      const totpLink = el(actions, 'a', '', 'st-btn')
+      totpLink.href = '../account/index.html#security'
+      totpLink.append(makeIcon('key'))
+      el(totpLink, 'span', t('Attiva 2FA', 'Enable 2FA'))
     }
   }
 
   function buildReviewTab(host) {
     const card = el(host, 'section', '', 'st-card')
     el(card, 'h2', t('Revisione linguistica', 'Linguistic review'))
-    el(card, 'p', t('Copertura e confidenza ponderata media delle schede pubblicate per livello CEFR.', 'Coverage and average weighted confidence across published CEFR levels.'))
-
     const filterRow = el(card, 'div', '', 'st-inline')
     const courseLbl = el(filterRow, 'label', t('Corso', 'Course'))
     const courseSel = el(courseLbl, 'select')
@@ -208,7 +296,7 @@ if (root) {
 
   function buildContributionsTab(host) {
     const card = el(host, 'section', '', 'st-card')
-    el(card, 'h2', t('Contributi API & Comunità', 'API & Community Contributions'))
+    el(card, 'h2', t('Contributi API', 'API Contributions'))
     const btn = el(card, 'button', t('Aggiorna contributi', 'Refresh submissions'), 'st-btn is-primary')
     btn.type = 'button'
     const status = el(card, 'p', '', 'st-status')
@@ -262,7 +350,8 @@ if (root) {
         el(row, 'strong', `${r.domanda_id} (${r.status})`)
         el(row, 'p', r.messaggio)
         if (r.status === 'open') {
-          const resBtn = el(row, 'button', t('Segna come risolta', 'Mark resolved'), 'st-btn')
+          const acts = el(row, 'div', '', 'st-actions')
+          const resBtn = el(acts, 'button', t('Segna come risolta', 'Mark resolved'), 'st-btn')
           resBtn.type = 'button'
           resBtn.onclick = async () => { await api(`/api/reports/${encodeURIComponent(r.id)}/resolve`, { method: 'POST' }); load() }
         }
@@ -442,109 +531,146 @@ if (root) {
   function buildGuideTab(host) {
     const card = el(host, 'section', '', 'st-card')
     el(card, 'h2', t('Guida redazione & staff', 'Editorial & staff guide'))
-    el(card, 'p', t('Ogni sezione visibile dipende dai ruoli assegnati al tuo account. I permessi sono sempre verificati anche lato server su ogni endpoint API.', 'Every visible section reflects the roles assigned to your account. Permissions are always enforced server-side on every API endpoint.'))
-    el(card, 'p', t('Per azioni amministrative sensibili (ruoli, eliminazione utenti, inviti, token agenti e rollback) è attiva la verifica aggiuntiva Cloudflare Zero Trust Access riservata al solo account admin.', 'Sensitive admin actions (roles, user deletion, invites, agent tokens, and rollbacks) enforce an additional Cloudflare Zero Trust Access check reserved for the sole admin account.'))
+    el(card, 'p', t('Ogni sezione visibile dipende dai ruoli assegnati al tuo account. I permessi sono sempre verificati lato server su ogni endpoint API.', 'Every visible section reflects the roles assigned to your account. Permissions are always enforced server-side on every API endpoint.'))
   }
 
-  function renderStaffShell(user) {
-    root.replaceChildren()
-    const roles = Array.isArray(user.ruoli) ? user.ruoli : [user.ruolo]
+  let activeUser = null
+  let activeTiles = []
+
+  function buildTilesForUser(roles) {
     const isAdmin = roles.includes('admin')
-
-    const hero = el(root, 'section', '', 'st-hero')
-    el(hero, 'h1', t('Area Staff & Redazione', 'Staff & Editorial Area'))
-    const metaRow = el(hero, 'div', '', 'st-actions')
-    el(metaRow, 'span', user.username ? '@' + user.username : user.email, 'st-pill')
-    for (const r of roles) el(metaRow, 'span', r, 'st-pill is-accent')
-    const acctLink = el(metaRow, 'a', t('Area privata & 2FA', 'Private account & 2FA'), 'st-btn')
-    acctLink.href = '../account/index.html'
-
-    if (isAdmin) renderZeroTrustBanner(root, user)
-
-    const availableTabs = []
+    const isStaff = hasAny(roles, ['teacher', 'editor', 'moderator', 'admin'])
+    const tiles = [
+      { key: 'account', icon: 'shieldUser', title: t('Area privata', 'Private account'), href: '../account/index.html' },
+    ]
+    if (!isStaff) {
+      tiles.push({ key: 'contribute', icon: 'contrib', title: t('Contribuisci', 'Contribute'), href: '../contribute/index.html' })
+      return tiles
+    }
     if (hasAny(roles, ['teacher', 'editor', 'admin'])) {
-      availableTabs.push(['review', t('Revisione linguistica', 'Linguistic review'), buildReviewTab])
-      availableTabs.push(['proposals', t('Proposte', 'Proposals'), buildProposalsTab])
-    }
-    if (hasAny(roles, ['teacher', 'editor', 'moderator', 'admin'])) {
-      availableTabs.push(['contrib', t('Contributi API', 'API Contributions'), buildContributionsTab])
-    }
-    if (hasAny(roles, ['moderator', 'admin'])) {
-      availableTabs.push(['reports', t('Segnalazioni', 'Reports'), buildReportsTab])
-      availableTabs.push(['users', t('Utenti & Ruoli', 'Users & Roles'), (h) => buildUsersTab(h, isAdmin)])
+      tiles.push({ key: 'review', icon: 'review', title: t('Revisione', 'Review'), render: buildReviewTab })
     }
     if (isAdmin) {
-      availableTabs.push(['revisions', t('Revisioni & Rollback', 'Revisions & Rollback'), buildRevisionsTab])
-      availableTabs.push(['invites', t('Inviti & Token', 'Invites & Tokens'), buildInvitesAndTokensTab])
+      tiles.push({ key: 'proposals', icon: 'proposals', title: t('Proposte', 'Proposals'), render: buildProposalsTab })
     }
-    availableTabs.push(['guide', t('Guida', 'Guide'), buildGuideTab])
-
-    const tabBar = el(root, 'nav', '', 'st-tabs')
-    const tabHost = el(root, 'div')
-    const btns = {}
-
-    function activate(key) {
-      for (const [k, b] of Object.entries(btns)) b.classList.toggle('is-active', k === key)
-      tabHost.replaceChildren()
-      const found = availableTabs.find((d) => d[0] === key)
-      if (found) found[2](tabHost)
+    tiles.push({ key: 'contrib', icon: 'contrib', title: t('Contributi API', 'API Contributions'), render: buildContributionsTab })
+    if (hasAny(roles, ['moderator', 'admin'])) {
+      tiles.push({ key: 'reports', icon: 'reports', title: t('Segnalazioni', 'Reports'), render: buildReportsTab })
+      tiles.push({ key: 'users', icon: 'users', title: t('Utenti', 'Users'), render: (h) => buildUsersTab(h, isAdmin) })
     }
-
-    for (const [key, label] of availableTabs) {
-      const b = el(tabBar, 'button', label, 'st-tab')
-      b.type = 'button'
-      b.onclick = () => activate(key)
-      btns[key] = b
+    if (isAdmin) {
+      tiles.push({ key: 'revisions', icon: 'revisions', title: t('Revisioni', 'Revisions'), render: buildRevisionsTab })
+      tiles.push({ key: 'invites', icon: 'key', title: t('Inviti & Token', 'Invites & Tokens'), render: buildInvitesAndTokensTab })
     }
-
-    activate(availableTabs[0][0])
+    tiles.push({ key: 'guide', icon: 'guide', title: t('Guida', 'Guide'), render: buildGuideTab })
+    return tiles
   }
+
+  function renderHub() {
+    if (!activeUser) return
+    const roles = Array.isArray(activeUser.ruoli) ? activeUser.ruoli : [activeUser.ruolo || 'student']
+    const isAdmin = roles.includes('admin')
+    setHeaderCrumbs('')
+    renderHeaderActions(true)
+    root.replaceChildren()
+
+    const head = el(root, 'div', '', 'dash-hub-head-bar')
+    el(head, 'h1', 'Dashboard')
+    const rolePill = el(head, 'span', '', 'dash-role-pill')
+    rolePill.append(makeIcon('badge'))
+    el(rolePill, 'span', roles.join(' · '))
+
+    if (isAdmin) renderZeroTrustBanner(root, activeUser)
+
+    const grid = el(root, 'div', '', 'dash-hub-grid')
+    for (const tile of activeTiles) {
+      if (tile.href) {
+        const card = el(grid, 'a', '', 'dash-hub-card')
+        card.href = tile.href
+        card.append(makeIcon(tile.icon, 'dash-hub-icon'))
+        el(card, 'h2', tile.title)
+      } else {
+        const card = el(grid, 'button', '', 'dash-hub-card')
+        card.type = 'button'
+        card.append(makeIcon(tile.icon, 'dash-hub-icon'))
+        el(card, 'h2', tile.title)
+        card.onclick = () => {
+          location.hash = '#' + tile.key
+          renderSection(tile)
+        }
+      }
+    }
+  }
+
+  function renderSection(tile) {
+    setHeaderCrumbs(tile.title, () => {
+      location.hash = '#hub'
+      renderHub()
+    })
+    renderHeaderActions(true)
+    root.replaceChildren()
+
+    const head = el(root, 'div', '', 'st-section-head')
+    const backBtn = el(head, 'button', '', 'st-btn')
+    backBtn.type = 'button'
+    backBtn.append(makeIcon('back'))
+    el(backBtn, 'span', 'Dashboard')
+    backBtn.onclick = () => {
+      location.hash = '#hub'
+      renderHub()
+    }
+    el(head, 'h1', tile.title)
+
+    const body = el(root, 'div')
+    tile.render(body)
+  }
+
+  function renderRouteFromHash() {
+    const key = String(location.hash || '').replace(/^#+/, '').toLowerCase()
+    const match = activeTiles.find((tile) => tile.key === key && typeof tile.render === 'function')
+    if (match) renderSection(match)
+    else renderHub()
+  }
+
+  window.addEventListener('hashchange', () => {
+    if (activeUser) renderRouteFromHash()
+  })
 
   async function boot() {
     const session = readCloudSession()
     if (!session) {
       renderAccessNotice(
-        t('Accesso richiesto', 'Sign in required'),
-        t('Accedi con il tuo account Poliglotta per aprire gli strumenti staff assegnati al tuo ruolo.', 'Sign in with your Poliglotta account to open the staff tools assigned to your role.'),
+        t('Accedi a Dashboard', 'Sign in to Dashboard'),
+        t('Accedi per gestire profilo, sicurezza, 2FA e gli strumenti assegnati al tuo ruolo.', 'Sign in to manage your profile, security, 2FA, and role tools.'),
         [
-          [t('Vai all’accesso →', 'Go to Sign in →'), '../account/index.html?next=staff', true],
+          [t('Accedi →', 'Sign in →'), '../account/index.html?next=dashboard', true],
           [t('Accesso Admin (Zero Trust) →', 'Admin Sign in (Zero Trust) →'), getApiOrigin() + '/api/auth/admin-elevate?mode=login', false],
-          [t('Pagina iniziale', 'Home'), '../index.html', false],
         ],
       )
       return
     }
+    renderHeaderActions(true)
     root.replaceChildren()
-    el(root, 'p', t('Verifica permessi in corso…', 'Verifying permissions…'), 'st-muted')
+    el(root, 'p', t('Caricamento Dashboard…', 'Loading Dashboard…'), 'st-muted')
     try {
       const out = await api('/api/me')
       if (!out.ok || !out.data?.user) {
-        localStorage.removeItem(STORAGE_KEYS.session)
+        try { localStorage.removeItem(STORAGE_KEYS.session) } catch {}
         renderAccessNotice(
           t('Sessione scaduta', 'Session expired'),
           t('Accedi di nuovo per continuare.', 'Please sign in again to continue.'),
-          [[t('Accedi', 'Sign in'), '../account/index.html?next=staff', true]],
+          [[t('Accedi →', 'Sign in →'), '../account/index.html?next=dashboard', true]],
         )
         return
       }
-      const user = out.data.user
-      const roles = Array.isArray(user.ruoli) ? user.ruoli : [user.ruolo]
-      if (!roles.some((r) => STAFF_ROLES.has(String(r || '').toLowerCase()))) {
-        renderAccessNotice(
-          t('Accesso riservato allo staff', 'Staff access only'),
-          t('Il tuo account ha ruolo studente/contributore. Questa area è riservata a docenti, editor, moderatori e amministratori.', 'Your account is a learner/contributor account. This area is restricted to teachers, editors, moderators, and administrators.'),
-          [
-            [t('Apri Area privata', 'Open Private account'), '../account/index.html', true],
-            [t('Torna alla home', 'Back to Home'), '../index.html', false],
-          ],
-        )
-        return
-      }
-      renderStaffShell(user)
+      activeUser = out.data.user
+      const roles = Array.isArray(activeUser.ruoli) ? activeUser.ruoli : [activeUser.ruolo || 'student']
+      activeTiles = buildTilesForUser(roles)
+      renderRouteFromHash()
     } catch {
       renderAccessNotice(
         t('API non raggiungibile', 'API unreachable'),
-        t('Impossibile verificare i permessi in questo momento.', 'Unable to verify permissions right now.'),
+        t('Impossibile verificare la sessione in questo momento.', 'Unable to verify your session right now.'),
         [[t('Riprova', 'Retry'), './index.html', true]],
       )
     }

@@ -62,6 +62,8 @@ export async function renderStaticPage({
   lang = 'it',
   title,
   crumb,
+  crumbs,
+  headerRightHtml = '',
   rootPrefix = '..',
   pageCss = '',
   extraCssFiles = [],
@@ -79,6 +81,17 @@ export async function renderStaticPage({
   const scriptBody = [selectMenu, THEME_TOGGLE_SCRIPT, extraScript].filter(Boolean).join(';\n')
   const toggleLabel = lang.toLowerCase().startsWith('it') ? 'Cambia tema' : 'Switch theme'
 
+  const crumbsHtml = Array.isArray(crumbs) && crumbs.length
+    ? `<span id="shell-crumbs" class="shell-crumbs">${crumbs.map((c, idx) => {
+        const isLast = idx === crumbs.length - 1
+        const label = escapeHtml(c.label)
+        const item = c.href && !isLast
+          ? `<a class="crumb-link" href="${escapeHtml(c.href)}">${label}</a>`
+          : `<span class="${isLast ? 'crumb-current' : 'crumb-link'}"${isLast ? ' aria-current="page"' : ''}>${label}</span>`
+        return `<span class="crumb" aria-hidden="true">/</span>${item}`
+      }).join('')}</span>`
+    : `<span class="crumb" aria-hidden="true">/</span>\n    <span class="crumb-current" aria-current="page">${escapeHtml(crumb)}</span>`
+
   return `<!doctype html>
 <html lang="${escapeHtml(lang)}">
 <head>
@@ -93,8 +106,8 @@ export async function renderStaticPage({
 <body class="static-page">
   <header>
     <a class="logo" href="${escapeHtml(p)}index.html">${LOGO_INNER}</a>
-    <span class="crumb" aria-hidden="true">/</span>
-    <span class="crumb-current" aria-current="page">${escapeHtml(crumb)}</span>
+    ${crumbsHtml}
+    ${headerRightHtml}
   </header>
   <div class="floating-controls">
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="${escapeHtml(toggleLabel)}">☾</button>

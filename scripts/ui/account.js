@@ -457,13 +457,58 @@
   dashboard.hidden = true
   if (controls) controls.insertBefore(dashboard, trigger)
   dashboard.onclick = function () {
+    var session = readSession()
     var apiBase = getApiBase()
     var local = /^http:\/\/(127\.0\.0\.1|localhost)(:[0-9]+)?$/i.test(apiBase)
-    if (local) {
+    if (local && session && hasStaffRole(session.user)) {
       window.open(new URL('/#hub', apiBase).href, '_blank')
       return
     }
     location.assign(siteRootPrefix() + 'staff/index.html')
+  }
+
+  function createDashboardIcon() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('fill', 'none')
+    svg.setAttribute('stroke', 'currentColor')
+    svg.setAttribute('stroke-width', '1.9')
+    svg.setAttribute('stroke-linecap', 'round')
+    svg.setAttribute('stroke-linejoin', 'round')
+    svg.setAttribute('aria-hidden', 'true')
+    ;[
+      ['3', '3', '7', '7', '1.2'],
+      ['14', '3', '7', '7', '1.2'],
+      ['14', '14', '7', '7', '1.2'],
+      ['3', '14', '7', '7', '1.2'],
+    ].forEach(function (d) {
+      var rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect')
+      rect.setAttribute('x', d[0])
+      rect.setAttribute('y', d[1])
+      rect.setAttribute('width', d[2])
+      rect.setAttribute('height', d[3])
+      rect.setAttribute('rx', d[4])
+      svg.append(rect)
+    })
+    return svg
+  }
+
+  function createShieldUserIcon() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('fill', 'none')
+    svg.setAttribute('stroke', 'currentColor')
+    svg.setAttribute('stroke-width', '1.9')
+    svg.setAttribute('stroke-linecap', 'round')
+    svg.setAttribute('stroke-linejoin', 'round')
+    svg.setAttribute('aria-hidden', 'true')
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    p.setAttribute('d', 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z')
+    svg.append(p)
+    var p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+    p2.setAttribute('d', 'm9 12 2 2 4-4')
+    svg.append(p2)
+    return svg
   }
 
   var dialog = document.createElement('dialog')
@@ -1222,8 +1267,10 @@
   function updateTrigger(evt) {
     var session = readSession()
     trigger.replaceChildren()
-    dashboard.textContent = t('Dashboard', 'Dashboard')
-    dashboard.hidden = !session || !hasStaffRole(session.user)
+    dashboard.replaceChildren()
+    dashboard.append(createDashboardIcon())
+    el(dashboard, 'span', t('Dashboard', 'Dashboard'))
+    dashboard.hidden = !session
     if (session) {
       var handle = userHandle(session)
       var rep = cachedRep && cachedRepKey === handle ? cachedRep : defaultReputation()
@@ -1832,9 +1879,16 @@
       })
       .catch(function () {})
 
-    // Cloud Sync section
-    var privateLink = el(shell, 'a', t('Area privata, 2FA & sicurezza →', 'Private account, 2FA & security →'), 'account-console-link')
+    // Quick navigation to unified Dashboard Hub & Private Area
+    var quickNav = el(shell, 'div', '', 'account-quick-nav')
+    var dashLink = el(quickNav, 'a', '', 'account-console-link')
+    dashLink.href = siteRootPrefix() + 'staff/index.html'
+    dashLink.append(createDashboardIcon())
+    el(dashLink, 'span', t('Dashboard', 'Dashboard'))
+    var privateLink = el(quickNav, 'a', '', 'account-console-link is-secondary')
     privateLink.href = siteRootPrefix() + 'account/index.html'
+    privateLink.append(createShieldUserIcon())
+    el(privateLink, 'span', t('Area privata', 'Private account'))
 
     var syncSec = el(shell, 'div', '', 'account-section')
     el(syncSec, 'h3', msg('syncHeading'))
