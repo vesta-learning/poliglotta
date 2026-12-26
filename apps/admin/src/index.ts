@@ -208,7 +208,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
       return await handleAdminElevateComplete(req, env)
     }
-    if (path === '/api/auth/admin-elevate/exchange' && method === 'POST') {
+    if ((path === '/api/auth/admin-elevate/exchange' || path === '/api/auth/zt-exchange') && method === 'POST') {
       const rl = await checkRateLimit(env.DB, 'admin-elevate-exchange', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
       return await handleAdminElevateExchange(req, env)
@@ -271,7 +271,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
       return await handleLogoutAll(env.DB, utente)
     }
-    if (path === '/api/auth/admin-elevate/start' && method === 'POST') {
+    if ((path === '/api/auth/admin-elevate/start' || path === '/api/auth/zt-start') && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'admin-elevate-start', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)

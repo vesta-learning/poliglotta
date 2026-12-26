@@ -1017,7 +1017,7 @@ if (root) {
       root.replaceChildren()
       el(root, 'p', t('Verifica accesso Cloudflare Zero Trust in corso…', 'Verifying Cloudflare Zero Trust sign-in…'), 'ac-muted')
       try {
-        const ex = await api('/api/auth/admin-elevate/exchange', {
+        const ex = await api('/api/auth/zt-exchange', {
           method: 'POST',
           auth: false,
           body: { code: ztMatch[1] },

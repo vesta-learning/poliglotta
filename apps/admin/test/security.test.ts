@@ -251,9 +251,9 @@ test('Cloudflare Zero Trust Access gates admin mutations while leaving students 
   expect(blockedRole.status).toBe(403)
   expect(((await blockedRole.json()) as { admin_access_required?: boolean }).admin_access_required).toBe(true)
 
-  // Start elevation flow
+  // Start elevation flow (via non-Access-prefixed /api/auth/zt-start alias)
   const startRes = await worker.fetch(
-    new Request('https://staff.poliglotta.org/api/auth/admin-elevate/start', {
+    new Request('https://staff.poliglotta.org/api/auth/zt-start', {
       method: 'POST',
       headers: { Authorization: `Bearer ${admin.token}` },
     }),
@@ -344,9 +344,9 @@ test('Zero Trust mode=login auto-bootstraps sole admin, exchanges one-time code,
   expect(match).not.toBeNull()
   const code = match![1]!
 
-  // One-time exchange succeeds and returns elevated admin session
+  // One-time exchange succeeds via non-Access-prefixed /api/auth/zt-exchange alias
   const exRes = await worker.fetch(
-    new Request('https://staff.poliglotta.org/api/auth/admin-elevate/exchange', {
+    new Request('https://staff.poliglotta.org/api/auth/zt-exchange', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code }),

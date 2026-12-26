@@ -76,7 +76,7 @@ if (root) {
         elevBtn.onclick = async () => {
           elevBtn.disabled = true
           try {
-            const out = await api('/api/auth/admin-elevate/start', { method: 'POST' })
+            const out = await api('/api/auth/zt-start', { method: 'POST' })
             if (out.ok && out.data?.elevate_url) {
               location.assign(out.data.elevate_url)
             } else {
