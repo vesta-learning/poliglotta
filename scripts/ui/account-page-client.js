@@ -173,7 +173,8 @@ if (root) {
 
   function renderGuestAuth(initialTab = 'login', flashError = '') {
     root.replaceChildren()
-    const hero = el(root, 'section', '', 'ac-hero')
+    const shell = el(root, 'div', '', 'ac-auth-shell')
+    const hero = el(shell, 'section', '', 'ac-hero')
     el(hero, 'h1', t('Area privata', 'Private account'))
     el(
       hero,
@@ -184,7 +185,7 @@ if (root) {
       ),
     )
 
-    const card = el(root, 'section', '', 'ac-card ac-auth-card')
+    const card = el(shell, 'section', '', 'ac-card ac-auth-card')
     if (flashError) {
       const errBanner = el(card, 'p', flashError, 'ac-status is-error')
       errBanner.setAttribute('role', 'alert')
@@ -196,7 +197,6 @@ if (root) {
     const tabDefs = [
       ['login', t('Accedi', 'Sign in')],
       ['register', t('Registrati', 'Sign up')],
-      ['recover', t('Recupera', 'Recover')],
     ]
     const tabBtns = {}
     for (const [key, label] of tabDefs) {
@@ -231,6 +231,13 @@ if (root) {
         pInput.type = 'password'
         pInput.required = true
         pInput.autocomplete = 'current-password'
+
+        const forgotBtn = el(form, 'button', t('Password dimenticata?', 'Forgot your password?'), 'ac-link-btn')
+        forgotBtn.type = 'button'
+        forgotBtn.onclick = () => {
+          activeTab = 'recover'
+          renderForm()
+        }
 
         const totpWrap = el(form, 'label', t('Codice 2FA (6 cifre)', '2FA code (6 digits)'))
         totpWrap.hidden = true
@@ -344,6 +351,8 @@ if (root) {
           }
         }
       } else {
+        el(form, 'h2', t('Recupera accesso', 'Recover access'), 'ac-recover-head')
+
         const uLabel = el(form, 'label', t('Username', 'Username'))
         const uInput = el(uLabel, 'input')
         uInput.type = 'text'
@@ -364,9 +373,16 @@ if (root) {
         pInput.minLength = 8
         pInput.autocomplete = 'new-password'
 
-        el(form, 'small', t('Il recupero ruota il codice e disattiva l’eventuale 2FA precedente (utile se hai perso il telefono).', 'Recovery rotates the code and clears any previous 2FA (useful if you lost your phone).'), 'ac-muted')
+        el(form, 'small', t('Il recupero genera un nuovo codice e azzera l’eventuale 2FA precedente.', 'Recovery generates a new code and clears any previous 2FA.'), 'ac-muted')
         const submit = el(form, 'button', t('Reimposta password', 'Reset password'), 'ac-btn is-primary')
         submit.type = 'submit'
+
+        const backBtn = el(form, 'button', t('← Torna all’accesso', '← Back to sign in'), 'ac-link-btn')
+        backBtn.type = 'button'
+        backBtn.onclick = () => {
+          activeTab = 'login'
+          renderForm()
+        }
 
         form.onsubmit = async (e) => {
           e.preventDefault()
