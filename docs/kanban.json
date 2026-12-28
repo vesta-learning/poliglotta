@@ -192,38 +192,6 @@
     "priority": "medium"
   },
   {
-    "id": "pilot-it",
-    "area": "curriculum",
-    "title": "Design a first A1 lesson for it",
-    "notes": "Document sources, framework, examples and answer feedback. Keep the course unpublished until reviewed.",
-    "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "pilot-es",
-    "area": "curriculum",
-    "title": "Design a first A1 lesson for es",
-    "notes": "Document sources, framework, examples and answer feedback. Keep the course unpublished until reviewed.",
-    "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "pilot-ja",
-    "area": "curriculum",
-    "title": "Design a first A1 lesson for ja",
-    "notes": "Document sources, framework, examples and answer feedback. Keep the course unpublished until reviewed.",
-    "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "pilot-zh",
-    "area": "curriculum",
-    "title": "Design a first A1 lesson for zh",
-    "notes": "Document sources, framework, examples and answer feedback. Keep the course unpublished until reviewed.",
-    "status": "todo",
-    "priority": "medium"
-  },
-  {
     "id": "ambiguous",
     "area": "practice",
     "title": "Audit A1 items with multiple plausible answers",
@@ -1014,14 +982,6 @@
     "status": "todo",
     "priority": "medium",
     "notes": "Keep guest-first client-side exports with zero server dependency so vocabulary and grammar decks stay portable across Anki, spreadsheets, and future SRS apps."
-  },
-  {
-    "id": "data-content-diff-changelog-per-release",
-    "area": "data",
-    "title": "Generate an automated curriculum and dataset changelog per release",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Summarize added/updated lessons, retired IDs, verified counts, and 4-option MCQ upgrades between dataset versions for researchers and educators."
   },
   {
     "id": "study-spaced-repetition-fsrs-tuning",

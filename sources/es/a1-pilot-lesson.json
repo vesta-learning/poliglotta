@@ -1,0 +1,317 @@
+{
+  "course": "es",
+  "id": "es-ser",
+  "framework": "CEFR A1–C2",
+  "level": "A1",
+  "cefrApprox": "A1",
+  "ready": false,
+  "status": "draft",
+  "license": "CC-BY-4.0",
+  "prerequisites": [
+    "es-pronouns"
+  ],
+  "title": {
+    "it": "Il verbo ser: identità, origine e professione",
+    "en": "The verb ser: identity, origin and profession"
+  },
+  "objective": {
+    "it": "Presentarsi, indicare nazionalità, origine e professione, e descrivere tratti stabili con ser al presente.",
+    "en": "Introduce yourself, state nationality, origin and profession, and describe lasting traits using ser in the present."
+  },
+  "explanation": {
+    "it": "Lo spagnolo distingue due verbi per 'essere': ser ed estar. Ser si usa per identità, origine (de + luogo), nazionalità, professione e caratteristiche percepite come stabili. La forma di cortesia usted (sing.) e ustedes (pl.) prende la coniugazione della terza persona.",
+    "en": "Spanish distinguishes two 'to be' verbs: ser and estar. Ser expresses identity, origin (de + place), nationality, profession and perceived lasting traits. The polite forms usted (singular) and ustedes (plural) take third-person verb endings."
+  },
+  "table": {
+    "headers": {
+      "it": [
+        "Pronome",
+        "Presente",
+        "Esempio"
+      ],
+      "en": [
+        "Pronoun",
+        "Present",
+        "Example"
+      ]
+    },
+    "rows": [
+      [
+        "yo",
+        "soy",
+        "Soy de Sevilla."
+      ],
+      [
+        "tú",
+        "eres",
+        "Eres estudiante."
+      ],
+      [
+        "él / ella / usted",
+        "es",
+        "Usted es el profesor."
+      ],
+      [
+        "nosotros / nosotras",
+        "somos",
+        "Somos amigos."
+      ],
+      [
+        "vosotros / vosotras",
+        "sois",
+        "Sois muy amables."
+      ],
+      [
+        "ellos / ellas / ustedes",
+        "son",
+        "Son de Lima."
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "text": "Soy Lucía y soy médica.",
+      "gloss": {
+        "it": "Con ser e professioni al singolare di norma non si usa l'articolo indeterminativo.",
+        "en": "I am Lucía and I am a doctor. (No indefinite article before unmodified professions.)"
+      }
+    },
+    {
+      "text": "Mi hermano es de Valencia.",
+      "gloss": {
+        "it": "Origine geografica introdotta da ser + de.",
+        "en": "My brother is from Valencia. (Origin uses ser + de.)"
+      }
+    },
+    {
+      "text": "Nosotros somos vecinos, pero ellos son compañeros de trabajo.",
+      "gloss": {
+        "it": "Relazioni e ruoli stabili con pronomi usati per contrasto.",
+        "en": "We are neighbours, but they are coworkers."
+      }
+    },
+    {
+      "text": "¿Ustedes son de Colombia?",
+      "gloss": {
+        "it": "Domanda di cortesia o plurale (standard in America Latina) con terza plurale.",
+        "en": "Are you (plural) from Colombia? (Ustedes always pairs with son.)"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "type": "warning",
+      "it": "Non usare ser per la posizione fisica attuale di una persona o di un oggetto: lì serve estar.",
+      "en": "Do not use ser for the current physical location of a person or object; Spanish uses estar there."
+    },
+    {
+      "type": "tip",
+      "it": "Davanti a una professione senza aggettivo non aggiungere un/una: «Es ingeniera», non «Es una ingeniera».",
+      "en": "Omit un/una before an unmodified profession: \"Es ingeniera\", not \"Es una ingeniera\"."
+    }
+  ],
+  "items": [
+    {
+      "id": "es-a1-ser-01",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli la forma corretta: «Yo ___ de Madrid.»",
+        "en": "Choose the correct form: \"Yo ___ de Madrid.\""
+      },
+      "options": [
+        "soy",
+        "eres",
+        "es",
+        "somos"
+      ],
+      "answer": "soy",
+      "acceptedVariants": [
+        "soy"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "La prima persona singolare (yo) di ser è soy.",
+          "why": "Per indicare origine (de Madrid) con yo si usa «soy».",
+          "contrast": "eres è tú; es è él/ella/usted; somos è nosotros.",
+          "tip": "Il pronome yo può essere omesso: «Soy de Madrid.»."
+        },
+        "en": {
+          "rule": "The first-person singular (yo) of ser is soy.",
+          "why": "Stating origin (de Madrid) with yo uses \"soy\".",
+          "contrast": "eres is tú; es is él/ella/usted; somos is nosotros.",
+          "tip": "You can drop yo naturally: \"Soy de Madrid.\"."
+        }
+      }
+    },
+    {
+      "id": "es-a1-ser-02",
+      "type": "mcq",
+      "prompt": {
+        "it": "Completa la domanda: «Señora Gómez, ¿usted ___ arquitecta?»",
+        "en": "Complete the question: \"Señora Gómez, ¿usted ___ arquitecta?\""
+      },
+      "options": [
+        "es",
+        "eres",
+        "sois",
+        "son"
+      ],
+      "answer": "es",
+      "acceptedVariants": [
+        "es"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Usted (cortesia singolare) si coniuga alla terza persona singolare.",
+          "why": "Con usted si usa «es», esattamente come con él ed ella.",
+          "contrast": "eres è per tú informale; son è plurale; sois è vosotros.",
+          "tip": "Ricorda il punto interrogativo rovesciato (¿) all'inizio della domanda in spagnolo."
+        },
+        "en": {
+          "rule": "Usted (polite singular) conjugates in the third-person singular.",
+          "why": "Usted pairs with \"es\", just like él and ella.",
+          "contrast": "eres is informal tú; son is plural; sois is vosotros.",
+          "tip": "Notice the opening inverted question mark (¿) required in standard Spanish."
+        }
+      }
+    },
+    {
+      "id": "es-a1-ser-03",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli la forma corretta: «Mis primos ___ de Chile.»",
+        "en": "Choose the correct form: \"Mis primos ___ de Chile.\""
+      },
+      "options": [
+        "son",
+        "es",
+        "somos",
+        "sois"
+      ],
+      "answer": "son",
+      "acceptedVariants": [
+        "son"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Un soggetto plurale di terza persona (mis primos = ellos) richiede son.",
+          "why": "«son» indica la terza persona plurale di ser.",
+          "contrast": "es è singolare; somos è nosotros; sois è vosotros.",
+          "tip": "Con ser + de si esprime sempre il luogo di provenienza."
+        },
+        "en": {
+          "rule": "A third-person plural subject (mis primos = ellos) takes son.",
+          "why": "\"son\" is the third-person plural present of ser.",
+          "contrast": "es is singular; somos is nosotros; sois is vosotros.",
+          "tip": "Ser + de is the standard pattern for origin."
+        }
+      }
+    },
+    {
+      "id": "es-a1-ser-04",
+      "type": "mcq",
+      "prompt": {
+        "it": "Completa: «Marta y yo ___ compañeras de piso.»",
+        "en": "Complete: \"Marta y yo ___ compañeras de piso.\""
+      },
+      "options": [
+        "somos",
+        "sois",
+        "son",
+        "soy"
+      ],
+      "answer": "somos",
+      "acceptedVariants": [
+        "somos"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Qualcuno + yo corrisponde a nosotros/nosotras (prima persona plurale).",
+          "why": "La forma corretta è «somos».",
+          "contrast": "sois è vosotros; son è ellos/ustedes; soy è solo io.",
+          "tip": "Anche il sostantivo al femminile plurale (compañeras) conferma che il gruppo è plurale."
+        },
+        "en": {
+          "rule": "Someone + yo equals nosotros/nosotras (first-person plural).",
+          "why": "First-person plural of ser is \"somos\".",
+          "contrast": "sois is vosotros; son is ellos/ustedes; soy is singular yo.",
+          "tip": "When yo is paired with another person, always use somos."
+        }
+      }
+    },
+    {
+      "id": "es-a1-ser-05",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli l'opzione più naturale per dire «Lei è infermiera».",
+        "en": "Choose the most natural way to say \"She is a nurse.\""
+      },
+      "options": [
+        "Ella es enfermera.",
+        "Ella es una enfermera.",
+        "Ella está enfermera.",
+        "Ella eres enfermera."
+      ],
+      "answer": "Ella es enfermera.",
+      "acceptedVariants": [
+        "Ella es enfermera.",
+        "Es enfermera."
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Le professioni usano ser senza articolo indeterminativo quando non sono modificate.",
+          "why": "«Ella es enfermera.» segue la regola standard.",
+          "contrast": "«está» non si usa per le professioni permanenti; «eres» è seconda persona; «una» è superfluo qui.",
+          "tip": "Si aggiunge un/una solo se segue una descrizione: «Es una enfermera excelente»."
+        },
+        "en": {
+          "rule": "Professions take ser with no indefinite article when unmodified.",
+          "why": "\"Ella es enfermera.\" follows the standard rule.",
+          "contrast": "\"está\" is wrong for lasting professions; \"eres\" is 2nd person; \"una\" is unnecessary here.",
+          "tip": "Add un/una only when modifying the noun: \"Es una enfermera excelente\"."
+        }
+      }
+    },
+    {
+      "id": "es-a1-ser-06",
+      "type": "mcq",
+      "prompt": {
+        "it": "Completa la domanda informale: «¿Tú ___ profesor de inglés?»",
+        "en": "Complete the informal question: \"¿Tú ___ profesor de inglés?\""
+      },
+      "options": [
+        "eres",
+        "es",
+        "soy",
+        "son"
+      ],
+      "answer": "eres",
+      "acceptedVariants": [
+        "eres"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Con il pronome informale singolare tú si usa sempre eres.",
+          "why": "«eres» è la seconda persona singolare di ser.",
+          "contrast": "es è usted/él/ella; soy è yo; son è ellos/ustedes.",
+          "tip": "Distingui tú (con accento, pronome) da tu (senza accento, possessivo)."
+        },
+        "en": {
+          "rule": "The informal singular pronoun tú always takes eres.",
+          "why": "\"eres\" is the second-person singular present of ser.",
+          "contrast": "es is usted/él/ella; soy is yo; son is ellos/ustedes.",
+          "tip": "Distinguish tú (accented pronoun 'you') from tu (unaccented possessive 'your')."
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "authorship": "Original Poliglotta draft authored for CC BY 4.0 publication pending human teacher review.",
+    "references": [
+      "Council of Europe — CEFR Companion Volume (A1 descriptors only)",
+      "Plan Curricular del Instituto Cervantes (structural scope reference only)",
+      "FrequencyWords Spanish (frequency reference only; zero copied definitions)"
+    ],
+    "humanReviewed": false
+  }
+}

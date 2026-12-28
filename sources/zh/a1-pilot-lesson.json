@@ -1,0 +1,309 @@
+{
+  "course": "zh",
+  "id": "zh-shi",
+  "framework": "HSK 3.0 · 1–6",
+  "level": "HSK 1",
+  "cefrApprox": "A1",
+  "ready": false,
+  "status": "draft",
+  "license": "CC-BY-4.0",
+  "prerequisites": [
+    "zh-pronouns"
+  ],
+  "title": {
+    "it": "I pronomi personali e il verbo 是 (shì)",
+    "en": "Personal pronouns and the copula 是 (shì)"
+  },
+  "objective": {
+    "it": "Esprimere identità, nazionalità e professione in cinese semplificato con Soggetto + 是 / 不是 + Nome.",
+    "en": "Express identity, nationality and profession in Simplified Chinese using Subject + 是 / 不是 + Noun."
+  },
+  "explanation": {
+    "it": "In cinese il verbo 是 (shì, 'essere') non cambia mai forma: resta identico con 我 (io), 你 (tu), 他/她 (lui/lei) e con i plurali con 们 (我们, 你们, 他们). Si usa per collegare due sostantivi (identità, nazionalità, professione). La negazione si forma mettendo 不 prima di 是: 不是 (bú shì — nota il cambio di tono!). Le domande sì/no si ottengono aggiungendo 吗 (ma) alla fine.",
+    "en": "In Chinese, the verb 是 (shì, 'to be') never conjugates: it stays the same with 我 (I), 你 (you), 他/她 (he/she) and plural pronouns with 们 (我们, 你们, 他们). Use it to link two nouns (identity, nationality, profession). Negate it with 不 before 是: 不是 (bú shì — notice the tone sandhi!). Form yes/no questions by adding 吗 (ma) at the end."
+  },
+  "table": {
+    "headers": {
+      "it": [
+        "Struttura",
+        "Cinese",
+        "Pinyin"
+      ],
+      "en": [
+        "Pattern",
+        "Chinese",
+        "Pinyin"
+      ]
+    },
+    "rows": [
+      [
+        "Affermativa",
+        "我是学生。",
+        "Wǒ shì xuésheng."
+      ],
+      [
+        "Negativa",
+        "我不是老师。",
+        "Wǒ bú shì lǎoshī."
+      ],
+      [
+        "Domanda (sì/no)",
+        "你是中国人吗？",
+        "Nǐ shì Zhōngguórén ma?"
+      ],
+      [
+        "Plurale con 们",
+        "他们是医生。",
+        "Tāmen shì yīshēng."
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "text": "我是意大利人。",
+      "pinyin": "Wǒ shì Yìdàlìrén.",
+      "gloss": {
+        "it": "Sono italiano/italiana.",
+        "en": "I am Italian."
+      }
+    },
+    {
+      "text": "她不是学生，她是老师。",
+      "pinyin": "Tā bú shì xuésheng, tā shì lǎoshī.",
+      "gloss": {
+        "it": "Lei non è studentessa, è insegnante.",
+        "en": "She is not a student; she is a teacher."
+      }
+    },
+    {
+      "text": "我们是朋友。",
+      "pinyin": "Wǒmen shì péngyou.",
+      "gloss": {
+        "it": "Noi siamo amici. (是 non si coniuga al plurale.)",
+        "en": "We are friends. (是 does not change for plural.)"
+      }
+    },
+    {
+      "text": "他是医生吗？",
+      "pinyin": "Tā shì yīshēng ma?",
+      "gloss": {
+        "it": "Lui è un medico? (La particella finale 吗 crea la domanda.)",
+        "en": "Is he a doctor? (Final particle 吗 marks a yes/no question.)"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "type": "warning",
+      "it": "Non usare 是 davanti a un aggettivo semplice come 好 (hǎo) o 忙 (máng): al suo posto si usa di solito 很 (hěn).",
+      "en": "Do not put 是 directly before a simple adjective like 好 (hǎo) or 忙 (máng); Chinese typically uses 很 (hěn) instead."
+    },
+    {
+      "type": "tip",
+      "it": "Cambio di tono: 不 (bù) diventa bú (2° tono) prima di un 4° tono come 是 (shì) → bú shì.",
+      "en": "Tone sandhi: 不 (bù) shifts to bú (2nd tone) before a 4th-tone syllable like 是 (shì) → bú shì."
+    }
+  ],
+  "items": [
+    {
+      "id": "zh-a1-shi-01",
+      "type": "mcq",
+      "prompt": {
+        "it": "Completa la frase: «我 ___ 学生。» (Io sono uno studente.)",
+        "en": "Complete the sentence: \"我 ___ 学生。\" (I am a student.)"
+      },
+      "options": [
+        "是",
+        "不",
+        "吗",
+        "们"
+      ],
+      "answer": "是",
+      "acceptedVariants": [
+        "是"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Per collegare due nomi (identità o ruolo) si usa la copula 是.",
+          "why": "«我是学生。» collega 我 (io) a 学生 (studente).",
+          "contrast": "不 è la negazione; 吗 crea una domanda; 们 forma il plurale dei pronomi.",
+          "tip": "是 è invariabile per persona e numero."
+        },
+        "en": {
+          "rule": "Use the copula 是 to link two nouns (identity or role).",
+          "why": "\"我是学生。\" connects 我 (I) to 学生 (student).",
+          "contrast": "不 negates verbs; 吗 marks yes/no questions; 们 pluralizes pronouns.",
+          "tip": "是 never conjugates for person or number."
+        }
+      }
+    },
+    {
+      "id": "zh-a1-shi-02",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli la negazione corretta: «他 ___ 老师。» (Lui non è un insegnante.)",
+        "en": "Choose the correct negation: \"他 ___ 老师。\" (He is not a teacher.)"
+      },
+      "options": [
+        "不是",
+        "是不",
+        "没有是",
+        "是吗"
+      ],
+      "answer": "不是",
+      "acceptedVariants": [
+        "不是"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "是 si nega sempre anteponendo 不: 不是 (bú shì).",
+          "why": "«他不是老师。» è la forma negativa standard.",
+          "contrast": "不 non va mai dopo 是; 没有 si usa per possesso/passato, non con 是; 是吗 è interrogativo.",
+          "tip": "Nella pronuncia 不 prima di 是 (4° tono) sale al 2° tono: bú shì."
+        },
+        "en": {
+          "rule": "Always negate 是 by placing 不 immediately before it: 不是 (bú shì).",
+          "why": "\"他不是老师。\" is the standard negative sentence.",
+          "contrast": "不 never follows 是; 没有 is not used with 是; 是吗 asks a question.",
+          "tip": "Remember the tone shift: 不 before 4th-tone 是 is pronounced bú shì."
+        }
+      }
+    },
+    {
+      "id": "zh-a1-shi-03",
+      "type": "mcq",
+      "prompt": {
+        "it": "Quale particella finale trasforma «你是医生» in una domanda sì/no?",
+        "en": "Which final particle turns \"你是医生\" into a yes/no question?"
+      },
+      "options": [
+        "吗",
+        "们",
+        "不",
+        "是"
+      ],
+      "answer": "吗",
+      "acceptedVariants": [
+        "吗"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Aggiungi 吗 (ma) alla fine di un'affermazione senza cambiare l'ordine delle parole.",
+          "why": "«你是医生吗？» significa 'Sei un medico?'.",
+          "contrast": "们 forma il plurale; 不 nega; 是 ripete il verbo.",
+          "tip": "吗 ha tono neutro e si mette sempre in fondo alla domanda."
+        },
+        "en": {
+          "rule": "Add 吗 (ma) at the end of a statement without changing word order.",
+          "why": "\"你是医生吗？\" means 'Are you a doctor?'.",
+          "contrast": "们 pluralizes pronouns; 不 negates; 是 is the verb itself.",
+          "tip": "吗 carries the neutral tone and stays at the very end."
+        }
+      }
+    },
+    {
+      "id": "zh-a1-shi-04",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli il pronome plurale corretto per «Noi siamo amici»: «___ 是朋友。»",
+        "en": "Choose the plural pronoun for \"We are friends\": \"___ 是朋友。\""
+      },
+      "options": [
+        "我们",
+        "他们",
+        "你们",
+        "我"
+      ],
+      "answer": "我们",
+      "acceptedVariants": [
+        "我们"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Il suffisso 们 trasforma il pronome singolare in plurale: 我 → 我们.",
+          "why": "«我们» significa 'noi'.",
+          "contrast": "他们 è 'loro'; 你们 è 'voi'; 我 è singolare ('io').",
+          "tip": "Ricorda: il verbo 是 resta invariato anche con un soggetto plurale."
+        },
+        "en": {
+          "rule": "The suffix 们 pluralizes personal pronouns: 我 → 我们.",
+          "why": "\"我们\" means 'we'.",
+          "contrast": "他们 is 'they'; 你们 is plural 'you'; 我 is singular 'I'.",
+          "tip": "The verb 是 stays unchanged with plural subjects."
+        }
+      }
+    },
+    {
+      "id": "zh-a1-shi-05",
+      "type": "mcq",
+      "prompt": {
+        "it": "Come si pronuncia correttamente 不是 in pinyin?",
+        "en": "How is 不是 pronounced with tone sandhi in pinyin?"
+      },
+      "options": [
+        "bú shì",
+        "bù shì",
+        "bū shì",
+        "bǔ shí"
+      ],
+      "answer": "bú shì",
+      "acceptedVariants": [
+        "bú shì"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Prima di una sillaba in 4° tono (shì), 不 passa dal 4° al 2° tono (bú).",
+          "why": "La pronuncia reale di 不是 è «bú shì».",
+          "contrast": "bù shì riporta solo il tono di citazione di 不; bū e bǔ sono toni errati.",
+          "tip": "Nei dizionari potresti vedere bù, ma parlando si applica sempre il cambio a bú prima del 4° tono."
+        },
+        "en": {
+          "rule": "Before a 4th-tone syllable (shì), 不 shifts from 4th tone to 2nd tone (bú).",
+          "why": "The spoken pronunciation of 不是 is \"bú shì\".",
+          "contrast": "bù shì shows only the citation tone of 不; bū and bǔ have wrong tones.",
+          "tip": "Apply this rule before every 4th-tone syllable (e.g. bú duì, bú qù)."
+        }
+      }
+    },
+    {
+      "id": "zh-a1-shi-06",
+      "type": "mcq",
+      "prompt": {
+        "it": "Quale frase usa correttamente 是 in cinese standard?",
+        "en": "Which sentence correctly uses 是 in standard Chinese?"
+      },
+      "options": [
+        "他是老师。",
+        "他是很好。",
+        "我是很忙。",
+        "你是高。"
+      ],
+      "answer": "他是老师。",
+      "acceptedVariants": [
+        "他是老师。"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "是 collega due sostantivi; non si usa come 'essere' davanti ad aggettivi semplici.",
+          "why": "«他是老师。» collega 他 (lui) al nome 老师 (insegnante).",
+          "contrast": "Con aggettivi come 好, 忙, 高 si evita 是 (es. «我很好», «我很忙»).",
+          "tip": "Pensa a 是 come a un segno di uguale (=) tra due nomi."
+        },
+        "en": {
+          "rule": "是 links two nouns; do not use it before plain adjectives.",
+          "why": "\"他是老师。\" links 他 (he) to the noun 老师 (teacher).",
+          "contrast": "With adjectives like 好, 忙, 高 omit 是 (e.g. \"我很好\", \"我很忙\").",
+          "tip": "Think of 是 as an equals sign (=) between two nouns."
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "authorship": "Original Poliglotta draft authored for CC BY 4.0 publication pending human teacher review.",
+    "references": [
+      "HSK 3.0 Level 1 structural scope reference (no copied exam items)",
+      "Council of Europe — CEFR Companion Volume (A1 correspondence only)"
+    ],
+    "humanReviewed": false
+  }
+}

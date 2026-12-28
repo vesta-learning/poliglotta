@@ -1742,5 +1742,45 @@
     "status": "done",
     "priority": "high",
     "notes": "Published Draft 2020-12 JSON Schemas under schemas/, stamped schema_version: 1 on sources/{en,de}/level-modules.json, and wired scripts/dev/check-schemas.mjs into verify.mjs and ci.yml."
+  },
+  {
+    "id": "pilot-it",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for it",
+    "notes": "Created unpublished Italian A1 pilot lesson sources/it/a1-pilot-lesson.json (it-essere, CEFR A1, CC-BY-4.0, ready:false, 4 original examples, 6 4-option MCQs with bilingual IT/EN 4-step feedback) and updated sources/it/SOURCES.md. Verified via apps/site/test/pilot-courses-draft.test.ts.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "pilot-es",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for es",
+    "notes": "Created unpublished Spanish A1 pilot lesson sources/es/a1-pilot-lesson.json (es-ser, CEFR A1, CC-BY-4.0, ready:false, 4 original examples, 6 4-option MCQs with bilingual IT/EN 4-step feedback) and updated sources/es/SOURCES.md. Verified via apps/site/test/pilot-courses-draft.test.ts.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "pilot-ja",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for ja",
+    "notes": "Created unpublished Japanese N5/A1 pilot lesson sources/ja/a1-pilot-lesson.json (ja-wa-desu, JLPT N5–N1, CC-BY-4.0, ready:false, 4 kana+romaji examples, 6 4-option MCQs with bilingual IT/EN 4-step feedback) and sources/ja/SOURCES.md with N5 DAG skeleton. Verified via apps/site/test/pilot-courses-draft.test.ts.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "pilot-zh",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for zh",
+    "notes": "Created unpublished Chinese HSK 1/A1 pilot lesson sources/zh/a1-pilot-lesson.json (zh-shi, HSK 3.0 · 1–6, CC-BY-4.0, ready:false, 4 Simplified Chinese+pinyin examples, 6 4-option MCQs with bilingual IT/EN 4-step feedback) and sources/zh/SOURCES.md with HSK 1 DAG skeleton. Verified via apps/site/test/pilot-courses-draft.test.ts.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "data-content-diff-changelog-per-release",
+    "area": "data",
+    "title": "Generate an automated curriculum and dataset changelog per release",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added zero-dependency scripts/dev/content-changelog.mjs (node:sqlite) with collectContentSnapshot, diffContentSnapshots, renderChangelogMarkdown, atomic writes, append-only ID integrity checks, verification deltas, and 4+ option MCQ upgrade tracking. Verified via apps/site/test/content-changelog.test.ts."
   }
 ]
