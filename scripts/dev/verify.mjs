@@ -24,7 +24,7 @@ const shared = readFileSync('scripts/ui/tokens.css', 'utf8')
 const astro = readFileSync('apps/site/src/stili/globale.css', 'utf8')
 const requiredHexes = [
   '#fbf9f1', '#152c53', '#ad371e', '#bcc4ce', '#465570', '#141c2a', '#1e2c42', '#eef1f7', '#b9c5d9', '#4b5c77', '#ffa588',
-  '#ca8a04', '#d97706', '#0284c7', '#2563eb', '#e11d48', '#b91c1c',
+  '#855800', '#9a4a00', '#0369a1', '#1d4ed8', '#be123c', '#b91c1c',
   '#ad2036', '#785600', '#ff858c', '#facc15', '#fb923c', '#38bdf8', '#60a5fa', '#fb7185', '#f87171',
 ]
 const missing = requiredHexes.filter((hex) => !shared.toLowerCase().includes(hex) || !astro.toLowerCase().includes(hex))

@@ -1,0 +1,312 @@
+{
+  "course": "ja",
+  "id": "ja-wa-desu",
+  "framework": "JLPT N5–N1",
+  "level": "N5",
+  "cefrApprox": "A1",
+  "ready": false,
+  "status": "draft",
+  "license": "CC-BY-4.0",
+  "prerequisites": [
+    "ja-pronouns"
+  ],
+  "title": {
+    "it": "La particella は (wa) e la copula cortese です (desu)",
+    "en": "Topic particle は (wa) and polite copula です (desu)"
+  },
+  "objective": {
+    "it": "Costruire frasi affermative e negative cortesi di identità usando [argomento] は [nome] です / ではありません.",
+    "en": "Build polite affirmative and negative identity statements using [topic] は [noun] です / ではありません."
+  },
+  "explanation": {
+    "it": "In giapponese la frase cortese di identità segue l'ordine [Argomento] は [Nome] です. La particella del tema si scrive con il kana は (ha) ma si pronuncia sempre wa. です rende la frase cortese e non cambia in base a persona o numero. Per la negazione cortese si usa ではありません (dewa arimasen, o じゃありません nel parlato) e per la domanda si aggiunge か (ka) alla fine.",
+    "en": "Polite Japanese identity sentences follow the pattern [Topic] は [Noun] です. The topic particle is written with the kana は (ha) but always pronounced wa. です marks politeness and does not conjugate for person or number. Form polite negatives with ではありません (dewa arimasen, or conversational じゃありません) and yes/no questions by adding か (ka) at the end."
+  },
+  "table": {
+    "headers": {
+      "it": [
+        "Struttura",
+        "Giapponese",
+        "Romaji"
+      ],
+      "en": [
+        "Pattern",
+        "Japanese",
+        "Romaji"
+      ]
+    },
+    "rows": [
+      [
+        "Affermativa",
+        "わたしは がくせいです。",
+        "Watashi wa gakusei desu."
+      ],
+      [
+        "Negativa (cortese)",
+        "わたしは せんせいではありません。",
+        "Watashi wa sensei dewa arimasen."
+      ],
+      [
+        "Domanda (sì/no)",
+        "あなたは にほんじんですか。",
+        "Anata wa Nihonjin desu ka."
+      ],
+      [
+        "Omissione del tema",
+        "いしゃです。",
+        "Isha desu."
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "text": "わたしは ケンです。",
+      "romaji": "Watashi wa Ken desu.",
+      "gloss": {
+        "it": "Io sono Ken. (Presentazione cortese di base.)",
+        "en": "I am Ken. (Basic polite self-introduction.)"
+      }
+    },
+    {
+      "text": "たなかさんは せんせいです。",
+      "romaji": "Tanaka-san wa sensei desu.",
+      "gloss": {
+        "it": "Il signor/la signora Tanaka è insegnante. (Si usa -san per rispetto.)",
+        "en": "Mr./Ms. Tanaka is a teacher. (-san is a polite suffix for others.)"
+      }
+    },
+    {
+      "text": "わたしは いしゃではありません。",
+      "romaji": "Watashi wa isha dewa arimasen.",
+      "gloss": {
+        "it": "Non sono un medico.",
+        "en": "I am not a doctor."
+      }
+    },
+    {
+      "text": "これは じしょですか。",
+      "romaji": "Kore wa jisho desu ka.",
+      "gloss": {
+        "it": "Questo è un dizionario? (La particella か segna la domanda.)",
+        "en": "Is this a dictionary? (Final particle ka marks a question.)"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "type": "warning",
+      "it": "Come particella del tema si scrive は e si pronuncia wa, NON わ.",
+      "en": "As the topic particle, write は (pronounced wa), NOT わ."
+    },
+    {
+      "type": "tip",
+      "it": "Non aggiungere さん (san) al proprio nome quando ti presenti.",
+      "en": "Never attach さん (-san) to your own name when introducing yourself."
+    }
+  ],
+  "items": [
+    {
+      "id": "ja-a1-wa-desu-01",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli la particella corretta per il tema: «わたし ___ がくせいです。»",
+        "en": "Choose the correct topic particle: \"わたし ___ がくせいです。\""
+      },
+      "options": [
+        "は",
+        "わ",
+        "か",
+        "を"
+      ],
+      "answer": "は",
+      "acceptedVariants": [
+        "は"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "La particella che introduce il tema si scrive は ma si legge wa.",
+          "why": "«わたしは» significa 'per quanto riguarda me / io'.",
+          "contrast": "わ non si usa come particella; か segna la domanda; を segna l'oggetto diretto.",
+          "tip": "Usa わ solo all'interno delle parole (come わたし), mai come particella del tema."
+        },
+        "en": {
+          "rule": "The topic particle is written は even though it is pronounced wa.",
+          "why": "\"わたしは\" introduces 'I' as the sentence topic.",
+          "contrast": "わ is not used as a particle; か marks questions; を marks direct objects.",
+          "tip": "Use わ inside words (like わたし), never as the topic marker."
+        }
+      }
+    },
+    {
+      "id": "ja-a1-wa-desu-02",
+      "type": "mcq",
+      "prompt": {
+        "it": "Come si conclude correttamente una frase cortese affermativa? «これは ほんです…»",
+        "en": "Choose the polite affirmative ending: \"これは ほん ___ 。\""
+      },
+      "options": [
+        "です",
+        "ですか",
+        "は",
+        "ではありません"
+      ],
+      "answer": "です",
+      "acceptedVariants": [
+        "です"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Per chiudere un'affermazione cortese con un sostantivo si usa です.",
+          "why": "«これは ほんです。» significa 'Questo è un libro.'",
+          "contrast": "ですか trasforma la frase in domanda; ではありません è negativo; は non può chiudere la copula.",
+          "tip": "です resta identico sia al singolare sia al plurale."
+        },
+        "en": {
+          "rule": "End a polite affirmative noun sentence with です.",
+          "why": "\"これは ほんです。\" means 'This is a book.'",
+          "contrast": "ですか makes it a question; ではありません is negative; は cannot replace the copula.",
+          "tip": "です never changes for person or number."
+        }
+      }
+    },
+    {
+      "id": "ja-a1-wa-desu-03",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli la particella finale per trasformare la frase in una domanda sì/no: «たなかさんは いしゃです ___ 。»",
+        "en": "Choose the particle that turns the sentence into a yes/no question: \"たなかさんは いしゃです ___ 。\""
+      },
+      "options": [
+        "か",
+        "は",
+        "の",
+        "を"
+      ],
+      "answer": "か",
+      "acceptedVariants": [
+        "か"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Aggiungere か alla fine di una frase cortese crea una domanda sì/no senza cambiare l'ordine delle parole.",
+          "why": "«ですか» rende interrogativa la frase 'Il sig./la sig.ra Tanaka è un medico?'.",
+          "contrast": "は segna il tema; の segna il possesso/legame; を l'oggetto diretto.",
+          "tip": "Nella scrittura formale giapponese si usa il punto fermo 。 anche dopo か."
+        },
+        "en": {
+          "rule": "Adding か to the end of a polite sentence forms a yes/no question without reordering words.",
+          "why": "\"ですか\" asks 'Is Mr./Ms. Tanaka a doctor?'.",
+          "contrast": "は marks topic; の marks possession/modification; を marks direct objects.",
+          "tip": "Standard Japanese typically uses 。 after か rather than ? in formal writing."
+        }
+      }
+    },
+    {
+      "id": "ja-a1-wa-desu-04",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli la forma negativa cortese corretta: «わたしは せんせい ___ 。» (Non sono un insegnante.)",
+        "en": "Choose the polite negative ending: \"わたしは せんせい ___ 。\" (I am not a teacher.)"
+      },
+      "options": [
+        "ではありません",
+        "ですか",
+        "です",
+        "でした"
+      ],
+      "answer": "ではありません",
+      "acceptedVariants": [
+        "ではありません",
+        "じゃありません"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "La negazione cortese standard di です è ではありません (parlato: じゃありません).",
+          "why": "Sostituisce です per negare l'identità o la professione.",
+          "contrast": "です è affermativo; ですか è domanda; でした è passato affermativo.",
+          "tip": "Nella conversazione quotidiana sentirai spesso la forma contratta じゃありません."
+        },
+        "en": {
+          "rule": "The standard polite negative of です is ではありません (spoken: じゃありません).",
+          "why": "It replaces です to negate identity or profession.",
+          "contrast": "です is affirmative; ですか is a question; でした is polite past affirmative.",
+          "tip": "In casual-polite speech you will often hear じゃありません."
+        }
+      }
+    },
+    {
+      "id": "ja-a1-wa-desu-05",
+      "type": "mcq",
+      "prompt": {
+        "it": "Quale frase è più naturale per presentarti dicendo «Io sono Anna»?",
+        "en": "Which sentence is the most natural way to introduce yourself as Anna?"
+      },
+      "options": [
+        "わたしは アンナです。",
+        "わたしは アンナさんです。",
+        "わたしわ アンナです。",
+        "アンナです わたしは。"
+      ],
+      "answer": "わたしは アンナです。",
+      "acceptedVariants": [
+        "わたしは アンナです。",
+        "アンナです。"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Usa は (non わ), metti です alla fine e non aggiungere さん al tuo nome.",
+          "why": "«わたしは アンナです。» segue ordine, scrittura e cortesia corretti.",
+          "contrast": "さん su se stessi è innaturale; わ come particella è errato; mettere です prima del tema rompe l'ordine SOV.",
+          "tip": "Quando il contesto è chiaro puoi dire semplicemente «アンナです。»."
+        },
+        "en": {
+          "rule": "Use は (not わ), put です at the end, and never add さん to your own name.",
+          "why": "\"わたしは アンナです。\" follows standard word order, spelling and politeness.",
+          "contrast": "Using さん on yourself is unnatural; わ is wrong as a particle; placing です before the topic breaks standard word order.",
+          "tip": "When context is obvious, \"アンナです。\" alone is completely natural."
+        }
+      }
+    },
+    {
+      "id": "ja-a1-wa-desu-06",
+      "type": "mcq",
+      "prompt": {
+        "it": "Qual è il significato di «さくらさんは がくせいです。»?",
+        "en": "What does \"さくらさんは がくせいです。\" mean?"
+      },
+      "options": [
+        "Sakura è una studentessa.",
+        "Sakura non è una studentessa.",
+        "Sakura è una studentessa?",
+        "Io sono Sakura."
+      ],
+      "answer": "Sakura è una studentessa.",
+      "acceptedVariants": [
+        "Sakura è una studentessa.",
+        "Sakura is a student."
+      ],
+      "feedback": {
+        "it": {
+          "rule": "La struttura [X]は [Y]です afferma in modo cortese che X è Y.",
+          "why": "さくらさん è il tema, がくせい significa 'studente/studentessa' e です chiude in positivo.",
+          "contrast": "Non c'è ではありません (negativo) né か (domanda), e il tema è さくらさん, non わたし.",
+          "tip": "Riconosci subito la fine della frase: です / ではありません / ですか."
+        },
+        "en": {
+          "rule": "The pattern [X]は [Y]です politely states that X is Y.",
+          "why": "さくらさん (Sakura) is the topic, がくせい means 'student', and です ends the statement affirmatively.",
+          "contrast": "There is no ではありません (negative) or か (question), and the topic is さくらさん, not わたし.",
+          "tip": "Always check the sentence ending first: です / ではありません / ですか."
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "authorship": "Original Poliglotta draft authored for CC BY 4.0 publication pending human teacher review.",
+    "references": [
+      "JLPT N5 Can-Do / grammar scope reference (no copied items)",
+      "Council of Europe — CEFR Companion Volume (A1 correspondence only)"
+    ],
+    "humanReviewed": false
+  }
+}

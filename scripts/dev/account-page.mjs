@@ -2,7 +2,7 @@
 // with a real-time, shift-free Public Profile Preview card + Draft capsule,
 // 16x16 pixel-art avatar uploader, language select pickers, hidden email eye toggle,
 // and calm 4-tab layout.
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { build } from 'esbuild'
 import { renderStaticPage } from '../ui/page-shell.mjs'
@@ -17,7 +17,17 @@ const PAGE_CSS = `
 .ac-notice-card { max-width: 34rem; margin: 2rem auto; text-align: center; justify-items: center; }
 
 .ac-shell { display: grid; gap: 1.25rem; max-width: 60rem; margin: 0.4rem auto 2.5rem; }
-.ac-preview-card { position: relative; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0.9rem; padding: 1.35rem 1.5rem; display: grid; gap: 0.75rem; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
+.ac-preview-card { position: relative; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0.9rem; padding: 1.15rem 1.45rem 1.35rem; display: grid; gap: 0.72rem; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
+.ac-preview-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; min-height: 2.38rem; }
+.ac-preview-top-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.45rem; margin-inline-start: auto; }
+.ac-lang-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.ac-lang-group-label { font: 650 0.76rem/1.2 var(--font-sans); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-inline-end: 0.1rem; }
+.ac-flag-dot { display: inline-flex; align-items: center; justify-content: center; width: 1.72rem; height: 1.72rem; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--surface); font-size: 0.98rem; line-height: 1; }
+.ac-flag-dot.is-studying { border-color: rgba(173, 55, 30, 0.5); border-color: color-mix(in srgb, var(--accent) 50%, var(--rule)); }
+.ac-form label.ac-check-styled,
+.ac-check-styled { display: inline-flex; flex-direction: row; align-items: center; gap: 0.55rem; margin-inline-start: auto; padding: 0.42rem 0.85rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--card); font: 600 0.84rem/1.2 var(--font-sans); color: var(--ink); white-space: nowrap; cursor: pointer; transition: border-color 0.14s, background 0.14s; }
+.ac-check-styled:hover { border-color: var(--accent); }
+.ac-check-styled input { width: 1.05rem; height: 1.05rem; min-height: 1.05rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .ac-preview-card.is-draft { border-color: color-mix(in srgb, var(--accent) 60%, var(--rule)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
 .ac-preview-head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }
 .ac-preview-avatar-slot { flex-shrink: 0; }
@@ -30,6 +40,8 @@ const PAGE_CSS = `
 .ac-eye-btn { display: inline-flex; align-items: center; justify-content: center; width: 1.65rem; height: 1.65rem; min-height: 0; padding: 0; border: 1px solid var(--rule); border-radius: 0.4rem; background: var(--surface); color: var(--muted); cursor: pointer; }
 .ac-eye-btn:hover { color: var(--ink); border-color: var(--accent); }
 .ac-eye-btn svg { width: 0.88rem; height: 0.88rem; }
+.ac-token-row .ac-eye-btn { width: 2.38rem; height: 2.38rem; min-height: 2.38rem; border-radius: 0.5rem; }
+.ac-token-row .ac-eye-btn svg { width: 1rem; height: 1rem; }
 .ac-preview-state { margin-inline-start: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.45rem; min-width: 10.5rem; }
 .ac-draft-pill { display: inline-flex; align-items: center; gap: 0.32rem; padding: 0.25rem 0.68rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 65%, var(--rule)); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); font: 700 0.72rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
 .ac-draft-pill svg { width: 0.82rem; height: 0.82rem; }
@@ -104,11 +116,11 @@ const PAGE_CSS = `
 .ac-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .ac-btn.is-primary { background: var(--brand); border-color: var(--brand); color: var(--paper); }
 .ac-btn.is-primary:hover:not(:disabled) { color: var(--paper); filter: brightness(1.08); }
-.ac-btn.is-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
-.ac-btn.is-danger svg { color: #fff; }
-.ac-btn.is-danger:hover:not(:disabled) { background: var(--bad); border-color: var(--bad); color: #fff; filter: brightness(1.08); }
+.ac-btn.is-danger { background: var(--bad); border-color: var(--bad); color: var(--paper); }
+.ac-btn.is-danger svg { color: var(--paper); }
+.ac-btn.is-danger:hover:not(:disabled) { background: var(--bad); border-color: var(--bad); color: var(--paper); filter: brightness(1.08); }
 .ac-btn.is-danger-outline { border-color: color-mix(in srgb, var(--bad) 55%, var(--rule)); background: color-mix(in srgb, var(--bad) 8%, var(--surface)); color: var(--bad); }
-.ac-btn.is-danger-outline:hover:not(:disabled) { background: var(--bad); border-color: var(--bad); color: #fff; }
+.ac-btn.is-danger-outline:hover:not(:disabled) { background: var(--bad); border-color: var(--bad); color: var(--paper); }
 .ac-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .ac-copy-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
 .ac-code-box { flex: 1 1 14rem; padding: 0.55rem 0.75rem; border-radius: 0.45rem; border: 1px solid var(--rule); background: var(--surface); font: 700 0.88rem/1.3 var(--font-mono); overflow-wrap: anywhere; user-select: all; }
@@ -146,15 +158,16 @@ export async function exportAccountPage(root = '.') {
     minify: true,
     write: false,
   })
-  const extraScript = bundled.outputFiles[0].text.replaceAll('</script', '<\\/script')
+  const accountJs = await readFile(join(baseDir, 'scripts/ui/account.js'), 'utf8')
+  const extraScript = (bundled.outputFiles[0].text + '\n' + accountJs).replaceAll('</script', '<\\/script')
   const html = await renderStaticPage({
     baseDir,
     title: 'Poliglotta · Area privata',
     crumbs: [
-      { label: 'Dashboard', href: '../staff/index.html' },
+      { label: 'Dashboard', href: '../dashboard/index.html' },
       { label: 'Area privata' },
     ],
-    headerRightHtml: '<div class="dash-header-end" id="dash-header-end"></div>',
+    headerRightHtml: '<div class="dash-header-end" id="dash-header-end"><a class="dash-header-btn is-home" id="dash-home-link" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home page</span></a></div>',
     rootPrefix: '..',
     pageCss: PAGE_CSS,
     bodyHtml: '<div id="account-page-root" data-localized-page></div>',

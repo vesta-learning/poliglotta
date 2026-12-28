@@ -14,7 +14,10 @@ const STATIC_PUBLIC_PAGES = [
   'dist/mission/index.html',
   'dist/api/index.html',
   'dist/account/index.html',
-  'dist/staff/index.html',
+  'dist/dashboard/index.html',
+  'dist/project/index.html',
+  'dist/resources/index.html',
+  'dist/rules/index.html',
 ]
 
 function footerHrefs(html: string): string[] {
@@ -52,15 +55,16 @@ test('staff and public buildSiteFooterLinks expose matching destinations without
   for (const link of [...publicLinks, ...staffLinks]) {
     expect(link.href).not.toMatch(/^\/admin\b|\/verdicts\b|polyglotta-editor/)
   }
+  expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/project'))).toBe(true)
+  expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/resources'))).toBe(true)
+  expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/rules'))).toBe(true)
   expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/licenses'))).toBe(true)
-  expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/downloads'))).toBe(true)
-  expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/roadmap'))).toBe(true)
-  expect(staffLinks.some((l) => l.href.startsWith('https://poliglotta.org/api/index.html'))).toBe(true)
+  expect(staffLinks.some((l) => l.href.includes('github.com/vesta-learning/poliglotta'))).toBe(true)
 })
 
 test('studio client constructs matching footer links including German level pages', () => {
   const src = readFileSync('scripts/studio/client.js', 'utf8')
-  for (const marker of ['rmLink', 'dlLink', 'apiLink', 'msLink', 'contributeLink', 'licenseLink', 'ghLink', 'authorLink']) {
+  for (const marker of ['projLink', 'resLink', 'rulesLink', 'licenseLink', 'ghLink', 'authorLink']) {
     expect(src, `missing Studio footer link: ${marker}`).toContain(marker)
   }
   expect(existsSync('dist/en/a1/index.html')).toBe(true)

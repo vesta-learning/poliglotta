@@ -2,7 +2,7 @@
 
 # Polyglotta · progetto e roadmap
 
-Aggiornato il 21 dicembre 2026. Questa pagina è il punto di riferimento. Aggiornare stato, decisioni e criteri nella stessa modifica al codice. Per le versioni precedenti usare Git. Le specifiche in superpowers e il prompt di consegna descrivono il prototipo originario.
+Aggiornato il 21 dicembre 2026. Questa pagina è un archivio storico di riferimento. Aggiornare architettura, stato e decisioni nei documenti vigenti. Per le versioni precedenti usare Git.
 
 ## Dove siamo
 
@@ -387,7 +387,7 @@ Migrata l'anteprima locale `dist/` alla struttura uniforme ISO 639-1 (`dist/inde
 
 Ridisegnata completamente la pagina **I miei progressi** (`scorecard()`) con grafico ad anello SVG per il completamento totale, 4 card KPI con icone SVG, barre di avanzamento orizzontali per capitolo con badge e lista lezioni espandibile, e note metodologiche raccolte in fondo. Supportato l'accesso diretto via `#scorecard`.
 
-Aggiornata la console admin locale (`scripts/studio/admin-server.mjs` + `scripts/studio/totp.mjs`) con tabella `admin_accounts` in SQLite, **email + password casuale hashata con scrypt + codice TOTP RFC 6238** (attivabile con `ADMIN_EMAIL=admin@example.org ./admin.sh`, rotazione con `ADMIN_RESET=1`, mantenendo il codice monouso da terminale come fallback) e schermata di accesso con palette e header unificati. Rimossi i due path locali rilevati da `npm run audit:public` in `docs/handoff-notes.md` e integrato `audit:public` dentro `npm run verify`.
+Aggiornata la console admin locale (`scripts/studio/admin-server.mjs` + `scripts/studio/totp.mjs`) con tabella `admin_accounts` in SQLite, **email + password casuale hashata con scrypt + codice TOTP RFC 6238** (attivabile con `ADMIN_EMAIL=admin@example.org ./admin.sh`, rotazione con `ADMIN_RESET=1`, mantenendo il codice monouso da terminale come fallback) e schermata di accesso con palette e header unificati. Integrato `audit:public` dentro `npm run verify`.
 
 ### Mappa a fasi, pagina Anki & Backup, API LLM e repository pubblici
 

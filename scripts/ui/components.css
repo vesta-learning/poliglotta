@@ -637,3 +637,18 @@ button.audio-btn.is-speaking {
     outline-offset: 2px;
   }
 }
+
+@media (prefers-reduced-transparency: reduce) {
+  .pg-pill,
+  .review-pill,
+  .sc-badge,
+  .pg-tooltip,
+  .pg-validation-tip {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .pg-card {
+    background: var(--card);
+  }
+}

@@ -294,6 +294,7 @@
 .account-rep-card {
   display: grid;
   gap: 0.85rem;
+  margin: 0;
   padding: 0.95rem 1rem;
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -384,34 +385,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  min-height: 2.6rem;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid var(--brand);
-  border-radius: 0.55rem;
-  background: var(--brand);
-  color: var(--paper);
-  font: 600 0.88rem/1.2 var(--font-sans);
+  gap: 0.4rem;
+  min-height: 2.35rem;
+  padding: 0.35rem 0.78rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.85rem/1.2 var(--font-sans);
   text-decoration: none;
-  transition: filter 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
 }
 
 .account-console-link svg {
-  width: 1rem;
-  height: 1rem;
+  width: 0.96rem;
+  height: 0.96rem;
   flex-shrink: 0;
-}
-
-.account-console-link.is-secondary {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: var(--rule);
-}
-
-.account-console-link.is-secondary:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  filter: none;
+  opacity: 0.85;
 }
 
 .account-console-link[hidden] {
@@ -419,8 +411,98 @@
 }
 
 .account-console-link:hover {
-  color: var(--paper);
-  filter: brightness(1.08);
+  background: var(--card);
+  color: var(--accent);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.account-btn.signed-in {
+  padding: 0.22rem;
+  min-width: 2.35rem;
+  min-height: 2.35rem;
+  border-radius: 999px;
+}
+
+.avatar-silhouette-svg {
+  width: 60%;
+  height: 60%;
+  opacity: 0.82;
+}
+
+.account-lang-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.account-flag-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.05rem;
+  height: 2.05rem;
+  border-radius: 999px;
+  border: 2px solid var(--rule);
+  background: var(--surface);
+  font-size: 1.08rem;
+  line-height: 1;
+}
+
+.account-flag-badge.tier-copper { border-color: #b45309; }
+.account-flag-badge.tier-bronze { border-color: #a16207; }
+.account-flag-badge.tier-silver { border-color: #94a3b8; }
+.account-flag-badge.tier-gold { border-color: #eab308; }
+.account-flag-badge.tier-platinum { border-color: #38bdf8; }
+
+.account-flag-crown {
+  position: absolute;
+  inset-block-start: -0.45rem;
+  inset-inline-end: -0.35rem;
+  width: 0.92rem;
+  height: 0.92rem;
+  padding: 1px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: #eab308;
+  border: 1px solid var(--rule);
+}
+
+.account-flag-crown.tier-platinum { color: #38bdf8; }
+.account-flag-crown.tier-silver { color: #94a3b8; }
+.account-flag-crown.tier-bronze,
+.account-flag-crown.tier-copper { color: #b45309; }
+
+.account-leaderboard-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  width: 100%;
+  min-height: 2.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.88rem/1.2 var(--font-sans);
+  text-decoration: none;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+}
+
+.account-leaderboard-link svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent);
+}
+
+.account-leaderboard-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--card);
   text-decoration: none;
 }
 
@@ -443,13 +525,28 @@
   backdrop-filter: blur(3px);
 }
 
+@media (prefers-reduced-transparency: reduce) {
+  .account-dialog,
+  .pg-select-menu,
+  .pg-popover {
+    background: var(--panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .account-dialog::backdrop {
+    background: #0b1220;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 .account-dialog.is-menu {
   position: fixed;
   inset: auto;
   margin: 0;
-  width: min(21rem, calc(100vw - 1.5rem));
+  width: min(23.5rem, calc(100vw - 1.5rem));
   height: auto;
-  max-height: min(34rem, calc(100dvh - 5rem));
+  max-height: min(36rem, calc(100dvh - 5rem));
   border-radius: 0.75rem;
   box-shadow: 0 14px 40px color-mix(in srgb, #000 22%, transparent);
 }
@@ -467,6 +564,20 @@
 
 .account-dialog.is-menu .account-head {
   display: none;
+}
+
+.account-dialog.is-menu .account-rep-card {
+  margin: 0;
+  gap: 0.45rem;
+  padding: 0.72rem 0.85rem;
+}
+
+.account-dialog.is-menu .account-rep-card h3 {
+  margin: 0;
+  font: 700 0.72rem/1.2 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
 }
 
 .account-menu-head {
@@ -518,21 +629,76 @@
   text-decoration: none;
 }
 
+.account-dialog.is-menu .account-section {
+  padding-top: 0.6rem;
+  gap: 0.42rem;
+}
+
+.account-dialog.is-menu .account-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.account-dialog.is-menu .account-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.account-dialog.is-menu .account-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  min-height: 2.05rem;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.account-dialog.is-menu .account-actions button svg {
+  width: 0.88rem;
+  height: 0.88rem;
+  flex-shrink: 0;
+}
+
+.account-dialog.is-menu .account-sync-reset {
+  grid-column: 1 / -1;
+  min-height: 1.9rem;
+  font-size: 0.76rem;
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 40%, var(--rule));
+}
+
+.account-dialog.is-menu .account-sync-reset:hover:not(:disabled) {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 10%, var(--surface));
+}
+
+.account-menu-item.is-logout,
+.account-dialog button.account-signout {
+  width: 100%;
+  justify-content: center;
+  border: 1px solid var(--bad);
+  background: var(--bad);
+  color: #fff;
+}
+
+.account-menu-item.is-logout:hover,
+.account-dialog button.account-signout:hover:not(:disabled) {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #fff;
+  filter: brightness(1.08);
+}
+
 .account-menu-item svg {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
   opacity: 0.85;
-}
-
-.account-menu-item.is-logout {
-  width: 100%;
-  color: var(--bad);
-}
-
-.account-menu-item.is-logout:hover {
-  background: color-mix(in srgb, var(--bad) 10%, transparent);
-  color: var(--bad);
 }
 
 .account-menu-divider {
@@ -545,11 +711,18 @@
   overflow: hidden;
 }
 
-.avatar-px-svg {
+.avatar-ring > .avatar-px-svg {
   display: block;
   width: 100%;
   height: 100%;
+  opacity: 1;
   image-rendering: pixelated;
+}
+
+.avatar-ring > .avatar-silhouette-svg {
+  width: 60%;
+  height: 60%;
+  opacity: 0.82;
 }
 
 .account-shell {
@@ -677,7 +850,7 @@
   accent-color: var(--brand);
 }
 
-.account-btn svg {
+.account-btn > svg {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
@@ -841,8 +1014,9 @@
 }
 
 .account-signout {
-  color: var(--bad);
-  border-color: color-mix(in srgb, var(--bad) 45%, var(--rule));
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #fff;
 }
 
 .theme-toggle {

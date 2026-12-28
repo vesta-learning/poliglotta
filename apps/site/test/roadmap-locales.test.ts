@@ -7,7 +7,7 @@ it('puts filters and open work first and translates the collapsed summary and bo
   const page = new DOMParser().parseFromString(readFileSync('dist/roadmap/index.html','utf8'),'text/html')
   document.body.replaceChildren(...Array.from(page.body.children).filter(el => el.tagName !== 'SCRIPT'))
   const script = Array.from(page.querySelectorAll('script')).at(-1)!.textContent!
-  const start = script.lastIndexOf('  const labels = ', script.indexOf('const initialBatch'))
+  const start = script.lastIndexOf('  const labels = ', script.indexOf('const pageSize'))
   expect(start).toBeGreaterThan(0)
   window.eval('(function () {\n' + script.slice(start))
   expect(document.querySelector('a[href="tasks.json"]')).toBeNull()

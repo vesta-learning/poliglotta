@@ -1,13 +1,20 @@
-import { hasRole, roleVoteWeight } from '../lib/http.ts'
+import { hasRole, roleVoteWeight, AUTHORITATIVE_VERDICT_ROLES } from '../lib/http.ts'
 import {
   DEFAULT_ELO,
+  PROGRESS_CATALOG_V1,
+  XP_RECOMPUTE_INTERVAL_MS,
   clampCredibility,
   clampElo,
   computeChainedTrustUpdates,
   computeCrowdConsensus,
+  computeDerivedStudyXp,
   computeEloDelta,
   computeLevel,
   eloVoteWeight,
+  extractCompletedProgressCounts,
+  isXpRecomputeDue,
+  unpackCloudProgress,
+  type CompletedProgressCounts,
   type LevelInfo,
   type PeerAgreementEdge,
   type TrustAnchor,
@@ -353,8 +360,10 @@ export async function handleCastVote(
     return Response.json({ error: 'Valutazione incoerente' }, { status: 400 })
   }
   if (vote === 'neutral') {
-    await db.prepare('DELETE FROM question_votes WHERE record_id = ? AND user_id = ?')
-      .bind(recordId, utente.id).run()
+    await db.batch([
+      db.prepare('DELETE FROM question_votes WHERE record_id = ? AND user_id = ?').bind(recordId, utente.id),
+      db.prepare('DELETE FROM vote_ratings WHERE record_id = ? AND user_id = ?').bind(recordId, utente.id),
+    ])
     return Response.json({ record_id: recordId, vote, weight: 0 })
   }
   if (!VOTE_SET.has(vote)) {
@@ -506,8 +515,11 @@ export async function handleTeacherVerdict(
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
-  if (!hasRole(utente, REVIEWER_ROLES)) {
-    return Response.json({ error: 'Permessi docente/redattore/admin richiesti' }, { status: 403 })
+  if (!hasRole(utente, AUTHORITATIVE_VERDICT_ROLES)) {
+    return Response.json(
+      { error: 'Solo docenti verificati e amministratori possono emettere verdetti vincolanti' },
+      { status: 403 },
+    )
   }
 
   const body = await readJsonObject(req)
@@ -765,10 +777,152 @@ export async function handleTeacherVerdict(
   )
 }
 
+export interface RecomputedXpResult {
+  xp: number
+  study_xp: number
+  editorial_xp: number
+  level: number
+  completed: CompletedProgressCounts
+  xp_recomputed_at: string | null
+  recomputed: boolean
+}
+
+export async function recomputeUserXp(
+  db: D1Database,
+  userId: string,
+  opts: { force?: boolean; nowMs?: number } = {},
+): Promise<RecomputedXpResult> {
+  const nowMs = opts.nowMs ?? Date.now()
+  const nowIso = new Date(nowMs).toISOString()
+  const rep = await ensureReputation(db, userId)
+
+  let snap: { study_xp: number; editorial_xp: number; completed_json: string; xp_recomputed_at: string } | null = null
+  try {
+    snap = await db
+      .prepare('SELECT study_xp, editorial_xp, completed_json, xp_recomputed_at FROM user_xp_snapshots WHERE user_id = ?')
+      .bind(userId)
+      .first<{ study_xp: number; editorial_xp: number; completed_json: string; xp_recomputed_at: string }>()
+  } catch {
+    snap = null
+  }
+
+  let progressRow: { payload: string } | null = null
+  try {
+    progressRow = await db
+      .prepare('SELECT payload FROM user_progress WHERE user_id = ?')
+      .bind(userId)
+      .first<{ payload: string }>()
+  } catch {
+    progressRow = null
+  }
+
+  if (!opts.force && ((snap && !isXpRecomputeDue(snap.xp_recomputed_at, nowMs)) || (!snap && !progressRow))) {
+    let completed: CompletedProgressCounts = { lessons: 0, tests: 0, vocab: 0, listening: 0 }
+    if (snap?.completed_json) {
+      try {
+        completed = JSON.parse(snap.completed_json) as CompletedProgressCounts
+      } catch {}
+    }
+    const studyXp = Number(snap?.study_xp) || 0
+    const editorialXp = snap ? Number(snap.editorial_xp) || 0 : Math.max(0, (Number(rep.xp) || 0) - studyXp)
+    return {
+      xp: Math.max(0, Math.floor(Number(rep.xp) || 0)),
+      study_xp: studyXp,
+      editorial_xp: editorialXp,
+      level: Number(rep.level) || 1,
+      completed,
+      xp_recomputed_at: snap?.xp_recomputed_at ?? null,
+      recomputed: false,
+    }
+  }
+
+  let unpacked: unknown = null
+  if (progressRow?.payload) {
+    try {
+      unpacked = await unpackCloudProgress(progressRow.payload, [PROGRESS_CATALOG_V1])
+    } catch {
+      try {
+        unpacked = JSON.parse(progressRow.payload)
+      } catch {
+        unpacked = null
+      }
+    }
+  }
+
+  const completed = extractCompletedProgressCounts(unpacked)
+  const nextStudyXp = computeDerivedStudyXp(completed)
+  const prevStudyXp = snap ? Number(snap.study_xp) || 0 : 0
+  const editorialXp = Math.max(0, Math.floor((Number(rep.xp) || 0) - prevStudyXp))
+  const totalXp = editorialXp + nextStudyXp
+  const level = computeLevel(totalXp, rep.credibility).level
+
+  try {
+    await db.batch([
+      db
+        .prepare(
+          `INSERT INTO user_xp_snapshots (user_id, study_xp, editorial_xp, completed_json, xp_recomputed_at)
+           VALUES (?, ?, ?, ?, ?)
+           ON CONFLICT(user_id) DO UPDATE SET
+             study_xp = excluded.study_xp,
+             editorial_xp = excluded.editorial_xp,
+             completed_json = excluded.completed_json,
+             xp_recomputed_at = excluded.xp_recomputed_at`,
+        )
+        .bind(userId, nextStudyXp, editorialXp, JSON.stringify(completed), nowIso),
+      db
+        .prepare('UPDATE user_reputation SET xp = ?, level = ?, updated_at = ? WHERE user_id = ?')
+        .bind(totalXp, level, nowIso, userId),
+    ])
+  } catch {
+    // Minimal schemas without user_xp_snapshots still keep user_reputation intact.
+  }
+
+  return {
+    xp: totalXp,
+    study_xp: nextStudyXp,
+    editorial_xp: editorialXp,
+    level,
+    completed,
+    xp_recomputed_at: nowIso,
+    recomputed: true,
+  }
+}
+
+export async function handleAdminRecomputeXp(
+  req: Request,
+  db: D1Database,
+  utente: AuthUser,
+): Promise<Response> {
+  if (!hasRole(utente, 'admin')) {
+    return Response.json({ error: 'Permessi admin richiesti' }, { status: 403 })
+  }
+  const body = (await readJsonObject(req)) ?? {}
+  const force = Boolean(body.force)
+  const targetUserId = typeof body.user_id === 'string' && body.user_id.trim() ? body.user_id.trim() : ''
+  if (targetUserId) {
+    const res = await recomputeUserXp(db, targetUserId, { force })
+    return Response.json({ user_id: targetUserId, ...res })
+  }
+  const { results } = await db
+    .prepare('SELECT user_id FROM user_progress ORDER BY updated_at DESC LIMIT 200')
+    .all<{ user_id: string }>()
+  let recomputedCount = 0
+  for (const row of results ?? []) {
+    const r = await recomputeUserXp(db, row.user_id, { force })
+    if (r.recomputed) recomputedCount++
+  }
+  return Response.json({
+    scanned: (results ?? []).length,
+    recomputed: recomputedCount,
+    interval_hours: Math.round(XP_RECOMPUTE_INTERVAL_MS / 3_600_000),
+  })
+}
+
 export async function handleGetMyReputation(
   db: D1Database,
   utente: AuthUser,
 ): Promise<Response> {
+  const xpState = await recomputeUserXp(db, utente.id)
   const [row, elo, events] = await Promise.all([
     ensureReputation(db, utente.id),
     ensureUserElo(db, utente.id),
@@ -786,6 +940,13 @@ export async function handleGetMyReputation(
   const voteWeight = Math.max(eloVoteWeight(elo.rating, row.credibility), roleVoteWeight(utente))
   return Response.json({
     reputation: formatReputation(row),
+    xp_breakdown: {
+      study_xp: xpState.study_xp,
+      editorial_xp: xpState.editorial_xp,
+      completed: xpState.completed,
+      xp_recomputed_at: xpState.xp_recomputed_at,
+      recompute_interval_hours: Math.round(XP_RECOMPUTE_INTERVAL_MS / 3_600_000),
+    },
     elo: {
       rating: Math.round(Number(elo.rating) || DEFAULT_ELO),
       matches: Number(elo.matches) || 0,

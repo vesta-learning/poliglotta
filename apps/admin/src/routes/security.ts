@@ -7,7 +7,13 @@ import { isAdminAccessConfigured, isSessionAdminElevated, verifyCloudflareAccess
 import { generaSalt, generaToken, hashPassword, verificaPassword } from '../auth.ts'
 import { assignedRoles, hasRole, randomHex, readJsonObject, sha256Hex, type AuthUser, type UserRole } from '../lib/http.ts'
 import { buildOtpAuthUri, generateBase32Secret, verifyTotpWebCrypto } from '../totp.ts'
-import { deleteOrAnonymizeUser, generateRecoveryCode, normalizeRecoveryCode, SESSION_TTL_MS } from './users.ts'
+import {
+  deleteOrAnonymizeUser,
+  FORBIDDEN_USERNAME_CHARS_RE,
+  generateRecoveryCode,
+  normalizeRecoveryCode,
+  SESSION_TTL_MS,
+} from './users.ts'
 
 const ELEVATION_NONCE_TTL_MS = 5 * 60 * 1000
 const EXCHANGE_CODE_TTL_MS = 2 * 60 * 1000
@@ -233,6 +239,12 @@ export async function handleChangeUsername(
 ): Promise<Response> {
   const body = await readJsonObject(req)
   const rawUsername = typeof body?.username === 'string' ? body.username : ''
+  if (FORBIDDEN_USERNAME_CHARS_RE.test(rawUsername)) {
+    return Response.json(
+      { error: 'Username non valido: usare 3-30 caratteri (a-z, 0-9, _, -)' },
+      { status: 400 },
+    )
+  }
   const username = rawUsername.trim().toLowerCase().replace(/^@+/, '')
   if (!USERNAME_RE.test(username)) {
     return Response.json(
@@ -494,7 +506,7 @@ export async function handleAdminElevateComplete(
   }
 
   if (!isAdminAccessConfigured(env)) {
-    return new Response(null, { status: 302, headers: { Location: `${siteOrigin}/staff/` } })
+    return new Response(null, { status: 302, headers: { Location: `${siteOrigin}/dashboard/` } })
   }
 
   const nonce = (url.searchParams.get('nonce') || '').trim()
@@ -532,7 +544,7 @@ export async function handleAdminElevateComplete(
 
   return new Response(null, {
     status: 302,
-    headers: { Location: `${siteOrigin}/staff/?elevated=1` },
+    headers: { Location: `${siteOrigin}/dashboard/?elevated=1` },
   })
 }
 

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "language": "de",
+  "framework": "cefr",
+  "source": "universalcefr",
+  "license": "Upstream per-dataset (see docs/universalcefr-rights.json)",
+  "paper": "Imperial et al. (EMNLP 2025) — UniversalCEFR: Enabling Open Multilingual Research on Language Proficiency Assessment",
+  "catalog_ref": "docs/universalcefr-catalog.json",
+  "rights_ref": "docs/universalcefr-rights.json",
+  "status": "awaiting_author_permission",
+  "learner_display_allowed": false,
+  "notes": "Physically separated slot reserved for future UniversalCEFR-derived items under rights gating.",
+  "items": []
+}

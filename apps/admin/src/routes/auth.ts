@@ -10,7 +10,17 @@ export interface Env extends AccessEnv {
 }
 
 export async function handleBootstrap(req: Request, env: Env): Promise<Response> {
-  const { password } = (await req.json()) as { password?: string }
+  let body: { password?: string }
+  try {
+    const parsed: unknown = await req.json()
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return jsonError('JSON non valido', 400)
+    }
+    body = parsed as { password?: string }
+  } catch {
+    return jsonError('JSON non valido', 400)
+  }
+  const { password } = body
   const bootstrapSecret = env.BOOTSTRAP_ADMIN_PASSWORD
   if (!bootstrapSecret) return Response.json({ error: 'Bootstrap disabilitato' }, { status: 403 })
 
@@ -35,7 +45,7 @@ export async function handleBootstrap(req: Request, env: Env): Promise<Response>
     .bind(id, 'admin@poliglotta.local', `${salt}:${passwordHash}`, 'admin', 1, now)
     .run()
 
-  return new Response(JSON.stringify({ success: true, email: 'admin@poliglotta.local' }))
+  return Response.json({ success: true, email: 'admin@poliglotta.local' })
 }
 
 export async function handleLogin(req: Request, env: Env): Promise<Response> {
@@ -48,7 +58,11 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
     totp?: string
   }
   try {
-    body = (await req.json()) as typeof body
+    const parsed: unknown = await req.json()
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return jsonError('JSON non valido', 400)
+    }
+    body = parsed as typeof body
   } catch {
     return jsonError('JSON non valido', 400)
   }
@@ -141,21 +155,19 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
     .first()
   if (!session) return Response.json({ error: 'Account non attivo' }, { status: 403 })
 
-  return new Response(
-    JSON.stringify({
-      token,
-      expiresAt,
-      user: {
-        id: user.id,
-        email: user.email,
-        username: user.username ?? null,
-        ruolo: user.ruolo,
-        ruoli: await assignedRoles(env.DB, user),
-        trusted: Boolean(user.trusted),
-        totp_enabled: Boolean(totpRow),
-      },
-    }),
-  )
+  return Response.json({
+    token,
+    expiresAt,
+    user: {
+      id: user.id,
+      email: user.email,
+      username: user.username ?? null,
+      ruolo: user.ruolo,
+      ruoli: await assignedRoles(env.DB, user),
+      trusted: Boolean(user.trusted),
+      totp_enabled: Boolean(totpRow),
+    },
+  })
 }
 
 export async function handleCreaInvito(req: Request, env: Env, utente: any): Promise<Response> {
@@ -173,7 +185,7 @@ export async function handleCreaInvito(req: Request, env: Env, utente: any): Pro
     .bind(code, utente.id, ruolo, expiresAt)
     .run()
 
-  return new Response(JSON.stringify({ code, expiresAt }))
+  return Response.json({ code, expiresAt })
 }
 
 export async function handleRiscattaInvito(req: Request, env: Env): Promise<Response> {

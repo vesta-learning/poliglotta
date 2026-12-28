@@ -383,6 +383,11 @@ function renderMultiGapBank(host, q, { lang, targetLang, draft, onDraft, onSubmi
     const nextEmpty = slots.indexOf(-1)
     activeSlot = nextEmpty >= 0 ? nextEmpty : slotIdx
     sync()
+    announceBank(
+      isIt
+        ? `Inserito "${bankItems[chipIdx]}" nello spazio ${slotIdx + 1}.`
+        : `Placed "${bankItems[chipIdx]}" in blank ${slotIdx + 1}.`,
+    )
   }
 
   parts.forEach((part, idx) => {
@@ -394,12 +399,15 @@ function renderMultiGapBank(host, q, { lang, targetLang, draft, onDraft, onSubmi
       slotBtn.dataset.slotIndex = String(idx)
       slotBtn.onclick = () => {
         if (slots[idx] >= 0) {
+          const removed = bankItems[slots[idx]]
           slots[idx] = -1
           activeSlot = idx
           sync()
+          announceBank(isIt ? `Rimosso "${removed}" dallo spazio ${idx + 1}.` : `Removed "${removed}" from blank ${idx + 1}.`)
         } else {
           activeSlot = idx
           sync()
+          announceBank(isIt ? `Spazio ${idx + 1} selezionato.` : `Blank ${idx + 1} selected.`)
         }
       }
       slotBtn.addEventListener('dragstart', (e) => {
@@ -444,6 +452,14 @@ function renderMultiGapBank(host, q, { lang, targetLang, draft, onDraft, onSubmi
   if (audio) sentenceWrap.append(audio)
 
   // Word bank
+  const bankStatus = el(host, 'div', '', 'sr-only')
+  bankStatus.setAttribute('role', 'status')
+  bankStatus.setAttribute('aria-live', 'polite')
+  bankStatus.setAttribute('aria-atomic', 'true')
+  const announceBank = (msg) => {
+    bankStatus.textContent = msg
+  }
+
   const bankWrap = el(host, 'div', '', 'mg-bank')
   bankWrap.setAttribute('role', 'group')
   bankWrap.setAttribute('aria-label', isIt ? 'Banca parole' : 'Word bank')
@@ -731,7 +747,9 @@ function renderOrder(host, q, { lang, targetLang, draft, onDraft, onSubmit }) {
   const history = []
 
   const tray = el(host, 'div', '', 'order-tray')
+  tray.setAttribute('role', 'status')
   tray.setAttribute('aria-live', 'polite')
+  tray.setAttribute('aria-atomic', 'true')
   tray.setAttribute('aria-label', isIt ? 'Frase in costruzione' : 'Assembled sentence')
 
   const bankWrap = el(host, 'div', '', 'mg-bank order-bank')
@@ -976,6 +994,9 @@ export function renderDidacticFeedback(host, q, response, opts = {}) {
   const isIt = lang === 'it'
   const ok = Boolean(response?.ok)
   const card = el(host, 'section', '', 'didactic-card ' + (ok ? 'is-good' : 'is-bad'))
+  card.setAttribute('role', 'status')
+  card.setAttribute('aria-live', 'polite')
+  card.setAttribute('aria-atomic', 'true')
 
   // 1. Verdict header + provenance capsule
   const header = el(card, 'div', '', 'didactic-verdict ' + (ok ? 'is-good' : 'is-bad'))

@@ -1,6 +1,7 @@
 // Generates the internal Poliglotta Anki Setup Guide (dist/anki-guide/index.html).
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
+import { ANKI_GUIDE_I18N } from './i18n/anki-guide-i18n.mjs'
 import { escapeHtml } from '../ui/html.mjs'
 import { renderStaticPage } from '../ui/page-shell.mjs'
 
@@ -251,102 +252,104 @@ export async function exportAnkiGuide(root = '.') {
   const baseDir = resolve(root)
   const outDir = join(baseDir, 'dist', 'anki-guide')
   await mkdir(outDir, { recursive: true })
-  const bodyHtml = `<section class="ag-hero">
-      <div class="ag-eyebrow">Guida completa · Open source</div>
-      <h1>Come configurare Anki con Poliglotta</h1>
-      <p>Una guida pratica e essenziale per importare regole grammaticali e mazzi di lessico da Poliglotta in Anki, mantenendo gli intervalli di ripasso aggiornati nel tempo.</p>
+  const t = ANKI_GUIDE_I18N.it
+  const bodyHtml = `<div data-localized-page>
+    <section class="ag-hero">
+      <div class="ag-eyebrow" data-ag="eyebrow">${t.eyebrow}</div>
+      <h1 data-ag="h1">${t.h1}</h1>
+      <p data-ag="lead">${t.lead}</p>
     </section>
 
     <section class="ag-grid" aria-label="Sezioni della guida">
       <article class="ag-card">
         <div class="ag-card-head">
-          <h2>1. Perché usare Anki</h2>
-          <span class="pg-pill">ID stabili</span>
+          <h2 data-ag="s1Title">${t.s1Title}</h2>
+          <span class="pg-pill" data-ag="s1Pill">${t.s1Pill}</span>
         </div>
-        <p>Ogni mazzo TSV esportato da Poliglotta usa la prima colonna come identificatore univoco e stabile.</p>
+        <p data-ag="s1P">${t.s1P}</p>
         <ul>
-          <li>Se reimporti un file aggiornato in futuro, Anki riconosce le carte esistenti.</li>
-          <li>I testi vengono aggiornati sul posto senza azzerare la cronologia di studio.</li>
-          <li>Funziona su computer, Android (AnkiDroid) e iOS senza dipendere da un account Poliglotta.</li>
+          <li data-ag="s1Li1">${t.s1Li1}</li>
+          <li data-ag="s1Li2">${t.s1Li2}</li>
+          <li data-ag="s1Li3">${t.s1Li3}</li>
         </ul>
       </article>
 
       <article class="ag-card">
         <div class="ag-card-head">
-          <h2>2. Importare un file TSV</h2>
-          <span class="pg-pill">4 colonne</span>
+          <h2 data-ag="s2Title">${t.s2Title}</h2>
+          <span class="pg-pill" data-ag="s2Pill">${t.s2Pill}</span>
         </div>
-        <p>Apri Anki desktop e scegli <strong>File → Importa</strong> selezionando il file <code>.tsv</code> scaricato dal corso.</p>
+        <p><span data-ag="s2PA">${t.s2PA}</span><strong data-ag="s2PStrong">${t.s2PStrong}</strong><span data-ag="s2PB">${t.s2PB}</span><code>.tsv</code><span data-ag="s2PC">${t.s2PC}</span></p>
         <div class="ag-table-wrap">
           <table class="ag-table">
-            <thead><tr><th>Colonna</th><th>Campo</th><th>Esempio</th></tr></thead>
+            <thead><tr><th data-ag="s2Th1">${t.s2Th1}</th><th data-ag="s2Th2">${t.s2Th2}</th><th data-ag="s2Th3">${t.s2Th3}</th></tr></thead>
             <tbody>
-              <tr><td><code>1</code></td><td>ID stabile</td><td><code>en-a1-be</code></td></tr>
-              <tr><td><code>2</code></td><td>Fronte</td><td><code>be (verb)</code></td></tr>
-              <tr><td><code>3</code></td><td>Retro</td><td><code>essere — I am ready for class.</code></td></tr>
-              <tr><td><code>4</code></td><td>Tag</td><td><code>Poliglotta::English::A1::Vocabulary</code></td></tr>
+              <tr><td><code>1</code></td><td data-ag="s2R1F">${t.s2R1F}</td><td><code>en-a1-be</code></td></tr>
+              <tr><td><code>2</code></td><td data-ag="s2R2F">${t.s2R2F}</td><td><code>be (verb)</code></td></tr>
+              <tr><td><code>3</code></td><td data-ag="s2R3F">${t.s2R3F}</td><td><code>essere — I am ready for class.</code></td></tr>
+              <tr><td><code>4</code></td><td data-ag="s2R4F">${t.s2R4F}</td><td><code>Poliglotta::English::A1::Vocabulary</code></td></tr>
             </tbody>
           </table>
         </div>
-        <p>Scegli la voce <em>Aggiorna note esistenti quando il primo campo corrisponde</em> per preservare i tuoi intervalli.</p>
+        <p><span data-ag="s2FootA">${t.s2FootA}</span><em data-ag="s2FootEm">${t.s2FootEm}</em><span data-ag="s2FootB">${t.s2FootB}</span></p>
       </article>
 
       <article class="ag-card ag-card-wide">
         <div class="ag-card-head">
-          <h2>3. Impostazioni consigliate (FSRS)</h2>
-          <span class="pg-pill">Consigliato</span>
+          <h2 data-ag="s3Title">${t.s3Title}</h2>
+          <span class="pg-pill" data-ag="s3Pill">${t.s3Pill}</span>
         </div>
-        <p><strong>FSRS</strong> (<em>Free Spaced Repetition Scheduler</em>) adatta gli intervalli di ripasso al tuo ritmo reale di memoria riducendo le ripetizioni inutili.</p>
+        <p><strong>FSRS</strong><span data-ag="s3PA">${t.s3PA}</span><em>Free Spaced Repetition Scheduler</em><span data-ag="s3PB">${t.s3PB}</span></p>
         <div class="ag-split">
           <div>
-            <h3 class="ag-subhead">Attivazione e Desired Retention</h3>
+            <h3 class="ag-subhead" data-ag="s3Sub1">${t.s3Sub1}</h3>
             <ol>
-              <li>Apri le <strong>Opzioni del mazzo</strong> (icona ingranaggio accanto al mazzo → <em>Opzioni</em>).</li>
-              <li>Scorri fino alla sezione <strong>FSRS</strong>, attiva l’interruttore e salva il preset.</li>
-              <li>Imposta la <strong>Desired Retention</strong> in base al tuo obiettivo:
+              <li><span data-ag="s3Ol1A">${t.s3Ol1A}</span><strong data-ag="s3Ol1Strong">${t.s3Ol1Strong}</strong><span data-ag="s3Ol1B">${t.s3Ol1B}</span><em data-ag="s3Ol1Em">${t.s3Ol1Em}</em><span data-ag="s3Ol1C">${t.s3Ol1C}</span></li>
+              <li><span data-ag="s3Ol2A">${t.s3Ol2A}</span><strong>FSRS</strong><span data-ag="s3Ol2B">${t.s3Ol2B}</span></li>
+              <li><span data-ag="s3Ol3A">${t.s3Ol3A}</span><strong>Desired Retention</strong><span data-ag="s3Ol3B">${t.s3Ol3B}</span>
                 <ul>
-                  <li><code>0.90</code> — consigliata per lo studio generale quotidiano (buon equilibrio tra carico e ricordo).</li>
-                  <li><code>0.85</code> — ritmo rilassato con meno ripassi giornalieri per sessioni di mantenimento.</li>
-                  <li><code>0.92</code> — preparazione intensiva a esami o verifiche di livello.</li>
+                  <li><code>0.90</code><span data-ag="s3Ret1">${t.s3Ret1}</span></li>
+                  <li><code>0.85</code><span data-ag="s3Ret2">${t.s3Ret2}</span></li>
+                  <li><code>0.92</code><span data-ag="s3Ret3">${t.s3Ret3}</span></li>
                 </ul>
               </li>
-              <li><strong>Suggerimento mensile:</strong> una volta al mese (dopo almeno qualche centinaio di ripassi) clicca <strong>Optimize</strong> nelle opzioni FSRS per ricalibrare i parametri sulla tua cronologia.</li>
+              <li><strong data-ag="s3Ol4Lead">${t.s3Ol4Lead}</strong><span data-ag="s3Ol4A">${t.s3Ol4A}</span><strong>Optimize</strong><span data-ag="s3Ol4B">${t.s3Ol4B}</span></li>
             </ol>
           </div>
           <div>
-            <h3 class="ag-subhead">Nuove carte al giorno consigliate</h3>
+            <h3 class="ag-subhead" data-ag="s3Sub2">${t.s3Sub2}</h3>
             <div class="ag-table-wrap">
               <table class="ag-table">
-                <thead><tr><th>Ritmo</th><th>Grammatica</th><th>Lessico</th><th>Ripasso stimato</th></tr></thead>
+                <thead><tr><th data-ag="s3Th1">${t.s3Th1}</th><th data-ag="s3Th2">${t.s3Th2}</th><th data-ag="s3Th3">${t.s3Th3}</th><th data-ag="s3Th4">${t.s3Th4}</th></tr></thead>
                 <tbody>
-                  <tr><td>Leggero</td><td><code>3–5</code> / giorno</td><td><code>10</code> / giorno</td><td>~10 min</td></tr>
-                  <tr><td>Standard</td><td><code>5–8</code> / giorno</td><td><code>15–20</code> / giorno</td><td>~20 min</td></tr>
-                  <tr><td>Intensivo</td><td><code>10–12</code> / giorno</td><td><code>30</code> / giorno</td><td>~35–45 min</td></tr>
+                  <tr><td data-ag="s3R1Name">${t.s3R1Name}</td><td><code>3–5</code><span data-ag="perDay">${t.perDay}</span></td><td><code>10</code><span data-ag="perDay">${t.perDay}</span></td><td>~10 min</td></tr>
+                  <tr><td data-ag="s3R2Name">${t.s3R2Name}</td><td><code>5–8</code><span data-ag="perDay">${t.perDay}</span></td><td><code>15–20</code><span data-ag="perDay">${t.perDay}</span></td><td>~20 min</td></tr>
+                  <tr><td data-ag="s3R3Name">${t.s3R3Name}</td><td><code>10–12</code><span data-ag="perDay">${t.perDay}</span></td><td><code>30</code><span data-ag="perDay">${t.perDay}</span></td><td>~35–45 min</td></tr>
                 </tbody>
               </table>
             </div>
-            <p style="margin-top:0.65rem">Imposta i <strong>Ripassi massimi/giorno</strong> su <code>9999</code>: limitare i ripassi accumula arretrato senza ridurre il carico reale; per rallentare, abbassa solo le nuove carte.</p>
+            <p style="margin-top:0.65rem"><span data-ag="s3FootA">${t.s3FootA}</span><strong data-ag="s3FootStrong">${t.s3FootStrong}</strong><span data-ag="s3FootB">${t.s3FootB}</span><code>9999</code><span data-ag="s3FootC">${t.s3FootC}</span></p>
           </div>
         </div>
       </article>
 
       <article class="ag-card ag-card-wide">
         <div class="ag-card-head">
-          <h2>4. Template Note Type (HTML + CSS)</h2>
-          <span class="pg-pill">Chiaro &amp; Scuro</span>
+          <h2 data-ag="s4Title">${t.s4Title}</h2>
+          <span class="pg-pill" data-ag="s4Pill">${t.s4Pill}</span>
         </div>
-        <p>In Anki apri <strong>Strumenti → Gestisci tipi di nota → Carte…</strong> e incolla questo template minimo per ottenere una resa leggibile in modalità chiara e scura (<code>.nightMode</code>) ispirata a Poliglotta.</p>
+        <p><span data-ag="s4PA">${t.s4PA}</span><strong data-ag="s4PStrong">${t.s4PStrong}</strong><span data-ag="s4PB">${t.s4PB}</span><code>.nightMode</code><span data-ag="s4PC">${t.s4PC}</span></p>
         <div class="ag-code-grid">
           <div class="ag-code-block">
-            <span class="ag-code-label">Fronte (Front Template)</span>
+            <span class="ag-code-label" data-ag="lblFront">${t.lblFront}</span>
             <pre><code>${escapeHtml(FRONT_HTML_TEMPLATE)}</code></pre>
           </div>
           <div class="ag-code-block">
-            <span class="ag-code-label">Retro (Back Template)</span>
+            <span class="ag-code-label" data-ag="lblBack">${t.lblBack}</span>
             <pre><code>${escapeHtml(BACK_HTML_TEMPLATE)}</code></pre>
           </div>
           <div class="ag-code-block is-full">
-            <span class="ag-code-label">Stile (Styling CSS)</span>
+            <span class="ag-code-label" data-ag="lblCss">${t.lblCss}</span>
             <pre><code>${escapeHtml(CARD_CSS_TEMPLATE)}</code></pre>
           </div>
         </div>
@@ -354,44 +357,61 @@ export async function exportAnkiGuide(root = '.') {
 
       <article class="ag-card">
         <div class="ag-card-head">
-          <h2>5. Mazzi filtrati (Filtered Decks)</h2>
-          <span class="pg-pill">Tag CEFR</span>
+          <h2 data-ag="s5Title">${t.s5Title}</h2>
+          <span class="pg-pill" data-ag="s5Pill">${t.s5Pill}</span>
         </div>
-        <p>Crea sessioni mirate con <strong>Strumenti → Crea mazzo filtrato</strong> usando i tag gerarchici esportati da Poliglotta:</p>
+        <p><span data-ag="s5PA">${t.s5PA}</span><strong data-ag="s5PStrong">${t.s5PStrong}</strong><span data-ag="s5PB">${t.s5PB}</span></p>
         <div class="ag-code-block">
-          <span class="ag-code-label">Lessico A1 in scadenza oggi</span>
+          <span class="ag-code-label" data-ag="lblDeck1">${t.lblDeck1}</span>
           <pre><code>${escapeHtml('tag:Poliglotta::English::A1::Vocabulary is:due')}</code></pre>
         </div>
         <div class="ag-code-block">
-          <span class="ag-code-label">Ripasso errori degli ultimi 7 giorni (Again = 1)</span>
+          <span class="ag-code-label" data-ag="lblDeck2">${t.lblDeck2}</span>
           <pre><code>${escapeHtml('tag:Poliglotta::English::A1::* rated:7:1')}</code></pre>
         </div>
         <div class="ag-code-block">
-          <span class="ag-code-label">Ripasso intensivo prima di un test di capitolo</span>
+          <span class="ag-code-label" data-ag="lblDeck3">${t.lblDeck3}</span>
           <pre><code>${escapeHtml('is:review -is:suspended')}</code></pre>
         </div>
-        <p>Per un ripasso libero pre-verifica senza modificare gli intervalli FSRS, disattiva l’opzione <em>Riprogramma le carte in base alle risposte</em>.</p>
+        <p><span data-ag="s5FootA">${t.s5FootA}</span><em data-ag="s5FootEm">${t.s5FootEm}</em><span data-ag="s5FootB">${t.s5FootB}</span></p>
       </article>
 
       <article class="ag-card">
         <div class="ag-card-head">
-          <h2>6. Aiuta a scrivere questa guida</h2>
-          <span class="pg-pill">Open source</span>
+          <h2 data-ag="s6Title">${t.s6Title}</h2>
+          <span class="pg-pill" data-ag="s6Pill">${t.s6Pill}</span>
         </div>
-        <p>Usi Anki ogni giorno? Puoi contribuire a migliorare questa pagina con screenshot, preset FSRS, template accessibili e consigli pratici direttamente tramite GitHub.</p>
+        <p data-ag="s6P">${t.s6P}</p>
         <div class="ag-actions">
-          <a class="ag-btn" href="../roadmap/index.html">Apri la Roadmap Kanban →</a>
-          <a class="ag-btn" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer">Repository GitHub ↗</a>
+          <a class="ag-btn" href="../roadmap/index.html" data-ag="btnRoadmap">${t.btnRoadmap}</a>
+          <a class="ag-btn" href="https://github.com/vesta-learning/poliglotta" target="_blank" rel="noopener noreferrer" data-ag="btnGithub">${t.btnGithub}</a>
         </div>
       </article>
-    </section>`
+    </section>
+    </div>`
+  const extraScript = `(function () {
+  var dict = ${JSON.stringify(ANKI_GUIDE_I18N)};
+  function localize(code) {
+    var t = dict[code] || dict.it;
+    document.title = t.pageTitle;
+    var crumb = document.querySelector('.crumb-current');
+    if (crumb) crumb.textContent = t.crumb;
+    document.querySelectorAll('[data-ag]').forEach(function (el) {
+      var k = el.getAttribute('data-ag');
+      if (Object.hasOwn(t, k)) el.textContent = t[k];
+    });
+  }
+  window.addEventListener('poliglotta:language', function (e) { localize(e.detail); });
+  localize(document.documentElement.lang || 'it');
+})();`
   const html = await renderStaticPage({
     baseDir,
-    title: 'Poliglotta · Guida alla configurazione di Anki',
-    crumb: 'Guida Anki',
+    title: t.pageTitle,
+    crumb: t.crumb,
     rootPrefix: '..',
     pageCss: PAGE_CSS,
     bodyHtml,
+    extraScript,
   })
   await writeFile(join(outDir, 'index.html'), html)
 }

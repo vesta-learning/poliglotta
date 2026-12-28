@@ -145,6 +145,7 @@ export async function saveCloudContentWithConflict({
   locale = 'en',
   fetchImpl = fetch,
   onConflict = showContentConflict,
+  onResolved = undefined,
 }) {
   const segment = kind === 'question' ? 'questions' : 'items'
   const url = `${origin.replace(/\/$/, '')}/api/${segment}/${encodeURIComponent(slug)}`
@@ -159,7 +160,12 @@ export async function saveCloudContentWithConflict({
     }
     const res = await fetchImpl(url, { method: 'PUT', headers, body: JSON.stringify(body) })
     const data = await res.json().catch(() => ({}))
-    return { ok: res.ok, status: res.status, data, etag: stripEtag(res.headers?.get?.('ETag')) }
+    const etag = stripEtag(res.headers?.get?.('ETag'))
+    const result = { ok: res.ok, status: res.status, data, etag }
+    if (res.ok && typeof onResolved === 'function') {
+      onResolved(etag || data?.revision_hash || null)
+    }
+    return result
   }
 
   const refresh = async () => {
@@ -182,4 +188,61 @@ export async function saveCloudContentWithConflict({
     })
   }
   return result
+}
+
+/**
+ * Stateful cloud D1 content revision tracker pairing `GET` ETag capture with
+ * `PUT` optimistic concurrency (`base_revision` + `If-Match`) and conflict recovery.
+ */
+export function createCloudContentSync({
+  getOrigin = () => String(''),
+  getToken = () => String(''),
+  getLocale = () => String('en'),
+  fetchImpl = fetch,
+  onConflict = showContentConflict,
+} = {}) {
+  const revisions = new Map()
+  const cacheKey = (kind, slug) => `${kind === 'question' ? 'question' : 'item'}:${slug}`
+  const remember = (kind, slug, tag) => {
+    if (typeof tag === 'string' && tag) revisions.set(cacheKey(kind, slug), tag)
+  }
+
+  return {
+    getRevision(kind = 'item', slug) {
+      return revisions.get(cacheKey(kind, slug)) ?? null
+    },
+    async capture(kind = 'item', slug) {
+      const origin = getOrigin()
+      const token = getToken()
+      if (!origin || !token || !slug) return null
+      const segment = kind === 'question' ? 'questions' : 'items'
+      const url = `${origin.replace(/\/$/, '')}/api/${segment}/${encodeURIComponent(slug)}`
+      try {
+        const res = await fetchImpl(url, { method: 'GET', headers: { Authorization: `Bearer ${token}` } })
+        if (!res.ok) return null
+        const tag = stripEtag(res.headers?.get?.('ETag'))
+        if (tag) remember(kind, slug, tag)
+        return tag
+      } catch {
+        return null
+      }
+    },
+    async save(kind = 'item', slug, payload) {
+      const origin = getOrigin()
+      const token = getToken()
+      if (!origin || !token || !slug) return { ok: false, status: 0, skipped: true }
+      return saveCloudContentWithConflict({
+        origin,
+        token,
+        kind,
+        slug,
+        payload,
+        baseRevision: revisions.get(cacheKey(kind, slug)) || undefined,
+        locale: getLocale(),
+        fetchImpl,
+        onConflict,
+        onResolved: (tag) => remember(kind, slug, tag),
+      })
+    },
+  }
 }

@@ -3,6 +3,7 @@ const select=document.getElementById('ui')
 const flags={ar:'🇸🇦',de:'🇩🇪',en:'🇬🇧',es:'🇪🇸',fr:'🇫🇷',hi:'🇮🇳',it:'🇮🇹',ja:'🇯🇵',ko:'🇰🇷',nl:'🇳🇱',pl:'🇵🇱',pt:'🇵🇹',ru:'🇷🇺',tr:'🇹🇷',zh:'🇨🇳'}
 const enNames={ar:'Arabic',de:'German',en:'English',es:'Spanish',fr:'French',hi:'Hindi',it:'Italian',ja:'Japanese',ko:'Korean',nl:'Dutch',pl:'Polish',pt:'Portuguese',ru:'Russian',tr:'Turkish',zh:'Chinese'}
 const courseLabels={it:'Corso:',en:'Course:',fr:'Cours :',es:'Curso:',de:'Kurs:',pt:'Curso:',nl:'Cursus:',pl:'Kurs:',ru:'Курс:',tr:'Kurs:',ar:'الدورة:',hi:'कोर्स:',ja:'コース:',ko:'코스:',zh:'课程：'}
+const skipLabels={it:'Salta al contenuto',en:'Skip to main content',de:'Zum Inhalt springen',es:'Saltar al contenido',fr:'Aller au contenu',pt:'Ir para o conteúdo',nl:'Naar inhoud springen',pl:'Przejdź do treści',ru:'Перейти к содержимому',tr:'İçeriğe geç',ar:'انتقل إلى المحتوى',hi:'मुख्य सामग्री पर जाएं',ja:'本文へスキップ',ko:'본문으로 건너뛰기',zh:'跳至主要内容'}
 const courseSelect=document.querySelector('.course-switcher-select')
 if(courseSelect){
  courseSelect.addEventListener('change',()=>{
@@ -132,6 +133,8 @@ function choose(code){
   }
  })
  document.title='Poliglotta · '+(document.querySelector('.volumes')?.dataset.course==='de'?t.german:document.querySelector('.volumes')?t.english:t.study)
+ const skipLink=document.querySelector('.skip-link')
+ if(skipLink)skipLink.textContent=skipLabels[code]||skipLabels.en
  const courseLbl=document.querySelector('[data-course-label]')
  if(courseLbl){
   const lbl=courseLabels[code]||courseLabels.en

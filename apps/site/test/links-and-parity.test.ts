@@ -25,7 +25,11 @@ const HTML_PAGES = [
   'contribute/index.html',
   'api/index.html',
   'account/index.html',
+  'dashboard/index.html',
   'staff/index.html',
+  'project/index.html',
+  'resources/index.html',
+  'rules/index.html',
 ] as const
 
 const DYNAMIC_STUDIO_HASHES = new Set(['studio', 'search', 'progress', 'tools', 'contribute'])
@@ -560,12 +564,24 @@ describe('Anki TSV round-trip stability (anki-roundtrip)', () => {
 })
 
 it('serves every hub section directly without requiring SPA rewrites', () => {
+  const normalizeDepth = (html: string) =>
+    html
+      .split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/gi)
+      .map((chunk, i) =>
+        i % 2 === 1
+          ? chunk
+          : chunk
+              .replace(/(href|src)="\.\.\/\.\.\/index\.html"/g, '$1="../index.html"')
+              .replace(/(href|src)="\.\.\/\.\.\/\.\.\//g, '$1="../../'),
+      )
+      .join('')
   for (const {file} of STUDIO_LEVEL_PAGES) {
     const entry = resolve(DIST_DIR, file)
-    const hub = readFileSync(entry)
+    const hub = readFileSync(entry, 'utf8')
     for (const section of ['grammar', 'vocabulary', 'listening', 'assessments']) {
       const path = resolve(dirname(entry), section, 'index.html')
-      expect(readFileSync(path).equals(hub), path).toBe(true)
+      const sectionHtml = readFileSync(path, 'utf8')
+      expect(normalizeDepth(sectionHtml), path).toBe(hub)
     }
   }
 })

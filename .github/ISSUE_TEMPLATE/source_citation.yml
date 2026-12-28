@@ -1,0 +1,64 @@
+name: Verifiable source citation
+description: Propose a verifiable reference or license-cleared source for a lesson or item
+title: "[source] "
+labels: ["content", "provenance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Poliglotta educational content is licensed under **CC BY 4.0**. Only submit link-only references or openly licensed sources compatible with [`docs/LICENSE-CONTENT.md`](https://github.com/vesta-learning/poliglotta/blob/main/docs/LICENSE-CONTENT.md).
+  - type: dropdown
+    id: module
+    attributes:
+      label: Target module
+      options:
+        - Grammar lesson
+        - Vocabulary bank
+        - Immersive listening resource
+        - Assessment bank
+    validations:
+      required: true
+  - type: input
+    id: item_id
+    attributes:
+      label: Course, level, and lesson slug or item ID
+      placeholder: "en / A1 / articles-basic"
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Source title
+      placeholder: "CEFR Companion Volume"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: HTTPS URL
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: input
+    id: author_section
+    attributes:
+      label: Author / publisher and section
+      placeholder: "Council of Europe — Section 4.1"
+  - type: dropdown
+    id: license
+    attributes:
+      label: Source license / reuse scope
+      options:
+        - CC BY 4.0
+        - CC0 / Public domain
+        - CC BY-SA 4.0 (check attribution/ShareAlike rules)
+        - Link-only reference (no text copied)
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Provenance confirmation
+      options:
+        - label: I confirm this proposal does not copy copyrighted textbooks, exam banks, or non-commercial corpora into CC BY 4.0 files.
+          required: true

@@ -3370,9 +3370,22 @@ button.audio-rate-btn.is-slow {
   nav,
   button,
   .floating-controls,
+  .reading-dock,
+  .reading-dock-toggle,
   .audio-btn,
   .audio-rate-btn,
+  .tts-btn,
+  .missing-badge,
   .studio-actions,
+  .hub-actions,
+  .study-search,
+  .study-search-bar,
+  .vocab-controls,
+  .vocab-filters,
+  .vocab-flashcard-actions,
+  .vocab-rating-row,
+  .quiz-controls,
+  .quiz-nav,
   .lesson-topbar,
   .lesson-pager,
   .lesson-sidebar,
@@ -3391,16 +3404,28 @@ button.audio-rate-btn.is-slow {
   main,
   .lesson-lead,
   .lesson-paragraph,
+  .lesson-card,
   .example-card,
   .example-card-note,
   .rich-callout,
   .rich-table-wrap,
   .rich-table,
   .rich-table th,
-  .rich-table td {
+  .rich-table td,
+  .grammar-table,
+  .grammar-table th,
+  .grammar-table td,
+  .vocab-table,
+  .vocab-table th,
+  .vocab-table td,
+  .vocab-card {
     color: #000 !important;
     background: #fff !important;
     box-shadow: none !important;
+  }
+
+  thead {
+    display: table-header-group;
   }
 
   .rich-table-wrap {
@@ -3409,12 +3434,18 @@ button.audio-rate-btn.is-slow {
   }
 
   .rich-table th,
-  .rich-table td {
+  .rich-table td,
+  .grammar-table th,
+  .grammar-table td,
+  .vocab-table th,
+  .vocab-table td {
     border-color: #999;
   }
 
   .rich-callout,
-  .example-card {
+  .example-card,
+  .vocab-card,
+  .lesson-card {
     border: 1px solid #999;
   }
 
@@ -3422,9 +3453,25 @@ button.audio-rate-btn.is-slow {
   .rich-callout,
   .rich-table,
   .rich-table tr,
+  .grammar-table,
+  .grammar-table tr,
+  .vocab-table,
+  .vocab-table tr,
+  .vocab-card,
+  .lesson-card,
   .rich-figure {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  main::after {
+    content: "Poliglotta · CC BY 4.0 (poliglotta.org)";
+    display: block;
+    margin-top: 1.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #999;
+    font-size: 0.78rem;
+    color: #333;
   }
 }
 

@@ -1,5 +1,6 @@
 // Shared level hub, assessment list, vocabulary and external listening resources.
 import { UI_STRINGS } from "./ui-strings.js"
+import { resolveHubLocale, tHub } from "./level-hub-i18n.js"
 import { renderProvenancePill, renderStatusPill } from "./question-ui.js"
 import { buildLevelAssessmentPool } from "./assessment.js"
 
@@ -127,7 +128,8 @@ export function buildVocabQueue(items, knownMap, includeAll = false, doShuffle =
 }
 
 function moduleLabel(ctx, key) {
-  return ctx.u ? ctx.u(key) : UI_STRINGS[ctx.state.lang]?.[key] || key
+  const locale = resolveHubLocale(ctx)
+  return ctx.u ? ctx.u(key) : UI_STRINGS[locale]?.[key] || UI_STRINGS.en?.[key] || key
 }
 
 function renderAttribution(ctx) {
@@ -257,7 +259,7 @@ export function renderLevelHub(ctx) {
     )
     add(head, 'h2', titleText)
     if (!isSoon && status !== 'reviewed' && status !== 'verified') {
-      head.append(renderStatusPill(status, 0, ctx.selectedUi || ctx.state.lang))
+      head.append(renderStatusPill(status, 0, resolveHubLocale(ctx)))
     }
     add(card, 'p', desc, 'hub-card-desc')
     const meta = add(card, 'div', '', 'hub-card-meta')
@@ -334,7 +336,8 @@ export function renderAssessmentsView(ctx) {
     data, state, level, add, line, button, u, assessmentItems, openAssessment,
     startReadiness, coursePrefix, isHttp,
   } = ctx
-  const isIt = state.lang === 'it'
+  const locale = resolveHubLocale(ctx)
+  const th = (key, vars) => tHub(locale, key, vars)
   const items = assessmentItems()
   const head = line('div', '', 'tools-head assessments-head')
   add(head, 'h1', u('assessments'))
@@ -377,12 +380,12 @@ export function renderAssessmentsView(ctx) {
     const provBar = add(hero, 'div', '', 'readiness-provenance-strip')
     add(provBar, 'span', u('provenanceTitle') + ':', 'readiness-provenance-label')
     const pgWrap = add(provBar, 'span', '', 'readiness-prov-chip')
-    pgWrap.append(renderProvenancePill({ source: 'poliglotta' }, state.lang))
-    add(pgWrap, 'span', String(meta.poliglottaCount || pool.length) + ' item', 'readiness-prov-count')
+    pgWrap.append(renderProvenancePill({ source: 'poliglotta' }, locale))
+    add(pgWrap, 'span', th('itemsUnit', { n: meta.poliglottaCount || pool.length }), 'readiness-prov-count')
     if (meta.universalcefrCount > 0) {
       const ucWrap = add(provBar, 'span', '', 'readiness-prov-chip is-separate')
-      ucWrap.append(renderProvenancePill({ source: 'universalcefr' }, state.lang))
-      add(ucWrap, 'span', String(meta.universalcefrCount) + ' item', 'readiness-prov-count')
+      ucWrap.append(renderProvenancePill({ source: 'universalcefr' }, locale))
+      add(ucWrap, 'span', th('itemsUnit', { n: meta.universalcefrCount }), 'readiness-prov-count')
     }
 
     // Subset selector state
@@ -427,9 +430,7 @@ export function renderAssessmentsView(ctx) {
         mode: 'quick',
         size: quickSize,
         title: u('readinessQuick'),
-        desc: isIt
-          ? 'Controllo veloce multi-formato su tutti i capitoli.'
-          : 'Fast multi-format check across all chapters.',
+        desc: th('readinessQuickDesc'),
         badge: `${quickSize} ${u('questionsUnit')}`,
         recommended: false,
       },
@@ -437,9 +438,7 @@ export function renderAssessmentsView(ctx) {
         mode: 'standard',
         size: stdSize,
         title: u('readinessStandard'),
-        desc: isIt
-          ? 'Mix equilibrato di scelta multipla, multi-blank, gap e correzione errori.'
-          : 'Balanced mix of MCQ, multi-blank, typed gaps, and error spotting.',
+        desc: th('readinessStandardDesc'),
         badge: `${stdSize} ${u('questionsUnit')}`,
         recommended: true,
       },
@@ -449,9 +448,7 @@ export function renderAssessmentsView(ctx) {
         mode: 'final',
         size: fullItem.size,
         title: u('readinessFull'),
-        desc: isIt
-          ? 'Copre l’intero livello con le domande dedicate finali.'
-          : 'Covers the entire level including dedicated final-only items.',
+        desc: th('readinessFullDesc'),
         badge: `${fullItem.size} ${u('questionsUnit')}`,
         recommended: false,
         fullItem,
@@ -529,7 +526,9 @@ export function renderAssessmentsView(ctx) {
 
 export function renderVocabularyView(ctx) {
   const { data, state, level, targetLang, vocabKey, add, line, button, go, render, createAudioButton, svgIcon } = ctx
-  const it = state.lang === 'it'
+  const locale = resolveHubLocale(ctx)
+  const th = (key, vars) => tHub(locale, key, vars)
+  const it = locale === 'it'
   const items = data.levelModules?.vocabulary || []
   const byId = new Map(items.map((v) => [v.id, v]))
   const known = readFlagMap(vocabKey)
@@ -556,17 +555,11 @@ export function renderVocabularyView(ctx) {
   }
 
   const head = line('div', '', 'tools-head')
-  add(head, 'h1', it ? 'Lessico & Frequenza' : 'Vocabulary & Frequency')
+  add(head, 'h1', th('vocabTitle'))
 
   if (!items.length) {
     const empty = line('section', '', 'map-empty-card')
-    add(
-      empty,
-      'p',
-      it
-        ? 'La lista di frequenza per questo livello è in preparazione.'
-        : 'The frequency list for this level is being prepared.',
-    )
+    add(empty, 'p', th('vocabEmpty'))
     return
   }
 
@@ -576,7 +569,7 @@ export function renderVocabularyView(ctx) {
   modeTabs.setAttribute('role', 'tablist')
   const studyTab = button(
     modeTabs,
-    it ? 'Studia (Flashcard)' : 'Study (Flashcards)',
+    th('vocabTabStudy'),
     () => {
       vocabMode = 'study'
       render()
@@ -587,7 +580,7 @@ export function renderVocabularyView(ctx) {
   studyTab.setAttribute('aria-selected', String(vocabMode === 'study'))
   const listTab = button(
     modeTabs,
-    it ? 'Lista completa (' + items.length + ')' : 'Full list (' + items.length + ')',
+    th('vocabTabList', { n: items.length }),
     () => {
       vocabMode = 'list'
       render()
@@ -605,8 +598,8 @@ export function renderVocabularyView(ctx) {
         ['path', { d: 'M12 3v12m-5-5 5 5 5-5M4 19h16' }],
       ]),
     )
-    add(dlBtn, 'span', it ? 'Scarica per Anki (TSV)' : 'Download for Anki (TSV)')
-    const guideLink = add(ankiActions, 'a', it ? 'Guida configurazione Anki →' : 'Anki setup guide →', 'vocab-guide-link')
+    add(dlBtn, 'span', th('vocabDownloadAnki'))
+    const guideLink = add(ankiActions, 'a', th('vocabAnkiGuide'), 'vocab-guide-link')
     guideLink.href = (ctx.sitePrefix || '../../') + 'anki-guide/index.html'
   }
 
@@ -629,14 +622,12 @@ export function renderVocabularyView(ctx) {
 
     const progressWrap = line('div', '', 'vocab-study-meta')
     const statusText = currentItem
-      ? (it
-          ? 'Carta ' + (session.index + 1) + ' di ' + session.queue.length + ' · ' + done + ' conosciute'
-          : 'Card ' + (session.index + 1) + ' of ' + session.queue.length + ' · ' + done + ' known')
-      : (it ? 'Sessione completata · ' + done + ' / ' + items.length : 'Session complete · ' + done + ' / ' + items.length)
+      ? th('vocabProgress', { current: session.index + 1, total: session.queue.length, known: done })
+      : th('vocabSessionDoneStatus', { done, total: items.length })
     add(progressWrap, 'span', statusText, 'vocab-progress-text')
 
     const sessionBtns = add(progressWrap, 'div', '', 'vocab-session-btns')
-    const shuffleBtn = button(sessionBtns, it ? 'Mescola' : 'Shuffle', () => {
+    const shuffleBtn = button(sessionBtns, th('vocabShuffle'), () => {
       const rest = shuffleList(session.queue.slice(session.index))
       session.queue = [...session.queue.slice(0, session.index), ...rest]
       session.flipped = false
@@ -644,7 +635,7 @@ export function renderVocabularyView(ctx) {
     }, 'vocab-mini-btn')
     const reviewBtn = button(
       sessionBtns,
-      session.showAll ? (it ? 'Solo da imparare' : 'Unlearned only') : (it ? 'Ripassa tutte' : 'Review all'),
+      session.showAll ? th('vocabUnlearnedOnly') : th('vocabReviewAll'),
       () => {
         const nextAll = !session.showAll
         const nextQueue = buildVocabQueue(items, readFlagMap(vocabKey), nextAll, false)
@@ -674,16 +665,10 @@ export function renderVocabularyView(ctx) {
 
     if (!currentItem) {
       const complete = line('section', '', 'vocab-complete-card')
-      add(complete, 'h2', it ? 'Ottimo lavoro! Mazzo completato' : 'Great job! Session complete')
-      add(
-        complete,
-        'p',
-        it
-          ? 'Hai completato le carte in coda. Hai segnato come conosciute ' + done + ' parole su ' + items.length + '.'
-          : 'You finished the queue. You have marked ' + done + ' of ' + items.length + ' words as known.',
-      )
+      add(complete, 'h2', th('vocabCompleteTitle'))
+      add(complete, 'p', th('vocabCompleteDesc', { done, total: items.length }))
       const cActions = add(complete, 'div', '', 'actions')
-      button(cActions, it ? 'Ricomincia sessione' : 'Restart session', () => {
+      button(cActions, th('vocabRestart'), () => {
         const cur = readFlagMap(vocabKey)
         const todo = buildVocabQueue(items, cur, false, true)
         session.queue = todo.length ? todo : buildVocabQueue(items, cur, true, true)
@@ -692,7 +677,7 @@ export function renderVocabularyView(ctx) {
         session.flipped = false
         render()
       }, 'primary')
-      button(cActions, it ? 'Vedi lista completa' : 'View full list', () => {
+      button(cActions, th('vocabViewFullList'), () => {
         vocabMode = 'list'
         render()
       })
@@ -712,7 +697,7 @@ export function renderVocabularyView(ctx) {
 
     const fHead = add(front, 'div', '', 'vocab-face-head')
     add(fHead, 'span', currentItem.pos, 'pg-pill')
-    const fFlip = button(fHead, it ? 'Mostra risposta ↻' : 'Show answer ↻', (e) => {
+    const fFlip = button(fHead, th('vocabShowAnswerArrow'), (e) => {
       e.stopPropagation()
       setFlipped(true)
     }, 'anki-flip-btn')
@@ -721,15 +706,15 @@ export function renderVocabularyView(ctx) {
     const fCenter = add(front, 'div', '', 'vocab-face-center')
     const wordEl = add(fCenter, 'strong', currentItem.word, 'vocab-flash-word')
     wordEl.lang = targetLang
-    const wordAudio = createAudioButton(currentItem.word, targetLang, state.lang)
+    const wordAudio = createAudioButton(currentItem.word, targetLang, locale)
     if (wordAudio) fCenter.append(wordAudio)
 
-    const fHint = add(front, 'small', it ? 'Clicca la carta o premi Spazio per girare' : 'Click the card or press Space to flip', 'vocab-face-hint')
+    const fHint = add(front, 'small', th('vocabFlipHint'), 'vocab-face-hint')
     fHint.setAttribute('aria-hidden', 'true')
 
     const bHead = add(back, 'div', '', 'vocab-face-head')
     add(bHead, 'span', currentItem.word + ' · ' + currentItem.pos, 'pg-pill')
-    const bFlip = button(bHead, it ? '← Fronte ↻' : '← Front ↻', (e) => {
+    const bFlip = button(bHead, th('vocabFrontArrow'), (e) => {
       e.stopPropagation()
       setFlipped(false)
     }, 'anki-flip-btn')
@@ -741,11 +726,11 @@ export function renderVocabularyView(ctx) {
       const exRow = add(bCenter, 'div', '', 'sentence-row vocab-flash-example')
       const exSpan = add(exRow, 'span', currentItem.example)
       exSpan.lang = targetLang
-      const exAudio = createAudioButton(currentItem.example, targetLang, state.lang)
+      const exAudio = createAudioButton(currentItem.example, targetLang, locale)
       if (exAudio) exRow.append(exAudio)
     }
 
-    const bHint = add(back, 'small', it ? 'Scorciatoie: 1 Di nuovo · 2 Ripassa · 3 Conosciuta' : 'Shortcuts: 1 Again · 2 Review · 3 Known', 'vocab-face-hint')
+    const bHint = add(back, 'small', th('vocabShortcutsHint'), 'vocab-face-hint')
     bHint.setAttribute('aria-hidden', 'true')
 
     const rateRow = line('div', '', 'vocab-rating-row')
@@ -796,15 +781,15 @@ export function renderVocabularyView(ctx) {
     }
 
     if (!session.flipped) {
-      const revealBtn = button(rateRow, it ? 'Mostra risposta' : 'Show answer', () => {
+      const revealBtn = button(rateRow, th('vocabShowAnswer'), () => {
         setFlipped(true)
         render()
       }, 'primary vocab-reveal-btn')
       revealBtn.setAttribute('aria-keyshortcuts', 'Space')
     } else {
-      button(rateRow, it ? '1 · Di nuovo' : '1 · Again', rateAgain, 'vocab-rate-btn is-again')
-      button(rateRow, it ? '2 · Ripassa' : '2 · Review', rateReview, 'vocab-rate-btn is-review')
-      button(rateRow, it ? '3 · Conosciuta ✓' : '3 · Known ✓', rateKnown, 'vocab-rate-btn is-known')
+      button(rateRow, th('vocabRateAgain'), rateAgain, 'vocab-rate-btn is-again')
+      button(rateRow, th('vocabRateReview'), rateReview, 'vocab-rate-btn is-review')
+      button(rateRow, th('vocabRateKnown'), rateKnown, 'vocab-rate-btn is-known')
     }
 
     clearVocabKeyHandler()
@@ -824,7 +809,7 @@ export function renderVocabularyView(ctx) {
     }
     document.addEventListener('keydown', activeVocabKeyHandler)
 
-    add(stage, 'small', remaining + (it ? ' carte in coda' : ' cards left in queue'), 'vocab-queue-note')
+    add(stage, 'small', th('vocabQueueLeft', { n: remaining }), 'vocab-queue-note')
     renderAnkiActions()
     renderAttribution(ctx)
     return
@@ -834,13 +819,13 @@ export function renderVocabularyView(ctx) {
   const bar = line('div', '', 'search-bar vocab-filter-bar')
   const search = add(bar, 'input')
   search.type = 'search'
-  search.placeholder = it ? 'Filtra parole o traduzioni…' : 'Filter words or meanings…'
+  search.placeholder = th('vocabFilterPlaceholder')
   search.setAttribute('aria-label', search.placeholder)
   const mode = add(bar, 'select')
-  mode.setAttribute('aria-label', it ? 'Stato' : 'Status')
-  add(mode, 'option', it ? 'Tutte' : 'All').value = 'all'
-  add(mode, 'option', it ? 'Da imparare' : 'To learn').value = 'todo'
-  add(mode, 'option', it ? 'Conosciute' : 'Known').value = 'done'
+  mode.setAttribute('aria-label', th('vocabFilterStatus'))
+  add(mode, 'option', th('vocabFilterAll')).value = 'all'
+  add(mode, 'option', th('vocabFilterTodo')).value = 'todo'
+  add(mode, 'option', th('vocabFilterKnown')).value = 'done'
 
   const grid = line('div', '', 'vocab-grid')
   function draw() {
@@ -856,7 +841,7 @@ export function renderVocabularyView(ctx) {
       return [v.word, v.it, v.en, v.pos, v.example].join(' ').toLowerCase().includes(q)
     })
     if (!list.length) {
-      add(grid, 'p', it ? 'Nessuna parola trovata.' : 'No matching words.', 'search-empty')
+      add(grid, 'p', th('vocabNoMatches'), 'search-empty')
       return
     }
     for (const item of list) {
@@ -868,21 +853,21 @@ export function renderVocabularyView(ctx) {
       const top = add(card, 'div', '', 'vocab-card-head')
       const w = add(top, 'strong', item.word, 'vocab-word')
       w.lang = targetLang
-      const audio = createAudioButton(item.word, targetLang, state.lang)
+      const audio = createAudioButton(item.word, targetLang, locale)
       if (audio) top.append(audio)
       add(top, 'span', item.pos, 'pg-pill')
-      if (isDue) add(top, 'span', it ? 'Da ripassare' : 'Due', 'pg-pill is-warn')
+      if (isDue) add(top, 'span', th('vocabDue'), 'pg-pill is-warn')
       add(card, 'div', it ? item.it : item.en, 'vocab-meaning')
       if (item.example) {
         const exRow = add(card, 'div', '', 'sentence-row vocab-example-row')
         const ex = add(exRow, 'span', item.example, 'vocab-example')
         ex.lang = targetLang
-        const exAudio = createAudioButton(item.example, targetLang, state.lang)
+        const exAudio = createAudioButton(item.example, targetLang, locale)
         if (exAudio) exRow.append(exAudio)
       }
       const toggle = button(
         card,
-        isKnown ? (it ? '✓ Conosciuta' : '✓ Known') : it ? '○ Segna conosciuta' : '○ Mark known',
+        isKnown ? th('vocabKnownCheck') : th('vocabMarkKnown'),
         () => {
           const nextMap = readFlagMap(vocabKey)
           if (isVocabKnown(nextMap[item.id])) delete nextMap[item.id]
@@ -906,7 +891,7 @@ const listeningFilters = new Map()
 export function renderListeningView(ctx) {
   const { data, state, level, listeningKey, add, line, button, render } = ctx
   const u = (key) => moduleLabel(ctx, key)
-  const it = state.lang === 'it'
+  const it = resolveHubLocale(ctx) === 'it'
   const items = data.levelModules?.listening || []
   const doneMap = readFlagMap(listeningKey)
   const head = line('div', '', 'tools-head')

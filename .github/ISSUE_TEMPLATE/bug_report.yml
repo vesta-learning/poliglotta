@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a UI, Studio, quiz grading, dataset export, or API issue
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue! For security vulnerabilities, please follow [`SECURITY.md`](https://github.com/vesta-learning/poliglotta/blob/main/SECURITY.md) instead of opening a public issue.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Landing / course overview
+        - Study Studio / lessons
+        - Placement or level assessment
+        - Vocabulary / Listening hub
+        - Account / cloud sync
+        - Admin / editorial console
+        - Dataset exports (/downloads/) / Anki TSV
+        - API / Worker (apps/admin)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: Route or URL
+      placeholder: "/en/a1/index.html"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS, theme, and UI locale
+      placeholder: "Firefox 134 / Linux / Dark theme / UI locale: ar (RTL)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: a11y_rtl
+    attributes:
+      label: Accessibility or RTL notes (optional)
+      description: Mention keyboard focus, screen-reader announcements, or mobile/RTL overflow if relevant.

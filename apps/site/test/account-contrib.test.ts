@@ -85,32 +85,6 @@ function seedSession(token = 'tok-test-123') {
   )
 }
 
-const sampleSubmissions = [
-  {
-    id: 'sub-101',
-    target_id: 'en.a2.past-simple',
-    course: 'en',
-    level: 'A2',
-    source_locale: 'it',
-    target_locale: 'es',
-    cc_status: 'verified',
-    ai_assisted: true,
-    tool_name: 'Codex',
-    fields: { title: 'Pasado simple', explanation: 'Acciones terminadas.' },
-  },
-  {
-    id: 'sub-102',
-    target_id: 'de.a1.sein',
-    course: 'de',
-    level: 'A1',
-    source_locale: 'it',
-    target_locale: 'de',
-    cc_status: 'needs_review',
-    ai_assisted: false,
-    fields: { sentence: 'Ich bin hier.' },
-  },
-]
-
 describe('account.js focus restoration and learner crowd-vote UI', () => {
   beforeEach(() => {
     storage = createMemoryStorage()
@@ -160,17 +134,24 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     } finally {vi.useRealTimers()}
   })
 
-  it('shows token activity and an environment variable instead of embedding credentials', async () => {
+  it('shows optional TOTP field immediately on login and keeps trigger and dropdown streamlined', () => {
+    const fetchMock = vi.fn(async () => Response.json({}))
+    const guest = mountAccountScript(fetchMock as unknown as typeof fetch)
+    guest.trigger.click()
+    const totp = guest.dialog.querySelector('input[name="totp_code"]') as HTMLInputElement | null
+    expect(totp).not.toBeNull()
+    guest.dialog.close()
+
     seedSession()
-    const {trigger,dialog} = mountAccountScript(async input => new Response(JSON.stringify(
-      String(input).endsWith('/api/me/contrib-tokens') ? {tokens:[{name:'fixture',last_used_at:null}]} : {}
-    )))
-    trigger.click()
-    const panel = Array.from(dialog.querySelectorAll('details')).find(el=>el.textContent?.includes('POLIGLOTTA_TOKEN'))!
-    panel.open = true
-    panel.dispatchEvent(new Event('toggle'))
-    await vi.waitFor(()=>expect(panel.textContent).toContain('Ultimo utilizzo · Mai'))
-    expect(panel.textContent).toContain('Authorization: Bearer ${POLIGLOTTA_TOKEN}')
+    const signed = mountAccountScript(fetchMock as unknown as typeof fetch)
+    expect(signed.trigger.querySelector('.avatar-silhouette-svg')).not.toBeNull()
+    expect(signed.trigger.querySelector('.account-btn-handle')).toBeNull()
+    signed.trigger.click()
+    const lbLink = signed.dialog.querySelector('a[href*="leaderboard/index.html"]') as HTMLAnchorElement | null
+    expect(lbLink).not.toBeNull()
+    expect(lbLink?.getAttribute('href')).toContain('leaderboard/index.html')
+    expect(signed.dialog.querySelector('.account-signout-clear')).toBeNull()
+    expect(signed.dialog.querySelector('details.account-crowd-box')).toBeNull()
   })
 
   it('derives learning grades and complete language badges from qualifying assessments', () => {
@@ -184,9 +165,15 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     const fetchMock=vi.fn(async () => Response.json({}))
     const {trigger,dialog}=mountAccountScript(fetchMock as unknown as typeof fetch)
     trigger.click()
-    expect(dialog.textContent).toContain('102 punti')
-    expect(dialog.textContent).toContain('🏅 inglese')
-    expect(dialog.textContent).toContain('tedesco · 0 / 6')
+    expect(dialog.textContent).toContain('102 pt')
+    const badges = Array.from(dialog.querySelectorAll('.account-flag-badge')) as HTMLElement[]
+    expect(badges).toHaveLength(2)
+    const enBadge = badges.find((b) => b.title.includes('6/6'))
+    const deBadge = badges.find((b) => b.title.includes('0/6'))
+    expect(enBadge).toBeTruthy()
+    expect(enBadge?.querySelector('.account-flag-crown')).not.toBeNull()
+    expect(deBadge).toBeTruthy()
+    expect(deBadge?.querySelector('.account-flag-crown')).toBeNull()
   })
 
   it.each(['api', 'legacy', 'progress', 'encoded'])('restores %s cloud envelopes without replacing local study or session data', async (format) => {
@@ -209,13 +196,13 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
       Response.json(String(input).endsWith('/api/me/progress') ? payload : {}))
     const {trigger,dialog} = mountAccountScript(fetchMock as unknown as typeof fetch)
     trigger.click()
-    const pull = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Ripristina dal cloud')!
+    const pull = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Ripristina')!
     pull.click()
     await vi.waitFor(() => expect(pull.disabled).toBe(false))
     expect(JSON.parse(storage.getItem('polyglotta.studio.b1.v1')!)).toEqual(remote['polyglotta.studio.b1.v1'])
     expect(JSON.parse(storage.getItem('polyglotta.studio.a1.v1')!)).toEqual(existing)
     expect(JSON.parse(storage.getItem('polyglotta.vocab.en.a1.v1')!)).toEqual({card:{known:false,dueAt:123,intervalDays:0}})
-    expect(JSON.parse(storage.getItem('polyglotta.listening.en.a1.v1')!)).toEqual({local:true})
+    expect(JSON.parse(storage.getItem('polyglotta.listening.en.a1.v1')!)).toEqual({local:true,remote:true})
     expect(JSON.parse(storage.getItem('polyglotta.session.v1')!).token).toBe('restore-user')
   })
 
@@ -228,7 +215,7 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
         : Promise.resolve(Response.json({})))
     const {trigger,dialog} = mountAccountScript(fetchMock as unknown as typeof fetch)
     trigger.click()
-    const pull = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Ripristina dal cloud')!
+    const pull = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Ripristina')!
     pull.click()
     await vi.waitFor(() => expect(finish).toBeTypeOf('function'))
     seedSession('second-user')
@@ -245,7 +232,7 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
       Response.json(String(input).endsWith('/api/me/progress') ? payload : {}))
     const {trigger,dialog} = mountAccountScript(fetchMock as unknown as typeof fetch)
     trigger.click()
-    const pull = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Ripristina dal cloud')!
+    const pull = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Ripristina')!
     pull.click()
     await vi.waitFor(() => expect(pull.disabled).toBe(false))
     expect(JSON.parse(storage.getItem('polyglotta.studio.a1.v1')!)).toEqual({scores:{local:'10 / 10'}})
@@ -269,7 +256,7 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     })
     const {trigger,dialog} = mountAccountScript(fetchMock as unknown as typeof fetch)
     trigger.click()
-    const push = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Sincronizza ora')!
+    const push = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Sincronizza')!
     push.click()
     await vi.waitFor(() => expect(push.disabled).toBe(false))
     expect(dialog.textContent).toContain('I progressi cloud sono cambiati')
@@ -305,123 +292,17 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     expect(focusSpy).toHaveBeenCalledTimes(1)
   })
 
-  it('fetches pending submissions on expanding Community votes and sends approve/reject vote POSTs', async () => {
+  it('replaces inline community votes drawer with dedicated leaderboard link in profile dropdown', () => {
     seedSession('tok-learner-abc')
-
-    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-      const url = String(input)
-      if (url.endsWith('/api/reputation/me')) {
-        return new Response(JSON.stringify({ level: 2, xp: 140 }), { status: 200 })
-      }
-      if (url.endsWith('/api/me')) {
-        return new Response(
-          JSON.stringify({ user: { ruolo: 'learner', public_profile: false, languages: { studying: [], known: [] } } }),
-          { status: 200 },
-        )
-      }
-      if (url.includes('/api/contrib/submissions?status=pending&limit=6')) {
-        return new Response(JSON.stringify({ submissions: sampleSubmissions }), { status: 200 })
-      }
-      if (url.includes('/vote') && init?.method === 'POST') {
-        return new Response(JSON.stringify({ ok: true }), { status: 200 })
-      }
-      return new Response(JSON.stringify({}), { status: 200 })
-    })
-
+    const fetchMock = vi.fn(async () => Response.json({}))
     const { trigger, dialog } = mountAccountScript(fetchMock as unknown as typeof fetch)
     trigger.click()
 
-    const details = dialog.querySelector('details.account-section.account-crowd-box') as HTMLDetailsElement
-    expect(details).not.toBeNull()
-    expect(details.querySelector('summary')?.textContent).toBe('Voti comunità')
-
-    details.open = true
-    details.dispatchEvent(new Event('toggle'))
-
-    await vi.waitFor(() => {
-      const call = fetchMock.mock.calls.find(([url]) =>
-        String(url) === 'https://api.example.org/api/contrib/submissions?status=pending&limit=6',
-      )
-      expect(call).toBeTruthy()
-      const headers = (call?.[1]?.headers || {}) as Record<string, string>
-      expect(headers.Authorization).toBe('Bearer tok-learner-abc')
-      expect(details.textContent).toContain('en.a2.past-simple')
-      expect(details.textContent).toContain('EN A2')
-      expect(details.textContent).toContain('it → es')
-      expect(details.textContent).toContain('CC BY 4.0 · Verificata')
-      expect(details.textContent).toContain('AI · Codex')
-      expect(details.textContent).toContain('Pasado simple')
-      expect(details.textContent).toContain('Umano')
-    })
-
-    const buttons = Array.from(details.querySelectorAll('.account-crowd-list button')) as HTMLButtonElement[]
-    const approveBtn = buttons.find((b) => b.textContent === '+1 Approva')!
-    const rejectBtn = buttons.find((b) => b.textContent === '-1 Rifiuta')!
-    expect(approveBtn).toBeTruthy()
-    expect(rejectBtn).toBeTruthy()
-
-    approveBtn.click()
-    await vi.waitFor(() => {
-      const postCall = fetchMock.mock.calls.find(
-        ([url, init]) =>
-          String(url) === 'https://api.example.org/api/contrib/submissions/sub-101/vote' &&
-          init?.method === 'POST',
-      )
-      expect(postCall).toBeTruthy()
-      expect(postCall?.[1]?.body).toBe(JSON.stringify({ vote: 'approve' }))
-      expect(details.querySelector('[role="status"]')?.textContent).toContain('(+1)')
-    })
-
-    const refreshedButtons = Array.from(details.querySelectorAll('.account-crowd-list button')) as HTMLButtonElement[]
-    const refreshedRejectBtn = refreshedButtons.find((b) => b.textContent === '-1 Rifiuta')!
-    refreshedRejectBtn.click()
-    await vi.waitFor(() => {
-      const postCall = fetchMock.mock.calls.find(
-        ([url, init]) =>
-          String(url) === 'https://api.example.org/api/contrib/submissions/sub-101/vote' &&
-          init?.method === 'POST' &&
-          init?.body === JSON.stringify({ vote: 'reject' }),
-      )
-      expect(postCall).toBeTruthy()
-      expect(details.querySelector('[role="status"]')?.textContent).toContain('(-1)')
-    })
-  })
-
-  it('handles 401, 404, and network errors gracefully in Community votes', async () => {
-    const scenarios = [
-      {
-        respond: () => Promise.resolve(new Response(JSON.stringify({}), { status: 401 })),
-        expected: /Accesso richiesto/,
-      },
-      {
-        respond: () => Promise.resolve(new Response(JSON.stringify({}), { status: 404 })),
-        expected: /non disponibile/,
-      },
-      {
-        respond: () => Promise.reject(new Error('network down')),
-        expected: /non raggiungibile/,
-      },
-    ]
-
-    for (const scenario of scenarios) {
-      storage.clear()
-      seedSession('tok-err')
-      const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-        const url = String(input)
-        if (url.includes('/api/contrib/submissions')) return scenario.respond()
-        return new Response(JSON.stringify({ user: { ruolo: 'learner', languages: { studying: [], known: [] } } }), { status: 200 })
-      })
-
-      const { trigger, dialog } = mountAccountScript(fetchMock as unknown as typeof fetch)
-      trigger.click()
-      const details = dialog.querySelector('details.account-crowd-box') as HTMLDetailsElement
-      details.open = true
-      details.dispatchEvent(new Event('toggle'))
-
-      await vi.waitFor(() => {
-        expect(details.querySelector('[role="status"]')?.textContent).toMatch(scenario.expected)
-      })
-    }
+    expect(dialog.querySelector('details.account-crowd-box')).toBeNull()
+    const lbLink = dialog.querySelector('a[href*="leaderboard/index.html"]') as HTMLAnchorElement | null
+    expect(lbLink).not.toBeNull()
+    expect(lbLink?.textContent).toContain('Classifiche')
+    expect(lbLink?.getAttribute('href')).toContain('leaderboard/index.html')
   })
 
   it('defines ACCOUNT_I18N for all 15 UI locales with non-empty core keys', () => {
@@ -494,7 +375,6 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     ar.trigger.click()
     expect(ar.dialog.dir).toBe('rtl')
     expect(ar.dialog.querySelector('#account-dialog-title')?.textContent).toBe('ملف الحساب')
-    expect(ar.dialog.querySelector('details.account-crowd-box summary')?.textContent).toBe('تصويت المجتمع')
     expect(ar.dialog.querySelector('.account-signout')?.textContent).toBe('تسجيل الخروج')
 
     // French (LTR)
@@ -508,10 +388,9 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     expect(fr.dialog.querySelector('.account-close')?.getAttribute('aria-label')).toBe('Fermer')
   })
 
-  it('preserves local progress on normal sign-out and clears only study keys when opted in', async () => {
+  it('preserves local study progress and preferences on sign-out without a wipe checkbox', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }))
 
-    // Normal logout (checkbox unchecked): study progress remains intact
     seedSession('tok-keep')
     storage.setItem('polyglotta.ui', 'it')
     storage.setItem('polyglotta.reading.v1', '{"theme":"dark"}')
@@ -523,9 +402,7 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
 
     const keep = mountAccountScript(fetchMock as unknown as typeof fetch)
     keep.trigger.click()
-    const keepCheck = keep.dialog.querySelector('.account-signout-clear input[type="checkbox"]') as HTMLInputElement
-    expect(keepCheck).not.toBeNull()
-    expect(keepCheck.checked).toBe(false)
+    expect(keep.dialog.querySelector('.account-signout-clear')).toBeNull()
     ;(keep.dialog.querySelector('.account-signout') as HTMLButtonElement).click()
 
     await vi.waitFor(() => {
@@ -536,25 +413,6 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     expect(storage.getItem('polyglotta.listening.en.a1.v1')).toBe('{"l":true}')
     expect(storage.getItem('polyglotta.placement')).toBe('{"level":"A1"}')
     expect(storage.getItem('polyglotta.votes.v1')).toBe('{"x":5}')
-    expect(storage.getItem('polyglotta.ui')).toBe('it')
-    expect(storage.getItem('polyglotta.reading.v1')).toBe('{"theme":"dark"}')
-
-    // Opt-in shared-browser logout (checkbox checked): wipes study keys, preserves prefs
-    seedSession('tok-wipe')
-    const wipe = mountAccountScript(fetchMock as unknown as typeof fetch)
-    wipe.trigger.click()
-    const wipeCheck = wipe.dialog.querySelector('.account-signout-clear input[type="checkbox"]') as HTMLInputElement
-    wipeCheck.checked = true
-    ;(wipe.dialog.querySelector('.account-signout') as HTMLButtonElement).click()
-
-    await vi.waitFor(() => {
-      expect(storage.getItem('polyglotta.session.v1')).toBeNull()
-    })
-    expect(storage.getItem('polyglotta.studio.a1.v1')).toBeNull()
-    expect(storage.getItem('polyglotta.vocab.en.a1.v1')).toBeNull()
-    expect(storage.getItem('polyglotta.listening.en.a1.v1')).toBeNull()
-    expect(storage.getItem('polyglotta.placement')).toBeNull()
-    expect(storage.getItem('polyglotta.votes.v1')).toBeNull()
     expect(storage.getItem('polyglotta.ui')).toBe('it')
     expect(storage.getItem('polyglotta.reading.v1')).toBe('{"theme":"dark"}')
   })

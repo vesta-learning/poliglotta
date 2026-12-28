@@ -1,5 +1,6 @@
-// Generates the unified role-gated Dashboard Hub (dist/staff/index.html).
-import { mkdir, writeFile } from 'node:fs/promises'
+// Generates the unified role-gated Dashboard Hub (dist/dashboard/index.html)
+// and a legacy redirect page at dist/staff/index.html.
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { build } from 'esbuild'
 import { renderStaticPage } from '../ui/page-shell.mjs'
@@ -27,7 +28,7 @@ const PAGE_CSS = `
 .dash-hub-grid .dash-hub-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 0.55rem); width: 100%; justify-self: center; }
 .st-section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.5rem 0 1rem; }
 .st-section-head h1 { font: normal clamp(1.75rem, 3.6vw, 2.3rem)/1.12 var(--font-serif); letter-spacing: -0.025em; margin: 0; }
-.st-card { background: var(--card); border: 1px solid var(--rule); border-radius: 0.85rem; padding: 1.35rem 1.5rem; display: grid; gap: 0.85rem; margin-bottom: 2rem; }
+.st-card { background: var(--card); border: 1px solid var(--rule); border-radius: 0.85rem; padding: 1.35rem 1.5rem; display: grid; gap: 0.95rem; margin-bottom: 2rem; }
 .st-notice-card { max-width: 34rem; margin: 2rem auto; text-align: center; justify-items: center; }
 .st-card h2 { font: normal 1.35rem/1.2 var(--font-serif); margin: 0; }
 .st-card h3 { font: 650 1rem/1.25 var(--font-sans); margin: 0.5rem 0 0; }
@@ -37,20 +38,44 @@ const PAGE_CSS = `
 .st-inline label { display: grid; gap: 0.25rem; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
 .st-inline input { min-height: 2.4rem; padding: 0.4rem 0.7rem; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 0.45rem; flex: 1 1 14rem; }
 .st-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; justify-content: center; }
-.st-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 2.35rem; padding: 0.4rem 0.9rem; border-radius: 0.5rem; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font: 600 0.86rem/1.2 var(--font-sans); text-decoration: none; cursor: pointer; }
+.st-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 2.35rem; padding: 0.4rem 0.9rem; border-radius: 0.5rem; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font: 600 0.86rem/1.2 var(--font-sans); text-decoration: none; cursor: pointer; transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease; }
 .st-btn svg { width: 0.95rem; height: 0.95rem; flex-shrink: 0; }
 .st-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.st-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .st-btn.is-primary { background: var(--brand); border-color: var(--brand); color: var(--paper); }
 .st-btn.is-primary:hover:not(:disabled) { color: var(--paper); filter: brightness(1.08); }
 .st-btn.is-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+.st-btn.is-danger:hover:not(:disabled) { color: #fff; filter: brightness(1.08); }
 .st-pill { display: inline-flex; align-items: center; padding: 0.22rem 0.6rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); font: 650 0.72rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
 .st-pill.is-accent { border-color: var(--accent); color: var(--accent); }
-.st-list { display: grid; gap: 0.65rem; }
-.st-row { padding: 0.8rem 0.95rem; border-radius: 0.6rem; border: 1px solid var(--rule); background: var(--surface); display: grid; gap: 0.4rem; }
+.st-list { display: grid; gap: 0.85rem; }
+.st-row { padding: 1rem 1.1rem; border-radius: 0.7rem; border: 1px solid var(--rule); background: var(--surface); display: grid; gap: 0.65rem; }
 .st-row .st-actions { justify-content: flex-start; }
-.st-role-select { display: flex; flex-wrap: wrap; gap: 0.35rem; border: 0; padding: 0; margin: 0; min-inline-size: 0; }
-.st-role-select legend { color: var(--muted); font-size: 0.78rem; margin-bottom: 0.25rem; }
-.st-role-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.24rem 0.55rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--card); font-size: 0.8rem; cursor: pointer; }
+.st-user-head { display: flex; align-items: flex-start; gap: 0.85rem; min-width: 0; }
+.st-user-head-meta { display: grid; gap: 0.22rem; min-width: 0; flex: 1; }
+.st-user-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.st-user-title strong { font: 700 0.98rem/1.25 var(--font-mono); color: var(--ink); }
+.st-user-bio { margin: 0; font-size: 0.86rem; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.st-user-langs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.st-lang-pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.16rem 0.55rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--muted); font: 600 0.72rem/1.2 var(--font-mono); }
+.st-role-group { display: grid; gap: 0.4rem; }
+.st-group-label { color: var(--muted); font: 650 0.74rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+.st-role-select { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+.st-role-capsule { display: inline-flex; align-items: center; gap: 0.36rem; padding: 0.32rem 0.72rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--muted); font: 600 0.8rem/1.2 var(--font-sans); cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease; }
+.st-role-capsule svg { width: 0.88rem; height: 0.88rem; flex-shrink: 0; opacity: 0.78; }
+.st-role-capsule:hover:not(.is-locked) { border-color: var(--accent); color: var(--ink); }
+.st-role-capsule[aria-pressed="true"],
+.st-role-capsule.is-active { background: color-mix(in srgb, var(--accent) 14%, var(--card)); border-color: var(--accent); color: var(--accent); }
+.st-role-capsule[aria-pressed="true"] svg,
+.st-role-capsule.is-active svg { opacity: 1; }
+.st-role-capsule.is-locked { cursor: default; background: color-mix(in srgb, var(--cefr-c2) 16%, var(--card)); border-color: var(--cefr-c2); color: var(--cefr-c2); }
+.st-perm-grid { display: flex; flex-wrap: wrap; gap: 0.32rem; }
+.st-perm-chip { display: inline-flex; align-items: center; gap: 0.28rem; padding: 0.2rem 0.56rem; border-radius: 0.4rem; border: 1px solid var(--rule); font: 550 0.74rem/1.2 var(--font-sans); transition: opacity 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease; }
+.st-perm-chip svg { width: 0.74rem; height: 0.74rem; flex-shrink: 0; }
+.st-perm-chip.is-disabled { background: transparent; color: var(--muted); opacity: 0.45; }
+.st-perm-chip.is-enabled { background: color-mix(in srgb, var(--good) 12%, var(--card)); border-color: color-mix(in srgb, var(--good) 45%, var(--rule)); color: var(--good); opacity: 1; }
+.st-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; padding-top: 0.35rem; border-top: 1px solid var(--rule); }
+.st-pagination-info { color: var(--muted); font: 600 0.82rem/1.2 var(--font-mono); }
 .st-code { display: block; padding: 0.6rem 0.8rem; border-radius: 0.5rem; border: 1px solid var(--rule); background: var(--surface); font: 700 0.86rem/1.3 var(--font-mono); overflow-wrap: anywhere; user-select: all; direction: ltr; }
 .st-status { margin: 0; font-size: 0.86rem; color: var(--muted); }
 .st-status:empty { display: none; }
@@ -66,10 +91,26 @@ const PAGE_CSS = `
 }
 `
 
+const LEGACY_STAFF_REDIRECT = `<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Poliglotta · Dashboard</title>
+  <meta http-equiv="refresh" content="0;url=../dashboard/index.html">
+  <script>location.replace('../dashboard/index.html' + location.search + location.hash)</script>
+</head>
+<body>
+  <p><a href="../dashboard/index.html">Apri la Dashboard →</a></p>
+</body>
+</html>
+`
+
 export async function exportStaffPage(root = '.') {
   const baseDir = resolve(root)
-  const outDir = join(baseDir, 'dist', 'staff')
+  const outDir = join(baseDir, 'dist', 'dashboard')
+  const legacyDir = join(baseDir, 'dist', 'staff')
   await mkdir(outDir, { recursive: true })
+  await mkdir(legacyDir, { recursive: true })
   const bundled = await build({
     entryPoints: [join(baseDir, 'scripts/ui/staff-page-client.js')],
     bundle: true,
@@ -78,16 +119,18 @@ export async function exportStaffPage(root = '.') {
     minify: true,
     write: false,
   })
-  const extraScript = bundled.outputFiles[0].text.replaceAll('</script', '<\\/script')
+  const accountJs = await readFile(join(baseDir, 'scripts/ui/account.js'), 'utf8')
+  const extraScript = (bundled.outputFiles[0].text + '\n' + accountJs).replaceAll('</script', '<\\/script')
   const html = await renderStaticPage({
     baseDir,
     title: 'Poliglotta · Dashboard',
     crumbs: [{ label: 'Dashboard' }],
-    headerRightHtml: '<div class="dash-header-end" id="dash-header-end"></div>',
+    headerRightHtml: '<div class="dash-header-end" id="dash-header-end"><a class="dash-header-btn is-home" id="dash-home-link" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home page</span></a></div>',
     rootPrefix: '..',
     pageCss: PAGE_CSS,
     bodyHtml: '<div id="staff-page-root" data-localized-page></div>',
     extraScript,
   })
   await writeFile(join(outDir, 'index.html'), html)
+  await writeFile(join(legacyDir, 'index.html'), LEGACY_STAFF_REDIRECT)
 }

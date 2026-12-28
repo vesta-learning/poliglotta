@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs'
 import { afterEach, expect, it, vi } from 'vitest'
-import { saveCloudContentWithConflict, showContentConflict, showVerdictConflict } from '../../../scripts/studio/conflict-dialog.js'
+import { createCloudContentSync, saveCloudContentWithConflict, showContentConflict, showVerdictConflict } from '../../../scripts/studio/conflict-dialog.js'
 import { LANG_FLAGS } from '../../../scripts/ui/locales-meta.js'
 
 afterEach(() => document.body.replaceChildren())
@@ -131,4 +132,75 @@ it('showContentConflict keeps remote and proposed text safe without injecting HT
   expect(dialog.querySelector('b')).toBeNull()
   expect(dialog.querySelectorAll('pre')[0].textContent).toContain('<b>safe</b>')
   expect(dialog.querySelectorAll('pre')[1].textContent).toContain('<script>')
+})
+
+it('createCloudContentSync captures ETag, recovers from HTTP 409, and updates cached revision for later saves', async () => {
+  HTMLDialogElement.prototype.showModal = function() { this.open = true }
+  HTMLDialogElement.prototype.close = function() { this.open = false; this.dispatchEvent(new Event('close')) }
+  const calls: Array<{ method: string; headers: Record<string, string>; body?: string }> = []
+  let getCount = 0
+  const fetchImpl = vi.fn(async (_url: string, init: RequestInit = {}) => {
+    const headers = (init.headers ?? {}) as Record<string, string>
+    calls.push({ method: init.method || 'GET', headers, body: init.body as string | undefined })
+    if (init.method === 'GET') {
+      getCount += 1
+      const rev = getCount === 1 ? 'etag-1' : 'etag-2'
+      return new Response(JSON.stringify({ title: `Remote ${rev}` }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', ETag: `"${rev}"` },
+      })
+    }
+    if (headers['If-Match'] === '"etag-1"') {
+      return new Response(
+        JSON.stringify({ conflict: true, base_revision: 'etag-1', current_revision: 'etag-2', current: { title: 'Remote etag-2' } }),
+        { status: 409, headers: { 'Content-Type': 'application/json' } },
+      )
+    }
+    if (headers['If-Match'] === '"etag-2"') {
+      return new Response(JSON.stringify({ success: true, revision_hash: 'etag-3' }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', ETag: '"etag-3"' },
+      })
+    }
+    return new Response(JSON.stringify({ success: true, revision_hash: 'etag-4' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json', ETag: '"etag-4"' },
+    })
+  })
+
+  const sync = createCloudContentSync({
+    getOrigin: () => 'https://staff.poliglotta.org',
+    getToken: () => 'tok-sync',
+    getLocale: () => 'en',
+    fetchImpl: fetchImpl as unknown as typeof fetch,
+  })
+  expect(await sync.capture('item', 'be-positive')).toBe('etag-1')
+  expect(sync.getRevision('item', 'be-positive')).toBe('etag-1')
+
+  const first = await sync.save('item', 'be-positive', { title: 'Draft v1' })
+  expect(first.status).toBe(409)
+  const dialog = document.querySelector('dialog.revision-conflict-dialog') as HTMLDialogElement
+  expect(dialog).not.toBeNull()
+  const buttons = Array.from(dialog.querySelectorAll('button'))
+  buttons[0].click()
+  await vi.waitFor(() => {
+    expect(dialog.querySelector('pre')!.textContent).toContain('Remote etag-2')
+    expect(buttons[1].disabled).toBe(false)
+  })
+  buttons[1].click()
+  await vi.waitFor(() => expect(dialog.isConnected).toBe(false))
+  expect(sync.getRevision('item', 'be-positive')).toBe('etag-3')
+
+  const second = await sync.save('item', 'be-positive', { title: 'Draft v2' })
+  expect(second.ok).toBe(true)
+  expect(calls.at(-1)!.headers['If-Match']).toBe('"etag-3"')
+  expect(sync.getRevision('item', 'be-positive')).toBe('etag-4')
+})
+
+it('wires cloud content conflict recovery into scripts/studio/portal.js', () => {
+  const portalSrc = readFileSync('scripts/studio/portal.js', 'utf8')
+  expect(portalSrc).toContain('createCloudContentSync')
+  expect(portalSrc).toContain('saveCloudContentWithConflict')
+  expect(portalSrc).toContain('cloudContent.capture(')
+  expect(portalSrc).toContain('cloudContent.save(')
 })

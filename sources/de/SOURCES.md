@@ -26,7 +26,12 @@
   - Council of Europe — *CEFR Companion Volume* (`https://www.coe.int/en/web/common-european-framework-reference-languages`)
   - *Profile Deutsch* — structural reference for German A1–C2 scope
 
-## 2. Vocabulary & Frequency List Provenance
+## 2. Assessment Bank Provenance
+
+- **Original Poliglotta bank:** `sources/de/assessments/poliglotta-de.json` (`poliglotta-de-v1`, **CC BY 4.0**, **30 original A1 items**: 10 four-option MCQs, 6 drag-bank multi-gaps, 6 select multi-gaps, 4 typed gaps, and 4 error-identification items covering all 10 active A1 slugs evenly with bilingual `it`/`en` didactic feedback).
+- **Rights-gated partner slot:** `sources/de/assessments/universalcefr-de.json` (empty, `status: awaiting_author_permission`, `learner_display_allowed: false`).
+
+## 3. Vocabulary & Frequency List Provenance
 
 Core vocabulary cards rendered in the 3-card Level Hub (`scripts/studio/level-modules.mjs`) currently cover **A1 (56 words)** and **A2 (20 words)**.
 
@@ -35,7 +40,7 @@ Core vocabulary cards rendered in the 3-card Level Hub (`scripts/studio/level-mo
   - **FrequencyWords (OpenSubtitles 2018 — German)** — Hermit Dave (`https://github.com/hermitdave/FrequencyWords`, MIT code / **CC BY-SA 4.0** wordlists)
 - **Authorship:** All learner glosses (`it`, `en`), grammatical gender articles (`der`/`die`/`das`), and example sentences are authored originally for Poliglotta.
 
-## 3. Immersive Listening Resources
+## 4. Immersive Listening Resources
 
 - **A1:** Original slow TTS dialogues (`Im Café`, `Sich vorstellen`) + 6 verified free external links in `DE_LISTENING.A1` (`scripts/studio/level-modules.mjs`):
   - [Deutsche Welle — Nicos Weg (A1)](https://learngerman.dw.com/en/nicos-weg/c-36519789) (DW, linked only)
@@ -50,7 +55,7 @@ Core vocabulary cards rendered in the 3-card Level Hub (`scripts/studio/level-mo
   - [Slow German — Podcast Archive](https://slowgerman.com/) (Slow German, linked only)
 - **B1–C2:** Pending expansion; query gaps with `npm run tracker:next -- --kind listening --course de`.
 
-## 4. Verification Notes
+## 5. Verification Notes
 
 - Current German A1 lessons and vocabulary cards are starter AI-assisted drafts (`status: preview`) awaiting full native German teacher review.
 - Keep `richIt`/`richEn` tables, lists, and callouts synchronized whenever adding German lessons so `docs/tracker.sqlite` stays accurate.

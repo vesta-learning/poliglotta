@@ -11,10 +11,113 @@ import { readSharedUiCss } from '../ui/assets.mjs'
 import { DOWNLOAD_LANGUAGE_SCRIPT } from './downloads-language.mjs'
 import { THEME_TOGGLE_SCRIPT } from '../ui/page-shell.mjs'
 
-async function writeJsonAtomic(path, payload) {
-  const temp = path + '.' + randomBytes(8).toString('hex') + '.tmp'
-  await writeFile(temp, JSON.stringify(payload), 'utf8')
+async function writeTextAtomic(path, content) {
+  const temp = `${path}.${process.pid}.${randomBytes(8).toString('hex')}.tmp`
+  await writeFile(temp, content, 'utf8')
   await rename(temp, path)
+}
+
+async function writeJsonAtomic(path, payload) {
+  await writeTextAtomic(path, JSON.stringify(payload))
+}
+
+/**
+ * Escapes a single value according to RFC 4180 CSV rules.
+ * Quotes fields containing commas, double quotes, CR, or LF and doubles internal quotes.
+ */
+export function escapeCsvField(value) {
+  if (value === null || value === undefined) return ''
+  const str = String(value)
+  if (/[",\r\n]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`
+  }
+  return str
+}
+
+/**
+ * Serializes headers and row arrays into an RFC 4180 CSV document with CRLF line endings.
+ */
+export function toCsv(headers, rows) {
+  const lines = [headers.map(escapeCsvField).join(',')]
+  for (const row of rows) {
+    lines.push(row.map(escapeCsvField).join(','))
+  }
+  return `${lines.join('\r\n')}\r\n`
+}
+
+function buildCsvExports(allBundle) {
+  const lessonHeaders = [
+    'level',
+    'order',
+    'slug',
+    'chapter_it',
+    'chapter_en',
+    'status',
+    'title_it',
+    'title_en',
+    'body_it',
+    'body_en',
+  ]
+  const questionHeaders = [
+    'id',
+    'level',
+    'slug',
+    'type',
+    'family',
+    'task',
+    'difficulty',
+    'status',
+    'prompt',
+    'options_json',
+    'answer',
+    'accept_json',
+    'explanation_it',
+    'explanation_en',
+  ]
+  const lessonRows = []
+  const questionRows = []
+  for (const level of LEVELS) {
+    const pkg = allBundle.levels[level]
+    if (!pkg) continue
+    for (const lesson of pkg.lessons) {
+      lessonRows.push([
+        level,
+        lesson.order,
+        lesson.slug,
+        lesson.chapter_it,
+        lesson.chapter_en,
+        lesson.status,
+        lesson.title_it,
+        lesson.title_en,
+        lesson.body_it,
+        lesson.body_en,
+      ])
+      for (const q of lesson.questions) {
+        questionRows.push([
+          q.id,
+          level,
+          lesson.slug,
+          q.type,
+          q.family ?? '',
+          q.task ?? '',
+          q.difficulty ?? '',
+          q.status,
+          q.prompt,
+          q.options ? JSON.stringify(q.options) : '',
+          q.answer ?? '',
+          q.accept ? JSON.stringify(q.accept) : '',
+          q.explanation_it,
+          q.explanation_en,
+        ])
+      }
+    }
+  }
+  return {
+    lessonsCsv: toCsv(lessonHeaders, lessonRows),
+    questionsCsv: toCsv(questionHeaders, questionRows),
+    lessonsCount: lessonRows.length,
+    questionsCount: questionRows.length,
+  }
 }
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
@@ -548,6 +651,13 @@ ORDER BY level;`
         e.stopPropagation()
         toggle()
       })
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          e.stopPropagation()
+          toggle()
+        }
+      })
     })
   })
 
@@ -559,16 +669,38 @@ ORDER BY level;`
     var codeEl = wrap && wrap.querySelector('pre code')
     if (!codeEl) return
     var text = codeEl.textContent || ''
+    var status = wrap.querySelector('[data-copy-status]')
+    if (!status) {
+      status = document.createElement('span')
+      status.setAttribute('data-copy-status', '')
+      status.setAttribute('role', 'status')
+      status.setAttribute('aria-live', 'polite')
+      status.className = 'code-copy-status'
+      wrap.appendChild(status)
+    }
     var done = function () {
-      btn.setAttribute('aria-label', btn.dataset.copiedLabel || 'Copied!')
+      var label = btn.dataset.copiedLabel || 'Copied!'
+      btn.setAttribute('aria-label', label)
       btn.classList.add('is-copied')
+      btn.classList.remove('is-copy-error')
+      status.textContent = label
       setTimeout(function () {
         btn.setAttribute('aria-label', btn.dataset.copyLabel || 'Copy')
         btn.classList.remove('is-copied')
+        status.textContent = ''
       }, 1500)
     }
+    var fail = function () {
+      var msg = btn.dataset.copyErrorLabel || 'Copy failed. Select the code and press Ctrl+C / Cmd+C.'
+      btn.setAttribute('aria-label', msg)
+      btn.classList.remove('is-copied')
+      btn.classList.add('is-copy-error')
+      status.textContent = msg
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(function () {})
+      navigator.clipboard.writeText(text).then(done).catch(fail)
+    } else {
+      fail()
     }
   })
 
@@ -617,6 +749,7 @@ ORDER BY level;`
   <script>${themeInit}</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header>
     <a class="logo" href="${escapeHtml(rootPrefix)}/index.html">${LOGO_INNER}</a>
     <span class="crumb" aria-hidden="true">/</span>
@@ -631,7 +764,7 @@ ORDER BY level;`
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">☾</button>
   </div>
 
-  <main data-mission data-course="${escapeHtml(course)}">
+  <main id="main" tabindex="-1" data-mission data-course="${escapeHtml(course)}">
     <section class="dl-hero">
       <div class="dl-hero-heading">
         <h1>${escapeHtml(courseTitle)} · Downloads</h1>
@@ -704,6 +837,7 @@ ORDER BY level;`
 
   ${renderFooterHtml({
     links: buildSiteFooterLinks(rootPrefix, { downloadsHref: "index.html" }),
+    rootPrefix,
   })}
 
   <script>${themeScript};${DOWNLOAD_LANGUAGE_SCRIPT}</script>
@@ -774,6 +908,10 @@ export async function exportDatasets(root = '.') {
   await writeJsonAtomic(join(outDir, 'poliglotta-all.json'), allBundle)
   await buildSqlite(join(outDir, 'poliglotta-all.sqlite'), allBundle)
 
+  const enCsv = buildCsvExports(allBundle)
+  await writeTextAtomic(join(outDir, 'poliglotta-en-lessons.csv'), enCsv.lessonsCsv)
+  await writeTextAtomic(join(outDir, 'poliglotta-en-questions.csv'), enCsv.questionsCsv)
+
   const files = [
     await fileEntry(outDir, 'poliglotta-all.json', 'json', 'all', totalLessons, totalRecords, generatedAt),
     await fileEntry(outDir, 'poliglotta-all.sqlite', 'sqlite', 'all', totalLessons, totalRecords, generatedAt),
@@ -784,10 +922,16 @@ export async function exportDatasets(root = '.') {
     files.push(await fileEntry(outDir, filename, 'json', level, s.lessons_count, s.records_count, generatedAt))
   }
 
+  const csvFiles = [
+    await fileEntry(outDir, 'poliglotta-en-lessons.csv', 'csv', 'lessons', enCsv.lessonsCount, enCsv.lessonsCount, generatedAt),
+    await fileEntry(outDir, 'poliglotta-en-questions.csv', 'csv', 'questions', enCsv.lessonsCount, enCsv.questionsCount, generatedAt),
+  ]
+
   const manifest = {
     schema_version: 1,
     generated_at: generatedAt,
     files,
+    csv_files: csvFiles,
   }
   await writeJsonAtomic(join(outDir, 'manifest.json'), manifest)
 
@@ -796,7 +940,7 @@ export async function exportDatasets(root = '.') {
   const pageCss = await readFile(join(baseDir, 'scripts/dev/downloads.css'), 'utf8')
   const themeInit = [await readUi('theme-init.js'), await readUi('select-menu.js')].join(';\n')
   const html = renderDownloadsPage({ css, pageCss, themeInit, manifest, allStats: allBundle.stats })
-  await writeFile(join(outDir, 'index.html'), html, 'utf8')
+  await writeTextAtomic(join(outDir, 'index.html'), html)
 
   const germanDir = join(outDir, 'de')
   await mkdir(germanDir, { recursive: true })
@@ -871,6 +1015,11 @@ export async function exportDatasets(root = '.') {
   }
   await writeJsonAtomic(join(germanDir, 'poliglotta-de-all.json'), deAllBundle)
   await buildSqlite(join(germanDir, 'poliglotta-de-all.sqlite'), deAllBundle)
+
+  const deCsv = buildCsvExports(deAllBundle)
+  await writeTextAtomic(join(germanDir, 'poliglotta-de-lessons.csv'), deCsv.lessonsCsv)
+  await writeTextAtomic(join(germanDir, 'poliglotta-de-questions.csv'), deCsv.questionsCsv)
+
   const deFiles = [
     await fileEntry(germanDir, 'poliglotta-de-all.json', 'json', 'all', deLessons.length, deLessons.length * 2, generatedAt),
     await fileEntry(germanDir, 'poliglotta-de-all.sqlite', 'sqlite', 'all', deLessons.length, deLessons.length * 2, generatedAt),
@@ -904,7 +1053,7 @@ export async function exportDatasets(root = '.') {
     allJsonName: 'poliglotta-de-all.json',
     allSqliteName: 'poliglotta-de-all.sqlite',
   })
-  await writeFile(join(germanDir, 'index.html'), deHtml, 'utf8')
+  await writeTextAtomic(join(germanDir, 'index.html'), deHtml)
   return manifest
 }
 

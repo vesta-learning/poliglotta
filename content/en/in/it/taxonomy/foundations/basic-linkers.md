@@ -30,3 +30,9 @@ Because precede una frase, because of un nome. We stay in because it rains. We s
 - **because** risponde alla domanda `Why?`.
 
 [!COMPARE] In italiano dici *perché piove* e *a causa della pioggia*; in inglese distingui sempre `because` + frase da `because of` + nome.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Connettivi lineari elementari (and, but, because) a livello A1
+- [Cambridge English Grammar Profile — Conjunctions (A1)](https://www.englishprofile.org/english-grammar-profile) — Coordinazione e subordinazione causale di base
+- [British Council LearnEnglish — Conjunctions: 'and', 'but', 'or', 'so', 'because'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/conjunctions-and-but-or-so-because) — Uso di and, but e because per unire frasi e idee

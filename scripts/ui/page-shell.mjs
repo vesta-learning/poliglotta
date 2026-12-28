@@ -118,7 +118,7 @@ export async function renderStaticPage({
   <main id="main-content" tabindex="-1">
     ${bodyHtml}
   </main>
-  ${renderFooterHtml({ links: buildSiteFooterLinks(rootPrefix, footerOpts) })}
+  ${renderFooterHtml({ links: buildSiteFooterLinks(rootPrefix, footerOpts), rootPrefix, avatarSrc: footerOpts.avatarSrc || '' })}
   <script>${scriptBody}</script>
 </body>
 </html>

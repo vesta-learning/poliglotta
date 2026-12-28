@@ -1744,6 +1744,158 @@
     "notes": "Published Draft 2020-12 JSON Schemas under schemas/, stamped schema_version: 1 on sources/{en,de}/level-modules.json, and wired scripts/dev/check-schemas.mjs into verify.mjs and ci.yml."
   },
   {
+    "id": "sec-security-txt-and-disclosure-policy",
+    "area": "security",
+    "title": "Publish /.well-known/security.txt (RFC 9116) and SECURITY.md disclosure policy",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added root SECURITY.md (GitHub Security Advisories, zero personal emails) and emitted RFC 9116 dist/.well-known/security.txt in scripts/studio/build.mjs."
+  },
+  {
+    "id": "a11y-localize-skip-link-and-html-lang",
+    "area": "accessibility",
+    "title": "Localize .skip-link text across all 15 UI locales and sync html lang/dir on language switch",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Exported 15-locale SKIP_LINK_I18N from scripts/ui/locales-meta.js and synced .skip-link text dynamically in client.js, language.js, and static-language.mjs."
+  },
+  {
+    "id": "editorial-peer-review-consensus-rules",
+    "area": "editorial",
+    "title": "Implement Draft -> Sourced -> Verified transitions and 2-reviewer consensus rules",
+    "status": "done",
+    "priority": "high",
+    "notes": "Implemented Wikipedia-inspired 6-tier model in apps/admin/src/lib/http.ts (AUTHORITATIVE_VERDICT_ROLES = teacher/admin; editor vote weight 2.0, patroller/draft scope only) and enforced 403 for editor on handleTeacherVerdict; updated EDITORIAL_STANDARD.md and /governance/."
+  },
+  {
+    "id": "governance-public-transparency-metrics",
+    "area": "docs",
+    "title": "Render live build-time verification metrics on /governance/",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Upgraded scripts/dev/governance-page.mjs to read live build-time KPI metrics from docs/tracker.sqlite and sources/en/assessments/poliglotta-en.json and display the derived daily XP policy."
+  },
+  {
+    "id": "conflicts",
+    "area": "admin",
+    "title": "Explain concurrent draft edits",
+    "notes": "Documented local base_verdict_id and cloud D1 ETag/If-Match/base_revision HTTP 409 conflict recovery in docs/ARCHITECTURE.md Section 5 and inside the Admin Guide card in scripts/studio/portal.js.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "admin-conflict-modal-ui",
+    "area": "admin",
+    "status": "done",
+    "priority": "high",
+    "title": "Connect cloud D1 content revisions to conflict recovery",
+    "notes": "Added stateful createCloudContentSync (GET ETag capture + PUT base_revision/If-Match + HTTP 409 showContentConflict recovery) in scripts/studio/conflict-dialog.js and wired capture/save into scripts/studio/portal.js with Vitest coverage in apps/site/test/conflict-dialog.test.ts."
+  },
+  {
+    "id": "roadmap-filter-state",
+    "area": "ui",
+    "title": "Preserve roadmap filters when returning from a task",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Persisted area, priority, and search query in URL parameters across navigation, invalid-param reset, popstate back/forward, and selective filter clearing on hash links in scripts/dev/render-roadmap.mjs; added Vitest happy-dom coverage in apps/site/test/roadmap-filters.test.ts."
+  },
+  {
+    "id": "a11y-reduced-transparency-and-contrast-audit",
+    "area": "accessibility",
+    "title": "Support prefers-reduced-transparency and audit WCAG 4.5:1 contrast across all 3 themes",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Darkened light/paper CEFR tokens (--cefr-a1..--cefr-c2) in scripts/ui/tokens.css and apps/site/src/stili/globale.css to pass WCAG 2.2 AA (>=4.5:1) across light, paper, and night themes, and added @media (prefers-reduced-transparency: reduce) solid surfaces in shell.css, controls.css, components.css, portal.css, and globale.css with automated assertions in apps/site/test/compat-and-a11y.test.ts."
+  },
+  {
+    "id": "compat-print-stylesheet-lessons-and-cheatsheets",
+    "area": "ui",
+    "title": "Add clean @media print stylesheets for lessons, grammar tables, and vocabulary sheets",
+    "status": "done",
+    "priority": "low",
+    "notes": "Added shared @media print rules in scripts/ui/shell.css and expanded scripts/studio/studio.css to hide chrome/docks/interactive controls, keep grammar/vocab tables crisp with break-inside: avoid, and print CC BY 4.0 attribution; verified via apps/site/test/compat-and-a11y.test.ts."
+  },
+  {
+    "id": "explain-ja",
+    "area": "i18n",
+    "title": "Draft ja explanations for three A1 forms of be",
+    "notes": "Drafted sources/en/translations/ja/items/{be-positive,be-negative,be-questions}.md with recorded source_hash headers, verbatim English > examples, summary tables, standalone callouts/short answers, CC BY 4.0 attribution in sources/en/SOURCES.md, and Vitest verification (pending fluent human reviewer).",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-zh",
+    "area": "i18n",
+    "title": "Draft zh explanations for three A1 forms of be",
+    "notes": "Drafted sources/en/translations/zh/items/{be-positive,be-negative,be-questions}.md with recorded source_hash headers, verbatim English > examples, summary tables, standalone callouts/short answers, CC BY 4.0 attribution in sources/en/SOURCES.md, and Vitest verification (pending fluent human reviewer).",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-ar",
+    "area": "i18n",
+    "title": "Draft ar explanations for three A1 forms of be",
+    "notes": "Drafted sources/en/translations/ar/items/{be-positive,be-negative,be-questions}.md with dir: rtl, recorded source_hash headers, verbatim English > examples, summary tables, standalone callouts/short answers, CC BY 4.0 attribution in sources/en/SOURCES.md, and Vitest verification (pending fluent human reviewer).",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-pt",
+    "area": "i18n",
+    "title": "Draft pt explanations for three A1 forms of be",
+    "notes": "Drafted sources/en/translations/pt/items/{be-positive,be-negative,be-questions}.md with recorded source_hash headers, verbatim English > examples, summary tables, standalone callouts/short answers, CC BY 4.0 attribution in sources/en/SOURCES.md, and Vitest verification (pending fluent human reviewer).",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "ops-dead-link-and-audio-ci-monitor",
+    "area": "infra",
+    "title": "Add scheduled link-rot checker for external listening resources and cited sources",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added zero-dependency scripts/dev/check-external-links.mjs (tracking-param, HTTPS, and HEAD->GET live checks plus Markdown/JSON reporting), weekly non-blocking .github/workflows/link-monitor.yml (Mondays 06:00 UTC + workflow_dispatch), and Vitest coverage in apps/site/test/external-links-check.test.ts."
+  },
+  {
+    "id": "sec-penetration-and-fuzz-api-inputs",
+    "area": "security",
+    "title": "Add fuzz/property tests for /api/*, YAML/Markdown parsers, backups, and homoglyph usernames",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added apps/admin/test/fuzz-security.test.ts and apps/site/test/fuzz-parsers.test.ts. Caught and fixed 4 real validation/security bugs: non-object JSON 500 in handleBootstrap/handleLogin (auth.ts), BOM/control/bidi username bypass before trim (users.ts, security.ts), protocol-relative // URL bypass in parseOptionalUrl (users.ts), and non-object progress payload 200 in handleSaveProgress (users.ts)."
+  },
+  {
+    "id": "community-good-first-issues-and-templates",
+    "area": "docs",
+    "title": "Add GitHub Issue and PR templates for bugs, linguistic errata, citations, and new languages",
+    "status": "done",
+    "priority": "low",
+    "notes": "Created .github/ISSUE_TEMPLATE/{config,bug_report,linguistic_erratum,source_citation,new_language}.yml and updated .github/pull_request_template.md linking CONTRIBUTING.md, docs/EDITORIAL_STANDARD.md, SECURITY.md, docs/NEW_LANGUAGE_GUIDE.md, and npm run audit:public; verified via apps/site/test/github-templates.test.ts."
+  },
+  {
+    "id": "ops-bus-factor-and-maintainer-handbook",
+    "area": "docs",
+    "title": "Write a multi-decade continuity handbook for DNS, Cloudflare, GitHub, D1 recovery, and handover",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Created docs/CONTINUITY_HANDBOOK.md (licensing, domain/DNS renewal, Cloudflare/Worker/Zero Trust recovery, D1 backup & quarterly restore drill, GitHub/release hygiene, secret rotation cadence, 30/60/90-day handover, bus-factor-zero cold-start rebuild) and linked it from docs/DEVELOPMENT.md; link integrity and safety checked in apps/site/test/github-templates.test.ts."
+  },
+  {
+    "id": "explain-nl",
+    "area": "i18n",
+    "title": "Draft nl explanations for three A1 forms of be",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Drafted sources/en/translations/nl/items/{be-positive,be-negative,be-questions}.md with recorded source_hash headers, verbatim English > examples, summary tables, standalone callouts, CC BY 4.0 attribution in sources/en/SOURCES.md, zero stale rows, and Vitest verification in apps/site/test/explain-nl-pl.test.ts (pending fluent human reviewer)."
+  },
+  {
+    "id": "explain-pl",
+    "area": "i18n",
+    "title": "Draft pl explanations for three A1 forms of be",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Drafted sources/en/translations/pl/items/{be-positive,be-negative,be-questions}.md with recorded source_hash headers, verbatim English > examples, summary tables, standalone callouts, CC BY 4.0 attribution in sources/en/SOURCES.md, zero stale rows, and Vitest verification in apps/site/test/explain-nl-pl.test.ts (pending fluent human reviewer)."
+  },
+  {
     "id": "explain-hi",
     "area": "i18n",
     "title": "Draft hi explanations for three A1 forms of be",
@@ -1790,5 +1942,309 @@
     "status": "done",
     "priority": "medium",
     "notes": "Added zero-dependency deterministic CycloneDX 1.5 SBOM generator & lockfile hygiene validator (scripts/dev/generate-sbom.mjs), scheduled weekly/release GitHub Actions workflow (.github/workflows/dependency-audit.yml), and Vitest coverage (apps/site/test/sbom-and-audit.test.ts). Verified 611 external packages with 0 hygiene issues and 609 SBOM components."
+  },
+  {
+    "id": "review-source-en-a1-adjectives",
+    "area": "content",
+    "title": "Review & source [EN A1] adjectives",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/adjectives.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, British Council LearnEnglish). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
+  },
+  {
+    "id": "review-source-en-a1-articles-basic",
+    "area": "content",
+    "title": "Review & source [EN A1] articles-basic",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/articles-basic.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, British Council LearnEnglish). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
+  },
+  {
+    "id": "review-source-en-a1-basic-linkers",
+    "area": "content",
+    "title": "Review & source [EN A1] basic-linkers",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/basic-linkers.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, British Council LearnEnglish). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
+  },
+  {
+    "id": "review-source-en-a1-be-negative",
+    "area": "content",
+    "title": "Review & source [EN A1] be-negative",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/be-negative.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, Cambridge Dictionary Grammar). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
+  },
+  {
+    "id": "review-source-en-a1-be-positive",
+    "area": "content",
+    "title": "Review & source [EN A1] be-positive",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/be-positive.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, Cambridge Dictionary Grammar). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
+  },
+  {
+    "id": "review-source-en-a1-be-questions",
+    "area": "content",
+    "title": "Review & source [EN A1] be-questions",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/be-questions.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, Cambridge Dictionary Grammar). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
+  },
+  {
+    "id": "pilot-it",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for it",
+    "notes": "Created unpublished Italian A1 pilot lesson sources/it/a1-pilot-lesson.json (it-essere, CEFR A1, CC-BY-4.0, ready:false, 4 original examples, 6 4-option MCQs with bilingual IT/EN 4-step feedback) and updated sources/it/SOURCES.md. Verified via apps/site/test/pilot-courses-draft.test.ts.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "pilot-es",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for es",
+    "notes": "Created unpublished Spanish A1 pilot lesson sources/es/a1-pilot-lesson.json (es-ser, CEFR A1, CC-BY-4.0, ready:false, 4 original examples, 6 4-option MCQs with bilingual IT/EN 4-step feedback) and updated sources/es/SOURCES.md. Verified via apps/site/test/pilot-courses-draft.test.ts.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "pilot-ja",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for ja",
+    "notes": "Created unpublished Japanese N5/A1 pilot lesson sources/ja/a1-pilot-lesson.json (ja-wa-desu, JLPT N5–N1, CC-BY-4.0, ready:false, 4 kana+romaji examples, 6 4-option MCQs with bilingual IT/EN 4-step feedback) and sources/ja/SOURCES.md with N5 DAG skeleton. Verified via apps/site/test/pilot-courses-draft.test.ts.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "pilot-zh",
+    "area": "curriculum",
+    "title": "Design a first A1 lesson for zh",
+    "notes": "Created unpublished Chinese HSK 1/A1 pilot lesson sources/zh/a1-pilot-lesson.json (zh-shi, HSK 3.0 · 1–6, CC-BY-4.0, ready:false, 4 Simplified Chinese+pinyin examples, 6 4-option MCQs with bilingual IT/EN 4-step feedback) and sources/zh/SOURCES.md with HSK 1 DAG skeleton. Verified via apps/site/test/pilot-courses-draft.test.ts.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "data-content-diff-changelog-per-release",
+    "area": "data",
+    "title": "Generate an automated curriculum and dataset changelog per release",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added zero-dependency scripts/dev/content-changelog.mjs (node:sqlite) with collectContentSnapshot, diffContentSnapshots, renderChangelogMarkdown, atomic writes, append-only ID integrity checks, verification deltas, and 4+ option MCQ upgrade tracking. Verified via apps/site/test/content-changelog.test.ts."
+  },
+  {
+    "id": "contrib-git-pr-bridge",
+    "area": "api",
+    "status": "done",
+    "priority": "high",
+    "title": "Export approved contributions as a reviewable patch",
+    "notes": "Created offline deterministic unified-diff exporter scripts/dev/export-contrib-patch.mjs with path-traversal rejection and atomic writes. Verified by apps/site/test/contrib-bridge.test.ts (7/7)."
+  },
+  {
+    "id": "cloud-sync-conflict-merge",
+    "area": "privacy",
+    "status": "done",
+    "priority": "high",
+    "title": "Merge remote cloud progress non-destructively using session.js mergeProgress",
+    "notes": "Implemented non-destructive mergeStudySnapshot and mergeCloudProgressMap in scripts/studio/session.js and scripts/ui/account.js so cloud sync preserves newer/higher local progress. Verified by apps/site/test/sync-and-notebook.test.ts (7/7)."
+  },
+  {
+    "id": "i18n-audit-mission-anki-api-pages",
+    "area": "i18n",
+    "status": "done",
+    "priority": "medium",
+    "title": "Audit and localize /mission/, /anki-guide/, and /api/ pages for UI-language consistency",
+    "notes": "Implemented full 15-locale dictionaries in scripts/dev/i18n/{hub,governance,api,anki-guide}-i18n.mjs with data-localized-page, poliglotta:language listeners, and zero innerHTML across /project/, /resources/, /rules/, /governance/, /api/, and /anki-guide/. Verified by standard-pages-i18n.test.ts and audit-pages.mjs."
+  },
+  {
+    "id": "i18n-audit-admin-console",
+    "area": "i18n",
+    "status": "done",
+    "priority": "medium",
+    "title": "Localize Admin / Editorial Console chrome & footer (remove hardcoded Italian drift)",
+    "notes": "Created scripts/studio/portal-i18n.js (15 locales × 92 keys) and wired into scripts/studio/portal.js chrome, nav tabs, hub, filters, toolbar, and status badges. Verified zero innerHTML, esbuild clean, and portal/scorecard/versions/contrib-queue tests."
+  },
+  {
+    "id": "i18n-audit-studio-level-hub",
+    "area": "i18n",
+    "status": "done",
+    "priority": "medium",
+    "title": "Audit Studio Level Hub, Grammar, Vocab, and Listening UI across all 15 locales",
+    "notes": "Created scripts/studio/level-hub-i18n.js (15 locales × 37 keys) and replaced all UI it?en ternaries in scripts/studio/level-hub.js across Hub, Vocabulary, Listening, and Assessments. Verified by level-hub.test.ts, assessment-ui.test.ts, and studio.test.ts."
+  },
+  {
+    "id": "elo-robustness",
+    "area": "api",
+    "title": "Validate reputation under abuse",
+    "status": "done",
+    "priority": "high",
+    "notes": "Added D1 fixed-window rate limiting on POST /api/votes and POST /api/review/verdict, ensured neutral votes delete vote_ratings rows, and added abuse/bounds/anti-collusion tests in apps/admin/test/reputation.test.ts."
+  },
+  {
+    "id": "dataset-completeness",
+    "area": "data",
+    "title": "Reconcile authored material and generated study records",
+    "status": "done",
+    "priority": "high",
+    "notes": "Created read-only scripts/dev/reconcile-datasets.mjs verifying authored EN/DE/assessment content against dist/downloads/ (0 live mismatches). Verified by apps/site/test/reconcile-and-archive.test.ts (5/5)."
+  },
+  {
+    "id": "cefr-reconcile-snapshot",
+    "area": "quality",
+    "title": "Reconcile published UniversalCEFR counts with available data",
+    "notes": "Added reconcileUniversalCefrSnapshot() in scripts/dev/reconcile-datasets.mjs reporting exact reconciled UniversalCEFR catalog/coverage deltas (25 catalog repos, 24 coverage repos, 65037 rows, ComplexityMT catalog-only). Verified by reconcile-and-archive.test.ts.",
+    "status": "done",
+    "priority": "high"
+  },
+  {
+    "id": "ui-suggestion-stale-source",
+    "area": "i18n",
+    "title": "Detect stale interface suggestions at review time",
+    "status": "done",
+    "priority": "high",
+    "notes": "Added deterministic FNV-1a computeSourceHash and isSuggestionStale helpers to scripts/ui/suggestion.mjs. Verified by apps/site/test/contrib-bridge.test.ts."
+  },
+  {
+    "id": "de-a1-assessment-bank-4opt",
+    "area": "assessment",
+    "title": "Author provenance-separated German A1 assessment bank (30+ items, 4-5 option MCQ & multi-gap)",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Verified sources/de/assessments/poliglotta-de.json contains 30 original CC BY 4.0 DE A1 items (4-option MCQs, multi-gap, gap, error-id) with full bilingual IT/EN feedback. Passes npm run assessment:check."
+  },
+  {
+    "id": "sec-csp-headers-and-sri-hashes",
+    "area": "security",
+    "title": "Ship strict Content-Security-Policy headers and SRI hashes on static deployments",
+    "status": "done",
+    "priority": "high",
+    "notes": "Added baseline security headers (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, and Content-Security-Policy) to dist/_headers generation in scripts/studio/build.mjs. Verified by scripts/dev/audit-pages.mjs (0 errors, 0 warnings)."
+  },
+  {
+    "id": "arch-long-term-archive-bundle-and-checksums",
+    "area": "release",
+    "title": "Publish reproducible release archive tarballs with SHA-256SUMS for multi-decade mirroring",
+    "status": "done",
+    "priority": "low",
+    "notes": "Created deterministic atomic SHA-256SUMS generator scripts/dev/generate-checksums.mjs for dist/downloads/. Verified by apps/site/test/reconcile-and-archive.test.ts."
+  },
+  {
+    "id": "sec-session-cookie-and-cors-audit",
+    "area": "security",
+    "title": "Audit session token storage vs HttpOnly cookies, strict CORS, and CSRF protections",
+    "status": "done",
+    "priority": "high",
+    "notes": "Audited apps/admin/ CORS, cookie parsing, CSRF, and headers. Anchored session cookie regex, added Origin CSRF check on cookie-authenticated mutations, X-Frame-Options: DENY, Cache-Control: no-store on /api/*, and Response.json on auth handlers. Verified by apps/admin/test/security.test.ts (16/16 with reputation)."
+  },
+  {
+    "id": "a11y-dyslexia-and-reading-typography",
+    "area": "accessibility",
+    "title": "Add opt-in reading ergonomics (line spacing, letter spacing, legible font) in reading dock",
+    "status": "done",
+    "priority": "low",
+    "notes": "Added opt-in reading ergonomics panel (lineSpacing, letterSpacing, legibleFont) persisted in polyglotta.reading.v1 inside scripts/ui/reading-dock.js with pure DOM APIs. Verified by apps/site/test/accessibility-page.test.ts."
+  },
+  {
+    "id": "a11y-wcag-accessibility-statement-page",
+    "area": "accessibility",
+    "title": "Publish a transparent /accessibility/ page documenting WCAG 2.2 AA conformance and reporting",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Created 15-locale scripts/dev/accessibility-page.mjs and scripts/dev/i18n/accessibility-i18n.mjs generating dist/accessibility/index.html via build.mjs. Verified by apps/site/test/accessibility-page.test.ts and audit-pages.mjs."
+  },
+  {
+    "id": "data-open-standards-export-csv-anki-apkg",
+    "area": "data",
+    "title": "Add direct CSV export and evaluate native Anki .apkg generation alongside TSV/SQLite",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added atomic RFC 4180 CSV exports for EN and DE lessons/questions in scripts/dev/export-datasets.mjs plus skip-links on dist/downloads/ pages. Verified via npm run export:datasets and downloads-i18n.test.ts."
+  },
+  {
+    "id": "study-error-notebook-and-weak-topics",
+    "area": "study",
+    "title": "Build a local-first Mistakes and Weak Topics notebook aggregating recurring quiz errors",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Created local-first scripts/studio/error-notebook.js (zero DOM/network/innerHTML) aggregating recurring errors into sorted weak topics. Verified by apps/site/test/sync-and-notebook.test.ts."
+  },
+  {
+    "id": "editorial-placement-i18n-15-locales",
+    "area": "i18n",
+    "title": "Localize scripts/landing/placement.js UI chrome from IT/EN-only to all 15 UI locales",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Localized placement UI chrome across all 15 UI locales via scripts/landing/placement-i18n.js and scripts/landing/placement.js."
+  },
+  {
+    "id": "i18n-audit-account-drawer",
+    "area": "i18n",
+    "status": "done",
+    "priority": "medium",
+    "title": "Expand scripts/ui/account.js from IT/EN-only t() to full 15-locale coverage",
+    "notes": "Expanded all 35 binary t() calls in scripts/ui/account.js to 15-locale ACCOUNT_I18N lookups (36 new keys across all 15 locales), kept exact Italian defaults, added live disabled-until-valid validation on login/register/recover modal forms. Verified by account-contrib.test.ts (21/21)."
+  },
+  {
+    "id": "guest-continuity",
+    "area": "study",
+    "title": "Verify guest recovery after storage pressure and account switches",
+    "status": "done",
+    "priority": "high",
+    "notes": "Created pure local scripts/studio/progress-migration.js with safePersistWithRecovery (quota-pressure pruning protecting learner scores/vocab/schedule) and exportGuestRecoverySnapshot (excludes session/auth/admin secrets). Verified by guest-and-migration.test.ts (9/9)."
+  },
+  {
+    "id": "cefr-progress-migration",
+    "area": "study",
+    "title": "Rehearse switching assessment banks without losing progress",
+    "status": "done",
+    "priority": "high",
+    "notes": "Implemented non-mutating migrateAssessmentBankProgress in scripts/studio/progress-migration.js preserving scores/attempts/timestamps/archivedAnswers across bank switches with chained migratedFrom metadata. Verified by guest-and-migration.test.ts (9/9)."
+  },
+  {
+    "id": "cefr-export-gate",
+    "area": "data",
+    "title": "Verify credits and exclusions in every release format",
+    "status": "done",
+    "priority": "high",
+    "notes": "Created read-only scripts/dev/check-export-gate.mjs auditing CC BY 4.0 credits and universalcefr exclusions across manifest/JSON/CSV/SQLite exports (0 universalcefr exclusions, 16 explicit credit strings flagged for follow-up). Verified by export-gate.test.ts (7/7)."
+  },
+  {
+    "id": "media-link-health",
+    "area": "listening",
+    "title": "Maintain a lightweight external media catalogue",
+    "status": "done",
+    "priority": "high",
+    "notes": "Created offline scripts/dev/check-media-catalogue.mjs validating all 39 listening resources in sources/*/level-modules.json (PASS, 0 errors, 0 warnings). Verified by media-and-fsrs.test.ts (7/7)."
+  },
+  {
+    "id": "download-schema-accessibility",
+    "area": "accessibility",
+    "title": "Test schema flipping and copy failure with a keyboard",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added Enter/Space keyboard flipping on [data-flip-toggle] and live copy-failure fallback status region in scripts/dev/export-datasets.mjs. Verified by a11y-quiz-and-downloads.test.ts (18/18 with assessment-ui)."
+  },
+  {
+    "id": "a11y-screen-reader-quiz-announcements",
+    "area": "accessibility",
+    "title": "Audit screen-reader live announcements for quizzes, drag-and-drop, and timers",
+    "status": "done",
+    "priority": "high",
+    "notes": "Added polite role=status/aria-live/aria-atomic announcements to didactic feedback, multi-gap bank interactions, and order tray in scripts/studio/question-ui.js. Verified by a11y-quiz-and-downloads.test.ts and assessment-ui.test.ts (18/18)."
+  },
+  {
+    "id": "ops-local-ci-reproducible-build-check",
+    "area": "infra",
+    "title": "Verify deterministic reproducible dist/ builds across clean runs and pin Node/Python upgrades",
+    "status": "done",
+    "priority": "low",
+    "notes": "Created scripts/dev/check-reproducible-build.mjs with deterministic hashDirTree, compareBuildTrees, checkVersionPins, and checkManifestDeterminism (10 entries checked, sorted=true, errors=0). Verified by export-gate.test.ts (7/7)."
+  },
+  {
+    "id": "study-spaced-repetition-fsrs-tuning",
+    "area": "study",
+    "title": "Benchmark and tune local spaced-repetition scheduling with a clear daily review queue",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Created pure JS scripts/studio/fsrs-tune.js with DEFAULT_WEIGHTS, scheduleCard, buildDailyReviewQueue, and benchmarkScheduler. Verified by media-and-fsrs.test.ts (7/7)."
   }
 ]

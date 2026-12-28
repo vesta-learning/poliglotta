@@ -76,7 +76,7 @@ The additional English A1–C2 vocabulary cards, glosses, examples and A1 practi
 
 ## English A1 explanation translation drafts
 
-The German, Spanish and French drafts for `be-positive`, `be-negative` and `be-questions` adapt Poliglotta's own English explanations and preserve their English example lines. Original source: [Poliglotta English A1 explanations](https://github.com/vesta-learning/poliglotta/tree/main/content/en/in/en/taxonomy/foundations), CC BY 4.0. Reuse scope: translated explanations and adapted summary tables under `sources/en/translations/`; no third-party textbook material. These AI-assisted drafts require human linguistic review and remain unpublished as reviewed theory.
+The German, Spanish, French, Dutch, Polish, Arabic (`dir: rtl`), Japanese, Portuguese and Simplified Chinese drafts for `be-positive`, `be-negative` and `be-questions` adapt Poliglotta's own English explanations and preserve their English example lines verbatim with recorded `source_hash` headers. Original source: [Poliglotta English A1 explanations](https://github.com/vesta-learning/poliglotta/tree/main/content/en/in/en/taxonomy/foundations), CC BY 4.0. Reuse scope: translated explanations and adapted summary tables under `sources/en/translations/`; no third-party textbook material. These AI-assisted drafts require fluent human linguistic review and remain unpublished as reviewed theory.
 
 ## Assessment research & separated banks
 

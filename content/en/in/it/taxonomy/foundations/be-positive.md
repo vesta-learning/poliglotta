@@ -35,3 +35,9 @@ Per leggere più facilmente le frasi brevi sciogli le contrazioni. I'm = I am, s
 | they | **are** | they're |
 
 [!TIP] In inglese parlato e nei messaggi informali si usano quasi sempre le contrazioni (`I'm`, `she's`, `they're`).
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Presentazione personale e descrizioni semplici a livello A1
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Forme affermative am, is, are e contrazioni di base
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Coniugazione al presente e forme contratte del verbo be

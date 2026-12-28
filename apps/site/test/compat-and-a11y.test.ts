@@ -88,7 +88,7 @@ describe('cross-browser compatibility, shared DOM helpers, a11y baseline, and DE
     }
   })
 
-  it('traps modal focus, externalizes hashed Studio assets, ships noscript/schemas/baseline migration', () => {
+  it('traps modal focus, externalizes hashed Studio assets, ships noscript/schemas/baseline migration', async () => {
     const trigger = document.createElement('button')
     document.body.append(trigger)
     trigger.focus()
@@ -135,8 +135,107 @@ describe('cross-browser compatibility, shared DOM helpers, a11y baseline, and DE
     for (const s of ['assessment-bank.schema.json', 'level-modules.schema.json', 'progress-backup.schema.json']) {
       expect(existsSync(`schemas/${s}`), `missing schemas/${s}`).toBe(true)
     }
-    expect(readFileSync('apps/admin/migrations/0001_initial_schema.sql', 'utf8')).toBe(
-      readFileSync('apps/admin/schema.sql', 'utf8'),
-    )
+    expect(existsSync('apps/admin/migrations/0001_initial_schema.sql')).toBe(true)
+    expect(existsSync('apps/admin/migrations/0002_user_xp_snapshots.sql')).toBe(true)
+    expect(readFileSync('apps/admin/schema.sql', 'utf8')).toContain('user_xp_snapshots')
+    expect(existsSync('SECURITY.md')).toBe(true)
+    const secTxt = readFileSync('dist/.well-known/security.txt', 'utf8')
+    expect(secTxt).toContain('https://github.com/vesta-learning/poliglotta/security/advisories/new')
+    expect(secTxt).toContain('Canonical: https://poliglotta.org/.well-known/security.txt')
+
+    const govHtml = readFileSync('dist/governance/index.html', 'utf8')
+    expect(govHtml).toContain('Trasparenza in tempo reale')
+    expect(govHtml).toContain('study_xp')
+    expect(govHtml).toContain('180')
+
+    const { SKIP_LINK_I18N } = await import('../../../scripts/ui/locales-meta.js')
+    expect(Object.keys(SKIP_LINK_I18N).length).toBe(15)
+
+    expect(existsSync('dist/leaderboard/index.html')).toBe(true)
+    const lbHtml = readFileSync('dist/leaderboard/index.html', 'utf8')
+    expect(lbHtml).toContain('id="leaderboard-root"')
+    expect(lbHtml).toContain('lb-podium')
+    expect(readFileSync('scripts/studio/admin-server.mjs', 'utf8')).toContain("path === '/pierspad.webp'")
+  })
+
+  it('meets WCAG 2.2 AA (>= 4.5:1) contrast across light, paper, and night themes and CEFR accents', () => {
+    const tokensCss = readFileSync('scripts/ui/tokens.css', 'utf8')
+    const parseVars = (selector: string): Record<string, string> => {
+      const idx = tokensCss.indexOf(selector)
+      expect(idx, `Missing theme block ${selector}`).toBeGreaterThanOrEqual(0)
+      const open = tokensCss.indexOf('{', idx)
+      const close = tokensCss.indexOf('}', open)
+      const block = tokensCss.slice(open + 1, close)
+      const vars: Record<string, string> = {}
+      for (const m of block.matchAll(/(--[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\s*;/g)) {
+        vars[m[1]!] = m[2]!
+      }
+      return vars
+    }
+    const luminance = (hex: string): number => {
+      const h = hex.replace('#', '')
+      const [r, g, b] = [0, 2, 4].map((i) => {
+        const c = parseInt(h.slice(i, i + 2), 16) / 255
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)
+      })
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+    }
+    const contrast = (a: string, b: string): number => {
+      const la = luminance(a)
+      const lb = luminance(b)
+      return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
+    }
+
+    const fgTokens = [
+      '--ink',
+      '--brand',
+      '--accent',
+      '--muted',
+      '--good',
+      '--bad',
+      '--cefr-a1',
+      '--cefr-a2',
+      '--cefr-b1',
+      '--cefr-b2',
+      '--cefr-c1',
+      '--cefr-c2',
+    ]
+    for (const theme of ['light', 'paper', 'night']) {
+      const vars = parseVars(`:root[data-theme='${theme}']`)
+      for (const bg of ['--paper', '--card']) {
+        for (const fg of fgTokens) {
+          const ratio = contrast(vars[fg]!, vars[bg]!)
+          expect(ratio, `${theme} ${fg} (${vars[fg]}) on ${bg} (${vars[bg]})`).toBeGreaterThanOrEqual(4.5)
+        }
+      }
+    }
+  })
+
+  it('supports prefers-reduced-transparency and clean CC BY 4.0 @media print stylesheets', () => {
+    for (const file of [
+      'scripts/ui/shell.css',
+      'scripts/ui/controls.css',
+      'scripts/ui/components.css',
+      'scripts/studio/portal.css',
+      'apps/site/src/stili/globale.css',
+    ]) {
+      expect(readFileSync(file, 'utf8'), `Missing prefers-reduced-transparency in ${file}`).toContain(
+        '@media (prefers-reduced-transparency: reduce)',
+      )
+    }
+
+    const shellCss = readFileSync('scripts/ui/shell.css', 'utf8')
+    expect(shellCss).toContain('@media print')
+    expect(shellCss).toContain('.reading-dock')
+    expect(shellCss).toContain('.account-drawer')
+    expect(shellCss).toContain('.site-footer')
+
+    const studioCss = readFileSync('scripts/studio/studio.css', 'utf8')
+    expect(studioCss).toContain('@media print')
+    expect(studioCss).toContain('.vocab-table')
+    expect(studioCss).toContain('.grammar-table')
+    expect(studioCss).toContain('.study-search')
+    expect(studioCss).toContain('break-inside: avoid')
+    expect(studioCss).toContain('CC BY 4.0')
   })
 })

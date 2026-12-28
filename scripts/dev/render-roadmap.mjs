@@ -63,6 +63,30 @@ main {max-width: min(94rem, 100%)}
   margin-bottom: 1.35rem;
 }
 .rm-filters > * {min-height:44px;flex:1 1 12rem;min-width:0;max-width:100%}
+.rm-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.rm-select-wrap select {
+  width: 100%;
+  min-height: 44px;
+  padding-inline-start: 2.35rem;
+}
+.rm-select-icon {
+  position: absolute;
+  inset-inline-start: 0.78rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+.rm-btn-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
 .rm-col-shown {
   margin: 0;
   font: 500 0.76rem/1.2 var(--font-mono);
@@ -75,6 +99,10 @@ main {max-width: min(94rem, 100%)}
 }
 .rm-more,.rm-less {
   flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   min-height: 44px;
   padding: 0.45rem 0.85rem;
   border-radius: 0.5rem;
@@ -84,11 +112,16 @@ main {max-width: min(94rem, 100%)}
   font: 600 0.84rem/1.2 var(--font-sans);
   cursor: pointer;
 }
-.rm-more:hover,.rm-less:hover {
+.rm-more:hover:not(:disabled),.rm-less:hover:not(:disabled) {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--surface);
 }
+.rm-more:disabled,.rm-less:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+[dir=rtl] .rm-col-actions .rm-btn-icon { transform: scaleX(-1); }
 .rm-col-actions[hidden],.rm-col-shown[hidden],.rm-more[hidden],.rm-less[hidden],.rm-empty[hidden] {display:none}
 .rm-card summary {cursor:pointer;font-weight:600}
 .rm-card details[open] summary {margin-bottom:.55rem}
@@ -281,8 +314,51 @@ const PAGE_SCRIPT = `(function () {
   const area = document.getElementById('rm-area')
   const prio = document.getElementById('rm-prio')
   const search = document.getElementById('rm-search')
-  const initialBatch = 2
-  const step = 4
+  const validAreas = new Set(Array.from(area.options, o => o.value).filter(Boolean))
+  const validPrios = new Set(['high', 'medium', 'low'])
+  const pageSize = 4
+  function buildUrl(includeHash = true) {
+    const params = new URLSearchParams(location.search)
+    if (area.value) params.set('area', area.value)
+    else params.delete('area')
+    if (prio.value) params.set('priority', prio.value)
+    else params.delete('priority')
+    const q = search.value.trim()
+    if (q) params.set('q', q)
+    else params.delete('q')
+    const qs = params.toString()
+    return location.pathname + (qs ? '?' + qs : '') + (includeHash ? location.hash : '')
+  }
+  function syncUrl(mode = 'replace') {
+    if (!mode || typeof history === 'undefined') return
+    const next = buildUrl(true)
+    const cur = location.pathname + location.search + location.hash
+    if (next === cur) return
+    if (mode === 'push') history.pushState(null, '', next)
+    else history.replaceState(null, '', next)
+  }
+  function readFiltersFromUrl() {
+    const params = new URLSearchParams(location.search)
+    let hadInvalid = false
+    if (params.has('area')) {
+      const raw = params.get('area') || ''
+      if (raw && validAreas.has(raw)) area.value = raw
+      else { area.value = ''; hadInvalid = true }
+    } else area.value = ''
+    if (params.has('priority')) {
+      const raw = params.get('priority') || ''
+      if (raw && validPrios.has(raw)) prio.value = raw
+      else { prio.value = ''; hadInvalid = true }
+    } else prio.value = ''
+    if (params.has('q')) {
+      const raw = (params.get('q') || '').trim()
+      search.value = raw
+      if (!raw) hadInvalid = true
+    } else search.value = ''
+    if (hadInvalid && typeof history !== 'undefined') {
+      history.replaceState(null, '', buildUrl(true))
+    }
+  }
   const lists = Array.from(document.querySelectorAll('.rm-col'), col => {
     const cards = Array.from(col.querySelectorAll('.rm-card'))
     const actions = col.querySelector('.rm-col-actions')
@@ -290,59 +366,74 @@ const PAGE_SCRIPT = `(function () {
     const less = col.querySelector('.rm-less')
     const shown = col.querySelector('.rm-col-shown')
     const count = col.querySelector('.rm-col-count')
-    let limit = initialBatch
-    let pinned
+    let page = 0
     function update(reset, target) {
-      if (reset) {
-        limit = initialBatch
-        pinned = target
-      }
+      if (reset) page = 0
       const query = search.value.trim().toLowerCase()
       const matches = cards.filter(card =>
         (!area.value || area.value === card.dataset.area) &&
         (!prio.value || prio.value === card.dataset.priority) &&
         (card.id + ' ' + card.textContent).toLowerCase().includes(query))
-      const targetIndex = matches.indexOf(pinned)
+      const totalPages = Math.max(1, Math.ceil(matches.length / pageSize))
+      const targetIndex = target ? matches.indexOf(target) : -1
       if (targetIndex >= 0) {
-        if (targetIndex >= initialBatch) matches.splice(initialBatch-1,0,...matches.splice(targetIndex,1))
-        if (target) target.querySelector('details').open = true
+        page = Math.floor(targetIndex / pageSize)
+        const details = target.querySelector('details')
+        if (details) details.open = true
       }
+      if (page < 0) page = 0
+      if (page >= totalPages) page = totalPages - 1
       cards.forEach(card => { card.hidden = true })
-      const visibleCount = Math.min(limit, matches.length)
-      matches.slice(0,visibleCount).forEach(card => { card.hidden = false })
+      const start = page * pageSize
+      const end = Math.min(start + pageSize, matches.length)
+      matches.slice(start, end).forEach(card => { card.hidden = false })
       count.textContent = String(matches.length)
       shown.hidden = matches.length === 0
-      shown.textContent = visibleCount + ' / ' + matches.length
+      shown.textContent = matches.length ? ((start + 1) + '–' + end + ' / ' + matches.length + ' · ' + (page + 1) + '/' + totalPages) : ''
       col.querySelector('.rm-empty').hidden = matches.length > 0
-      more.hidden = limit >= matches.length
-      more.textContent = words[17] + ' (' + Math.max(0,matches.length-limit) + ')'
-      less.hidden = limit <= initialBatch || matches.length <= initialBatch
-      actions.hidden = more.hidden && less.hidden
+      more.hidden = totalPages <= 1
+      less.hidden = totalPages <= 1
+      more.disabled = page >= totalPages - 1
+      less.disabled = page <= 0
+      const moreLbl = more.querySelector('.rm-btn-label') || more
+      const lessLbl = less.querySelector('.rm-btn-label') || less
+      moreLbl.textContent = words[17] + (totalPages > 1 ? ' (' + (page + 1) + '/' + totalPages + ')' : '')
+      lessLbl.textContent = words[18]
+      actions.hidden = totalPages <= 1
       return matches
     }
     more.onclick = () => {
-      const first = limit
-      limit += step
-      update(false)[first]?.querySelector('h3 a').focus({preventScroll:true})
+      page += 1
+      const next = update(false)
+      next[page * pageSize]?.querySelector('h3 a')?.focus({ preventScroll: true })
     }
     less.onclick = () => {
-      limit = initialBatch
-      update(false)
-      if (!more.hidden) more.focus({preventScroll:true})
-      else col.querySelector('h2')?.focus({preventScroll:true})
+      page -= 1
+      const next = update(false)
+      next[page * pageSize]?.querySelector('h3 a')?.focus({ preventScroll: true })
     }
     return update
   })
-  const filter = () => lists.forEach(update => update(true))
-  area.onchange = filter
-  prio.onchange = filter
-  search.oninput = filter
+  const filter = (mode = 'replace') => {
+    lists.forEach(update => update(true))
+    if (mode) syncUrl(mode)
+  }
+  area.onchange = () => filter('push')
+  prio.onchange = () => filter('push')
+  search.oninput = () => filter('replace')
+  search.onchange = () => filter('push')
   function reveal() {
     const target = document.getElementById(location.hash.slice(1))
     if (target?.matches('.rm-card')) {
-      search.value = area.value = prio.value = ''
-      lists.forEach(update => update(true,target))
-      target.scrollIntoView({block:'center'})
+      if (area.value && area.value !== target.dataset.area) area.value = ''
+      if (prio.value && prio.value !== target.dataset.priority) prio.value = ''
+      const q = search.value.trim().toLowerCase()
+      if (q && !(target.id + ' ' + target.textContent).toLowerCase().includes(q)) search.value = ''
+      lists.forEach(update => update(true, target))
+      const details = target.querySelector('details')
+      if (details) details.open = true
+      target.scrollIntoView?.({ block: 'center' })
+      target.querySelector('h3 a')?.focus({ preventScroll: true })
     }
   }
   function localize(locale) {
@@ -359,7 +450,7 @@ const PAGE_SCRIPT = `(function () {
       document.querySelector('[data-status="'+value+'"] .rm-col-list')?.setAttribute('aria-label',words[13+i])
     })
     bind('.rm-card summary',16)
-    bind('.rm-less',18)
+    document.querySelectorAll('.rm-less').forEach(el=>{const lbl=el.querySelector('.rm-btn-label')||el;lbl.textContent=words[18]})
     bind('.rm-empty',19)
     bind('.rm-card-link',25)
     area.setAttribute('aria-label',words[3])
@@ -367,12 +458,18 @@ const PAGE_SCRIPT = `(function () {
     search.placeholder=words[12]
     search.setAttribute('aria-label',words[12])
     document.querySelectorAll('.rm-missing').forEach(el=>{el.hidden=locale==='en';el.textContent='⚠ '+missing[locale]+' · '+locale.toUpperCase()+' · '+words[26]+' (EN)'})
-    filter()
-    reveal()
+    filter(null)
+    if (location.hash) reveal()
   }
+  readFiltersFromUrl()
   window.addEventListener('poliglotta:language',event=>localize(event.detail))
   localize(document.documentElement.lang || 'it')
   window.addEventListener('hashchange',reveal)
+  window.addEventListener('popstate',()=>{
+    readFiltersFromUrl()
+    lists.forEach(update=>update(true))
+    reveal()
+  })
 })()`
 
 function loadTrackerSnapshot(baseDir) {
@@ -460,7 +557,8 @@ export async function exportRoadmap(root = '.') {
   const boardHtml = columns
     .map((col) => {
       const colTasks = tasks.filter((t) => t.status === col.key)
-      const shownCount = Math.min(2, colTasks.length)
+      const shownCount = Math.min(4, colTasks.length)
+      const totalPages = Math.max(1, Math.ceil(colTasks.length / 4))
       return `<section class="rm-col" data-status="${escapeHtml(col.key)}">
         <div class="rm-col-head">
           <h2 tabindex="-1">${escapeHtml(col.label)}</h2>
@@ -470,16 +568,24 @@ export async function exportRoadmap(root = '.') {
           ${colTasks.map(renderCard).join('\n          ')}
           <p class="rm-empty"${colTasks.length ? ' hidden' : ''}>Nessuna attività per questo filtro.</p>
         </div>
-        <p class="rm-col-shown" aria-live="polite"${colTasks.length ? '' : ' hidden'}>Mostrate ${shownCount} di ${colTasks.length}</p>
-        <div class="rm-col-actions" hidden>
-          <button type="button" class="rm-more" hidden>Mostra altro</button>
-          <button type="button" class="rm-less" hidden>Mostra meno</button>
+        <p class="rm-col-shown" aria-live="polite"${colTasks.length ? '' : ' hidden'}>1–${shownCount} / ${colTasks.length} · 1/${totalPages}</p>
+        <div class="rm-col-actions"${totalPages <= 1 ? ' hidden' : ''}>
+          <button type="button" class="rm-less" disabled><svg class="rm-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span class="rm-btn-label">Mostra meno</span></button>
+          <button type="button" class="rm-more"${totalPages <= 1 ? ' disabled' : ''}><span class="rm-btn-label">Mostra altro</span><svg class="rm-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
         </div>
       </section>`
     })
     .join('\n      ')
 
-  const areaOptions = areas.map(a => '<option>'+escapeHtml(a)+'</option>').join('')
+  const areaIconMap = {
+    accessibility: 'eye', admin: 'shield', api: 'code', assessment: 'award',
+    audio: 'volume', content: 'book', curriculum: 'compass', data: 'database',
+    docs: 'file', editorial: 'file', i18n: 'globe', infra: 'sliders',
+    listening: 'headphones', performance: 'zap', practice: 'check',
+    privacy: 'lock', quality: 'award', release: 'tag', research: 'compass',
+    security: 'shield', study: 'book', ui: 'layout',
+  }
+  const areaOptions = areas.map(a => `<option data-icon="${areaIconMap[a] || 'tag'}">${escapeHtml(a)}</option>`).join('')
   const openCount = tasks.length
   const pct = (a, b) => (b > 0 ? Math.min(100, Math.round((a / b) * 100)) : 0)
   const label=i=>`<span data-rm="${i}">${escapeHtml(roadmapLabels.it[i])}</span>`
@@ -497,8 +603,14 @@ export async function exportRoadmap(root = '.') {
       </div>
     </section>
     <div class="rm-filters">
-      <select id="rm-area" aria-label="Area"><option value="">Tutte le aree</option>${areaOptions}</select>
-      <select id="rm-prio" aria-label="Priorità"><option value="">Tutte le priorità</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Bassa</option></select>
+      <div class="rm-select-wrap">
+        <svg class="rm-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <select id="rm-area" aria-label="Area"><option value="" data-icon="layers">Tutte le aree</option>${areaOptions}</select>
+      </div>
+      <div class="rm-select-wrap">
+        <svg class="rm-select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        <select id="rm-prio" aria-label="Priorità"><option value="" data-icon="flag">Tutte le priorità</option><option value="high" data-icon="high">Alta</option><option value="medium" data-icon="medium">Media</option><option value="low" data-icon="low">Bassa</option></select>
+      </div>
       <input id="rm-search" class="rm-search" type="search" placeholder="Cerca attività…" aria-label="Cerca attività nella roadmap">
     </div>
 

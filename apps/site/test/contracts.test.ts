@@ -102,9 +102,10 @@ describe('architectural contracts and invariants', () => {
     expect(portal).toContain("'/verdicts/confidence?'")
     expect(portal).toContain("'/api/review/verdict?'")
     const staffClient = read('scripts/ui/staff-page-client.js')
+    const staffI18n = read('scripts/ui/staff-i18n.js')
     expect(staffClient).toContain('review-level-grid')
     expect(staffClient).toContain('queue-level')
-    expect(staffClient).toContain('Copertura revisione della coda:')
+    expect(staffI18n).toContain('Copertura revisione della coda:')
     expect(staffClient).not.toContain('innerHTML')
     const index = JSON.parse(read('dist/downloads/review-index.json'))
     expect(Object.keys(index).length).toBeGreaterThan(0)
@@ -275,7 +276,9 @@ describe('architectural contracts and invariants', () => {
     const render = read('scripts/landing/render.mjs')
     expect(render).toContain("/index.html?view=hub")
     expect(render).toContain('buildSiteFooterLinks(')
-    expect(htmlHelper).toContain('roadmap/index.html')
+    expect(htmlHelper).toContain('project/index.html')
+    expect(htmlHelper).toContain('resources/index.html')
+    expect(htmlHelper).toContain('rules/index.html')
 
     const homeCss = read('scripts/landing/home.css')
     expect(homeCss).toContain('.volumes a.level-open::after')
@@ -288,7 +291,8 @@ describe('architectural contracts and invariants', () => {
     expect(studioCss).toMatch(/\.vocab-flashcard\.is-flipped \.vocab-flashcard-inner\s*\{[^}]*rotateY\(180deg\)/s)
 
     const client = read('scripts/studio/client.js')
-    expect(client).toContain("sitePrefix+'roadmap/index.html'")
+    expect(client).toContain("sitePrefix+'project/index.html'")
+    expect(client).toContain("sitePrefix+'resources/index.html'")
     expect(client).toContain('../../anki-guide/index.html')
     expect(read('dist/en/a1/index.html')).not.toContain('level-rails')
 
@@ -303,8 +307,9 @@ describe('architectural contracts and invariants', () => {
       expect(content.length, page).toBeGreaterThan(1000)
       expect(content, page).not.toContain('innerHTML')
     }
-    expect(read('dist/index.html')).toContain('href="roadmap/index.html"')
-    expect(read('dist/en/index.html')).toContain('href="../roadmap/index.html"')
+    expect(read('dist/index.html')).toContain('href="project/index.html"')
+    expect(read('dist/en/index.html')).toContain('href="../project/index.html"')
+    expect(read('dist/project/index.html')).toContain('href="../roadmap/index.html"')
     expect(read('dist/en/a1/index.html')).toContain('roadmap/index.html')
   })
 
@@ -343,7 +348,7 @@ describe('architectural contracts and invariants', () => {
     expect(mission).not.toContain('id="license"')
     const missionMain = mission.match(/<main>[\s\S]*?<\/main>/)?.[0] || ''
     expect(missionMain).not.toContain('href="../api/index.html"')
-    expect(mission).toContain('href="../api/index.html"')
+    expect(read('dist/resources/index.html')).toContain('href="../api/index.html"')
     expect(mission).toContain('https://github.com/vesta-learning/poliglotta/blob/main/CONTRIBUTORS.md')
     expect(mission).toContain('https://github.com/vesta-learning/poliglotta/blob/main/CREDITS.md')
     expect(mission).not.toContain('ms-credits')
@@ -352,19 +357,20 @@ describe('architectural contracts and invariants', () => {
 
     const homeHtml = read('dist/index.html')
     const studioHtml = read('dist/en/a1/index.html')
+    const jsMatch = studioHtml.match(/src="\/assets\/(studio-client\.[a-f0-9]+\.js)"/)
+    const studioJs = jsMatch ? read('dist/assets/' + jsMatch[1]) : studioHtml
     for (const [label, html] of [
       ['dist/index.html', homeHtml],
-      ['dist/en/a1/index.html', studioHtml],
+      ['studio-client.js', studioJs],
     ]) {
-      expect(html, label).toContain('mission/index.html')
-      expect(html, label).toContain('licenses/index.html')
+      expect(html, label).toContain('project/index.html')
+      expect(html, label).toContain('resources/index.html')
+      expect(html, label).toContain('rules/index.html')
       expect(html, label).not.toContain('mission/index.html#license')
       expect(html, label).toContain('https://pierspad.com')
       expect(html, label).not.toContain('Poliglotta · GitHub')
     }
     expect(homeHtml).toContain('>GitHub<')
-    const jsMatch = studioHtml.match(/src="\/assets\/(studio-client\.[a-f0-9]+\.js)"/)
-    const studioJs = jsMatch ? read('dist/assets/' + jsMatch[1]) : studioHtml
     expect(studioJs).toContain('add(ghLink, "span", "GitHub")')
 
     const portal = read('scripts/studio/portal.js')
@@ -401,8 +407,9 @@ describe('architectural contracts and invariants', () => {
     expect(read('apps/admin/src/index.ts')).toContain("'/api/contrib/guide'")
     expect(read('apps/admin/src/index.ts')).toContain("'/api/me/contrib-token'")
     expect(read('apps/admin/src/index.ts')).toContain("'/api/reputation/ledger'")
-    expect(read('scripts/ui/account.js')).toContain('/api/me/contrib-token')
-    expect(read('scripts/ui/account.js')).toContain('Copia prompt Codex')
+    expect(read('scripts/ui/account-page-client.js')).toContain('/api/me/contrib-token')
+    expect(read('scripts/ui/account.js')).toContain('leaderboard/index.html')
+    expect(read('scripts/dev/leaderboard-page.mjs')).toContain('exportLeaderboardPage')
     expect(read('apps/site/public/llms.txt')).toContain('/api/contrib/guide')
     expect(read('apps/site/public/llms.txt')).toContain('CC-BY-4.0')
   })
@@ -438,7 +445,9 @@ it('separates CONTRIBUTORS.md and CREDITS.md, links both from Manifesto, and wir
   expect(contributors).toContain('CREDITS.md')
   const api = read('dist/api/index.html')
   const apiMain = api.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] || ''
-  for (const link of ['../index.html','../downloads/index.html','../roadmap/index.html']) expect(api).toContain('href="'+link+'"')
+  for (const link of ['../index.html','../resources/index.html','../project/index.html']) expect(api).toContain('href="'+link+'"')
+  expect(read('dist/resources/index.html')).toContain('href="../downloads/index.html"')
+  expect(read('dist/project/index.html')).toContain('href="../roadmap/index.html"')
   expect(apiMain).not.toContain('href="../downloads/index.html"')
   expect(apiMain).not.toContain('href="../roadmap/index.html"')
   expect(apiMain).toContain('https://github.com/vesta-learning/poliglotta/blob/main/apps/site/public/llms.txt')

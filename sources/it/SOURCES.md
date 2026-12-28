@@ -25,3 +25,9 @@ All original lesson explanations, examples, and exercises authored for Poliglott
 8. `it-negation-questions` — Negation with `non` & intonation questions *(req: `it-present-ere-ire`)*
 9. `it-ce-ci-sono` — Existence with `c'è` / `ci sono` *(req: `it-essere`, `it-articles`)*
 10. `it-numbers-time` — Numbers 0–100, clock time, days *(req: `it-essere`, `it-avere`)*
+
+## First A1 Pilot Lesson (Draft)
+
+- File: [`a1-pilot-lesson.json`](a1-pilot-lesson.json) (`id: it-essere`, `level: A1`, `status: draft`, `ready: false`, `license: CC-BY-4.0`)
+- Scope: subject pronouns & `essere` present tense, summary table, 4 original examples, 6 four-option MCQs with accepted variants and structured bilingual IT/EN feedback.
+- Remains **unpublished** (`ready: false` in `scripts/ui/courses.mjs`) pending human teacher review.

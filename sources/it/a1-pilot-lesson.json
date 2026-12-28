@@ -1,0 +1,315 @@
+{
+  "course": "it",
+  "id": "it-essere",
+  "framework": "CEFR A1–C2",
+  "level": "A1",
+  "cefrApprox": "A1",
+  "ready": false,
+  "status": "draft",
+  "license": "CC-BY-4.0",
+  "prerequisites": [
+    "it-pronouns"
+  ],
+  "title": {
+    "it": "Il verbo essere: identità, origine e descrizioni",
+    "en": "The verb essere (to be): identity, origin and descriptions"
+  },
+  "objective": {
+    "it": "Presentarsi, indicare provenienza e professione, e descrivere persone o oggetti al presente indicativo con essere.",
+    "en": "Introduce yourself, state origin and profession, and describe people or objects in the present indicative using essere."
+  },
+  "explanation": {
+    "it": "In italiano il verbo essere si coniuga in base alla persona del soggetto. Poiché la desinenza identifica già chi compie l'azione, il pronome soggetto (io, tu, lui/lei, noi, voi, loro) è spesso omesso tranne quando serve enfasi o contrasto. La forma di cortesia Lei si coniuga alla terza persona singolare (è).",
+    "en": "In Italian, the verb essere conjugates according to the grammatical person of the subject. Because the verb ending already identifies the subject, subject pronouns (io, tu, lui/lei, noi, voi, loro) are commonly omitted unless used for emphasis or contrast. The polite singular form Lei takes the third-person singular verb (è)."
+  },
+  "table": {
+    "headers": {
+      "it": [
+        "Pronome",
+        "Presente",
+        "Esempio"
+      ],
+      "en": [
+        "Pronoun",
+        "Present",
+        "Example"
+      ]
+    },
+    "rows": [
+      [
+        "io",
+        "sono",
+        "Sono di Bologna."
+      ],
+      [
+        "tu",
+        "sei",
+        "Sei uno studente?"
+      ],
+      [
+        "lui / lei / Lei",
+        "è",
+        "Lei è la direttrice."
+      ],
+      [
+        "noi",
+        "siamo",
+        "Siamo amici."
+      ],
+      [
+        "voi",
+        "siete",
+        "Siete pronti?"
+      ],
+      [
+        "loro",
+        "sono",
+        "Sono insegnanti."
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "text": "Sono Marco e sono di Torino.",
+      "gloss": {
+        "it": "Presentazione e origine con soggetto sottinteso (io).",
+        "en": "I am Marco and I am from Turin. (Implied subject io.)"
+      }
+    },
+    {
+      "text": "Anna è un'architetta molto attenta.",
+      "gloss": {
+        "it": "Professione e descrizione al femminile singolare.",
+        "en": "Anna is a very careful architect."
+      }
+    },
+    {
+      "text": "Noi siamo in ritardo, ma voi siete puntuali.",
+      "gloss": {
+        "it": "Uso esplicito di noi e voi per creare contrasto.",
+        "en": "We are late, but you (plural) are on time. (Explicit pronouns for contrast.)"
+      }
+    },
+    {
+      "text": "Le chiavi sono sul tavolo in cucina.",
+      "gloss": {
+        "it": "Terza persona plurale: si usa sono anche per gli oggetti.",
+        "en": "The keys are on the kitchen table. (Sono is shared by io and loro.)"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "type": "warning",
+      "it": "Non confondere è (verbo essere, con accento grave) ed e (congiunzione 'e').",
+      "en": "Do not confuse è (verb 'is', with grave accent) and e (conjunction 'and')."
+    },
+    {
+      "type": "tip",
+      "it": "Sia io sia loro usano sono: il contesto e l'eventuale pronome chiariscono il soggetto.",
+      "en": "Both io and loro use sono; context and optional pronouns clarify the subject."
+    }
+  ],
+  "items": [
+    {
+      "id": "it-a1-essere-01",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli la forma corretta: «Io ___ di Napoli.»",
+        "en": "Choose the correct form: \"Io ___ di Napoli.\""
+      },
+      "options": [
+        "sono",
+        "sei",
+        "è",
+        "siamo"
+      ],
+      "answer": "sono",
+      "acceptedVariants": [
+        "sono"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Con la prima persona singolare (io) si usa sempre sono.",
+          "why": "«sono» corrisponde a io (e alla terza plurale loro).",
+          "contrast": "sei è seconda singolare (tu), è è terza singolare, siamo è prima plurale (noi).",
+          "tip": "Nelle frasi quotidiane puoi dire direttamente «Sono di Napoli.»."
+        },
+        "en": {
+          "rule": "The first-person singular (io) always takes sono.",
+          "why": "\"sono\" matches io (and third-person plural loro).",
+          "contrast": "sei is 2nd singular (tu), è is 3rd singular, siamo is 1st plural (noi).",
+          "tip": "In everyday speech you can simply say \"Sono di Napoli.\"."
+        }
+      }
+    },
+    {
+      "id": "it-a1-essere-02",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli la forma corretta: «Dottor Rossi, Lei ___ molto gentile.»",
+        "en": "Choose the correct form: \"Dottor Rossi, Lei ___ molto gentile.\""
+      },
+      "options": [
+        "è",
+        "sei",
+        "siete",
+        "sono"
+      ],
+      "answer": "è",
+      "acceptedVariants": [
+        "è"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Il pronome di cortesia Lei richiede la terza persona singolare.",
+          "why": "Con Lei si usa «è», come con lui e lei.",
+          "contrast": "sei si usa con tu informale; siete è seconda plurale.",
+          "tip": "Ricorda l'accento grave su è per distinguerla dalla congiunzione e."
+        },
+        "en": {
+          "rule": "The formal singular pronoun Lei takes the third-person singular verb.",
+          "why": "Lei uses \"è\", matching lui and lei.",
+          "contrast": "sei is for informal tu; siete is second-person plural.",
+          "tip": "Keep the grave accent on è so it is distinct from the conjunction e ('and')."
+        }
+      }
+    },
+    {
+      "id": "it-a1-essere-03",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli la forma corretta: «Marta e Luca ___ studenti di musica.»",
+        "en": "Choose the correct form: \"Marta e Luca ___ studenti di musica.\""
+      },
+      "options": [
+        "sono",
+        "è",
+        "siamo",
+        "siete"
+      ],
+      "answer": "sono",
+      "acceptedVariants": [
+        "sono"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Due persone coordinate (Marta e Luca = loro) richiedono la terza plurale.",
+          "why": "La terza persona plurale di essere è «sono».",
+          "contrast": "è è singolare; siamo include chi parla (noi); siete si rivolge agli ascoltatori (voi).",
+          "tip": "Sostituisci il soggetto con un pronome (loro) per verificare la desinenza."
+        },
+        "en": {
+          "rule": "Two coordinated people (Marta and Luca = loro) require third-person plural.",
+          "why": "The third-person plural present of essere is \"sono\".",
+          "contrast": "è is singular; siamo includes the speaker (noi); siete addresses listeners (voi).",
+          "tip": "Mentally replace the subject with loro to confirm agreement."
+        }
+      }
+    },
+    {
+      "id": "it-a1-essere-04",
+      "type": "mcq",
+      "prompt": {
+        "it": "Completa la domanda: «Tu ___ pronto per la lezione?»",
+        "en": "Complete the question: \"Tu ___ pronto per la lezione?\""
+      },
+      "options": [
+        "sei",
+        "è",
+        "sono",
+        "siete"
+      ],
+      "answer": "sei",
+      "acceptedVariants": [
+        "sei"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Con tu si usa sempre sei; nelle domande l'ordine resta invariato.",
+          "why": "«sei» è la seconda persona singolare di essere.",
+          "contrast": "siete è per più persone (voi); è è terza singolare; sono è io o loro.",
+          "tip": "In italiano basta l'intonazione ascendente (e il ?) per formare una domanda."
+        },
+        "en": {
+          "rule": "Informal singular tu always takes sei; word order stays unchanged in questions.",
+          "why": "\"sei\" is the second-person singular present of essere.",
+          "contrast": "siete addresses multiple people (voi); è is 3rd singular; sono is io or loro.",
+          "tip": "Rising intonation (and ?) turns a statement directly into a yes/no question."
+        }
+      }
+    },
+    {
+      "id": "it-a1-essere-05",
+      "type": "mcq",
+      "prompt": {
+        "it": "Scegli la frase scritta correttamente.",
+        "en": "Choose the correctly written sentence."
+      },
+      "options": [
+        "Il treno è veloce e silenzioso.",
+        "Il treno e veloce è silenzioso.",
+        "Il treno e veloce e silenzioso.",
+        "Il treno è veloce è silenzioso."
+      ],
+      "answer": "Il treno è veloce e silenzioso.",
+      "acceptedVariants": [
+        "Il treno è veloce e silenzioso."
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Usa è con accento come verbo ed e senza accento per unire due aggettivi.",
+          "why": "Il primo slot è il verbo «è»; il secondo unisce «veloce» e «silenzioso».",
+          "contrast": "Invertire o duplicare l'accento confonde verbo e congiunzione.",
+          "tip": "Prova a sostituire con era: dove funziona era serve l'accento (è)."
+        },
+        "en": {
+          "rule": "Use accented è for the verb ('is') and unaccented e to join two adjectives ('and').",
+          "why": "The first slot needs the verb \"è\"; the second links \"veloce\" and \"silenzioso\".",
+          "contrast": "Swapping or repeating the accent confuses verb and conjunction.",
+          "tip": "Test with 'was' (era): if it fits, write è with an accent."
+        }
+      }
+    },
+    {
+      "id": "it-a1-essere-06",
+      "type": "mcq",
+      "prompt": {
+        "it": "Completa: «Giulia e io ___ nella stessa squadra.»",
+        "en": "Complete: \"Giulia e io ___ nella stessa squadra.\""
+      },
+      "options": [
+        "siamo",
+        "siete",
+        "sono",
+        "è"
+      ],
+      "answer": "siamo",
+      "acceptedVariants": [
+        "siamo"
+      ],
+      "feedback": {
+        "it": {
+          "rule": "Un'altra persona più io equivale a noi (prima persona plurale).",
+          "why": "Con noi si usa sempre «siamo».",
+          "contrast": "siete corrisponde a voi; sono a io o loro; è alla terza singolare.",
+          "tip": "Quando il soggetto include «io» insieme ad altri, coniuga sempre alla forma noi."
+        },
+        "en": {
+          "rule": "Another person plus io equals noi (first-person plural).",
+          "why": "First-person plural always takes \"siamo\".",
+          "contrast": "siete is voi; sono is io or loro; è is third-person singular.",
+          "tip": "Whenever a compound subject includes io, conjugate for noi."
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "authorship": "Original Poliglotta draft authored for CC BY 4.0 publication pending human teacher review.",
+    "references": [
+      "Council of Europe — CEFR Companion Volume (A1 descriptors only)",
+      "FrequencyWords Italian (frequency reference only; zero copied definitions)"
+    ],
+    "humanReviewed": false
+  }
+}

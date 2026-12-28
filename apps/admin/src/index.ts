@@ -50,6 +50,7 @@ import {
   handleVoteContribSubmission,
 } from './routes/contributions.ts'
 import {
+  handleAdminRecomputeXp,
   handleCastVote,
   handleGetMyLedger,
   handleGetMyReputation,
@@ -59,10 +60,12 @@ import {
 } from './routes/reputation.ts'
 import {
   handleAdminDeleteUser,
+  handleAdminDeleteUserProgress,
   handleAdminGetUserActivity,
   handleAdminListUsers,
   handleAdminSetUserRole,
   handleCreateContributorTranslatorToken,
+  handleDeleteProgress,
   handleGetMe,
   handleGetProgress,
   handleLeaderboard,
@@ -83,19 +86,28 @@ function ottieniStorage(env: Env & { GITHUB_TOKEN?: string; GITHUB_REPO?: string
   return new FsBackend()
 }
 
+function isAllowedOrigin(origin: string): boolean {
+  return /^https:\/\/(www\.)?poliglotta\.org$/.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1):[0-9]+$/.test(origin)
+}
+
 async function autentica(req: Request, db: D1Database) {
   const authHeader = req.headers.get('Authorization')
   const cookieHeader = req.headers.get('Cookie')
   let token: string | null = null
+  let authMethod: 'bearer' | 'cookie' | null = null
 
   if (authHeader?.startsWith('Bearer ')) {
     token = authHeader.slice(7).trim()
+    authMethod = 'bearer'
   } else if (cookieHeader) {
-    const match = cookieHeader.match(/session=([^;]+)/)
-    if (match) token = match[1]!
+    const match = cookieHeader.match(/(?:^|;\s*)session=([^;]+)/)
+    if (match) {
+      token = match[1]!.trim()
+      authMethod = 'cookie'
+    }
   }
 
-  if (!token) return null
+  if (!token || !authMethod) return null
 
   const row = await db.prepare(
     'SELECT u.id, u.email, u.ruolo, u.trusted, s.expires_at FROM sessioni s JOIN utenti u ON s.user_id = u.id WHERE s.token = ? AND u.id NOT IN (SELECT editor FROM suspended_editors)',
@@ -110,6 +122,7 @@ async function autentica(req: Request, db: D1Database) {
   if (!row || !(Date.parse(row.expires_at) > Date.now())) return null
   return {
     sessionToken: token,
+    authMethod,
     user: {
       id: row.id,
       email: row.email,
@@ -125,10 +138,15 @@ type Runtime = Env & { GITHUB_TOKEN?: string; GITHUB_REPO?: string; STORAGE?: Co
 export default {
   async fetch(req: Request, env: Runtime): Promise<Response> {
     const response = await dispatch(req, env)
+    const path = new URL(req.url).pathname
     response.headers.set('X-Content-Type-Options', 'nosniff')
+    response.headers.set('X-Frame-Options', 'DENY')
     response.headers.set('Referrer-Policy', 'no-referrer')
+    if (path.startsWith('/api/') && !response.headers.has('Cache-Control')) {
+      response.headers.set('Cache-Control', 'no-store')
+    }
     const origin = req.headers.get('Origin')
-    if (origin && (/^https:\/\/(www\.)?poliglotta\.org$/.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1):[0-9]+$/.test(origin))) {
+    if (origin && isAllowedOrigin(origin)) {
       response.headers.set('Access-Control-Allow-Origin', origin)
       response.headers.append('Vary', 'Origin')
     }
@@ -217,6 +235,17 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     const auth = await autentica(req, env.DB)
     const utente = auth?.user ?? null
     const sessionToken = auth?.sessionToken ?? null
+
+    // CSRF guard: block cross-origin state-changing requests authenticated solely via cookie.
+    if (
+      auth?.authMethod === 'cookie' &&
+      (method === 'POST' || method === 'PUT' || method === 'PATCH' || method === 'DELETE')
+    ) {
+      const origin = req.headers.get('Origin')
+      if (origin && origin !== url.origin && !isAllowedOrigin(origin)) {
+        return Response.json({ error: 'Origine non autorizzata' }, { status: 403 })
+      }
+    }
 
     if (path.startsWith('/api/editorial')) {
       if (!utente) return Response.json({ error: 'Login richiesto' }, { status: 401 })
@@ -354,6 +383,10 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       return await handleSaveProgress(req, env.DB, utente)
     }
+    if (path === '/api/me/progress' && method === 'DELETE') {
+      if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+      return await handleDeleteProgress(env.DB, utente)
+    }
     if (path === '/api/me/translator-token' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       return await handleCreateContributorTranslatorToken(req, env.DB, utente)
@@ -401,6 +434,12 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       }
       return Response.json({ error: 'Endpoint contrib non trovato' }, { status: 404 })
     }
+    if (path === '/api/admin/recompute-xp' && method === 'POST') {
+      if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+      const gate = await requireAdminZeroTrust(req, env, utente, sessionToken)
+      if (gate) return gate
+      return await handleAdminRecomputeXp(req, env.DB, utente)
+    }
     if (path === '/api/admin/users' && method === 'GET') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       return await handleAdminListUsers(req, env.DB, utente)
@@ -409,6 +448,13 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     if (userActivityMatch && method === 'GET') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       return await handleAdminGetUserActivity(userActivityMatch[1]!, env.DB, utente)
+    }
+    const userProgressDeleteMatch = path.match(/^\/api\/admin\/users\/([a-zA-Z0-9_-]+)\/progress$/)
+    if (userProgressDeleteMatch && method === 'DELETE') {
+      if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+      const gate = await requireAdminZeroTrust(req, env, utente, sessionToken)
+      if (gate) return gate
+      return await handleAdminDeleteUserProgress(userProgressDeleteMatch[1]!, env.DB, utente)
     }
     const userDeleteMatch = path.match(/^\/api\/admin\/users\/([a-zA-Z0-9_-]+)$/)
     if (userDeleteMatch && method === 'DELETE') {
@@ -521,6 +567,8 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     // API Voti, Reputazione e Revisione linguistica
     if (path === '/api/votes' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+      const rl = await checkRateLimit(env.DB, 'votes', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX)
+      if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
       return await handleCastVote(req, env.DB, utente)
     }
     if (path === '/api/reputation/me' && method === 'GET') {
@@ -543,13 +591,15 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     }
     if (path === '/api/review/verdict' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+      const rl = await checkRateLimit(env.DB, 'review-verdict', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX)
+      if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
       return await handleTeacherVerdict(req, env.DB, utente)
     }
 
-    // Unified single-domain UX: redirect legacy Worker HTML dashboard routes to poliglotta.org/staff/.
+    // Unified single-domain UX: redirect legacy Worker HTML dashboard routes to poliglotta.org/dashboard/.
     if (path === '/' || path === '/admin' || path === '/admin/') {
       const siteOrigin = (env.SITE_ORIGIN || 'https://poliglotta.org').replace(/\/+$/, '')
-      return new Response(null, { status: 302, headers: { Location: `${siteOrigin}/staff/` } })
+      return new Response(null, { status: 302, headers: { Location: `${siteOrigin}/dashboard/` } })
     }
 
     return Response.json({ error: 'Endpoint non trovato' }, { status: 404 })

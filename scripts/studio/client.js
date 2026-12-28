@@ -10,8 +10,8 @@ import {renderRichBlocks, createAudioButton, setPronunciations} from './rich-con
 import {renderSourcesBlock} from './rich-content.js'
 import {COURSE_CATALOG, COURSE_LABEL_I18N, COURSE_SOON_I18N, courseBaseLabel} from '../ui/courses.mjs'
 import {STORAGE_KEYS, getApiOrigin, readSessionToken, readWindowFallback, writeWindowFallback, readReadingSettings, readUiLang, writeUiLang} from '../ui/storage.js'
-import {API_LABELS, CONTRIBUTE_LABELS, LICENSE_LABELS} from '../ui/footer-copy.mjs'
-import {MISSING_LABEL_I18N} from '../ui/locales-meta.js'
+import {LICENSE_LABELS, PROJECT_LABELS, RESOURCES_LABELS, RULES_LABELS} from '../ui/footer-copy.mjs'
+import {MISSING_LABEL_I18N, SKIP_LINK_I18N} from '../ui/locales-meta.js'
 import {UI_STRINGS, CONTRIBUTE_CTA, SNACKBAR_MESSAGES} from './ui-strings.js'
 import {renderLevelHub, renderAssessmentsView, renderVocabularyView, renderListeningView, readFlagMap, saveFlagMap} from './level-hub.js'
 import {journal, downloadJSON} from './contributions.js'
@@ -403,45 +403,41 @@ function svgIcon(tag,attrs,children){
 const downloads=add(document.body,'footer','','site-footer')
 const footerLinks=add(downloads,'div','','footer-links')
 const footerSep=()=>{const s=add(footerLinks,'span','','footer-sep');s.setAttribute('aria-hidden','true');return s}
+const projLink=add(footerLinks,'a','','footer-link')
+projLink.href=sitePrefix+'project/index.html'
+projLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['circle',{cx:'12',cy:'12',r:'9'}],['polygon',{points:'16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'}]]))
+const projLinkText=add(projLink,'span',PROJECT_LABELS.it)
+const resLink=add(footerLinks,'a','','footer-link')
+resLink.href=sitePrefix+'resources/index.html'
+resLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['ellipse',{cx:'12',cy:'5',rx:'8',ry:'3'}],['path',{d:'M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3'}]]))
+const resLinkText=add(resLink,'span',RESOURCES_LABELS.it)
+footerSep()
+const rulesLink=add(footerLinks,'a','','footer-link')
+rulesLink.href=sitePrefix+'rules/index.html'
+rulesLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'}],['polyline',{points:'14 2 14 8 20 8'}],['line',{x1:'8',y1:'13',x2:'16',y2:'13'}],['line',{x1:'8',y1:'17',x2:'13',y2:'17'}]]))
+const rulesLinkText=add(rulesLink,'span',RULES_LABELS.it)
+const licenseLink=add(footerLinks,'a','','footer-link')
+licenseLink.href=sitePrefix+'licenses/index.html'
+licenseLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'}],['path',{d:'m9 12 2 2 4-4'}]]))
+const licenseLinkText=add(licenseLink,'span',LICENSE_LABELS.it)
+footerSep()
 const ghLink=add(footerLinks,'a','','footer-link')
 ghLink.href='https://github.com/vesta-learning/poliglotta'
 ghLink.target='_blank';ghLink.rel='noopener noreferrer'
 ghLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'currentColor'},[['path',{d:'M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z'}]]))
 add(ghLink,'span','GitHub')
-const rmLink=add(footerLinks,'a','','footer-link')
-rmLink.href=sitePrefix+'roadmap/index.html'
-rmLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['rect',{x:'3',y:'4',width:'5',height:'16',rx:'1.2'}],['rect',{x:'9.5',y:'4',width:'5',height:'11',rx:'1.2'}],['rect',{x:'16',y:'4',width:'5',height:'14',rx:'1.2'}]]))
-add(rmLink,'span','Roadmap')
-const msLink=add(footerLinks,'a','','footer-link')
-msLink.href=sitePrefix+'mission/index.html'
-msLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['circle',{cx:'12',cy:'12',r:'9'}],['polygon',{points:'16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'}]]))
-add(msLink,'span','Manifesto')
-footerSep()
-const dlLink=add(footerLinks,'a','','footer-link')
-dlLink.href=isHttp?resolveFromLevel(courseMeta.downloadsHref):courseMeta.downloadsHref
-dlLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}]]))
-const dlLinkText=add(dlLink,'span','Download & Dataset')
-const apiLink=add(footerLinks,'a','','footer-link')
-apiLink.href=sitePrefix+'api/index.html'
-apiLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'m8 6-6 6 6 6'}],['path',{d:'m16 6 6 6-6 6'}],['path',{d:'m14 4-4 16'}]]))
-const apiLinkText=add(apiLink,'span',API_LABELS.it)
-const contributeLink=add(footerLinks,'a','','footer-link')
-contributeLink.href=sitePrefix+'contribute/index.html'
-contributeLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['ellipse',{cx:'12',cy:'5',rx:'8',ry:'3'}],['path',{d:'M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3'}]]))
-const contributeText=add(contributeLink,'span',CONTRIBUTE_LABELS.it)
-footerSep()
-const licenseLink=add(footerLinks,'a','','footer-link')
-licenseLink.href=sitePrefix+'licenses/index.html'
-licenseLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round'},[['path',{d:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'}],['path',{d:'m9 12 2 2 4-4'}]]))
-const licenseLinkText=add(licenseLink,'span',LICENSE_LABELS.it)
-const authorLink=add(footerLinks,'a','','footer-link')
+const footerCredit=add(downloads,'div','','footer-credit')
+const authorLink=add(footerCredit,'a','','footer-credit-author')
 authorLink.href='https://pierspad.com'
 authorLink.target='_blank';authorLink.rel='noopener noreferrer'
 const authorImg=add(authorLink,'img','','footer-avatar')
 authorImg.src=sitePrefix+'pierspad.webp'
 authorImg.alt=''
-authorImg.width=18;authorImg.height=18;authorImg.loading='lazy'
+authorImg.width=16;authorImg.height=16;authorImg.loading='lazy'
 add(authorLink,'span','pierspad')
+const creditDot=add(footerCredit,'span','·')
+creditDot.setAttribute('aria-hidden','true')
+add(footerCredit,'span','Open source (MIT & CC BY 4.0)')
 const snapshotName='poliglotta-'+(courseCode==='en'?'':courseCode+'-')+code+'.json'
 const exportBackup=()=>exportFile(snapshotName,backup(state,code,courseCode,readFlagMap(vocabKey)),'application/json')
 
@@ -2333,11 +2329,13 @@ function render() {
   main.dataset.page=state.page
   main.dataset.agentPage=state.page
   document.documentElement.lang = state.lang
+  const skipEl=document.querySelector('.skip-link')
+  if(skipEl)skipEl.textContent=SKIP_LINK_I18N[state.lang]||SKIP_LINK_I18N.en
   document.documentElement.dataset.uiLang = selectedUi
-  apiLinkText.textContent = API_LABELS[selectedUi]
-  contributeText.textContent = CONTRIBUTE_LABELS[selectedUi]
-  licenseLinkText.textContent = LICENSE_LABELS[selectedUi]
-  dlLinkText.textContent = data.localeUi?.[selectedUi]?.downloads || 'Download & Dataset'
+  projLinkText.textContent = PROJECT_LABELS[selectedUi] || PROJECT_LABELS.it
+  resLinkText.textContent = RESOURCES_LABELS[selectedUi] || RESOURCES_LABELS.it
+  rulesLinkText.textContent = RULES_LABELS[selectedUi] || RULES_LABELS.it
+  licenseLinkText.textContent = LICENSE_LABELS[selectedUi] || LICENSE_LABELS.it
   window.dispatchEvent(new CustomEvent('poliglotta:lang',{detail:selectedUi}))
   const onHub=state.page==='hub'
   const onMap=state.page==='map'

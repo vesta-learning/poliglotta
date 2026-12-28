@@ -54,6 +54,24 @@ export const MISSING_LABEL_I18N = {
   zh: '缺少翻译',
 }
 
+export const SKIP_LINK_I18N = {
+  it: 'Salta al contenuto',
+  en: 'Skip to main content',
+  de: 'Zum Inhalt springen',
+  es: 'Saltar al contenido',
+  fr: 'Aller au contenu',
+  pt: 'Ir para o conteúdo',
+  nl: 'Naar inhoud springen',
+  pl: 'Przejdź do treści',
+  ru: 'Перейти к содержимому',
+  tr: 'İçeriğe geç',
+  ar: 'انتقل إلى المحتوى',
+  hi: 'मुख्य सामग्री पर जाएं',
+  ja: '本文へスキップ',
+  ko: '본문으로 건너뛰기',
+  zh: '跳至主要内容',
+}
+
 export function langDisplay(code, native) {
   const eng = LANG_EN_NAMES[code]
   return eng && eng.toLowerCase() !== String(native).toLowerCase() ? `${native} · ${eng}` : native

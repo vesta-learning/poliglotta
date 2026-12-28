@@ -16,7 +16,7 @@ import {
   type AuthUser,
   type UserRole,
 } from '../lib/http.ts'
-import { fetchUserActivityBundle, fetchUsersWithReputation } from '../lib/user-queries.ts'
+import { countUsers, fetchUserActivityBundle, fetchUsersWithReputation } from '../lib/user-queries.ts'
 
 export { USER_ROLES }
 export type { AuthUser, UserRole }
@@ -43,6 +43,7 @@ const MAX_PROGRESS_BYTES = 500 * 1024
 // Stored byte cap after PGZ1 deflate compression: bounds D1 even at 2,000 accounts (2,000 * 64 KiB ~= 131 MB).
 const MAX_STORED_PROGRESS_BYTES = 64 * 1024
 const USERNAME_RE = /^[a-z0-9_-]{3,30}$/
+export const FORBIDDEN_USERNAME_CHARS_RE = /[\u0000-\u001f\u007f\ufeff\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069]/
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function isValidHttpsUrl(value: string): boolean {
@@ -68,6 +69,10 @@ function parseOptionalUrl(
   }
   let trimmed = value.trim()
   if (!trimmed) return { ok: true, value: null }
+  // Reject protocol-relative URLs (e.g. //evil.example.org/payload)
+  if (trimmed.startsWith('//')) {
+    return { ok: false, error: `${field} deve essere un URL https:// valido` }
+  }
   // Reject explicit non-https schemes (e.g. http:, javascript:, data:)
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
     if (!/^https:\/\//i.test(trimmed)) {
@@ -96,7 +101,14 @@ export async function handleRegister(req: Request, env: Env): Promise<Response> 
     return Response.json({ error: 'JSON non valido' }, { status: 400 })
   }
 
-  const username = typeof body.username === 'string' ? body.username.trim().toLowerCase() : ''
+  const rawUsername = typeof body.username === 'string' ? body.username : ''
+  if (FORBIDDEN_USERNAME_CHARS_RE.test(rawUsername)) {
+    return Response.json(
+      { error: 'Username non valido: usare 3-30 caratteri (a-z, 0-9, _, -)' },
+      { status: 400 },
+    )
+  }
+  const username = rawUsername.trim().toLowerCase()
   const rawEmail = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
   const password = typeof body.password === 'string' ? body.password : ''
 
@@ -178,7 +190,14 @@ export async function handleRecoverAccount(req: Request, env: Env): Promise<Resp
   if (!body) {
     return Response.json({ error: 'JSON non valido' }, { status: 400 })
   }
-  const username = typeof body.username === 'string' ? body.username.trim().toLowerCase() : ''
+  const rawUsername = typeof body.username === 'string' ? body.username : ''
+  if (FORBIDDEN_USERNAME_CHARS_RE.test(rawUsername)) {
+    return Response.json(
+      { error: 'Username non valido: usare 3-30 caratteri (a-z, 0-9, _, -)' },
+      { status: 400 },
+    )
+  }
+  const username = rawUsername.trim().toLowerCase()
   const rawCode = typeof body.recovery_code === 'string' ? body.recovery_code : ''
   const newPassword = typeof body.new_password === 'string' ? body.new_password : ''
   if (!USERNAME_RE.test(username) || !rawCode.trim()) {
@@ -491,6 +510,27 @@ export async function handleGetProgress(db: D1Database, utente: AuthUser): Promi
   return Response.json({ payload: parsed, updated_at: row.updated_at })
 }
 
+export async function handleDeleteProgress(db: D1Database, utente: AuthUser): Promise<Response> {
+  await db.prepare('DELETE FROM user_progress WHERE user_id = ?').bind(utente.id).run()
+  return Response.json({ ok: true, cleared: true })
+}
+
+export async function handleAdminDeleteUserProgress(
+  userId: string,
+  db: D1Database,
+  utente: AuthUser,
+): Promise<Response> {
+  if (!hasRole(utente, 'admin')) {
+    return Response.json({ error: 'Permessi admin richiesti' }, { status: 403 })
+  }
+  const target = await db.prepare('SELECT id FROM utenti WHERE id = ?').bind(userId).first<{ id: string }>()
+  if (!target) {
+    return Response.json({ error: 'Utente non trovato' }, { status: 404 })
+  }
+  await db.prepare('DELETE FROM user_progress WHERE user_id = ?').bind(userId).run()
+  return Response.json({ ok: true, id: userId, cleared: true })
+}
+
 export async function handleSaveProgress(
   req: Request,
   db: D1Database,
@@ -503,10 +543,14 @@ export async function handleSaveProgress(
     return Response.json({ error: 'JSON non valido' }, { status: 400 })
   }
 
-  const value =
-    body && typeof body === 'object' && !Array.isArray(body) && 'payload' in body
-      ? (body as Record<string, unknown>).payload
-      : body
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return Response.json({ error: 'JSON non valido' }, { status: 400 })
+  }
+
+  const value = 'payload' in body ? (body as Record<string, unknown>).payload : body
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return Response.json({ error: 'Payload progress non valido' }, { status: 400 })
+  }
 
   if (value === undefined) {
     return Response.json({ error: 'payload richiesto' }, { status: 400 })
@@ -639,24 +683,55 @@ export async function handleAdminListUsers(
 
   const url = new URL(req.url)
   const q = url.searchParams.get('q')?.trim().toLowerCase() ?? ''
-  const results = await fetchUsersWithReputation(db, { q, limit: 200 })
+  const rawPage = Number(url.searchParams.get('page') ?? '1')
+  const rawLimit = Number(url.searchParams.get('limit') ?? '20')
+  const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1
+  const limit = Number.isFinite(rawLimit) && rawLimit >= 1 ? Math.min(200, Math.floor(rawLimit)) : 20
+  const offset = (page - 1) * limit
+  const [results, total] = await Promise.all([
+    fetchUsersWithReputation(db, { q, limit, offset }),
+    countUsers(db, { q }),
+  ])
 
   const isAdminCaller = hasRole(utente, 'admin')
   return Response.json(
     {
-      users: await Promise.all(results.map(async (row) => ({
-        id: row.id,
-        username: row.username ?? null,
-        ...(isAdminCaller ? { email: row.email } : {}),
-        ruolo: row.ruolo,
-        trusted: Boolean(row.trusted),
-        public_profile: Boolean(row.public_profile),
-        suspended: Boolean(row.suspended),
-        xp: Number(row.xp) || 0,
-        level: Number(row.level) || 1,
-        created_at: row.created_at,
-        ruoli: await assignedRoles(db, row),
-      }))),
+      users: await Promise.all(results.map(async (row) => {
+        let languages: { studying: string[]; known: string[] } | null = null
+        if (row.studying) {
+          try {
+            languages = {
+              studying: JSON.parse(row.studying),
+              known: JSON.parse(row.known || '[]'),
+            }
+          } catch {
+            languages = null
+          }
+        }
+        return {
+          id: row.id,
+          username: row.username ?? null,
+          ...(isAdminCaller ? { email: row.email } : {}),
+          ruolo: row.ruolo,
+          trusted: Boolean(row.trusted),
+          public_profile: Boolean(row.public_profile),
+          bio: row.bio ?? null,
+          website_url: row.website_url ?? null,
+          github_url: row.github_url ?? null,
+          linkedin_url: row.linkedin_url ?? null,
+          avatar_px: row.avatar_px ?? null,
+          languages,
+          suspended: Boolean(row.suspended),
+          xp: Number(row.xp) || 0,
+          level: Number(row.level) || 1,
+          created_at: row.created_at,
+          ruoli: await assignedRoles(db, row),
+        }
+      })),
+      total,
+      page,
+      page_size: limit,
+      total_pages: Math.max(1, Math.ceil(total / limit)),
     },
     { headers: { 'Cache-Control': 'no-store' } },
   )
@@ -684,15 +759,12 @@ export async function handleAdminSetUserRole(
   const ruolo = ruoli.at(-1)!
   const target = await db.prepare('SELECT id, ruolo FROM utenti WHERE id = ?').bind(userId).first<{ id: string; ruolo: string }>()
   if (!target) return Response.json({ error: 'Utente non trovato' }, { status: 404 })
-  if (userId === utente.id && !ruoli.includes('admin')) {
-    const adminCount = await db
-      .prepare(
-        "SELECT COUNT(*) AS n FROM utenti u WHERE (u.ruolo = 'admin' OR EXISTS (SELECT 1 FROM user_roles ur WHERE ur.user_id = u.id AND ur.role = 'admin')) AND NOT EXISTS (SELECT 1 FROM suspended_editors s WHERE s.editor = u.id)",
-      )
-      .first<{ n: number }>()
-    if ((Number(adminCount?.n) || 0) <= 1) {
-      return Response.json({ error: 'Impossibile rimuovere il ruolo admin dall’unico amministratore attivo' }, { status: 400 })
-    }
+  const targetRoles = await assignedRoles(db, { id: target.id, ruolo: target.ruolo as UserRole })
+  if (targetRoles.includes('admin') && !ruoli.includes('admin')) {
+    return Response.json({ error: 'Il ruolo admin non può essere rimosso' }, { status: 400 })
+  }
+  if (!targetRoles.includes('admin') && ruoli.includes('admin')) {
+    return Response.json({ error: 'Il ruolo admin è riservato e non può essere assegnato' }, { status: 400 })
   }
   await db.batch([
     db.prepare('UPDATE utenti SET ruolo = ? WHERE id = ?').bind(ruolo, userId),

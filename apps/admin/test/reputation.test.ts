@@ -1,5 +1,12 @@
 import { expect, test } from 'vitest'
-import { clampCredibility, computeLevel } from '../src/routes/reputation.ts'
+import {
+  clampCredibility,
+  clampElo,
+  computeChainedTrustUpdates,
+  computeLevel,
+  eloVoteWeight,
+} from '@poliglotta/core'
+import worker from '../src/index.ts'
 import { createTestDb, createWorkerCaller } from './helpers.ts'
 
 function fixture() {
@@ -217,8 +224,14 @@ test('teacher ground-truth verdicts settle aligned/misaligned voters and clamp c
   await call('/api/votes', { token: 'tok-student-hi', body: { record_id: 'q-e', vote: 'good' } })
   await call('/api/votes', { token: 'tok-student-lo', body: { record_id: 'q-e', vote: 'bad' } })
 
-  const verdictEditRes = await call('/api/review/verdict', {
+  const editorVerdictRes = await call('/api/review/verdict', {
     token: 'tok-editor-1',
+    body: { record_id: 'q-e', verdict: 'edited', edited_payload: '{"fix":true}', note: 'Corretto refuso' },
+  })
+  expect(editorVerdictRes.status).toBe(403)
+
+  const verdictEditRes = await call('/api/review/verdict', {
+    token: 'tok-teacher-1',
     body: { record_id: 'q-e', verdict: 'edited', edited_payload: '{"fix":true}', note: 'Corretto refuso' },
   })
   expect(verdictEditRes.status).toBe(201)
@@ -375,13 +388,14 @@ test('RBAC enforces 401 unauthenticated and 403 for non-reviewers, and admin HTM
     expect((await call('/api/review/queue', { token: tok })).status).toBe(200)
   }
 
-  // Worker /admin redirects to unified /staff/ which includes Revisione linguistica without innerHTML
+  // Worker /admin redirects to unified /dashboard/ which includes Revisione linguistica without innerHTML
   const redir = await call('/admin')
   expect(redir.status).toBe(302)
-  expect(redir.headers.get('Location')).toBe('https://poliglotta.org/staff/')
+  expect(redir.headers.get('Location')).toBe('https://poliglotta.org/dashboard/')
   const { readFileSync } = await import('node:fs')
   const staffSrc = readFileSync('scripts/ui/staff-page-client.js', 'utf8')
-  expect(staffSrc).toContain('Revisione linguistica')
+  const staffI18n = readFileSync('scripts/ui/staff-i18n.js', 'utf8')
+  expect(staffSrc + '\n' + staffI18n).toContain('Revisione linguistica')
   expect(staffSrc).not.toContain('innerHTML')
 
   sql.close()
@@ -555,5 +569,99 @@ test('multiple roles take one highest weight and own verdicts do not reward the 
   const queue = await (await call('/api/review/queue', { token })).json()
   expect(updated.items).toMatchObject([{ record_id: 'own', reliability_score: 29, good_weight: 0, correct_verdicts: 0, wrong_verdicts: 1 }])
   expect(queue.queue).toMatchObject([{ record_id: 'own', reliability_score: 29, good_weight: 0, correct_verdicts: 0, wrong_verdicts: 1 }])
+  sql.close()
+})
+
+test('Elo and voting abuse vectors: rate limiting, rating bounds, neutral cleanup, and collusion caps', async () => {
+  const { sql, DB } = createTestDb()
+  sql
+    .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES ('t-rl', 'trl@example.org', 'hash', 'teacher', 1, '2026-01-01T00:00:00.000Z')")
+    .run()
+  sql.prepare("INSERT INTO sessioni VALUES ('tok-t-rl', 't-rl', '2099-01-01T00:00:00.000Z')").run()
+
+  // Extreme / non-integer / NaN-equivalent ratings are rejected
+  const call = createWorkerCaller(DB)
+  for (const bad of [0, 6, -5, 4.5, '5', true]) {
+    const res = await call('/api/votes', {
+      token: 'tok-t-rl',
+      body: { record_id: 'q-bad-rating', vote: 'good', rating: bad },
+    })
+    expect(res.status).toBe(400)
+  }
+
+  // Neutral withdrawal removes both question_votes and vote_ratings rows
+  expect((await call('/api/votes', { token: 'tok-t-rl', body: { record_id: 'q-wd', vote: 'bad', rating: 1 } })).status).toBe(200)
+  expect(sql.prepare("SELECT COUNT(*) AS n FROM vote_ratings WHERE record_id = 'q-wd' AND user_id = 't-rl'").get()?.n).toBe(1)
+  expect((await call('/api/votes', { token: 'tok-t-rl', body: { record_id: 'q-wd', vote: 'neutral', rating: 3 } })).status).toBe(200)
+  expect(sql.prepare("SELECT COUNT(*) AS n FROM question_votes WHERE record_id = 'q-wd' AND user_id = 't-rl'").get()?.n).toBe(0)
+  expect(sql.prepare("SELECT COUNT(*) AS n FROM vote_ratings WHERE record_id = 'q-wd' AND user_id = 't-rl'").get()?.n).toBe(0)
+
+  // Rate limiting protects /api/votes and /api/review/verdict
+  const limitedEnv = { DB, RATE_LIMIT_MAX: '2' }
+  const postVote = (recordId: string) =>
+    worker.fetch(
+      new Request('https://staff.poliglotta.org/api/votes', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer tok-t-rl',
+          'Content-Type': 'application/json',
+          'CF-Connecting-IP': '198.51.100.42',
+        },
+        body: JSON.stringify({ record_id: recordId, vote: 'good' }),
+      }),
+      limitedEnv,
+    )
+  expect((await postVote('rl-1')).status).toBe(200)
+  expect((await postVote('rl-2')).status).toBe(200)
+  const rl3 = await postVote('rl-3')
+  expect(rl3.status).toBe(429)
+  expect(Number(rl3.headers.get('Retry-After'))).toBeGreaterThanOrEqual(1)
+
+  const postVerdict = (recordId: string) =>
+    worker.fetch(
+      new Request('https://staff.poliglotta.org/api/review/verdict', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer tok-t-rl',
+          'Content-Type': 'application/json',
+          'CF-Connecting-IP': '198.51.100.43',
+        },
+        body: JSON.stringify({ record_id: recordId, verdict: 'correct' }),
+      }),
+      { DB, RATE_LIMIT_MAX: '1' },
+    )
+  expect((await postVerdict('rv-1')).status).toBe(201)
+  expect((await postVerdict('rv-2')).status).toBe(429)
+
+  // Core math handles NaN/Infinity/extreme values safely
+  expect(clampCredibility(NaN)).toBe(1.0)
+  expect(clampCredibility(Infinity)).toBe(1.0)
+  expect(clampElo(NaN)).toBe(1000)
+  expect(clampElo(99999)).toBe(2400)
+  expect(clampElo(-99999)).toBe(400)
+  expect(eloVoteWeight(99999, 999)).toBeLessThanOrEqual(4.5)
+  expect(eloVoteWeight(-99999, -999)).toBeGreaterThanOrEqual(0.3)
+
+  // Colluding pair with 10,000 co-votes + cycle + self-loop is strictly capped
+  const updates = computeChainedTrustUpdates({
+    anchors: [{ userId: 'anchor', direction: 1, strength: 100 }],
+    peerAgreements: [
+      { userA: 'anchor', userB: 'anchor', sharedAgreements: 999 },
+      { userA: 'anchor', userB: 'colluder-1', sharedAgreements: 10_000 },
+      { userA: 'colluder-1', userB: 'anchor', sharedAgreements: 10_000 },
+      { userA: 'colluder-1', userB: 'colluder-2', sharedAgreements: 10_000 },
+      { userA: 'colluder-2', userB: 'colluder-3', sharedAgreements: 10_000 },
+    ],
+    maxDepth: 2,
+    maxRecipients: 25,
+  })
+  expect(updates.map((u) => u.userId)).toEqual(['colluder-1', 'colluder-2'])
+  expect(updates[0]!.credibilityDelta).toBeLessThanOrEqual(0.05)
+  expect(updates[0]!.eloDelta).toBeLessThanOrEqual(10)
+  expect(updates[0]!.xpDelta).toBeLessThanOrEqual(8)
+  expect(updates[1]!.credibilityDelta).toBeLessThanOrEqual(0.02)
+  expect(updates[1]!.eloDelta).toBeLessThanOrEqual(4)
+  expect(updates[1]!.xpDelta).toBeLessThanOrEqual(2)
+
   sql.close()
 })

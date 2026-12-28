@@ -1,5 +1,5 @@
-import { LANG_FLAGS, LANG_EN_NAMES, MISSING_LABEL_I18N } from './locales-meta.js'
-import { API_LABELS, CONTRIBUTE_LABELS, LICENSE_LABELS } from './footer-copy.mjs'
+import { LANG_FLAGS, LANG_EN_NAMES, MISSING_LABEL_I18N, SKIP_LINK_I18N } from './locales-meta.js'
+import { API_LABELS, CONTRIBUTE_LABELS, LICENSE_LABELS, PROJECT_LABELS, RESOURCES_LABELS, RULES_LABELS } from './footer-copy.mjs'
 import { MISSION_COPY } from './mission-copy.mjs'
 
 const labels = {
@@ -22,11 +22,15 @@ zh: ['语言','浅色主题','深色主题','开发计划','下载与数据'],
 export const STATIC_LANGUAGE_SCRIPT = `setTimeout(function () {
   var flags = ${JSON.stringify(LANG_FLAGS)}
   var missing = ${JSON.stringify(MISSING_LABEL_I18N)}
+  var skipLabels = ${JSON.stringify(SKIP_LINK_I18N)}
   var names = ${JSON.stringify(LANG_EN_NAMES)}
   var labels = ${JSON.stringify(labels)}
   var apiLabels = ${JSON.stringify(API_LABELS)}
   var contributeLabels = ${JSON.stringify(CONTRIBUTE_LABELS)}
   var licenseLabels = ${JSON.stringify(LICENSE_LABELS)}
+  var projectLabels = ${JSON.stringify(PROJECT_LABELS)}
+  var resourcesLabels = ${JSON.stringify(RESOURCES_LABELS)}
+  var rulesLabels = ${JSON.stringify(RULES_LABELS)}
   var crumbs = ${JSON.stringify(Object.fromEntries(Object.entries(MISSION_COPY).map(([code,copy])=>[code,copy.crumb])))}
   var floating = document.querySelector('.floating-controls')
   if (!floating || floating.querySelector('.language-picker')) return
@@ -95,6 +99,9 @@ export const STATIC_LANGUAGE_SCRIPT = `setTimeout(function () {
       var span = link.querySelector('span')
       if (!span) return
       var href = link.getAttribute('href') || ''
+      if (href.includes('project/index.html')) span.textContent = projectLabels[selected]
+      if (href.includes('resources/index.html')) span.textContent = resourcesLabels[selected]
+      if (href.includes('rules/index.html')) span.textContent = rulesLabels[selected]
       if (href.includes('api/index.html')) span.textContent = apiLabels[selected]
       if (href.includes('contribute/index.html')) span.textContent = contributeLabels[selected]
       if (href.includes('licenses/index.html')) span.textContent = licenseLabels[selected]
@@ -102,6 +109,8 @@ export const STATIC_LANGUAGE_SCRIPT = `setTimeout(function () {
       if (/roadmap/.test(href)) span.textContent = labels[selected][3]
       if (/downloads/.test(href)) span.textContent = labels[selected][4]
     })
+    var skipEl = document.querySelector('.skip-link')
+    if (skipEl && skipLabels[selected]) skipEl.textContent = skipLabels[selected]
     var main = document.querySelector('main')
     if (main && !main.querySelector('[data-mission], [data-localized-page], .dl-hero')) {
       main.lang = 'it'

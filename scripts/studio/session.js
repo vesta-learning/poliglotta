@@ -459,6 +459,311 @@ export function mergeProgress(state, text, path, lessons, code='a1', course='en'
     pending:[...new Set([...state.pending,...file.pending])]}
 }
 
+const EXCLUDED_CLOUD_SYNC_KEYS = new Set([
+  'polyglotta.session.v1',
+  'polyglotta.apiOrigin',
+  'polyglotta.lastSyncAt',
+  'polyglotta.cloudRevision',
+])
+
+const parseScoreRatio = value => {
+  if (typeof value !== 'string') return null
+  const match = /^(0|[1-9][0-9]*)\s*\/\s*([1-9][0-9]*)$/.exec(value.trim())
+  if (!match) return null
+  const ok = Number(match[1])
+  const total = Number(match[2])
+  if (!Number.isSafeInteger(ok) || !Number.isSafeInteger(total) || total <= 0 || ok > total) return null
+  return ok / total
+}
+
+const pickBetterScore = (localScore, remoteScore) => {
+  if (localScore === undefined) return remoteScore
+  if (remoteScore === undefined) return localScore
+  const localRatio = parseScoreRatio(localScore)
+  const remoteRatio = parseScoreRatio(remoteScore)
+  if (localRatio === null) return remoteScore
+  if (remoteRatio === null) return localScore
+  return remoteRatio > localRatio ? remoteScore : localScore
+}
+
+const mergeVocabEntry = (localVal, remoteVal) => {
+  if (localVal === undefined) return remoteVal
+  if (remoteVal === undefined) return localVal
+  if (isPlainObject(localVal) && isPlainObject(remoteVal)) {
+    const localDue = Number.isFinite(localVal.dueAt) ? localVal.dueAt : -1
+    const remoteDue = Number.isFinite(remoteVal.dueAt) ? remoteVal.dueAt : -1
+    if (remoteDue > localDue) return { ...remoteVal }
+    if (remoteDue < localDue) return { ...localVal }
+    const localInt = Number.isFinite(localVal.intervalDays) ? localVal.intervalDays : 0
+    const remoteInt = Number.isFinite(remoteVal.intervalDays) ? remoteVal.intervalDays : 0
+    return {
+      known: Boolean(localVal.known || remoteVal.known),
+      dueAt: Math.max(localDue, remoteDue, 0),
+      intervalDays: Math.max(localInt, remoteInt),
+    }
+  }
+  return localVal
+}
+
+const parseJsonObject = value => {
+  if (isPlainObject(value)) return value
+  if (typeof value !== 'string') return null
+  try {
+    const parsed = JSON.parse(value)
+    return isPlainObject(parsed) ? parsed : null
+  } catch {
+    return null
+  }
+}
+
+const parseJsonArray = value => {
+  if (Array.isArray(value)) return value
+  if (typeof value !== 'string') return null
+  try {
+    const parsed = JSON.parse(value)
+    return Array.isArray(parsed) ? parsed : null
+  } catch {
+    return null
+  }
+}
+
+const mergeTimestampedHistory = (localList, remoteList, keyFn, maxItems) => {
+  const seen = new Set()
+  const merged = []
+  for (const item of [...(Array.isArray(remoteList) ? remoteList : []), ...(Array.isArray(localList) ? localList : [])]) {
+    if (!isPlainObject(item)) continue
+    const k = keyFn(item)
+    if (!k || seen.has(k)) continue
+    seen.add(k)
+    merged.push({ ...item })
+  }
+  merged.sort((a, b) => (Number(a.at) || 0) - (Number(b.at) || 0))
+  return merged.slice(-maxItems)
+}
+
+/**
+ * Non-destructively merges a remote studio state snapshot into a local studio
+ * state snapshot without downgrading scores, discarding newer schedules, or
+ * losing completed local entries.
+ */
+export function mergeStudySnapshot(localState, remoteState) {
+  const local = isPlainObject(localState) ? localState : {}
+  const remote = isPlainObject(remoteState) ? remoteState : {}
+  const out = { ...local }
+
+  if (isPlainObject(local.scores) || isPlainObject(remote.scores)) {
+    const scores = isPlainObject(local.scores) ? { ...local.scores } : {}
+    if (isPlainObject(remote.scores)) {
+      for (const [slug, val] of Object.entries(remote.scores)) {
+        if (!isSafeKey(slug)) continue
+        scores[slug] = pickBetterScore(scores[slug], val)
+      }
+    }
+    out.scores = scores
+  }
+
+  if (isPlainObject(local.tests) || isPlainObject(remote.tests)) {
+    const tests = isPlainObject(local.tests) ? { ...local.tests } : {}
+    if (isPlainObject(remote.tests)) {
+      for (const [scope, val] of Object.entries(remote.tests)) {
+        if (!isSafeKey(scope)) continue
+        tests[scope] = pickBetterScore(tests[scope], val)
+      }
+    }
+    out.tests = tests
+  }
+
+  if (isPlainObject(local.attempts) || isPlainObject(remote.attempts)) {
+    const attempts = isPlainObject(local.attempts) ? { ...local.attempts } : {}
+    if (isPlainObject(remote.attempts)) {
+      for (const [id, n] of Object.entries(remote.attempts)) {
+        if (!isSafeKey(id) || !Number.isSafeInteger(n) || n < 0) continue
+        attempts[id] = Math.max(Number.isSafeInteger(attempts[id]) ? attempts[id] : 0, n)
+      }
+    }
+    out.attempts = attempts
+  }
+
+  if (isPlainObject(local.first) || isPlainObject(remote.first)) {
+    const first = isPlainObject(local.first) ? { ...local.first } : {}
+    if (isPlainObject(remote.first)) {
+      for (const [id, entry] of Object.entries(remote.first)) {
+        if (!isSafeKey(id) || !isPlainObject(entry) || !Number.isFinite(entry.at)) continue
+        if (!first[id] || !Number.isFinite(first[id].at) || entry.at < first[id].at) {
+          first[id] = { at: entry.at, ok: Boolean(entry.ok) }
+        }
+      }
+    }
+    out.first = first
+  }
+
+  if (isPlainObject(local.applications) || isPlainObject(remote.applications)) {
+    const applications = isPlainObject(local.applications) ? { ...local.applications } : {}
+    if (isPlainObject(remote.applications)) {
+      for (const [slug, entry] of Object.entries(remote.applications)) {
+        if (!isSafeKey(slug) || !isPlainObject(entry)) continue
+        if (!Object.hasOwn(applications, slug)) applications[slug] = { ...entry }
+      }
+    }
+    out.applications = applications
+  }
+
+  if (isPlainObject(local.schedule) || isPlainObject(remote.schedule)) {
+    const schedule = isPlainObject(local.schedule) ? { ...local.schedule } : {}
+    if (isPlainObject(remote.schedule)) {
+      for (const [slug, entry] of Object.entries(remote.schedule)) {
+        if (!isSafeKey(slug) || !isPlainObject(entry) || !Number.isFinite(entry.at)) continue
+        if (!schedule[slug] || !Number.isFinite(schedule[slug].at) || entry.at > schedule[slug].at) {
+          schedule[slug] = { ...entry }
+        }
+      }
+    }
+    out.schedule = schedule
+  }
+
+  if (isPlainObject(local.vocab) || isPlainObject(remote.vocab)) {
+    const vocab = isPlainObject(local.vocab) ? { ...local.vocab } : {}
+    if (isPlainObject(remote.vocab)) {
+      for (const [k, val] of Object.entries(remote.vocab)) {
+        if (!isSafeKey(k)) continue
+        vocab[k] = mergeVocabEntry(vocab[k], val)
+      }
+    }
+    out.vocab = vocab
+  }
+
+  if (isPlainObject(local.bookmarks) || isPlainObject(remote.bookmarks)) {
+    const bookmarks = isPlainObject(local.bookmarks) ? { ...local.bookmarks } : {}
+    if (isPlainObject(remote.bookmarks)) {
+      for (const [slug, anchor] of Object.entries(remote.bookmarks)) {
+        if (!isSafeKey(slug) || typeof anchor !== 'string') continue
+        if (!Object.hasOwn(bookmarks, slug)) bookmarks[slug] = anchor
+      }
+    }
+    out.bookmarks = bookmarks
+  }
+
+  if (isPlainObject(local.testHistory) || isPlainObject(remote.testHistory)) {
+    const testHistory = {}
+    const localH = isPlainObject(local.testHistory) ? local.testHistory : {}
+    const remoteH = isPlainObject(remote.testHistory) ? remote.testHistory : {}
+    for (const scope of new Set([...Object.keys(localH), ...Object.keys(remoteH)])) {
+      if (!isSafeKey(scope)) continue
+      const merged = mergeTimestampedHistory(
+        localH[scope],
+        remoteH[scope],
+        e => `${e.at}|${e.score}`,
+        MAX_TEST_HISTORY,
+      )
+      if (merged.length) testHistory[scope] = merged
+    }
+    out.testHistory = testHistory
+  }
+
+  if (Array.isArray(local.readiness) || Array.isArray(remote.readiness)) {
+    const merged = mergeTimestampedHistory(
+      local.readiness,
+      remote.readiness,
+      e => `${e.at}|${e.mode}|${e.form}`,
+      MAX_READINESS_HISTORY,
+    )
+    if (merged.length) out.readiness = merged
+  }
+
+  if (Array.isArray(local.pending) || Array.isArray(remote.pending)) {
+    out.pending = [...new Set([
+      ...(Array.isArray(local.pending) ? local.pending : []),
+      ...(Array.isArray(remote.pending) ? remote.pending : []),
+    ])]
+  }
+
+  return out
+}
+
+const mergeGenericMap = (localObj, remoteObj) => {
+  const out = { ...localObj }
+  for (const [k, rVal] of Object.entries(remoteObj)) {
+    if (!isSafeKey(k)) continue
+    if (!Object.hasOwn(out, k)) {
+      out[k] = rVal
+      continue
+    }
+    const lVal = out[k]
+    if (typeof lVal === 'boolean' && typeof rVal === 'boolean') {
+      out[k] = lVal || rVal
+    } else if (typeof lVal === 'number' && typeof rVal === 'number' && Number.isFinite(lVal) && Number.isFinite(rVal)) {
+      out[k] = Math.max(lVal, rVal)
+    } else if (Array.isArray(lVal) && Array.isArray(rVal)) {
+      out[k] = [...new Set([...lVal, ...rVal])]
+    } else if (isPlainObject(lVal) && isPlainObject(rVal)) {
+      const lAt = Number.isFinite(lVal.updatedAt) ? lVal.updatedAt : (Number.isFinite(lVal.at) ? lVal.at : -1)
+      const rAt = Number.isFinite(rVal.updatedAt) ? rVal.updatedAt : (Number.isFinite(rVal.at) ? rVal.at : -1)
+      out[k] = rAt > lAt ? { ...lVal, ...rVal } : { ...rVal, ...lVal }
+    }
+  }
+  return out
+}
+
+/**
+ * Non-destructively merges a remote cloud progress map into a local progress map
+ * keyed by `polyglotta.*` storage keys. Never mutates inputs, never touches
+ * excluded session/config keys, and never blindly overwrites newer or completed
+ * local entries.
+ */
+export function mergeCloudProgressMap(localMap, remoteMap) {
+  const out = isPlainObject(localMap) ? { ...localMap } : {}
+  if (!isPlainObject(remoteMap)) return out
+
+  for (const [key, remoteVal] of Object.entries(remoteMap)) {
+    if (!isSafeKey(key) || !key.startsWith('polyglotta.') || EXCLUDED_CLOUD_SYNC_KEYS.has(key)) continue
+    if (!Object.hasOwn(out, key) || out[key] === undefined || out[key] === null) {
+      out[key] = remoteVal
+      continue
+    }
+    const localVal = out[key]
+    if (key.startsWith('polyglotta.studio.')) {
+      const lObj = parseJsonObject(localVal)
+      const rObj = parseJsonObject(remoteVal)
+      if (lObj && rObj) {
+        const merged = mergeStudySnapshot(lObj, rObj)
+        out[key] = typeof localVal === 'string' ? JSON.stringify(merged) : merged
+      }
+      continue
+    }
+    if (key.startsWith('polyglotta.vocab.')) {
+      const lObj = parseJsonObject(localVal)
+      const rObj = parseJsonObject(remoteVal)
+      if (lObj && rObj) {
+        const merged = { ...lObj }
+        for (const [k, v] of Object.entries(rObj)) {
+          if (!isSafeKey(k)) continue
+          merged[k] = mergeVocabEntry(merged[k], v)
+        }
+        out[key] = typeof localVal === 'string' ? JSON.stringify(merged) : merged
+      }
+      continue
+    }
+    if (key.startsWith('polyglotta.listening.')) {
+      const lObj = parseJsonObject(localVal)
+      const rObj = parseJsonObject(remoteVal)
+      if (lObj && rObj) {
+        const merged = mergeGenericMap(lObj, rObj)
+        out[key] = typeof localVal === 'string' ? JSON.stringify(merged) : merged
+      }
+      continue
+    }
+    const lArr = parseJsonArray(localVal)
+    const rArr = parseJsonArray(remoteVal)
+    if (lArr && rArr) {
+      const merged = [...new Set([...lArr, ...rArr])]
+      out[key] = typeof localVal === 'string' ? JSON.stringify(merged) : merged
+      continue
+    }
+    // Preserve existing local value for unknown or scalar keys (e.g. UI prefs, placement).
+  }
+  return out
+}
+
 export function reviewQueue(pending, run) {
   const todo=new Set(pending)
   const failed=new Set()

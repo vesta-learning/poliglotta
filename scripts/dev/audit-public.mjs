@@ -1,6 +1,6 @@
 // Public repository safety check: flags local machine paths, emails, secrets, or forbidden files.
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 const files = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
   .trim()
@@ -8,7 +8,7 @@ const files = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
   .filter(Boolean)
 
 const forbiddenFiles = files.filter(
-  (f) => f !== 'docs/tracker.sqlite' && /^\.dev\.vars$|\.sqlite$|\.env$|\.pem$|\.key$/.test(f),
+  (f) => existsSync(f) && f !== 'docs/tracker.sqlite' && /^\.dev\.vars$|\.sqlite$|\.env$|\.pem$|\.key$/.test(f),
 )
 const textExt = /\.(md|json|js|mjs|ts|mts|css|html|astro|yml|yaml|py|sh|txt|csv)$/i
 const rules = [
@@ -42,7 +42,7 @@ for (const f of forbiddenFiles) {
 }
 
 for (const f of files) {
-  if (!textExt.test(f) || skipFile(f)) continue
+  if (!textExt.test(f) || skipFile(f) || !existsSync(f)) continue
   const content = readFileSync(f, 'utf8')
   const lines = content.split(/\r?\n/)
   lines.forEach((line, idx) => {

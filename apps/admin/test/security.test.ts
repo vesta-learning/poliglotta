@@ -274,14 +274,14 @@ test('Cloudflare Zero Trust Access gates admin mutations while leaving students 
   )
   expect(badElevate.status).toBe(403)
 
-  // Valid admin Access JWT elevates session and redirects to poliglotta.org/staff/
+  // Valid admin Access JWT elevates session and redirects to poliglotta.org/dashboard/
   const validJwt = await signJwt()
   const okElevate = await worker.fetch(
     new Request(startData.elevate_url, { headers: { 'Cf-Access-Jwt-Assertion': validJwt } }),
     runtime,
   )
   expect(okElevate.status).toBe(302)
-  expect(okElevate.headers.get('Location')).toBe('https://poliglotta.org/staff/?elevated=1')
+  expect(okElevate.headers.get('Location')).toBe('https://poliglotta.org/dashboard/?elevated=1')
 
   // Nonce cannot be reused
   const reused = await worker.fetch(
@@ -525,6 +525,122 @@ test('Zero Trust mode=login auto-bootstraps sole admin, exchanges one-time code,
     runtime,
   )
   expect(blockedNoPw.status).toBe(401)
+
+  sql.close()
+})
+
+test('security headers, CORS allowlist, Content-Type, and cookie CSRF protections', async () => {
+  const { sql, DB } = createTestDb()
+  const runtime = { DB }
+
+  // Register a user and verify security headers + Content-Type + Cache-Control
+  const regRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: 'https://poliglotta.org' },
+      body: JSON.stringify({ username: 'sec_user', password: 'password-1234' }),
+    }),
+    runtime,
+  )
+  expect(regRes.status).toBe(201)
+  expect(regRes.headers.get('X-Content-Type-Options')).toBe('nosniff')
+  expect(regRes.headers.get('X-Frame-Options')).toBe('DENY')
+  expect(regRes.headers.get('Referrer-Policy')).toBe('no-referrer')
+  expect(regRes.headers.get('Cache-Control')).toBe('no-store')
+  expect(regRes.headers.get('Content-Type')).toContain('application/json')
+  expect(regRes.headers.get('Access-Control-Allow-Origin')).toBe('https://poliglotta.org')
+  expect(regRes.headers.get('Vary')).toContain('Origin')
+  expect(regRes.headers.get('Access-Control-Allow-Credentials')).toBeNull()
+
+  // Login returns JSON Content-Type and no-store
+  const loginRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier: 'sec_user', password: 'password-1234' }),
+    }),
+    runtime,
+  )
+  expect(loginRes.status).toBe(200)
+  expect(loginRes.headers.get('Content-Type')).toContain('application/json')
+  expect(loginRes.headers.get('Cache-Control')).toBe('no-store')
+  expect(loginRes.headers.get('X-Frame-Options')).toBe('DENY')
+  const { token } = (await loginRes.json()) as { token: string }
+
+  // Disallowed Origin & null Origin must not be reflected in CORS header
+  for (const badOrigin of ['https://evil.example', 'https://poliglotta.org.evil.example', 'null']) {
+    const pre = await worker.fetch(
+      new Request('https://staff.poliglotta.org/api/me', {
+        method: 'OPTIONS',
+        headers: { Origin: badOrigin },
+      }),
+      runtime,
+    )
+    expect(pre.headers.get('Access-Control-Allow-Origin')).toBeNull()
+    expect(pre.headers.get('X-Content-Type-Options')).toBe('nosniff')
+    expect(pre.headers.get('X-Frame-Options')).toBe('DENY')
+  }
+
+  // Allowed localhost origin is reflected on preflight
+  const localPre = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me', {
+      method: 'OPTIONS',
+      headers: { Origin: 'http://localhost:4173' },
+    }),
+    runtime,
+  )
+  expect(localPre.headers.get('Access-Control-Allow-Origin')).toBe('http://localhost:4173')
+  expect(localPre.headers.get('Vary')).toContain('Origin')
+
+  // Cookie parser must not match prefixed cookie names like my_session=
+  const badCookie = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me', {
+      headers: { Cookie: `my_session=${token}` },
+    }),
+    runtime,
+  )
+  expect(badCookie.status).toBe(401)
+
+  // Real session cookie works for GET
+  const goodCookieGet = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me', {
+      headers: { Cookie: `other=1; session=${token}` },
+    }),
+    runtime,
+  )
+  expect(goodCookieGet.status).toBe(200)
+
+  // CSRF guard blocks cookie-authenticated state-changing requests from untrusted Origin
+  for (const badOrigin of ['https://evil.example', 'null']) {
+    const csrfBlocked = await worker.fetch(
+      new Request('https://staff.poliglotta.org/api/votes', {
+        method: 'POST',
+        headers: {
+          Cookie: `session=${token}`,
+          Origin: badOrigin,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ record_id: 'q-csrf', vote: 'good' }),
+      }),
+      runtime,
+    )
+    expect(csrfBlocked.status).toBe(403)
+  }
+
+  // Cookie-authenticated state-changing request from allowed origin succeeds
+  const csrfAllowed = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/votes', {
+      method: 'POST',
+      headers: {
+        Cookie: `session=${token}`,
+        Origin: 'https://poliglotta.org',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ record_id: 'q-csrf', vote: 'good' }),
+    }),
+    runtime,
+  )
+  expect(csrfAllowed.status).toBe(200)
 
   sql.close()
 })

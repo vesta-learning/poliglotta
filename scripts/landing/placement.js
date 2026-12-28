@@ -2,6 +2,7 @@ import { correggi } from '@poliglotta/core'
 import { el as add } from '../ui/dom.js'
 import { assess, evaluateLevelReadiness, filterSupportedItems, sample } from '../studio/assessment.js'
 import { renderDidacticFeedback, renderInteractiveQuestion, renderProvenancePill } from '../studio/question-ui.js'
+import { isRtlLocale, resolveUiLocale, tPlacement } from './placement-i18n.js'
 
 const { course, bank, size, revision, written, rules, titles } = JSON.parse(
   document.getElementById('data').textContent,
@@ -9,18 +10,21 @@ const { course, bank, size, revision, written, rules, titles } = JSON.parse(
 const levels = Object.keys(bank)
 const key = 'polyglotta.placement.' + course + '.v1'
 const root = document.querySelector('main')
-let it = navigator.language.startsWith('it')
+let storedUi = null
 let run, result
 try {
-  it = (localStorage.getItem('polyglotta.ui') || navigator.language).startsWith('it')
+  storedUi = localStorage.getItem('polyglotta.ui')
   result = JSON.parse(localStorage.getItem(key))
   const saved = JSON.parse(localStorage.getItem(key + '.run'))
   if (saved?.revision === revision) run = saved
 } catch {}
-document.documentElement.lang = it ? 'it' : 'en'
-const lang = it ? 'it' : 'en'
-const t = (a, b) => (it ? a : b)
-const label = course === 'de' ? t('Diagnosi A1', 'A1 diagnostic') : t('Test di livello', 'Placement test')
+const uiLocale = resolveUiLocale(storedUi, navigator.language)
+const explainLang = uiLocale === 'it' ? 'it' : 'en'
+const it = explainLang === 'it'
+document.documentElement.lang = uiLocale
+document.documentElement.dir = isRtlLocale(uiLocale) ? 'rtl' : 'ltr'
+const t = (k, params) => tPlacement(uiLocale, k, params)
+const label = course === 'de' ? t('titleDe') : t('titleEn')
 document.title = label + ' · Poliglotta'
 
 function action(parent, text, fn, cls = 'primary') {
@@ -48,7 +52,7 @@ function persist() {
     }
   } catch {
     const warn = document.getElementById('warning')
-    if (warn) warn.textContent = t('Salvataggio locale non disponibile', 'Local saving unavailable')
+    if (warn) warn.textContent = t('storageUnavailable')
   }
 }
 
@@ -222,7 +226,7 @@ function play() {
   const uiItem = normalizeForUi(raw, optOrder)
 
   const topbar = add(root, 'div', '', 'lesson-topbar quiz-topbar')
-  action(topbar, t('← Riepilogo', '← Summary'), home, 'lesson-back')
+  action(topbar, t('backSummary'), home, 'lesson-back')
   add(topbar, 'span', `${label} · ${lvl}`, 'lesson-pill')
 
   const progressRow = add(root, 'div', '', 'quiz-progress-row')
@@ -257,35 +261,35 @@ function play() {
   }
 
   renderInteractiveQuestion(root, uiItem, {
-    lang,
+    lang: explainLang,
     targetLang: course,
     onSubmit: submitValue,
     fixedWrongToken: uiItem.type === 'error-id' && uiItem.provenance?.bank !== 'poliglotta-en-v1',
   })
 
   const foot = add(root, 'div', '', 'actions placement-skip-row')
-  action(foot, t('Non lo so', 'I don’t know'), () => submitValue(-1), 'link')
-  action(foot, t('Pausa', 'Pause'), home, 'link')
+  action(foot, t('dontKnow'), () => submitValue(-1), 'link')
+  action(foot, t('pause'), home, 'link')
 }
 
 function renderResults() {
   if (!result?.results) return
   const next = levels.includes(result.next) ? result.next : null
   const hero = add(root, 'section', '', 'report-hero')
-  add(hero, 'div', t('RISULTATO ORIENTATIVO', 'DIAGNOSTIC RESULT'), 'meta')
+  add(hero, 'div', t('resultEyebrow'), 'meta')
   if (course === 'en') {
     const recText = result.targetLevel
       ? (result.results[0]?.passed
-          ? t(`Sei pronto per andare oltre ${result.targetLevel}!`, `You look ready to move past ${result.targetLevel}!`)
-          : t(`Consolida ancora ${result.targetLevel} prima di passare oltre.`, `Keep consolidating ${result.targetLevel} before moving up.`))
+          ? t('readyPastLevel', { level: result.targetLevel })
+          : t('consolidateLevel', { level: result.targetLevel }))
       : (next
-          ? t('Livello consigliato da cui partire: ', 'Recommended starting level: ') + next
-          : t('Tutte le soglie superate · Approfondisci C2', 'All thresholds met · Explore C2'))
+          ? t('recommendedStart', { level: next })
+          : t('allThresholdsMet'))
     add(hero, 'h2', recText)
     const link = add(
       hero,
       'a',
-      next ? t('Apri ', 'Open ') + next + ' →' : t('Esplora C2 →', 'Explore C2 →'),
+      next ? t('openLevel', { level: next }) : t('exploreC2'),
       'lesson-back placement-link' + (!next || result.results[0]?.passed ? ' is-promoted' : ''),
     )
     link.href = '../' + (next || 'C2').toLowerCase() + '/index.html?view=hub'
@@ -302,10 +306,10 @@ function renderResults() {
     add(head, 'strong', `${pct}% · ${row.correct} / ${row.total}`)
     const status = row.status || (row.passed ? 'ready' : pct >= 70 ? 'borderline' : 'needs-work')
     const sLbl = status === 'ready'
-      ? t('Pronto', 'Ready')
+      ? t('statusReady')
       : status === 'borderline'
-        ? t('Quasi pronto', 'Almost ready')
-        : t('Da consolidare', 'Needs practice')
+        ? t('statusBorderline')
+        : t('statusNeedsWork')
     add(head, 'span', sLbl, `report-verdict-pill is-${status}`)
 
     const track = add(card, 'div', '', 'sc-bar-track')
@@ -315,27 +319,27 @@ function renderResults() {
     if (row.categories) {
       const bits = []
       if (row.categories.recognition.total) {
-        bits.push(`${t('Riconoscimento', 'Recognition')} ${row.categories.recognition.correct}/${row.categories.recognition.total}`)
+        bits.push(`${t('catRecognition')} ${row.categories.recognition.correct}/${row.categories.recognition.total}`)
       }
       if (row.categories.controlled.total) {
-        bits.push(`${t('Controllato', 'Controlled')} ${row.categories.controlled.correct}/${row.categories.controlled.total}`)
+        bits.push(`${t('catControlled')} ${row.categories.controlled.correct}/${row.categories.controlled.total}`)
       }
       if (row.categories.production.total) {
-        bits.push(`${t('Produzione', 'Production')} ${row.categories.production.correct}/${row.categories.production.total}`)
+        bits.push(`${t('catProduction')} ${row.categories.production.correct}/${row.categories.production.total}`)
       }
       if (bits.length) add(card, 'p', bits.join(' · '), 'placement-breakdown-line')
     } else if (row.breakdown?.[1]?.total) {
       const [choice, typed] = row.breakdown
-      add(card, 'p', `${t('Scelte', 'Choices')} ${choice.correct}/${choice.total} · ${t('Correzioni', 'Corrections')} ${typed.correct}/${typed.total}`)
+      add(card, 'p', `${t('legacyChoices')} ${choice.correct}/${choice.total} · ${t('legacyCorrections')} ${typed.correct}/${typed.total}`)
     }
 
     if (row.review?.length) {
       const revWrap = add(card, 'div', '', 'placement-review-topics')
-      add(revWrap, 'small', t('Da ripassare:', 'Review:'))
+      add(revWrap, 'small', t('reviewTopics'))
       for (const slug of row.review) {
         const qTitle = titles[slug]
         if (!qTitle || !Object.hasOwn(titles, slug)) continue
-        const link = add(revWrap, 'a', qTitle[lang], 'placement-topic')
+        const link = add(revWrap, 'a', qTitle[explainLang], 'placement-topic')
         link.href = course === 'de'
           ? '../a1/index.html#' + slug
           : '../' + row.level.toLowerCase() + '/index.html#' + slug
@@ -347,8 +351,11 @@ function renderResults() {
   if (Array.isArray(result.log) && result.log.length > 0) {
     const missedEntries = result.log.filter((e) => !e.ok)
     const correctEntries = result.log.filter((e) => e.ok)
+    if (uiLocale !== 'it' && uiLocale !== 'en') {
+      add(root, 'p', t('missingExplanationNotice', { locale: uiLocale.toUpperCase() }), 'meta placement-missing-explain-badge')
+    }
     if (missedEntries.length > 0) {
-      add(root, 'h2', t(`Spiegazione degli errori (${missedEntries.length})`, `Review mistakes (${missedEntries.length})`))
+      add(root, 'h2', t('reviewMistakes', { count: missedEntries.length }))
       for (const entry of missedEntries) {
         const raw = findItem(entry.level, entry.id)
         if (!raw) continue
@@ -356,12 +363,12 @@ function renderResults() {
         if (!uiItem.didactic && (raw.explanationIt || raw.explanation)) {
           uiItem.explanation = (it ? raw.explanationIt : raw.explanation) || raw.explanation || ''
         }
-        renderDidacticFeedback(root, uiItem, entry, { lang, targetLang: course })
+        renderDidacticFeedback(root, uiItem, entry, { lang: explainLang, targetLang: course })
       }
     }
     if (correctEntries.length > 0) {
       const drawer = add(root, 'details', '', 'report-solved-drawer')
-      add(drawer, 'summary', t(`Rivedi anche le risposte corrette (${correctEntries.length})`, `Review correct answers (${correctEntries.length})`))
+      add(drawer, 'summary', t('reviewCorrect', { count: correctEntries.length }))
       for (const entry of correctEntries) {
         const raw = findItem(entry.level, entry.id)
         if (!raw) continue
@@ -369,7 +376,7 @@ function renderResults() {
         if (!uiItem.didactic && (raw.explanationIt || raw.explanation)) {
           uiItem.explanation = (it ? raw.explanationIt : raw.explanation) || raw.explanation || ''
         }
-        renderDidacticFeedback(drawer, uiItem, entry, { lang, targetLang: course })
+        renderDidacticFeedback(drawer, uiItem, entry, { lang: explainLang, targetLang: course })
       }
     }
   }
@@ -382,36 +389,35 @@ function home() {
   add(
     hero,
     'p',
-    course === 'de'
-      ? t('Prova breve sulle sole lezioni A1 disponibili.', 'Short check covering only the available A1 lessons.')
-      : t(
-          'Valutazione multi-formato con scelta multipla a 4 opzioni, multi-blank (trascina/scegli), completamento scritto e correzione errori.',
-          'Multi-format assessment with 4-option MCQs, drag/select multi-blanks, typed gaps, and error spotting.',
-        ),
+    course === 'de' ? t('heroDescDe') : t('heroDescEn'),
   )
+
+  if (uiLocale !== 'it' && uiLocale !== 'en') {
+    add(hero, 'p', t('missingExplanationNotice', { locale: uiLocale.toUpperCase() }), 'meta placement-missing-explain-badge')
+  }
 
   if (course === 'en') {
     const provBar = add(hero, 'div', '', 'readiness-provenance-strip')
-    add(provBar, 'span', t('Provenienza item:', 'Item sources:'), 'readiness-provenance-label')
+    add(provBar, 'span', t('itemSources'), 'readiness-provenance-label')
     const pgWrap = add(provBar, 'span', '', 'readiness-prov-chip')
-    pgWrap.append(renderProvenancePill({ source: 'poliglotta' }, lang))
+    pgWrap.append(renderProvenancePill({ source: 'poliglotta' }, explainLang))
     const totalRich = levels.reduce((n, l) => n + (bank[l] || []).filter((x) => x.provenance?.bank === 'poliglotta-en-v1').length, 0)
-    add(pgWrap, 'span', `${totalRich}${t(' item multi-formato', ' multi-format items')}`, 'readiness-prov-count')
+    add(pgWrap, 'span', t('multiFormatItems', { count: totalRich }), 'readiness-prov-count')
     const totalUniversal = levels.reduce((n, l) => n + (bank[l] || []).filter((x) => x.provenance?.source === 'universalcefr').length, 0)
     if (totalUniversal > 0) {
       const ucWrap = add(provBar, 'span', '', 'readiness-prov-chip is-separate')
-      ucWrap.append(renderProvenancePill({ source: 'universalcefr' }, lang))
-      add(ucWrap, 'span', `${totalUniversal} item`, 'readiness-prov-count')
+      ucWrap.append(renderProvenancePill({ source: 'universalcefr' }, explainLang))
+      add(ucWrap, 'span', t('itemsCount', { count: totalUniversal }), 'readiness-prov-count')
     }
   }
 
   if (run) {
     const resumeBar = add(root, 'div', '', 'session-banner')
-    add(resumeBar, 'span', `${t('Test in corso', 'Test in progress')} · ${run.answers.length} / ${run.queue.length}`)
+    add(resumeBar, 'span', `${t('testInProgress')} · ${run.answers.length} / ${run.queue.length}`)
     const acts = add(resumeBar, 'div', '', 'session-banner-actions')
-    action(acts, t('Riprendi', 'Resume'), play, 'primary')
-    action(acts, t('Annulla', 'Discard'), () => {
-      if (confirm(t('Scartare il test in corso?', 'Discard your current test?'))) {
+    action(acts, t('resume'), play, 'primary')
+    action(acts, t('discard'), () => {
+      if (confirm(t('confirmDiscard'))) {
         run = null
         persist()
         home()
@@ -420,40 +426,40 @@ function home() {
   }
 
   if (course === 'en') {
-    add(root, 'h2', t('Placement completo A1–C2', 'Full placement A1–C2'))
+    add(root, 'h2', t('fullPlacementHeading'))
     const grid = add(root, 'div', '', 'placement-mode-grid')
     const modes = [
-      { mode: 'quick', perLevel: 10, title: t('Rapido', 'Quick'), badge: '60 ' + t('domande', 'items'), desc: t('10 domande multi-formato per livello.', '10 multi-format items per level.') },
-      { mode: 'standard', perLevel: 20, title: t('Standard', 'Standard'), badge: '120 ' + t('domande', 'items'), desc: t('20 domande per livello (equilibrio ideale).', '20 items per level (best balance).'), rec: true },
-      { mode: 'full', perLevel: 30, title: t('Completo', 'Full'), badge: '180 ' + t('domande', 'items'), desc: t('Tutti i 30 nuovi item per ciascun livello.', 'All 30 new items for every level.') },
+      { mode: 'quick', perLevel: 10, title: t('modeQuickTitle'), badge: t('itemsBadge', { count: 60 }), desc: t('modeQuickDesc') },
+      { mode: 'standard', perLevel: 20, title: t('modeStandardTitle'), badge: t('itemsBadge', { count: 120 }), desc: t('modeStandardDesc'), rec: true },
+      { mode: 'full', perLevel: 30, title: t('modeFullTitle'), badge: t('itemsBadge', { count: 180 }), desc: t('modeFullDesc') },
     ]
     for (const m of modes) {
       const card = add(grid, 'article', '', 'readiness-mode-card' + (m.rec ? ' is-recommended' : ''))
       const mHead = add(card, 'div', '', 'readiness-mode-head')
       add(mHead, 'strong', m.title)
-      if (m.rec) add(mHead, 'span', t('Consigliato', 'Recommended'), 'readiness-rec-pill')
+      if (m.rec) add(mHead, 'span', t('recommendedBadge'), 'readiness-rec-pill')
       add(card, 'span', m.badge, 'readiness-mode-count')
       add(card, 'p', m.desc, 'readiness-mode-desc')
       const foot = add(card, 'div', '', 'readiness-mode-foot')
-      action(foot, t('Inizia', 'Start'), () => {
-        if (!run || confirm(t('Sostituire il test in corso?', 'Replace your current test?'))) startEnglish(m)
+      action(foot, t('start'), () => {
+        if (!run || confirm(t('confirmReplace'))) startEnglish(m)
       }, m.rec ? 'primary' : '')
     }
 
-    add(root, 'h2', t('Verifica singolo livello (30 domande)', 'Single-level check (30 items)'))
+    add(root, 'h2', t('singleLevelHeading'))
     const pillRow = add(root, 'div', '', 'placement-level-pills')
     for (const lvl of levels) {
       const btn = action(pillRow, `${lvl} · 30`, () => {
-        if (!run || confirm(t('Sostituire il test in corso?', 'Replace your current test?'))) {
+        if (!run || confirm(t('confirmReplace'))) {
           startEnglish({ mode: 'level', perLevel: 30, targetLevel: lvl })
         }
       }, 'search-pill placement-level-pill')
       btn.dataset.level = lvl.toLowerCase()
     }
   } else {
-    add(root, 'p', `${size * levels.length}${t(' domande · Puoi mettere in pausa e riprendere qui.', ' questions · Pause and resume here.')}`)
-    action(root, result || run ? t('Nuovo test', 'New test') : t('Inizia', 'Start'), () => {
-      if (!run || confirm(t('Sostituire il test in corso?', 'Replace your current test?'))) startGerman()
+    add(root, 'p', t('legacySummary', { count: size * levels.length }))
+    action(root, result || run ? t('newTest') : t('start'), () => {
+      if (!run || confirm(t('confirmReplace'))) startGerman()
     }, run ? 'link' : 'primary')
   }
 

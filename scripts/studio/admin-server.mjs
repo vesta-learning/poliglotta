@@ -328,6 +328,14 @@ export function studioServer(
       if (path === '/favicon.svg' && !post) {
         return send(200, faviconSvg, 'image/svg+xml')
       }
+      if (path === '/pierspad.webp' && !post) {
+        try {
+          const img = readFileSync(new URL('../ui/pierspad.webp', import.meta.url))
+          return send(200, img, 'image/webp')
+        } catch {
+          return send(404)
+        }
+      }
 
       // Strictly-scoped Bearer-authenticated LLM Reviewer API (advisory-only).
       if (path.startsWith('/api/agent/')) {
@@ -529,7 +537,15 @@ export function studioServer(
         const parsed = JSON.parse(body || '{}')
         const ruoli = parseRoles(parsed.ruoli ?? parsed.ruolo)
         if (!ruoli) return json({ error: 'Ruolo non valido' }, 400)
-        if (!db.prepare('SELECT id FROM utenti WHERE id = ?').get(localUserRoleMatch[1])) return json({ error: 'Utente non trovato' }, 404)
+        const target = db.prepare('SELECT id, ruolo FROM utenti WHERE id = ?').get(localUserRoleMatch[1])
+        if (!target) return json({ error: 'Utente non trovato' }, 404)
+        const currentRoles = userRoles(target) || []
+        if (currentRoles.includes('admin') && !ruoli.includes('admin')) {
+          return json({ error: 'Il ruolo admin non può essere rimosso' }, 400)
+        }
+        if (!currentRoles.includes('admin') && ruoli.includes('admin')) {
+          return json({ error: 'Il ruolo admin è riservato e non può essere assegnato' }, 400)
+        }
         saveRoles(localUserRoleMatch[1], ruoli)
         return json({ id: localUserRoleMatch[1], ruolo: ruoli.at(-1), ruoli })
       }
@@ -539,9 +555,16 @@ export function studioServer(
         const existing = db.prepare('SELECT id, ruolo, trusted FROM utenti WHERE id = ?').get(uid)
         if (!existing) return json({ error: 'Utente non trovato' }, 404)
         const parsed = JSON.parse(body || '{}')
-        const ruoli = parsed.ruoli !== undefined || parsed.ruolo !== undefined ? parseRoles(parsed.ruoli ?? parsed.ruolo) : userRoles(existing)
+        const currentRoles = userRoles(existing) || []
+        const ruoli = parsed.ruoli !== undefined || parsed.ruolo !== undefined ? parseRoles(parsed.ruoli ?? parsed.ruolo) : currentRoles
         const nextRole = ruoli?.at(-1)
         if (!nextRole) return json({ error: 'Ruolo non valido' }, 400)
+        if (currentRoles.includes('admin') && !ruoli.includes('admin')) {
+          return json({ error: 'Il ruolo admin non può essere rimosso' }, 400)
+        }
+        if (!currentRoles.includes('admin') && ruoli.includes('admin')) {
+          return json({ error: 'Il ruolo admin è riservato e non può essere assegnato' }, 400)
+        }
         const nextTrusted = parsed.trusted !== undefined ? (parsed.trusted ? 1 : 0) : existing.trusted
         saveRoles(uid, ruoli)
         db.prepare('UPDATE utenti SET trusted = ? WHERE id = ?').run(nextTrusted, uid)

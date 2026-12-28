@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributor & Kanban Guide
+    url: https://github.com/vesta-learning/poliglotta/blob/main/CONTRIBUTING.md
+    about: Start with an unclaimed task from docs/kanban.json and follow the draft PR workflow.
+  - name: Editorial Standard
+    url: https://github.com/vesta-learning/poliglotta/blob/main/docs/EDITORIAL_STANDARD.md
+    about: Review verification states (Draft, Sourced, Verified), citations, and consensus rules.
+  - name: Security Vulnerability Reporting
+    url: https://github.com/vesta-learning/poliglotta/blob/main/SECURITY.md
+    about: Report security issues privately via GitHub Security Advisories — never in public issues.

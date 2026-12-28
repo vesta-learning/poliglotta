@@ -273,3 +273,134 @@ export function computeChainedTrustUpdates(opts: {
 
   return updates
 }
+
+// --- Derived Daily XP Engine (recomputed deterministically from completed IDs) ---
+
+export const XP_RECOMPUTE_INTERVAL_MS = 24 * 60 * 60 * 1000
+
+export const STUDY_XP_WEIGHTS = Object.freeze({
+  lesson: 15,
+  test: 25,
+  vocab: 2,
+  listening: 10,
+})
+
+export interface CompletedProgressCounts {
+  lessons: number
+  tests: number
+  vocab: number
+  listening: number
+}
+
+function parseMaybeJson(value: unknown): unknown {
+  if (typeof value !== 'string') return value
+  const trimmed = value.trim()
+  if (!trimmed || (trimmed[0] !== '{' && trimmed[0] !== '[')) return value
+  try {
+    return JSON.parse(trimmed)
+  } catch {
+    return value
+  }
+}
+
+function collectFromStudioState(raw: unknown, lessons: Set<string>, tests: Set<string>, prefix: string): void {
+  const obj = parseMaybeJson(raw)
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return
+  const rec = obj as Record<string, unknown>
+  if (rec.scores && typeof rec.scores === 'object' && !Array.isArray(rec.scores)) {
+    for (const [slug, val] of Object.entries(rec.scores as Record<string, unknown>)) {
+      if (val && String(val) !== '0' && String(val) !== '') lessons.add(`${prefix}:lesson:${slug}`)
+    }
+  }
+  if (rec.tests && typeof rec.tests === 'object' && !Array.isArray(rec.tests)) {
+    for (const [name, val] of Object.entries(rec.tests as Record<string, unknown>)) {
+      if (val && String(val) !== '0' && String(val) !== '') tests.add(`${prefix}:test:${name}`)
+    }
+  }
+  if (rec.readiness && typeof rec.readiness === 'object' && !Array.isArray(rec.readiness)) {
+    for (const [key, entry] of Object.entries(rec.readiness as Record<string, unknown>)) {
+      if (entry && typeof entry === 'object' && (entry as Record<string, unknown>).passed) {
+        tests.add(`${prefix}:readiness:${key}`)
+      }
+    }
+  }
+}
+
+/**
+ * Counts unique completed lessons, tests, mastered vocab cards, and listening resources
+ * from any Poliglotta `user_progress` snapshot without depending on legacy per-click deltas.
+ */
+export function extractCompletedProgressCounts(progressPayload: unknown): CompletedProgressCounts {
+  const root = parseMaybeJson(progressPayload)
+  const lessons = new Set<string>()
+  const tests = new Set<string>()
+  const vocab = new Set<string>()
+  const listening = new Set<string>()
+
+  if (!root || typeof root !== 'object' || Array.isArray(root)) {
+    return { lessons: 0, tests: 0, vocab: 0, listening: 0 }
+  }
+
+  const map = root as Record<string, unknown>
+  const hasPolyglottaKeys = Object.keys(map).some((k) => k.startsWith('polyglotta.'))
+
+  if (!hasPolyglottaKeys) {
+    collectFromStudioState(map, lessons, tests, 'default')
+    return { lessons: lessons.size, tests: tests.size, vocab: vocab.size, listening: listening.size }
+  }
+
+  for (const [k, v] of Object.entries(map)) {
+    if (k.startsWith('polyglotta.studio.')) {
+      collectFromStudioState(v, lessons, tests, k)
+    } else if (k === 'polyglotta.de.done.v1') {
+      const arr = parseMaybeJson(v)
+      if (Array.isArray(arr)) {
+        for (const id of arr) {
+          if (typeof id === 'string' && id.trim()) lessons.add(`de:done:${id.trim()}`)
+        }
+      }
+    } else if (k.startsWith('polyglotta.vocab.')) {
+      const obj = parseMaybeJson(v)
+      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+        for (const [id, entry] of Object.entries(obj as Record<string, unknown>)) {
+          if (entry === true || (entry && typeof entry === 'object' && (entry as Record<string, unknown>).known === true)) {
+            vocab.add(`${k}:${id}`)
+          }
+        }
+      }
+    } else if (k.startsWith('polyglotta.listening.')) {
+      const obj = parseMaybeJson(v)
+      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+        for (const [id, entry] of Object.entries(obj as Record<string, unknown>)) {
+          if (entry === true || (entry && typeof entry === 'object' && Boolean((entry as Record<string, unknown>).done))) {
+            listening.add(`${k}:${id}`)
+          }
+        }
+      }
+    }
+  }
+
+  return {
+    lessons: lessons.size,
+    tests: tests.size,
+    vocab: vocab.size,
+    listening: listening.size,
+  }
+}
+
+export function computeDerivedStudyXp(counts: CompletedProgressCounts): number {
+  const safe = (n: number) => (Number.isFinite(n) && n > 0 ? Math.floor(n) : 0)
+  return (
+    safe(counts.lessons) * STUDY_XP_WEIGHTS.lesson +
+    safe(counts.tests) * STUDY_XP_WEIGHTS.test +
+    safe(counts.vocab) * STUDY_XP_WEIGHTS.vocab +
+    safe(counts.listening) * STUDY_XP_WEIGHTS.listening
+  )
+}
+
+export function isXpRecomputeDue(lastRecomputedAt: string | null | undefined, nowMs = Date.now()): boolean {
+  if (!lastRecomputedAt) return true
+  const parsed = Date.parse(lastRecomputedAt)
+  if (!Number.isFinite(parsed)) return true
+  return nowMs - parsed >= XP_RECOMPUTE_INTERVAL_MS
+}

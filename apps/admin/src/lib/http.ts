@@ -4,6 +4,7 @@ export const USER_ROLES = ['student', 'contributor', 'moderator', 'teacher', 'ed
 export type UserRole = (typeof USER_ROLES)[number]
 
 export const REVIEWER_ROLES = new Set<string>(['teacher', 'editor', 'admin'])
+export const AUTHORITATIVE_VERDICT_ROLES = new Set<string>(['teacher', 'admin'])
 export const STAFF_ROLES = new Set<string>(['teacher', 'moderator', 'editor', 'admin'])
 export const TRANSLATOR_TOKEN_ROLES = new Set<string>(['contributor', 'teacher', 'editor', 'admin'])
 
@@ -81,7 +82,7 @@ export async function assignedRoles(db: D1Database, user: Pick<AuthUser, 'id' | 
   return parseRoles([user.ruolo, ...(rows.results ?? []).map(row => row.role)]) ?? [user.ruolo]
 }
 
-const ROLE_WEIGHTS: Record<UserRole, number> = { student: 1, contributor: 1.5, moderator: 1.5, teacher: 3, editor: 3, admin: 3 }
+const ROLE_WEIGHTS: Record<UserRole, number> = { student: 1, contributor: 1.5, moderator: 1.5, teacher: 3, editor: 2, admin: 3 }
 export function roleVoteWeight(user: AuthUser): number {
   return Math.max(...(user.ruoli ?? [user.ruolo]).map(role => ROLE_WEIGHTS[role]))
 }

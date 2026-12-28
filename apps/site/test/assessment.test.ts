@@ -351,5 +351,6 @@ it('collects accurate multi-course question-type statistics across EN and DE', (
   const deA1 = stats.rows.find((r) => r.language === 'de' && r.level === 'A1')
   expect(deA1).toBeDefined()
   expect(deA1!.total).toBeGreaterThan(0)
-  expect(deA1!.gaps).toContain('no-multi-gap')
+  expect(deA1!.gaps).not.toContain('no-multi-gap')
+  expect(deA1!.mgBank + deA1!.mgSelect).toBeGreaterThan(0)
 })

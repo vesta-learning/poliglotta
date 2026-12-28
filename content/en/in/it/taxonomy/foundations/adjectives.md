@@ -28,3 +28,9 @@ Sposta l’aggettivo senza modificarlo. The bags are heavy → They are heavy ba
 - Usa `very` prima dell’aggettivo per rafforzarlo (`very cold`).
 
 [!WARNING] Non scrivere *two colds days* o *a day cold*: l’aggettivo resta sempre invariato e va prima del nome.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Quadro di riferimento CEFR A1 per l'uso descrittivo di base degli aggettivi
+- [Cambridge English Grammar Profile — Adjectives (A1)](https://www.englishprofile.org/english-grammar-profile) — Posizione attributiva e predicativa dell'aggettivo a livello A1
+- [British Council LearnEnglish — Adjectives](https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/adjectives) — Posizione e invariabilità degli aggettivi in inglese

@@ -95,8 +95,9 @@ describe('downloadable dataset packages', () => {
   })
 
   it('wires Download & Dataset footer links on home, /en/, and level pages', () => {
-    expect(readFileSync('dist/index.html', 'utf8')).toContain('href="downloads/index.html"')
-    expect(readFileSync('dist/en/index.html', 'utf8')).toContain('href="../downloads/index.html"')
+    expect(readFileSync('dist/index.html', 'utf8')).toContain('href="resources/index.html"')
+    expect(readFileSync('dist/en/index.html', 'utf8')).toContain('href="../resources/index.html"')
+    expect(readFileSync('dist/resources/index.html', 'utf8')).toContain('href="../downloads/index.html"')
     expect(readFileSync('dist/en/a1/index.html', 'utf8')).toContain('../../downloads/index.html?level=')
   })
 

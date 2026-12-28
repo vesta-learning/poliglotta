@@ -7,6 +7,7 @@ import { pruneExpiredAuthState } from '../src/rate-limit.ts'
 import { changeEditor } from '../src/routes/editors.ts'
 import { handleCreaSegnalazione, handleEliminaSegnalazione, handleRisolviSegnalazione } from '../src/routes/reports.ts'
 import { handleRollbackRevision } from '../src/routes/revisions.ts'
+import { handleTeacherVerdict, recomputeUserXp } from '../src/routes/reputation.ts'
 import { handleLogoutAll } from '../src/routes/security.ts'
 import { editorial } from '../src/routes/translations.ts'
 import { handleAdminListUsers, handleAdminSetUserRole } from '../src/routes/users.ts'
@@ -306,6 +307,73 @@ describe('RBAC audit hardening', () => {
       expect(sql.prepare("SELECT nonce FROM admin_elevations WHERE nonce='n-act'").get()).toBeTruthy()
       expect(sql.prepare("SELECT session_token FROM admin_elevated_sessions WHERE session_token='s-exp'").get()).toBeUndefined()
       expect(sql.prepare("SELECT session_token FROM admin_elevated_sessions WHERE session_token='s-act'").get()).toBeTruthy()
+    } finally {
+      sql.close()
+    }
+  })
+
+  it('enforces Wikipedia-style authoritative verdict roles (editor 403, teacher/admin 201) and derived daily XP recompute', async () => {
+    const { sql, db } = setupDb()
+    try {
+      const now = new Date().toISOString()
+      sql.prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES ('ed-2', 'ed2@example.org', 'locked:test', 'editor', 1, ?)").run(now)
+      sql.prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES ('tc-1', 'tc1@example.org', 'locked:test', 'teacher', 1, ?)").run(now)
+
+      const edRes = await handleTeacherVerdict(
+        new Request('https://staff.example.org/api/review/verdict', {
+          method: 'POST',
+          body: JSON.stringify({ record_id: 'q-role', verdict: 'correct' }),
+        }),
+        db,
+        { id: 'ed-2', email: 'ed2@example.org', ruolo: 'editor', trusted: true },
+      )
+      expect(edRes.status).toBe(403)
+
+      const tcRes = await handleTeacherVerdict(
+        new Request('https://staff.example.org/api/review/verdict', {
+          method: 'POST',
+          body: JSON.stringify({ record_id: 'q-role', verdict: 'correct' }),
+        }),
+        db,
+        { id: 'tc-1', email: 'tc1@example.org', ruolo: 'teacher', trusted: true },
+      )
+      expect(tcRes.status).toBe(201)
+
+      // Seed editorial XP = 50 and user_progress with 2 lessons + 1 test + 3 vocab + 1 listening
+      sql.prepare("INSERT INTO user_reputation VALUES ('stu-1', 1.2, 50, 1, 2, 0, 0, ?)").run(now)
+      const progressV1 = {
+        'polyglotta.studio.en.A1': { scores: { 'be-positive': '5 / 5', 'be-negative': '4 / 5' }, tests: { Intro: '8 / 10' } },
+        'polyglotta.vocab.en.A1': { 'en-a1-be': { known: true }, 'en-a1-have': { known: true }, 'en-a1-do': { known: true }, 'en-a1-go': { known: false } },
+        'polyglotta.listening.en.A1': { 'en-listen-a1-bc': { done: true } },
+      }
+      sql.prepare("INSERT INTO user_progress (user_id, payload, updated_at) VALUES ('stu-1', ?, ?)").run(JSON.stringify(progressV1), now)
+
+      const t0 = Date.parse('2026-12-27T10:00:00.000Z')
+      const r1 = await recomputeUserXp(db, 'stu-1', { nowMs: t0 })
+      // 2*15 + 1*25 + 3*2 + 1*10 = 71 study_xp + 50 editorial_xp = 121
+      expect(r1.recomputed).toBe(true)
+      expect(r1.study_xp).toBe(71)
+      expect(r1.editorial_xp).toBe(50)
+      expect(r1.xp).toBe(121)
+
+      // Calling again 1 hour later skips recompute (24h throttle)
+      const rThrottled = await recomputeUserXp(db, 'stu-1', { nowMs: t0 + 3_600_000 })
+      expect(rThrottled.recomputed).toBe(false)
+      expect(rThrottled.xp).toBe(121)
+
+      // Remove 1 lesson and add 1 test; after 24h, study_xp recalculates cleanly without drift!
+      const progressV2 = {
+        'polyglotta.studio.en.A1': { scores: { 'be-positive': '5 / 5' }, tests: { Intro: '8 / 10', Objects: '9 / 10' } },
+        'polyglotta.vocab.en.A1': { 'en-a1-be': { known: true }, 'en-a1-have': { known: true }, 'en-a1-do': { known: true } },
+        'polyglotta.listening.en.A1': { 'en-listen-a1-bc': { done: true } },
+      }
+      sql.prepare("UPDATE user_progress SET payload = ?, updated_at = ? WHERE user_id = 'stu-1'").run(JSON.stringify(progressV2), now)
+      const r2 = await recomputeUserXp(db, 'stu-1', { nowMs: t0 + 25 * 3_600_000 })
+      // 1*15 + 2*25 + 3*2 + 1*10 = 81 study_xp + 50 editorial_xp = 131
+      expect(r2.recomputed).toBe(true)
+      expect(r2.study_xp).toBe(81)
+      expect(r2.editorial_xp).toBe(50)
+      expect(r2.xp).toBe(131)
     } finally {
       sql.close()
     }

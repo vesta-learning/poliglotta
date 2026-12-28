@@ -58,12 +58,12 @@ describe('FsBackend Storage', () => {
 })
 
 describe('Admin orientation', () => {
-  it('redirects legacy /, /admin, and /admin/ to unified poliglotta.org/staff/', async () => {
+  it('redirects legacy /, /admin, and /admin/ to unified poliglotta.org/dashboard/', async () => {
     const {default: worker} = await import('../src/index.ts')
     for (const p of ['/', '/admin', '/admin/']) {
       const response = await worker.fetch(new Request(`https://local.test${p}`), {DB: {} as D1Database})
       expect(response.status).toBe(302)
-      expect(response.headers.get('Location')).toBe('https://poliglotta.org/staff/')
+      expect(response.headers.get('Location')).toBe('https://poliglotta.org/dashboard/')
     }
   })
 

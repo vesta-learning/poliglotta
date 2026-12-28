@@ -158,7 +158,7 @@ npm run cf:setup -- --dry-run
 npm run cf:setup
 ```
 
-[Guida alla redazione e agli agenti di traduzione](REDAZIONE.md)
+[Guida alla redazione e agli agenti di traduzione](REDAZIONE.md) · [Multi-decade continuity & recovery handbook](CONTINUITY_HANDBOOK.md)
 
 ## Course order, assessment and feedback
 

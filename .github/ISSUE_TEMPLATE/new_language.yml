@@ -1,0 +1,51 @@
+name: New language course proposal
+description: Propose piloting a new target language course or proficiency framework
+title: "[language] "
+labels: ["curriculum", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [`docs/NEW_LANGUAGE_GUIDE.md`](https://github.com/vesta-learning/poliglotta/blob/main/docs/NEW_LANGUAGE_GUIDE.md) before proposing a new course.
+  - type: input
+    id: iso_code
+    attributes:
+      label: Target language ISO 639-1 code and name
+      placeholder: "es — Spanish / Español"
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Native proficiency framework
+      options:
+        - CEFR (A1–C2)
+        - JLPT (N5–N1)
+        - HSK (1–6)
+        - TRKI (A1–C2)
+        - Other (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Open standards, frequency lists, and free listening references
+      description: Provide HTTPS URLs and licenses for every proposed reference (to be recorded in `sources/<iso>/SOURCES.md` and `sources/common/ATTRIBUTIONS.md`).
+    validations:
+      required: true
+  - type: textarea
+    id: pilot_scope
+    attributes:
+      label: Proposed first A1/entry-level pilot scope
+      description: Outline 3–10 starter lessons, target scripts/direction (LTR/RTL), and volunteer reviewers.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Readiness checklist
+      options:
+        - label: All authored explanations, glosses, and examples will be original and licensed under CC BY 4.0.
+          required: true
+        - label: "The course will stay unpublished (`ready: false`) until provenance and human review tests pass."
+          required: true

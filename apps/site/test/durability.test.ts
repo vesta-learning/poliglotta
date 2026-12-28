@@ -158,13 +158,10 @@ describe('append-only progress catalog integrity', () => {
 describe('documentation freshness guardrails', () => {
   it('keeps archive notices in historical docs and removes obsolete claims from DEVELOPMENT.md', () => {
     const projectMd = readFileSync('docs/PROJECT.md', 'utf8')
-    const handoffMd = readFileSync('docs/handoff-notes.md', 'utf8')
     const devMd = readFileSync('docs/DEVELOPMENT.md', 'utf8')
 
     expect(projectMd).toContain('Archivio storico')
     expect(projectMd).toContain('ARCHITECTURE.md')
-    expect(handoffMd).toContain('Archivio storico')
-    expect(handoffMd).toContain('ARCHITECTURE.md')
 
     expect(devMd).not.toContain('41 test suites')
     expect(devMd).not.toContain('five preview lessons')
@@ -271,10 +268,13 @@ describe('documentation freshness guardrails', () => {
     expect(dePortal).not.toContain('Poliglotta · English')
 
     const staffClient = readFileSync('scripts/ui/staff-page-client.js', 'utf8')
+    const staffI18n = readFileSync('scripts/ui/staff-i18n.js', 'utf8')
     expect(staffClient).toContain("out.data?.proposte")
     expect(staffClient).toContain("out.data?.segnalazioni")
-    expect(staffClient).toContain("'approved', t('Approva'")
-    expect(staffClient).toContain("'rejected', t('Rifiuta'")
+    expect(staffClient).toContain("'approved', t('approve')")
+    expect(staffClient).toContain("'rejected', t('reject')")
+    expect(staffI18n).toContain("approve: 'Approva'")
+    expect(staffI18n).toContain("reject: 'Rifiuta'")
 
     const ids = new Set(loadTasks().map((t: { id: string }) => t.id))
     for (const id of [

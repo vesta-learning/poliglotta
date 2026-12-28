@@ -11,6 +11,7 @@ export function buildSiteFooterLinks(rootPrefix?: string, opts?: {
   downloadsHref?: string
   downloadsLabelHtml?: string
   downloadsExternal?: boolean
+  includeCredit?: boolean
   avatarSrc?: string
 }): FooterLink[]
 
@@ -18,6 +19,8 @@ export function renderFooterHtml(options: {
   links?: FooterLink[]
   actionsHtml?: string
   extraClass?: string
+  rootPrefix?: string
+  avatarSrc?: string
 }): string
 
 export function escapeHtml(value: unknown): string

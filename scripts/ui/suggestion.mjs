@@ -18,6 +18,36 @@ const copy = {
   zh:['建议翻译','在首页登录','原创翻译','提交','等待审核','提交失败','关闭'],
 }
 
+// Deterministic FNV-1a 32-bit hex digest for stale-source detection.
+export function computeSourceHash(text) {
+  const input = String(text ?? '')
+  let hash = 0x811c9dc5
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i)
+    hash = Math.imul(hash, 0x01000193)
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0')
+}
+
+export function isSuggestionStale(suggestion, currentSourceText) {
+  if (currentSourceText === null || currentSourceText === undefined) return true
+  if (!suggestion || typeof suggestion !== 'object') return true
+  const currentHash = computeSourceHash(currentSourceText)
+  const expectedHash = typeof suggestion.sourceHash === 'string'
+    ? suggestion.sourceHash
+    : (typeof suggestion.source_hash === 'string' ? suggestion.source_hash : null)
+  if (expectedHash !== null) {
+    return expectedHash.toLowerCase() !== currentHash
+  }
+  const originalSource = typeof suggestion.source === 'string'
+    ? suggestion.source
+    : (suggestion.fields && typeof suggestion.fields.source === 'string' ? suggestion.fields.source : null)
+  if (originalSource !== null) {
+    return computeSourceHash(originalSource) !== currentHash
+  }
+  return true
+}
+
 export const SUGGESTION_SCRIPT = `;(function(){
   const STORAGE_KEYS = ${JSON.stringify(STORAGE_KEYS)}
   const DEFAULT_API_ORIGIN = ${JSON.stringify(DEFAULT_API_ORIGIN)}

@@ -34,3 +34,9 @@ Puoi accorciare il soggetto e il verbo oppure il verbo e not. She's not late e S
 | we / they | are not | we're / they're not | **aren't** |
 
 [!WARNING] Con `I` non esiste una forma contratta per `am not`: si dice sempre **`I'm not`** (mai *amn't*).
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Negazione di frasi semplici con il verbo be a livello A1
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Forme negative am not, isn't, aren't e contrazioni standard
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Negazione diretta con not senza ausiliare do

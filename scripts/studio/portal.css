@@ -1446,6 +1446,14 @@ dialog.admin-activity-dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 
+@media (prefers-reduced-transparency: reduce) {
+  dialog.admin-activity-dialog::backdrop {
+    background: #0b1220;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 .admin-act-shell {
   display: grid;
   gap: 1rem;

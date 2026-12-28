@@ -92,6 +92,32 @@ body:has(> .floating-controls) > .site-footer {
   flex-shrink: 0;
 }
 
+.footer-credit {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.65rem;
+  font-size: 0.78rem;
+  color: var(--footer-muted);
+  opacity: 0.88;
+}
+
+.footer-credit-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--footer-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-credit-author:hover {
+  color: var(--footer-accent);
+  text-decoration: underline;
+}
+
 .footer-actions {
   display: flex;
   align-items: center;

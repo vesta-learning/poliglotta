@@ -227,21 +227,16 @@ button.crumb-current:not(:disabled):hover {
   background: color-mix(in srgb, var(--bad) 8%, transparent);
 }
 
-.dash-header-btn.is-home {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
 .dash-header-btn.is-home svg {
-  opacity: 1;
+  color: currentColor;
+  opacity: 0.85;
 }
 
 .dash-header-btn.is-home:hover {
-  background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
-  filter: brightness(1.07);
+  color: var(--accent);
+  background: var(--hover);
+  text-decoration: none;
 }
 
 main {
@@ -293,5 +288,42 @@ main {
   }
   main {
     padding-top: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  header {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  header,
+  footer, .site-footer,
+  .skip-link,
+  .reading-dock,
+  .reading-dock-toggle,
+  .account-drawer,
+  .account-btn,
+  .header-controls,
+  .pg-noscript {
+    display: none !important;
+  }
+
+  html,
+  body,
+  main {
+    background: #fff !important;
+    color: #000 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
   }
 }

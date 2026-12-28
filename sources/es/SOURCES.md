@@ -25,3 +25,9 @@ All original lesson explanations, examples, and exercises authored for Poliglott
 8. `es-negation-questions` — Negation with `no` & basic `¿…?` questions *(req: `es-present-er-ir`)*
 9. `es-numbers-time` — Numbers 0–100, clock time, days *(req: `es-ser`)*
 10. `es-hay` — Existence with `hay` vs `está` *(req: `es-estar`, `es-gender-articles`)*
+
+## First A1 Pilot Lesson (Draft)
+
+- File: [`a1-pilot-lesson.json`](a1-pilot-lesson.json) (`id: es-ser`, `level: A1`, `status: draft`, `ready: false`, `license: CC-BY-4.0`)
+- Scope: subject pronouns & `ser` present tense, profession article rule, summary table, 4 original examples, 6 four-option MCQs with accepted variants and structured bilingual IT/EN feedback.
+- Remains **unpublished** (`ready: false` in `scripts/ui/courses.mjs`) pending human teacher review.

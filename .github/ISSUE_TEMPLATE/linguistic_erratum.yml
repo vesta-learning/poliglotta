@@ -1,0 +1,55 @@
+name: Linguistic erratum or ambiguity
+description: Flag a grammar error, ambiguous question, unfair distractor, or translation issue
+title: "[erratum] "
+labels: ["content", "linguistic-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please align proposed fixes with [`docs/EDITORIAL_STANDARD.md`](https://github.com/vesta-learning/poliglotta/blob/main/docs/EDITORIAL_STANDARD.md). Never paste copyrighted textbook or exam-bank text.
+  - type: input
+    id: course_level
+    attributes:
+      label: Course and CEFR/framework level
+      placeholder: "en / A1"
+    validations:
+      required: true
+  - type: input
+    id: item_ref
+    attributes:
+      label: Lesson slug or question ID
+      placeholder: "be-positive / pg-a1-mcq-02"
+    validations:
+      required: true
+  - type: input
+    id: locale
+    attributes:
+      label: UI or explanation language
+      placeholder: "it / en / de / ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Issue category
+      options:
+        - Ambiguous prompt / multiple valid answers
+        - Unfair or incorrect distractor
+        - Grammar / spelling error in target language
+        - Explanation or translation inaccuracy
+        - Missing translation badge issue
+        - Didactic feedback or level miscalibration
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Current text and proposed fix
+      description: Explain why the current item is wrong or ambiguous and propose the clearest minimal fix.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Supporting reference (optional)
+      description: Link a grammar reference or authoritative standard (HTTPS URL only).

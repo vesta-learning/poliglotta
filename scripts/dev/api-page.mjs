@@ -1,6 +1,7 @@
 // Generates the public API & LLM/Codex Integration Guide (dist/api/index.html).
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
+import { API_I18N } from './i18n/api-i18n.mjs'
 import { copyIcon } from '../ui/code-preview.mjs'
 import { ICONS } from '../ui/html.mjs'
 import { renderStaticPage } from '../ui/page-shell.mjs'
@@ -202,25 +203,27 @@ export async function exportApiPage(root = '.') {
   const baseDir = resolve(root)
   const outDir = join(baseDir, 'dist', 'api')
   await mkdir(outDir, { recursive: true })
-  const bodyHtml = `<section class="api-hero">
-      <h1>API aperte &amp; integrazione LLM</h1>
+  const t = API_I18N.it
+  const bodyHtml = `<div data-localized-page>
+    <section class="api-hero">
+      <h1 data-api="h1">${t.h1}</h1>
     </section>
 
     <section class="api-grid">
       <article class="api-card">
-        <h2>${ICONS.api}<span>Come collegare uno script o un assistente AI</span></h2>
+        <h2>${ICONS.api}<span data-api="c1Title">${t.c1Title}</span></h2>
         <ol>
-          <li><strong>Crea un token personale:</strong> accedi dalla <a href="../index.html">pagina iniziale</a>, apri la tua <a href="../account/index.html">Area privata</a> → <strong>Token contributi API</strong> e genera un token <code>pg_pat_…</code> (revocabile in qualsiasi momento).</li>
-          <li><strong>Passalo al tuo strumento:</strong> salva il token nella variabile d’ambiente <code>POLIGLOTTA_TOKEN</code> del tuo terminale o del tuo agente AI (mai in chat o su Git) e invialo nell’header <code>Authorization: Bearer $POLIGLOTTA_TOKEN</code>.</li>
-          <li><strong>Leggi cosa manca e invia bozze:</strong> consulta le regole in <code>GET /api/contrib/guide</code>, recupera i compiti aperti con <code>GET /api/contrib/tasks</code> e invia le tue proposte tramite <code>POST /api/contrib/submit</code>.</li>
+          <li><strong data-api="c1Li1Lead">${t.c1Li1Lead}</strong><span data-api="c1Li1A">${t.c1Li1A}</span><a href="../index.html" data-api="c1Li1LinkHome">${t.c1Li1LinkHome}</a><span data-api="c1Li1B">${t.c1Li1B}</span><a href="../account/index.html" data-api="c1Li1LinkAccount">${t.c1Li1LinkAccount}</a><span data-api="c1Li1C">${t.c1Li1C}</span><strong data-api="c1Li1Strong2">${t.c1Li1Strong2}</strong><span data-api="c1Li1D">${t.c1Li1D}</span><code>pg_pat_…</code><span data-api="c1Li1E">${t.c1Li1E}</span></li>
+          <li><strong data-api="c1Li2Lead">${t.c1Li2Lead}</strong><span data-api="c1Li2A">${t.c1Li2A}</span><code>POLIGLOTTA_TOKEN</code><span data-api="c1Li2B">${t.c1Li2B}</span><code>Authorization: Bearer $POLIGLOTTA_TOKEN</code><span data-api="c1Li2C">${t.c1Li2C}</span></li>
+          <li><strong data-api="c1Li3Lead">${t.c1Li3Lead}</strong><span data-api="c1Li3A">${t.c1Li3A}</span><code>GET /api/contrib/guide</code><span data-api="c1Li3B">${t.c1Li3B}</span><code>GET /api/contrib/tasks</code><span data-api="c1Li3C">${t.c1Li3C}</span><code>POST /api/contrib/submit</code><span data-api="c1Li3D">${t.c1Li3D}</span></li>
         </ol>
         <div class="api-actions">
-          <a class="api-btn" href="https://github.com/vesta-learning/poliglotta/blob/main/apps/site/public/llms.txt" target="_blank" rel="noopener noreferrer">${ICONS.fileText}<span>Leggi llms.txt su GitHub ↗</span></a>
+          <a class="api-btn" href="https://github.com/vesta-learning/poliglotta/blob/main/apps/site/public/llms.txt" target="_blank" rel="noopener noreferrer">${ICONS.fileText}<span data-api="btnLlms">${t.btnLlms}</span></a>
         </div>
       </article>
 
       <article class="api-card">
-        <h2>${ICONS.terminal}<span>Esempio pratico da terminale</span></h2>
+        <h2>${ICONS.terminal}<span data-api="c2Title">${t.c2Title}</span></h2>
         <div class="code-copy-wrap">
           <pre id="api-cli-example"><code># 1. Imposta il tuo token personale (creato in Area privata)
 export POLIGLOTTA_TOKEN="pg_pat_..."
@@ -233,66 +236,85 @@ node scripts/dev/translation-agent.mjs verify-cc &lt; drafts.json
 
 # 4. Invia le bozze nella coda di revisione umana
 node scripts/dev/translation-agent.mjs submit-contrib &lt; drafts.json</code></pre>
-          <button type="button" class="code-copy-btn" data-copy-target="api-cli-example" aria-label="Copia comandi CLI">${copyIcon}</button>
+          <button type="button" class="code-copy-btn" data-copy-target="api-cli-example" aria-label="${t.copyAria}">${copyIcon}</button>
         </div>
         <span class="api-copy-status" id="api-copy-status" role="status"></span>
-        <p>Ogni proposta inviata con questo token è firmata con il tuo username e verificata per licenza CC BY 4.0. Nulla viene pubblicato automaticamente: la bozza entra in coda di revisione e i punti reputazione arrivano solo dopo l’approvazione umana.</p>
+        <p data-api="c2Note">${t.c2Note}</p>
       </article>
 
       <article class="api-card api-card-wide">
-        <h2>${ICONS.dataset}<span>Endpoint principali</span></h2>
+        <h2>${ICONS.dataset}<span data-api="c3Title">${t.c3Title}</span></h2>
         <div class="api-table-wrap">
           <table class="api-table">
-            <thead><tr><th>Metodo</th><th>Path</th><th>Accesso</th><th>Descrizione</th></tr></thead>
+            <thead><tr><th data-api="thMethod">${t.thMethod}</th><th data-api="thPath">${t.thPath}</th><th data-api="thAccess">${t.thAccess}</th><th data-api="thDesc">${t.thDesc}</th></tr></thead>
             <tbody>
-              <tr><td><span class="http-badge http-get">GET</span></td><td><code>/api/contrib/guide</code></td><td>Pubblico</td><td>Specifica machine-readable, schema canonico e regole CC BY 4.0.</td></tr>
-              <tr><td><span class="http-badge http-get">GET</span></td><td><code>/api/contrib/tasks</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Attività aperte da tradurre o creare (filtri <code>locale</code>, <code>course</code>, <code>level</code>).</td></tr>
-              <tr><td><span class="http-badge http-post">POST</span></td><td><code>/api/contrib/submit</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Invio singolo o batch (max 25) con verifica provenance e licenza.</td></tr>
-              <tr><td><span class="http-badge http-get">GET</span></td><td><code>/api/contrib/submissions</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Elenco contributi con affidabilità bayesiana della comunità.</td></tr>
-              <tr><td><span class="http-badge http-post">POST</span></td><td><code>/api/contrib/submissions/:id/vote</code></td><td>Bearer / <code>pg_pat_*</code></td><td>Voto pesato della comunità (<code>approve</code> / <code>reject</code>, vietato l’autovoto).</td></tr>
-              <tr><td><span class="http-badge http-post">POST</span></td><td><code>/api/contrib/submissions/:id/decision</code></td><td>Docente / Editor / Admin</td><td>Verdetto finale che aggiorna XP, credibilità, Elo e catena di fiducia a 2 salti.</td></tr>
+              <tr><td><span class="http-badge http-get">GET</span></td><td><code>/api/contrib/guide</code></td><td data-api="accPublic">${t.accPublic}</td><td data-api="d1">${t.d1}</td></tr>
+              <tr><td><span class="http-badge http-get">GET</span></td><td><code>/api/contrib/tasks</code></td><td><span data-api="accBearer">${t.accBearer}</span><code>pg_pat_*</code></td><td><span data-api="d2A">${t.d2A}</span><code>locale</code><span data-api="d2B">${t.d2B}</span><code>course</code><span data-api="d2C">${t.d2C}</span><code>level</code><span data-api="d2D">${t.d2D}</span></td></tr>
+              <tr><td><span class="http-badge http-post">POST</span></td><td><code>/api/contrib/submit</code></td><td><span data-api="accBearer">${t.accBearer}</span><code>pg_pat_*</code></td><td data-api="d3">${t.d3}</td></tr>
+              <tr><td><span class="http-badge http-get">GET</span></td><td><code>/api/contrib/submissions</code></td><td><span data-api="accBearer">${t.accBearer}</span><code>pg_pat_*</code></td><td data-api="d4">${t.d4}</td></tr>
+              <tr><td><span class="http-badge http-post">POST</span></td><td><code>/api/contrib/submissions/:id/vote</code></td><td><span data-api="accBearer">${t.accBearer}</span><code>pg_pat_*</code></td><td><span data-api="d5A">${t.d5A}</span><code>approve</code><span data-api="d5B">${t.d5B}</span><code>reject</code><span data-api="d5C">${t.d5C}</span></td></tr>
+              <tr><td><span class="http-badge http-post">POST</span></td><td><code>/api/contrib/submissions/:id/decision</code></td><td data-api="accStaff">${t.accStaff}</td><td data-api="d6">${t.d6}</td></tr>
             </tbody>
           </table>
         </div>
       </article>
 
       <article class="api-card api-card-wide">
-        <h2>${ICONS.license}<span>Verifica CC BY 4.0 &amp; punteggio API</span></h2>
+        <h2>${ICONS.license}<span data-api="c4Title">${t.c4Title}</span></h2>
         <ul>
-          <li><strong>Licenze compatibili</strong>: gli invii tramite <code>POST /api/contrib/submit</code> accettano solo output <code>CC-BY-4.0</code> o <code>CC0-1.0</code>. Fonti adattate con restrizioni <code>NC</code>, <code>ND</code>, <code>SA</code> o protette da copyright vengono bloccate automaticamente. Vedi i termini completi in <a href="../licenses/index.html">Licenze</a>.</li>
-          <li><strong>Saggezza della folla + Elo</strong>: ogni voto inviato via API pesa in base a credibilità (<code>0.4–3.0</code>) ed Elo (<code>400–2400</code>, partenza <code>1000</code>). I verdetti dei docenti calibrano i rating e propagano piccoli aggiornamenti fino a 2 salti lungo i co-voti storici. Dettagli in <a href="https://github.com/vesta-learning/poliglotta/blob/main/docs/REPUTATION.md" target="_blank" rel="noopener noreferrer">docs/REPUTATION.md ↗</a>.</li>
+          <li><strong data-api="c4Li1Lead">${t.c4Li1Lead}</strong><span data-api="c4Li1A">${t.c4Li1A}</span><code>POST /api/contrib/submit</code><span data-api="c4Li1B">${t.c4Li1B}</span><code>CC-BY-4.0</code><span data-api="c4Li1C">${t.c4Li1C}</span><code>CC0-1.0</code><span data-api="c4Li1D">${t.c4Li1D}</span><code>NC</code><span data-api="c4Li1E">${t.c4Li1E}</span><code>ND</code><span data-api="c4Li1F">${t.c4Li1F}</span><code>SA</code><span data-api="c4Li1G">${t.c4Li1G}</span><a href="../licenses/index.html" data-api="c4Li1Link">${t.c4Li1Link}</a><span data-api="c4Li1H">${t.c4Li1H}</span></li>
+          <li><strong data-api="c4Li2Lead">${t.c4Li2Lead}</strong><span data-api="c4Li2A">${t.c4Li2A}</span><code>0.4–3.0</code><span data-api="c4Li2B">${t.c4Li2B}</span><code>400–2400</code><span data-api="c4Li2C">${t.c4Li2C}</span><code>1000</code><span data-api="c4Li2D">${t.c4Li2D}</span><a href="https://github.com/vesta-learning/poliglotta/blob/main/docs/REPUTATION.md" target="_blank" rel="noopener noreferrer">docs/REPUTATION.md ↗</a><span data-api="c4Li2E">${t.c4Li2E}</span></li>
         </ul>
       </article>
-    </section>`
+    </section>
+    </div>`
   const extraScript = `(function () {
-    const status = document.getElementById('api-copy-status')
+    var dict = ${JSON.stringify(API_I18N)}
+    var cur = dict.it
+    var status = document.getElementById('api-copy-status')
+    function localize(code) {
+      cur = dict[code] || dict.it
+      document.title = cur.pageTitle
+      var crumb = document.querySelector('.crumb-current')
+      if (crumb) crumb.textContent = cur.crumb
+      document.querySelectorAll('[data-api]').forEach(function (el) {
+        var k = el.getAttribute('data-api')
+        if (Object.hasOwn(cur, k)) el.textContent = cur[k]
+      })
+      document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+        btn.setAttribute('aria-label', cur.copyAria)
+      })
+      if (status) status.textContent = ''
+    }
+    window.addEventListener('poliglotta:language', function (e) { localize(e.detail) })
+    localize(document.documentElement.lang || 'it')
     document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
       btn.addEventListener('click', async function () {
-        const target = document.getElementById(btn.dataset.copyTarget)
+        var target = document.getElementById(btn.dataset.copyTarget)
         if (!target) return
         try {
           await navigator.clipboard.writeText(target.textContent || '')
           btn.classList.add('is-copied')
-          if (status) status.textContent = 'Copiato'
+          if (status) status.textContent = cur.copied
           setTimeout(function () {
             btn.classList.remove('is-copied')
             if (status) status.textContent = ''
           }, 1600)
         } catch {
-          const range = document.createRange()
+          var range = document.createRange()
           range.selectNodeContents(target)
-          const sel = window.getSelection()
+          var sel = window.getSelection()
           sel.removeAllRanges()
           sel.addRange(range)
-          if (status) status.textContent = 'Seleziona il testo per copiarlo manualmente.'
+          if (status) status.textContent = cur.copyManual
         }
       })
     })
   })()`
   const html = await renderStaticPage({
     baseDir,
-    title: 'Poliglotta · API & LLM',
-    crumb: 'API & LLM',
+    title: t.pageTitle,
+    crumb: t.crumb,
     rootPrefix: '..',
     pageCss: PAGE_CSS,
     extraCssFiles: ['scripts/ui/code-preview.css'],

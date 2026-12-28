@@ -21,6 +21,9 @@ import {exportApiPage} from '../dev/api-page.mjs'
 import {exportAccountPage} from '../dev/account-page.mjs'
 import {exportStaffPage} from '../dev/staff-page.mjs'
 import {exportGovernancePage} from '../dev/governance-page.mjs'
+import {exportLeaderboardPage} from '../dev/leaderboard-page.mjs'
+import {exportHubPages} from '../dev/hub-pages.mjs'
+import {exportAccessibilityPage} from '../dev/accessibility-page.mjs'
 import { readFile, readdir, mkdir, writeFile, rename, rm, lstat, copyFile, link } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { caricaCorso } from '@poliglotta/content'
@@ -267,16 +270,20 @@ async function writeLevelEntries(dir,html){
   await mkdir(dir,{recursive:true})
   const index=dir+'/index.html'
   await writeFile(index,html)
+  // Sub-section pages sit one directory deeper than <course>/<level>/index.html,
+  // so rewrite relative ../../ and ../ links in static markup (leaving <script> and <style> untouched).
+  const deeperHtml=html
+    .split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/gi)
+    .map((chunk,i)=>i%2===1?chunk:chunk
+      .replace(/(href|src)="\.\.\/\.\.\//g,'$1="../../../')
+      .replace(/(href|src)="\.\.\/index\.html"/g,'$1="../../index.html"'))
+    .join('')
   for(const section of ['grammar','vocabulary','listening','assessments']){
     const folder=dir+'/'+section
     await mkdir(folder,{recursive:true})
     const target=folder+'/index.html'
     await rm(target,{force:true})
-    try { await link(index,target) }
-    catch(error){
-      if(!['EPERM','EXDEV','ENOTSUP','EOPNOTSUPP'].includes(error.code))throw error
-      await copyFile(index,target)
-    }
+    await writeFile(target,deeperHtml)
   }
 }
 for(const [level,data] of Object.entries(courses)){
@@ -293,7 +300,7 @@ for(const [level,data] of Object.entries(courses)){
   await writeLevelEntries('dist/en/'+level.toLowerCase(),renderStudioPage(data,level,true))
 }
 function portalPage(payload,header,iconHref='favicon.svg'){
-  const footer=renderFooterHtml({links:buildSiteFooterLinks('https://poliglotta.org')})
+  const footer=renderFooterHtml({links:buildSiteFooterLinks('https://poliglotta.org'),rootPrefix:'https://poliglotta.org'})
   return portalTemplate
     .replace('Poliglotta · English A1','Poliglotta · Studio e revisione')
     .replace('href="../../favicon.svg"','href="'+iconHref+'"')
@@ -410,6 +417,18 @@ await writeFile(privateDir+'/favicon.svg', faviconSvg, {mode:0o600})
 await copyFile('scripts/ui/pierspad.webp', 'dist/pierspad.webp')
 await copyFile('scripts/ui/pierspad.webp', privateDir+'/pierspad.webp')
 await writeFile('dist/llms.txt',await read('apps/site/public/llms.txt'))
+await mkdir('dist/.well-known', { recursive: true })
+await writeFile(
+  'dist/.well-known/security.txt',
+  [
+    'Contact: https://github.com/vesta-learning/poliglotta/security/advisories/new',
+    'Expires: 2028-12-31T23:59:59.000Z',
+    'Preferred-Languages: en, it',
+    'Canonical: https://poliglotta.org/.well-known/security.txt',
+    'Policy: https://github.com/vesta-learning/poliglotta/blob/main/SECURITY.md',
+    '',
+  ].join('\n'),
+)
 // Cloudflare Pages SPA rewrites for clean hierarchical studio URLs (/<course>/<level>/grammar/...)
 const spaRedirects = ['en', 'de']
   .flatMap((c) => ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'].map((l) => `/${c}/${l}/* /${c}/${l}/index.html 200`))
@@ -445,7 +464,13 @@ await writeFile(exerciseIndexTmp,JSON.stringify(exerciseIndex))
 await rename(exerciseIndexTmp,'dist/downloads/exercise-index.json')
 await writeFile(
   'dist/_headers',
-  '/downloads/review-index.json\n  Access-Control-Allow-Origin: *\n' +
+  '/*\n' +
+    '  X-Content-Type-Options: nosniff\n' +
+    '  X-Frame-Options: DENY\n' +
+    '  Referrer-Policy: strict-origin-when-cross-origin\n' +
+    '  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n' +
+    '  Content-Security-Policy: default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https:; font-src \'self\' data:; connect-src \'self\' https:; frame-ancestors \'none\'; base-uri \'self\'; object-src \'none\'\n' +
+    '/downloads/review-index.json\n  Access-Control-Allow-Origin: *\n' +
     '/downloads/exercise-index.json\n  Access-Control-Allow-Origin: *\n' +
     '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n',
 )
@@ -457,4 +482,7 @@ await exportApiPage('.')
 await exportAccountPage('.')
 await exportStaffPage('.')
 await exportGovernancePage('.')
+await exportLeaderboardPage('.')
+await exportHubPages('.')
+await exportAccessibilityPage('.')
 console.log('Studio → dist/index.html',records.length,'records in',packets.length,'chapter packets')

@@ -15,16 +15,25 @@ Every lesson, vocabulary entry, listening resource, and assessment item carries 
 
 > **Honesty rule:** Unrated levels never display a misleading neutral `50%` confidence score. Weighted confidence averages only over items with at least one real verdict or crowd vote; otherwise it explicitly displays **`Unverified (0 rated)`**.
 
-## 2. Who Reviews What & Manual Teacher Verification
+## 2. Who Reviews What & Manual Teacher Verification (Wikipedia Model)
 
-| Role | Permissions | How granted |
-| --- | --- | --- |
-| **Student / Guest** | Study, export backups & Anki TSV, propose edits & sources (login required to submit online) | Public / self-signup |
-| **Contributor** | Vote on proposals, earn reputation, issue scoped translator token | 5 independently confirmed aligned votes or admin grant |
-| **Moderator** | Read user activity, triage reports queue, moderate abuse | Admin grant |
-| **Editor** | Edit Markdown content, link verifiable sources, review formatting & citations | Admin grant |
-| **Teacher** | Verify linguistic accuracy, issue authoritative verdicts, settle disputes | **Manual verification by the project administrator** (credentials / identity reviewed privately before role assignment) |
-| **Administrator** | Manage roles, manually approve teachers, oversee D1/backups & public releases | Project maintainer |
+Poliglotta follows a **Wikipedia-inspired** tiered review workflow: anyone can study and propose edits/sources, routine patrolling is separated from authoritative linguistic verification, and binding verdicts require manually verified teachers or the administrator.
+
+| Role | Vote Weight | Permissions | How granted |
+| --- | :---: | --- | --- |
+| **Student / Guest** | `1.0` | Study, export backups & Anki TSV, propose edits & sources (login required to submit online) | Public / self-signup |
+| **Contributor** | `1.5` | Vote on community proposals, earn reputation, issue scoped translator token | 5 independently confirmed aligned votes or admin grant |
+| **Moderator** | `1.5` | Read user activity (emails redacted), triage/resolve/delete reports queue, protect against abuse | Admin grant |
+| **Editor** *(Patroller / Pending Changes Reviewer)* | `2.0` | Edit Markdown drafts, verify citations & formatting, triage routine community submissions and priority queues — **cannot publish directly or issue binding linguistic verdicts** | Admin grant |
+| **Teacher** *(Verified Subject Reviewer)* | `3.0` | Issue binding linguistic verdicts (`teacher_verdicts` → **`Verified`** status), settle disputes, approve academic accuracy | **Manual verification by the project administrator** (credentials / identity reviewed privately before role assignment) |
+| **Administrator** | `3.0` | Manage roles, manually approve teachers, final publication/rollback, oversee D1/backups & public releases (protected by Zero Trust) | Project maintainer |
+
+## 3. Derived Daily XP Policy (Drift-Free Scoring)
+
+Study XP is **never** permanently incremented per click when completing a single exercise or unit. Instead, the server stores **what each learner has completed** (`user_progress`) and periodically recomputes `study_xp` from scratch (at most once every **24 hours**, cached in `user_xp_snapshots` with an admin recompute endpoint for immediate batch refresh).
+
+- Deterministic weights: **lesson completed = 15 XP**, **test passed = 25 XP**, **vocab card mastered = 2 XP**, **listening resource completed = 10 XP**.
+- Editorial/community XP (verified votes, accepted contributions, consensus) is tracked separately so reorganizing lessons, adding new questions, or retiring old tests never corrupts historical scores.
 
 ## 3. Acceptance & Rejection Criteria
 

@@ -518,13 +518,14 @@ test('admin user list, search, and role promotion enforce RBAC', async () => {
   }
   expect(meAfter.user.ruolo).toBe('moderator')
 
-  // Worker /admin redirects to unified /staff/ which includes Utenti & Ruoli without innerHTML
+  // Worker /admin redirects to unified /dashboard/ which includes Utenti & Ruoli without innerHTML
   const redir = await call('/admin')
   expect(redir.status).toBe(302)
-  expect(redir.headers.get('Location')).toBe('https://poliglotta.org/staff/')
+  expect(redir.headers.get('Location')).toBe('https://poliglotta.org/dashboard/')
   const { readFileSync } = await import('node:fs')
   const staffSrc = readFileSync('scripts/ui/staff-page-client.js', 'utf8')
-  expect(staffSrc).toContain('Utenti & Ruoli')
+  const staffI18n = readFileSync('scripts/ui/staff-i18n.js', 'utf8')
+  expect(staffSrc + '\n' + staffI18n).toContain('Utenti & Ruoli')
   expect(staffSrc).not.toContain('innerHTML')
 
   sql.close()
@@ -821,6 +822,117 @@ test('concurrent signup bursts enforce rate window, prune expired rate_limits, a
   ])
   expect(results.map((r) => r.status).sort()).toEqual([201, 503])
   expect((sql.prepare('SELECT count(*) AS n FROM utenti').get() as { n: number }).n).toBe(2000)
+
+  sql.close()
+})
+
+test('admin users pagination, profile fields, locked admin role, and progress reset endpoints', async () => {
+  const { call, sql } = fixture()
+  sql.prepare('INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES (?, ?, ?, ?, 1, ?)').run(
+    'adm-1',
+    'admin@example.org',
+    'x:y',
+    'admin',
+    '2026-01-01T00:00:00.000Z',
+  )
+  sql.prepare('INSERT INTO sessioni (token, user_id, expires_at) VALUES (?, ?, ?)').run(
+    'adm-tok',
+    'adm-1',
+    '2099-01-01T00:00:00.000Z',
+  )
+
+  const regRes = await call('/api/auth/register', {
+    body: { username: 'rich_learner', password: 'password123' },
+  })
+  const reg = (await regRes.json()) as { token: string; user: { id: string } }
+  const pxArt = 'PX1:' + '112233445566' + ':' + '0'.repeat(256)
+
+  // Save profile with bio, avatar_px, and languages
+  const profRes = await call('/api/me/profile', {
+    method: 'PUT',
+    token: reg.token,
+    body: {
+      bio: 'Hello poliglotta!',
+      avatar_px: pxArt,
+      languages: { studying: ['de'], known: ['it'] },
+    },
+  })
+  expect(profRes.status).toBe(200)
+
+  // Paginated list includes pagination metadata and profile fields
+  const listRes = await call('/api/admin/users?page=1&limit=20', { token: 'adm-tok' })
+  expect(listRes.status).toBe(200)
+  const listData = (await listRes.json()) as {
+    users: Array<{ id: string; bio: string | null; avatar_px: string | null; languages: { studying: string[]; known: string[] } | null }>
+    total: number
+    page: number
+    page_size: number
+    total_pages: number
+  }
+  expect(listData.page).toBe(1)
+  expect(listData.page_size).toBe(20)
+  expect(listData.total).toBeGreaterThanOrEqual(2)
+  expect(listData.total_pages).toBeGreaterThanOrEqual(1)
+  const found = listData.users.find((u) => u.id === reg.user.id)
+  expect(found).toMatchObject({
+    bio: 'Hello poliglotta!',
+    avatar_px: pxArt,
+    languages: { studying: ['de'], known: ['it'] },
+  })
+
+  // Granting admin to non-admin is rejected (400)
+  const grantAdmin = await call(`/api/admin/users/${reg.user.id}/role`, {
+    token: 'adm-tok',
+    body: { ruoli: ['editor', 'admin'] },
+  })
+  expect(grantAdmin.status).toBe(400)
+
+  // Removing admin from admin is rejected (400)
+  const removeAdmin = await call('/api/admin/users/adm-1/role', {
+    token: 'adm-tok',
+    body: { ruoli: ['editor'] },
+  })
+  expect(removeAdmin.status).toBe(400)
+
+  // Save and clear own cloud progress via DELETE /api/me/progress
+  const saveSelf = await call('/api/me/progress', {
+    method: 'PUT',
+    token: reg.token,
+    body: { payload: { progress: { 'polyglotta.en.a1': { v: 1 } } }, updated_at: null },
+  })
+  expect(saveSelf.status).toBe(200)
+  const delSelf = await call('/api/me/progress', { method: 'DELETE', token: reg.token })
+  expect(delSelf.status).toBe(200)
+  expect(await delSelf.json()).toEqual({ ok: true, cleared: true })
+  const afterSelf = (await (await call('/api/me/progress', { method: 'GET', token: reg.token })).json()) as {
+    payload: unknown
+    updated_at: unknown
+  }
+  expect(afterSelf).toEqual({ payload: null, updated_at: null })
+
+  // Save again, verify non-admin gets 403 on admin progress delete, admin gets 200
+  const saveAgain = await call('/api/me/progress', {
+    method: 'PUT',
+    token: reg.token,
+    body: { payload: { progress: { 'polyglotta.de.a1': { v: 2 } } }, updated_at: null },
+  })
+  expect(saveAgain.status).toBe(200)
+  const nonAdminDel = await call(`/api/admin/users/${reg.user.id}/progress`, {
+    method: 'DELETE',
+    token: reg.token,
+  })
+  expect(nonAdminDel.status).toBe(403)
+  const adminDel = await call(`/api/admin/users/${reg.user.id}/progress`, {
+    method: 'DELETE',
+    token: 'adm-tok',
+  })
+  expect(adminDel.status).toBe(200)
+  expect(await adminDel.json()).toEqual({ ok: true, id: reg.user.id, cleared: true })
+  const afterAdmin = (await (await call('/api/me/progress', { method: 'GET', token: reg.token })).json()) as {
+    payload: unknown
+    updated_at: unknown
+  }
+  expect(afterAdmin).toEqual({ payload: null, updated_at: null })
 
   sql.close()
 })
