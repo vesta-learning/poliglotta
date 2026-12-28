@@ -1,0 +1,48 @@
+name: Dependency Audit & CycloneDX SBOM
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  audit-and-sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies cleanly
+        run: npm ci --ignore-scripts
+
+      - name: Validate lockfile hygiene and generate CycloneDX SBOM
+        run: |
+          node scripts/dev/generate-sbom.mjs --check --out dist/sbom.cdx.json
+          sha256sum dist/sbom.cdx.json > dist/sbom.cdx.json.sha256
+
+      - name: Audit production dependencies (high+)
+        run: npm audit --audit-level=high --omit=dev
+
+      - name: Save informational full dependency audit report
+        if: always()
+        run: npm audit --json > dist/npm-audit-report.json || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sbom-and-dependency-audit
+          path: |
+            dist/sbom.cdx.json
+            dist/sbom.cdx.json.sha256
+            dist/npm-audit-report.json
+          if-no-files-found: warn
+          retention-days: 90

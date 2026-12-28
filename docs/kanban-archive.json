@@ -1742,5 +1742,53 @@
     "status": "done",
     "priority": "high",
     "notes": "Published Draft 2020-12 JSON Schemas under schemas/, stamped schema_version: 1 on sources/{en,de}/level-modules.json, and wired scripts/dev/check-schemas.mjs into verify.mjs and ci.yml."
+  },
+  {
+    "id": "explain-hi",
+    "area": "i18n",
+    "title": "Draft hi explanations for three A1 forms of be",
+    "notes": "Drafted Hindi (hi) A1 explanations for be-positive, be-negative, and be-questions under sources/en/translations/hi/items/ with canonical source_hash frontmatter, verbatim English > quotes, Markdown tables, and standalone callouts. Verified zero stale rows and regression test coverage; pending human fluent review.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-ko",
+    "area": "i18n",
+    "title": "Draft ko explanations for three A1 forms of be",
+    "notes": "Drafted Korean (ko) A1 explanations for be-positive, be-negative, and be-questions under sources/en/translations/ko/items/ with canonical source_hash frontmatter, verbatim English > quotes, Markdown tables, and standalone callouts. Verified zero stale rows and regression test coverage; pending human fluent review.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-ru",
+    "area": "i18n",
+    "title": "Draft ru explanations for three A1 forms of be",
+    "notes": "Drafted Russian (ru) A1 explanations for be-positive, be-negative, and be-questions under sources/en/translations/ru/items/ with canonical source_hash frontmatter, verbatim English > quotes, Markdown tables, and standalone callouts. Verified zero stale rows and regression test coverage; pending human fluent review.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-tr",
+    "area": "i18n",
+    "title": "Draft tr explanations for three A1 forms of be",
+    "notes": "Drafted Turkish (tr) A1 explanations for be-positive, be-negative, and be-questions under sources/en/translations/tr/items/ with canonical source_hash frontmatter, verbatim English > quotes, Markdown tables, and standalone callouts. Verified zero stale rows and regression test coverage; pending human fluent review.",
+    "status": "done",
+    "priority": "medium"
+  },
+  {
+    "id": "explain-pt-batch-2",
+    "area": "i18n",
+    "status": "done",
+    "priority": "medium",
+    "title": "Draft Portuguese A1 articles, adjectives and linkers",
+    "notes": "Drafted Portuguese (pt) A1 explanations for articles-basic, adjectives, and basic-linkers under sources/en/translations/pt/items/ with canonical source_hash frontmatter, verbatim English > quotes, Markdown tables, and standalone callouts. Verified zero stale rows and regression test coverage; pending human fluent review."
+  },
+  {
+    "id": "sec-dependency-audit-and-sbom",
+    "area": "security",
+    "title": "Automate npm audit triage, lockfile hygiene, and CycloneDX SBOM generation",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Added zero-dependency deterministic CycloneDX 1.5 SBOM generator & lockfile hygiene validator (scripts/dev/generate-sbom.mjs), scheduled weekly/release GitHub Actions workflow (.github/workflows/dependency-audit.yml), and Vitest coverage (apps/site/test/sbom-and-audit.test.ts). Verified 611 external packages with 0 hygiene issues and 609 SBOM components."
   }
 ]

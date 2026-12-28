@@ -136,22 +136,6 @@
     "priority": "medium"
   },
   {
-    "id": "explain-hi",
-    "area": "i18n",
-    "title": "Draft hi explanations for three A1 forms of be",
-    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/hi/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
-    "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "explain-ko",
-    "area": "i18n",
-    "title": "Draft ko explanations for three A1 forms of be",
-    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/ko/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
-    "status": "todo",
-    "priority": "medium"
-  },
-  {
     "id": "explain-nl",
     "area": "i18n",
     "title": "Draft nl explanations for three A1 forms of be",
@@ -172,22 +156,6 @@
     "area": "i18n",
     "title": "Draft pt explanations for three A1 forms of be",
     "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/pt/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
-    "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "explain-ru",
-    "area": "i18n",
-    "title": "Draft ru explanations for three A1 forms of be",
-    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/ru/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
-    "status": "todo",
-    "priority": "medium"
-  },
-  {
-    "id": "explain-tr",
-    "area": "i18n",
-    "title": "Draft tr explanations for three A1 forms of be",
-    "notes": "Use be-positive, be-negative and be-questions under sources/en/translations/tr/items. Keep English examples unchanged. Record source hashes and attribution, validate direction and require zero stale rows for these slugs. Keep drafts pending a fluent reviewer.",
     "status": "todo",
     "priority": "medium"
   },
@@ -414,14 +382,6 @@
     "priority": "medium",
     "title": "Audit Arabic (ar) RTL layout across Home, Level Hub, Studio, Account, and Roadmap",
     "notes": "Run headless Chromium screenshots with polyglotta.ui=ar on desktop and 390x844 mobile; verify dir=ltr isolation on code/example spans, mirrored breadcrumbs/arrows, and zero horizontal overflow."
-  },
-  {
-    "id": "explain-pt-batch-2",
-    "area": "i18n",
-    "status": "blocked",
-    "priority": "medium",
-    "title": "Draft Portuguese A1 articles, adjectives and linkers",
-    "notes": "After explain-pt, cover articles-basic, adjectives and basic-linkers. Compare examples with en, retain stable IDs and record provenance. Verify three new pt rows without changing editorial approval."
   },
   {
     "id": "i18n-audit-mission-anki-api-pages",
@@ -918,14 +878,6 @@
     "status": "todo",
     "priority": "medium",
     "notes": "Document supported versions, safe-harbor vulnerability reporting scope, and expected response timeline using RFC 2606-safe placeholders or official repo advisories."
-  },
-  {
-    "id": "sec-dependency-audit-and-sbom",
-    "area": "security",
-    "title": "Automate npm audit triage, lockfile hygiene, and CycloneDX SBOM generation",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Add scheduled dependency review and generate a verifiable SBOM artifact per release so software supply-chain risks stay transparent over decades."
   },
   {
     "id": "sec-session-cookie-and-cors-audit",
