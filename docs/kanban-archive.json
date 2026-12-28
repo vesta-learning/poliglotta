@@ -1742,5 +1742,53 @@
     "status": "done",
     "priority": "high",
     "notes": "Published Draft 2020-12 JSON Schemas under schemas/, stamped schema_version: 1 on sources/{en,de}/level-modules.json, and wired scripts/dev/check-schemas.mjs into verify.mjs and ci.yml."
+  },
+  {
+    "id": "review-source-en-a1-adjectives",
+    "area": "content",
+    "title": "Review & source [EN A1] adjectives",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/adjectives.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, British Council LearnEnglish). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
+  },
+  {
+    "id": "review-source-en-a1-articles-basic",
+    "area": "content",
+    "title": "Review & source [EN A1] articles-basic",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/articles-basic.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, British Council LearnEnglish). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
+  },
+  {
+    "id": "review-source-en-a1-basic-linkers",
+    "area": "content",
+    "title": "Review & source [EN A1] basic-linkers",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/basic-linkers.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, British Council LearnEnglish). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
+  },
+  {
+    "id": "review-source-en-a1-be-negative",
+    "area": "content",
+    "title": "Review & source [EN A1] be-negative",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/be-negative.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, Cambridge Dictionary Grammar). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
+  },
+  {
+    "id": "review-source-en-a1-be-positive",
+    "area": "content",
+    "title": "Review & source [EN A1] be-positive",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/be-positive.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, Cambridge Dictionary Grammar). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
+  },
+  {
+    "id": "review-source-en-a1-be-questions",
+    "area": "content",
+    "title": "Review & source [EN A1] be-questions",
+    "status": "done",
+    "priority": "high",
+    "notes": "Reviewed content/en/in/it/taxonomy/foundations/be-questions.md and added ## Fonti section with 3 verified HTTPS references (CEFR Companion Volume, Cambridge English Grammar Profile, Cambridge Dictionary Grammar). Verified extractMarkdownSources() returns 3 HTTPS entries, > quote lines match EN verbatim, line 1 and status: draft preserved, and portal.test.ts passes."
   }
 ]

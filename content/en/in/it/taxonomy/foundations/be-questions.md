@@ -35,3 +35,9 @@ Your brother vale he. Your brothers vale they. Cambia la prima parola della doma
 
 - Risposta breve affermativa: `Yes, I am.` / `Yes, she is.` / `Yes, they are.` (senza contrazione!)
 - Risposta breve negativa: `No, I'm not.` / `No, she isn't.` / `No, they aren't.`
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Domande chiuse e risposte brevi a livello A1
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Inversione verbo-soggetto e short answers con be
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Struttura interrogativa con am, is, are senza ausiliare do

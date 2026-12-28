@@ -1160,54 +1160,6 @@
     "notes": "Revisiona la lezione di grammatica \"// German (Deutsch) A1–C2 CEFR course data consumed by the unified studio build and open-dataset exporter.\" (scripts/landing/german-preview.mjs), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
-    "id": "review-source-en-a1-adjectives",
-    "area": "content",
-    "title": "Review & source [EN A1] ---",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"---\" (content/en/in/it/taxonomy/foundations/adjectives.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
-  },
-  {
-    "id": "review-source-en-a1-articles-basic",
-    "area": "content",
-    "title": "Review & source [EN A1] ---",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"---\" (content/en/in/it/taxonomy/foundations/articles-basic.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
-  },
-  {
-    "id": "review-source-en-a1-basic-linkers",
-    "area": "content",
-    "title": "Review & source [EN A1] ---",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"---\" (content/en/in/it/taxonomy/foundations/basic-linkers.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
-  },
-  {
-    "id": "review-source-en-a1-be-negative",
-    "area": "content",
-    "title": "Review & source [EN A1] ---",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"---\" (content/en/in/it/taxonomy/foundations/be-negative.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
-  },
-  {
-    "id": "review-source-en-a1-be-positive",
-    "area": "content",
-    "title": "Review & source [EN A1] ---",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"---\" (content/en/in/it/taxonomy/foundations/be-positive.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
-  },
-  {
-    "id": "review-source-en-a1-be-questions",
-    "area": "content",
-    "title": "Review & source [EN A1] ---",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"---\" (content/en/in/it/taxonomy/foundations/be-questions.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
-  },
-  {
     "id": "review-source-en-a1-can",
     "area": "content",
     "title": "Review & source [EN A1] ---",
