@@ -1,5 +1,7 @@
 # Dalla revisione alla traduzione
 
+Per revisionare l’inglese segui il [manuale con esempi e scheda di consegna](REVISIONE_LEZIONI.md). Il [piano editoriale](PIANO_EDITORIALE.md) distingue i controlli disponibili dalle automazioni proposte. Salvare una revisione nella console non crea automaticamente attività nel Kanban Git. Quando integri una modifica alla fonte, registra anche le lingue da aggiornare secondo la sezione 7 del piano.
+
 ## Lavoro locale
 
 Dalla cartella poliglotta esegui `./0_start.sh`. Apri [Studio](http://127.0.0.1:4173/) oppure [Redazione](http://127.0.0.1:8791/). Ctrl+C chiude entrambi. Per un solo servizio usa `./0_start.sh --home` o `./0_start.sh --admin`. L'accesso diretto locale serve alle prove sul proprio computer. La console online richiede un account autorizzato.

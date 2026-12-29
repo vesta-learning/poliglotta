@@ -52,6 +52,7 @@
 | [Sources & Attributions](sources/common/ATTRIBUTIONS.md) | Provenance, frequency-list credits, and external listening links. |
 | [Assessment Guide](docs/ASSESSMENT_GUIDE.md) | How practice, chapter checks, final level tests, rotation, and backups work. |
 | [Editorial Standard & Governance](docs/EDITORIAL_STANDARD.md) | Draft/Sourced/Verified lifecycle, manual teacher approval, 4–5 option MCQ rule, and open-culture guarantees. |
+| [Editorial plan](docs/PIANO_EDITORIALE.md) · [Lesson review guide](docs/REVISIONE_LEZIONI.md) | English course inventory, proposed local revision tracking and worked review examples (Italian). |
 | [Scorecard & Roadmap](docs/SCORECARD.md) | Auto-generated question-type coverage, translation matrix, rich-content progress, and open tasks. |
 | [Reputation System](docs/REPUTATION.md) | Weighted voting, teacher verdicts, XP, credibility, and avatar rings. |
 | [Licensing Guide](docs/LICENSE.md) | Full dual-license terms (**MIT** for code, **CC BY 4.0** for content & datasets). |

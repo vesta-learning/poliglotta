@@ -93,6 +93,8 @@ Lessons are rendered safely via DOM APIs by `scripts/studio/rich-content.js` (ze
 
 ## 5. Token-Saving Workflow for LLMs & Contributors
 
+Define stable IDs for chapters, lessons, questions and answer options. Separate text in the studied language from localized guidance. Consult the [editorial plan](PIANO_EDITORIALE.md) before extending translation coverage to new fields or locales.
+
 Use `docs/tracker.sqlite` so you never have to scan the repository manually:
 
 ```bash

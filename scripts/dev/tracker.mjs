@@ -672,10 +672,10 @@ function renderScorecard({
   lines.push('| Metric | Value | Notes |')
   lines.push('|---|---|---|')
   lines.push(`| English CEFR lessons | **${meta.total_lessons}** | A1 (34), A2 (36), B1 (33), B2 (32), C1 (25), C2 (20) |`)
-  lines.push(`| Total tracked source records | **${meta.total_records}** | Lessons, A1 questions (${contentStats.questionsTotal}), A2-C2 pilot cards (${sourceStats.pilotCardsTotal}), practice (${sourceStats.practiceItemsTotal}), applications (${sourceStats.applicationLines}), assessments (${sourceStats.assessmentQuestions}) |`)
-  lines.push(`| A1 editorial review | **${contentStats.taxonomyReviewed}/${contentStats.taxonomyTotal}** structures · **${contentStats.questionsReviewed}/${contentStats.questionsTotal}** questions | Only \`reviewed\` items publish to \`apps/site/dist\` |`)
+  lines.push(`| Total tracked source records | **${meta.total_records}** | Lessons, YAML questions (${contentStats.questionsTotal}), A2-C2 pilot cards (${sourceStats.pilotCardsTotal}), practice (${sourceStats.practiceItemsTotal}), applications (${sourceStats.applicationLines}), assessments (${sourceStats.assessmentQuestions}) |`)
+  lines.push(`| YAML review across levels | **${contentStats.taxonomyReviewed}/${contentStats.taxonomyTotal}** structures · **${contentStats.questionsReviewed}/${contentStats.questionsTotal}** questions | See [Studio coverage and review scope](PIANO_EDITORIALE.md) |`)
   lines.push(`| UI locales | **${uiCompleteCount}/${locales.length}** complete | ${locales[0].ui_keys_total} keys per locale on the landing page |`)
-  lines.push(`| Explanation locales | **${explainCount}/${locales.length}** available | Full grammar explanations currently in \`en\` and \`it\` only |`)
+  lines.push(`| Taxonomy directories | **${explainCount}/${locales.length}** available | Excludes Studio translation assets |`)
   lines.push(`| Item-level translations | **${itemSummary.complete}/${itemSummary.total}** complete | ${itemSummary.stale} stale · ${itemSummary.missing} missing across ${meta.total_lessons} lessons × ${locales.length} locales |`)
   lines.push(`| \`translations.json\` review | **${trStats.totalReviewed}** reviewed · **${trStats.totalDraft}** draft | Tracked landing, course, and studio UI strings |`)
   lines.push(`| Roadmap progress | **${doneTasks.length}** done · **${inProgressTasks.length}** in progress · **${plannedTasks.length}** planned · **${blockedTasks.length}** blocked | ${tasks.length} tracked milestones |`)
@@ -727,10 +727,10 @@ function renderScorecard({
   lines.push('## Live Translation Coverage')
   lines.push('')
   lines.push(
-    'UI keys are verified against the union of keys in `locales/en.json` and `locales/it.json`. Grammar explanations require translated files under `content/en/in/<locale>/` (currently only `en` and `it`; `de`, `es`, `fr`, `ja`, `zh`, and others still need explanation translations).',
+    'UI keys are verified against the union of keys in `locales/en.json` and `locales/it.json`. The taxonomy column only checks for files under `content/en/in/<locale>/taxonomy/`. The item matrix below also covers Studio drafts.',
   )
   lines.push('')
-  lines.push('| Locale | Language | UI Keys | Explanations | `translations.json` (reviewed/draft) | Missing Keys | Status |')
+  lines.push('| Locale | Language | UI Keys | Taxonomy | `translations.json` (reviewed/draft) | Missing Keys | Status |')
   lines.push('|---|---|---:|---:|---:|---|---|')
   for (const row of locales) {
     const tr = trStats.byLocale[row.locale] || { draft: 0, reviewed: 0 }
@@ -745,7 +745,7 @@ function renderScorecard({
   lines.push('## Item-Level Translation Matrix')
   lines.push('')
   lines.push(
-    `Every English lesson slug (${meta.total_lessons} total: A1 from \`content/en/\`, A2–C2 from \`sources/en/pilot/*.json\`) is tracked against all ${locales.length} UI locales in \`content_translations\` (**${itemSummary.total}** rows). Translated items for non-\`en\`/\`it\` locales live at \`content/en/in/<locale>/items/<slug>.md\` and match \`source_hash\` via a \`source_hash: <hex>\` frontmatter line.`,
+    `Every English lesson slug (${meta.total_lessons} total: A1 from \`content/en/\`, A2–C2 from \`sources/en/pilot/*.json\`) is tracked against all ${locales.length} UI locales in \`content_translations\` (**${itemSummary.total}** rows). The tracker assumes IT and EN are complete. For other locales it compares the declared source hash in \`content/en/in/<locale>/items/\` or \`sources/en/translations/<locale>/items/\`. This check cannot establish content parity or approval.`,
   )
   lines.push('')
   lines.push('| Locale | Language | Complete | Stale | Missing | Total | Coverage |')
@@ -804,7 +804,7 @@ function renderScorecard({
   lines.push('# List missing German A1 lessons with their canonical source hash')
   lines.push('sqlite3 -column -header docs/tracker.sqlite "SELECT level, slug, status, source_hash FROM content_translations WHERE locale = \'de\' AND level = \'A1\' AND status != \'complete\' ORDER BY slug;"')
   lines.push('')
-  lines.push('# Which locales still need grammar explanation translations?')
+  lines.push('# Which locales lack taxonomy files?')
   lines.push('sqlite3 -column -header docs/tracker.sqlite "SELECT locale, name, ui_keys_done || \'/\' || ui_keys_total AS ui, status FROM translation_coverage WHERE explain_available = 0 ORDER BY locale;"')
   lines.push('')
   lines.push('# Which locales have missing UI keys?')
@@ -840,7 +840,7 @@ function runSync() {
       level: 'A1',
       lessons_count: sourceStats.levelCounts.A1,
       status: 'in_review',
-      notes: `${contentStats.taxonomyReviewed}/${contentStats.taxonomyTotal} structures reviewed; ${contentStats.questionsReviewed}/${contentStats.questionsTotal} questions reviewed`,
+      notes: 'For Studio review counts by level, run node scripts/dev/editorial-baseline.mjs after npm run studio',
     },
     ...['A2', 'B1', 'B2', 'C1', 'C2'].map((lvl) => ({
       language: 'en',
@@ -1061,7 +1061,7 @@ function runStatus() {
 
     console.log(`\n${meta.brand} Tracker — synced ${meta.updated_at}`)
     console.log(
-      `Lessons: ${meta.total_lessons} | Records: ${meta.total_records} | A1 reviewed: ${meta.a1_taxonomy_reviewed}/${meta.a1_taxonomy_total} structures, ${meta.a1_questions_reviewed}/${meta.a1_questions_total} questions | translations.json: ${meta.translations_reviewed} reviewed / ${meta.translations_draft} draft`,
+      `Lessons: ${meta.total_lessons} | Records: ${meta.total_records} | YAML reviewed (all levels): ${meta.a1_taxonomy_reviewed}/${meta.a1_taxonomy_total} structures, ${meta.a1_questions_reviewed}/${meta.a1_questions_total} questions | translations.json: ${meta.translations_reviewed} reviewed / ${meta.translations_draft} draft`,
     )
     if (meta.content_translations_total) {
       console.log(
@@ -1075,7 +1075,7 @@ function runStatus() {
     }
 
     console.log('\nTranslation coverage:')
-    console.log(`  ${pad('Locale', 8)} ${pad('Name', 14)} ${pad('UI Keys', 10)} ${pad('Explain', 10)} Status`)
+    console.log(`  ${pad('Locale', 8)} ${pad('Name', 14)} ${pad('UI Keys', 10)} ${pad('Taxonomy', 10)} Status`)
     console.log(`  ${'-'.repeat(54)}`)
     for (const r of locales) {
       const ui = `${r.ui_keys_done}/${r.ui_keys_total}`

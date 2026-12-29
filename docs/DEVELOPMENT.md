@@ -41,6 +41,7 @@ ADMIN_EMAIL=admin@example.org ./0_start.sh --admin
 | `npm run validate` | Runs content validator CLI on `content/` |
 | `npm run typecheck` | Runs `tsc` across all packages, `scripts/`, `apps/admin/`, and `astro check` on `apps/site/` |
 | `npm test` / `npm run test:watch` | Runs the full Vitest suite across all test files |
+| `node scripts/dev/editorial-baseline.mjs` | Read-only JSON report on the latest English Studio build, pilot pairs and Kanban coverage. Run `npm run studio` first. See [interpretation and limits](PIANO_EDITORIALE.md). |
 | `npm run tracker:sync` | Rebuilds `docs/tracker.sqlite` and `docs/SCORECARD.md` (lessons, translations, `lesson_enrichment`, `level_modules`) |
 | `npm run tracker:status` | Prints compact KPI summary, translation coverage, rich-content counts, and open roadmap tasks |
 | `npm run tracker:next -- --kind rich --level A1` | Token-saving work queue for next un-enriched lessons (`rich`), `vocab`, `listening`, or `tasks` |
@@ -181,7 +182,7 @@ For English editing, add bilingual check and model commentary in sources/en/prac
 
 ### Translation drift in CI
 
-Run `node scripts/dev/tracker.mjs stale` to report obsolete explanation files and their current source hashes without modifying the tracker or content. CI emits file annotations as warnings; review the translation before updating its hash. This check does not approve drafts.
+Run `node scripts/dev/tracker.mjs stale` to report obsolete explanation files and their current source hashes without modifying the tracker or content. CI emits file annotations as warnings; review the translation before updating its hash. This check does not approve drafts. The A1 hash prefers the English explanation and may miss Italian-only changes. IT and EN are assumed complete. For changes to source content follow the [manual propagation procedure](PIANO_EDITORIALE.md) until revision-aware cards are implemented.
 
 ### Progress maintenance
 

@@ -31,6 +31,8 @@ Keep changes strictly inside one layer whenever possible so modifying content, s
 
 ---
 
+The [local editorial revision plan](PIANO_EDITORIALE.md) proposes extending the generated tracker with field dependencies and per-locale work. Git holds course sources. SQLite indexes the repository. Private decisions remain in the authorized review system until explicitly reconciled with a source revision.
+
 ## 3. Hard Invariants
 
 1. **Public / Private Isolation**:

@@ -24,7 +24,7 @@ Concise, enforceable rules shared across Landing, Course Catalog, Study Studio, 
 ## 5. Strict Separation: UI Chrome vs. Course Content Localization
 - Every public page, including informational pages such as the Manifesto, must expose the shared bottom-left language picker and theme control. Preserve the shared UI language and reading theme across navigation. The Manifesto must translate its entire content in all 15 UI locales, including headings, links and footer labels; Arabic sets RTL direction. Test every locale and inspect desktop/mobile screenshots before finishing.
 - **Shared UI chrome** (header `Sign in`, buttons, tabs, Hub cards, search UI, footer labels, missing-translation banner) **must** be localized across all 15 supported ISO locales — never fall back silently to English.
-- **Course content** (lesson explanations, chapter titles, exercises) stays in verified source languages (`it`/`en`) and displays explicit localized missing-translation banners/badges when unavailable in the selected UI locale.
+- **Course content** uses the explanation language for lesson and chapter titles, guidance and feedback. Keep assessed sentences and answer options in the studied language. Surface missing fields with explicit localized badges even when a lesson body is available. See the [editorial plan](PIANO_EDITORIALE.md) for current coverage gaps.
 
 ## 6. High-Efficiency Search & Keyboard Ergonomics
 - Pre-index normalized search haystacks (`NFD` diacritic-stripping, lowercase) for instant multi-token matching across grammar and vocabulary.

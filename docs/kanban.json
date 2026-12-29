@@ -1,11 +1,67 @@
 [
   {
+    "id": "editorial-field-inventory",
+    "area": "quality",
+    "title": "Index English editorial fields and compare them with Studio output",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Start with phase 1 of docs/PIANO_EDITORIALE.md. Cover articles-basic, duration, hedging and subject-pronouns-0001. Prove IT-only edits, missing examples, chapter titles and per-option gaps are detectable. Reconcile legacy counters and assessment review IDs with current assets."
+  },
+  {
+    "id": "editorial-revision-ledger",
+    "area": "quality",
+    "title": "Persist field revisions and review evidence across SQLite rebuilds",
+    "status": "blocked",
+    "priority": "high",
+    "notes": "Depends on editorial-field-inventory. Implement versioned manifests and matrix views in docs/PIANO_EDITORIALE.md. Preserve unknown baselines and require proof of approval on the exact revision. Test two rebuilds, a clean clone and conflicting edits."
+  },
+  {
+    "id": "editorial-propagation-kanban",
+    "area": "i18n",
+    "title": "Create one actionable Kanban card per affected language and revision",
+    "status": "blocked",
+    "priority": "high",
+    "notes": "Depends on editorial-revision-ledger. Test one Italian edit creating 14 cards including English, idempotent resync, a later revision during review, and no reverse propagation. Reconcile CLI, roadmap, feed, manual history and CI."
+  },
+  {
+    "id": "editorial-example-parity",
+    "area": "i18n",
+    "title": "Restore shared English examples and track missing localized segments",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Compare duration in IT, EN, FR and AR. Reuse shared example IDs in A2-C2, check localized notes and introductions, detect duplicates and preserve A1 quoted lines. Test all 15 locales against the assembled lesson."
+  },
+  {
+    "id": "editorial-lesson-pilot",
+    "area": "content",
+    "title": "Evaluate four English lessons with a reader and a language reviewer",
+    "status": "blocked",
+    "priority": "high",
+    "notes": "Requires editorial-propagation-kanban and reviewers. Follow docs/REVISIONE_LEZIONI.md for subject-pronouns, articles-basic, duration and hedging. Link existing review tasks, document claims and test transfer on fresh examples before expanding."
+  },
+  {
+    "id": "editorial-distractor-feedback",
+    "area": "assessment",
+    "title": "Explain each wrong choice in English practice by stable option ID",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Start with subject-pronouns-0001 and past-be-f1-1. Audit A1 IT/EN feedback files and A2-C2 family generation. Detect absent, duplicated and misassigned notes after shuffling. Require one defensible key and human review before approval."
+  },
+  {
+    "id": "editorial-chapter-quiz-locales",
+    "area": "i18n",
+    "title": "Localize chapter titles, instructions and quiz feedback independently",
+    "status": "blocked",
+    "priority": "high",
+    "notes": "Requires editorial-field-inventory and editorial-propagation-kanban. Test one chapter in IT, EN, FR and AR before all 15 locales. Preserve English stimuli, route and progress IDs, UI and reading preferences. Cover missing badges and RTL."
+  },
+  {
     "id": "editorial-review-a1-c2",
     "area": "content",
     "title": "Audit sign-off by level and item type before releasing lessons",
     "status": "blocked",
     "priority": "high",
-    "notes": "A1 baseline is 4/38 structures and 14/902 questions reviewed. Require named reviewer decisions for each chapter, separate revision IDs for questions and lessons, and explicit unresolved counts for A2–C2. Rich formatting does not imply acceptance."
+    "notes": "Requires human decisions bound to the current source and locale revisions. Use docs/PIANO_EDITORIALE.md and docs/REVISIONE_LEZIONI.md. Reconcile cross-level YAML counts separately from the active Studio course. Report unresolved items per level, chapter and type. Keep reviewer identities private."
   },
   {
     "id": "review-ui-translations-west-eu",
@@ -37,7 +93,7 @@
     "title": "Validate German, Spanish and French explanation coverage",
     "status": "blocked",
     "priority": "high",
-    "notes": "Twelve English A1 drafts exist per language. Check content_translations for complete, stale and missing rows per level. Require preserved English examples, human review and a tested missing state before publishing any translation."
+    "notes": "Pending human review of DE, ES and FR drafts across A1-C2. Check assembled examples, notes, sources, revision parity and missing states after editorial-example-parity. Report per locale and level."
   },
   {
     "id": "translate-explanations-ja-zh-others",
@@ -45,7 +101,7 @@
     "title": "Validate explanation coverage for the ten remaining locales",
     "status": "blocked",
     "priority": "medium",
-    "notes": "Twelve A1 drafts per locale are ready for human review in ar, hi, ja, ko, nl, pl, pt, ru, tr and zh. Check direction, English example order and provenance before scheduling additional levels."
+    "notes": "Pending human review of AR, HI, JA, KO, NL, PL, PT, RU, TR and ZH drafts across A1-C2. Check direction, assembled examples, notes, sources and missing states after editorial-example-parity. Report per locale and level."
   },
   {
     "id": "german-a1-a2-expansion",
@@ -450,18 +506,18 @@
   {
     "id": "mcq-upgrade-4-5-options-a1",
     "area": "assessment",
-    "title": "Eliminate 2-option MCQs in English A1 and upgrade exam items to 4-5 options",
+    "title": "Retire binary English A1 scenarios and verify four-option quiz paths",
     "status": "todo",
     "priority": "high",
-    "notes": "Audit all EN A1 MCQs (practice and exam pools). Add 2-3 plausible distractors reflecting real learner errors so every exam MCQ has 4-5 options, plus bilingual 4-step didactic feedback. Keep content/en/ids.log append-only and preserve > example lines."
+    "notes": "Start with the eight chapter scenarios. Support four plausible choices or a written response and remove fixed answer/alternative assumptions in validation, client, records and item-tasks indexing. Regression-test the four-option practice and exam paths, grading, revision IDs and backups. Track per-error explanations in editorial-distractor-feedback."
   },
   {
     "id": "mcq-upgrade-4-5-options-a2-c2",
     "area": "assessment",
-    "title": "Eliminate 2-option MCQs across English A2-C2 and upgrade to 4-5 options",
+    "title": "Retire English A2-C2 binary tasks and audit multi-gap choices",
     "status": "todo",
     "priority": "high",
-    "notes": "Systematically convert legacy 2-option MCQs in EN A2-C2 into 4-5 option MCQs with calibrated distractors and structured didactic notes. Update question_type_stats via npm run tracker:sync and verify with npm run assessment:check."
+    "notes": "Audit 28 scenarios, 146 applications and 146 pilot checks by actual use. Convert active pairs to four plausible choices or production. Account for retired records, three-option select blanks and two-choice hints separately. Verify UI, grading, sessions, index and tracker counts against the build."
   },
   {
     "id": "sources-schema-and-ui-all-modules",

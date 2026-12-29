@@ -32,6 +32,14 @@ npm run tracker:next -- --kind tasks --limit 10
 npm run tracker:missing -- --locale de --level A1 --limit 25
 ```
 
+## Editorial work and handoff
+
+Before changing lessons, sources, tests for learners or translations, read [the editorial plan](docs/PIANO_EDITORIALE.md) and [the review guide](docs/REVISIONE_LEZIONI.md). Work on one ID and one source revision at a time. Compare the assembled Studio lesson with its source. After `npm run studio`, use `node scripts/dev/editorial-baseline.mjs` for the English inventory.
+
+- `complete` in the tracker describes a legacy hash check or an assumed base locale. `rich` describes formatting. Neither grants approval. Never refresh hashes in bulk to clear work.
+- Until per-revision propagation is implemented, record one Kanban task per affected destination locale for each source change, including EN for an Italian change. Follow section 7 of the plan. Link existing tasks, keep the source revision, fields, evidence, blocker and next action visible. A translation receiving a change must not start another propagation cycle.
+- Preserve English stimuli, examples, stable IDs and answer mappings. Check a specific source for each claim and each wrong choice for useful feedback. Only an authorized human can approve the exact revision.
+
 ## Core Product, Design-Token & Safety Invariants
 
 - **Single source of truth for CSS & components**:
