@@ -359,6 +359,16 @@ const PAGE_SCRIPT = `(function () {
       history.replaceState(null, '', buildUrl(true))
     }
   }
+  let currentLocale = 'it'
+  function localizeCard(card) {
+    const badge = card.querySelector('.rm-missing')
+    badge.hidden = currentLocale === 'en'
+    badge.textContent = '⚠ '+missing[currentLocale]+' · '+currentLocale.toUpperCase()+' · '+words[26]+' (EN)'
+    card.querySelector('summary').textContent = words[16]
+    const link = card.querySelector('.rm-card-link')
+    if (link) link.textContent = words[25]
+    card.querySelector('.rm-prio').textContent = words[9+['high','medium','low'].indexOf(card.dataset.priority)]
+  }
   const lists = Array.from(document.querySelectorAll('.rm-col'), col => {
     const cards = Array.from(col.querySelectorAll('.rm-card'))
     const actions = col.querySelector('.rm-col-actions')
@@ -366,6 +376,8 @@ const PAGE_SCRIPT = `(function () {
     const less = col.querySelector('.rm-less')
     const shown = col.querySelector('.rm-col-shown')
     const count = col.querySelector('.rm-col-count')
+    const index = new Map(cards.map(card=>[card, (card.id+' '+card.dataset.area+' '+card.dataset.priority+' '+card.querySelector('h3').textContent+' '+card.querySelector('p').textContent).toLowerCase()]))
+    let visible = cards
     let page = 0
     function update(reset, target) {
       if (reset) page = 0
@@ -373,7 +385,7 @@ const PAGE_SCRIPT = `(function () {
       const matches = cards.filter(card =>
         (!area.value || area.value === card.dataset.area) &&
         (!prio.value || prio.value === card.dataset.priority) &&
-        (card.id + ' ' + card.textContent).toLowerCase().includes(query))
+        (!query || index.get(card).includes(query)))
       const totalPages = Math.max(1, Math.ceil(matches.length / pageSize))
       const targetIndex = target ? matches.indexOf(target) : -1
       if (targetIndex >= 0) {
@@ -383,10 +395,11 @@ const PAGE_SCRIPT = `(function () {
       }
       if (page < 0) page = 0
       if (page >= totalPages) page = totalPages - 1
-      cards.forEach(card => { card.hidden = true })
+      visible.forEach(card => { card.hidden = true })
       const start = page * pageSize
       const end = Math.min(start + pageSize, matches.length)
-      matches.slice(start, end).forEach(card => { card.hidden = false })
+      visible = matches.slice(start, end)
+      visible.forEach(card => { localizeCard(card); card.hidden = false })
       count.textContent = String(matches.length)
       shown.hidden = matches.length === 0
       shown.textContent = matches.length ? ((start + 1) + '–' + end + ' / ' + matches.length + ' · ' + (page + 1) + '/' + totalPages) : ''
@@ -438,26 +451,24 @@ const PAGE_SCRIPT = `(function () {
   }
   function localize(locale) {
     if (!labels[locale]) return
+    currentLocale=locale
     words=labels[locale]
     document.querySelector('main').lang=locale
     document.querySelectorAll('[data-rm]').forEach(el=>{el.textContent=words[Number(el.dataset.rm)]})
     const bind=(selector,index)=>document.querySelectorAll(selector).forEach(el=>{el.textContent=words[index]})
     bind('#rm-area option:first-child',7)
     bind('#rm-prio option:first-child',8)
-    ;['high','medium','low'].forEach((value,i)=>bind('#rm-prio option[value="'+value+'"],[data-priority="'+value+'"] .rm-prio',9+i))
+    ;['high','medium','low'].forEach((value,i)=>bind('#rm-prio option[value="'+value+'"]',9+i))
     ;['todo','in_progress','blocked'].forEach((value,i)=>{
       bind('[data-status="'+value+'"] h2',13+i)
       document.querySelector('[data-status="'+value+'"] .rm-col-list')?.setAttribute('aria-label',words[13+i])
     })
-    bind('.rm-card summary',16)
     document.querySelectorAll('.rm-less').forEach(el=>{const lbl=el.querySelector('.rm-btn-label')||el;lbl.textContent=words[18]})
     bind('.rm-empty',19)
-    bind('.rm-card-link',25)
     area.setAttribute('aria-label',words[3])
     prio.setAttribute('aria-label',words[8])
     search.placeholder=words[12]
     search.setAttribute('aria-label',words[12])
-    document.querySelectorAll('.rm-missing').forEach(el=>{el.hidden=locale==='en';el.textContent='⚠ '+missing[locale]+' · '+locale.toUpperCase()+' · '+words[26]+' (EN)'})
     filter(null)
     if (location.hash) reveal()
   }

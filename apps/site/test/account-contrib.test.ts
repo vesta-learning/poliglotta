@@ -134,12 +134,12 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     } finally {vi.useRealTimers()}
   })
 
-  it('shows optional TOTP field immediately on login and keeps trigger and dropdown streamlined', () => {
+  it('prepares the TOTP field for a login challenge and keeps trigger and dropdown streamlined', () => {
     const fetchMock = vi.fn(async () => Response.json({}))
     const guest = mountAccountScript(fetchMock as unknown as typeof fetch)
     guest.trigger.click()
     const totp = guest.dialog.querySelector('input[name="totp_code"]') as HTMLInputElement | null
-    expect(totp).not.toBeNull()
+    expect(totp?.disabled).toBe(true)
     guest.dialog.close()
 
     seedSession()

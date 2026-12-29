@@ -71,7 +71,7 @@ describe('A1 be explanation translation drafts (hi, ko, ru, tr)', () => {
   }
 })
 
-describe('A1 Portuguese batch 2 explanation drafts (articles-basic, adjectives, basic-linkers)', () => {
+describe('A1 multilingual batch 2 explanation drafts (articles-basic, adjectives, basic-linkers)', () => {
   for (const slug of PT_BATCH_2_SLUGS) {
     const enSource = readFileSync(
       resolve(ROOT, `content/en/in/en/taxonomy/foundations/${slug}.md`),
@@ -79,9 +79,9 @@ describe('A1 Portuguese batch 2 explanation drafts (articles-basic, adjectives, 
     )
     const enQuotes = extractQuotes(enSource)
 
-    it(`pt/${slug}.md preserves frontmatter, source_hash, English quotes, and structure`, () => {
+    for (const locale of ['pt','ar','hi','ja','ko','nl','pl','ru','tr','zh']) it(`${locale}/${slug}.md preserves frontmatter, source_hash, English quotes, and structure`, () => {
       const text = readFileSync(
-        resolve(ROOT, `sources/en/translations/pt/items/${slug}.md`),
+        resolve(ROOT, `sources/en/translations/${locale}/items/${slug}.md`),
         'utf8',
       )
       const fm = parseFrontmatter(text)

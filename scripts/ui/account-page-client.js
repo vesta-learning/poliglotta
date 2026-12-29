@@ -55,11 +55,13 @@ const ICONS = {
   lang: ['M5 8l6 6', 'M4 14l6-6 2-3', 'M2 5h12', 'M7 2h1', 'm22 22-5-10-5 10', 'M14 18h6'],
   badge: ['M12 2l3 7h7l-5.5 4.5L18.5 21 12 17l-6.5 4 2-7.5L2 9h7z'],
   upload: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'M17 8l-5-5-5 5', 'M12 3v12'],
+  download: ['M12 3v12', 'm7 10 5 5 5-5', 'M4 19h16'],
 }
 
 const root = document.getElementById('account-page-root')
 if (root) {
   let lang = normalizeLocale(document.documentElement.lang || 'it')
+  let pendingFocusPublic = new URLSearchParams(location.search).get('focus') === 'public'
   const t = (key, vars) => {
     const dict = ACCOUNT_I18N[lang] || ACCOUNT_I18N.en
     let s = dict[key] ?? ACCOUNT_I18N.en[key] ?? key
@@ -128,14 +130,50 @@ if (root) {
     return btn
   }
 
+  function makeField(parent, iconKey, labelText) {
+    const label = el(parent, 'label')
+    const head = el(label, 'span', '', 'ac-field-head')
+    head.append(makeIcon(iconKey))
+    el(head, 'span', labelText)
+    return el(label, 'input')
+  }
+
+  function flashYellow(target) {
+    if (!target) return
+    target.classList.remove('is-flash-yellow')
+    void target.offsetWidth
+    target.classList.add('is-flash-yellow')
+    const clear = () => target.classList.remove('is-flash-yellow')
+    target.addEventListener('animationend', clear, { once: true })
+    setTimeout(clear, 1900)
+  }
+
   function bindFormValidation(form, submitBtn, isValidFn) {
     let busy = false
     const sync = () => {
-      submitBtn.disabled = busy || !Boolean(isValidFn())
+      const valid = Boolean(isValidFn())
+      submitBtn.disabled = busy
+      if (!busy && !valid) submitBtn.setAttribute('aria-disabled', 'true')
+      else submitBtn.removeAttribute('aria-disabled')
     }
+    submitBtn.addEventListener('click', (e) => {
+      if (submitBtn.getAttribute('aria-disabled') === 'true') {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        const inputs = Array.from(form.querySelectorAll('input:not([type="hidden"])'))
+        const missing = inputs.filter((inp) => (inp.required && !inp.value.trim()) || (typeof inp.checkValidity === 'function' && !inp.checkValidity()))
+        const targets = missing.length ? missing : inputs
+        targets.forEach(flashYellow)
+        if (targets[0] && typeof targets[0].focus === 'function') targets[0].focus()
+      }
+    }, true)
     form.addEventListener('input', sync)
     form.addEventListener('change', sync)
+    form.addEventListener('animationstart', (e) => {
+      if (e && e.animationName === 'pg-autofill-start') sync()
+    })
     sync()
+    setTimeout(sync, 250)
     return {
       sync,
       setBusy(next) {
@@ -354,9 +392,6 @@ if (root) {
     if (!host) return
     host.replaceChildren()
     el(host, 'span', '/', 'crumb').setAttribute('aria-hidden', 'true')
-    const dash = el(host, 'a', t('dashboard'), 'crumb-link')
-    dash.href = '../dashboard/index.html'
-    el(host, 'span', '/', 'crumb').setAttribute('aria-hidden', 'true')
     const cur = el(host, 'span', t('accountCrumb'), 'crumb-current')
     cur.setAttribute('aria-current', 'page')
   }
@@ -489,30 +524,35 @@ if (root) {
       }
       formHost.replaceChildren()
       const form = el(formHost, 'form', '', 'ac-form')
+      form.method = 'post'
+      form.action = '#auth'
+      form.autocomplete = 'on'
       const status = el(formHost, 'p', '', 'ac-status')
       status.setAttribute('role', 'status')
 
       if (activeTab === 'login') {
-        const uLabel = el(form, 'label', t('usernameOrEmail'))
-        const uInput = el(uLabel, 'input')
-        uInput.type = 'text'; uInput.required = true; uInput.autocomplete = 'username'; uInput.placeholder = 'giulia_en'
+        const uInput = makeField(form, 'user', t('usernameOrEmail'))
+        uInput.id = 'ac-login-username'; uInput.parentElement.htmlFor = uInput.id
+        uInput.type = 'text'; uInput.name = 'username'; uInput.required = true; uInput.autocomplete = 'username'; uInput.autocapitalize = 'none'; uInput.spellcheck = false; uInput.placeholder = 'username'
 
-        const pLabel = el(form, 'label', t('password'))
-        const pInput = el(pLabel, 'input')
-        pInput.type = 'password'; pInput.required = true; pInput.autocomplete = 'current-password'
+        const pInput = makeField(form, 'lock', t('password'))
+        pInput.id = 'ac-login-password'; pInput.parentElement.htmlFor = pInput.id
+        pInput.type = 'password'; pInput.name = 'password'; pInput.required = true; pInput.autocomplete = 'current-password'; pInput.placeholder = '••••••••'
 
         const forgotBtn = el(form, 'button', t('forgotPassword'), 'ac-link-btn')
         forgotBtn.type = 'button'
         forgotBtn.onclick = () => { activeTab = 'recover'; renderForm() }
 
-        const totpWrap = el(form, 'label', t('totpIfEnabled'))
-        const totpInput = el(totpWrap, 'input')
-        totpInput.type = 'text'; totpInput.inputMode = 'numeric'; totpInput.pattern = '[0-9]{6}'; totpInput.maxLength = 6; totpInput.autocomplete = 'one-time-code'; totpInput.placeholder = '000000'
+        const totpInput = makeField(form, 'key', t('totpIfEnabled'))
+        const totpWrap = totpInput.parentElement
+        totpWrap.hidden = true
+        totpInput.id = 'ac-login-totp'; totpWrap.htmlFor = totpInput.id
+        totpInput.type = 'text'; totpInput.name = 'totp'; totpInput.inputMode = 'numeric'; totpInput.pattern = '[0-9]{6}'; totpInput.maxLength = 6; totpInput.autocomplete = 'one-time-code'; totpInput.placeholder = '000000'; totpInput.disabled = true
 
         const submit = makeIconBtn(form, 'login', t('signInBtn'), 'ac-btn is-primary')
         const guard = bindFormValidation(form, submit, () => {
           const code = totpInput.value.trim()
-          return uInput.value.trim().length > 0 && pInput.value.length > 0 && (!code || TOTP_RE.test(code))
+          return uInput.value.trim().length > 0 && pInput.value.length > 0 && (totpInput.disabled || !code || TOTP_RE.test(code))
         })
 
         form.onsubmit = async (e) => {
@@ -531,30 +571,32 @@ if (root) {
               },
             })
             if (!out.ok) {
-              if (out.data?.totp_required) { totpWrap.hidden = false; totpInput.required = true; totpInput.focus() }
+              if (out.data?.totp_required) { totpWrap.hidden = false; totpInput.disabled = false; totpInput.required = true; totpInput.focus() }
               setStatus(status, out.data?.error || t('invalidCredentials'), 'error')
               return
             }
             writeSession(out.data)
+            try { sessionStorage.setItem('polyglotta.loggedInToast', '1') } catch {}
             const nextUrl = nextTargetAfterAuth()
             if (nextUrl) { location.assign(nextUrl); return }
             await loadAccount()
+            if (typeof window.poliglottaShowToast === 'function') window.poliglottaShowToast('login')
           } catch {
             setStatus(status, t('apiUnreachable'), 'error')
           } finally { guard.setBusy(false) }
         }
       } else if (activeTab === 'register') {
-        const uLabel = el(form, 'label', t('usernamePattern'))
-        const uInput = el(uLabel, 'input')
-        uInput.type = 'text'; uInput.required = true; uInput.pattern = '[a-zA-Z0-9_-]{3,30}'; uInput.autocomplete = 'username'; uInput.placeholder = 'giulia_en'
+        const uInput = makeField(form, 'user', t('usernamePattern'))
+        uInput.id = 'ac-reg-username'; uInput.parentElement.htmlFor = uInput.id
+        uInput.type = 'text'; uInput.name = 'username'; uInput.required = true; uInput.pattern = '[a-zA-Z0-9_-]{3,30}'; uInput.autocomplete = 'username'; uInput.autocapitalize = 'none'; uInput.spellcheck = false; uInput.placeholder = 'username'
 
-        const pLabel = el(form, 'label', t('passwordMin8'))
-        const pInput = el(pLabel, 'input')
-        pInput.type = 'password'; pInput.required = true; pInput.minLength = 8; pInput.autocomplete = 'new-password'
+        const pInput = makeField(form, 'lock', t('passwordMin8'))
+        pInput.id = 'ac-reg-password'; pInput.parentElement.htmlFor = pInput.id
+        pInput.type = 'password'; pInput.name = 'password'; pInput.required = true; pInput.minLength = 8; pInput.autocomplete = 'new-password'; pInput.placeholder = '••••••••'
 
-        const p2Label = el(form, 'label', t('confirmPassword'))
-        const p2Input = el(p2Label, 'input')
-        p2Input.type = 'password'; p2Input.required = true; p2Input.minLength = 8; p2Input.autocomplete = 'new-password'
+        const p2Input = makeField(form, 'lock', t('confirmPassword'))
+        p2Input.id = 'ac-reg-password-confirm'; p2Input.parentElement.htmlFor = p2Input.id
+        p2Input.type = 'password'; p2Input.name = 'confirm_password'; p2Input.required = true; p2Input.minLength = 8; p2Input.autocomplete = 'new-password'; p2Input.placeholder = '••••••••'
 
         const submit = makeIconBtn(form, 'userPlus', t('createAccount'), 'ac-btn is-primary')
         const guard = bindFormValidation(form, submit, () =>
@@ -689,15 +731,16 @@ if (root) {
     const preview = el(shell, 'section', '', 'ac-preview-card')
     preview.setAttribute('aria-label', t('previewAriaLabel'))
     const pTopBar = el(preview, 'div', '', 'ac-preview-topbar')
-    const pHint = el(pTopBar, 'span', '', 'ac-preview-hint')
+    const pLeft = el(pTopBar, 'div', '', 'ac-preview-left')
+    const pHint = el(pLeft, 'span', '', 'ac-preview-hint')
     pHint.append(makeIcon('eye'))
     el(pHint, 'span', t('previewHint'))
 
-    const pTopActions = el(pTopBar, 'div', '', 'ac-preview-top-actions')
-    const visPill = el(pTopActions, 'span', '', 'ac-pill')
+    const visPill = el(pLeft, 'span', '', 'ac-pill')
     const visIconHost = el(visPill, 'span')
     const visText = el(visPill, 'span')
 
+    const pTopActions = el(pTopBar, 'div', '', 'ac-preview-top-actions')
     const draftPill = el(pTopActions, 'span', '', 'ac-draft-pill')
     draftPill.hidden = true
     draftPill.append(makeIcon('edit'))
@@ -708,11 +751,13 @@ if (root) {
     savedPill.append(makeIcon('check'))
     el(savedPill, 'span', t('saved'))
 
-    const quickDiscard = el(pTopActions, 'button', '', 'ac-btn is-invisible')
+    const quickDiscard = el(pTopActions, 'button', '', 'ac-btn')
+    quickDiscard.hidden = true
     quickDiscard.type = 'button'
     quickDiscard.append(makeIcon('refresh'))
     el(quickDiscard, 'span', t('discard'))
-    const quickSave = el(pTopActions, 'button', '', 'ac-btn is-primary is-invisible')
+    const quickSave = el(pTopActions, 'button', '', 'ac-btn is-primary')
+    quickSave.hidden = true
     quickSave.type = 'button'
     quickSave.append(makeIcon('check'))
     el(quickSave, 'span', t('save'))
@@ -776,8 +821,8 @@ if (root) {
       preview.classList.toggle('is-draft', dirty)
       draftPill.hidden = !dirty
       savedPill.hidden = dirty || !savedFlash
-      quickDiscard.classList.toggle('is-invisible', !dirty)
-      quickSave.classList.toggle('is-invisible', !dirty)
+      quickDiscard.hidden = !dirty
+      quickSave.hidden = !dirty
       fillAvatarNode(avatar, draft.avatar_px, initial, ringCls)
 
       visIconHost.replaceChildren(makeIcon(draft.public_profile ? 'eye' : 'eyeOff'))
@@ -830,13 +875,14 @@ if (root) {
     const panelHost = el(shell, 'div', '', 'ac-panel')
 
     const hashTab = String(location.hash || '').replace(/^#+/, '').toLowerCase()
-    const validTabs = new Set(['profile', 'security', 'tokens', 'delete'])
+    const validTabs = new Set(['profile', 'security', 'tokens', 'data', 'delete'])
     let activeTab = validTabs.has(hashTab) ? hashTab : (!hasPassword ? 'security' : 'profile')
 
     const navDefs = [
       ['profile', 'user', t('tabProfile')],
       ['security', 'shield', t('tabSecurity')],
       ['tokens', 'sparkles', t('tabTokens')],
+      ['data', 'download', t('tabData')],
       ['delete', 'trash', t('tabDelete')],
     ]
     const navBtns = {}
@@ -922,6 +968,7 @@ if (root) {
       removeAvBtn.append(makeIcon('trash'))
       el(removeAvBtn, 'span', t('remove'))
       const pubLabel = el(avBox, 'label', '', 'ac-check-styled')
+      pubLabel.id = 'ac-public-toggle'
       const pubCheck = el(pubLabel, 'input')
       pubCheck.type = 'checkbox'
       pubCheck.checked = draft.public_profile
@@ -1057,13 +1104,52 @@ if (root) {
       }
       saveProfileRef = doSave
       form.onsubmit = (e) => { e.preventDefault(); doSave() }
+
+      if (pendingFocusPublic) {
+        if (new URLSearchParams(location.search).get('focus') === 'public') {
+          history.replaceState(null, '', location.pathname + (location.hash || '#profile'))
+        }
+        setTimeout(() => {
+          if (!pubLabel.isConnected) return
+          pendingFocusPublic = false
+          pubLabel.scrollIntoView({ behavior: 'smooth', block: 'center' })
+          flashYellow(pubLabel)
+        }, 220)
+      }
     }
 
     function renderSecurityTab(host) {
-      const grid = el(host, 'div', '', 'ac-sec-grid')
+      let activeSec = null
+      const backLabel = lang === 'it' ? '← Indietro' : lang === 'es' ? '← Volver' : lang === 'fr' ? '← Retour' : lang === 'de' ? '← Zurück' : '← Back'
+
+      function draw() {
+        host.replaceChildren()
+        if (!activeSec) {
+          const tileGrid = el(host, 'div', '', 'ac-sec-grid')
+          const tiles = [
+            ['totp', 'shield', '2FA (TOTP)', sec.totp_enabled ? '2FA ON' : t('twoFaOff')],
+            ['password', 'lock', hasPassword ? t('passwordTitle') : t('setPasswordTitle'), ''],
+            ['username', 'at', t('usernameTitle'), user.username ? '@' + user.username : ''],
+            ['recovery', 'key', t('recoveryAndSessions'), ''],
+          ]
+          for (const [key, iconKey, titleText, metaText] of tiles) {
+            const tile = el(tileGrid, 'button', '', 'ac-sec-tile')
+            tile.type = 'button'
+            tile.append(makeIcon(iconKey))
+            el(tile, 'strong', titleText)
+            if (metaText) el(tile, 'span', metaText, 'ac-pill')
+            tile.onclick = () => { activeSec = key; draw() }
+          }
+          return
+        }
+        const detail = el(host, 'div', '', 'ac-sec-detail')
+        const backBtn = el(detail, 'button', backLabel, 'ac-btn ac-back-btn')
+        backBtn.type = 'button'
+        backBtn.onclick = () => { activeSec = null; draw() }
+        const grid = detail
 
       // Card A: 2FA (TOTP)
-      const totpCard = el(grid, 'section', '', 'ac-card')
+      const totpCard = el(activeSec === 'totp' ? grid : null, 'section', '', 'ac-card')
       makeCardHead(totpCard, 'shield', '2FA (TOTP)')
       const totpStatus = el(totpCard, 'p', '', 'ac-status')
       totpStatus.setAttribute('role', 'status')
@@ -1071,7 +1157,7 @@ if (root) {
         const setupForm = el(totpCard, 'form', '', 'ac-form')
         let pwInp = null
         if (!ztBypass) {
-          pwInp = el(el(setupForm, 'label', t('currentPassword')), 'input')
+          pwInp = makeField(setupForm, 'lock', t('currentPassword'))
           pwInp.type = 'password'; pwInp.required = true; pwInp.autocomplete = 'current-password'
         }
         const startBtn = makeIconBtn(setupForm, 'shield', t('enable2fa'), 'ac-btn is-primary')
@@ -1106,7 +1192,7 @@ if (root) {
             el(qrHost, 'small', t('totpMeta'), 'ac-manual-meta')
 
             const verifyForm = el(qrHost, 'form', '', 'ac-form')
-            const codeInp = el(el(verifyForm, 'label', t('sixDigitCode')), 'input')
+            const codeInp = makeField(verifyForm, 'key', t('sixDigitCode'))
             codeInp.type = 'text'; codeInp.inputMode = 'numeric'; codeInp.pattern = '[0-9]{6}'; codeInp.maxLength = 6; codeInp.required = true; codeInp.autocomplete = 'one-time-code'; codeInp.placeholder = '000000'
             const verifyBtn = makeIconBtn(verifyForm, 'check', t('verifyEnable'), 'ac-btn is-primary')
             const verifyGuard = bindFormValidation(verifyForm, verifyBtn, () => TOTP_RE.test(codeInp.value.trim()))
@@ -1128,12 +1214,12 @@ if (root) {
         let pwInp = null
         let codeInp = null
         if (!ztBypass) {
-          pwInp = el(el(disForm, 'label', t('currentPassword')), 'input')
+          pwInp = makeField(disForm, 'lock', t('currentPassword'))
           pwInp.type = 'password'; pwInp.required = true; pwInp.autocomplete = 'current-password'
-          codeInp = el(el(disForm, 'label', t('totpCodeLabel')), 'input')
-          codeInp.type = 'text'; codeInp.inputMode = 'numeric'; codeInp.pattern = '[0-9]{6}'; codeInp.maxLength = 6; codeInp.required = true
+          codeInp = makeField(disForm, 'key', t('totpCodeLabel'))
+          codeInp.type = 'text'; codeInp.inputMode = 'numeric'; codeInp.pattern = '[0-9]{6}'; codeInp.maxLength = 6; codeInp.required = true; codeInp.autocomplete = 'one-time-code'
         }
-        const disBtn = makeIconBtn(disForm, 'shieldOff', t('disable2fa'), 'ac-btn')
+        const disBtn = makeIconBtn(disForm, 'shieldOff', t('disable2fa'), 'ac-btn is-primary')
         const disGuard = bindFormValidation(disForm, disBtn, () =>
           ztBypass || (pwInp.value.length > 0 && TOTP_RE.test(codeInp.value.trim())),
         )
@@ -1152,22 +1238,22 @@ if (root) {
       }
 
       // Card B: Password (current + new + confirm)
-      const pwCard = el(grid, 'section', '', 'ac-card')
+      const pwCard = el(activeSec === 'password' ? grid : null, 'section', '', 'ac-card')
       makeCardHead(pwCard, 'lock', hasPassword ? t('passwordTitle') : t('setPasswordTitle'))
       const pwForm = el(pwCard, 'form', '', 'ac-form')
       let curPw = null
       let pwTotp = null
       if (!ztBypass) {
-        curPw = el(el(pwForm, 'label', t('currentPassword')), 'input')
+        curPw = makeField(pwForm, 'lock', t('currentPassword'))
         curPw.type = 'password'; curPw.required = true; curPw.autocomplete = 'current-password'
       }
-      const newPw = el(el(pwForm, 'label', t('newPasswordLabel')), 'input')
+      const newPw = makeField(pwForm, 'lock', t('newPasswordLabel'))
       newPw.type = 'password'; newPw.required = true; newPw.minLength = 8; newPw.autocomplete = 'new-password'
-      const confPw = el(el(pwForm, 'label', t('confirmNewPassword')), 'input')
+      const confPw = makeField(pwForm, 'lock', t('confirmNewPassword'))
       confPw.type = 'password'; confPw.required = true; confPw.minLength = 8; confPw.autocomplete = 'new-password'
       if (!ztBypass && sec.totp_enabled) {
-        pwTotp = el(el(pwForm, 'label', t('totpCodeLabel')), 'input')
-        pwTotp.type = 'text'; pwTotp.inputMode = 'numeric'; pwTotp.pattern = '[0-9]{6}'; pwTotp.maxLength = 6; pwTotp.required = true
+        pwTotp = makeField(pwForm, 'key', t('totpCodeLabel'))
+        pwTotp.type = 'text'; pwTotp.inputMode = 'numeric'; pwTotp.pattern = '[0-9]{6}'; pwTotp.maxLength = 6; pwTotp.required = true; pwTotp.autocomplete = 'one-time-code'
       }
       const pwBtn = makeIconBtn(pwForm, 'lock', hasPassword ? t('updatePassword') : t('savePassword'), 'ac-btn is-primary')
       const pwGuard = bindFormValidation(pwForm, pwBtn, () =>
@@ -1199,23 +1285,23 @@ if (root) {
       }
 
       // Card C: Username
-      const unCard = el(grid, 'section', '', 'ac-card')
+      const unCard = el(activeSec === 'username' ? grid : null, 'section', '', 'ac-card')
       makeCardHead(unCard, 'at', t('usernameTitle'))
       const unForm = el(unCard, 'form', '', 'ac-form')
-      const newUn = el(el(unForm, 'label', t('newUsername')), 'input')
+      const newUn = makeField(unForm, 'at', t('newUsername'))
       newUn.type = 'text'; newUn.required = true; newUn.pattern = '[a-zA-Z0-9_-]{3,30}'; newUn.autocomplete = 'username'
       newUn.value = user.username || ''
       let unPw = null
       let unTotp = null
       if (!ztBypass) {
-        unPw = el(el(unForm, 'label', t('currentPassword')), 'input')
+        unPw = makeField(unForm, 'lock', t('currentPassword'))
         unPw.type = 'password'; unPw.required = true; unPw.autocomplete = 'current-password'
         if (sec.totp_enabled) {
-          unTotp = el(el(unForm, 'label', t('totpCodeLabel')), 'input')
-          unTotp.type = 'text'; unTotp.inputMode = 'numeric'; unTotp.pattern = '[0-9]{6}'; unTotp.maxLength = 6; unTotp.required = true
+          unTotp = makeField(unForm, 'key', t('totpCodeLabel'))
+          unTotp.type = 'text'; unTotp.inputMode = 'numeric'; unTotp.pattern = '[0-9]{6}'; unTotp.maxLength = 6; unTotp.required = true; unTotp.autocomplete = 'one-time-code'
         }
       }
-      const unBtn = makeIconBtn(unForm, 'at', t('saveUsername'), 'ac-btn')
+      const unBtn = makeIconBtn(unForm, 'at', t('saveUsername'), 'ac-btn is-primary')
       const unGuard = bindFormValidation(unForm, unBtn, () => {
         const cleaned = newUn.value.trim().replace(/^@+/, '')
         return USERNAME_RE.test(cleaned) &&
@@ -1242,21 +1328,20 @@ if (root) {
       }
 
       // Card D: Recovery code (24-char PG-...) & sessions
-      const recCard = el(grid, 'section', '', 'ac-card')
+      const recCard = el(activeSec === 'recovery' ? grid : null, 'section', '', 'ac-card')
       makeCardHead(recCard, 'key', t('recoveryAndSessions'))
-      el(recCard, 'small', t('recoveryCodeDesc'), 'ac-muted')
       const recForm = el(recCard, 'form', '', 'ac-form')
       let recPw = null
       let recTotp = null
       if (!ztBypass) {
-        recPw = el(el(recForm, 'label', t('currentPassword')), 'input')
-        recPw.type = 'password'; recPw.required = true
+        recPw = makeField(recForm, 'lock', t('currentPassword'))
+        recPw.type = 'password'; recPw.required = true; recPw.autocomplete = 'current-password'
         if (sec.totp_enabled) {
-          recTotp = el(el(recForm, 'label', t('totpCodeLabel')), 'input')
-          recTotp.type = 'text'; recTotp.inputMode = 'numeric'; recTotp.pattern = '[0-9]{6}'; recTotp.maxLength = 6; recTotp.required = true
+          recTotp = makeField(recForm, 'key', t('totpCodeLabel'))
+          recTotp.type = 'text'; recTotp.inputMode = 'numeric'; recTotp.pattern = '[0-9]{6}'; recTotp.maxLength = 6; recTotp.required = true; recTotp.autocomplete = 'one-time-code'
         }
       }
-      const recBtn = makeIconBtn(recForm, 'refresh', t('newRecoveryCode'), 'ac-btn')
+      const recBtn = makeIconBtn(recForm, 'refresh', t('newRecoveryCode'), 'ac-btn is-primary')
       const recGuard = bindFormValidation(recForm, recBtn, () =>
         (!recPw || recPw.value.length > 0) &&
         (!recTotp || TOTP_RE.test(recTotp.value.trim())),
@@ -1293,9 +1378,13 @@ if (root) {
       logoutAllBtn.onclick = async () => {
         logoutAllBtn.disabled = true
         try { await api('/api/auth/logout-all', { method: 'POST' }) } catch {}
+        try { localStorage.removeItem(SAVED_TOKENS_KEY) } catch {}
+        try { sessionStorage.setItem('polyglotta.loggedOutToast', '1') } catch {}
         clearSession()
-        renderGuestAuth('login')
+        location.assign('../index.html')
       }
+      }
+      draw()
     }
 
     function renderTokensTab(host) {
@@ -1376,20 +1465,101 @@ if (root) {
       }
     }
 
+    function collectLocalStudyProgress() {
+      const progress = {}
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i)
+          if (!k) continue
+          const isStudy =
+            k.startsWith('polyglotta.studio.') ||
+            k.startsWith('polyglotta.vocab.') ||
+            k.startsWith('polyglotta.listening.') ||
+            k.startsWith('polyglotta.placement') ||
+            k === 'polyglotta.de.done.v1'
+          if (!isStudy) continue
+          const raw = localStorage.getItem(k)
+          if (raw === null) continue
+          try {
+            progress[k] = JSON.parse(raw)
+          } catch {
+            progress[k] = raw
+          }
+        }
+      } catch {}
+      return progress
+    }
+
+    function renderDataTab(host) {
+      const dataCard = el(host, 'section', '', 'ac-card')
+      makeCardHead(dataCard, 'download', t('dataCardTitle'))
+
+      const localProgress = collectLocalStudyProgress()
+      const keys = Object.keys(localProgress)
+      const chips = el(dataCard, 'div', '', 'ac-data-chips')
+      const buckets = [
+        ['Studio', keys.filter((k) => k.startsWith('polyglotta.studio.') || k === 'polyglotta.de.done.v1').length],
+        ['Vocab', keys.filter((k) => k.startsWith('polyglotta.vocab.')).length],
+        ['Listening', keys.filter((k) => k.startsWith('polyglotta.listening.')).length],
+        ['Placement', keys.filter((k) => k.startsWith('polyglotta.placement')).length],
+      ]
+      for (const [label, count] of buckets) {
+        const chip = el(chips, 'div', '', 'ac-data-chip')
+        el(chip, 'strong', String(count))
+        el(chip, 'span', label)
+      }
+
+      const actions = el(dataCard, 'div', '', 'ac-actions')
+      const exportBtn = makeIconBtn(actions, 'download', t('dataExportBtn'), 'ac-btn is-primary')
+      const dataStatus = el(dataCard, 'p', '', 'ac-status')
+      dataStatus.setAttribute('role', 'status')
+
+      exportBtn.onclick = () => {
+        const now = new Date()
+        const dateStamp = now.toISOString().slice(0, 10)
+        const payload = {
+          format: 'poliglotta-account-export-1',
+          exportedAt: now.toISOString(),
+          profile: {
+            username: user.username || '',
+            role: user.ruolo || 'student',
+            public_profile: Boolean(draft.public_profile),
+            bio: draft.bio || '',
+            github_url: draft.github_url || '',
+            website_url: draft.website_url || '',
+            studying: [...draft.studying],
+            known: [...draft.known],
+            avatar_px: draft.avatar_px || '',
+          },
+          localProgress,
+        }
+        const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], { type: 'application/json' })
+        const url = URL.createObjectURL(blob)
+        const link = document.createElement('a')
+        link.href = url
+        link.download = `poliglotta-data-${dateStamp}.json`
+        document.body.append(link)
+        link.click()
+        link.remove()
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
+        setStatus(dataStatus, t('dataExportDone'), 'ok')
+      }
+    }
+
     function renderDeleteTab(host) {
       const dangerCard = el(host, 'section', '', 'ac-card ac-danger-card')
       makeCardHead(dangerCard, 'trash', t('deleteAccountTitle'))
       el(dangerCard, 'p', t('deleteAccountBody'))
       const delForm = el(dangerCard, 'form', '', 'ac-form')
-      const delPw = el(el(delForm, 'label', t('currentPassword')), 'input')
+      const delPw = makeField(delForm, 'lock', t('currentPassword'))
       delPw.type = 'password'; delPw.required = true; delPw.autocomplete = 'current-password'
       let delTotp = null
       if (sec.totp_enabled) {
-        delTotp = el(el(delForm, 'label', t('totpCodeLabel')), 'input')
-        delTotp.type = 'text'; delTotp.inputMode = 'numeric'; delTotp.pattern = '[0-9]{6}'; delTotp.maxLength = 6; delTotp.required = true
+        delTotp = makeField(delForm, 'key', t('totpCodeLabel'))
+        delTotp.type = 'text'; delTotp.inputMode = 'numeric'; delTotp.pattern = '[0-9]{6}'; delTotp.maxLength = 6; delTotp.required = true; delTotp.autocomplete = 'one-time-code'
       }
       const requiredConfirm = user.username ? `${user.username.toUpperCase()}-DELETE` : 'DELETE'
-      const delConfirm = el(el(delForm, 'label', t('typeConfirm', { confirm: requiredConfirm })), 'input')
+      const delConfirm = makeField(delForm, 'trash', t('typeConfirm', { confirm: requiredConfirm }))
       delConfirm.type = 'text'; delConfirm.required = true; delConfirm.autocomplete = 'off'; delConfirm.placeholder = requiredConfirm
       const delBtn = makeIconBtn(delForm, 'trash', t('deleteForever'), 'ac-btn is-danger')
       const delGuard = bindFormValidation(delForm, delBtn, () =>
@@ -1429,6 +1599,7 @@ if (root) {
       if (key === 'profile') renderProfileTab(panelHost)
       else if (key === 'security') renderSecurityTab(panelHost)
       else if (key === 'tokens') renderTokensTab(panelHost)
+      else if (key === 'data') renderDataTab(panelHost)
       else if (key === 'delete') renderDeleteTab(panelHost)
     }
 

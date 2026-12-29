@@ -33,7 +33,7 @@ All production infrastructure can be re-provisioned from this repository into a 
    - Run `npm run cf:setup` to bootstrap Pages custom domains and Access configuration.
 2. **Initialize or restore D1 schema:**
    - Apply [`apps/admin/schema.sql`](../apps/admin/schema.sql) to a fresh D1 database.
-   - Apply sequential migrations in order from `apps/admin/migrations/` (currently `0001_initial_schema.sql` and `0002_user_xp_snapshots.sql`).
+   - Apply sequential migrations in order from `apps/admin/migrations/` (currently `0001_initial_schema.sql`, `0002_user_xp_snapshots.sql` and `0003_leaderboard_indexes.sql`).
 3. **Deploy the Admin Worker:**
    - Use [`scripts/dev/deploy-admin-worker.mjs`](../scripts/dev/deploy-admin-worker.mjs) (`npm run cf:deploy-admin`) after configuring bindings and secrets in Cloudflare.
 4. **Required Worker variables & secrets (names only — store values in Cloudflare / vault):**
@@ -50,14 +50,14 @@ All production infrastructure can be re-provisioned from this repository into a 
 
 Cloud D1 is the single dynamic datastore (accounts, progress snapshots, revisions, verdicts, reputation, and suggestions).
 
-- **Export snapshot:** Run `npm run db:export` ([`scripts/dev/sync-db.mjs`](../scripts/dev/sync-db.mjs)) to produce a point-in-time SQLite/SQL snapshot.
+- **Export snapshot:** Run `node scripts/dev/d1-backup-verify.mjs --export` from the repository root. Check the reported table counts against expected activity and retain an encrypted copy outside the runner before relying on it. Release runner snapshots are temporary. The local simulation commands `db:export` and `db:import` cover only three editorial tables.
 - **Offline encrypted storage:** Encrypt every backup archive with strong authenticated encryption (e.g., age or GPG) before storing it in off-site redundant storage and offline cold media. **Never commit database dumps or `.sqlite` user backups to Git.**
 - **Retention:** Keep daily/weekly snapshots for 30 days, monthly snapshots for 12 months, and yearly archives according to privacy policy.
 - **Quarterly restore drill:**
   1. Provision a temporary staging D1 database (never overwrite production during a drill).
-  2. Decrypt the latest backup and run `npm run db:import` into the staging database.
+  2. Decrypt the latest backup outside Git. Verify it with `node scripts/dev/d1-backup-verify.mjs --verify dump.sql`, then use Wrangler D1 execute with the isolated staging database name and the verified SQL file. Check the target before executing.
   3. Apply any newer migrations from `apps/admin/migrations/`.
-  4. Verify table row counts (`utenti`, `user_profiles`, `progress_snapshots`, `revisions`, `content_translations`).
+  4. Verify table row counts (`utenti`, `user_profiles`, `user_progress`, `content_revisions`, `translation_drafts`).
   5. Test `/api/health`, a login check on a synthetic test account, and progress snapshot decompression.
   6. Record drill date, archive checksum, and findings in private steward notes, then destroy the temporary staging database.
 
@@ -87,7 +87,7 @@ Cloud D1 is the single dynamic datastore (accounts, progress snapshots, revision
 ### Planned Institutional Handover (30 / 60 / 90 Days)
 
 - **Day 0–30 (Access & Audit):** Add incoming stewards to the GitHub org, password vault, registrar read-only view, and Cloudflare account. Verify `npm run verify` and `npm run audit:public` pass locally.
-- **Day 31–60 (Shadow Operations):** Incoming stewards execute one full staging D1 restore drill (`npm run db:export` / `npm run db:import`), one `dev` branch deploy, and one dataset export (`npm run export:datasets`).
+- **Day 31–60 (Shadow Operations):** Incoming stewards execute one full staging D1 restore drill (verified D1 SQL export and isolated staging restore), one `dev` branch deploy, and one dataset export (`npm run export:datasets`).
 - **Day 61–90 (Transfer & Rotation):** Transfer primary billing/registrar ownership, rotate all secrets in Section 6, remove departing access, and update internal contact records.
 
 ### Emergency Cold-Start Rebuild (Bus-Factor-Zero)

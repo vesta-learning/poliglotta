@@ -71,6 +71,7 @@ describe('backup durability, schema migration, and extraQuestionIds', () => {
       newAttempts: 3,
       newPending: 0,
       newVocab: 0,
+      newListening: 0,
       keptVocab: 0,
       hasChanges: true,
     })

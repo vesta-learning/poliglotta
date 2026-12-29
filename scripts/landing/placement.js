@@ -1,3 +1,4 @@
+import { SKIP_LINK_I18N } from '../ui/locales-meta.js'
 import { correggi } from '@poliglotta/core'
 import { el as add } from '../ui/dom.js'
 import { assess, evaluateLevelReadiness, filterSupportedItems, sample } from '../studio/assessment.js'
@@ -22,6 +23,8 @@ const uiLocale = resolveUiLocale(storedUi, navigator.language)
 const explainLang = uiLocale === 'it' ? 'it' : 'en'
 const it = explainLang === 'it'
 document.documentElement.lang = uiLocale
+const skip = document.querySelector('.skip-link')
+if (skip) skip.textContent = SKIP_LINK_I18N[uiLocale]
 document.documentElement.dir = isRtlLocale(uiLocale) ? 'rtl' : 'ltr'
 const t = (k, params) => tPlacement(uiLocale, k, params)
 const label = course === 'de' ? t('titleDe') : t('titleEn')

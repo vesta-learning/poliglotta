@@ -9,7 +9,7 @@ if(document.querySelector('.volumes [data-level]')){
  const play=document.createElement('a')
  const update=()=>{
   const it=document.documentElement.lang==='it'
-  placement.textContent=it?'Test di livello':'Placement test'
+  placement.textContent=placementLabels[document.documentElement.lang]||placementLabels.en
   document.querySelectorAll('[data-level-play]').forEach(el=>{
    const soon=el.dataset.levelSoon==='1'
    const lbl=soon
@@ -95,7 +95,7 @@ if(document.querySelector('.volumes [data-level]')){
 
 {
  const section=!!document.querySelector('.volumes')
- const actions=document.getElementById('footer-actions')
+ const actions=document.getElementById('progress-actions')
  if(actions){
   const download=document.createElement('button')
   download.type='button'
@@ -131,6 +131,10 @@ if(document.querySelector('.volumes [data-level]')){
     try{
      const vocab=JSON.parse(localStorage.getItem('polyglotta.vocab.'+course+'.'+lvl+'.v1')||'null')
      if(vocab&&typeof vocab==='object'&&!Array.isArray(vocab)&&Object.keys(vocab).length)entry.vocab=vocab
+    }catch{}
+    try{
+     const listening=JSON.parse(localStorage.getItem('polyglotta.listening.'+course+'.'+lvl+'.v1')||'null')
+     if(listening&&typeof listening==='object'&&!Array.isArray(listening)&&Object.keys(listening).length)entry.listening=listening
     }catch{}
     return entry
    }

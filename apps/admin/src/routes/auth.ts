@@ -88,9 +88,11 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
 
   const lookup = rawLogin.toLowerCase()
   const user = await env.DB.prepare(
-    `SELECT u.id, u.email, u.password_hash, u.ruolo, u.trusted, p.username
+    `SELECT u.id, u.email, u.password_hash, u.ruolo, u.trusted, p.username, a.pixel_art AS avatar_px, l.studying, l.known
      FROM utenti u
      LEFT JOIN user_profiles p ON p.user_id = u.id
+     LEFT JOIN user_avatars a ON a.user_id = u.id
+     LEFT JOIN profile_languages l ON l.user_id = u.id
      WHERE u.id IN (
        SELECT id FROM utenti WHERE LOWER(email) = ?
        UNION ALL SELECT user_id FROM user_profiles WHERE LOWER(username) = ?
@@ -105,6 +107,9 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
       ruolo: UserRole
       trusted: number
       username: string | null
+      avatar_px: string | null
+      studying: string | null
+      known: string | null
     }>()
 
   if (!user) {
@@ -166,6 +171,10 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
       ruoli: await assignedRoles(env.DB, user),
       trusted: Boolean(user.trusted),
       totp_enabled: Boolean(totpRow),
+      avatar_px: user.avatar_px ?? null,
+      ...(user.studying || user.known
+        ? { languages: { studying: JSON.parse(user.studying || '[]'), known: JSON.parse(user.known || '[]') } }
+        : {}),
     },
   })
 }

@@ -673,7 +673,7 @@ function renderScorecard({
   lines.push(`| English CEFR lessons | **${meta.total_lessons}** | A1 (34), A2 (36), B1 (33), B2 (32), C1 (25), C2 (20) |`)
   lines.push(`| Total tracked source records | **${meta.total_records}** | Lessons, A1 questions (${contentStats.questionsTotal}), A2-C2 pilot cards (${sourceStats.pilotCardsTotal}), practice (${sourceStats.practiceItemsTotal}), applications (${sourceStats.applicationLines}), assessments (${sourceStats.assessmentQuestions}) |`)
   lines.push(`| A1 editorial review | **${contentStats.taxonomyReviewed}/${contentStats.taxonomyTotal}** structures · **${contentStats.questionsReviewed}/${contentStats.questionsTotal}** questions | Only \`reviewed\` items publish to \`apps/site/dist\` |`)
-  lines.push(`| UI locales | **${uiCompleteCount}/${locales.length}** complete | 16/16 landing keys per locale |`)
+  lines.push(`| UI locales | **${uiCompleteCount}/${locales.length}** complete | ${locales[0].ui_keys_total} keys per locale on the landing page |`)
   lines.push(`| Explanation locales | **${explainCount}/${locales.length}** available | Full grammar explanations currently in \`en\` and \`it\` only |`)
   lines.push(`| Item-level translations | **${itemSummary.complete}/${itemSummary.total}** complete | ${itemSummary.stale} stale · ${itemSummary.missing} missing across ${meta.total_lessons} lessons × ${locales.length} locales |`)
   lines.push(`| \`translations.json\` review | **${trStats.totalReviewed}** reviewed · **${trStats.totalDraft}** draft | Tracked landing, course, and studio UI strings |`)

@@ -75,7 +75,7 @@ test('every surface consumes FOOTER_CSS from scripts/ui/footer-css.mjs with zero
   const footerCss = readFileSync('scripts/ui/footer-css.mjs', 'utf8')
   expect(footerCss).toContain('container-type: inline-size;')
   expect(footerCss).toContain('flex-wrap: nowrap;')
-  expect(footerCss).toContain('grid-template-columns: repeat(4, minmax(0, max-content));')
+  expect(footerCss).toContain('grid-template-columns: repeat(3, minmax(0, max-content));')
 
   for (const consumer of [
     'scripts/ui/assets.mjs',

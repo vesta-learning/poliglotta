@@ -8,6 +8,7 @@ function run(label, cmd, args) {
 }
 
 run('Build local studio preview', 'npm', ['run', 'studio'])
+run('Check public dataset credits', 'node', ['scripts/dev/check-export-gate.mjs'])
 run('Audit English review records','node',['scripts/dev/review-english.mjs'])
 run('Validate content catalog', 'npm', ['run', 'validate'])
 run('Validate assessment banks across all courses', 'npm', ['run', 'assessment:check'])

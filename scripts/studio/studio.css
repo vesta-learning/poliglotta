@@ -3050,7 +3050,7 @@ main[data-page='scenario'] .lesson-pager {
   .chapter-card-foot button,.contents-right button,.lesson-back {min-height:44px}
   .lesson-lead,.example-card-note {padding:.85rem 1rem}
   .reading input:not([type=checkbox]) {font-size:1rem;max-width:100%}
-  .course-path :is(.languages,.crumb,.crumb-current):not([hidden]){display:inline-flex}
+  .course-path :is(.languages,.crumb,.crumb-current,.crumb-link):not([hidden]){display:inline-flex}
   .course-path > .crumb:first-child{display:none}
 }
 
@@ -4874,4 +4874,12 @@ a.lesson-back.is-promoted {
 .chapter-test-btn:hover {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+
+@media (max-width: 50rem) {
+  body > .lang-snackbar { position: static; transform: none; display: flex; margin: 1rem auto; }
+  body > .lang-snackbar[hidden] { display: none; }
+  body > .floating-controls .reading-ergonomics-panel { inset-inline: auto 0; top: calc(100% + .45rem); bottom: auto; }
+  body:has(> .floating-controls) > header .header-controls { flex-wrap: wrap; }
+  .course-switcher-select { min-width: 7rem; }
 }

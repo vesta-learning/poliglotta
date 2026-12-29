@@ -5,6 +5,9 @@
   var SESSION_KEY = 'polyglotta.session.v1'
   var API_ORIGIN_KEY = 'polyglotta.apiOrigin'
   var DEFAULT_API_ORIGIN = 'https://staff.poliglotta.org'
+  function isProgressKey(key) {
+    return /^polyglotta\.(?:(?:studio|vocab|listening|placement|last)\.[a-z0-9.]+|placement|ui|reading\.v1|explain\.en\.v1|votes\.v1|de\.done\.v1)$/.test(key)
+  }
   var EXCLUDED_SYNC_KEYS = {
     'polyglotta.session.v1': true,
     'polyglotta.apiOrigin': true,
@@ -49,7 +52,7 @@
     if (!map) return 0
     var count = 0
     for (var k of Object.keys(map)) {
-      if (!k.startsWith('polyglotta.') || EXCLUDED_SYNC_KEYS[k]) continue
+      if (!isProgressKey(k) || EXCLUDED_SYNC_KEYS[k]) continue
       try {
         if (localStorage.getItem(k) !== null) continue
         var v = map[k]
@@ -95,7 +98,7 @@
     if (!remote) return payload && payload.payload === null
     var local = collectProgressKeys()
     return Object.keys(remote).every(function (key) {
-      return !key.startsWith('polyglotta.') || EXCLUDED_SYNC_KEYS[key] ||
+      return !isProgressKey(key) || EXCLUDED_SYNC_KEYS[key] ||
         JSON.stringify(remote[key]) === JSON.stringify(local[key])
     })
   }
@@ -345,7 +348,7 @@
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i)
-        if (!k || !k.startsWith('polyglotta.') || EXCLUDED_SYNC_KEYS[k]) continue
+        if (!k || !isProgressKey(k) || EXCLUDED_SYNC_KEYS[k]) continue
         var raw = localStorage.getItem(k)
         if (raw === null) continue
         try {
@@ -618,7 +621,7 @@
     if (!map) return 0
     var count = 0
     for (var k of Object.keys(map)) {
-      if (!isSafeSyncKey(k) || !k.startsWith('polyglotta.') || EXCLUDED_SYNC_KEYS[k]) continue
+      if (!isSafeSyncKey(k) || !isProgressKey(k) || EXCLUDED_SYNC_KEYS[k]) continue
       var v = map[k]
       try {
         var existingRaw = localStorage.getItem(k)
@@ -952,6 +955,8 @@
       crowdReject: '-1 Reject',
       crowdEmpty: 'No pending contributions.',
       signOut: 'Sign out',
+      signedOutToast: 'Account signed out',
+      signedInToast: 'Signed in',
       clearLocalOnSignOut: 'Clear local progress on this browser',
       dashboard: 'Dashboard',
       accountFor: 'Account for ',
@@ -972,6 +977,7 @@
       metalSilver: 'Silver',
       metalGold: 'Gold',
       metalPlatinum: 'Platinum',
+      metalEmerald: 'Emerald',
       pts: 'pts',
       leagueHint: 'Next grade every 25 pts (lessons & tests ≥ 95%).',
       levels: 'levels',
@@ -1037,6 +1043,8 @@
       crowdReject: '-1 Rifiuta',
       crowdEmpty: 'Nessun contributo in attesa.',
       signOut: 'Esci',
+      signedOutToast: 'Account scollegato',
+      signedInToast: 'Login effettuato',
       clearLocalOnSignOut: 'Cancella progressi locali su questo browser',
       dashboard: 'Dashboard',
       accountFor: 'Account di ',
@@ -1057,6 +1065,7 @@
       metalSilver: 'Argento',
       metalGold: 'Oro',
       metalPlatinum: 'Platino',
+      metalEmerald: 'Smeraldo',
       pts: 'pt',
       leagueHint: 'Avanzi ogni 25 pt (lezioni e test ≥ 95%).',
       levels: 'livelli',
@@ -1122,6 +1131,8 @@
       crowdReject: '-1 Rejeter',
       crowdEmpty: 'Aucune contribution en attente.',
       signOut: 'Déconnexion',
+      signedOutToast: 'Compte déconnecté',
+      signedInToast: 'Connexion réussie',
       clearLocalOnSignOut: 'Effacer les progrès locaux sur ce navigateur',
       dashboard: 'Tableau de bord',
       accountFor: 'Compte de ',
@@ -1142,6 +1153,7 @@
       metalSilver: 'Argent',
       metalGold: 'Or',
       metalPlatinum: 'Platine',
+      metalEmerald: 'Émeraude',
       pts: 'pts',
       leagueHint: 'Palier suivant tous les 25 pts (leçons et tests ≥ 95 %).',
       levels: 'niveaux',
@@ -1207,6 +1219,8 @@
       crowdReject: '-1 Rechazar',
       crowdEmpty: 'No hay contribuciones pendientes.',
       signOut: 'Cerrar sesión',
+      signedOutToast: 'Sesión cerrada',
+      signedInToast: 'Sesión iniciada',
       clearLocalOnSignOut: 'Borrar el progreso local en este navegador',
       dashboard: 'Panel',
       accountFor: 'Cuenta de ',
@@ -1227,6 +1241,7 @@
       metalSilver: 'Plata',
       metalGold: 'Oro',
       metalPlatinum: 'Platino',
+      metalEmerald: 'Esmeralda',
       pts: 'pts',
       leagueHint: 'Siguiente nivel cada 25 pts (lecciones y pruebas ≥ 95 %).',
       levels: 'niveles',
@@ -1292,6 +1307,8 @@
       crowdReject: '-1 Ablehnen',
       crowdEmpty: 'Keine ausstehenden Beiträge.',
       signOut: 'Abmelden',
+      signedOutToast: 'Konto abgemeldet',
+      signedInToast: 'Angemeldet',
       clearLocalOnSignOut: 'Lokalen Fortschritt in diesem Browser löschen',
       dashboard: 'Dashboard',
       accountFor: 'Konto von ',
@@ -1312,6 +1329,7 @@
       metalSilver: 'Silber',
       metalGold: 'Gold',
       metalPlatinum: 'Platin',
+      metalEmerald: 'Smaragd',
       pts: 'Pkt',
       leagueHint: 'Nächste Stufe alle 25 Pkt (Lektionen & Tests ≥ 95 %).',
       levels: 'Stufen',
@@ -1377,6 +1395,8 @@
       crowdReject: '-1 Rejeitar',
       crowdEmpty: 'Nenhuma contribuição pendente.',
       signOut: 'Sair',
+      signedOutToast: 'Conta desconectada',
+      signedInToast: 'Sessão iniciada',
       clearLocalOnSignOut: 'Limpar progresso local neste navegador',
       dashboard: 'Painel',
       accountFor: 'Conta de ',
@@ -1397,6 +1417,7 @@
       metalSilver: 'Prata',
       metalGold: 'Ouro',
       metalPlatinum: 'Platina',
+      metalEmerald: 'Esmeralda',
       pts: 'pts',
       leagueHint: 'Próximo grau a cada 25 pts (lições e testes ≥ 95%).',
       levels: 'níveis',
@@ -1462,6 +1483,8 @@
       crowdReject: '-1 Afwijzen',
       crowdEmpty: 'Geen openstaande bijdragen.',
       signOut: 'Uitloggen',
+      signedOutToast: 'Account uitgelogd',
+      signedInToast: 'Ingelogd',
       clearLocalOnSignOut: 'Lokale voortgang in deze browser wissen',
       dashboard: 'Dashboard',
       accountFor: 'Account voor ',
@@ -1482,6 +1505,7 @@
       metalSilver: 'Zilver',
       metalGold: 'Goud',
       metalPlatinum: 'Platina',
+      metalEmerald: 'Smaragd',
       pts: 'ptn',
       leagueHint: 'Volgende graad elke 25 ptn (lessen en toetsen ≥ 95%).',
       levels: 'niveaus',
@@ -1547,6 +1571,8 @@
       crowdReject: '-1 Odrzuć',
       crowdEmpty: 'Brak oczekujących zgłoszeń.',
       signOut: 'Wyloguj się',
+      signedOutToast: 'Wylogowano z konta',
+      signedInToast: 'Zalogowano',
       clearLocalOnSignOut: 'Wyczyść lokalne postępy w tej przeglądarce',
       dashboard: 'Panel',
       accountFor: 'Konto użytkownika ',
@@ -1567,6 +1593,7 @@
       metalSilver: 'Srebro',
       metalGold: 'Złoto',
       metalPlatinum: 'Platyna',
+      metalEmerald: 'Szmaragd',
       pts: 'pkt',
       leagueHint: 'Kolejny stopień co 25 pkt (lekcje i testy ≥ 95%).',
       levels: 'poziomy',
@@ -1632,6 +1659,8 @@
       crowdReject: '-1 Отклонить',
       crowdEmpty: 'Нет ожидающих материалов.',
       signOut: 'Выйти',
+      signedOutToast: 'Вы вышли из аккаунта',
+      signedInToast: 'Вход выполнен',
       clearLocalOnSignOut: 'Очистить локальный прогресс в этом браузере',
       dashboard: 'Панель',
       accountFor: 'Аккаунт ',
@@ -1652,6 +1681,7 @@
       metalSilver: 'Серебро',
       metalGold: 'Золото',
       metalPlatinum: 'Платина',
+      metalEmerald: 'Изумруд',
       pts: 'баллов',
       leagueHint: 'Новый ранг каждые 25 баллов (уроки и тесты ≥ 95%).',
       levels: 'уровней',
@@ -1717,6 +1747,8 @@
       crowdReject: '-1 Reddet',
       crowdEmpty: 'Bekleyen katkı yok.',
       signOut: 'Çıkış yap',
+      signedOutToast: 'Oturum kapatıldı',
+      signedInToast: 'Giriş yapıldı',
       clearLocalOnSignOut: 'Bu tarayıcıdaki yerel ilerlemeyi temizle',
       dashboard: 'Panel',
       accountFor: 'Hesap: ',
@@ -1737,6 +1769,7 @@
       metalSilver: 'Gümüş',
       metalGold: 'Altın',
       metalPlatinum: 'Platin',
+      metalEmerald: 'Zümrüt',
       pts: 'puan',
       leagueHint: 'Her 25 puanda bir sonraki derece (dersler ve testler ≥ %95).',
       levels: 'seviye',
@@ -1802,6 +1835,8 @@
       crowdReject: '-1 رفض',
       crowdEmpty: 'لا توجد مساهمات معلّقة.',
       signOut: 'تسجيل الخروج',
+      signedOutToast: 'تم تسجيل الخروج',
+      signedInToast: 'تم تسجيل الدخول',
       clearLocalOnSignOut: 'مسح التقدم المحلي في هذا المتصفح',
       dashboard: 'لوحة التحكم',
       accountFor: 'حساب ',
@@ -1822,6 +1857,7 @@
       metalSilver: 'فضة',
       metalGold: 'ذهب',
       metalPlatinum: 'بلاتين',
+      metalEmerald: 'زمرد',
       pts: 'نقطة',
       leagueHint: 'الدرجة التالية كل 25 نقطة (الدروس والاختبارات ≥ 95%).',
       levels: 'مستويات',
@@ -1887,6 +1923,8 @@
       crowdReject: '-1 अस्वीकार करें',
       crowdEmpty: 'कोई लंबित योगदान नहीं।',
       signOut: 'साइन आउट',
+      signedOutToast: 'खाता लॉग आउट हुआ',
+      signedInToast: 'लॉग इन सफल',
       clearLocalOnSignOut: 'इस ब्राउज़र की स्थानीय प्रगति हटाएँ',
       dashboard: 'डैशबोर्ड',
       accountFor: 'खाता: ',
@@ -1907,6 +1945,7 @@
       metalSilver: 'चाँदी',
       metalGold: 'स्वर्ण',
       metalPlatinum: 'प्लैटिनम',
+      metalEmerald: 'पन्ना',
       pts: 'अंक',
       leagueHint: 'हर 25 अंक पर अगला स्तर (पाठ और परीक्षाएँ ≥ 95%)।',
       levels: 'स्तर',
@@ -1972,6 +2011,8 @@
       crowdReject: '-1 却下',
       crowdEmpty: '保留中の投稿はありません。',
       signOut: 'ログアウト',
+      signedOutToast: 'ログアウトしました',
+      signedInToast: 'ログインしました',
       clearLocalOnSignOut: 'このブラウザのローカル進捗を消去',
       dashboard: 'ダッシュボード',
       accountFor: 'アカウント: ',
@@ -1992,6 +2033,7 @@
       metalSilver: 'シルバー',
       metalGold: 'ゴールド',
       metalPlatinum: 'プラチナ',
+      metalEmerald: 'エメラルド',
       pts: 'pt',
       leagueHint: '25ptごとに次のランク（レッスンとテスト ≥ 95%）。',
       levels: 'レベル',
@@ -2057,6 +2099,8 @@
       crowdReject: '-1 거절',
       crowdEmpty: '대기 중인 기여가 없습니다.',
       signOut: '로그아웃',
+      signedOutToast: '로그아웃되었습니다',
+      signedInToast: '로그인되었습니다',
       clearLocalOnSignOut: '이 브라우저의 로컬 진행률 삭제',
       dashboard: '대시보드',
       accountFor: '계정: ',
@@ -2077,6 +2121,7 @@
       metalSilver: '실버',
       metalGold: '골드',
       metalPlatinum: '플래티넘',
+      metalEmerald: '에메랄드',
       pts: '점',
       leagueHint: '25점마다 다음 등급(레슨 및 테스트 ≥ 95%).',
       levels: '레벨',
@@ -2142,6 +2187,8 @@
       crowdReject: '-1 拒绝',
       crowdEmpty: '暂无待审贡献。',
       signOut: '退出登录',
+      signedOutToast: '已退出账户',
+      signedInToast: '已登录',
       clearLocalOnSignOut: '清除此浏览器中的本地进度',
       dashboard: '仪表盘',
       accountFor: '账户：',
@@ -2162,6 +2209,7 @@
       metalSilver: '白银',
       metalGold: '黄金',
       metalPlatinum: '铂金',
+      metalEmerald: '翡翠',
       pts: '分',
       leagueHint: '每 25 分晋级一次（课程与测验 ≥ 95%）。',
       levels: '级别',
@@ -2251,11 +2299,12 @@
     var session = readSession()
     var locPath = (typeof location !== 'undefined' && location.pathname) || ''
     var onDashboard = /\/(?:dashboard|staff)(?:\/|$)/i.test(locPath)
+    var onAccount = /\/account(?:\/|$)/i.test(locPath)
     trigger.replaceChildren()
     dashboard.replaceChildren()
     dashboard.append(createDashboardIcon())
     el(dashboard, 'span', msg('dashboard'))
-    dashboard.hidden = !session || onDashboard
+    dashboard.hidden = !session || onDashboard || onAccount
     if (session) {
       var handle = userHandle(session)
       var rep = cachedRep && cachedRepKey === handle ? cachedRep : defaultReputation()
@@ -2323,6 +2372,10 @@
     } else {
       renderAuthView(shell)
     }
+    if (dialog.open) {
+      positionMenuDropdown()
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(positionMenuDropdown)
+    }
   }
 
   function renderRecoveryBox(shell, code) {
@@ -2379,6 +2432,9 @@
     }
 
     var form = el(shell, 'form', '', 'account-form')
+    form.method = 'post'
+    form.action = '#auth'
+    form.autocomplete = 'on'
     var status = el(shell, 'p', '', 'account-status')
     status.setAttribute('role', 'status')
     status.hidden = true
@@ -2431,10 +2487,34 @@
       }
       return svg
     }
+    var makeFieldIcon = function (kind) {
+      var ns = 'http://www.w3.org/2000/svg'
+      var svg = document.createElementNS(ns, 'svg')
+      svg.setAttribute('viewBox', '0 0 24 24')
+      svg.setAttribute('fill', 'none')
+      svg.setAttribute('stroke', 'currentColor')
+      svg.setAttribute('stroke-width', '1.9')
+      svg.setAttribute('stroke-linecap', 'round')
+      svg.setAttribute('stroke-linejoin', 'round')
+      svg.setAttribute('aria-hidden', 'true')
+      var paths = kind === 'lock'
+        ? ['M7 11V7a5 5 0 0 1 10 0v4', 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z']
+        : kind === 'key'
+          ? ['M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4']
+          : ['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2', 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']
+      paths.forEach(function (d) {
+        var p = document.createElementNS(ns, 'path')
+        p.setAttribute('d', d)
+        svg.appendChild(p)
+      })
+      return svg
+    }
     var makePasswordField = function (parent, opts) {
       var group = el(parent, 'div', '', 'account-pw-group')
       var head = el(group, 'div', '', 'account-pw-head')
-      var lbl = el(head, 'label', opts.labelText)
+      var lbl = el(head, 'label', '')
+      lbl.append(makeFieldIcon('lock'))
+      el(lbl, 'span', opts.labelText)
       var inpId = 'account-pw-' + opts.name
       lbl.htmlFor = inpId
       var wrap = el(group, 'div', '', 'account-pw-wrap')
@@ -2444,6 +2524,7 @@
       inp.name = opts.name
       inp.required = true
       inp.autocomplete = opts.autocomplete
+      inp.placeholder = '••••••••'
       if (opts.minLength) inp.minLength = opts.minLength
       if (opts.maxLength) inp.maxLength = opts.maxLength
       var eye = el(wrap, 'button', '', 'account-pw-eye')
@@ -2474,13 +2555,21 @@
     }
 
     if (activeTab === 'login') {
-      var idLabel = el(form, 'label', msg('username'))
-      var idInput = el(idLabel, 'input')
+      var idWrap = el(form, 'div', '', 'account-field')
+      var idLabel = el(idWrap, 'label', '')
+      idLabel.append(makeFieldIcon('user'))
+      el(idLabel, 'span', msg('username'))
+      var idInput = el(idWrap, 'input')
+      idInput.id = 'account-login-username'
+      idLabel.htmlFor = idInput.id
       idInput.type = 'text'
-      idInput.name = 'identifier'
+      idInput.name = 'username'
       idInput.required = true
       idInput.autocomplete = 'username'
-      idInput.placeholder = 'giulia_en'
+      idInput.autocapitalize = 'none'
+      idInput.spellcheck = false
+      idInput.inputMode = 'text'
+      idInput.placeholder = 'username'
 
       var pwInput = makePasswordField(form, {
         labelText: msg('password'),
@@ -2488,8 +2577,14 @@
         autocomplete: 'current-password',
       })
 
-      var totpLabel = el(form, 'label', msg('totpLabel'))
-      var totpInput = el(totpLabel, 'input')
+      var totpWrap = el(form, 'div', '', 'account-field')
+      totpWrap.hidden = true
+      var totpLabel = el(totpWrap, 'label', '')
+      totpLabel.append(makeFieldIcon('key'))
+      el(totpLabel, 'span', msg('totpLabel'))
+      var totpInput = el(totpWrap, 'input')
+      totpInput.id = 'account-login-totp'
+      totpLabel.htmlFor = totpInput.id
       totpInput.type = 'text'
       totpInput.name = 'totp_code'
       totpInput.inputMode = 'numeric'
@@ -2497,6 +2592,7 @@
       totpInput.maxLength = 6
       totpInput.autocomplete = 'one-time-code'
       totpInput.placeholder = '000000'
+      totpInput.disabled = true
 
       var forgotBtn = el(form, 'button', msg('forgotPassword'), 'account-link')
       forgotBtn.type = 'button'
@@ -2528,7 +2624,11 @@
       pwInput.addEventListener('change', updateLoginValid)
       totpInput.addEventListener('input', updateLoginValid)
       totpInput.addEventListener('change', updateLoginValid)
+      form.addEventListener('animationstart', function (ev) {
+        if (ev && ev.animationName === 'pg-autofill-start') updateLoginValid()
+      })
       updateLoginValid()
+      setTimeout(updateLoginValid, 250)
 
       form.onsubmit = async function (e) {
         e.preventDefault()
@@ -2549,7 +2649,8 @@
           })
           if (!out.res.ok) {
             if (out.data && out.data.totp_required) {
-              totpLabel.hidden = false
+              totpWrap.hidden = false
+              totpInput.disabled = false
               totpInput.required = true
               totpInput.focus()
             }
@@ -2570,6 +2671,8 @@
             return
           }
           writeSession(out.data)
+          hydrateProfileIfMissing()
+          showToast(msg('signedInToast'))
           apiFetch('/api/me/progress', { method: 'GET' })
             .then(function (pOut) {
               if ((readSession() || {}).token === out.data.token && pOut && pOut.res && pOut.res.ok && pOut.data) {
@@ -2590,14 +2693,26 @@
         }
       }
     } else if (activeTab === 'recover') {
-      var recUserLabel = el(form, 'label', msg('username'))
-      var recUserInput = el(recUserLabel, 'input')
+      var recUserWrap = el(form, 'div', '', 'account-field')
+      var recUserLabel = el(recUserWrap, 'label', '')
+      recUserLabel.append(makeFieldIcon('user'))
+      el(recUserLabel, 'span', msg('username'))
+      var recUserInput = el(recUserWrap, 'input')
+      recUserInput.id = 'account-rec-username'
+      recUserLabel.htmlFor = recUserInput.id
       recUserInput.type = 'text'
+      recUserInput.name = 'username'
       recUserInput.required = true
       recUserInput.autocomplete = 'username'
+      recUserInput.placeholder = 'username'
 
-      var recCodeLabel = el(form, 'label', msg('recoveryCode'))
-      var recCodeInput = el(recCodeLabel, 'input')
+      var recCodeWrap = el(form, 'div', '', 'account-field')
+      var recCodeLabel = el(recCodeWrap, 'label', '')
+      recCodeLabel.append(makeFieldIcon('key'))
+      el(recCodeLabel, 'span', msg('recoveryCode'))
+      var recCodeInput = el(recCodeWrap, 'input')
+      recCodeInput.id = 'account-rec-code'
+      recCodeLabel.htmlFor = recCodeInput.id
       recCodeInput.type = 'text'
       recCodeInput.required = true
       recCodeInput.placeholder = 'PG-XXXX-XXXX-XXXX-XXXX'
@@ -2682,15 +2797,22 @@
         }
       }
     } else {
-      var userLabel = el(form, 'label', msg('username'))
-      var userInput = el(userLabel, 'input')
+      var userWrap = el(form, 'div', '', 'account-field')
+      var userLabel = el(userWrap, 'label', '')
+      userLabel.append(makeFieldIcon('user'))
+      el(userLabel, 'span', msg('username'))
+      var userInput = el(userWrap, 'input')
+      userInput.id = 'account-reg-username'
+      userLabel.htmlFor = userInput.id
       userInput.type = 'text'
       userInput.name = 'username'
       userInput.required = true
       userInput.minLength = 3
       userInput.maxLength = 30
       userInput.autocomplete = 'username'
-      userInput.placeholder = 'giulia_en'
+      userInput.autocapitalize = 'none'
+      userInput.spellcheck = false
+      userInput.placeholder = 'username'
 
       var regPw2Input = null
       var regPwInput = makePasswordField(form, {
@@ -2841,14 +2963,15 @@
   }
 
   function renderLearningProfile(shell, progress) {
-    var card = el(shell, 'div', '', 'account-rep-card')
+    var card = el(shell, 'a', '', 'account-rep-card is-link')
+    card.href = siteRootPrefix() + 'leagues/index.html'
     el(card, 'h3', msg('leagueHeading'))
     var metals = [
-      [msg('metalCopper'), 'ring-copper'],
       [msg('metalBronze'), 'ring-bronze'],
       [msg('metalSilver'), 'ring-silver'],
       [msg('metalGold'), 'ring-gold'],
-      [msg('metalPlatinum'), 'ring-platinum']
+      [msg('metalPlatinum'), 'ring-platinum'],
+      [msg('metalEmerald'), 'ring-emerald']
     ]
     var rank = Math.min(24, Math.floor(progress.points / 25))
     var metal = metals[Math.floor(rank / 5)]
@@ -2858,8 +2981,26 @@
     el(card, 'small', msg('leagueHint'), 'account-hint')
   }
 
-  function renderFlagCrownRow(parent, progress) {
-    var courses = progress.courses || []
+  function renderFlagCrownRow(parent, progress, user) {
+    var progressByCode = new Map()
+    ;(progress.courses || []).forEach(function (c) {
+      progressByCode.set(c.code, c)
+    })
+    var studying = user && user.languages && Array.isArray(user.languages.studying) ? user.languages.studying : []
+    var merged = new Map()
+    if (studying.length) {
+      studying.forEach(function (code) {
+        if (code && !merged.has(code)) {
+          merged.set(code, progressByCode.get(code) || { code: code, completed: 0, badge: false })
+        }
+      })
+      ;(progress.courses || []).forEach(function (c) {
+        if (c.completed > 0 && !merged.has(c.code)) merged.set(c.code, c)
+      })
+    } else {
+      ;(progress.courses || []).forEach(function (c) { merged.set(c.code, c) })
+    }
+    var courses = [...merged.values()]
     if (!courses.length) return
     var flags = { en: '🇬🇧', de: '🇩🇪', it: '🇮🇹', es: '🇪🇸', fr: '🇫🇷', pt: '🇵🇹', nl: '🇳🇱', pl: '🇵🇱', ru: '🇷🇺', tr: '🇹🇷', ar: '🇸🇦', hi: '🇮🇳', ja: '🇯🇵', ko: '🇰🇷', zh: '🇨🇳' }
     var tierNames = ['copper', 'bronze', 'silver', 'gold', 'platinum']
@@ -2899,7 +3040,7 @@
     el(repMeta, 'strong', handle)
     var badges = el(repMeta, 'div', '', 'account-rep-badges')
     el(badges, 'span', role, 'account-role-badge')
-    renderFlagCrownRow(repMeta, progress)
+    renderFlagCrownRow(repMeta, progress, user)
 
     // Quietly refresh avatar ring tier
     function applyReputation(rep) {
@@ -3077,10 +3218,36 @@
         await apiFetch('/api/auth/logout', { method: 'POST' })
       } catch (e) {}
       try { localStorage.removeItem('polyglotta.savedContribTokens.v1') } catch (e) {}
+      try { sessionStorage.setItem('polyglotta.loggedOutToast', '1') } catch (e) {}
       clearSession()
       dialog.close()
       updateTrigger()
+      location.assign(siteRootPrefix() + 'index.html')
     }
+  }
+
+  var avatarHydrating = false
+  function hydrateProfileIfMissing() {
+    var session = readSession()
+    if (!session || !session.token || !session.user || avatarHydrating) return
+    if (session.user.avatar_px !== undefined && session.user.languages !== undefined) return
+    avatarHydrating = true
+    apiFetch('/api/me', { method: 'GET' })
+      .then(function (out) {
+        var cur = readSession()
+        if (cur && cur.token === session.token && out && out.res && out.res.ok && out.data && out.data.user) {
+          var nextPatch = {
+            avatar_px: out.data.user.avatar_px === undefined ? null : out.data.user.avatar_px,
+          }
+          if (out.data.user.languages) nextPatch.languages = out.data.user.languages
+          else nextPatch.languages = { studying: [], known: [] }
+          cur.user = Object.assign({}, cur.user, nextPatch)
+          try { localStorage.setItem(SESSION_KEY, JSON.stringify(cur)) } catch (e) {}
+          updateTrigger()
+        }
+      })
+      .catch(function () {})
+      .finally(function () { avatarHydrating = false })
   }
 
   function positionMenuDropdown() {
@@ -3124,5 +3291,43 @@
   window.addEventListener('storage', function (e) {
     if (e.key === SESSION_KEY || e.key === null) updateTrigger()
   })
+  function showToast(text) {
+    if (!text || !document.body) return
+    var prev = document.querySelectorAll('.pg-toast')
+    prev.forEach(function (n) { n.remove() })
+    var toast = document.createElement('div')
+    toast.className = 'pg-toast'
+    toast.setAttribute('role', 'status')
+    toast.setAttribute('aria-live', 'polite')
+    el(toast, 'span', text)
+    el(toast, 'div', '', 'pg-toast-fuse')
+    document.body.append(toast)
+    setTimeout(function () {
+      toast.classList.add('is-hiding')
+      setTimeout(function () { toast.remove() }, 240)
+    }, 1800)
+  }
+
+  window.poliglottaShowToast = function (kindOrText) {
+    if (kindOrText === 'login') showToast(msg('signedInToast'))
+    else if (kindOrText === 'logout') showToast(msg('signedOutToast'))
+    else showToast(String(kindOrText || ''))
+  }
+
+  function showPendingToasts() {
+    var outFlag = ''
+    var inFlag = ''
+    try {
+      outFlag = sessionStorage.getItem('polyglotta.loggedOutToast') || ''
+      if (outFlag) sessionStorage.removeItem('polyglotta.loggedOutToast')
+      inFlag = sessionStorage.getItem('polyglotta.loggedInToast') || ''
+      if (inFlag) sessionStorage.removeItem('polyglotta.loggedInToast')
+    } catch (e) {}
+    if (outFlag === '1') showToast(msg('signedOutToast'))
+    else if (inFlag === '1') showToast(msg('signedInToast'))
+  }
+
   updateTrigger()
+  hydrateProfileIfMissing()
+  showPendingToasts()
 })()

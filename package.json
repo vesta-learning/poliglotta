@@ -34,6 +34,7 @@
     "admin:agent-token": "node scripts/studio/agent-token.mjs",
     "db:export": "node scripts/dev/sync-db.mjs export",
     "db:import": "node scripts/dev/sync-db.mjs import",
+    "db:pull-cloud": "node scripts/dev/d1-backup-verify.mjs --sync-local",
     "studio": "python3 scripts/curriculum.py --preview",
     "preview:studio": "npm run studio && node scripts/dev/preview.mjs",
     "verify": "node scripts/dev/verify.mjs",

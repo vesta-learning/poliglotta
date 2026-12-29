@@ -34,3 +34,7 @@ Concise, enforceable rules shared across Landing, Course Catalog, Study Studio, 
 ## 7. Visual Verification Gate
 - After UI, layout, or CSS changes, capture and visually inspect headless Chromium screenshots (`npm run screenshots`) across light/dark desktop and mobile viewports before finishing.
 - Fix any alignment, contrast, overflow, or stray-border defects caught in the screenshots and re-capture to confirm.
+
+## 8. Monochrome Icon Convention
+- Neutral structural icons (section headings, card titles, form field labels, navigation buttons) use **`var(--ink)`** or **`var(--muted)`** so they adapt automatically to both dark and light surfaces.
+- Reserve accent/semantic colors (`--accent`, `--good`, `--bad`, `--cefr-*`) strictly for status pills, active highlights, and destructive actions (e.g., Delete account).

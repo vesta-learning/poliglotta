@@ -94,7 +94,8 @@ describe('checkExportGate (cefr-export-gate)', () => {
     expect(report.checked.sqlite).toBeGreaterThan(0)
     expect(report.exclusions).toEqual([])
     expect(report.errors).toEqual([])
-    expect(report.ok).toBe(report.findings.every((f: any) => f.severity !== 'error'))
+    expect(report.missingCredits).toEqual([])
+    expect(report.ok).toBe(true)
   })
 
   it('passes on a fully compliant fixture with CC BY 4.0 credits and no exclusions', () => {

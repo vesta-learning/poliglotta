@@ -150,8 +150,31 @@ if (root) {
       status.textContent = ''
       const empty = el(listHost, 'div', '', 'lb-empty pg-card')
       el(empty, 'p', t('empty'))
-      const cta = el(empty, 'a', t('enablePublicCta'), 'pg-btn pg-btn-primary')
-      cta.href = '../account/index.html#profile'
+      const cta = el(empty, 'a', '', 'pg-btn pg-btn-primary')
+      cta.href = '../account/index.html?focus=public#profile'
+      cta.style.display = 'inline-flex'
+      cta.style.alignItems = 'center'
+      cta.style.gap = '0.45rem'
+      const eyeIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+      eyeIcon.setAttribute('viewBox', '0 0 24 24')
+      eyeIcon.setAttribute('fill', 'none')
+      eyeIcon.setAttribute('stroke', 'currentColor')
+      eyeIcon.setAttribute('stroke-width', '1.9')
+      eyeIcon.setAttribute('stroke-linecap', 'round')
+      eyeIcon.setAttribute('stroke-linejoin', 'round')
+      eyeIcon.setAttribute('aria-hidden', 'true')
+      eyeIcon.style.width = '1.05rem'
+      eyeIcon.style.height = '1.05rem'
+      eyeIcon.style.flexShrink = '0'
+      const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+      p1.setAttribute('d', 'M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z')
+      const c1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+      c1.setAttribute('cx', '12')
+      c1.setAttribute('cy', '12')
+      c1.setAttribute('r', '3')
+      eyeIcon.append(p1, c1)
+      cta.append(eyeIcon)
+      el(cta, 'span', t('enablePublicCta'))
       return
     }
     status.textContent = ''

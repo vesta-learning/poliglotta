@@ -153,10 +153,20 @@ body:has(> .floating-controls) > .site-footer {
   }
   .site-footer:not(:has(.footer-actions)) .footer-links {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, max-content));
+    grid-template-columns: repeat(3, minmax(0, max-content));
     justify-content: center;
     justify-items: center;
     gap: 0.55rem clamp(1.35rem, 3.2cqi, 3rem);
+  }
+}
+
+@container (max-width: 34rem) {
+  .site-footer:not(:has(.footer-actions)) .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    justify-content: center;
+    justify-items: center;
+    gap: 0.55rem 1.75rem;
   }
 }
 
@@ -166,10 +176,11 @@ body:has(> .floating-controls) > .site-footer {
   }
   .footer-links,
   .site-footer:not(:has(.footer-actions)) .footer-links {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, max-content));
     justify-content: center;
-    gap: 0.45rem 1.35rem;
+    justify-items: center;
+    gap: 0.55rem 1.5rem;
   }
 }
 
@@ -187,10 +198,11 @@ body:has(> .floating-controls) > .site-footer {
   }
   .footer-links,
   .site-footer:not(:has(.footer-actions)) .footer-links {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
     justify-content: center;
-    gap: 0.45rem 1.35rem;
+    justify-items: center;
+    gap: 0.55rem 1.5rem;
   }
   .footer-actions {
     margin-inline-start: 0;

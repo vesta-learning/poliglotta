@@ -31,7 +31,7 @@ trap 'exit 130' INT TERM
 if [[ "$mode" == "all" || "$mode" == "--home" ]]; then
   PORT="$preview" node --watch scripts/dev/preview.mjs >/dev/null &
   children+=("$!")
-  printf '  Studio      http://127.0.0.1:%s/\n' "$preview"
+  printf '  Poliglotta  http://127.0.0.1:%s/\n' "$preview"
 fi
 
 if [[ "$mode" == "all" || "$mode" == "--admin" ]]; then
@@ -43,7 +43,7 @@ if [[ "$mode" == "all" || "$mode" == "--admin" ]]; then
     PORT="$admin" LOCAL_AUTO_LOGIN="$auto_login" node --watch scripts/studio/admin-server.mjs &
   fi
   children+=("$!")
-  printf '  Redazione   http://127.0.0.1:%s/\n' "$admin"
+  printf '  API locale  attiva in background (porta %s)\n' "$admin"
 fi
 
 if [[ "${NO_WATCH:-0}" != "1" ]]; then

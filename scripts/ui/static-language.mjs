@@ -48,30 +48,51 @@ export const STATIC_LANGUAGE_SCRIPT = `setTimeout(function () {
   Object.keys(names).forEach(function(code) {
     try { nativeNames[code] = new Intl.DisplayNames([code], {type:'language'}).of(code) } catch(e) { nativeNames[code] = names[code] }
   })
+  function readKnownLangs() {
+    try {
+      var s = JSON.parse(localStorage.getItem('polyglotta.session.v1') || 'null')
+      var list = s && s.user && s.user.languages && Array.isArray(s.user.languages.known) ? s.user.languages.known : []
+      return list.filter(function(c) { return Object.hasOwn(names, c) })
+    } catch (e) { return [] }
+  }
+  function makeLangBtn(code) {
+    var text = nativeNames[code] + ' · ' + names[code]
+    var button = document.createElement('button')
+    button.type = 'button'
+    button.lang = code
+    button.textContent = flags[code] + ' ' + text
+    if (code === selected) button.setAttribute('aria-current','true')
+    button.onclick = function() {
+      choose(code)
+      try { localStorage.setItem('polyglotta.ui', code) } catch(e) {}
+      if (location.protocol === 'file:') {
+        try {
+          var state = window.name.indexOf('poliglotta:') === 0 ? JSON.parse(window.name.slice(11)) : {}
+          state.ui = code
+          window.name = 'poliglotta:' + JSON.stringify(state)
+        } catch(e) {}
+      }
+      picker.open = false
+      summary.focus()
+    }
+    return button
+  }
   function list() {
     options.replaceChildren()
+    var query = search.value.trim().toLowerCase()
+    if (!query) {
+      var known = readKnownLangs()
+      if (known.length) {
+        known.forEach(function(code) { options.append(makeLangBtn(code)) })
+        var sep = document.createElement('hr')
+        sep.className = 'lang-picker-sep'
+        options.append(sep)
+      }
+    }
     Object.keys(names).forEach(function(code) {
       var text = nativeNames[code] + ' · ' + names[code]
-      if (!(text + ' ' + code).toLowerCase().includes(search.value.toLowerCase())) return
-      var button = document.createElement('button')
-      button.type = 'button'
-      button.lang = code
-      button.textContent = flags[code] + ' ' + text
-      if (code === selected) button.setAttribute('aria-current','true')
-      button.onclick = function() {
-        choose(code)
-        try { localStorage.setItem('polyglotta.ui', code) } catch(e) {}
-        if (location.protocol === 'file:') {
-          try {
-            var state = window.name.indexOf('poliglotta:') === 0 ? JSON.parse(window.name.slice(11)) : {}
-            state.ui = code
-            window.name = 'poliglotta:' + JSON.stringify(state)
-          } catch(e) {}
-        }
-        picker.open = false
-        summary.focus()
-      }
-      options.append(button)
+      if (query && !(text + ' ' + code).toLowerCase().includes(query)) return
+      options.append(makeLangBtn(code))
     })
   }
   function choose(code) {

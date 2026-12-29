@@ -319,6 +319,33 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     if (path === '/api/leaderboard' && method === 'GET') {
       return await handleLeaderboard(env.DB, url.searchParams.get('course'))
     }
+    if (path === '/api/leagues/stats' && method === 'GET') {
+      const ttlMs = 86_400_000
+      const now = Date.now()
+      const cached = await env.DB.prepare(
+        'SELECT counts_json, total_users, updated_at FROM league_stats_cache WHERE id = 1',
+      ).first<{ counts_json: string; total_users: number; updated_at: string }>()
+      if (cached && Number.isFinite(Date.parse(cached.updated_at)) && now - Date.parse(cached.updated_at) < ttlMs) {
+        return Response.json({
+          tiers: JSON.parse(cached.counts_json),
+          total: cached.total_users,
+          updated_at: cached.updated_at,
+        })
+      }
+      const { results } = await env.DB.prepare(
+        'SELECT MIN(4, MAX(0, CAST(xp / 125 AS INTEGER))) AS tier, COUNT(*) AS n FROM user_reputation GROUP BY tier',
+      ).all<{ tier: number; n: number }>()
+      const tiers = [0, 0, 0, 0, 0]
+      for (const row of results ?? []) tiers[row.tier] = row.n
+      const total = tiers.reduce((a, b) => a + b, 0)
+      const updatedAt = new Date(now).toISOString()
+      await env.DB.prepare(
+        `INSERT INTO league_stats_cache (id, counts_json, total_users, updated_at)
+         VALUES (1, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET counts_json = excluded.counts_json, total_users = excluded.total_users, updated_at = excluded.updated_at`,
+      ).bind(JSON.stringify(tiers), total, updatedAt).run()
+      return Response.json({ tiers, total, updated_at: updatedAt })
+    }
     if (path === '/api/me' && method === 'GET') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       return await handleGetMe(env.DB, utente, env, sessionToken)

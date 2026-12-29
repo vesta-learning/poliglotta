@@ -83,11 +83,13 @@ const HUB_CSS = `
   letter-spacing: -0.025em;
   margin: 0;
 }
-.rules-hero p {
-  margin: 0;
+.rules-lead {
+  margin: 0 auto 0.25rem;
+  max-width: 46rem;
+  text-align: center;
   color: var(--muted);
-  font-size: 0.98rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 .rules-card {
   background: var(--card);
@@ -102,9 +104,47 @@ const HUB_CSS = `
 .rules-card[data-tone="license"] { border-inline-start-color: var(--cefr-b1); }
 .rules-card[data-tone="disclaimer"] { border-inline-start-color: var(--cefr-c1); }
 .rules-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   font: normal 1.35rem/1.2 var(--font-serif);
   margin: 0;
   color: var(--ink);
+}
+.rules-card h2 svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+.rules-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+.rules-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink) !important;
+  font: 600 0.88rem/1.2 var(--font-sans);
+  text-decoration: none !important;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.rules-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent) !important;
+  background: var(--surface-hover);
+}
+.rules-btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
 }
 .rules-card p,
 .rules-card li {
@@ -175,27 +215,35 @@ function buildHubScript(i18n) {
 })();`
 }
 
+const RULES_ICONS = {
+  rules: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+  privacy: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  license: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+  disclaimer: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+}
+
 const r = RULES_I18N.it
 const RULES_BODY = `
 <div class="rules-wrap" data-localized-page>
   <section class="rules-hero">
     <h1 data-rules="h1">${r.h1}</h1>
-    <p data-rules="lead">${r.lead}</p>
   </section>
+  <p class="rules-lead" data-rules="lead">${r.lead}</p>
 
   <section class="rules-card" data-tone="rules">
-    <h2 data-rules="s1Title">${r.s1Title}</h2>
+    <h2>${RULES_ICONS.rules}<span data-rules="s1Title">${r.s1Title}</span></h2>
     <p data-rules="s1Intro">${r.s1Intro}</p>
     <ul>
       <li><strong data-rules="s1Li1Lead">${r.s1Li1Lead}</strong><span data-rules="s1Li1Body">${r.s1Li1Body}</span></li>
       <li><strong data-rules="s1Li2Lead">${r.s1Li2Lead}</strong><span data-rules="s1Li2Body">${r.s1Li2Body}</span></li>
       <li><strong data-rules="s1Li3Lead">${r.s1Li3Lead}</strong><span data-rules="s1Li3Body">${r.s1Li3Body}</span></li>
+      <li><strong data-rules="s1Li4Lead">${r.s1Li4Lead}</strong><span data-rules="s1Li4Body">${r.s1Li4Body}</span></li>
     </ul>
-    <p><strong data-rules="s1GuardLead">${r.s1GuardLead}</strong><span data-rules="s1GuardMid">${r.s1GuardMid}</span><code>poliglotta.org</code><span data-rules="s1GuardTail">${r.s1GuardTail}</span></p>
+    <p><span data-rules="s1GuardMid">${r.s1GuardMid}</span><code>poliglotta.org</code><span data-rules="s1GuardTail">${r.s1GuardTail}</span></p>
   </section>
 
   <section class="rules-card" data-tone="privacy">
-    <h2 data-rules="s2Title">${r.s2Title}</h2>
+    <h2>${RULES_ICONS.privacy}<span data-rules="s2Title">${r.s2Title}</span></h2>
     <ul>
       <li><strong data-rules="s2Li1Lead">${r.s2Li1Lead}</strong><span data-rules="s2Li1Mid">${r.s2Li1Mid}</span><code>localStorage</code><span data-rules="s2Li1Tail">${r.s2Li1Tail}</span></li>
       <li><strong data-rules="s2Li2Lead">${r.s2Li2Lead}</strong><span data-rules="s2Li2Body">${r.s2Li2Body}</span></li>
@@ -205,16 +253,18 @@ const RULES_BODY = `
   </section>
 
   <section class="rules-card" data-tone="license">
-    <h2 data-rules="s3Title">${r.s3Title}</h2>
+    <h2>${RULES_ICONS.license}<span data-rules="s3Title">${r.s3Title}</span></h2>
     <p><span data-rules="s3P1A">${r.s3P1A}</span><strong>MIT</strong><span data-rules="s3P1B">${r.s3P1B}</span><strong>CC BY 4.0</strong><span data-rules="s3P1C">${r.s3P1C}</span><a href="../licenses/index.html" data-rules="s3P1Link">${r.s3P1Link}</a><span data-rules="s3P1D">${r.s3P1D}</span></p>
     <p><span data-rules="s3P2A">${r.s3P2A}</span><a href="https://github.com/vesta-learning/poliglotta/issues" target="_blank" rel="noopener noreferrer">GitHub</a><span data-rules="s3P2B">${r.s3P2B}</span></p>
+    <div class="rules-actions">
+      <a class="rules-btn" href="../licenses/index.html">${RULES_ICONS.license}<span data-rules="s3BtnLicenses">${r.s3BtnLicenses}</span></a>
+    </div>
   </section>
 
   <section class="rules-card" data-tone="disclaimer">
-    <h2 data-rules="s4Title">${r.s4Title}</h2>
+    <h2>${RULES_ICONS.disclaimer}<span data-rules="s4Title">${r.s4Title}</span></h2>
     <p><span data-rules="s4BodyA">${r.s4BodyA}</span><em data-rules="s4BodyEm">${r.s4BodyEm}</em><span data-rules="s4BodyB">${r.s4BodyB}</span></p>
   </section>
-  <p class="rules-meta" data-rules="meta">${r.meta}</p>
 </div>
 `
 

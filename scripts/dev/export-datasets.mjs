@@ -45,6 +45,15 @@ export function toCsv(headers, rows) {
   return `${lines.join('\r\n')}\r\n`
 }
 
+const credits = {
+  license: 'CC-BY-4.0',
+  attribution: 'Poliglotta',
+  repository: 'https://github.com/vesta-learning/poliglotta',
+}
+function datasetCsv(headers, rows) {
+  return toCsv([...headers, 'license', 'attribution'], rows.map(row => [...row, credits.license, credits.attribution]))
+}
+
 function buildCsvExports(allBundle) {
   const lessonHeaders = [
     'level',
@@ -113,8 +122,8 @@ function buildCsvExports(allBundle) {
     }
   }
   return {
-    lessonsCsv: toCsv(lessonHeaders, lessonRows),
-    questionsCsv: toCsv(questionHeaders, questionRows),
+    lessonsCsv: datasetCsv(lessonHeaders, lessonRows),
+    questionsCsv: datasetCsv(questionHeaders, questionRows),
     lessonsCount: lessonRows.length,
     questionsCount: questionRows.length,
   }
@@ -241,6 +250,7 @@ function normalizeLevel(level, data, generatedAt) {
   const recordsCount = Object.keys(data.revisions || {}).length
 
   return {
+    ...credits,
     schema_version: 1,
     language: 'en',
     level,
@@ -391,7 +401,7 @@ async function buildSqlite(dbPath, allBundle) {
         ['lessons_count', String(allBundle.stats.lessons_count)],
         ['questions_count', String(allBundle.stats.questions_count)],
         ['records_count', String(allBundle.stats.records_count)],
-        ['repository', 'https://github.com/vesta-learning/poliglotta'],
+        ...Object.entries(credits),
       ]
       for (const [k, v] of metaEntries) insertMeta.run(k, v)
 
@@ -608,6 +618,7 @@ function renderDownloadsPage({
   }
 
   const jsonSnippet = JSON.stringify({
+    ...credits,
     schema_version: 1,
     language: course,
     generated_at: manifest.generated_at,
@@ -852,7 +863,8 @@ export async function exportDatasets(root = '.') {
   const outDir = join(distDir, 'downloads')
   await mkdir(outDir, { recursive: true })
 
-  const generatedAt = new Date().toISOString()
+  const epoch = process.env.SOURCE_DATE_EPOCH
+  const generatedAt = new Date(epoch === undefined ? Date.now() : Number(epoch) * 1000).toISOString()
   const levels = {}
   let curriculum = []
 
@@ -882,6 +894,7 @@ export async function exportDatasets(root = '.') {
   const totalRecords = LEVELS.reduce((sum, l) => sum + levels[l].stats.records_count, 0)
 
   const allBundle = {
+    ...credits,
     schema_version: 1,
     language: 'en',
     generated_at: generatedAt,
@@ -928,6 +941,7 @@ export async function exportDatasets(root = '.') {
   ]
 
   const manifest = {
+    ...credits,
     schema_version: 1,
     generated_at: generatedAt,
     files,
@@ -975,6 +989,7 @@ export async function exportDatasets(root = '.') {
     ],
   }))
   const deA1Payload = {
+    ...credits,
     schema_version: 1,
     language: 'de',
     level: 'A1',
@@ -996,6 +1011,7 @@ export async function exportDatasets(root = '.') {
   const deA1File = 'poliglotta-de-a1.json'
   await writeJsonAtomic(join(germanDir, deA1File), deA1Payload)
   const deAllBundle = {
+    ...credits,
     schema_version: 1,
     language: 'de',
     generated_at: generatedAt,
@@ -1036,7 +1052,7 @@ export async function exportDatasets(root = '.') {
       upcoming: true,
     })),
   ]
-  const deManifest = { schema_version: 1, generated_at: generatedAt, files: deFiles }
+  const deManifest = { ...credits, schema_version: 1, generated_at: generatedAt, files: deFiles }
   const deHtml = renderDownloadsPage({
     css,
     pageCss,

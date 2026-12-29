@@ -108,8 +108,10 @@ describe('local progress', () => {
     const incoming = backup(
       {scores:{demo:'7 / 10',extra:'9 / 10'},tests:{First:'4 / 8'},attempts:{one:1,two:3},pending:['demo','extra']},
       'a1','en',
-      {hello:true,world:'ciao'}
+      {hello:true,world:'ciao'}, {episode:true}
     )
+    expect(mergeProgress(local,incoming,multiPath,multiLessons).listening).toEqual({episode:true})
+    expect(()=>previewProgressImport(local,incoming.replace('"episode":true','"episode":42'),multiPath,multiLessons)).toThrow()
     const preview = previewProgressImport(local,incoming,multiPath,multiLessons)
     expect(preview).toEqual({
       format:'polyglotta-en-a1-1',
@@ -120,6 +122,7 @@ describe('local progress', () => {
       newAttempts:1,
       newPending:1,
       newVocab:1,
+      newListening: 1,
       keptVocab:1,
       hasChanges:true,
     })
@@ -135,6 +138,7 @@ describe('local progress', () => {
       newAttempts:0,
       newPending:0,
       newVocab:0,
+      newListening: 0,
       keptVocab:1,
       hasChanges:false,
     })
@@ -147,7 +151,7 @@ describe('studio UI strings', () => {
     expect(readFileSync('scripts/studio/client.js','utf8')).toContain("sitePrefix+'contribute/index.html'")
     expect(uiStrings).not.toContain('/api/agent/translations')
     expect(uiStrings).not.toContain('translations:read/write')
-    expect(uiStrings).toContain('href="https://staff.poliglotta.org/api/contrib/guide"')
+    expect(uiStrings).toContain('GET  https://staff.poliglotta.org/api/contrib/guide')
     expect(uiStrings).toContain('contrib:read · contrib:write · votes:write')
   })
 })

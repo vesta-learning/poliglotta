@@ -48,9 +48,9 @@ function loadGlobalExerciseIndex(){
   if(remoteExerciseIndexPromise)return remoteExerciseIndexPromise
   if(!isHttp||typeof fetch!=='function')return Promise.resolve([])
   remoteExerciseIndexPromise=fetch(sitePrefix+'downloads/exercise-index.json')
-    .then(res=>res.ok?res.json():[])
+    .then(res=>{if(!res.ok)throw Error('Index unavailable');return res.json()})
     .then(rows=>{remoteExerciseIndex=Array.isArray(rows)?rows:[];return remoteExerciseIndex})
-    .catch(()=>{remoteExerciseIndex=[];return remoteExerciseIndex})
+    .catch(()=>{remoteExerciseIndexPromise=null;return null})
   return remoteExerciseIndexPromise
 }
 const homeLink=$('header a.logo')
@@ -105,7 +105,7 @@ let selectedUi = initialRawUi && Object.hasOwn(allLocales, initialRawUi)
   : Object.hasOwn(allLocales, browserLang)
     ? browserLang
     : 'en'
-const resolvedExplain = explainReady.has(selectedUi) ? selectedUi : 'en'
+const resolvedExplain = readExplainPref() || (explainReady.has(selectedUi) ? selectedUi : 'en')
 let state = {lang:resolvedExplain, page:'hub', scores:{}, attempts:{}, tests:{}}
 let raw,blocked=false
 try {
@@ -147,15 +147,18 @@ const t = key => {
 }
 const title = chapter => state.lang==='it'?chapter:(names[chapter]||chapter)
 const lesson = slug => data[state.lang][slug]
+window.addEventListener('poliglotta:storage-error',()=>{$('#warning').textContent=t('storage')})
 function save() {
   state.version = JSON.stringify(data.path)
   try {
     if(blocked||localStorage.getItem(key)!==raw){$('#warning').textContent=t('collision');return}
     const next=JSON.stringify(state)
+    if(next===raw)return
     localStorage.setItem(key,next)
     raw=next
     const lastKey=courseCode==='en'?'polyglotta.last.v1':'polyglotta.last.'+courseCode+'.v1'
-    localStorage.setItem(lastKey,JSON.stringify({level:code}))
+    const last=JSON.stringify({level:code})
+    if(localStorage.getItem(lastKey)!==last)localStorage.setItem(lastKey,last)
     window.dispatchEvent(new Event('poliglotta:progress'))
   }
   catch { $('#warning').textContent = t('storage') }
@@ -426,8 +429,7 @@ ghLink.href='https://github.com/vesta-learning/poliglotta'
 ghLink.target='_blank';ghLink.rel='noopener noreferrer'
 ghLink.append(svgIcon('svg',{'aria-hidden':'true',viewBox:'0 0 24 24',fill:'currentColor'},[['path',{d:'M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z'}]]))
 add(ghLink,'span','GitHub')
-const footerCredit=add(downloads,'div','','footer-credit')
-const authorLink=add(footerCredit,'a','','footer-credit-author')
+const authorLink=add(footerLinks,'a','','footer-link')
 authorLink.href='https://pierspad.com'
 authorLink.target='_blank';authorLink.rel='noopener noreferrer'
 const authorImg=add(authorLink,'img','','footer-avatar')
@@ -435,11 +437,8 @@ authorImg.src=sitePrefix+'pierspad.webp'
 authorImg.alt=''
 authorImg.width=16;authorImg.height=16;authorImg.loading='lazy'
 add(authorLink,'span','pierspad')
-const creditDot=add(footerCredit,'span','·')
-creditDot.setAttribute('aria-hidden','true')
-add(footerCredit,'span','Open source (MIT & CC BY 4.0)')
 const snapshotName='poliglotta-'+(courseCode==='en'?'':courseCode+'-')+code+'.json'
-const exportBackup=()=>exportFile(snapshotName,backup(state,code,courseCode,readFlagMap(vocabKey)),'application/json')
+const exportBackup=()=>exportFile(snapshotName,backup(state,code,courseCode,readFlagMap(vocabKey),readFlagMap(listeningKey)),'application/json')
 
 let searchOrigin='hub'
 let focusVocabCardId=new URLSearchParams(location.search).get('card')||null
@@ -741,8 +740,8 @@ function searchView() {
     const exactExercise=findExercise(rawTerm)
     const exercisePool=Array.isArray(data.exerciseIndex)?data.exerciseIndex:(remoteExerciseIndex||[])
     const otherExercises=exercisePool.filter(item=>item.id===rawTerm&&(item.course!==courseCode||item.level!==level))
-    if(isHttp&&!exactExercise&&!Array.isArray(data.exerciseIndex)&&!remoteExerciseIndex&&!remoteExerciseIndexPromise&&/^[a-z0-9]+(?:-[a-z0-9]+)+$/i.test(rawTerm)){
-      loadGlobalExerciseIndex().then(()=>{if(search.isConnected&&search.value.trim()===rawTerm)filter()})
+    if(isHttp&&!exactExercise&&!data.curriculum.some(row=>row.slug===rawTerm)&&!Array.isArray(data.exerciseIndex)&&!remoteExerciseIndex&&!remoteExerciseIndexPromise&&/^[a-z0-9]+(?:-[a-z0-9]+)+$/i.test(rawTerm)){
+      loadGlobalExerciseIndex().then(rows=>{if(rows&&search.isConnected&&search.value.trim()===rawTerm)filter()})
     }
     if(exactExercise||otherExercises.length){
       results.replaceChildren()
@@ -1125,6 +1124,7 @@ function tools(){
       [it?'Test':'Tests',preview.newTests+' '+(it?'nuovi':'new')+' · '+preview.keptTests+' '+(it?'mantenuti':'kept')],
       [it?'Tentativi':'Attempts',preview.newAttempts+' '+(it?'nuovi/aggiornati':'new/higher')],
       [it?'Ripassi':'Pending',preview.newPending+' '+(it?'nuovi':'new')],
+      [u('listeningShort'),String(preview.newListening)],
       [it?'Vocabolario':'Vocab',preview.newVocab+' '+(it?'nuovi':'new')+' · '+preview.keptVocab+' '+(it?'mantenuti':'kept')],
     ]
     for(const [label,val] of rows)add(list,'li',label+': '+val)
@@ -1139,8 +1139,12 @@ function tools(){
         const baseState=Object.keys(currentVocab).length?{...state,vocab:currentVocab}:state
         const merged=mergeProgress(baseState,pendingImport,data.path,data.en,code,courseCode,data.assessmentBank)
         if(merged.vocab){
-          saveFlagMap(vocabKey,merged.vocab)
+          if(!saveFlagMap(vocabKey,merged.vocab))return
           delete merged.vocab
+        }
+        if(merged.listening){
+          if(!saveFlagMap(listeningKey,{...merged.listening,...readFlagMap(listeningKey)}))return
+          delete merged.listening
         }
         state=merged
         clearPreview()
@@ -1168,7 +1172,7 @@ function tools(){
       const progress=await file.text()
       const localVocab=readFlagMap(vocabKey)
       const previewState=Object.keys(localVocab).length?{...state,vocab:localVocab}:state
-      const preview=previewProgressImport(previewState,progress,data.path,data.en,code,courseCode,data.assessmentBank)
+      const preview=previewProgressImport({...previewState,listening:readFlagMap(listeningKey)},progress,data.path,data.en,code,courseCode,data.assessmentBank)
       showImportPreview(preview,progress)
     }catch{
       clearPreview()
@@ -1653,6 +1657,17 @@ function read() {
 
   const topbar = line('div','','lesson-topbar')
   const topbarMeta = add(topbar,'div','','lesson-topbar-meta')
+  const explanation = add(topbarMeta,'select')
+  explanation.setAttribute('aria-label',state.lang==='it'?'Lingua delle spiegazioni':'Explanation language')
+  for(const [code,name] of [['it','Italiano'],['en','English']]){
+    add(explanation,'option',name).value=code
+  }
+  explanation.value=state.lang
+  explanation.onchange=()=>{
+    state.lang=explanation.value
+    writeExplainPref(state.lang)
+    render()
+  }
   topbarMeta.append(shareButton(
     'Poliglotta · '+level+' · '+info.title,
     state.lang==='it'?'Studia "'+info.title+'" in '+(courseMeta.it||courseMeta.native)+' '+level+' su Poliglotta.':'Study "'+info.title+'" in '+(courseMeta.en||courseMeta.native)+' '+level+' on Poliglotta.'
@@ -1664,6 +1679,8 @@ function read() {
   topbarMeta.append(renderStatusPill(info.status, Array.isArray(info.sources) ? info.sources.length : 0, selectedUi))
 
   const layout = line('div','','lesson-layout')
+  layout.lang=state.lang
+  layout.dir='ltr'
   const sidebar = add(layout,'aside','','lesson-sidebar')
   const toc = add(sidebar,'details','','lesson-toc')
   toc.open = window.matchMedia('(min-width: 56.01rem)').matches
@@ -2206,12 +2223,8 @@ const {langPicker,renderLangPicker,applyThemeUI,effectiveTheme}=readingDock({
   choose(lcode){
       selectedUi=lcode
       writeUiLang(lcode)
-      if(explainReady.has(lcode)){
-        state.lang=lcode
-        writeExplainPref(lcode)
-      }else{
-        state.lang='en'
-        writeExplainPref('en')
+      state.lang=readExplainPref() || (explainReady.has(lcode)?lcode:'en')
+      if(!explainReady.has(lcode)){
         try{sessionStorage.removeItem('polyglotta.langNoticeDismissed')}catch{}
       }
       render()
@@ -2282,7 +2295,7 @@ function renderLangNotice(){
   }
   let dismissed=false
   try{dismissed=sessionStorage.getItem('polyglotta.langNoticeDismissed.'+selectedUi)==='1'}catch{}
-  if(!missing||dismissed){
+  if(!missing||dismissed||state.lang!=='en'){
     noticeHost.hidden=true
     noticeHost.replaceChildren()
     return
@@ -2328,9 +2341,10 @@ function render() {
   syncCourseSwitcher()
   main.dataset.page=state.page
   main.dataset.agentPage=state.page
-  document.documentElement.lang = state.lang
+  document.documentElement.lang = selectedUi
+  document.documentElement.dir = selectedUi === 'ar' ? 'rtl' : 'ltr'
   const skipEl=document.querySelector('.skip-link')
-  if(skipEl)skipEl.textContent=SKIP_LINK_I18N[state.lang]||SKIP_LINK_I18N.en
+  if(skipEl)skipEl.textContent=SKIP_LINK_I18N[selectedUi]||SKIP_LINK_I18N.en
   document.documentElement.dataset.uiLang = selectedUi
   projLinkText.textContent = PROJECT_LABELS[selectedUi] || PROJECT_LABELS.it
   resLinkText.textContent = RESOURCES_LABELS[selectedUi] || RESOURCES_LABELS.it

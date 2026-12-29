@@ -156,7 +156,7 @@ describe('downloadable dataset packages', () => {
 
     const levelBundle = JSON.parse(readFileSync('dist/downloads/poliglotta-en-a1.json', 'utf8'))
     const fixtureKeys = Object.keys(v1Fixture).sort()
-    expect(Object.keys(levelBundle).sort()).toEqual(fixtureKeys)
+    expect(Object.keys(levelBundle).sort()).toEqual([...fixtureKeys, 'attribution', 'license', 'repository'].sort())
     expect(levelBundle.schema_version).toBe(v1Fixture.schema_version)
     expect(levelBundle.language).toBe(v1Fixture.language)
     expect(levelBundle.level).toBe(v1Fixture.level)

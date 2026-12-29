@@ -262,7 +262,7 @@ export function migrateProgressBackup(raw, code = 'a1', course = 'en') {
   }
 }
 
-export function backup(state, code='a1', course='en', vocab) {
+export function backup(state, code='a1', course='en', vocab, listening) {
   const {scores, tests, attempts, pending, first, applications, schedule, testHistory, bookmarks, readiness}=state
   const safeVocab = cleanVocab(vocab)
   const safeHistory = cleanTestHistory(testHistory)
@@ -272,6 +272,7 @@ export function backup(state, code='a1', course='en', vocab) {
     format:'polyglotta-'+course+'-'+code+'-'+BACKUP_SCHEMA_VERSION,
     schemaVersion: BACKUP_SCHEMA_VERSION,
     scores, tests, attempts, pending, first, applications, schedule,
+    ...(listening && Object.keys(listening).length ? {listening} : {}),
     ...(safeVocab ? {vocab: safeVocab} : {}),
     ...(safeHistory ? {testHistory: safeHistory} : {}),
     ...(safeBookmarks ? {bookmarks: safeBookmarks} : {}),
@@ -306,6 +307,7 @@ function validateProgressFile(text, path, lessons, code='a1', course='en', extra
       typeof e.revision==='string'&&/^[0-9a-f]{16}$/.test(e.revision)&&typeof e.ok==='boolean')) ||
     (file.first!==undefined&&!valid(file.first,(key,e)=>ids.has(key)&&file.attempts[key]>0&&
       e&&Number.isSafeInteger(e.at)&&e.at>0&&e.at<=8640000000000000&&typeof e.ok==='boolean')) ||
+    (file.listening!==undefined&&!valid(file.listening,(key,v)=>isSafeKey(key)&&v===true)) ||
     (file.vocab!==undefined&&!valid(file.vocab,(key,v)=>isSafeKey(key)&&isVocabEntry(v))) ||
     (file.testHistory!==undefined&&!valid(file.testHistory,(key,list)=>
       (key==='final'||chapters.has(key)) && Array.isArray(list) && list.every(e=>
@@ -357,8 +359,9 @@ export function previewProgressImport(state, text, path, lessons, code='a1', cou
     if (Object.hasOwn(localVocab, key)) keptVocab++
     else newVocab++
   }
-  const hasChanges = newScores > 0 || newTests > 0 || newAttempts > 0 || newPending > 0 || newVocab > 0
-  return { format: file.format, newScores, keptScores, newTests, keptTests, newAttempts, newPending, newVocab, keptVocab, hasChanges }
+  const newListening = Object.keys(file.listening || {}).filter(id=>!state.listening?.[id]).length
+  const hasChanges = newListening > 0 || newScores > 0 || newTests > 0 || newAttempts > 0 || newPending > 0 || newVocab > 0
+  return { format: file.format, newScores, keptScores, newTests, keptTests, newAttempts, newPending, newVocab, keptVocab, newListening, hasChanges }
 }
 
 // Only merge recognised aggregate fields. A file cannot change the active quiz,
@@ -455,7 +458,7 @@ export function mergeProgress(state, text, path, lessons, code='a1', course='en'
     merged.sort((a, b) => a.at - b.at)
     if (merged.length) readiness = merged.slice(-MAX_READINESS_HISTORY)
   }
-  return {...state, ...(file.schedule?{schedule}:{}), ...(file.applications?{applications}:{}), ...(file.first||state.first?{first}:{}), ...(hasVocab?{vocab}:{}), ...(hasHistory?{testHistory}:{}), ...(hasBookmarks?{bookmarks}:{}), ...(readiness?{readiness}:{}), attempts, scores:{...file.scores,...state.scores},tests:{...file.tests,...state.tests},
+  return {...state, ...(file.listening?{listening:{...file.listening,...state.listening}}:{}), ...(file.schedule?{schedule}:{}), ...(file.applications?{applications}:{}), ...(file.first||state.first?{first}:{}), ...(hasVocab?{vocab}:{}), ...(hasHistory?{testHistory}:{}), ...(hasBookmarks?{bookmarks}:{}), ...(readiness?{readiness}:{}), attempts, scores:{...file.scores,...state.scores},tests:{...file.tests,...state.tests},
     pending:[...new Set([...state.pending,...file.pending])]}
 }
 

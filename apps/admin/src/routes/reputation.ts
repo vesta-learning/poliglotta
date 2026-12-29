@@ -784,6 +784,7 @@ export interface RecomputedXpResult {
   level: number
   completed: CompletedProgressCounts
   xp_recomputed_at: string | null
+  failed?: boolean
   recomputed: boolean
 }
 
@@ -874,7 +875,7 @@ export async function recomputeUserXp(
         .bind(totalXp, level, nowIso, userId),
     ])
   } catch {
-    // Minimal schemas without user_xp_snapshots still keep user_reputation intact.
+    return { xp: rep.xp, level: rep.level, completed, study_xp: Number(snap?.study_xp ?? 0), editorial_xp: editorialXp, xp_recomputed_at: snap?.xp_recomputed_at ?? null, recomputed: false, failed: true }
   }
 
   return {
@@ -903,16 +904,23 @@ export async function handleAdminRecomputeXp(
     const res = await recomputeUserXp(db, targetUserId, { force })
     return Response.json({ user_id: targetUserId, ...res })
   }
+  const cursor = typeof body.cursor === 'string' ? body.cursor : ''
   const { results } = await db
-    .prepare('SELECT user_id FROM user_progress ORDER BY updated_at DESC LIMIT 200')
+    .prepare('SELECT user_id FROM user_progress WHERE user_id > ? ORDER BY user_id LIMIT 201')
+    .bind(cursor)
     .all<{ user_id: string }>()
+  const batch = (results ?? []).slice(0, 200)
   let recomputedCount = 0
-  for (const row of results ?? []) {
+  const failed: string[] = []
+  for (const row of batch) {
     const r = await recomputeUserXp(db, row.user_id, { force })
+    if (r.failed) failed.push(row.user_id)
     if (r.recomputed) recomputedCount++
   }
   return Response.json({
-    scanned: (results ?? []).length,
+    scanned: batch.length,
+    failed,
+    next_cursor: (results?.length ?? 0) > batch.length ? batch.at(-1)?.user_id ?? null : null,
     recomputed: recomputedCount,
     interval_hours: Math.round(XP_RECOMPUTE_INTERVAL_MS / 3_600_000),
   })

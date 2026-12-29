@@ -68,8 +68,7 @@ if (!CSS.supports('appearance:base-select') && 'showPopover' in HTMLElement.prot
     menu.style.left = Math.max(8,Math.min(box.left,innerWidth-width-8))+'px'
     menu.style[above?'bottom':'top'] = (above?innerHeight-box.top+4:box.bottom+4)+'px'
     menu.style.maxHeight = Math.min(350,(above?box.top:innerHeight-box.bottom)-12)+'px'
-    for(const option of field.options){
-      if(option.hidden)continue
+    function makeMenuItem(option) {
       const item=document.createElement('button')
       item.type='button'
       const iconName=option.dataset?.icon
@@ -96,9 +95,33 @@ if (!CSS.supports('appearance:base-select') && 'showPopover' in HTMLElement.prot
         field.selectedIndex=option.index
         for(const name of ['input','change'])field.dispatchEvent(new Event(name,{bubbles:true}))
       }
-      menu.append(item)
+      return item
     }
-    const items=[...menu.children].filter(b=>!b.disabled)
+    let pinnedCodes = []
+    try {
+      const sess = JSON.parse(localStorage.getItem('polyglotta.session.v1') || 'null')
+      const langs = sess && sess.user && sess.user.languages
+      if (langs) {
+        if (field.id === 'ui' && Array.isArray(langs.known)) pinnedCodes = langs.known
+        else if (field.classList.contains('course-switcher-select') && Array.isArray(langs.studying)) pinnedCodes = langs.studying
+      }
+    } catch {}
+    if (pinnedCodes.length) {
+      const pinnedOpts = pinnedCodes
+        .map(code => [...field.options].find(o => !o.hidden && (o.value === code || o.value.toLowerCase() === String(code).toLowerCase())))
+        .filter(Boolean)
+      if (pinnedOpts.length) {
+        for (const opt of pinnedOpts) menu.append(makeMenuItem(opt))
+        const sep = document.createElement('hr')
+        sep.className = 'select-menu-sep'
+        menu.append(sep)
+      }
+    }
+    for(const option of field.options){
+      if(option.hidden)continue
+      menu.append(makeMenuItem(option))
+    }
+    const items=[...menu.querySelectorAll('button')].filter(b=>!b.disabled)
     menu.onkeydown=e=>{
       const i=items.indexOf(e.target)
       const next={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:items.length-1}[e.key]

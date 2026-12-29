@@ -58,9 +58,10 @@ const PAGE_CSS = `
 .ac-preview-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 2.5rem; padding-top: 0.65rem; border-top: 1px solid var(--rule); }
 .ac-preview-hint { display: inline-flex; align-items: center; gap: 0.38rem; color: var(--muted); font-size: 0.8rem; }
 .ac-preview-hint svg { width: 0.9rem; height: 0.9rem; }
+.ac-preview-left { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
 .is-invisible { visibility: hidden; opacity: 0; pointer-events: none; }
 
-.ac-section-nav { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.3rem; border-radius: 0.7rem; background: var(--surface); border: 1px solid var(--rule); width: fit-content; max-width: 100%; }
+.ac-section-nav { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.3rem; border-radius: 0.7rem; background: var(--surface); border: 1px solid var(--rule); width: fit-content; max-width: 100%; margin-inline: auto; }
 .ac-nav-btn { display: inline-flex; align-items: center; gap: 0.42rem; min-height: 2.35rem; padding: 0.4rem 0.9rem; border: 1px solid transparent; border-radius: 0.48rem; background: transparent; color: var(--muted); font: 600 0.86rem/1.2 var(--font-sans); cursor: pointer; transition: background 0.14s, color 0.14s, border-color 0.14s; }
 .ac-nav-btn svg { width: 0.96rem; height: 0.96rem; flex-shrink: 0; opacity: 0.85; }
 .ac-nav-btn:hover:not(.is-active) { color: var(--ink); background: color-mix(in srgb, var(--card) 60%, transparent); }
@@ -72,9 +73,15 @@ const PAGE_CSS = `
 
 .ac-panel { display: grid; gap: 1rem; }
 .ac-sec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.ac-sec-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; min-height: 7.5rem; padding: 1.4rem 1.25rem; text-align: center; background: var(--card); border: 1px solid var(--rule); border-radius: 0.85rem; color: var(--ink); cursor: pointer; font: inherit; transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease; }
+.ac-sec-tile:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); transform: translateY(-1px); }
+.ac-sec-tile svg { width: 1.65rem; height: 1.65rem; color: var(--accent); flex-shrink: 0; }
+.ac-sec-tile strong { font: normal 1.25rem/1.2 var(--font-serif); color: var(--ink); }
+.ac-sec-detail { width: 100%; max-width: 34rem; margin-inline: auto; display: grid; gap: 0.85rem; }
+.ac-back-btn { justify-self: start; }
 .ac-card { min-width: 0; overflow-wrap: anywhere; background: var(--card); border: 1px solid var(--rule); border-radius: 0.85rem; padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: 0.75rem; }
 .ac-card-head { display: flex; align-items: center; gap: 0.55rem; }
-.ac-card-head svg { width: 1.15rem; height: 1.15rem; color: var(--accent); flex-shrink: 0; }
+.ac-card-head svg { width: 1.15rem; height: 1.15rem; color: var(--ink); flex-shrink: 0; }
 .ac-card-head h2 { font: normal 1.25rem/1.2 var(--font-serif); margin: 0; }
 .ac-card h2 { font: normal 1.28rem/1.2 var(--font-serif); margin: 0; }
 .ac-card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
@@ -115,7 +122,20 @@ const PAGE_CSS = `
 .ac-btn svg { width: 0.95rem; height: 0.95rem; flex-shrink: 0; }
 .ac-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .ac-btn.is-primary { background: var(--brand); border-color: var(--brand); color: var(--paper); }
+.ac-btn.is-primary svg { color: var(--paper); }
 .ac-btn.is-primary:hover:not(:disabled) { color: var(--paper); filter: brightness(1.08); }
+.ac-btn[aria-disabled="true"] { opacity: 0.52; cursor: not-allowed; }
+.ac-field-head { display: inline-flex; align-items: center; gap: 0.4rem; }
+.ac-field-head svg { width: 0.92rem; height: 0.92rem; color: var(--muted); flex-shrink: 0; }
+.ac-data-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.65rem; }
+.ac-data-chip { display: grid; gap: 0.2rem; padding: 0.7rem 0.9rem; border-radius: 0.6rem; border: 1px solid var(--rule); background: var(--surface); }
+.ac-data-chip strong { font: 700 1.35rem/1.1 var(--font-serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+.ac-data-chip span { font: 600 0.74rem/1.2 var(--font-sans); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+@keyframes ac-flash-yellow {
+  0%, 100% { border-color: var(--rule); box-shadow: none; }
+  20%, 55%, 85% { border-color: #facc15; box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.55); background: color-mix(in srgb, #facc15 16%, var(--card)); }
+}
+.is-flash-yellow { animation: ac-flash-yellow 1.8s ease; }
 .ac-btn.is-danger { background: var(--bad); border-color: var(--bad); color: var(--paper); }
 .ac-btn.is-danger svg { color: var(--paper); }
 .ac-btn.is-danger:hover:not(:disabled) { background: var(--bad); border-color: var(--bad); color: var(--paper); filter: brightness(1.08); }
@@ -163,10 +183,7 @@ export async function exportAccountPage(root = '.') {
   const html = await renderStaticPage({
     baseDir,
     title: 'Poliglotta · Area privata',
-    crumbs: [
-      { label: 'Dashboard', href: '../dashboard/index.html' },
-      { label: 'Area privata' },
-    ],
+    crumb: 'Area privata',
     headerRightHtml: '<div class="dash-header-end" id="dash-header-end"><a class="dash-header-btn is-home" id="dash-home-link" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home page</span></a></div>',
     rootPrefix: '..',
     pageCss: PAGE_CSS,

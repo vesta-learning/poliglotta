@@ -366,3 +366,14 @@ CREATE TABLE IF NOT EXISTS user_xp_snapshots (
   xp_recomputed_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS user_xp_snapshots_recomputed ON user_xp_snapshots(xp_recomputed_at);
+
+CREATE INDEX IF NOT EXISTS content_revisions_proposal ON content_revisions(proposal_id) WHERE proposal_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS approved_proposals_author ON proposte(user_id, item_slug, id) WHERE status = 'approved';
+
+-- Cached aggregate user counts per learning league (recomputed at most once every 24h).
+CREATE TABLE IF NOT EXISTS league_stats_cache (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  counts_json TEXT NOT NULL,
+  total_users INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL
+);

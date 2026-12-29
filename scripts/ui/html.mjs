@@ -51,11 +51,9 @@ export function buildSiteFooterLinks(rootPrefix = '', opts = {}) {
     { group: 'legal', href: `${p}licenses/index.html`, icon: ICONS.license, labelHtml: '<span data-key="licenses">Licenze</span>' },
     { group: 'meta', href: 'https://github.com/vesta-learning/poliglotta', icon: ICONS.github, label: 'GitHub', external: true },
   ]
-  if (opts.includeCredit === false) {
-    const avatarSrc = escapeHtml(opts.avatarSrc || `${p}pierspad.webp`)
-    const avatarIcon = `<img class="footer-avatar" src="${avatarSrc}" alt="" width="18" height="18" loading="lazy">`
-    links.push({ group: 'meta', href: 'https://pierspad.com', icon: avatarIcon, label: 'pierspad', external: true })
-  }
+  const avatarSrc = escapeHtml(opts.avatarSrc || `${p}pierspad.webp`)
+  const avatarIcon = `<img class="footer-avatar" src="${avatarSrc}" alt="" width="18" height="18" loading="lazy">`
+  links.push({ group: 'meta', href: 'https://pierspad.com', icon: avatarIcon, label: 'pierspad', external: true })
   return links
 }
 
@@ -66,8 +64,7 @@ export const SHARED_UI_CSS_FILES = [
   'scripts/ui/components.css',
 ]
 
-export function renderFooterHtml({ links = [], actionsHtml = '', extraClass = '', rootPrefix = '', avatarSrc = '' }) {
-  const p = rootPrefix ? rootPrefix.replace(/\/+$/, '') + '/' : ''
+export function renderFooterHtml({ links = [], actionsHtml = '', extraClass = '', rootPrefix = '' }) {
   const cls = extraClass ? `site-footer ${extraClass}` : 'site-footer'
   let lastGroup = null
   const linkMarkup = links
@@ -81,9 +78,5 @@ export function renderFooterHtml({ links = [], actionsHtml = '', extraClass = ''
       return `${sep}<a class="footer-link" href="${escapeHtml(item.href)}"${attrs}>${item.icon || ''}${content}</a>`
     })
     .join('')
-  const resolvedAvatar = escapeHtml(avatarSrc || `${p}pierspad.webp`)
-  const creditHtml = actionsHtml
-    ? ''
-    : `<div class="footer-credit"><a class="footer-credit-author" href="https://pierspad.com" target="_blank" rel="noopener noreferrer"><img class="footer-avatar" src="${resolvedAvatar}" alt="" width="16" height="16" loading="lazy"><span>pierspad</span></a><span aria-hidden="true">·</span><span>Open source (MIT &amp; CC BY 4.0)</span></div>`
-  return `<footer class="${escapeHtml(cls)}"><div class="footer-links">${linkMarkup}</div>${actionsHtml}${creditHtml}</footer>`
+  return `<footer class="${escapeHtml(cls)}"><div class="footer-links">${linkMarkup}</div>${actionsHtml}</footer>`
 }

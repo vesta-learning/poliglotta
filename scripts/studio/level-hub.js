@@ -67,7 +67,11 @@ export function saveFlagMap(storageKey, map) {
   try {
     localStorage.setItem(storageKey, JSON.stringify(map))
     window.dispatchEvent(new Event('poliglotta:progress'))
-  } catch {}
+    return true
+  } catch {
+    window.dispatchEvent(new Event('poliglotta:storage-error'))
+    return false
+  }
 }
 
 let vocabMode = 'study'
@@ -744,8 +748,16 @@ export function renderVocabularyView(ctx) {
       fFlip.setAttribute('aria-expanded', String(next))
       bFlip.setAttribute('aria-expanded', String(next))
       rateRow.classList.toggle('is-ready', next)
+      rateRow.replaceChildren()
+      if (next) {
+        button(rateRow, th('vocabRateAgain'), rateAgain, 'vocab-rate-btn is-again')
+        button(rateRow, th('vocabRateReview'), rateReview, 'vocab-rate-btn is-review')
+        button(rateRow, th('vocabRateKnown'), rateKnown, 'vocab-rate-btn is-known')
+      } else {
+        const reveal = button(rateRow, th('vocabShowAnswer'), () => setFlipped(true), 'primary vocab-reveal-btn')
+        reveal.setAttribute('aria-keyshortcuts', 'Space')
+      }
     }
-    setFlipped(session.flipped)
 
     card.addEventListener('click', (e) => {
       if (e.target.closest('button, a')) return
@@ -756,7 +768,7 @@ export function renderVocabularyView(ctx) {
     const rateAgain = () => {
       const nextMap = readFlagMap(vocabKey)
       nextMap[currentItem.id] = nextVocabSchedule(nextMap[currentItem.id], 'again')
-      saveFlagMap(vocabKey, nextMap)
+      if (!saveFlagMap(vocabKey, nextMap)) return
       const insertAt = Math.min(session.queue.length, session.index + 4)
       session.queue.splice(insertAt, 0, currentItem.id)
       session.index++
@@ -766,7 +778,7 @@ export function renderVocabularyView(ctx) {
     const rateReview = () => {
       const nextMap = readFlagMap(vocabKey)
       nextMap[currentItem.id] = nextVocabSchedule(nextMap[currentItem.id], 'review')
-      saveFlagMap(vocabKey, nextMap)
+      if (!saveFlagMap(vocabKey, nextMap)) return
       session.index++
       session.flipped = false
       render()
@@ -774,23 +786,13 @@ export function renderVocabularyView(ctx) {
     const rateKnown = () => {
       const nextMap = readFlagMap(vocabKey)
       nextMap[currentItem.id] = nextVocabSchedule(nextMap[currentItem.id], 'known')
-      saveFlagMap(vocabKey, nextMap)
+      if (!saveFlagMap(vocabKey, nextMap)) return
       session.index++
       session.flipped = false
       render()
     }
 
-    if (!session.flipped) {
-      const revealBtn = button(rateRow, th('vocabShowAnswer'), () => {
-        setFlipped(true)
-        render()
-      }, 'primary vocab-reveal-btn')
-      revealBtn.setAttribute('aria-keyshortcuts', 'Space')
-    } else {
-      button(rateRow, th('vocabRateAgain'), rateAgain, 'vocab-rate-btn is-again')
-      button(rateRow, th('vocabRateReview'), rateReview, 'vocab-rate-btn is-review')
-      button(rateRow, th('vocabRateKnown'), rateKnown, 'vocab-rate-btn is-known')
-    }
+    setFlipped(session.flipped)
 
     clearVocabKeyHandler()
     activeVocabKeyHandler = (e) => {
@@ -798,8 +800,7 @@ export function renderVocabularyView(ctx) {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return
       if (e.code === 'Space') {
         e.preventDefault()
-        session.flipped = !session.flipped
-        render()
+        setFlipped(!session.flipped)
         return
       }
       if (!session.flipped) return
@@ -872,7 +873,7 @@ export function renderVocabularyView(ctx) {
           const nextMap = readFlagMap(vocabKey)
           if (isVocabKnown(nextMap[item.id])) delete nextMap[item.id]
           else nextMap[item.id] = nextVocabSchedule(nextMap[item.id], 'known')
-          saveFlagMap(vocabKey, nextMap)
+          if (!saveFlagMap(vocabKey, nextMap)) return
           render()
         },
         isKnown ? 'vocab-toggle is-known' : 'vocab-toggle',
@@ -959,7 +960,7 @@ export function renderListeningView(ctx) {
         const nextMap = readFlagMap(listeningKey)
         if (nextMap[item.id]) delete nextMap[item.id]
         else nextMap[item.id] = true
-        saveFlagMap(listeningKey, nextMap)
+        if (!saveFlagMap(listeningKey, nextMap)) return
         render()
       },
       isDone ? 'listening-toggle is-completed' : 'listening-toggle',

@@ -22,6 +22,7 @@ import {exportAccountPage} from '../dev/account-page.mjs'
 import {exportStaffPage} from '../dev/staff-page.mjs'
 import {exportGovernancePage} from '../dev/governance-page.mjs'
 import {exportLeaderboardPage} from '../dev/leaderboard-page.mjs'
+import {exportLeaguesPage} from '../dev/leagues-page.mjs'
 import {exportHubPages} from '../dev/hub-pages.mjs'
 import {exportAccessibilityPage} from '../dev/accessibility-page.mjs'
 import { readFile, readdir, mkdir, writeFile, rename, rm, lstat, copyFile, link } from 'node:fs/promises'
@@ -483,6 +484,7 @@ await exportAccountPage('.')
 await exportStaffPage('.')
 await exportGovernancePage('.')
 await exportLeaderboardPage('.')
+await exportLeaguesPage('.')
 await exportHubPages('.')
 await exportAccessibilityPage('.')
 console.log('Studio → dist/index.html',records.length,'records in',packets.length,'chapter packets')

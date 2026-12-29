@@ -683,15 +683,89 @@
   justify-content: center;
   border: 1px solid var(--bad);
   background: var(--bad);
-  color: #fff;
+  color: var(--paper);
 }
 
 .account-menu-item.is-logout:hover,
 .account-dialog button.account-signout:hover:not(:disabled) {
   background: var(--bad);
   border-color: var(--bad);
-  color: #fff;
+  color: var(--paper);
   filter: brightness(1.08);
+}
+
+.account-menu-item.is-logout svg,
+.account-dialog button.account-signout svg {
+  color: currentColor;
+  opacity: 1;
+}
+
+@keyframes pg-autofill-start {
+  from { opacity: 1; }
+  to { opacity: 1; }
+}
+input:-webkit-autofill,
+input:autofill {
+  animation-name: pg-autofill-start;
+  animation-duration: 0.01s;
+}
+
+.pg-toast {
+  position: fixed;
+  inset-block-end: max(1.25rem, env(safe-area-inset-bottom));
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  min-width: 14rem;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: 0.72rem 1.1rem 0.9rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 0.9rem/1.3 var(--font-sans);
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.pg-toast.is-hiding {
+  opacity: 0;
+  transform: translate(-50%, 0.45rem);
+}
+.pg-toast-fuse {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: pg-toast-drain 1.8s linear forwards;
+}
+@keyframes pg-toast-drain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+a.account-rep-card.is-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+a.account-rep-card.is-link:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+
+.lang-picker-sep,
+.select-menu-sep {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 0.3rem 0.25rem;
+  opacity: 0.7;
 }
 
 .account-menu-item svg {
@@ -809,17 +883,49 @@
   flex: 1;
 }
 
+.account-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.account-field[hidden] {
+  display: none;
+}
+
 .account-form label[hidden] {
   display: none;
 }
 
 .account-form label {
-  display: grid;
-  gap: 0.28rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   margin: 0;
   font-size: 0.85rem;
   font-weight: 550;
   color: var(--ink);
+}
+
+.account-form label svg {
+  width: 0.92rem;
+  height: 0.92rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.account-tab,
+.account-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.account-tab svg,
+.account-submit svg {
+  width: 0.96rem;
+  height: 0.96rem;
+  flex-shrink: 0;
 }
 
 .account-form input:not([type='checkbox']) {
@@ -1422,4 +1528,25 @@ select option:disabled,
 @media (max-height:640px) {
   .account-shell.account-auth,.account-auth .account-form {gap:.45rem}
   .account-shell.account-auth {padding:.8rem}
+}
+
+@media (max-width: 50rem) {
+  body:has(> .floating-controls) > header:has(.dash-header-end) {
+    flex-wrap: wrap;
+  }
+  body:has(> .floating-controls) > header > .dash-header-end {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  body:has(> .floating-controls) > header > .logo { min-height: 3rem; }
+}
+
+@media (max-width: 50rem) {
+  [dir=rtl] body > header > .logo { justify-content: flex-end; }
+  body:has(> .floating-controls) > header:has(.course-switcher) > .header-controls {
+    flex-wrap: wrap;
+    margin-block-start: .65rem;
+  }
+  body > header .header-controls .course-switcher { min-width: 8rem; }
 }

@@ -32,3 +32,12 @@ test('isInsideRepo rejects repository paths and allows external private director
   expect(isInsideRepo(resolve('docs/tracker.sqlite'))).toBe(true)
   expect(isInsideRepo(tmpdir())).toBe(false)
 })
+
+test('d1-backup-verify supports --sync-local without printing secrets', () => {
+  const src = readFileSync(resolve('scripts/dev/d1-backup-verify.mjs'), 'utf8')
+  expect(src).toContain('--sync-local')
+  expect(src).toContain('buildCloudflareEnv')
+  expect(src).toContain('isInsideRepo(targetDb)')
+  expect(src).toContain('renameSync(tempDb, targetDb)')
+  expect(src).not.toMatch(/console\.log\([^)]*CLOUDFLARE_API_TOKEN/)
+})
