@@ -1,5 +1,5 @@
 ---
-source_hash: 6bf1a32299f19b37
+source_hash: 977e76ae8acf154b
 item: be-negative
 title: be ile olumsuz cümleler
 status: draft
@@ -35,3 +35,9 @@ status: draft
 | we / they | are not | we're / they're not | **aren't** |
 
 [!WARNING] `am` ve `not` sözcüklerini asla birleştirip kısaltmayın (`amn't` denmez): `I` ile her zaman **`I'm not`** kullanın.
+
+## Kaynaklar
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 düzeyinde be fiiliyle basit tümceleri olumsuz yapma
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — am not, isn't, aren't olumsuz biçimleri ve standart kısaltmalar
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — do yardımcı fiili olmadan doğrudan not ile olumsuzluk

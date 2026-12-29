@@ -1,5 +1,5 @@
 ---
-source_hash: 1db7c57d3d4bec20
+source_hash: 55852362b6269abe
 item: be-questions
 title: be 의문문
 status: draft
@@ -36,3 +36,9 @@ status: draft
 
 - 긍정 짧은 대답: `Yes, I am.` / `Yes, she is.` / `Yes, they are.` (끝의 동사는 절대 줄이지 않습니다!)
 - 부정 짧은 대답: `No, I'm not.` / `No, she isn't.` / `No, they aren't.`
+
+## 출처
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 수준의 예/아니오 의문문과 짧은 대답
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — be동사와 주어 도치 및 짧은 대답
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — 조동사 do 없이 am, is, are를 쓰는 의문문 구조

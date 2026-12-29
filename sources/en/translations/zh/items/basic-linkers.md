@@ -1,5 +1,5 @@
 ---
-source_hash: 363fdcd7bbe662f7
+source_hash: 61beddc3e0d45a29
 item: basic-linkers
 title: 连接句意
 status: draft
@@ -27,3 +27,9 @@ but 引出我们不喜欢的地方。
 - because of 后面接名词或名词短语。
 
 [!COMPARE] We stay in **because it rains**. ↔ We stay in **because of the rain**.
+
+## 来源
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 级别基础线性连接词（and、but、because）
+- [Cambridge English Grammar Profile — Conjunctions (A1)](https://www.englishprofile.org/english-grammar-profile) — 基本并列连接与因果从句连接
+- [British Council LearnEnglish — Conjunctions: 'and', 'but', 'or', 'so', 'because'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/conjunctions-and-but-or-so-because) — 使用 and、but 和 because 连接分句与句意

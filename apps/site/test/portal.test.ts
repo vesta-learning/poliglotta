@@ -1,3 +1,4 @@
+import {readStudioData} from '../../../scripts/dev/read-studio-data.mjs'
 import {privateDir} from '../../../scripts/studio/private.mjs'
 import {attachScenarios, validateSeparation} from '../../../scripts/studio/validate.mjs'
 import {correggi} from '@poliglotta/core'
@@ -48,8 +49,8 @@ it('builds a private review index covering every lesson and draft question',()=>
   }
   expect(distributed.size).toBe(records.length)
   for(const [code,total] of Object.entries({a2:864,b1:990,b2:960,c1:900,c2:1000})){
-    const page=readFileSync('dist/en/'+code+'/index.html','utf8')
-    const data=JSON.parse(page.split('<script type="application/json" id="data">')[1]!.split('</script>')[0]!)
+
+    const data = readStudioData('dist/en/'+code+'/index.html')
     const empty={attempts:{},scores:{},tests:{},pending:[]}
     const file=backup(empty,code)
     expect(mergeProgress(empty,file,data.path,data.en,code)).toEqual(empty)
@@ -101,7 +102,7 @@ it('builds a private review index covering every lesson and draft question',()=>
     expect(count).toBe(total)
     expect([...formats].sort()).toEqual(['error-id','gap','mcq','order','transform'])
   }
-  const a1=JSON.parse(readFileSync('dist/en/a1/index.html','utf8').split('<script type="application/json" id="data">')[1]!.split('</script>')[0]!)
+  const a1=readStudioData('dist/en/a1/index.html')
   expect(Object.keys(a1.feedback)).toHaveLength(16)
   const groups=new Map<string,number>()
   for(const {slug} of a1.path){

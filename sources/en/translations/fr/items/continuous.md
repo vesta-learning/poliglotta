@@ -1,5 +1,5 @@
 ---
-source_hash: 0005a8c2bbd90866
+source_hash: aaa2b8456b80c0e4
 item: continuous
 title: Actions en cours
 status: draft
@@ -30,3 +30,9 @@ Toutes les consonnes finales ne se doublent pas : sit → sitting et swim → sw
 - Question : place `be` avant le sujet (`Are you reading?`).
 
 [!WARNING] N’omets jamais l’auxiliaire `be` : *She working now* est incorrect — écris **She is working now**.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Référence grammaticale (A1)
+- [Cambridge English Grammar Profile — Present continuous (A1)](https://www.englishprofile.org/english-grammar-profile) — Référence grammaticale (A1)
+- [British Council LearnEnglish — Present continuous](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/present-continuous) — Référence grammaticale (A1)

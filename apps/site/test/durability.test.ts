@@ -135,11 +135,11 @@ describe('backup durability, schema migration, and extraQuestionIds', () => {
 })
 
 describe('append-only progress catalog integrity', () => {
-  it('contains all 180 pg-* English assessment IDs and zero duplicate non-null slots', () => {
+  it('contains all 396 pg-* English assessment IDs and zero duplicate non-null slots', () => {
     const bank = JSON.parse(readFileSync('sources/en/assessments/poliglotta-en.json', 'utf8')) as {
       items: Array<{ id: string }>
     }
-    expect(bank.items.length).toBe(180)
+    expect(bank.items.length).toBe(396)
     const questionSet = new Set(PROGRESS_CATALOG_V1.questions.filter((x): x is string => x !== null))
     for (const item of bank.items) {
       expect(questionSet.has(item.id), `Missing catalog slot for ${item.id}`).toBe(true)

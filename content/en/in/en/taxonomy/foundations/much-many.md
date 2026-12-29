@@ -28,3 +28,9 @@ Ask about the same drink in two ways. How much tea? asks about the amount. How m
 - With measure phrases, match the question to the container, not the substance.
 
 [!TIP] Quick test: *can you put `two` straight before the noun?* If yes (`two eggs`), use **How many**; if no, use **How much**.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Asking about quantities, prices, and everyday amounts at A1 level
+- [Cambridge English Grammar Profile — Quantifiers: how much / how many (A1)](https://www.englishprofile.org/english-grammar-profile) — How many with countable plural nouns and How much with uncountable nouns
+- [Cambridge Dictionary Grammar — Much, many, a lot of, lots of: quantifiers](https://dictionary.cambridge.org/grammar/british-grammar/much-many-a-lot-of-lots-of-quantifiers) — Distinction between much and many in questions, prices, and measure expressions

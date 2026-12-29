@@ -33,3 +33,9 @@ Even the first mention can take the when the listener knows which thing you mean
 - **Mia:** Thanks! **The** orange is for my lunch.
 
 [!COMPARE] **A bag** introduces one bag; **an orange** introduces one orange with a vowel sound. **The bag** and **the orange** refer to those same things, now known to both speakers.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Definite determination and referring to shared or known items at A1 level
+- [Cambridge English Grammar Profile — Definite article 'the' (A1)](https://www.englishprofile.org/english-grammar-profile) — Use of the for specific or previously mentioned referents and zero article for general plurals
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — Contrast between indefinite, definite, and zero articles

@@ -1127,17 +1127,21 @@ if (root) {
         if (!activeSec) {
           const tileGrid = el(host, 'div', '', 'ac-sec-grid')
           const tiles = [
-            ['totp', 'shield', '2FA (TOTP)', sec.totp_enabled ? '2FA ON' : t('twoFaOff')],
-            ['password', 'lock', hasPassword ? t('passwordTitle') : t('setPasswordTitle'), ''],
-            ['username', 'at', t('usernameTitle'), user.username ? '@' + user.username : ''],
-            ['recovery', 'key', t('recoveryAndSessions'), ''],
+            ['totp', 'shield', '2FA (TOTP)', sec.totp_enabled ? '2FA ON' : t('twoFaOff'), sec.totp_enabled ? 'is-good' : 'is-warn', 'shield'],
+            ['password', 'lock', hasPassword ? t('passwordTitle') : t('setPasswordTitle'), '', '', ''],
+            ['username', 'at', t('usernameTitle'), user.username ? '@' + user.username : '', '', 'at'],
+            ['recovery', 'key', t('recoveryAndSessions'), '', '', ''],
           ]
-          for (const [key, iconKey, titleText, metaText] of tiles) {
+          for (const [key, iconKey, titleText, metaText, pillCls, pillIcon] of tiles) {
             const tile = el(tileGrid, 'button', '', 'ac-sec-tile')
             tile.type = 'button'
             tile.append(makeIcon(iconKey))
             el(tile, 'strong', titleText)
-            if (metaText) el(tile, 'span', metaText, 'ac-pill')
+            if (metaText) {
+              const pill = el(tile, 'span', '', 'ac-pill' + (pillCls ? ' ' + pillCls : ''))
+              if (pillIcon) pill.append(makeIcon(pillIcon))
+              el(pill, 'span', metaText)
+            }
             tile.onclick = () => { activeSec = key; draw() }
           }
           return

@@ -28,3 +28,9 @@ Man and men sound different. In woman and women the spelling changes near the en
 | tooth | **teeth** | `oo` → `ee` |
 
 [!WARNING] Never add `-s` to these forms: **`children`**, **`people`**, and **`feet`** are already plural.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Referring to people and everyday items with irregular plural forms at A1 level
+- [Cambridge English Grammar Profile — Irregular plural nouns (A1)](https://www.englishprofile.org/english-grammar-profile) — High-frequency irregular plurals (children, people, men, women, feet, teeth)
+- [Cambridge Dictionary Grammar — Nouns: singular and plural](https://dictionary.cambridge.org/grammar/british-grammar/nouns-singular-and-plural) — Irregular noun plural patterns and subject-verb agreement without adding -s

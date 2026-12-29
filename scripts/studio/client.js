@@ -22,7 +22,8 @@ import {correggi} from '@poliglotta/core'
 
 const $ = selector => document.querySelector(selector)
 const main = $('main')
-const data = JSON.parse($('#data').textContent)
+const data = window.__PG_STUDIO_DATA__ || JSON.parse($('#data')?.textContent || 'null')
+if(!data || typeof data!=='object' || !Array.isArray(data.path)) throw Error('Studio course data is missing or invalid')
 const isHttp = location.protocol==='http:'||location.protocol==='https:'
 const levelMatch = isHttp ? location.pathname.match(/^(.*?\/[a-z]{2}\/(?:a1|a2|b1|b2|c1|c2))(?=\/|$)/i) : null
 const levelBasePath = levelMatch ? levelMatch[1] : ''
@@ -39,8 +40,9 @@ const courseCode = data.course || 'en'
 const targetLang = courseCode
 const level=data.level
 const code=level.toLowerCase()
-const sitePrefix = isHttp ? (siteRoot||'')+'/' : '../../'
-const coursePrefix = isHttp ? (siteRoot||'')+'/'+courseCode+'/' : '../'
+const fileSection=!isHttp && location.pathname.match(/\/(grammar|vocabulary|listening|assessments)\/index\.html$/)?.[1]
+const sitePrefix = isHttp ? (siteRoot||'')+'/' : fileSection?'../../../':'../../'
+const coursePrefix = isHttp ? (siteRoot||'')+'/'+courseCode+'/' : fileSection?'../../':'../'
 let remoteExerciseIndex = null
 let remoteExerciseIndexPromise = null
 function loadGlobalExerciseIndex(){
@@ -97,7 +99,10 @@ function writeExplainPref(lang){
 const allLocales = data.allLocales && Object.keys(data.allLocales).length
   ? data.allLocales
   : { it: 'Italiano', en: 'English' }
-const explainReady = new Set(['it', 'en'])
+const explainAssets = data.explainAssets && typeof data.explainAssets === 'object' ? data.explainAssets : {}
+const explainReady = new Set(['it', 'en', ...Object.keys(explainAssets)])
+const loadedExplains = {}
+const loadingExplains = new Set()
 const browserLang = (navigator.language || 'en').split('-')[0].toLowerCase()
 const initialRawUi = readRawUi()
 let selectedUi = initialRawUi && Object.hasOwn(allLocales, initialRawUi)
@@ -105,8 +110,25 @@ let selectedUi = initialRawUi && Object.hasOwn(allLocales, initialRawUi)
   : Object.hasOwn(allLocales, browserLang)
     ? browserLang
     : 'en'
-const resolvedExplain = readExplainPref() || (explainReady.has(selectedUi) ? selectedUi : 'en')
+const resolvedExplain = selectedUi === 'it' ? 'it' : 'en'
 let state = {lang:resolvedExplain, page:'hub', scores:{}, attempts:{}, tests:{}}
+function ensureExplainLocale(locale){
+  if(!locale || locale==='it' || locale==='en')return
+  const file=explainAssets[locale]
+  if(!file || loadedExplains[locale] || loadingExplains.has(locale))return
+  if(!isHttp || typeof fetch!=='function')return
+  loadingExplains.add(locale)
+  fetch(sitePrefix+'assets/'+file)
+    .then(res=>{if(!res.ok)throw Error('Explain asset unavailable');return res.json()})
+    .then(map=>{
+      if(map && typeof map==='object'){
+        loadedExplains[locale]=map
+        if(selectedUi===locale)render()
+      }
+    })
+    .catch(()=>{})
+    .finally(()=>{loadingExplains.delete(locale)})
+}
 let raw,blocked=false
 try {
   raw=localStorage.getItem(key)
@@ -132,6 +154,8 @@ try {
 } catch {blocked=true}
 // Always keep displayed language in sync with the active UI/explanation selection.
 state.lang = resolvedExplain
+writeExplainPref(state.lang)
+ensureExplainLocale(selectedUi)
 state.pending ??= []
 state.applications ??= {}
 const resetSession=state.run && (state.run.revision ? state.run.revision!==data.quizRevision : level!=='A1')
@@ -146,7 +170,24 @@ const t = key => {
   return data.ui[state.lang][key].replace('{level}',level).replace('{chapters}',chapters.size)
 }
 const title = chapter => state.lang==='it'?chapter:(names[chapter]||chapter)
-const lesson = slug => data[state.lang][slug]
+const lesson = slug => {
+  const base=data[state.lang][slug]
+  if(!base)return base
+  if(selectedUi && selectedUi!=='it' && selectedUi!=='en'){
+    const tr=loadedExplains[selectedUi]?.[slug]
+    if(tr && tr.corpo){
+      return {
+        ...base,
+        title: tr.title || base.title,
+        corpo: tr.corpo,
+        status: tr.status || 'draft',
+        dir: tr.dir || (selectedUi==='ar'?'rtl':'ltr'),
+        _translated: selectedUi,
+      }
+    }
+  }
+  return base
+}
 window.addEventListener('poliglotta:storage-error',()=>{$('#warning').textContent=t('storage')})
 function save() {
   state.version = JSON.stringify(data.path)
@@ -524,6 +565,30 @@ function appendHighlighted(parent,text,tokens){
   if(last<raw.length)parent.append(document.createTextNode(raw.slice(last)))
 }
 let cachedSearchIndex=null
+let pendingVocabulary
+function loadVocabularyIndex(){
+  if(!data.vocabularyAsset||data.allVocabulary)return null
+  if(pendingVocabulary)return pendingVocabulary
+  pendingVocabulary=new Promise(resolve=>{
+    const script=document.createElement('script')
+    script.src=sitePrefix+'assets/'+data.vocabularyAsset
+    const finish=()=>{
+      script.remove()
+      pendingVocabulary=null
+      const rows=window.__PG_VOCABULARY__
+      if(Array.isArray(rows)){
+        data.allVocabulary=rows
+        delete window.__PG_VOCABULARY__
+        cachedSearchIndex=null
+        resolve(true)
+      }else resolve(false)
+    }
+    script.onload=finish
+    script.onerror=finish
+    document.head.appendChild(script)
+  })
+  return pendingVocabulary
+}
 function getSearchIndex(){
   if(cachedSearchIndex)return cachedSearchIndex
   const catalog=new Map(data.curriculum.map(row=>[row.slug,row]))
@@ -590,7 +655,7 @@ function findExercise(id){
 }
 function searchView() {
   const it=state.lang==='it'
-  const index=getSearchIndex()
+  let index=getSearchIndex()
   const hasVocab=index.some(x=>x.type==='vocab')
   const levelsList=[...new Set(data.curriculum.map(row=>row.level))]
   let activeLevel=''
@@ -600,7 +665,7 @@ function searchView() {
   const backTarget=searchOrigin==='map'?'map':searchOrigin==='vocabulary'?'vocabulary':'hub'
   const backLabel=backTarget==='map'?u('learningPath'):backTarget==='vocabulary'?u('vocabShort'):level
   button(topbar,'← '+backLabel,()=>backTo(backTarget),'lesson-back')
-  add(topbar,'span',u('search')+' · '+index.length,'lesson-pill')
+  const indexCount=add(topbar,'span',u('search')+' · '+index.length,'lesson-pill')
 
   const panel=line('div','','search-panel')
   add(panel,'h1',u('searchTitle'))
@@ -728,6 +793,12 @@ function searchView() {
     search.focus({preventScroll:true})
   }
 
+  loadVocabularyIndex()?.then(ok=>{
+    if(!ok||!search.isConnected)return
+    index=getSearchIndex()
+    indexCount.textContent=u('search')+' · '+index.length
+    filter()
+  })
   function filter(){
     const rawTerm=search.value.trim()
     clearBtn.hidden=!rawTerm
@@ -1195,8 +1266,9 @@ function courseDisplayName(){
   const locKey=courseCode==='de'?'german':'english'
   return data.localeUi?.[selectedUi]?.[locKey]||courseMeta[state.lang]||courseMeta.native
 }
-function missingBanner(parent){
-  if(!selectedUi||explainReady.has(selectedUi))return
+function missingBanner(parent, hasTranslation){
+  if(hasTranslation)return
+  if(!selectedUi || (hasTranslation===undefined && explainReady.has(selectedUi)))return
   const uiCode=selectedUi.toUpperCase()
   const ban=add(parent,'div','','missing-banner')
   const base=u('missingBanner').replace('{lang}',uiCode)
@@ -1657,17 +1729,6 @@ function read() {
 
   const topbar = line('div','','lesson-topbar')
   const topbarMeta = add(topbar,'div','','lesson-topbar-meta')
-  const explanation = add(topbarMeta,'select')
-  explanation.setAttribute('aria-label',state.lang==='it'?'Lingua delle spiegazioni':'Explanation language')
-  for(const [code,name] of [['it','Italiano'],['en','English']]){
-    add(explanation,'option',name).value=code
-  }
-  explanation.value=state.lang
-  explanation.onchange=()=>{
-    state.lang=explanation.value
-    writeExplainPref(state.lang)
-    render()
-  }
   topbarMeta.append(shareButton(
     'Poliglotta · '+level+' · '+info.title,
     state.lang==='it'?'Studia "'+info.title+'" in '+(courseMeta.it||courseMeta.native)+' '+level+' su Poliglotta.':'Study "'+info.title+'" in '+(courseMeta.en||courseMeta.native)+' '+level+' on Poliglotta.'
@@ -1678,9 +1739,10 @@ function read() {
   add(topbarMeta,'span',countText,'lesson-pill')
   topbarMeta.append(renderStatusPill(info.status, Array.isArray(info.sources) ? info.sources.length : 0, selectedUi))
 
+  const hasTranslation = Boolean(info._translated) || selectedUi === 'it' || selectedUi === 'en'
   const layout = line('div','','lesson-layout')
-  layout.lang=state.lang
-  layout.dir='ltr'
+  layout.lang=info._translated || state.lang
+  layout.dir=info.dir || (layout.lang==='ar'?'rtl':'ltr')
   const sidebar = add(layout,'aside','','lesson-sidebar')
   const toc = add(sidebar,'details','','lesson-toc')
   toc.open = window.matchMedia('(min-width: 56.01rem)').matches
@@ -1697,7 +1759,7 @@ function read() {
   })
 
   const article = add(layout,'article','','lesson-article')
-  missingBanner(article)
+  missingBanner(article, hasTranslation)
   add(article,'h1',info.title)
 
   if(info.prerequisites.length){
@@ -1890,9 +1952,18 @@ function question(ref) {
     if (!found) return null
     return found.provenance ? found : {...found, provenance:{source:'poliglotta',license:'CC-BY-4.0',bank:'curriculum-practice-v1'}}
   }
-  const [prompt,correct,wrong] = data.exam[ref.slug][ref.index]
+  const [prompt,correct,...wrongs] = data.exam[ref.slug][ref.index]
   const feedback=data.examNotes?.[ref.slug+'-exam-'+ref.index]?.[state.lang]
-  return {type:'mcq',prompt,answer:Number(ref.flip),options:ref.flip?[wrong,correct]:[correct,wrong],
+  let options, answer
+  if (wrongs.length <= 1) {
+    answer = Number(ref.flip)
+    options = ref.flip?[wrongs[0],correct]:[correct,wrongs[0]]
+  } else {
+    options = [...wrongs]
+    answer = (ref.index + (ref.flip ? 1 : 0) + ref.slug.length) % (options.length + 1)
+    options.splice(answer, 0, correct)
+  }
+  return {type:'mcq',prompt,answer,options,
     provenance:{source:'poliglotta',license:'CC-BY-4.0',bank:'curriculum-exam-v1'},
     explanation:prompt.replace('___',correct)+' — '+(feedback||lesson(ref.slug).corpo.split('\n\n')[0])}
 }
@@ -2223,7 +2294,9 @@ const {langPicker,renderLangPicker,applyThemeUI,effectiveTheme}=readingDock({
   choose(lcode){
       selectedUi=lcode
       writeUiLang(lcode)
-      state.lang=readExplainPref() || (explainReady.has(lcode)?lcode:'en')
+      state.lang=lcode==='it'?'it':'en'
+      writeExplainPref(state.lang)
+      ensureExplainLocale(lcode)
       if(!explainReady.has(lcode)){
         try{sessionStorage.removeItem('polyglotta.langNoticeDismissed')}catch{}
       }
@@ -2504,7 +2577,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
 const params=new URLSearchParams(location.search)
 const target=location.hash.slice(1)
 const view=params.get('view')||target
-const subpath=isHttp&&levelBasePath?location.pathname.slice(levelBasePath.length):''
+const subpath=isHttp&&levelBasePath?location.pathname.slice(levelBasePath.length):fileSection?'/'+fileSection+'/':''
 const parsedSub=parseLevelSubpath(subpath,routeCtx)
 if(params.has('exercise')&&findExercise(params.get('exercise'))){
   openExercise(findExercise(params.get('exercise')))

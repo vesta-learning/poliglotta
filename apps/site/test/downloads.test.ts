@@ -1,3 +1,4 @@
+import {readStudioData} from '../../../scripts/dev/read-studio-data.mjs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, statSync } from 'node:fs'
@@ -98,7 +99,7 @@ describe('downloadable dataset packages', () => {
     expect(readFileSync('dist/index.html', 'utf8')).toContain('href="resources/index.html"')
     expect(readFileSync('dist/en/index.html', 'utf8')).toContain('href="../resources/index.html"')
     expect(readFileSync('dist/resources/index.html', 'utf8')).toContain('href="../downloads/index.html"')
-    expect(readFileSync('dist/en/a1/index.html', 'utf8')).toContain('../../downloads/index.html?level=')
+    expect(readStudioData('dist/en/a1/index.html').courseMeta.downloadsHref).toBe('../../downloads/index.html?level=a1')
   })
 
   it('remains compatible with the v1 export bundle and SQLite meta contract', () => {
@@ -226,8 +227,8 @@ it('keeps the contributor CLI, editable queue and tracker in sync', () => {
 it('ships unique bilingual vocabulary and links pronunciation assets when built', () => {
   const seen = new Set<string>()
   for (const level of LEVELS) {
-    const html = readFileSync('dist/en/'+level+'/index.html','utf8')
-    const data = JSON.parse(html.split('id="data">')[1]!.split('</script>')[0]!)
+
+    const data = readStudioData('dist/en/'+level+'/index.html')
     const items = data.levelModules.vocabulary
     expect(items.length).toBeGreaterThanOrEqual(level==='a1'?80:level==='a2'?50:15)
     for (const item of items) {

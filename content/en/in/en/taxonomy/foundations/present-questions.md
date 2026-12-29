@@ -36,3 +36,9 @@ When who is the subject, usually leave out does. Compare Who calls Mia? (someone
 - Never use `do / does` with `be`: invert directly (`Are you ready?`).
 
 [!TIP] Trace the shift: `The bus goes.` → move the ending onto `does` → **Where does the bus go?**
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Asking simple yes/no and information questions about routines at A1 level
+- [Cambridge English Grammar Profile — Present simple: questions (A1)](https://www.englishprofile.org/english-grammar-profile) — Question word order with Do / Does + subject + base verb vs inversion with be
+- [Cambridge Dictionary Grammar — Present simple (I work)](https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work) — Auxiliary do/does placement in present simple questions and base verb form

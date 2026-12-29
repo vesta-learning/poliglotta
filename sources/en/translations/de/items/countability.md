@@ -1,5 +1,5 @@
 ---
-source_hash: dbc8d1bb04400295
+source_hash: 62bbfb90c28347f7
 item: countability
 title: Zählbare und unzählbare Nomen
 status: draft
@@ -29,3 +29,9 @@ Bestimme die Einheit vor of: One glass of water is enough. Two glasses of water 
 - Zähle sie mit einer Maßangabe (`a slice of bread`, `a glass of water`).
 
 [!WARNING] Achte auf typische unzählbare Nomen: `advice`, `information` und `furniture` bekommen niemals `-s` oder `a / an`.
+
+## Quellen
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Grammatikreferenz (A1)
+- [Cambridge English Grammar Profile — Countable and uncountable nouns (A1)](https://www.englishprofile.org/english-grammar-profile) — Grammatikreferenz (A1)
+- [British Council LearnEnglish — Nouns: countable and uncountable](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/nouns-countable-and-uncountable) — Grammatikreferenz (A1)

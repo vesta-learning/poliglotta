@@ -1,5 +1,5 @@
 ---
-source_hash: 6bf1a32299f19b37
+source_hash: 977e76ae8acf154b
 item: be-negative
 title: Verneinung mit be
 status: draft
@@ -35,3 +35,9 @@ Du kannst entweder Subjekt und Verb oder Verb und not zusammenziehen. She's not 
 | we / they | are not | we / they aren't |
 
 [!WARNING] Verwende im Standardenglischen I'm not, nicht amn't.
+
+## Quellen
+
+- [Council of Europe — CEFR Companion Volume (A1-Deskriptoren)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Verneinung einfacher Sätze mit dem Verb be auf Niveau A1
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Verneinungsformen am not, isn't, aren't und übliche Kurzformen
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Direkte Verneinung mit not ohne das Hilfsverb do

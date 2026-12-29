@@ -30,17 +30,24 @@ const titles={
   'integrated-rewrite':'Rewriting without distorting a claim'
 }
 function parse(line) {
-  const match = /^([^\[\]]*)\[([^/\]]+)\/([^/\]]+)\]([^\[\]]*)$/.exec(line)
+  const match = /^([^\[\]]*)\[([^\]]+)\]([^\[\]]*)$/.exec(line)
   if (!match) throw Error('Invalid exercise: '+line)
-  const [,left,correct,wrong,right]=match
-  if (correct===wrong || correct.trim()!==correct || wrong.trim()!==wrong) throw Error(line)
-  return [left+'___'+right,correct,wrong]
+  const [,left,inner,right]=match
+  const choices=inner.split('/')
+  if (choices.length<2) throw Error('Invalid exercise: '+line)
+  const seen=new Set()
+  for (const c of choices) {
+    if (!c || c.trim()!==c || seen.has(c.toLowerCase())) throw Error('Invalid options in: '+line)
+    seen.add(c.toLowerCase())
+  }
+  return [left+'___'+right,...choices]
 }
 function expand(text,n) {
   return text.replace(/[@%#&^*]/g,s=>words[s][n])
 }
 function makeQuestion(slug,level,line,i,n,rule,lang,cue) {
-  const [stem,correct,wrong]=parse(expand(line,n))
+  const [stem,correct,...wrongs]=parse(expand(line,n))
+  const wrong=wrongs[0]
   rule=cue?cue[lang]:itemFeedback(slug,stem,correct,wrong,rule,lang)
   const full=stem.replace('___',correct)
   const family=slug+'-f'+(i+1)
@@ -70,14 +77,25 @@ function makeQuestion(slug,level,line,i,n,rule,lang,cue) {
     }
     if (mixed.join(' ')!==full) return {...q,type:'gap',task:'order',prompt:mixed.join(' / ')+' → ___',accept:[full]}
   }
-  const opts=(n+i+slug.length+Math.floor(n/3))%2?[wrong,correct]:[correct,wrong]
+  const pairOpts=(n+i+slug.length+Math.floor(n/3))%2?[wrong,correct]:[correct,wrong]
   if (format===4 && !semantic && bare.test(correct) && bare.test(wrong)) {
     return {...q,type:'gap',task:'transform',prompt:stem+' ('+wrong+' → '+correct[0]+'…)',accept:[correct]}
   }
   if (format===1 && !semantic) {
-    return {...q,type:'gap',prompt:stem+' ('+opts.join(' / ')+')',accept:[correct]}
+    return {...q,type:'gap',prompt:stem+' ('+pairOpts.join(' / ')+')',accept:[correct]}
   }
-  return {...q,type:'mcq',prompt:stem,options:opts,answer:opts.indexOf(correct),distractors:{[opts.indexOf(wrong)]:rule}}
+  const opts=[correct,...wrongs]
+  if (opts.length===2) {
+    if ((n+i+slug.length+Math.floor(n/3))%2) opts.reverse()
+  } else {
+    for (let j=opts.length-1;j>0;j--) {
+      const k=(n*5+i*7+slug.length+j*3)%(j+1)
+      ;[opts[j],opts[k]]=[opts[k],opts[j]]
+    }
+  }
+  const answer=opts.indexOf(correct)
+  const distractors=Object.fromEntries(opts.map((_,idx)=>[idx,rule]).filter(([idx])=>idx!==answer))
+  return {...q,type:'mcq',prompt:stem,options:opts,answer,distractors}
 }
 export function makeLevel(level, curriculum, pilot, source, contrasts, notes, cues) {
   const rows=curriculum.filter(row=>row.level===level)

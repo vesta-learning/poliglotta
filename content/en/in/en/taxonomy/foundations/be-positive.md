@@ -35,3 +35,9 @@ Try expanding short forms when reading. I'm = I am, she's = she is, we're = we a
 | they | **are** | they're |
 
 [!TIP] Spoken English and everyday messages almost always use the short forms (`I'm`, `she's`, `they're`).
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Personal introductions and simple descriptions at A1 level
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Affirmative forms am, is, are, and basic contractions
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Present-tense conjugation and contracted forms of be

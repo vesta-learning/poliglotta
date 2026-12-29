@@ -1,5 +1,5 @@
 ---
-source_hash: cef7cc81d6cebb90
+source_hash: 45056d95a2acf813
 item: articles-basic
 title: a와 an의 선택
 status: draft
@@ -36,3 +36,9 @@ status: draft
 [!WARNING] hour의 h는 발음하지 않지만 hotel의 h는 발음합니다.
 
 [!COMPARE] **an** hour ↔ **a** hotel
+
+## 출처
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 수준의 한정사와 부정관사
+- [Cambridge English Grammar Profile — Articles a/an (A1)](https://www.englishprofile.org/english-grammar-profile) — 단수 가산 명사 앞에서의 발음에 따른 a와 an 선택
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — 첫소리의 모음·자음 구분 규칙

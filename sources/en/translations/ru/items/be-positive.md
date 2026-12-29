@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: Настоящее время глагола be
 status: draft
@@ -36,3 +36,9 @@ status: draft
 | they | **are** | they're |
 
 [!TIP] В разговорном английском и повседневных сообщениях почти всегда используют краткие формы (`I'm`, `she's`, `they're`).
+
+## Источники
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Знакомство и простые описания на уровне A1
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Утвердительные формы am, is, are и базовые сокращения
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Спряжение в настоящем времени и краткие формы глагола be

@@ -28,3 +28,9 @@ Picture the book in three different places. In the box means inside, on the box 
 - `on` also covers vertical surfaces such as walls (`on the wall`).
 
 [!TIP] Picture it fast: enclosed space → **in**, flat or vertical surface → **on**, lower space below → **under**.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Describing where objects and people are located in familiar spaces at A1 level
+- [Cambridge English Grammar Profile — Prepositions of place: in, on, under (A1)](https://www.englishprofile.org/english-grammar-profile) — Core spatial prepositions in (enclosed), on (surface), and under (below)
+- [Cambridge Dictionary Grammar — At, on and in (place)](https://dictionary.cambridge.org/grammar/british-grammar/at-on-and-in-place) — Spatial distinctions for enclosed spaces, horizontal or vertical surfaces, and position

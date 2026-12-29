@@ -10,6 +10,8 @@ questions:
   options:
   - cans
   - can
+  - can to
+  - is can
   answer: 1
 - id: can-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - can
   - cans
+  - can to
+  - is can
   answer: 0
 - id: can-0005
   difficulty: 2
@@ -64,6 +68,8 @@ questions:
   options:
   - play
   - to play
+  - plays
+  - playing
   answer: 0
 - id: can-0008
   difficulty: 1
@@ -74,6 +80,8 @@ questions:
   options:
   - to play
   - play
+  - plays
+  - playing
   answer: 1
 - id: can-0009
   difficulty: 2
@@ -92,6 +100,8 @@ questions:
   options:
   - to play
   - play
+  - plays
+  - playing
   answer: 1
 - id: can-0011
   difficulty: 1
@@ -102,6 +112,8 @@ questions:
   options:
   - play
   - to play
+  - plays
+  - playing
   answer: 0
 - id: can-0012
   difficulty: 2

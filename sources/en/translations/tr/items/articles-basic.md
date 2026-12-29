@@ -1,5 +1,5 @@
 ---
-source_hash: cef7cc81d6cebb90
+source_hash: 45056d95a2acf813
 item: articles-basic
 title: A mı, an mi?
 status: draft
@@ -36,3 +36,9 @@ Burada u harfinin okunuşu yes kelimesindeki y sesiyle başlar.
 [!WARNING] Hour kelimesindeki h okunmaz, hotel kelimesindeki h okunur.
 
 [!COMPARE] **an** hour ↔ **a** hotel
+
+## Kaynaklar
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 düzeyinde belirteçler ve belirsiz tanımlıklar
+- [Cambridge English Grammar Profile — Articles a/an (A1)](https://www.englishprofile.org/english-grammar-profile) — Tekil sayılabilen isimlerden önce a ve an seçimi (ses temelli)
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — Başlangıç ünlü veya ünsüz sesi kuralı

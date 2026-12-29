@@ -29,3 +29,9 @@ Swap the roles. She calls him → He calls her. Notice how each pronoun changes 
 | they | **them** |
 
 [!TIP] After prepositions such as `to`, `for`, `with`, or `at`, always use the object form: *with **me***, *for **them***.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Referring to people and things as objects in simple statements at A1 level
+- [Cambridge English Grammar Profile — Personal pronouns: object forms (A1)](https://www.englishprofile.org/english-grammar-profile) — Object pronouns (me, you, him, her, it, us, them) after verbs and prepositions
+- [Cambridge Dictionary Grammar — Pronouns: personal (I, me, you, him, it, they, etc.)](https://dictionary.cambridge.org/grammar/british-grammar/pronouns-personal-i-me-you-him-it-they-etc) — Subject vs object personal pronoun forms and placement in the clause

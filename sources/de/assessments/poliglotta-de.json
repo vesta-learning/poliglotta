@@ -6,7 +6,7 @@
   "license": "CC-BY-4.0",
   "bank": "poliglotta-de-v1",
   "created": "2026-12-28",
-  "description": "Original Poliglotta multi-format German A1 CEFR assessment bank (30 items: 10 four-option MCQs, 6 drag-bank multi-gaps, 6 select multi-gaps, 4 typed gaps, 4 error-identification items) with structured bilingual didactic feedback.",
+  "description": "Original Poliglotta multi-format German A1 assessment bank (54 items: 10 MCQs, 18 drag-bank multi-gaps, 18 select multi-gaps, 4 typed gaps, 4 error-identification items) with structured bilingual didactic feedback.",
   "items": [
     {
       "id": "pg-de-a1-mcq-01",
@@ -1282,6 +1282,1368 @@
           "why": "In sentence 2, “Schlüssel” is the definite direct object of “suche”, referring back to “mein Schlüssel”, so it requires “den”.",
           "contrast": "✗ Ich suche der Schlüssel → ✓ Ich suche den Schlüssel",
           "tip": "Check whether the noun performs the action (nominative: der) or receives it (accusative: den)."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-07",
+      "level": "A1",
+      "slug": "de-v2",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "Morgens ___ ich Obst. Um neun ___ der Kurs, und mittags ___ wir viel Deutsch.",
+      "blanks": [
+        {
+          "accept": [
+            "esse"
+          ]
+        },
+        {
+          "accept": [
+            "beginnt"
+          ]
+        },
+        {
+          "accept": [
+            "sprechen"
+          ]
+        }
+      ],
+      "bank": [
+        "beginnt",
+        "sprechen",
+        "esse",
+        "esst",
+        "beginnst",
+        "sprichst"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Quando la frase inizia con un’espressione di tempo, il verbo coniugato resta in posizione 2 (regola V2) e precede il soggetto.",
+          "why": "I soggetti seguono subito gli spazi: «ich → esse», «der Kurs (er) → beginnt» e «wir → sprechen».",
+          "contrast": "✗ Morgens ich esse Obst → ✓ Morgens esse ich Obst",
+          "tip": "Con inversione V2, cerca il soggetto alla destra del verbo per scegliere la desinenza giusta."
+        },
+        "en": {
+          "rule": "When a time expression opens the sentence, the conjugated verb stays in position 2 (V2 rule) before the subject.",
+          "why": "Each subject sits directly after its blank: “ich → esse”, “der Kurs → beginnt”, and “wir → sprechen”.",
+          "contrast": "✗ Morgens ich esse Obst → ✓ Morgens esse ich Obst",
+          "tip": "With V2 inversion, look immediately to the right of the blank to find the subject."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-08",
+      "level": "A1",
+      "slug": "de-v2",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "___ beginnt der Deutschkurs? — Am Montag ___ wir unsere erste Stunde.",
+      "blanks": [
+        {
+          "accept": [
+            "Wann"
+          ]
+        },
+        {
+          "accept": [
+            "haben"
+          ]
+        }
+      ],
+      "bank": [
+        "haben",
+        "Wo",
+        "Wann",
+        "hat",
+        "Wer"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Nelle domande W l’interrogativo sta in posizione 1 e il verbo in posizione 2; nella risposta V2, se il tempo è primo, il verbo precede il soggetto.",
+          "why": "La risposta «Am Montag» indica un momento → «Wann». Dopo «Am Montag» (pos. 1), «wir» richiede «haben» in posizione 2.",
+          "contrast": "✗ Am Montag wir haben Stunde → ✓ Am Montag haben wir unsere erste Stunde",
+          "tip": "Leggi sempre domanda e risposta insieme: il tipo di risposta ti rivela la parola interrogativa."
+        },
+        "en": {
+          "rule": "W-questions put the question word in position 1 and the verb in position 2; in the reply, time-first puts the verb before the subject.",
+          "why": "“Am Montag” answers a time question (“Wann”), and “wir” takes “haben” in slot 2 after “Am Montag”.",
+          "contrast": "✗ Am Montag wir haben Stunde → ✓ Am Montag haben wir unsere erste Stunde",
+          "tip": "Match the question word directly to the kind of information given in the reply."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-09",
+      "level": "A1",
+      "slug": "de-negation",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "Ich esse ___ Fleisch, ich trinke ___ Limonade, und die Suppe ist ___ warm.",
+      "blanks": [
+        {
+          "accept": [
+            "kein"
+          ]
+        },
+        {
+          "accept": [
+            "keine"
+          ]
+        },
+        {
+          "accept": [
+            "nicht"
+          ]
+        }
+      ],
+      "bank": [
+        "keine",
+        "nicht",
+        "kein",
+        "keinen",
+        "nein"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Usa «kein-» per negare nomi senza articolo («kein» neutro, «keine» femminile/plurale); usa «nicht» davanti agli aggettivi.",
+          "why": "«Fleisch» è neutro («das Fleisch») → «kein»; «Limonade» è femminile («die Limonade») → «keine»; «warm» è un aggettivo → «nicht».",
+          "contrast": "✗ Ich esse nicht Fleisch / ist kein warm → ✓ Ich esse kein Fleisch / ist nicht warm",
+          "tip": "«nein» risponde solo a un’intera domanda: non si usa mai davanti a nomi o aggettivi."
+        },
+        "en": {
+          "rule": "Use “kein-” to negate nouns without an article (“kein” neuter, “keine” feminine/plural); use “nicht” before adjectives.",
+          "why": "“Fleisch” is neuter (“kein”), “Limonade” is feminine (“keine”), and “warm” is an adjective (“nicht”).",
+          "contrast": "✗ Ich esse nicht Fleisch / ist kein warm → ✓ Ich esse kein Fleisch / ist nicht warm",
+          "tip": "“nein” only answers a yes/no question; it never negates a noun or adjective inside a clause."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-10",
+      "level": "A1",
+      "slug": "de-negation",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "Wir brauchen ___ Drucker, wir haben ___ Briefe, und Paul arbeitet heute ___.",
+      "blanks": [
+        {
+          "accept": [
+            "keinen"
+          ]
+        },
+        {
+          "accept": [
+            "keine"
+          ]
+        },
+        {
+          "accept": [
+            "nicht"
+          ]
+        }
+      ],
+      "bank": [
+        "nicht",
+        "keinen",
+        "kein",
+        "keine",
+        "nein"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Al caso accusativo, «kein-» diventa «keinen» al maschile singolare e «keine» al plurale; i verbi si negano con «nicht».",
+          "why": "«Drucker» è maschile accusativo («der Drucker → keinen»); «Briefe» è plurale («keine»); «arbeitet» è un verbo («nicht»).",
+          "contrast": "✗ brauchen kein Drucker / arbeitet kein → ✓ brauchen keinen Drucker / arbeitet nicht",
+          "tip": "Controlla prima se neghi un sostantivo o un verbo, poi verifica genere e numero."
+        },
+        "en": {
+          "rule": "In the accusative, “kein-” takes “keinen” for masculine singular and “keine” for plurals; verbs are negated with “nicht”.",
+          "why": "“Drucker” is masculine accusative (“keinen”), “Briefe” is plural (“keine”), and “arbeitet” is a verb (“nicht”).",
+          "contrast": "✗ brauchen kein Drucker / arbeitet kein → ✓ brauchen keinen Drucker / arbeitet nicht",
+          "tip": "First decide noun vs. verb negation, then check gender and number for “kein-”."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-11",
+      "level": "A1",
+      "slug": "de-accusative",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "Ich bestelle ___ Tee, ___ Suppe und ___ Glas Wasser.",
+      "blanks": [
+        {
+          "accept": [
+            "einen"
+          ]
+        },
+        {
+          "accept": [
+            "eine"
+          ]
+        },
+        {
+          "accept": [
+            "ein"
+          ]
+        }
+      ],
+      "bank": [
+        "ein",
+        "einen",
+        "einem",
+        "eine",
+        "einer"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Dopo un verbo transitivo come «bestellen» (accusativo), l’articolo indeterminativo è «einen» (m.), «eine» (f.) ed «ein» (n.).",
+          "why": "I generi base sono «der Tee → einen», «die Suppe → eine» e «das Glas → ein».",
+          "contrast": "✗ Ich bestelle ein Tee → ✓ Ich bestelle einen Tee",
+          "tip": "«einem» ed «einer» appartengono al dativo, non all’accusativo del complemento oggetto."
+        },
+        "en": {
+          "rule": "After a transitive verb like “bestellen” (accusative), the indefinite articles are “einen” (m.), “eine” (f.), and “ein” (n.).",
+          "why": "The dictionary genders are “der Tee → einen”, “die Suppe → eine”, and “das Glas → ein”.",
+          "contrast": "✗ Ich bestelle ein Tee → ✓ Ich bestelle einen Tee",
+          "tip": "“einem” and “einer” belong to the dative case, never a direct accusative object."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-12",
+      "level": "A1",
+      "slug": "de-articles",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "Das ist ___ Lehrer, das ist ___ Lehrerin und das ist ___ Büro.",
+      "blanks": [
+        {
+          "accept": [
+            "ein"
+          ]
+        },
+        {
+          "accept": [
+            "eine"
+          ]
+        },
+        {
+          "accept": [
+            "ein"
+          ]
+        }
+      ],
+      "bank": [
+        "eine",
+        "ein",
+        "einen",
+        "ein",
+        "einer"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Al nominativo (dopo «Das ist»), maschile e neutro usano «ein», mentre il femminile (come i nomi in «-in») usa «eine».",
+          "why": "«der Lehrer» (m.) → «ein», «die Lehrerin» (f.) → «eine» e «das Büro» (n.) → «ein».",
+          "contrast": "✗ Das ist einen Lehrer / ein Lehrerin → ✓ Das ist ein Lehrer / eine Lehrerin",
+          "tip": "I nomi di professione femminili con «-in» sono sempre femminili e prendono «eine»."
+        },
+        "en": {
+          "rule": "In the nominative (after “Das ist”), masculine and neuter share “ein”, while feminine nouns (such as “-in” nouns) take “eine”.",
+          "why": "“der Lehrer” (m.) → “ein”, “die Lehrerin” (f.) → “eine”, and “das Büro” (n.) → “ein”.",
+          "contrast": "✗ Das ist einen Lehrer / ein Lehrerin → ✓ Das ist ein Lehrer / eine Lehrerin",
+          "tip": "After “Das ist”, stay in the nominative—never use accusative “einen”."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-13",
+      "level": "A1",
+      "slug": "de-haben",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "Du ___ heute viel Glück, ihr ___ eine gute Idee, und ich ___ endlich Zeit.",
+      "blanks": [
+        {
+          "accept": [
+            "hast"
+          ]
+        },
+        {
+          "accept": [
+            "habt"
+          ]
+        },
+        {
+          "accept": [
+            "habe"
+          ]
+        }
+      ],
+      "bank": [
+        "habe",
+        "hast",
+        "hat",
+        "habt",
+        "haben"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Nel presente di «haben»: «du hast» (senza -b-), «ihr habt» (regolare con -b-) e «ich habe».",
+          "why": "Ogni spazio concorda con il pronome immediatamente precedente: «du → hast», «ihr → habt», «ich → habe».",
+          "contrast": "✗ du habst Glück / ihr hat eine Idee → ✓ du hast Glück / ihr habt eine Idee",
+          "tip": "La «b» sparisce solo in «du hast» ed «er/sie/es hat»; con «ihr» resta: «habt»."
+        },
+        "en": {
+          "rule": "In the present tense of “haben”: “du hast” (drops -b-), “ihr habt” (keeps -b-), and “ich habe”.",
+          "why": "Each blank matches the pronoun right before it: “du → hast”, “ihr → habt”, “ich → habe”.",
+          "contrast": "✗ du habst Glück / ihr hat eine Idee → ✓ du hast Glück / ihr habt eine Idee",
+          "tip": "Only “du hast” and “er/sie/es hat” drop the “b”; “ihr habt” keeps it."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-14",
+      "level": "A1",
+      "slug": "de-numbers",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "Zehn plus vier ist ___, zwanzig plus zwanzig ist ___, und dreißig plus dreißig ist ___.",
+      "blanks": [
+        {
+          "accept": [
+            "vierzehn"
+          ]
+        },
+        {
+          "accept": [
+            "vierzig"
+          ]
+        },
+        {
+          "accept": [
+            "sechzig"
+          ]
+        }
+      ],
+      "bank": [
+        "vierzig",
+        "sechzehn",
+        "vierzehn",
+        "dreißig",
+        "sechzig"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "I numeri da 13 a 19 terminano in «-zehn», mentre le decine usano «-zig» (30 fa eccezione: «dreißig»). Inoltre «sechzehn» e «sechzig» perdono la «s» di «sechs».",
+          "why": "10 + 4 = 14 («vierzehn»), 20 + 20 = 40 («vierzig»), 30 + 30 = 60 («sechzig»).",
+          "contrast": "✗ 60 = sechszig → ✓ 60 = sechzig",
+          "tip": "Distingui sempre «-zehn» (13–19) da «-zig» (40, 50, 60…)."
+        },
+        "en": {
+          "rule": "Teens (13–19) end in “-zehn”, while tens end in “-zig” (except “dreißig”). Both “sechzehn” and “sechzig” drop the “s” from “sechs”.",
+          "why": "10 + 4 = 14 (“vierzehn”), 20 + 20 = 40 (“vierzig”), and 30 + 30 = 60 (“sechzig”).",
+          "contrast": "✗ 60 = sechszig → ✓ 60 = sechzig",
+          "tip": "Keep “-zehn” (13–19) clearly separate from “-zig” (40, 50, 60…)."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-15",
+      "level": "A1",
+      "slug": "de-pronouns",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "Paul und ich gehen ins Kino; ___ sehen eine Komödie. Kommt ___ mit, Max und Tim? Und Frau Braun, kommen ___ auch?",
+      "blanks": [
+        {
+          "accept": [
+            "wir"
+          ]
+        },
+        {
+          "accept": [
+            "ihr"
+          ]
+        },
+        {
+          "accept": [
+            "Sie"
+          ]
+        }
+      ],
+      "bank": [
+        "ihr",
+        "er",
+        "Sie",
+        "wir",
+        "du"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "«Nome + und ich» corrisponde a «wir»; rivolgendosi a più amici si usa «ihr» (-t); con «Frau/Herr + cognome» si usa il formale «Sie» (-en).",
+          "why": "«Paul und ich → wir» (sehen), «Max und Tim» + «Kommt» → «ihr», «Frau Braun» + «kommen» → «Sie».",
+          "contrast": "✗ Kommt du mit, Max und Tim? → ✓ Kommt ihr mit, Max und Tim?",
+          "tip": "«Sie» formale ha sempre la maiuscola e prende il verbo in «-en», mentre «ihr» prende «-t»."
+        },
+        "en": {
+          "rule": "“Name + und ich” equals “wir”; addressing multiple friends uses “ihr” (-t); formal “Frau/Herr + surname” uses capitalized “Sie” (-en).",
+          "why": "“Paul und ich → wir” (sehen), “Max und Tim” + “Kommt” → “ihr”, and “Frau Braun” + “kommen” → “Sie”.",
+          "contrast": "✗ Kommt du mit, Max und Tim? → ✓ Kommt ihr mit, Max und Tim?",
+          "tip": "Capitalized formal “Sie” pairs with the “-en” verb ending, whereas informal plural “ihr” pairs with “-t”."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-16",
+      "level": "A1",
+      "slug": "de-regular-verbs",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "In Berlin ___ du sehr zentral. Tom ___ eine neue Tasche, und am Abend ___ wir zusammen.",
+      "blanks": [
+        {
+          "accept": [
+            "wohnst"
+          ]
+        },
+        {
+          "accept": [
+            "kauft"
+          ]
+        },
+        {
+          "accept": [
+            "kochen"
+          ]
+        }
+      ],
+      "bank": [
+        "kauft",
+        "wohne",
+        "kochen",
+        "kaufst",
+        "wohnst",
+        "kocht"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Desinenze regolari al presente: «du → -st», «er/sie/es (Tom) → -t», «wir → -en».",
+          "why": "«du» richiede «wohnst», «Tom» richiede «kauft» e «wir» richiede «kochen».",
+          "contrast": "✗ Tom kaufst eine Tasche / wir kocht → ✓ Tom kauft eine Tasche / wir kochen",
+          "tip": "Usa insieme sia la desinenza del soggetto (-st / -t / -en) sia il significato della frase."
+        },
+        "en": {
+          "rule": "Regular present endings: “du → -st”, “er/sie/es (Tom) → -t”, and “wir → -en”.",
+          "why": "“du” pairs with “wohnst”, “Tom” pairs with “kauft”, and “wir” pairs with “kochen”.",
+          "contrast": "✗ Tom kaufst eine Tasche / wir kocht → ✓ Tom kauft eine Tasche / wir kochen",
+          "tip": "Combine the verb ending (-st / -t / -en) with the meaning of the sentence."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-17",
+      "level": "A1",
+      "slug": "de-sein",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "Das Wetter ___ heute schön. Kinder, ___ ihr bereit? Herr Klein, ___ Sie aus Köln?",
+      "blanks": [
+        {
+          "accept": [
+            "ist"
+          ]
+        },
+        {
+          "accept": [
+            "seid"
+          ]
+        },
+        {
+          "accept": [
+            "sind"
+          ]
+        }
+      ],
+      "bank": [
+        "seid",
+        "bin",
+        "sind",
+        "bist",
+        "ist"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Nel presente di «sein»: «es / Das Wetter → ist», «ihr → seid», «Sie (formale) → sind».",
+          "why": "«Das Wetter» è 3ª singolare («ist»), «ihr» prende «seid», e «Sie» prende «sind».",
+          "contrast": "✗ Kinder, sind ihr bereit? → ✓ Kinder, seid ihr bereit?",
+          "tip": "Non confondere «seid» (con «ihr», termina in -d) con «sind» (con «wir / sie / Sie»)."
+        },
+        "en": {
+          "rule": "Present tense of “sein”: “es / Das Wetter → ist”, “ihr → seid”, and formal “Sie → sind”.",
+          "why": "“Das Wetter” is 3rd singular (“ist”), “ihr” takes “seid”, and formal “Sie” takes “sind”.",
+          "contrast": "✗ Kinder, sind ihr bereit? → ✓ Kinder, seid ihr bereit?",
+          "tip": "Keep “seid” (for “ihr”, ending in -d) distinct from “sind” (for “wir / sie / Sie”)."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgb-18",
+      "level": "A1",
+      "slug": "de-time",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "bank",
+      "prompt": "Der Kurs ist ___ Montag, unsere Ferien sind ___ August, und der Unterricht beginnt ___ 9:00 Uhr.",
+      "blanks": [
+        {
+          "accept": [
+            "am"
+          ]
+        },
+        {
+          "accept": [
+            "im"
+          ]
+        },
+        {
+          "accept": [
+            "um"
+          ]
+        }
+      ],
+      "bank": [
+        "im",
+        "um",
+        "an",
+        "am",
+        "in"
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Preposizioni temporali chiave: «am» per i giorni, «im» per i mesi e le stagioni, «um» per gli orari precisi.",
+          "why": "«Montag» (giorno) → «am Montag»; «August» (mese) → «im August»; «9:00 Uhr» (ora) → «um 9:00 Uhr».",
+          "contrast": "✗ im Montag / am August / am 9:00 Uhr → ✓ am Montag / im August / um 9:00 Uhr",
+          "tip": "Ricorda la triade: giorno = «am», mese = «im», ora = «um»."
+        },
+        "en": {
+          "rule": "Core German time prepositions: “am” for days, “im” for months and seasons, and “um” for exact clock times.",
+          "why": "“Montag” (day) → “am Montag”, “August” (month) → “im August”, and “9:00 Uhr” (clock time) → “um 9:00 Uhr”.",
+          "contrast": "✗ im Montag / am August / am 9:00 Uhr → ✓ am Montag / im August / um 9:00 Uhr",
+          "tip": "Memorize the trio: days = “am”, months = “im”, clock hours = “um”."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-07",
+      "level": "A1",
+      "slug": "de-accusative",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "Ich kaufe ___ Koffer, ___ Tasche und ___ Ticket für die Reise.",
+      "blanks": [
+        {
+          "accept": [
+            "einen"
+          ],
+          "options": [
+            "ein",
+            "einen",
+            "eine",
+            "einem"
+          ]
+        },
+        {
+          "accept": [
+            "eine"
+          ],
+          "options": [
+            "ein",
+            "einen",
+            "eine",
+            "einer"
+          ]
+        },
+        {
+          "accept": [
+            "ein"
+          ],
+          "options": [
+            "einen",
+            "eine",
+            "ein",
+            "einem"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Con «kaufen» i complementi oggetti vanno all’accusativo: maschile «einen», femminile «eine», neutro «ein».",
+          "why": "«der Koffer» (m.) diventa «einen Koffer», «die Tasche» (f.) resta «eine Tasche» e «das Ticket» (n.) resta «ein Ticket».",
+          "contrast": "✗ Ich kaufe ein Koffer → ✓ Ich kaufe einen Koffer",
+          "tip": "All’accusativo solo il maschile cambia forma («ein → einen»); femminile e neutro restano invariati."
+        },
+        "en": {
+          "rule": "Direct objects of “kaufen” take the accusative case: masculine “einen”, feminine “eine”, and neuter “ein”.",
+          "why": "“der Koffer” (m.) becomes “einen Koffer”, while “die Tasche” (f.) stays “eine” and “das Ticket” (n.) stays “ein”.",
+          "contrast": "✗ Ich kaufe ein Koffer → ✓ Ich kaufe einen Koffer",
+          "tip": "Only masculine singular changes in the accusative (“ein → einen”); feminine and neuter stay the same."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-08",
+      "level": "A1",
+      "slug": "de-accusative",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "___ Kellner bringt ___ Salat sofort.",
+      "blanks": [
+        {
+          "accept": [
+            "Der"
+          ],
+          "options": [
+            "Den",
+            "Der",
+            "Dem",
+            "Das"
+          ]
+        },
+        {
+          "accept": [
+            "den"
+          ],
+          "options": [
+            "der",
+            "das",
+            "den",
+            "dem"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Un nome maschile usa «der» quando è il soggetto (nominativo) e «den» quando è il complemento oggetto (accusativo).",
+          "why": "«Kellner» compie l’azione (soggetto → «Der»), mentre «Salat» la riceve (oggetto diretto → «den»).",
+          "contrast": "✗ Den Kellner bringt der Salat → ✓ Der Kellner bringt den Salat",
+          "tip": "Chiediti «chi fa l’azione?» (nominativo «der») e «che cosa porta?» (accusativo «den»)."
+        },
+        "en": {
+          "rule": "A masculine noun uses “der” as the subject (nominative) and “den” as the direct object (accusative).",
+          "why": "“Kellner” performs the action (subject → “Der”), whereas “Salat” receives it (direct object → “den”).",
+          "contrast": "✗ Den Kellner bringt der Salat → ✓ Der Kellner bringt den Salat",
+          "tip": "Ask “who is acting?” (nominative “der”) vs. “what are they bringing?” (accusative “den”)."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-09",
+      "level": "A1",
+      "slug": "de-time",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "Es ist 9:45 Uhr: Viertel ___ zehn. Mein Zug fährt ___ Samstag, und ___ Nacht schlafe ich im Hotel.",
+      "blanks": [
+        {
+          "accept": [
+            "vor"
+          ],
+          "options": [
+            "nach",
+            "vor",
+            "um",
+            "halb"
+          ]
+        },
+        {
+          "accept": [
+            "am"
+          ],
+          "options": [
+            "im",
+            "um",
+            "am"
+          ]
+        },
+        {
+          "accept": [
+            "in der"
+          ],
+          "options": [
+            "am",
+            "im",
+            "in der",
+            "um"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Un quarto alle dieci (9:45) si dice «Viertel vor zehn»; i giorni usano «am», ma la notte fa eccezione con «in der Nacht».",
+          "why": "Mancano 15 minuti alle 10 → «vor»; «Samstag» è un giorno → «am»; «Nacht» è femminile e richiede «in der».",
+          "contrast": "✗ am Nacht → ✓ in der Nacht",
+          "tip": "Tutte le altre parti del giorno usano «am» (am Morgen, am Abend), ma «die Nacht» vuole «in der Nacht»."
+        },
+        "en": {
+          "rule": "A quarter to ten (9:45) is “Viertel vor zehn”; days use “am”, while “night” is an exception using “in der Nacht”.",
+          "why": "15 minutes before 10 → “vor”; “Samstag” is a day → “am”; “Nacht” takes “in der Nacht”.",
+          "contrast": "✗ am Nacht → ✓ in der Nacht",
+          "tip": "Other times of day use “am” (am Morgen, am Abend), but “Nacht” always takes “in der Nacht”."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-10",
+      "level": "A1",
+      "slug": "de-time",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "Die Bibliothek öffnet ___ 9 Uhr ___ 18 Uhr. Es ist jetzt 15:20 Uhr: zwanzig ___ drei.",
+      "blanks": [
+        {
+          "accept": [
+            "von"
+          ],
+          "options": [
+            "um",
+            "von",
+            "am",
+            "im"
+          ]
+        },
+        {
+          "accept": [
+            "bis"
+          ],
+          "options": [
+            "nach",
+            "vor",
+            "bis",
+            "um"
+          ]
+        },
+        {
+          "accept": [
+            "nach"
+          ],
+          "options": [
+            "vor",
+            "halb",
+            "nach"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Per gli orari di apertura si usa la coppia «von … bis …»; per i minuti dopo l’ora si usa «nach».",
+          "why": "L’intervallo richiede «von 9 Uhr bis 18 Uhr», e 15:20 sono 20 minuti dopo le tre: «zwanzig nach drei».",
+          "contrast": "✗ um 9 Uhr bis 18 Uhr → ✓ von 9 Uhr bis 18 Uhr",
+          "tip": "«um» indica un singolo orario preciso, mentre «von … bis …» indica l’intero intervallo."
+        },
+        "en": {
+          "rule": "Opening hours use the pair “von … bis …” (from … to …); minutes past the hour use “nach”.",
+          "why": "A time span takes “von 9 Uhr bis 18 Uhr”, and 15:20 is 20 minutes past three: “zwanzig nach drei”.",
+          "contrast": "✗ um 9 Uhr bis 18 Uhr → ✓ von 9 Uhr bis 18 Uhr",
+          "tip": "Use “um” for a single point in time and “von … bis …” for a range."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-11",
+      "level": "A1",
+      "slug": "de-articles",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "___ Bäckerei an der Ecke ist offen, ___ Brötchen ist noch warm, und ___ Kaffee riecht gut.",
+      "blanks": [
+        {
+          "accept": [
+            "Die"
+          ],
+          "options": [
+            "Der",
+            "Die",
+            "Das",
+            "Den"
+          ]
+        },
+        {
+          "accept": [
+            "das"
+          ],
+          "options": [
+            "der",
+            "die",
+            "das",
+            "den"
+          ]
+        },
+        {
+          "accept": [
+            "der"
+          ],
+          "options": [
+            "die",
+            "das",
+            "der",
+            "den"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "I nomi in «-ei» sono sempre femminili («die»), quelli in «-chen» sono sempre neutri («das»); «Kaffee» è maschile («der»).",
+          "why": "Tutti e tre i nomi sono soggetti al nominativo: «Die Bäckerei», «das Brötchen», «der Kaffee».",
+          "contrast": "✗ der Bäckerei / die Brötchen (sg.) → ✓ die Bäckerei / das Brötchen",
+          "tip": "Sfrutta i suffissi affidabili: -ei = femminile («die»), -chen = neutro («das»)."
+        },
+        "en": {
+          "rule": "Nouns ending in “-ei” are always feminine (“die”), those ending in “-chen” are always neuter (“das”), and “Kaffee” is masculine (“der”).",
+          "why": "All three nouns are nominative subjects: “Die Bäckerei”, “das Brötchen”, and “der Kaffee”.",
+          "contrast": "✗ der Bäckerei / die Brötchen (sg.) → ✓ die Bäckerei / das Brötchen",
+          "tip": "Use reliable suffix clues: -ei = feminine (“die”), -chen = neuter (“das”)."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-12",
+      "level": "A1",
+      "slug": "de-haben",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "___ du einen Bleistift? — Nein, aber Lukas ___ zwei.",
+      "blanks": [
+        {
+          "accept": [
+            "Hast"
+          ],
+          "options": [
+            "Habt",
+            "Hast",
+            "Hat",
+            "Haben"
+          ]
+        },
+        {
+          "accept": [
+            "hat"
+          ],
+          "options": [
+            "hast",
+            "habe",
+            "habt",
+            "hat"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Alla 2ª e 3ª persona singolare «haben» perde la «b»: «du hast» e «er/sie/es hat».",
+          "why": "La domanda con «du» inizia con «Hast» (V1); nella risposta «Lukas» (= er) richiede «hat».",
+          "contrast": "✗ Habst du einen Bleistift? / Lukas habt zwei → ✓ Hast du einen Bleistift? / Lukas hat zwei",
+          "tip": "Ricorda la coppia breve senza «b»: «du hast» e «er/sie/es hat»."
+        },
+        "en": {
+          "rule": "In the 2nd and 3rd person singular, “haben” drops its “b”: “du hast” and “er/sie/es hat”.",
+          "why": "The yes/no question with “du” starts with “Hast”, and “Lukas” (= er) takes “hat”.",
+          "contrast": "✗ Habst du einen Bleistift? / Lukas habt zwei → ✓ Hast du einen Bleistift? / Lukas hat zwei",
+          "tip": "Pair the two short b-less forms together: “du hast” and “er/sie/es hat”."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-13",
+      "level": "A1",
+      "slug": "de-negation",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "Das ist ___ mein Mantel, ich habe ___ Hunger, und der Tee ist ___ heiß.",
+      "blanks": [
+        {
+          "accept": [
+            "nicht"
+          ],
+          "options": [
+            "kein",
+            "keinen",
+            "nicht"
+          ]
+        },
+        {
+          "accept": [
+            "keinen"
+          ],
+          "options": [
+            "keinen",
+            "nicht",
+            "keine",
+            "kein"
+          ]
+        },
+        {
+          "accept": [
+            "nicht"
+          ],
+          "options": [
+            "kein",
+            "nicht",
+            "keine"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "I nomi già preceduti da possessivo («mein») o articolo determinativo si negano con «nicht»; i nomi senza articolo usano «kein-» («der Hunger → keinen Hunger»). Gli aggettivi usano «nicht».",
+          "why": "«mein Mantel» ha «mein» → «nicht»; «Hunger» non ha articolo ed è maschile accusativo → «keinen»; «heiß» è aggettivo → «nicht».",
+          "contrast": "✗ Das ist kein mein Mantel → ✓ Das ist nicht mein Mantel",
+          "tip": "«kein-» sostituisce «ein-» o zero articolo; se c’è già «mein/der», usa «nicht»."
+        },
+        "en": {
+          "rule": "Nouns already preceded by a possessive (“mein”) or definite article are negated with “nicht”; bare nouns use “kein-” (“der Hunger → keinen Hunger”), and adjectives take “nicht”.",
+          "why": "“mein Mantel” already has “mein” → “nicht”; bare masculine accusative “Hunger” → “keinen”; adjective “heiß” → “nicht”.",
+          "contrast": "✗ Das ist kein mein Mantel → ✓ Das ist nicht mein Mantel",
+          "tip": "“kein-” replaces “ein-” or no article; whenever “mein/der” is present, use “nicht”."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-14",
+      "level": "A1",
+      "slug": "de-numbers",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "Meine Oma ist 68 (___) Jahre alt, und mein Opa ist 71 (___).",
+      "blanks": [
+        {
+          "accept": [
+            "achtundsechzig"
+          ],
+          "options": [
+            "sechsundachtzig",
+            "achtundsechzig",
+            "achtsechzig",
+            "achtundsiebzig"
+          ]
+        },
+        {
+          "accept": [
+            "einundsiebzig"
+          ],
+          "options": [
+            "siebenundeins",
+            "einsundsiebzig",
+            "einundsiebzig",
+            "siebzigeins"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "I numeri da 21 a 99 si leggono dalle unità alle decine («unità + und + decina»). «eins» perde la «-s» finale diventando «ein-» nei composti.",
+          "why": "68 = 8 + und + 60 → «achtundsechzig» (non 86); 71 = 1 + und + 70 → «einundsiebzig».",
+          "contrast": "✗ 71 = einsundsiebzig → ✓ 71 = einundsiebzig",
+          "tip": "Leggi la cifra delle unità per prima, aggiungi «und», poi la decina—e ricorda «ein-» senza «s»."
+        },
+        "en": {
+          "rule": "Compound numbers 21–99 are formed ones-before-tens (“unit + und + ten”). “eins” drops its “-s” to become “ein-” in compounds.",
+          "why": "68 = 8 + und + 60 → “achtundsechzig” (not 86); 71 = 1 + und + 70 → “einundsiebzig”.",
+          "contrast": "✗ 71 = einsundsiebzig → ✓ 71 = einundsiebzig",
+          "tip": "Always say the ones digit first, add “und”, then the tens—and drop the “-s” on “ein-”."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-15",
+      "level": "A1",
+      "slug": "de-pronouns",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "Das ist mein Bruder; ___ heißt Jan. Das sind meine Eltern; ___ wohnen in Bonn. Und wie alt bist ___?",
+      "blanks": [
+        {
+          "accept": [
+            "er"
+          ],
+          "options": [
+            "sie",
+            "es",
+            "er",
+            "ihr"
+          ]
+        },
+        {
+          "accept": [
+            "sie"
+          ],
+          "options": [
+            "er",
+            "ihr",
+            "es",
+            "sie"
+          ]
+        },
+        {
+          "accept": [
+            "du"
+          ],
+          "options": [
+            "du",
+            "ihr",
+            "Sie",
+            "er"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Usa «er» per sostituire un nome maschile singolare, «sie» (minuscolo) per un nome plurale, e «du» con il verbo «bist».",
+          "why": "«mein Bruder» → «er» (heißt); «meine Eltern» (plurale) → «sie» (wohnen); «bist» → «du».",
+          "contrast": "✗ meine Eltern; er wohnen in Bonn → ✓ meine Eltern; sie wohnen in Bonn",
+          "tip": "«sie» minuscolo significa sia «lei» sia «loro»: guarda il verbo («wohnt» vs «wohnen») per distinguerli."
+        },
+        "en": {
+          "rule": "Use “er” for a masculine singular referent, lowercase “sie” for a plural referent, and “du” with “bist”.",
+          "why": "“mein Bruder” → “er” (heißt); “meine Eltern” (plural) → “sie” (wohnen); “bist” → “du”.",
+          "contrast": "✗ meine Eltern; er wohnen in Bonn → ✓ meine Eltern; sie wohnen in Bonn",
+          "tip": "Lowercase “sie” means both “she” and “they”—check the verb ending (“wohnt” vs. “wohnen”) to tell them apart."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-16",
+      "level": "A1",
+      "slug": "de-regular-verbs",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "Wie ___ du? — Ich ___ Klara, und wir ___ Deutsch sehr interessant.",
+      "blanks": [
+        {
+          "accept": [
+            "heißt"
+          ],
+          "options": [
+            "heiße",
+            "heißt",
+            "heißen"
+          ]
+        },
+        {
+          "accept": [
+            "heiße"
+          ],
+          "options": [
+            "heiße",
+            "heißt",
+            "heißen"
+          ]
+        },
+        {
+          "accept": [
+            "finden"
+          ],
+          "options": [
+            "findet",
+            "finde",
+            "findest",
+            "finden"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Se la radice finisce in «-s, -ß, -z» (come «heiß-»), la 2ª persona «du» aggiunge solo «-t» (non «-st»): «du heißt». Con «ich» si usa «-e» e con «wir» «-en».",
+          "why": "«du» → «heißt», «ich» → «heiße», «wir» → «finden».",
+          "contrast": "✗ Wie heißst du? → ✓ Wie heißt du?",
+          "tip": "Per i verbi in «-s/-ß/-z», «du» ed «er/sie/es» hanno la stessa forma al presente («du heißt / er heißt»)."
+        },
+        "en": {
+          "rule": "When a stem ends in “-s, -ß, -z” (like “heiß-”), “du” adds only “-t” instead of “-st”: “du heißt”. “ich” takes “-e” and “wir” takes “-en”.",
+          "why": "“du” → “heißt”, “ich” → “heiße”, and “wir” → “finden”.",
+          "contrast": "✗ Wie heißst du? → ✓ Wie heißt du?",
+          "tip": "For stems ending in “-s/-ß/-z”, “du” and “er/sie/es” share the exact same present form (“du heißt / er heißt”)."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-17",
+      "level": "A1",
+      "slug": "de-sein",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "___ du heute zu Hause? — Nein, meine Schwester und ich ___ im Kino, und Max ___ bei Oma.",
+      "blanks": [
+        {
+          "accept": [
+            "Bist"
+          ],
+          "options": [
+            "Bin",
+            "Ist",
+            "Bist",
+            "Seid"
+          ]
+        },
+        {
+          "accept": [
+            "sind"
+          ],
+          "options": [
+            "bin",
+            "seid",
+            "ist",
+            "sind"
+          ]
+        },
+        {
+          "accept": [
+            "ist"
+          ],
+          "options": [
+            "ist",
+            "sind",
+            "bist",
+            "seid"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Coniugazione presente di «sein»: «du bist», «wir (… und ich) sind», «er/sie/es (Max) ist».",
+          "why": "La domanda con «du» inizia con «Bist»; «meine Schwester und ich» equivale a «wir → sind»; «Max» è 3ª singolare → «ist».",
+          "contrast": "✗ meine Schwester und ich bin im Kino → ✓ meine Schwester und ich sind im Kino",
+          "tip": "Se un soggetto include un’altra persona più «ich», equivale sempre a «wir» (mai a «ich»)."
+        },
+        "en": {
+          "rule": "Present tense of “sein”: “du bist”, “wir (… und ich) sind”, and “er/sie/es (Max) ist”.",
+          "why": "The question with “du” opens with “Bist”; “meine Schwester und ich” equals “wir → sind”; “Max” is 3rd singular → “ist”.",
+          "contrast": "✗ meine Schwester und ich bin im Kino → ✓ meine Schwester und ich sind im Kino",
+          "tip": "Any subject combining another person with “ich” equals “wir”, never “ich”."
+        }
+      }
+    },
+    {
+      "id": "pg-de-a1-mgs-18",
+      "level": "A1",
+      "slug": "de-v2",
+      "difficulty": 1,
+      "skill": "grammar",
+      "type": "multi-gap",
+      "mode": "select",
+      "prompt": "___ kaufst du das Brot? — Beim Bäcker ___ das Brot frisch, und danach ___ ich nach Hause.",
+      "blanks": [
+        {
+          "accept": [
+            "Wo"
+          ],
+          "options": [
+            "Wann",
+            "Wer",
+            "Wo",
+            "Was"
+          ]
+        },
+        {
+          "accept": [
+            "ist"
+          ],
+          "options": [
+            "sind",
+            "ist",
+            "das Brot ist",
+            "bist"
+          ]
+        },
+        {
+          "accept": [
+            "gehe"
+          ],
+          "options": [
+            "ich gehe",
+            "gehst",
+            "gehen",
+            "gehe"
+          ]
+        }
+      ],
+      "provenance": {
+        "source": "poliglotta",
+        "license": "CC-BY-4.0",
+        "bank": "poliglotta-de-v1"
+      },
+      "didactic": {
+        "it": {
+          "rule": "Nelle domande W il pronome interrogativo («Wo» per il luogo) sta in posizione 1; nelle affermative il verbo occupa sempre la posizione 2 anche dopo luogo («Beim Bäcker») o tempo («danach»).",
+          "why": "«Beim Bäcker» risponde a «Wo»; in posizione 2 servono «ist» (prima di «das Brot») e «gehe» (prima di «ich»).",
+          "contrast": "✗ Beim Bäcker das Brot ist frisch / danach ich gehe → ✓ Beim Bäcker ist das Brot frisch / danach gehe ich",
+          "tip": "Conta i blocchi dall’inizio della frase: blocco 1 (luogo/tempo) + blocco 2 (solo il verbo) + blocco 3 (soggetto)."
+        },
+        "en": {
+          "rule": "W-questions put the question word (“Wo” for place) in slot 1; statements always put the verb in slot 2, even after place (“Beim Bäcker”) or time (“danach”).",
+          "why": "“Beim Bäcker” answers “Wo”; slot 2 requires “ist” (before “das Brot”) and “gehe” (before “ich”).",
+          "contrast": "✗ Beim Bäcker das Brot ist frisch / danach ich gehe → ✓ Beim Bäcker ist das Brot frisch / danach gehe ich",
+          "tip": "Count sentence slots from the left: slot 1 (place/time) + slot 2 (verb only) + slot 3 (subject)."
         }
       }
     }

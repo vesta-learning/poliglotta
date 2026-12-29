@@ -28,3 +28,9 @@ Please can also go at the end. Please come in and Come in, please are both polit
 - To include yourself in a suggestion, use `Let's` + base verb (`Let's go`).
 
 [!TIP] Leave out `you` in neutral instructions: say **Close the door** rather than *You close the door*, which sounds emphatic or blunt.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Giving simple instructions, directions, and polite requests at A1 level
+- [Cambridge English Grammar Profile — Imperatives (A1)](https://www.englishprofile.org/english-grammar-profile) — Base verb imperatives, negative don't + verb, and Let's suggestions
+- [Cambridge Dictionary Grammar — Imperative clauses](https://dictionary.cambridge.org/grammar/british-grammar/imperative-clauses) — Affirmative and negative imperative forms, polite please, and omitted you subject

@@ -1,5 +1,5 @@
 ---
-source_hash: 1db7c57d3d4bec20
+source_hash: 55852362b6269abe
 item: be-questions
 title: الأسئلة باستخدام الفعل be
 status: draft
@@ -37,3 +37,9 @@ dir: rtl
 
 - الإجابات القصيرة المثبتة: `Yes, I am.` / `Yes, she is.` / `Yes, they are.` (بدون اختصار!)
 - الإجابات القصيرة المنفية: `No, I'm not.` / `No, she isn't.` / `No, they aren't.`
+
+## المصادر
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — الأسئلة المغلقة والإجابات القصيرة في مستوى A1
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — تقديم الفعل على الفاعل والإجابات القصيرة مع be
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — تركيب الاستفهام باستخدام am وis وare دون الفعل المساعد do

@@ -1,5 +1,5 @@
 ---
-source_hash: 6bf1a32299f19b37
+source_hash: 977e76ae8acf154b
 item: be-negative
 title: Przeczenia z czasownikiem be
 status: draft
@@ -35,3 +35,9 @@ Możesz skrócić albo podmiot z czasownikiem, albo czasownik z `not`. `She's no
 | we / they | are not | we're / they're not | **aren't** |
 
 [!WARNING] Nigdy nie łącz `am` i `not` w jeden skrót: z `I` zawsze mów **`I'm not`**.
+
+## Źródła
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Zaprzeczanie prostych zdań z czasownikiem be na poziomie A1
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Formy przeczące am not, isn't, aren't i standardowe skróty
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Bezpośrednie przeczenie z not bez czasownika posiłkowego do

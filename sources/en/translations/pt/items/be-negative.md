@@ -1,5 +1,5 @@
 ---
-source_hash: 6bf1a32299f19b37
+source_hash: 977e76ae8acf154b
 item: be-negative
 title: Forma negativa de be
 status: draft
@@ -35,3 +35,9 @@ Você pode contrair o sujeito com o verbo ou o verbo com `not`. `She's not late.
 | we / they | are not | we're / they're not | **aren't** |
 
 [!WARNING] Nunca contraia `am` e `not` em uma só palavra: com `I`, diga sempre **`I'm not`**.
+
+## Fontes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Negação de orações simples com o verbo be no nível A1
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Formas negativas am not, isn't, aren't e contrações padrão
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Negação direta com not sem o auxiliar do

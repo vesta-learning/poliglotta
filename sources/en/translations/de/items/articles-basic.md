@@ -1,5 +1,5 @@
 ---
-source_hash: cef7cc81d6cebb90
+source_hash: 45056d95a2acf813
 item: articles-basic
 title: A oder an?
 status: draft
@@ -41,3 +41,9 @@ Hour beginnt mit einem Vokallaut, deshalb heißt es an hour. In hotel wird das h
 - **Mia:** Thanks! **The** orange is for my lunch.
 
 [!COMPARE] **A bag** führt eine Tasche ein; **an orange** führt eine Orange mit Vokallaut ein. **The bag** und **the orange** beziehen sich auf dieselben Dinge, die nun beiden bekannt sind.
+
+## Quellen
+
+- [Council of Europe — CEFR Companion Volume (A1-Deskriptoren)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Determinative und unbestimmte Artikel auf Niveau A1
+- [Cambridge English Grammar Profile — Articles a/an (A1)](https://www.englishprofile.org/english-grammar-profile) — Phonetische Auswahl von a und an vor zählbaren Nomen im Singular
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — Regel zum anlautenden Vokal- oder Konsonantenlaut

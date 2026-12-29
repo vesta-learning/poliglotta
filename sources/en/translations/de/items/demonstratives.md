@@ -1,5 +1,5 @@
 ---
-source_hash: 03bd1558298022aa
+source_hash: 8f4fee941197eb00
 item: demonstratives
 title: Nah oder fern?
 status: draft
@@ -29,3 +29,9 @@ Es ist eine entfernte Sache. Verwende that.
 - Am Telefon stellst du dich mit `This is...` vor.
 
 [!TIP] Achte auf den Vokallaut: `this` hat ein kurzes /ɪ/ (/ðɪs/), `these` ein langes /iː/ (/ðiːz/).
+
+## Quellen
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Grammatikreferenz (A1)
+- [Cambridge English Grammar Profile — Demonstratives (A1)](https://www.englishprofile.org/english-grammar-profile) — Grammatikreferenz (A1)
+- [Cambridge Dictionary Grammar — This, that, these, those](https://dictionary.cambridge.org/grammar/british-grammar/this-that-these-those) — Grammatikreferenz (A1)

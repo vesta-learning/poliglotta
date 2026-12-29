@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: Formy czasu teraźniejszego czasownika be
 status: draft
@@ -36,3 +36,9 @@ Podczas czytania rozwijaj formy skrócone: `I'm` = `I am`, `she's` = `she is`, `
 | they | **are** | they're |
 
 [!TIP] W mówionym angielskim i codziennych wiadomościach prawie zawsze używa się form skróconych (`I'm`, `she's`, `they're`).
+
+## Źródła
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Przedstawianie się i proste opisy na poziomie A1
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Formy twierdzące am, is, are i podstawowe skróty
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Odmiana w czasie teraźniejszym i formy skrócone czasownika be

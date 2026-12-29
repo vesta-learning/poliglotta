@@ -10,6 +10,8 @@ questions:
   options:
   - studys
   - studies
+  - study
+  - studying
   answer: 1
 - id: third-person-y-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - studies
   - studys
+  - study
+  - studying
   answer: 0
 - id: third-person-y-0005
   difficulty: 1
@@ -47,6 +51,8 @@ questions:
   options:
   - plays
   - plaies
+  - play
+  - playing
   answer: 0
 - id: third-person-y-0006
   difficulty: 2
@@ -74,6 +80,8 @@ questions:
   options:
   - plaies
   - plays
+  - play
+  - playing
   answer: 1
 - id: third-person-y-0009
   difficulty: 1
@@ -84,6 +92,8 @@ questions:
   options:
   - trys
   - tries
+  - try
+  - trying
   answer: 1
 - id: third-person-y-0010
   difficulty: 2
@@ -111,6 +121,8 @@ questions:
   options:
   - tries
   - trys
+  - try
+  - trying
   answer: 0
 - id: third-person-y-0013
   difficulty: 1
@@ -121,6 +133,8 @@ questions:
   options:
   - stays
   - staies
+  - stay
+  - staying
   answer: 0
 - id: third-person-y-0014
   difficulty: 2
@@ -148,6 +162,8 @@ questions:
   options:
   - staies
   - stays
+  - stay
+  - staying
   answer: 1
 - id: third-person-y-0017
   difficulty: 2

@@ -10,6 +10,8 @@ questions:
   options:
   - is
   - am
+  - are
+  - be
   answer: 1
 - id: be-positive-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - am
   - is
+  - are
+  - be
   answer: 0
 - id: be-positive-0005
   difficulty: 1
@@ -47,6 +51,8 @@ questions:
   options:
   - is
   - are
+  - am
+  - be
   answer: 0
 - id: be-positive-0006
   difficulty: 2
@@ -74,6 +80,8 @@ questions:
   options:
   - are
   - is
+  - am
+  - be
   answer: 1
 - id: be-positive-0009
   difficulty: 1
@@ -84,6 +92,8 @@ questions:
   options:
   - is
   - are
+  - am
+  - be
   answer: 1
 - id: be-positive-0010
   difficulty: 2
@@ -111,6 +121,8 @@ questions:
   options:
   - are
   - is
+  - am
+  - be
   answer: 0
 - id: be-positive-0013
   difficulty: 1
@@ -121,6 +133,8 @@ questions:
   options:
   - are
   - am
+  - is
+  - be
   answer: 0
 - id: be-positive-0014
   difficulty: 2
@@ -148,6 +162,8 @@ questions:
   options:
   - am
   - are
+  - is
+  - be
   answer: 1
 - id: be-positive-0017
   difficulty: 2
@@ -269,7 +285,11 @@ questions:
   status: draft
   type: mcq
   prompt: "The tea in these cups ___ cold."
-  options: ["are", "is"]
+  options:
+  - are
+  - is
+  - am
+  - be
   answer: 1
 - id: be-positive-0030
   difficulty: 2
@@ -277,7 +297,11 @@ questions:
   status: draft
   type: mcq
   prompt: "My cousin and I ___ on the same team."
-  options: ["are", "am"]
+  options:
+  - are
+  - am
+  - is
+  - be
   answer: 0
 - id: be-positive-0031
   difficulty: 2
@@ -285,7 +309,11 @@ questions:
   status: draft
   type: mcq
   prompt: "I ___ the last person in line."
-  options: ["am", "is"]
+  options:
+  - am
+  - is
+  - are
+  - be
   answer: 0
 - id: be-positive-0032
   difficulty: 2
@@ -293,5 +321,9 @@ questions:
   status: draft
   type: mcq
   prompt: "Your gloves ___ on the sofa."
-  options: ["is", "are"]
+  options:
+  - is
+  - are
+  - am
+  - be
   answer: 1

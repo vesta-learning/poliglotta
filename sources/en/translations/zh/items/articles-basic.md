@@ -1,5 +1,5 @@
 ---
-source_hash: cef7cc81d6cebb90
+source_hash: 45056d95a2acf813
 item: articles-basic
 title: 用 a 还是 an？
 status: draft
@@ -36,3 +36,9 @@ status: draft
 [!WARNING] hour 中的 h 不发音，hotel 中的 h 要发音。
 
 [!COMPARE] **an** hour ↔ **a** hotel
+
+## 来源
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 级别限定词与不定冠词用法
+- [Cambridge English Grammar Profile — Articles a/an (A1)](https://www.englishprofile.org/english-grammar-profile) — 单数可数名词前按发音选择 a 和 an
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — 词首元音或辅音音素判断规则

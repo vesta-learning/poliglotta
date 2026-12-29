@@ -1,8 +1,9 @@
 ---
-source_hash: 61edad5c0d68b226
+source_hash: 165a63aea77c0787
 item: adjectives
 title: موضع الصفة
 status: draft
+dir: rtl
 ---
 
 تأتي الصفة عادة قبل الاسم أو بعد الفعل be. ولا تتغير صيغتها بتغير الجنس أو العدد.
@@ -26,3 +27,9 @@ status: draft
 - ضع very قبل الصفة لتقوية معناها. (`very cold`)
 
 [!WARNING] لا تضف علامة الجمع إلى الصفة cold. *two colds days* → **two cold days**
+
+## المصادر
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — إطار CEFR لمستوى A1 في الوصف الأساسي بالصفات
+- [Cambridge English Grammar Profile — Adjectives (A1)](https://www.englishprofile.org/english-grammar-profile) — موضع الصفة قبل الاسم وبعد الفعل be في مستوى A1
+- [British Council LearnEnglish — Adjectives](https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/adjectives) — موضع الصفات وثبات صيغتها في الإنجليزية

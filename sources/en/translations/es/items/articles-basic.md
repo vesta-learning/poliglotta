@@ -1,5 +1,5 @@
 ---
-source_hash: cef7cc81d6cebb90
+source_hash: 45056d95a2acf813
 item: articles-basic
 title: ¿A o an?
 status: draft
@@ -41,3 +41,9 @@ Hour empieza con un sonido vocálico, así que se dice an hour. La h de hotel s�
 - **Mia:** Thanks! **The** orange is for my lunch.
 
 [!COMPARE] **A bag** presenta una bolsa; **an orange** presenta una naranja con sonido vocálico. **The bag** y **the orange** remiten a esas mismas cosas, ya conocidas por ambos hablantes.
+
+## Fuentes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Determinantes y artículos indefinidos en el nivel A1
+- [Cambridge English Grammar Profile — Articles a/an (A1)](https://www.englishprofile.org/english-grammar-profile) — Elección fonética de a y an ante sustantivos contables en singular
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — Regla del sonido inicial vocálico o consonántico

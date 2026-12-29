@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: be 动词的现在时肯定形式
 status: draft
@@ -36,3 +36,9 @@ status: draft
 | they | **are** | they're |
 
 [!TIP] 在英语口语和日常消息中，几乎总是使用缩写形式（`I'm`、`she's`、`they're`）。
+
+## 来源
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 级别自我介绍与简单描述用法
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — 肯定形式 am、is、are 及基本缩写
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — be 动词现在时变位及缩写形式

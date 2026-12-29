@@ -35,3 +35,9 @@ She studies → She doesn't study. Dopo does la forma base riacquista la y. Non 
 - Il verbo principale torna sempre alla **forma base** (`doesn't cost`, `doesn't study`, `doesn't go`).
 
 [!WARNING] Errore classico: non raddoppiare la `-s`! Scrivi **He doesn't work**, mai *He doesn't works*.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Esprimere ciò che non si fa nelle abitudini e nei fatti quotidiani a livello A1
+- [Cambridge English Grammar Profile — Present simple: negative (A1)](https://www.englishprofile.org/english-grammar-profile) — Ausiliare negativo do not / don't e does not / doesn't + verbo alla forma base
+- [Cambridge Dictionary Grammar — Present simple (I work)](https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work) — Accordo dell'ausiliare alla 3ª persona con verbo principale invariato alla base

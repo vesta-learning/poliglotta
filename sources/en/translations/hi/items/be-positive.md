@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: be के वर्तमान काल के रूप
 status: draft
@@ -36,3 +36,9 @@ status: draft
 | they | **are** | they're |
 
 [!TIP] बोलचाल की अंग्रेज़ी और रोज़मर्रा के संदेशों में लगभग हमेशा संक्षिप्त रूपों (`I'm`, `she's`, `they're`) का प्रयोग किया जाता है।
+
+## स्रोत
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 स्तर पर व्यक्तिगत परिचय और सरल विवरण
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — सकारात्मक रूप am, is, are और बुनियादी संक्षिप्त रूप
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — वर्तमान काल में be के रूप और संक्षिप्त रूप

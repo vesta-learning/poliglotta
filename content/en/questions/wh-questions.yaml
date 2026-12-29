@@ -10,6 +10,8 @@ questions:
   options:
   - When
   - Where
+  - Who
+  - Why
   answer: 1
 - id: wh-questions-0002
   difficulty: 1
@@ -20,6 +22,8 @@ questions:
   options:
   - Where
   - When
+  - Who
+  - Why
   answer: 0
 - id: wh-questions-0003
   difficulty: 2
@@ -38,6 +42,8 @@ questions:
   options:
   - Where
   - When
+  - Who
+  - Why
   answer: 0
 - id: wh-questions-0005
   difficulty: 1
@@ -48,6 +54,8 @@ questions:
   options:
   - When
   - Where
+  - What
+  - Why
   answer: 1
 - id: wh-questions-0006
   difficulty: 2
@@ -66,6 +74,8 @@ questions:
   options:
   - When
   - Where
+  - Who
+  - Why
   answer: 0
 - id: wh-questions-0008
   difficulty: 1
@@ -76,6 +86,8 @@ questions:
   options:
   - Where
   - When
+  - Who
+  - Why
   answer: 1
 - id: wh-questions-0009
   difficulty: 2
@@ -95,6 +107,8 @@ questions:
   options:
   - Where
   - When
+  - Who
+  - Why
   answer: 1
 - id: wh-questions-0011
   difficulty: 1
@@ -105,6 +119,8 @@ questions:
   options:
   - When
   - Where
+  - Who
+  - Why
   answer: 0
 - id: wh-questions-0012
   difficulty: 2

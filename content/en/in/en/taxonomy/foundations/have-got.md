@@ -25,3 +25,9 @@ Use the same auxiliary in a short answer. Has she got a map? Yes, she has. Leave
 | Question | **Have** … **got**? | **Has** … **got**? |
 
 [!COMPARE] `I've got a car` (common in British English) and `I have a car` (standard everywhere) mean the same thing. With plain `have`, questions use `do` (`Do you have a car?`).
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Expressing possession and personal attributes at A1 level
+- [Cambridge English Grammar Profile — 'Have got' (A1)](https://www.englishprofile.org/english-grammar-profile) — Positive, negative, question, and short-answer forms with have / has got
+- [Cambridge Dictionary Grammar — Have got and have](https://dictionary.cambridge.org/grammar/british-grammar/have-got-and-have) — Usage comparison between have got (British English) and have with auxiliary do

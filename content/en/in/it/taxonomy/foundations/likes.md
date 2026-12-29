@@ -28,3 +28,9 @@ Per like sono possibili I like reading e I like to read. Con enjoy mantieni inve
 - Dopo `enjoy` è obbligatoria la forma in `-ing`.
 
 [!WARNING] Non scrivere *I enjoy to read* o *We like read*: usa `enjoy` + `-ing` e `like` + `-ing` oppure `to` + base.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Esprimere gusti personali, preferenze e attività abituali a livello A1
+- [Cambridge English Grammar Profile — Verb patterns: like, love, enjoy (A1)](https://www.englishprofile.org/english-grammar-profile) — Costrutti con forma in -ing e infinito con to dopo like, love ed enjoy
+- [Cambridge Dictionary Grammar — Hate, like, love and prefer](https://dictionary.cambridge.org/grammar/british-grammar/hate-like-love-and-prefer) — Uso di sostantivi, forma in -ing e infinito con to dopo i verbi di preferenza

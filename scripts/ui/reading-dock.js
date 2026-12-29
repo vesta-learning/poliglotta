@@ -1,5 +1,6 @@
 import './select-menu.js'
 import { LANG_FLAGS, langDisplay } from './locales-meta.js'
+import { createFlagSvg } from './flag-icons.js'
 export function readingDock({allLocales,selected,explainReady,choose,onOpen,add,settings,persistSettings,appearance,language}){
 const systemTheme=matchMedia('(prefers-color-scheme: dark)')
 const floatingControls=document.createElement('div')
@@ -26,7 +27,8 @@ function listLangOptions(){
     b.type='button'
     b.lang=lcode
     if(lcode===selected())b.setAttribute('aria-current','true')
-    add(b,'span',(LANG_FLAGS[lcode]||'🌐')+' '+display)
+    const labelWrap=add(b,'span','','pg-flag-label')
+    labelWrap.append(createFlagSvg(lcode),document.createTextNode(' '+display))
     if(!explainReady.has(lcode)){
       const pill=add(b,'span','EN','lang-fallback-pill')
       pill.title='English fallback'
@@ -43,7 +45,7 @@ function renderLangPicker(){
   const rawName=allLocales[selected()]||selected().toUpperCase()
   const displayName=langDisplay(selected(),rawName)
   langSummary.replaceChildren()
-  langSummary.textContent=LANG_FLAGS[selected()]||'🌐'
+  langSummary.append(createFlagSvg(selected(),'pg-flag-svg is-dock'))
   const label=language()==='it'
     ?'Lingua dell’interfaccia e delle spiegazioni'
     :'Interface & explanation language'

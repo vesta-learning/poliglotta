@@ -10,6 +10,8 @@ questions:
   options:
   - is read
   - is reading
+  - reading
+  - reads
   answer: 1
 - id: now-vs-usually-0002
   difficulty: 1
@@ -20,6 +22,8 @@ questions:
   options:
   - is reading
   - is read
+  - reading
+  - reads
   answer: 0
 - id: now-vs-usually-0003
   difficulty: 2
@@ -39,6 +43,8 @@ questions:
   options:
   - is reading
   - is read
+  - reading
+  - reads
   answer: 0
 - id: now-vs-usually-0005
   difficulty: 1
@@ -49,6 +55,8 @@ questions:
   options:
   - is read
   - is reading
+  - reading
+  - reads
   answer: 1
 - id: now-vs-usually-0006
   difficulty: 2
@@ -68,6 +76,8 @@ questions:
   options:
   - walk
   - walking
+  - walks
+  - are walk
   answer: 0
 - id: now-vs-usually-0008
   difficulty: 2
@@ -95,6 +105,8 @@ questions:
   options:
   - walking
   - walk
+  - walks
+  - are walk
   answer: 1
 - id: now-vs-usually-0011
   difficulty: 2

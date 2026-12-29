@@ -652,3 +652,23 @@ button.audio-btn.is-speaking {
     background: var(--card);
   }
 }
+
+.pg-flag-svg {
+  display: inline-block;
+  width: 1.3em;
+  height: 0.87em;
+  border-radius: 2px;
+  vertical-align: -0.1em;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+.pg-flag-svg.is-dock {
+  width: 1.45em;
+  height: 0.97em;
+  border-radius: 3px;
+}
+.pg-flag-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}

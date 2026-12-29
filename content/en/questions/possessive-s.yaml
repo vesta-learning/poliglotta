@@ -10,6 +10,8 @@ questions:
   options:
   - Sams
   - Sam's
+  - Sam
+  - Sams'
   answer: 1
 - id: possessive-s-0002
   difficulty: 1
@@ -20,6 +22,8 @@ questions:
   options:
   - Sam's
   - Sams
+  - Sam
+  - Sams'
   answer: 0
 - id: possessive-s-0003
   difficulty: 2
@@ -38,6 +42,8 @@ questions:
   options:
   - Sam's
   - Sams
+  - Sam
+  - Sams'
   answer: 0
 - id: possessive-s-0005
   difficulty: 1
@@ -48,6 +54,8 @@ questions:
   options:
   - Sams
   - Sam's
+  - Sam
+  - Sams'
   answer: 1
 - id: possessive-s-0006
   difficulty: 2
@@ -66,6 +74,8 @@ questions:
   options:
   - girls'
   - girl's
+  - girls
+  - girls's
   answer: 0
 - id: possessive-s-0008
   difficulty: 1
@@ -76,6 +86,8 @@ questions:
   options:
   - girl's
   - girls'
+  - girls
+  - girls's
   answer: 1
 - id: possessive-s-0009
   difficulty: 2
@@ -94,6 +106,8 @@ questions:
   options:
   - girl's
   - girls'
+  - girls
+  - girls's
   answer: 1
 - id: possessive-s-0011
   difficulty: 1
@@ -104,6 +118,8 @@ questions:
   options:
   - girls'
   - girl's
+  - girls
+  - girls's
   answer: 0
 - id: possessive-s-0012
   difficulty: 2

@@ -33,3 +33,9 @@ Non basta che un oggetto sia nuovo nel discorso. Puoi dire Close the door se chi
 - **Mia:** Thanks! **The** orange is for my lunch.
 
 [!COMPARE] **A bag** introduce una borsa; **an orange** introduce un'arancia con un suono iniziale vocalico. **The bag** e **the orange** riprendono gli stessi oggetti, ormai noti a entrambi.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Determinazione definita e riferimento a elementi noti a livello A1
+- [Cambridge English Grammar Profile — Definite article 'the' (A1)](https://www.englishprofile.org/english-grammar-profile) — Uso di the per referenti specifici o già introdotti e assenza di articolo per plurali generali
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — Contrasto tra articolo indeterminativo, determinativo e articolo zero

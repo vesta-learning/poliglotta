@@ -1,5 +1,5 @@
 ---
-source_hash: 363fdcd7bbe662f7
+source_hash: 61beddc3e0d45a29
 item: basic-linkers
 title: 考えをつなぐ
 status: draft
@@ -27,3 +27,9 @@ but の後で気に入らない点を述べています。
 - because of の後には名詞や名詞句を置きます。
 
 [!COMPARE] We stay in **because it rains**. ↔ We stay in **because of the rain**.
+
+## 出典
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 レベルにおける基本的な線形接続詞（and、but、because）
+- [Cambridge English Grammar Profile — Conjunctions (A1)](https://www.englishprofile.org/english-grammar-profile) — 基本的な等位接続と理由を表す従属接続
+- [British Council LearnEnglish — Conjunctions: 'and', 'but', 'or', 'so', 'because'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/conjunctions-and-but-or-so-because) — and、but、because を使った節や考えのつなぎ方

@@ -34,3 +34,9 @@ Do not use an apostrophe to count things. Two books means two separate books. Th
 | Vowel + `-y` | `+ -s` | toy → **toys** |
 
 [!TIP] Saying the extra syllable aloud in `-es` (like *boxes* and *buses*) makes the spelling much easier to remember.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Counting and naming more than one everyday object at A1 level
+- [Cambridge English Grammar Profile — Regular plural nouns (A1)](https://www.englishprofile.org/english-grammar-profile) — Regular plural endings -s, -es after sibilants, and consonant + -y to -ies
+- [Cambridge Dictionary Grammar — Nouns: singular and plural](https://dictionary.cambridge.org/grammar/british-grammar/nouns-singular-and-plural) — Orthographic rules for regular noun plurals and pronunciation of -es

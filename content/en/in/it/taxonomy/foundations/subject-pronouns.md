@@ -49,3 +49,9 @@ In italiano basta «Sono a casa». In inglese, davanti ad **am** serve anche **I
 *Leo and I play tennis. ___ play on Fridays.*
 
 [!NOTE] **We**. Chi parla gioca insieme a Leo. Con *Leo and Mia* useresti **they**.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Identificare chi parla e il soggetto di frasi semplici a livello A1
+- [Cambridge English Grammar Profile — Personal pronouns: subject forms (A1)](https://www.englishprofile.org/english-grammar-profile) — Pronomi soggetto (I, you, he, she, it, we, they) davanti al verbo
+- [Cambridge Dictionary Grammar — Pronouns: personal (I, me, you, him, it, they, etc.)](https://dictionary.cambridge.org/grammar/british-grammar/pronouns-personal-i-me-you-him-it-they-etc) — Distinzione di numero e genere (he, she, it, they) e soggetto obbligatorio in inglese

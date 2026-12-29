@@ -1,5 +1,5 @@
 ---
-source_hash: 6bf1a32299f19b37
+source_hash: 977e76ae8acf154b
 item: be-negative
 title: La négation avec be
 status: draft
@@ -34,3 +34,9 @@ Tu peux contracter le sujet et le verbe, ou le verbe et not. She's not late et S
 | you / we / they | are not / aren't |
 
 [!TIP] Respecte l’accord : I am, he/she/it is, you/we/they are.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Négation des phrases simples avec le verbe be au niveau A1
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Formes négatives am not, isn't, aren't et contractions courantes
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Négation directe avec not sans l'auxiliaire do

@@ -63,6 +63,100 @@
     return count
   }
 
+  function isPlainObj(v) {
+    return !!v && typeof v === 'object' && !Array.isArray(v)
+  }
+
+  function parseScoreRank(v) {
+    if (typeof v === 'number' && Number.isFinite(v)) return [v, v]
+    if (typeof v === 'string') {
+      var m = v.match(/^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/)
+      if (m) {
+        var got = Number(m[1]), total = Number(m[2])
+        if (total > 0) return [got / total, got]
+      }
+      var pct = v.match(/^\s*(\d+(?:\.\d+)?)\s*%?\s*$/)
+      if (pct) return [Number(pct[1]), Number(pct[1])]
+    }
+    return null
+  }
+
+  function mergeProgressValue(localVal, remoteVal, keyName) {
+    if (localVal === undefined || localVal === null) return remoteVal
+    if (remoteVal === undefined || remoteVal === null) return localVal
+    if (Array.isArray(localVal) && Array.isArray(remoteVal)) {
+      var out = localVal.slice()
+      var seen = new Set(out.map(function (item) { return JSON.stringify(item) }))
+      for (var i = 0; i < remoteVal.length; i++) {
+        var sig = JSON.stringify(remoteVal[i])
+        if (!seen.has(sig)) {
+          seen.add(sig)
+          out.push(remoteVal[i])
+        }
+      }
+      return out
+    }
+    if (isPlainObj(localVal) && isPlainObj(remoteVal)) {
+      var merged = {}
+      var keys = Object.keys(localVal).concat(Object.keys(remoteVal).filter(function (k) {
+        return !Object.prototype.hasOwnProperty.call(localVal, k)
+      }))
+      var isScores = keyName === 'scores' || (typeof keyName === 'string' && /\.scores$/.test(keyName))
+      for (var j = 0; j < keys.length; j++) {
+        var k = keys[j]
+        var lv = localVal[k]
+        var rv = remoteVal[k]
+        if (typeof lv === 'boolean' && typeof rv === 'boolean') {
+          merged[k] = lv || rv
+        } else if (isScores && lv !== undefined && rv !== undefined) {
+          var lr = parseScoreRank(lv)
+          var rr = parseScoreRank(rv)
+          if (lr && rr && (rr[0] > lr[0] || (rr[0] === lr[0] && rr[1] > lr[1]))) merged[k] = rv
+          else merged[k] = lv
+        } else {
+          merged[k] = mergeProgressValue(lv, rv, k)
+        }
+      }
+      return merged
+    }
+    return localVal
+  }
+
+  function mergeCloudAndLocal(payload) {
+    var map = cloudProgressMap(payload)
+    if (!map) return 0
+    var count = 0
+    for (var k of Object.keys(map)) {
+      if (!isProgressKey(k) || EXCLUDED_SYNC_KEYS[k]) continue
+      try {
+        var rv = map[k]
+        var localRaw = localStorage.getItem(k)
+        if (localRaw === null) {
+          localStorage.setItem(k, typeof rv === 'string' ? rv : JSON.stringify(rv))
+          count++
+          continue
+        }
+        var parsedLocal = localRaw
+        var parsedRemote = rv
+        if (typeof localRaw === 'string') {
+          try { parsedLocal = JSON.parse(localRaw) } catch (e) {}
+        }
+        if (typeof rv === 'string') {
+          try { parsedRemote = JSON.parse(rv) } catch (e) {}
+        }
+        if ((isPlainObj(parsedLocal) && isPlainObj(parsedRemote)) || (Array.isArray(parsedLocal) && Array.isArray(parsedRemote))) {
+          var merged = mergeProgressValue(parsedLocal, parsedRemote, k)
+          var nextRaw = JSON.stringify(merged)
+          if (nextRaw !== localRaw) {
+            localStorage.setItem(k, nextRaw)
+            count++
+          }
+        }
+      } catch (e) {}
+    }
+    return count
+  }
+
   var revisionKey = 'polyglotta.cloudRevision'
   var syncFailure = ''
   var syncInFlight = false
@@ -114,10 +208,7 @@
         var current = await apiFetch('/api/me/progress', { method: 'GET' })
         if ((readSession() || {}).token !== token) return null
         if (!current.res.ok) return current
-        mergeMissingCloudKeys(current.data)
-        if (!cloudMatchesLocal(current.data)) {
-          return { res: { ok: false, status: 409 }, data: { error: conflictMessage() } }
-        }
+        mergeCloudAndLocal(current.data)
         rememberRevision(token, current.data)
         revision = readRevision(token)
       }
@@ -127,6 +218,22 @@
         body: { payload: { progress: progress }, updated_at: revision ? revision.updated_at : null },
       })
       if ((readSession() || {}).token !== token) return null
+      if (out.res.status === 409) {
+        var fresh = await apiFetch('/api/me/progress', { method: 'GET' })
+        if ((readSession() || {}).token !== token) return null
+        var prevUpdated = revision ? revision.updated_at : undefined
+        if (fresh.res.ok && fresh.data && fresh.data.updated_at !== prevUpdated) {
+          mergeCloudAndLocal(fresh.data)
+          rememberRevision(token, fresh.data)
+          revision = readRevision(token)
+          progress = collectProgressKeys()
+          out = await apiFetch('/api/me/progress', {
+            method: 'PUT',
+            body: { payload: { progress: progress }, updated_at: revision ? revision.updated_at : null },
+          })
+          if ((readSession() || {}).token !== token) return null
+        }
+      }
       if (out.res.ok) {
         rememberRevision(token, out.data)
         recordLastSync()

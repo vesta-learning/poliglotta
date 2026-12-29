@@ -10,6 +10,8 @@ questions:
   options:
   - don't
   - doesn't
+  - isn't
+  - not
   answer: 1
 - id: present-negative-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - doesn't
   - don't
+  - isn't
+  - not
   answer: 0
 - id: present-negative-0005
   difficulty: 1
@@ -47,6 +51,8 @@ questions:
   options:
   - don't
   - doesn't
+  - am not
+  - not
   answer: 0
 - id: present-negative-0006
   difficulty: 2
@@ -74,6 +80,8 @@ questions:
   options:
   - doesn't
   - don't
+  - aren't
+  - not
   answer: 1
 - id: present-negative-0009
   difficulty: 1
@@ -84,6 +92,8 @@ questions:
   options:
   - likes
   - like
+  - liking
+  - liked
   answer: 1
 - id: present-negative-0010
   difficulty: 2
@@ -111,6 +121,8 @@ questions:
   options:
   - like
   - likes
+  - liking
+  - liked
   answer: 0
 - id: present-negative-0013
   difficulty: 1
@@ -121,6 +133,8 @@ questions:
   options:
   - study
   - studies
+  - studying
+  - studied
   answer: 0
 - id: present-negative-0014
   difficulty: 2
@@ -148,6 +162,8 @@ questions:
   options:
   - studies
   - study
+  - studying
+  - studied
   answer: 1
 - id: present-negative-0017
   difficulty: 2

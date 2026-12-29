@@ -24,6 +24,19 @@ describe('rich-content renderer', () => {
     expect(p.textContent).toContain('<script>alert(1)</script>')
   })
 
+  it('renders safe Markdown links and leaves unsafe schemes as plain text', () => {
+    const p = document.createElement('p')
+    renderInline(p, 'See [CEFR](https://www.coe.int/) and [Bad](javascript:alert(1)) here.')
+    const links = p.querySelectorAll('a')
+    expect(links).toHaveLength(1)
+    expect(links[0]?.getAttribute('href')).toBe('https://www.coe.int/')
+    expect(links[0]?.getAttribute('target')).toBe('_blank')
+    expect(links[0]?.getAttribute('rel')).toBe('noopener noreferrer')
+    expect(links[0]?.className).toBe('pg-inline-link')
+    expect(links[0]?.textContent).toBe('CEFR')
+    expect(p.textContent).toContain('[Bad](javascript:alert(1))')
+  })
+
   it('validates media URLs strictly', () => {
     expect(isSafeMediaUrl('https://poliglotta.org/img/demo.png')).toBe(true)
     expect(isSafeMediaUrl('../assets/chart.svg')).toBe(true)

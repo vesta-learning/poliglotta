@@ -30,3 +30,9 @@ Su una scala indicativa always corrisponde al 100%, never allo 0%. Often signifi
 - `never` si usa sempre con verbo affermativo (`They never drink coffee`).
 
 [!WARNING] Evita la doppia negazione! In inglese standard *They don't never drink* è scorretto: scrivi **They never drink**.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Descrizione di abitudini e routine quotidiane a livello A1
+- [Cambridge English Grammar Profile — Adverbs of frequency (A1)](https://www.englishprofile.org/english-grammar-profile) — Posizione di always, usually, often, sometimes e never nella frase
+- [British Council LearnEnglish — Adverbs of frequency](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/adverbs-of-frequency) — Collocazione prima del verbo ordinario e dopo be e assenza di doppia negazione

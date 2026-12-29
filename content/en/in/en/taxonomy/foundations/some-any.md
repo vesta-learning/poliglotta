@@ -29,3 +29,9 @@ Compare a neutral question with an offer. Is there any juice? asks about availab
 - Use `a / an` for a single countable item (`a carrot`).
 
 [!COMPARE] Ask `Do you have any sugar?` for neutral information, but offer `Would you like some sugar?` when you expect a *yes*.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Talking about unspecified quantities, food, and polite offers at A1 level
+- [Cambridge English Grammar Profile — Determiners: some and any (A1)](https://www.englishprofile.org/english-grammar-profile) — Use of some in positive clauses/offers and any in negatives and neutral questions
+- [Cambridge Dictionary Grammar — Some and any](https://dictionary.cambridge.org/grammar/british-grammar/some-and-any) — Distribution with plural countable and uncountable nouns vs singular a/an

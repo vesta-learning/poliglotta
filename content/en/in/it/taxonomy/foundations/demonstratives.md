@@ -28,3 +28,9 @@ Cambia una dimensione alla volta. This chair → these chairs cambia il numero. 
 - Al telefono in inglese si usa `This is...` per presentarsi.
 
 [!TIP] Fai attenzione alla pronuncia: `this` ha una *i* breve (/ðɪs/), mentre `these` ha una *i* lunga e sonora (/ðiːz/).
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Riferimento deittico a oggetti e persone vicine o lontane a livello A1
+- [Cambridge English Grammar Profile — Demonstratives (A1)](https://www.englishprofile.org/english-grammar-profile) — Uso di this, that, these e those per numero e distanza
+- [Cambridge Dictionary Grammar — This, that, these, those](https://dictionary.cambridge.org/grammar/british-grammar/this-that-these-those) — Funzione pronominale e determinante dei dimostrativi inglesi

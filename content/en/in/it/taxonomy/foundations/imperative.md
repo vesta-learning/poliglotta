@@ -28,3 +28,9 @@ Please può anche stare alla fine. Please come in e Come in, please sono entramb
 - Per includere chi parla usa `Let's` + verbo base (`Let's go`).
 
 [!TIP] Non aggiungere `you` davanti all’imperativo neutro: di’ **Close the door**, non *You close the door* (che suona brusco o enfatico).
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Dare istruzioni semplici, indicazioni e richieste cortesi a livello A1
+- [Cambridge English Grammar Profile — Imperatives (A1)](https://www.englishprofile.org/english-grammar-profile) — Imperativo con verbo base, forma negativa con don't e proposte con Let's
+- [Cambridge Dictionary Grammar — Imperative clauses](https://dictionary.cambridge.org/grammar/british-grammar/imperative-clauses) — Imperativo affermativo e negativo, uso cortese di please e soggetto you sottinteso

@@ -10,6 +10,8 @@ questions:
   options:
   - makeing
   - making
+  - makes
+  - make
   answer: 1
 - id: continuous-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - making
   - makeing
+  - makes
+  - make
   answer: 0
 - id: continuous-0005
   difficulty: 2
@@ -64,6 +68,8 @@ questions:
   options:
   - running
   - runing
+  - runs
+  - run
   answer: 0
 - id: continuous-0008
   difficulty: 2
@@ -91,6 +97,8 @@ questions:
   options:
   - runing
   - running
+  - runs
+  - run
   answer: 1
 - id: continuous-0011
   difficulty: 2

@@ -10,6 +10,8 @@ questions:
   options:
   - Turns
   - Turn
+  - Turning
+  - To turn
   answer: 1
 - id: imperative-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - Turn
   - Turns
+  - Turning
+  - To turn
   answer: 0
 - id: imperative-0005
   difficulty: 2
@@ -64,6 +68,8 @@ questions:
   options:
   - Don't
   - Doesn't
+  - Isn't
+  - Aren't
   answer: 0
 - id: imperative-0008
   difficulty: 2
@@ -91,6 +97,8 @@ questions:
   options:
   - Doesn't
   - Don't
+  - Isn't
+  - Aren't
   answer: 1
 - id: imperative-0011
   difficulty: 2

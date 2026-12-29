@@ -1,5 +1,5 @@
 ---
-source_hash: 61edad5c0d68b226
+source_hash: 165a63aea77c0787
 item: adjectives
 title: Sıfatın yeri
 status: draft
@@ -26,3 +26,9 @@ Are sonrasında da clean değişmez.
 - Anlamı güçlendirmek için sıfatın önüne very getirin. (`very cold`)
 
 [!WARNING] Cold sıfatına çoğul eki eklemeyin. *two colds days* → **two cold days**
+
+## Kaynaklar
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Sıfatların temel betimleyici kullanımı için CEFR A1 çerçevesi
+- [Cambridge English Grammar Profile — Adjectives (A1)](https://www.englishprofile.org/english-grammar-profile) — A1 düzeyinde niteleme ve yüklem sıfatlarının yeri
+- [British Council LearnEnglish — Adjectives](https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/adjectives) — İngilizcede sıfatların yeri ve değişmezliği

@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: be 動詞の現在形（肯定文）
 status: draft
@@ -36,3 +36,9 @@ be 動詞は「誰であるか」「どんな状態か」「どこにいるか�
 | they | **are** | they're |
 
 [!TIP] 日常会話やメッセージでは、ほとんどの場合短縮形（`I'm`、`she's`、`they're`）が使われます。
+
+## 出典
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 レベルにおける自己紹介と簡単な描写
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — 肯定形 am、is、are および基本的な短縮形
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — be 動詞の現在時制の活用と短縮形

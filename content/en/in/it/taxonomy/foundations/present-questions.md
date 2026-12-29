@@ -36,3 +36,9 @@ Se who è il soggetto, di solito non aggiungi does. Confronta Who calls Mia? (ch
 - Con il verbo `be` non si usa `do/does`: si inverte direttamente (`Are you ready?`).
 
 [!TIP] Visualizza il passaggio: `The bus goes.` → sposta la `-s` su `does` → **Where does the bus go?**
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Formulare domande semplici sì/no e informative sulle abitudini a livello A1
+- [Cambridge English Grammar Profile — Present simple: questions (A1)](https://www.englishprofile.org/english-grammar-profile) — Ordine delle parole con Do / Does + soggetto + verbo base rispetto all'inversione con be
+- [Cambridge Dictionary Grammar — Present simple (I work)](https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work) — Posizione di do/does nelle interrogative al present simple con verbo alla forma base

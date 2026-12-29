@@ -1,3 +1,4 @@
+import {readStudioData} from '../../../scripts/dev/read-studio-data.mjs'
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
@@ -44,15 +45,7 @@ const A1_DEFAULT_CHAPTER_NAMES = [
   'Actions',
 ]
 
-function extractEmbeddedData(htmlPath: string): any {
-  const html = readFileSync(htmlPath, 'utf8')
-  const marker = '<script type="application/json" id="data">'
-  const start = html.indexOf(marker)
-  if (start === -1) throw new Error(`Missing embedded data block in ${htmlPath}`)
-  const end = html.indexOf('</script>', start + marker.length)
-  if (end === -1) throw new Error(`Unterminated embedded data block in ${htmlPath}`)
-  return JSON.parse(html.slice(start + marker.length, end))
-}
+const extractEmbeddedData = readStudioData
 
 function stripNonMarkup(html: string): string {
   return html
@@ -581,7 +574,8 @@ it('serves every hub section directly without requiring SPA rewrites', () => {
     for (const section of ['grammar', 'vocabulary', 'listening', 'assessments']) {
       const path = resolve(dirname(entry), section, 'index.html')
       const sectionHtml = readFileSync(path, 'utf8')
-      expect(normalizeDepth(sectionHtml), path).toBe(hub)
+      expect(normalizeDepth(sectionHtml).replace('src="../../../assets/studio-data.', 'src="../../assets/studio-data.'), path).toBe(hub)
+      expect(readStudioData(path).path).toEqual(readStudioData(entry).path)
     }
   }
 })

@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: صيغ المضارع للفعل be
 status: draft
@@ -37,3 +37,9 @@ dir: rtl
 | they | **are** | they're |
 
 [!TIP] في المحادثات اليومية والرسائل القصيرة تُستعمل الصيغ المختصرة (`I'm`، `she's`، `they're`) في أغلب الأحيان.
+
+## المصادر
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — التعريف بالنفس والوصف البسيط في مستوى A1
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — صيغ الإثبات am وis وare والاختصارات الأساسية
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — تصريف الفعل be في المضارع وصيغه المختصرة

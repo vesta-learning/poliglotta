@@ -28,3 +28,9 @@ Cambia solo la preposizione e immagina il libro. In the box è dentro, on the bo
 - `on` vale anche per superfici verticali come una parete (`on the wall`).
 
 [!TIP] Usa un’immagine mentale: scatola chiusa → **in**, piano/tavolo → **on**, spazio sotto la sedia → **under**.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Descrivere la posizione di oggetti e persone in spazi familiari a livello A1
+- [Cambridge English Grammar Profile — Prepositions of place: in, on, under (A1)](https://www.englishprofile.org/english-grammar-profile) — Preposizioni spaziali di base in (dentro), on (su una superficie) e under (sotto)
+- [Cambridge Dictionary Grammar — At, on and in (place)](https://dictionary.cambridge.org/grammar/british-grammar/at-on-and-in-place) — Uso spaziale per spazi chiusi, superfici piane o verticali e collocazione

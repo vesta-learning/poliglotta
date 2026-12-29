@@ -35,3 +35,9 @@ Verifica prima il numero del soggetto. The babies cry, ma The baby cries. Y non 
 - Con `I / you / we / they` e dopo `don't / doesn't` si conserva sempre `-y`.
 
 [!WARNING] Non scrivere *playes* né *studys*! Controlla sempre la lettera **subito prima** della `y`.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Scrivere correttamente i verbi alla 3ª persona singolare a livello A1
+- [Cambridge English Grammar Profile — Present simple: verbs ending in -y (A1)](https://www.englishprofile.org/english-grammar-profile) — Consonante + -y → -ies (studies, tries) contro vocale + -y → -ys (plays, stays)
+- [Cambridge Dictionary Grammar — Present simple (I work)](https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work) — Regola ortografica limitata alle sole frasi affermative alla 3ª persona singolare

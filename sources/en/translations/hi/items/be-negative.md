@@ -1,5 +1,5 @@
 ---
-source_hash: 6bf1a32299f19b37
+source_hash: 977e76ae8acf154b
 item: be-negative
 title: नकारात्मक be
 status: draft
@@ -35,3 +35,9 @@ status: draft
 | we / they | are not | we're / they're not | **aren't** |
 
 [!WARNING] `am` और `not` को कभी संक्षिप्त न करें (`amn't` नहीं): `I` के साथ हमेशा **`I'm not`** कहें।
+
+## स्रोत
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 स्तर पर क्रिया be के साथ सरल वाक्यों का नकार
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — नकारात्मक रूप am not, isn't, aren't और मानक संक्षिप्त रूप
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — सहायक क्रिया do के बिना not से सीधा नकार

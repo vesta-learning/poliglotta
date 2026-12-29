@@ -1,5 +1,5 @@
 ---
-source_hash: 1db7c57d3d4bec20
+source_hash: 55852362b6269abe
 item: be-questions
 title: Preguntas con be
 status: draft
@@ -34,3 +34,9 @@ Your brother equivale a he; your brothers equivale a they. Compara Is your broth
 | you / we / they | Are you / we / they …? |
 
 [!TIP] Mantén la concordancia: I am, he/she/it is, you/we/they are.
+
+## Fuentes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Preguntas cerradas y respuestas cortas en el nivel A1
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Inversión verbo-sujeto y respuestas cortas con be
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Estructura interrogativa con am, is, are sin el auxiliar do

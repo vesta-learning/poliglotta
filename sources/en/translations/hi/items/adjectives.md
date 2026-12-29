@@ -1,5 +1,5 @@
 ---
-source_hash: 61edad5c0d68b226
+source_hash: 165a63aea77c0787
 item: adjectives
 title: विशेषण की जगह
 status: draft
@@ -26,3 +26,9 @@ are के बाद भी clean का रूप वही रहता है
 - अर्थ पर ज़ोर देने के लिए विशेषण से पहले very लगाएँ। (`very cold`)
 
 [!WARNING] cold में बहुवचन का प्रत्यय न लगाएँ। *two colds days* → **two cold days**
+
+## स्रोत
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — विशेषणों के बुनियादी वर्णनात्मक प्रयोग के लिए CEFR A1 ढाँचा
+- [Cambridge English Grammar Profile — Adjectives (A1)](https://www.englishprofile.org/english-grammar-profile) — A1 स्तर पर संज्ञा से पहले और क्रिया के बाद विशेषण की स्थिति
+- [British Council LearnEnglish — Adjectives](https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/adjectives) — अंग्रेज़ी में विशेषणों का स्थान और अपरिवर्तनीय रूप

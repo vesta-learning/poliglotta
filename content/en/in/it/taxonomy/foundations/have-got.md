@@ -25,3 +25,9 @@ Usa lo stesso ausiliare nella risposta breve. Has she got a map? Yes, she has. N
 | Domanda | **Have** … **got**? | **Has** … **got**? |
 
 [!COMPARE] `I've got a car` (inglese britannico) e `I have a car` (usato ovunque) hanno lo stesso significato. Con `have` da solo le domande usano `do` (`Do you have a car?`).
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Espressione del possesso e delle caratteristiche personali a livello A1
+- [Cambridge English Grammar Profile — 'Have got' (A1)](https://www.englishprofile.org/english-grammar-profile) — Forme affermative, negative, interrogative e risposte brevi con have / has got
+- [Cambridge Dictionary Grammar — Have got and have](https://dictionary.cambridge.org/grammar/british-grammar/have-got-and-have) — Confronto d'uso tra have got (inglese britannico) e have con ausiliare do

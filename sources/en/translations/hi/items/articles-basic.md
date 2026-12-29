@@ -1,5 +1,5 @@
 ---
-source_hash: cef7cc81d6cebb90
+source_hash: 45056d95a2acf813
 item: articles-basic
 title: a या an?
 status: draft
@@ -36,3 +36,9 @@ status: draft
 [!WARNING] hour में h का उच्चारण नहीं होता, लेकिन hotel में होता है।
 
 [!COMPARE] **an** hour ↔ **a** hotel
+
+## स्रोत
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 स्तर पर निर्धारक और अनिश्चित उपपद (articles)
+- [Cambridge English Grammar Profile — Articles a/an (A1)](https://www.englishprofile.org/english-grammar-profile) — एकवचन गणनीय संज्ञाओं से पहले उच्चारण के आधार पर a और an का चयन
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — आरंभिक स्वर या व्यंजन ध्वनि का नियम

@@ -1,3 +1,26 @@
+function createFlagSvg(code,cls){
+ const shapes=typeof flagShapes!=='undefined'?flagShapes[code]:null
+ if(!shapes){
+  const fb=document.createElement('span')
+  fb.className=cls||'pg-flag-svg'
+  fb.textContent=(code||'').toUpperCase()
+  return fb
+ }
+ const ns='http://www.w3.org/2000/svg'
+ const svg=document.createElementNS(ns,'svg')
+ svg.setAttribute('viewBox','0 0 24 16')
+ svg.setAttribute('width','24')
+ svg.setAttribute('height','16')
+ svg.setAttribute('aria-hidden','true')
+ svg.setAttribute('focusable','false')
+ svg.setAttribute('class',cls||'pg-flag-svg')
+ for(const [tag,attrs] of shapes){
+  const node=document.createElementNS(ns,tag)
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v))
+  svg.append(node)
+ }
+ return svg
+}
 const languages=JSON.parse(document.getElementById('translations').textContent)
 const select=document.getElementById('ui')
 const flags={ar:'🇸🇦',de:'🇩🇪',en:'🇬🇧',es:'🇪🇸',fr:'🇫🇷',hi:'🇮🇳',it:'🇮🇹',ja:'🇯🇵',ko:'🇰🇷',nl:'🇳🇱',pl:'🇵🇱',pt:'🇵🇹',ru:'🇷🇺',tr:'🇹🇷',zh:'🇨🇳'}
@@ -62,7 +85,8 @@ function list(){
   const display=langLabel(code,t.name)
   if(!(display+' '+code).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(term))continue
   const b=document.createElement('button')
-  b.type='button';b.textContent=(flags[code]||'🌐')+' '+display
+  b.type='button'
+  b.append(createFlagSvg(code,'pg-flag-svg'),document.createTextNode(' '+display))
   b.lang=code
   if(code===document.documentElement.lang)b.setAttribute('aria-current','true')
   b.onclick=()=>{
@@ -79,7 +103,7 @@ function choose(code){
  if(!Object.hasOwn(languages,code))code='it'
  const t=languages[code]
  const display=langLabel(code,t.name)
- summary.textContent=flags[code]||'🌐'
+ summary.replaceChildren(createFlagSvg(code,'pg-flag-svg is-dock'))
  const langTip=code==='it'?'Lingua dell’interfaccia e delle spiegazioni':'Interface & explanation language'
  summary.title=langTip+': '+display
  summary.setAttribute('aria-label',langTip+': '+display)

@@ -29,3 +29,9 @@ Scambia i ruoli. She calls him → He calls her. Il soggetto cambia posto e camb
 | they | **them** |
 
 [!TIP] Dopo preposizioni come `to`, `for`, `with` o `at` usa sempre la forma complemento: *with **me***, *for **them***.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Indicare persone e cose in funzione di complemento in frasi semplici a livello A1
+- [Cambridge English Grammar Profile — Personal pronouns: object forms (A1)](https://www.englishprofile.org/english-grammar-profile) — Pronomi complemento (me, you, him, her, it, us, them) dopo verbi e preposizioni
+- [Cambridge Dictionary Grammar — Pronouns: personal (I, me, you, him, it, they, etc.)](https://dictionary.cambridge.org/grammar/british-grammar/pronouns-personal-i-me-you-him-it-they-etc) — Confronto tra pronomi soggetto e complemento e posizione nella frase

@@ -37,3 +37,9 @@ Keep the final affirmative form of be in full. Answer Are you ready? with Yes, I
 - Replace names with subject pronouns (`Mark` → `he`).
 
 [!TIP] Saying just *Yes* or *No* can sound blunt in English — repeat subject + auxiliary (**Yes, I do.** / **No, she doesn't.**).
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Replying naturally and politely to yes/no questions at A1 level
+- [Cambridge English Grammar Profile — Short answers (A1)](https://www.englishprofile.org/english-grammar-profile) — Yes/No + subject pronoun + matching auxiliary (be, do/does, can)
+- [Cambridge Dictionary Grammar — Questions: short answers](https://dictionary.cambridge.org/grammar/british-grammar/questions-short-answers) — Auxiliary echoing, pronoun substitution for names, and contracted negatives

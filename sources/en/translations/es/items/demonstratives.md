@@ -1,5 +1,5 @@
 ---
-source_hash: 03bd1558298022aa
+source_hash: 8f4fee941197eb00
 item: demonstratives
 title: ¿Cerca o lejos?
 status: draft
@@ -29,3 +29,9 @@ Cambia una sola cosa cada vez: This chair → these chairs cambia el número. Th
 - Al teléfono, preséntate con `This is...`.
 
 [!TIP] Fíjate en la vocal: `this` tiene una /ɪ/ corta (/ðɪs/), mientras que `these` tiene una /iː/ larga (/ðiːz/).
+
+## Fuentes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Referencia gramatical (A1)
+- [Cambridge English Grammar Profile — Demonstratives (A1)](https://www.englishprofile.org/english-grammar-profile) — Referencia gramatical (A1)
+- [Cambridge Dictionary Grammar — This, that, these, those](https://dictionary.cambridge.org/grammar/british-grammar/this-that-these-those) — Referencia gramatical (A1)

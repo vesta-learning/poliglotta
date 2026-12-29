@@ -28,3 +28,9 @@ Change one thing at a time. This chair → these chairs changes number. This cha
 - On the phone, introduce yourself with `This is...`.
 
 [!TIP] Watch the vowel sound: `this` has a short /ɪ/ (/ðɪs/), while `these` has a long /iː/ (/ðiːz/).
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Deictic reference to near and distant people or objects at A1 level
+- [Cambridge English Grammar Profile — Demonstratives (A1)](https://www.englishprofile.org/english-grammar-profile) — Use of this, that, these, and those by number and distance
+- [Cambridge Dictionary Grammar — This, that, these, those](https://dictionary.cambridge.org/grammar/british-grammar/this-that-these-those) — Determiner and pronoun functions of English demonstratives

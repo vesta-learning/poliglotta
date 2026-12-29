@@ -1,5 +1,5 @@
 ---
-source_hash: 363fdcd7bbe662f7
+source_hash: 61beddc3e0d45a29
 item: basic-linkers
 title: Ligando ideias
 status: draft
@@ -31,3 +31,9 @@ As duas orações contrastam. `But` introduz o contraste.
 - Use **because** para responder a `Why?`.
 
 [!COMPARE] Separe sempre `because` + oração (`because it rains`) de `because of` + substantivo (`because of the rain`).
+
+## Fontes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Conectivos lineares elementares (and, but, because) no nível A1
+- [Cambridge English Grammar Profile — Conjunctions (A1)](https://www.englishprofile.org/english-grammar-profile) — Coordenação básica e subordinação causal
+- [British Council LearnEnglish — Conjunctions: 'and', 'but', 'or', 'so', 'because'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/conjunctions-and-but-or-so-because) — Uso de and, but e because para ligar orações e ideias

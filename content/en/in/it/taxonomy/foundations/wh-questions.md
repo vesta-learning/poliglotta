@@ -30,3 +30,9 @@ Why chiede una ragione. Why do you walk? Because I like it. La risposta spiega i
 - Leggi sempre la risposta per identificare il tipo di dato richiesto.
 
 [!TIP] Coppie veloci da ricordare: `Where` ↔ luogo · `When` ↔ data/ora · `Why` ↔ `Because…`
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Chiedere informazioni specifiche su luoghi, tempi e motivi a livello A1
+- [Cambridge English Grammar Profile — Wh- questions: where, when, why (A1)](https://www.englishprofile.org/english-grammar-profile) — Ordine interrogativo: parola Wh- + ausiliare (be / do / does) + soggetto (+ verbo base)
+- [Cambridge Dictionary Grammar — Questions: wh-questions](https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions) — Corrispondenza tra where, when, why e risposte di luogo, tempo e causa

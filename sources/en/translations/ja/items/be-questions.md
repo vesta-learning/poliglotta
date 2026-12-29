@@ -1,5 +1,5 @@
 ---
-source_hash: 1db7c57d3d4bec20
+source_hash: 55852362b6269abe
 item: be-questions
 title: be 動詞の疑問文
 status: draft
@@ -36,3 +36,9 @@ Yes/No 疑問文では、`am`・`is`・`are` を主語の前に移動します�
 
 - 肯定の短い答え：`Yes, I am.` / `Yes, she is.` / `Yes, they are.`（短縮しません）
 - 否定の短い答え：`No, I'm not.` / `No, she isn't.` / `No, they aren't.`
+
+## 出典
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 レベルにおける Yes/No 疑問文と短い答え
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — be 動詞と主語の倒置および短い答え
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — 助動詞 do を使わない am、is、are の疑問文構造

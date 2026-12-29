@@ -30,3 +30,9 @@ Because introduces a clause. Because of takes a noun phrase. We stay in because 
 - Use **because** to answer `Why?`.
 
 [!COMPARE] Always separate `because` + clause (`because it rains`) from `because of` + noun (`because of the rain`).
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Elementary linear connectors (and, but, because) at A1 level
+- [Cambridge English Grammar Profile — Conjunctions (A1)](https://www.englishprofile.org/english-grammar-profile) — Basic coordination and causal subordination
+- [British Council LearnEnglish — Conjunctions: 'and', 'but', 'or', 'so', 'because'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/conjunctions-and-but-or-so-because) — Using and, but, and because to join clauses and ideas

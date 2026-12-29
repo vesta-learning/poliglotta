@@ -36,3 +36,9 @@ Confronta My friend works e My friends work. Nel primo caso la s è sul verbo, n
 - Se il soggetto è plurale (`my neighbours` → `they`), il verbo resta alla forma base.
 
 [!TIP] Spesso la `-s` sta **una sola volta**: nome singolare + verbo con `-s` (`My friend works`), oppure nome plurale con `-s` + verbo base (`My friends work`).
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Descrivere le abitudini di un'altra persona o di un singolo elemento a livello A1
+- [Cambridge English Grammar Profile — Present simple: third-person singular (A1)](https://www.englishprofile.org/english-grammar-profile) — Desinenze -s e -es alla 3ª persona singolare (inclusi goes, does, watches)
+- [Cambridge Dictionary Grammar — Present simple (I work)](https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work) — Accordo verbale con he, she, it e nomi singolari rispetto ai soggetti plurali

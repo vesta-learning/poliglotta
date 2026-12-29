@@ -10,6 +10,8 @@ questions:
   options:
   - are
   - is
+  - am
+  - be
   answer: 1
 - id: existence-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - is
   - are
+  - am
+  - be
   answer: 0
 - id: existence-0005
   difficulty: 2
@@ -64,6 +68,8 @@ questions:
   options:
   - are
   - is
+  - am
+  - be
   answer: 0
 - id: existence-0008
   difficulty: 2
@@ -91,6 +97,8 @@ questions:
   options:
   - is
   - are
+  - am
+  - be
   answer: 1
 - id: existence-0011
   difficulty: 2

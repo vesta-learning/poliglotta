@@ -1,5 +1,5 @@
 ---
-source_hash: 61edad5c0d68b226
+source_hash: 165a63aea77c0787
 item: adjectives
 title: Place de l’adjectif
 status: draft
@@ -29,3 +29,9 @@ Déplacez l’adjectif sans changer sa forme. The bags are heavy → They are he
 - Placez `very` avant un adjectif pour l’intensifier (`very cold`).
 
 [!WARNING] N’écrivez jamais *two colds days* ni *a day cold* : l’adjectif reste invariable et se place avant le nom.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Cadre CECRL A1 pour l'emploi descriptif de base des adjectifs
+- [Cambridge English Grammar Profile — Adjectives (A1)](https://www.englishprofile.org/english-grammar-profile) — Place de l'adjectif épithète et attribut au niveau A1
+- [British Council LearnEnglish — Adjectives](https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/adjectives) — Position et invariabilité des adjectifs en anglais

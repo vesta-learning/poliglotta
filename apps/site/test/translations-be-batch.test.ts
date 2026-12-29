@@ -6,9 +6,9 @@ const ROOT = resolve(import.meta.dirname, '../../..')
 const LOCALES = ['ja', 'pt', 'ar', 'zh'] as const
 const SLUGS = ['be-positive', 'be-negative', 'be-questions'] as const
 const EXPECTED_HASHES: Record<(typeof SLUGS)[number], string> = {
-  'be-positive': '251bc823124954f7',
-  'be-negative': '6bf1a32299f19b37',
-  'be-questions': '1db7c57d3d4bec20',
+  'be-positive': '5ff0fa0e673ece0b',
+  'be-negative': '977e76ae8acf154b',
+  'be-questions': '55852362b6269abe',
 }
 
 function parseFrontmatter(md: string): Record<string, string> {

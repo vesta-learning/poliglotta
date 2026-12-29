@@ -36,3 +36,9 @@ Compare My friend works and My friends work. In the first sentence the verb take
 - If the subject is plural (`my neighbours` → `they`), keep the base verb.
 
 [!TIP] Notice the balance: singular noun + `-s` verb (`My friend works`), vs plural `-s` noun + base verb (`My friends work`).
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Talking about another person's routine or a single thing's state at A1 level
+- [Cambridge English Grammar Profile — Present simple: third-person singular (A1)](https://www.englishprofile.org/english-grammar-profile) — Third-person singular endings -s and -es (including goes, does, watches)
+- [Cambridge Dictionary Grammar — Present simple (I work)](https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work) — Subject agreement with he, she, it, and singular nouns vs plural subjects

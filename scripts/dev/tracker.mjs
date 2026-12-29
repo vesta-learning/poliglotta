@@ -2,6 +2,7 @@
 // Progress & translation tracker generator for Poliglotta.
 // Zero external dependencies — uses Node's built-in node:sqlite (DatabaseSync).
 
+import {indexItemTasks} from './item-tasks.mjs'
 import {loadTasks} from './kanban.mjs'
 import { replaceGeneratedFiles } from './atomic-files.mjs'
 import { createHash } from 'node:crypto'
@@ -773,6 +774,10 @@ function renderScorecard({
     }
     lines.push('')
   }
+  lines.push('## Individual Kanban cards')
+  lines.push('')
+  lines.push('Open the item queue in the roadmap or query `item_kanban` for one row per two-option question, missing lesson citation or outstanding translation. The `kanban` view includes milestones without duplicating linked review IDs.')
+  lines.push('')
   lines.push('## Querying `docs/tracker.sqlite`')
   lines.push('')
   lines.push('Contributors and agents can query the live SQLite tracker directly in one command:')
@@ -861,7 +866,8 @@ function runSync() {
   const itemSummary = summarizeItemTranslations(itemTranslations.rows, locales)
   const enrichmentRows = scanLessonEnrichment()
   const moduleRows = scanLevelModules()
-  const questionStats = collectCourseQuestionStats(ROOT)
+  const binary=[]
+  const questionStats = collectCourseQuestionStats(ROOT,(...row)=>binary.push(row))
 
   const enA1Rows = enrichmentRows.filter((r) => r.language === 'en' && r.level === 'A1')
   const enAllRows = enrichmentRows.filter((r) => r.language === 'en')
@@ -960,6 +966,7 @@ function runSync() {
             row.updated_at,
           )
         }
+        indexItemTasks(db,ROOT,binary,enrichmentRows)
         for (const row of enrichmentRows) {
           insEnrich.run(
             row.language,

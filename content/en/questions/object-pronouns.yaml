@@ -10,6 +10,8 @@ questions:
   options:
   - he
   - him
+  - his
+  - she
   answer: 1
 - id: object-pronouns-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - him
   - he
+  - she
+  - they
   answer: 0
 - id: object-pronouns-0005
   difficulty: 2
@@ -64,6 +68,8 @@ questions:
   options:
   - them
   - they
+  - their
+  - he
   answer: 0
 - id: object-pronouns-0008
   difficulty: 2
@@ -91,6 +97,8 @@ questions:
   options:
   - they
   - them
+  - their
+  - she
   answer: 1
 - id: object-pronouns-0011
   difficulty: 2

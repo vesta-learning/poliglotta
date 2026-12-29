@@ -1,5 +1,5 @@
 ---
-source_hash: 0005a8c2bbd90866
+source_hash: aaa2b8456b80c0e4
 item: continuous
 title: Acciones en curso
 status: draft
@@ -30,3 +30,9 @@ No todas las consonantes finales se duplican: sit → sitting y swim → swimmin
 - Pregunta: coloca `be` antes del sujeto (`Are you reading?`).
 
 [!WARNING] Nunca omitas el auxiliar `be`: *She working now* es incorrecto — escribe **She is working now**.
+
+## Fuentes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Referencia gramatical (A1)
+- [Cambridge English Grammar Profile — Present continuous (A1)](https://www.englishprofile.org/english-grammar-profile) — Referencia gramatical (A1)
+- [British Council LearnEnglish — Present continuous](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/present-continuous) — Referencia gramatical (A1)

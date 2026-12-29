@@ -1,5 +1,5 @@
 ---
-source_hash: 6bf1a32299f19b37
+source_hash: 977e76ae8acf154b
 item: be-negative
 title: be의 부정문
 status: draft
@@ -35,3 +35,9 @@ status: draft
 | we / they | are not | we're / they're not | **aren't** |
 
 [!WARNING] `am`과 `not`은 절대 합쳐 줄이지 마세요(`amn't` 불가). `I`와 함께는 항상 **`I'm not`**이라고 씁니다.
+
+## 출처
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 수준의 be동사 단순 절 부정하기
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — 부정형 am not, isn't, aren't 및 표준 축약형
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — 조동사 do 없이 not을 직접 쓰는 부정 방식

@@ -35,3 +35,9 @@ Check the subject first. The babies cry, but The baby cries. Keep y when the ver
 - With `I / you / we / they` and after `don't / doesn't`, always keep `-y`.
 
 [!WARNING] Never write *playes* or *studys*! Always check the single letter **right before** `y`.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Spelling third-person singular verbs accurately in routine descriptions at A1 level
+- [Cambridge English Grammar Profile — Present simple: verbs ending in -y (A1)](https://www.englishprofile.org/english-grammar-profile) — Consonant + -y → -ies (studies, tries) vs vowel + -y → -ys (plays, stays)
+- [Cambridge Dictionary Grammar — Present simple (I work)](https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work) — Present simple spelling rules restricted to positive third-person singular verbs

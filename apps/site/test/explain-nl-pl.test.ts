@@ -2,9 +2,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const SLUGS = [
-  { slug: 'be-positive', hash: '251bc823124954f7' },
-  { slug: 'be-negative', hash: '6bf1a32299f19b37' },
-  { slug: 'be-questions', hash: '1db7c57d3d4bec20' },
+  { slug: 'be-positive', hash: '5ff0fa0e673ece0b' },
+  { slug: 'be-negative', hash: '977e76ae8acf154b' },
+  { slug: 'be-questions', hash: '55852362b6269abe' },
 ]
 const LOCALES = ['nl', 'pl'] as const
 

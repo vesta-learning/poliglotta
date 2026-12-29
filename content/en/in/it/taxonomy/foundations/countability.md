@@ -28,3 +28,9 @@ Conta ciò che precede of. One glass of water is enough. Two glasses of water ar
 - Per contarli usa un’unità di misura (`a slice of bread`, `a glass of water`).
 
 [!WARNING] Attenzione ai falsi amici per gli italiani: `advice`, `information` e `furniture` in inglese sono **non numerabili** (mai *advices* o *informations*).
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Riferimento a quantità, cibi e oggetti comuni a livello A1
+- [Cambridge English Grammar Profile — Countable and uncountable nouns (A1)](https://www.englishprofile.org/english-grammar-profile) — Distinzione tra nomi numerabili e non numerabili e accordo verbale
+- [British Council LearnEnglish — Nouns: countable and uncountable](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/nouns-countable-and-uncountable) — Uso di a/an, plurali e partitivi di misura con nomi non numerabili

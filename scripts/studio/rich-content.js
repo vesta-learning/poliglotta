@@ -32,7 +32,7 @@ export function isSafeMediaUrl(url) {
 
 export function renderInline(parent, text) {
   const input = String(text ?? '')
-  const pattern = /(\*\*[^*\n]+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g
+  const pattern = /(\[[^\]\n]+\]\([^)\s]+\)|\*\*[^*\n]+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g
   let last = 0
   let match
   while ((match = pattern.exec(input)) !== null) {
@@ -41,7 +41,21 @@ export function renderInline(parent, text) {
     }
     const token = match[0]
     let el
-    if (token.startsWith('**') && token.endsWith('**')) {
+    if (token.startsWith('[')) {
+      const linkMatch = /^\[([^\]\n]+)\]\(([^)\s]+)\)$/.exec(token)
+      if (linkMatch && isSafeMediaUrl(linkMatch[2])) {
+        el = document.createElement('a')
+        el.className = 'pg-inline-link'
+        el.href = linkMatch[2].trim()
+        el.textContent = linkMatch[1]
+        if (el.href.startsWith('https://')) {
+          el.target = '_blank'
+          el.rel = 'noopener noreferrer'
+        }
+      } else {
+        el = document.createTextNode(token)
+      }
+    } else if (token.startsWith('**') && token.endsWith('**')) {
       el = document.createElement('strong')
       el.textContent = token.slice(2, -2)
     } else if (token.startsWith('*') && token.endsWith('*')) {

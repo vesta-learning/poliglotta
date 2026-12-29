@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: Les formes de be au présent
 status: draft
@@ -34,3 +34,9 @@ En lisant, développe les contractions : I'm = I am, she's = she is, we're = we 
 | you / we / they | are |
 
 [!TIP] Respecte l’accord : I am, he/she/it is, you/we/they are.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Présentations personnelles et descriptions simples au niveau A1
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Formes affirmatives am, is, are et contractions de base
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Conjugaison au présent et formes contractées de be

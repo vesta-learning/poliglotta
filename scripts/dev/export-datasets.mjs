@@ -149,14 +149,7 @@ const formatBytes = (bytes) => {
 
 const formatNumber = (n) => Number(n).toLocaleString('en-US')
 
-function extractEmbeddedData(html, sourcePath) {
-  const marker = '<script type="application/json" id="data">'
-  const start = html.indexOf(marker)
-  if (start === -1) throw new Error(`Missing embedded data block in ${sourcePath}`)
-  const end = html.indexOf('</script>', start + marker.length)
-  if (end === -1) throw new Error(`Unterminated embedded data block in ${sourcePath}`)
-  return JSON.parse(html.slice(start + marker.length, end))
-}
+import {readStudioData} from './read-studio-data.mjs'
 
 function normalizeLevel(level, data, generatedAt) {
   const chapterOrder = []
@@ -207,7 +200,7 @@ function normalizeLevel(level, data, generatedAt) {
   const exam = []
   for (const { slug } of data.path) {
     const items = data.exam[slug] || []
-    items.forEach(([prompt, answer, alternative], index) => {
+    items.forEach(([prompt, answer, ...alternatives], index) => {
       const id = `${slug}-exam-${index}`
       const fb = data.feedback?.[id] || null
       exam.push({
@@ -217,7 +210,7 @@ function normalizeLevel(level, data, generatedAt) {
         scope: index < 2 ? 'chapter' : 'final',
         prompt,
         answer,
-        alternative,
+        alternative: alternatives[0] || null,
         feedback_it: fb?.it || null,
         feedback_en: fb?.en || null,
       })
@@ -870,8 +863,7 @@ export async function exportDatasets(root = '.') {
 
   for (const level of LEVELS) {
     const htmlPath = join(distDir, 'en', level.toLowerCase(), 'index.html')
-    const html = await readFile(htmlPath, 'utf8')
-    const data = extractEmbeddedData(html, htmlPath)
+    const data = readStudioData(htmlPath)
     if (!curriculum.length && Array.isArray(data.curriculum)) {
       curriculum = data.curriculum
     }

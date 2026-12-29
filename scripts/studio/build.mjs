@@ -25,6 +25,7 @@ import {exportLeaderboardPage} from '../dev/leaderboard-page.mjs'
 import {exportLeaguesPage} from '../dev/leagues-page.mjs'
 import {exportHubPages} from '../dev/hub-pages.mjs'
 import {exportAccessibilityPage} from '../dev/accessibility-page.mjs'
+import { existsSync, readFileSync } from 'node:fs'
 import { readFile, readdir, mkdir, writeFile, rename, rm, lstat, copyFile, link } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { caricaCorso } from '@poliglotta/content'
@@ -208,8 +209,8 @@ for (const row of curriculum) {
     const {prompt,answer,alternative,it,en}=scenario
     record(row,slug+'-scenario','Situazione',{prompt,answer,alternative,it,en})
   }
-  data.exam[slug].forEach(([prompt,answer,alternative],i)=>
-    record(row,slug+'-exam-'+i,i<2?'Capitolo':'Finale',{prompt,answer,alternative,...data.examNotes[slug+'-exam-'+i]}))
+  data.exam[slug].forEach(([prompt,answer,...alternatives],i)=>
+    record(row,slug+'-exam-'+i,i<2?'Capitolo':'Finale',{prompt,answer,alternative:alternatives.join(' · '),...data.examNotes[slug+'-exam-'+i]}))
 }
 if (records.length!==new Set(records.map(r=>r.id)).size) throw Error('Duplicate review ID')
 const portal = await build({entryPoints:['scripts/studio/portal.js'],bundle:true,write:false})
@@ -222,9 +223,11 @@ const cssHash = createHash('sha256').update(studioCss).digest('hex').slice(0, 12
 const jsHash = createHash('sha256').update(studioClientBundle).digest('hex').slice(0, 12)
 const studioCssFile = 'studio.' + cssHash + '.css'
 const studioJsFile = 'studio-client.' + jsHash + '.js'
+const studioDataFiles = new Map()
+const vocabularyAssets = new Map()
 await mkdir('dist/assets', { recursive: true })
 for (const entry of await readdir('dist/assets')) {
-  if (/^studio(?:-client)?\.[a-f0-9]+\.(?:css|js)$/.test(entry) && entry !== studioCssFile && entry !== studioJsFile) {
+  if (/^studio(?:-client|-data|-vocabulary|-explain-[a-z0-9-]+)?\.[a-f0-9]+\.(?:css|js|json)$/.test(entry) && entry !== studioCssFile && entry !== studioJsFile) {
     await rm('dist/assets/' + entry, { force: true })
   }
 }
@@ -237,16 +240,31 @@ const pageHtml = (await read('scripts/studio/page.html')).replace('<!--BRAND-->'
 const template = pageHtml
   .replace('/*CSS*/', () => studioCss)
   .replace('/*THEME*/', () => themeInit)
-const fileAssetBootstrap =
-  ";(function(){if(location.protocol!=='file:')return;var l=document.getElementById('pg-studio-css');if(l)l.href='../../assets/" +
-  studioCssFile +
-  "';var s=document.createElement('script');s.src='../../assets/" +
-  studioJsFile +
-  "';s.defer=true;document.head.appendChild(s)})()"
+const fileAssetBootstrap = `
+;(function(){
+  if(location.protocol!=='file:')return
+  const prefix=['grammar','vocabulary','listening','assessments'].includes(location.pathname.split('/').at(-2))?'../../../':'../../'
+  document.getElementById('pg-studio-css').href=prefix+'assets/${studioCssFile}'
+  document.addEventListener('DOMContentLoaded',function(){
+    const dataEl=document.getElementById('pg-studio-data')
+    if(dataEl){
+      const src=dataEl.getAttribute('src')||''
+      const file=src.split('/').pop()
+      if(file){
+        const ds=document.createElement('script')
+        ds.src=prefix+'assets/'+file
+        document.head.appendChild(ds)
+      }
+    }
+    const script=document.createElement('script')
+    script.src=prefix+'assets/${studioJsFile}'
+    document.head.appendChild(script)
+  },{once:true})
+})()`
 const distTemplate = pageHtml
   .replace('<style>/*CSS*/</style>', () => '<link id="pg-studio-css" rel="stylesheet" href="/assets/' + studioCssFile + '">')
   .replace('/*THEME*/', () => themeInit + fileAssetBootstrap)
-  .replace('<script>/*CLIENT*/</script>', () => '<script id="pg-studio-js" src="/assets/' + studioJsFile + '"></script>')
+  .replace('<script>/*CLIENT*/</script>', () => '<script id="pg-studio-js" src="/assets/' + studioJsFile + '" defer></script>')
 const portalTemplate = pageHtml
   .replace('/*CSS*/', () => studioCss + '\n' + portalCss)
   .replace('/*THEME*/', () => themeInit)
@@ -254,20 +272,88 @@ const exerciseIndex=[...records.map(r=>({...r,course:'en'})),...german.records.m
   .filter(r=>r.type==='Pratica'||r.type==='Capitolo'||r.type==='Finale')
   .filter(r=>!r.id.endsWith('-check'))
   .map(({id,slug,level,course})=>({id,slug,level,course}))
+function parseTranslationDraft(md, fallbackLocale) {
+  const normalized = String(md || '').replace(/\r\n/g, '\n')
+  const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(normalized)
+  const meta = {}
+  let corpo = normalized.trim()
+  if (match) {
+    corpo = match[2].trim()
+    for (const line of match[1].split('\n')) {
+      const idx = line.indexOf(':')
+      if (idx > 0) meta[line.slice(0, idx).trim()] = line.slice(idx + 1).trim()
+    }
+  }
+  if (!corpo) return null
+  return {
+    title: meta.title || '',
+    status: meta.status || 'draft',
+    dir: meta.dir === 'rtl' || fallbackLocale === 'ar' ? 'rtl' : 'ltr',
+    corpo,
+  }
+}
+function buildExplainAssets(course, level, pathRows) {
+  if (course !== 'en') return {}
+  const assets = {}
+  const lvlLower = String(level).toLowerCase()
+  for (const locale of Object.keys(allLocales)) {
+    if (locale === 'it' || locale === 'en') continue
+    const entries = {}
+    for (const { slug } of pathRows) {
+      const primary = `content/en/in/${locale}/items/${slug}.md`
+      const draft = `sources/en/translations/${locale}/items/${slug}.md`
+      const file = existsSync(primary) ? primary : existsSync(draft) ? draft : ''
+      if (!file) continue
+      const parsed = parseTranslationDraft(readFileSync(file, 'utf8'), locale)
+      if (parsed) entries[slug] = parsed
+    }
+    if (!Object.keys(entries).length) continue
+    const text = JSON.stringify(entries)
+    const hash = createHash('sha256').update(text).digest('hex').slice(0, 12)
+    const name = `studio-explain-${lvlLower}-${locale}.${hash}.json`
+    studioDataFiles.set(name, text)
+    assets[locale] = name
+  }
+  return assets
+}
 function renderStudioPage(courseData,level,useExternalAssets=false){
   const courseTitle=courseData.courseMeta?.native||'English'
   const enriched={...courseData,localeUi,levelModules:getLevelModules(courseData.course||'en',level),allVocabulary:getCourseVocabularyIndex(courseData.course||'en')}
   enriched.clips=process.env.POLIGLOTTA_ESPEAK==='1'?buildClips(enriched):{}
+  if(useExternalAssets){
+    const course=courseData.course||'en'
+    if(!vocabularyAssets.has(course)){
+      const text=JSON.stringify(enriched.allVocabulary)
+      const name='studio-vocabulary.'+createHash('sha256').update(text).digest('hex').slice(0,12)+'.js'
+      vocabularyAssets.set(course,name)
+      studioDataFiles.set(name,'window.__PG_VOCABULARY__='+text+';')
+    }
+    enriched.vocabularyAsset=vocabularyAssets.get(course)
+    delete enriched.allVocabulary
+    const explainAssets=buildExplainAssets(course,level,courseData.path||[])
+    if(Object.keys(explainAssets).length)enriched.explainAssets=explainAssets
+  }
+  const dataText=JSON.stringify(enriched).replaceAll('<','\\u003c')
+  const dataHash=createHash('sha256').update(dataText).digest('hex').slice(0,12)
+  const dataFile='studio-data.'+dataHash+'.js'
+  if(useExternalAssets)studioDataFiles.set(dataFile,'window.__PG_STUDIO_DATA__='+dataText+';')
   const base=useExternalAssets?distTemplate:template
   return base
     .replace('<a class="languages" href="../index.html">English</a>',()=>'<a class="languages" href="../index.html">'+courseTitle+'</a>')
-    .replace('/*DATA*/',()=>JSON.stringify(enriched).replaceAll('<','\\u003c'))
+    .replace('<script type="application/json" id="data">/*DATA*/</script>',()=>useExternalAssets?'<script id="pg-studio-data" src="/assets/'+dataFile+'" defer></script>':'<script type="application/json" id="data">'+dataText+'</script>')
     .replace('/*CLIENT*/',()=>studioClientBundle.replaceAll('</script','<\\/script'))
     .replace('Poliglotta · English A1','Poliglotta · '+courseTitle+' '+level)
 }
+
 // Serve direct section URLs even on static hosts that fall back to the landing
 // page for unknown paths. Reuse identical bytes locally and in content-addressed uploads.
 async function writeLevelEntries(dir,html){
+  for(const [name,content] of studioDataFiles){
+    const tmp='dist/assets/'+name+'.'+process.pid+'.tmp'
+    await writeFile(tmp,content)
+    await rename(tmp,'dist/assets/'+name)
+    studioDataFiles.delete(name)
+  }
   await mkdir(dir,{recursive:true})
   const index=dir+'/index.html'
   await writeFile(index,html)
@@ -279,6 +365,7 @@ async function writeLevelEntries(dir,html){
       .replace(/(href|src)="\.\.\/\.\.\//g,'$1="../../../')
       .replace(/(href|src)="\.\.\/index\.html"/g,'$1="../../index.html"'))
     .join('')
+    .replaceAll('src="../../assets/studio-data.', 'src="../../../assets/studio-data.')
   for(const section of ['grammar','vocabulary','listening','assessments']){
     const folder=dir+'/'+section
     await mkdir(folder,{recursive:true})

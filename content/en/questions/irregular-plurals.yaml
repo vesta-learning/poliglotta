@@ -10,6 +10,8 @@ questions:
   options:
   - childs
   - children
+  - child
+  - childrens
   answer: 1
 - id: irregular-plurals-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - children
   - childs
+  - child
+  - childrens
   answer: 0
 - id: irregular-plurals-0005
   difficulty: 2
@@ -65,6 +69,8 @@ questions:
   options:
   - feet
   - foots
+  - foot
+  - feets
   answer: 0
 - id: irregular-plurals-0008
   difficulty: 2
@@ -92,6 +98,8 @@ questions:
   options:
   - foots
   - feet
+  - feets
+  - footes
   answer: 1
 - id: irregular-plurals-0011
   difficulty: 2

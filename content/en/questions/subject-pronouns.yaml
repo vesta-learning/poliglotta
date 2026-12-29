@@ -10,6 +10,8 @@ questions:
   options:
   - They
   - We
+  - Us
+  - He
   answer: 1
 - id: subject-pronouns-0002
   difficulty: 1
@@ -20,6 +22,8 @@ questions:
   options:
   - We
   - They
+  - Us
+  - She
   answer: 0
 - id: subject-pronouns-0003
   difficulty: 2
@@ -38,6 +42,8 @@ questions:
   options:
   - We
   - They
+  - Us
+  - It
   answer: 0
 - id: subject-pronouns-0005
   difficulty: 1
@@ -48,6 +54,8 @@ questions:
   options:
   - They
   - We
+  - Them
+  - He
   answer: 0
 - id: subject-pronouns-0006
   difficulty: 1
@@ -58,6 +66,8 @@ questions:
   options:
   - We
   - They
+  - Them
+  - She
   answer: 1
 - id: subject-pronouns-0007
   difficulty: 2
@@ -76,6 +86,8 @@ questions:
   options:
   - We
   - They
+  - Them
+  - He
   answer: 1
 - id: subject-pronouns-0009
   difficulty: 1
@@ -86,6 +98,8 @@ questions:
   options:
   - They
   - It
+  - We
+  - Its
   answer: 1
 - id: subject-pronouns-0010
   difficulty: 1
@@ -96,6 +110,8 @@ questions:
   options:
   - It
   - They
+  - We
+  - Its
   answer: 0
 - id: subject-pronouns-0011
   difficulty: 2
@@ -114,6 +130,8 @@ questions:
   options:
   - It
   - They
+  - We
+  - Its
   answer: 0
 - id: subject-pronouns-0013
   difficulty: 1
@@ -124,6 +142,8 @@ questions:
   options:
   - She
   - Her
+  - They
+  - Hers
   answer: 0
 - id: subject-pronouns-0014
   difficulty: 1
@@ -134,6 +154,8 @@ questions:
   options:
   - Her
   - She
+  - They
+  - Hers
   answer: 1
 - id: subject-pronouns-0015
   difficulty: 2
@@ -152,6 +174,8 @@ questions:
   options:
   - Her
   - She
+  - They
+  - Hers
   answer: 1
 - id: subject-pronouns-0017
   difficulty: 2
@@ -273,7 +297,11 @@ questions:
   status: draft
   type: mcq
   prompt: "Maya and I share a flat. ___ cook together."
-  options: ["They", "We"]
+  options:
+  - They
+  - We
+  - Us
+  - She
   answer: 1
 - id: subject-pronouns-0030
   difficulty: 2
@@ -281,7 +309,11 @@ questions:
   status: draft
   type: mcq
   prompt: "The keys are on the shelf. ___ are yours."
-  options: ["They", "It"]
+  options:
+  - They
+  - It
+  - Them
+  - Its
   answer: 0
 - id: subject-pronouns-0031
   difficulty: 2
@@ -289,7 +321,11 @@ questions:
   status: draft
   type: mcq
   prompt: "My uncle is a pilot. ___ flies to Spain."
-  options: ["He", "Him"]
+  options:
+  - He
+  - Him
+  - His
+  - They
   answer: 0
 - id: subject-pronouns-0032
   difficulty: 2
@@ -297,5 +333,9 @@ questions:
   status: draft
   type: mcq
   prompt: "This scarf is soft. ___ is made of wool."
-  options: ["They", "It"]
+  options:
+  - They
+  - It
+  - Its
+  - We
   answer: 1

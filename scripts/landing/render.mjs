@@ -2,6 +2,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { PLACEMENT_STRINGS } from './placement-i18n.js'
 import { join } from 'node:path'
 import { LOGO_INNER } from '../ui/brand.mjs'
+import { FLAG_SHAPES } from '../ui/flag-icons.js'
 import { COURSE_CATALOG, renderCourseSwitcherHtml } from '../ui/courses.mjs'
 import { buildSiteFooterLinks, escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
 import { API_LABELS, CONTRIBUTE_LABELS, LICENSE_LABELS, PROJECT_LABELS, RESOURCES_LABELS, RULES_LABELS } from '../ui/footer-copy.mjs'
@@ -227,11 +228,11 @@ export async function landing(root, section = false, counts = null, course = 'en
     '</select></label></div></header><main id="main-content" tabindex="-1">' +
     body +
     '</main>' +
-    '<div id="progress-actions" class="footer-actions"></div>' +
     footer +
     '<script type="application/json" id="translations">' +
     JSON.stringify(locales).replaceAll('<', '\\u003c') +
     '</script><script>' +
+    'const flagShapes=' + JSON.stringify(FLAG_SHAPES) + ';\n' +
     (await read('scripts/landing/language.js')) +
     '\n' +
     'const placementLabels='+JSON.stringify(Object.fromEntries(Object.entries(PLACEMENT_STRINGS).map(([k,v])=>[k,v[isDe?'titleDe':'titleEn']])))+';\n'+

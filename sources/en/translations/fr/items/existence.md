@@ -1,5 +1,5 @@
 ---
-source_hash: f52b14b23f741e56
+source_hash: 9a56da279b04001a
 item: existence
 title: There is et there are
 status: draft
@@ -30,3 +30,9 @@ Réponds à Is there a lift? par Yes, there is ou No, there isn't. Pour plusieur
 - Ne contracte jamais une réponse courte affirmative (`Yes, there is`, pas *Yes, there's*).
 
 [!TIP] Distingue `There is` (introduire l’existence) de `It is` (identifier ou décrire quelque chose de déjà connu).
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Référence grammaticale (A1)
+- [Cambridge English Grammar Profile — 'There is / there are' (A1)](https://www.englishprofile.org/english-grammar-profile) — Référence grammaticale (A1)
+- [Cambridge Dictionary Grammar — There is / there are](https://dictionary.cambridge.org/grammar/british-grammar/there-is-there-are) — Référence grammaticale (A1)

@@ -29,3 +29,9 @@ Confronta una domanda neutra e un’offerta. Is there any juice? chiede se c’�
 - Con un singolo oggetto numerabile usa `a / an`, non `some` (`a carrot`).
 
 [!COMPARE] Chiedi `Do you have any sugar?` per informarti, ma offri `Would you like some sugar?` quando ti aspetti un *sì*.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Parlare di quantità indefinite, cibi e offerte cortesi a livello A1
+- [Cambridge English Grammar Profile — Determiners: some and any (A1)](https://www.englishprofile.org/english-grammar-profile) — Uso di some in frasi affermative/offerte e di any in negative e domande neutre
+- [Cambridge Dictionary Grammar — Some and any](https://dictionary.cambridge.org/grammar/british-grammar/some-and-any) — Impiego con nomi plurali numerabili e non numerabili rispetto a a/an al singolare

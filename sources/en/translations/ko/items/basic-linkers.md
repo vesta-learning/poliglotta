@@ -1,5 +1,5 @@
 ---
-source_hash: 363fdcd7bbe662f7
+source_hash: 61beddc3e0d45a29
 item: basic-linkers
 title: 생각 연결하기
 status: draft
@@ -27,3 +27,9 @@ but 뒤에 마음에 들지 않는 점이 나옵니다.
 - because of 뒤에는 명사나 명사구가 옵니다.
 
 [!COMPARE] We stay in **because it rains**. ↔ We stay in **because of the rain**.
+
+## 출처
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 수준의 기초 연결어(and, but, because)
+- [Cambridge English Grammar Profile — Conjunctions (A1)](https://www.englishprofile.org/english-grammar-profile) — 기본 대등 접속과 이유를 나타내는 종속 접속
+- [British Council LearnEnglish — Conjunctions: 'and', 'but', 'or', 'so', 'because'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/conjunctions-and-but-or-so-because) — and, but, because를 사용한 절과 생각 연결

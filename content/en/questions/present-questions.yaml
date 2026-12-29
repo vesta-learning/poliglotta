@@ -10,6 +10,8 @@ questions:
   options:
   - Do
   - Does
+  - Is
+  - Are
   answer: 1
 - id: present-questions-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - Does
   - Do
+  - Is
+  - Are
   answer: 0
 - id: present-questions-0005
   difficulty: 1
@@ -47,6 +51,8 @@ questions:
   options:
   - Do
   - Does
+  - Are
+  - Is
   answer: 0
 - id: present-questions-0006
   difficulty: 2
@@ -74,6 +80,8 @@ questions:
   options:
   - Does
   - Do
+  - Are
+  - Is
   answer: 1
 - id: present-questions-0009
   difficulty: 1
@@ -84,6 +92,8 @@ questions:
   options:
   - plays
   - play
+  - playing
+  - played
   answer: 1
 - id: present-questions-0010
   difficulty: 2
@@ -111,6 +121,8 @@ questions:
   options:
   - play
   - plays
+  - playing
+  - played
   answer: 0
 - id: present-questions-0013
   difficulty: 1
@@ -121,6 +133,8 @@ questions:
   options:
   - go
   - goes
+  - going
+  - went
   answer: 0
 - id: present-questions-0014
   difficulty: 2
@@ -148,6 +162,8 @@ questions:
   options:
   - goes
   - go
+  - going
+  - went
   answer: 1
 - id: present-questions-0017
   difficulty: 2

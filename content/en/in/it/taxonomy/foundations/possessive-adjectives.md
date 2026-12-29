@@ -32,3 +32,9 @@ Its indica il possessore. It's abbrevia it is oppure it has. The dog likes its b
 - Non mettere mai `the` davanti a un aggettivo possessivo (`my book`, non *the my book*).
 
 [!WARNING] Non confondere **its** (possessivo, senza apostrofo) con **it's** (`it is` / `it has`), né **their** con **they're**.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Indicare possesso e relazioni familiari o personali a livello A1
+- [Cambridge English Grammar Profile — Possessive determiners (A1)](https://www.englishprofile.org/english-grammar-profile) — Aggettivi possessivi (my, your, his, her, its, our, their) concordati col possessore
+- [Cambridge Dictionary Grammar — Possessives: adjectives](https://dictionary.cambridge.org/grammar/british-grammar/possessives-adjectives) — Uso senza articolo e distinzione tra its e it's oppure their e they're

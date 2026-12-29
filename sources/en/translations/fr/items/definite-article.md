@@ -1,5 +1,5 @@
 ---
-source_hash: 6d2d41f21be2bab8
+source_hash: 971f951e07b8fc73
 item: definite-article
 title: De a/an à the
 status: draft
@@ -34,3 +34,9 @@ Même la première mention peut prendre the lorsque la chose est évidente. Clos
 - **Mia:** Thanks! **The** orange is for my lunch.
 
 [!COMPARE] **A bag** introduit un sac ; **an orange** une orange commençant par un son voyelle. **The bag** et **the orange** renvoient à ces mêmes objets désormais connus des deux interlocuteurs.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Référence grammaticale (A1)
+- [Cambridge English Grammar Profile — Definite article 'the' (A1)](https://www.englishprofile.org/english-grammar-profile) — Référence grammaticale (A1)
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — Référence grammaticale (A1)

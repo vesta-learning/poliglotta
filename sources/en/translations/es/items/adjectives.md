@@ -1,5 +1,5 @@
 ---
-source_hash: 61edad5c0d68b226
+source_hash: 165a63aea77c0787
 item: adjectives
 title: Posición del adjetivo
 status: draft
@@ -29,3 +29,9 @@ Mueve el adjetivo sin cambiar su forma. The bags are heavy → They are heavy ba
 - Coloca `very` delante de un adjetivo para intensificarlo (`very cold`).
 
 [!WARNING] Nunca escribas *two colds days* ni *a day cold*: el adjetivo se mantiene invariable y va delante del sustantivo.
+
+## Fuentes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Marco MCER A1 para el uso descriptivo básico de adjetivos
+- [Cambridge English Grammar Profile — Adjectives (A1)](https://www.englishprofile.org/english-grammar-profile) — Posición atributiva y predicativa del adjetivo en el nivel A1
+- [British Council LearnEnglish — Adjectives](https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/adjectives) — Posición e invariabilidad de los adjetivos en inglés

@@ -1,5 +1,5 @@
 ---
-source_hash: 363fdcd7bbe662f7
+source_hash: 61beddc3e0d45a29
 item: basic-linkers
 title: विचार जोड़ना
 status: draft
@@ -27,3 +27,9 @@ but के बाद हम बताते हैं कि हमें क्
 - because of के बाद संज्ञा या संज्ञा पदबंध आता है।
 
 [!COMPARE] We stay in **because it rains**. ↔ We stay in **because of the rain**.
+
+## स्रोत
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 स्तर पर सरल योजक (and, but, because)
+- [Cambridge English Grammar Profile — Conjunctions (A1)](https://www.englishprofile.org/english-grammar-profile) — बुनियादी संयोजन और कारण बताने वाले उपवाक्य
+- [British Council LearnEnglish — Conjunctions: 'and', 'but', 'or', 'so', 'because'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/conjunctions-and-but-or-so-because) — उपवाक्यों और विचारों को जोड़ने के लिए and, but और because का उपयोग

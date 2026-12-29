@@ -1,5 +1,5 @@
 ---
-source_hash: 6bf1a32299f19b37
+source_hash: 977e76ae8acf154b
 item: be-negative
 title: Отрицание с be
 status: draft
@@ -35,3 +35,9 @@ status: draft
 | we / they | are not | we're / they're not | **aren't** |
 
 [!WARNING] Никогда не сокращайте `am` и `not` вместе (`amn't`): с `I` всегда говорите **`I'm not`**.
+
+## Источники
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Отрицание простых предложений с глаголом be на уровне A1
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Отрицательные формы am not, isn't, aren't и стандартные сокращения
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Прямое отрицание с not без вспомогательного глагола do

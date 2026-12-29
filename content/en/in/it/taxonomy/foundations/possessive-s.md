@@ -28,3 +28,9 @@ Con un plurale irregolare che non finisce in s, aggiungi ’s. The children's ro
 - Non usare `’s` solo perché un nome è plurale: `two books`, non *two book's*.
 
 [!COMPARE] In italiano dici *la bici di Sam*; in inglese metti il proprietario davanti: **Sam's bike**.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Esprimere il possesso con nomi propri e sostantivi a livello A1
+- [Cambridge English Grammar Profile — Possessive 's (A1)](https://www.englishprofile.org/english-grammar-profile) — Ordine possessore + 's (singolare) o solo apostrofo (plurale in -s) davanti al nome
+- [Cambridge Dictionary Grammar — Possessives: nouns](https://dictionary.cambridge.org/grammar/british-grammar/possessives-nouns) — Posizione dell'apostrofo nel genitivo sassone per possessori singolari e plurali

@@ -49,3 +49,9 @@ In **I am at home**, the word **I** tells you who is at home. In a statement lik
 *Leo and I play tennis. ___ play on Fridays.*
 
 [!NOTE] **We**. The speaker plays with Leo. For *Leo and Mia*, use **they**.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Identifying speakers and subjects in simple statements at A1 level
+- [Cambridge English Grammar Profile — Personal pronouns: subject forms (A1)](https://www.englishprofile.org/english-grammar-profile) — Subject pronouns (I, you, he, she, it, we, they) placed before the verb
+- [Cambridge Dictionary Grammar — Pronouns: personal (I, me, you, him, it, they, etc.)](https://dictionary.cambridge.org/grammar/british-grammar/pronouns-personal-i-me-you-him-it-they-etc) — Number and gender distinction (he, she, it, they) and obligatory subject expression

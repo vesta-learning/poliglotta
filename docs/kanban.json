@@ -37,7 +37,7 @@
     "title": "Validate German, Spanish and French explanation coverage",
     "status": "blocked",
     "priority": "high",
-    "notes": "Six English A1 drafts exist per language. Check content_translations for complete, stale and missing rows per level. Require preserved English examples, human review and a tested missing state before publishing any translation."
+    "notes": "Twelve English A1 drafts exist per language. Check content_translations for complete, stale and missing rows per level. Require preserved English examples, human review and a tested missing state before publishing any translation."
   },
   {
     "id": "translate-explanations-ja-zh-others",
@@ -45,7 +45,7 @@
     "title": "Validate explanation coverage for the ten remaining locales",
     "status": "blocked",
     "priority": "medium",
-    "notes": "Six A1 drafts per locale are ready for human review in ar, hi, ja, ko, nl, pl, pt, ru, tr and zh. Check direction, English example order and provenance before scheduling additional levels."
+    "notes": "Twelve A1 drafts per locale are ready for human review in ar, hi, ja, ko, nl, pl, pt, ru, tr and zh. Check direction, English example order and provenance before scheduling additional levels."
   },
   {
     "id": "german-a1-a2-expansion",
@@ -179,7 +179,7 @@
     "id": "de-a2-wire-studio",
     "area": "curriculum",
     "title": "Enable German A2 after syllabus review",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
     "notes": "Depends on de-a2-teacher-review. Verify A1 progress survives switching levels. Require matching lesson and question IDs across the A2 hub, Studio, JSON and SQLite before enabling readyLevels."
   },
@@ -371,7 +371,7 @@
     "id": "cefr-explanation-rubric",
     "area": "practice",
     "title": "Review answers and teaching explanations before release",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
     "notes": "Blocked on human teacher review of assessment explanations before release."
   },
@@ -483,7 +483,7 @@
     "id": "teacher-manual-verification-workflow",
     "area": "admin",
     "title": "Add manual teacher credential verification workflow before granting teacher verdicts",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
     "notes": "Blocked on owner policy for verifying real human teacher credentials."
   },
@@ -507,7 +507,7 @@
     "id": "universalcefr-academic-outreach-pack",
     "area": "research",
     "title": "Prepare transparent methodology dossier for UniversalCEFR authors and universities",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
     "notes": "Blocked on owner decision before external academic outreach."
   },
@@ -515,7 +515,7 @@
     "id": "dataset-semver-and-zenodo-doi",
     "area": "release",
     "title": "Publish SemVer dataset releases and evaluate free Zenodo DOI archiving",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
     "notes": "Blocked on explicit owner permission to publish releases/DOI externally."
   },
@@ -523,7 +523,7 @@
     "id": "compat-safari-firefox-playwright-matrix",
     "area": "quality",
     "title": "Add cross-browser Playwright smoke matrix (Chromium, Firefox, WebKit/Safari)",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
     "notes": "Blocked on installing Playwright browser binaries (WebKit/Firefox) in CI."
   },
@@ -539,7 +539,7 @@
     "id": "a11y-axe-ci-automated-gate",
     "area": "accessibility",
     "title": "Integrate automated axe-core WCAG 2.2 AA gate in CI across key routes",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
     "notes": "Blocked on adding axe-core dependency and Playwright runtime (not installed in repo)."
   },
@@ -576,18 +576,10 @@
     "notes": "Define canonical TypeScript/JSDoc contracts for /api/me, /api/reports, /api/proposals, /api/editorial, and /api/contrib/* to eliminate contract drift bugs."
   },
   {
-    "id": "perf-audio-lazy-manifest-and-opus",
-    "area": "performance",
-    "title": "Add lazy audio manifest and evaluate Opus/AAC size savings vs 27 MB MP3 bundle",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Serve audio metadata lazily per level and benchmark Opus with MP3 fallback to shrink pronunciation asset storage and mobile bandwidth."
-  },
-  {
     "id": "ops-d1-automated-backup-restore-drill",
     "area": "infra",
     "title": "Automate encrypted D1 snapshot backups and document quarterly restore drills",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
     "notes": "Blocked on live Cloudflare D1 production credentials and quarterly drill schedule."
   },
@@ -603,7 +595,7 @@
     "id": "ops-synthetic-uptime-and-health-alerts",
     "area": "infra",
     "title": "Configure privacy-preserving uptime and /api/health monitoring for poliglotta.org and staff API",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
     "notes": "Blocked on live external monitoring configuration and owner permission."
   },
@@ -619,7 +611,7 @@
     "id": "neural-audio-pronunciation",
     "area": "audio",
     "title": "Replace robotic espeak-ng TTS with natural neural or CC-licensed audio",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
     "notes": "Blocked on selecting/licensing external neural TTS or CC-licensed audio assets."
   },
@@ -627,1473 +619,1473 @@
     "id": "review-source-de-a1-de-accusative",
     "area": "content",
     "title": "Review & source [DE A1] Nominative vs. accusative (der → den)",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Review German A1 grammar lesson \"Nominative vs. accusative (der → den)\" (de-accusative in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Review German A1 grammar lesson \"Nominative vs. accusative (der → den)\" (de-accusative in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md."
   },
   {
     "id": "review-source-de-a1-de-articles",
     "area": "content",
     "title": "Review & source [DE A1] Definite articles (der / die / das)",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Review German A1 grammar lesson \"Definite articles (der / die / das)\" (de-articles in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Review German A1 grammar lesson \"Definite articles (der / die / das)\" (de-articles in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md."
   },
   {
     "id": "review-source-de-a1-de-haben",
     "area": "content",
     "title": "Review & source [DE A1] haben (to have) in the present",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Review German A1 grammar lesson \"haben (to have) in the present\" (de-haben in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Review German A1 grammar lesson \"haben (to have) in the present\" (de-haben in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md."
   },
   {
     "id": "review-source-de-a1-de-negation",
     "area": "content",
     "title": "Review & source [DE A1] nicht vs. kein",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Review German A1 grammar lesson \"nicht vs. kein\" (de-negation in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Review German A1 grammar lesson \"nicht vs. kein\" (de-negation in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md."
   },
   {
     "id": "review-source-de-a1-de-numbers",
     "area": "content",
     "title": "Review & source [DE A1] Numbers 0–20 and tens",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Review German A1 grammar lesson \"Numbers 0–20 and tens\" (de-numbers in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Review German A1 grammar lesson \"Numbers 0–20 and tens\" (de-numbers in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md."
   },
   {
     "id": "review-source-de-a1-de-pronouns",
     "area": "content",
     "title": "Review & source [DE A1] Personal pronouns",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Review German A1 grammar lesson \"Personal pronouns\" (de-pronouns in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Review German A1 grammar lesson \"Personal pronouns\" (de-pronouns in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md."
   },
   {
     "id": "review-source-de-a1-de-regular-verbs",
     "area": "content",
     "title": "Review & source [DE A1] Regular present tense endings",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Review German A1 grammar lesson \"Regular present tense endings\" (de-regular-verbs in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Review German A1 grammar lesson \"Regular present tense endings\" (de-regular-verbs in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md."
   },
   {
     "id": "review-source-de-a1-de-sein",
     "area": "content",
     "title": "Review & source [DE A1] sein (to be) in the present",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Review German A1 grammar lesson \"sein (to be) in the present\" (de-sein in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Review German A1 grammar lesson \"sein (to be) in the present\" (de-sein in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md."
   },
   {
     "id": "review-source-de-a1-de-time",
     "area": "content",
     "title": "Review & source [DE A1] Telling time (Uhr, halb, Viertel)",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Review German A1 grammar lesson \"Telling time (Uhr, halb, Viertel)\" (de-time in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Review German A1 grammar lesson \"Telling time (Uhr, halb, Viertel)\" (de-time in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md."
   },
   {
     "id": "review-source-de-a1-de-v2",
     "area": "content",
     "title": "Review & source [DE A1] V2 word order in main clauses",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Review German A1 grammar lesson \"V2 word order in main clauses\" (de-v2 in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Review German A1 grammar lesson \"V2 word order in main clauses\" (de-v2 in scripts/landing/german-preview.mjs), verify explanation and examples, cite open CC BY 4.0 linguistic references in sources/de/SOURCES.md."
   },
   {
     "id": "review-source-en-a1-can",
     "area": "content",
     "title": "Review & source [EN A1] Ability and permission",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Ability and permission\" (content/en/in/it/taxonomy/foundations/can.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Ability and permission\" (content/en/in/it/taxonomy/foundations/can.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-continuous",
     "area": "content",
     "title": "Review & source [EN A1] Actions in progress",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Actions in progress\" (content/en/in/it/taxonomy/foundations/continuous.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Actions in progress\" (content/en/in/it/taxonomy/foundations/continuous.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-countability",
     "area": "content",
     "title": "Review & source [EN A1] Countable and uncountable nouns",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Countable and uncountable nouns\" (content/en/in/it/taxonomy/foundations/countability.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Countable and uncountable nouns\" (content/en/in/it/taxonomy/foundations/countability.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-definite-article",
     "area": "content",
     "title": "Review & source [EN A1] From a and an to the",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"From a and an to the\" (content/en/in/it/taxonomy/foundations/definite-article.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"From a and an to the\" (content/en/in/it/taxonomy/foundations/definite-article.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-demonstratives",
     "area": "content",
     "title": "Review & source [EN A1] Near or far?",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Near or far?\" (content/en/in/it/taxonomy/foundations/demonstratives.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Near or far?\" (content/en/in/it/taxonomy/foundations/demonstratives.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-existence",
     "area": "content",
     "title": "Review & source [EN A1] There is and there are",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"There is and there are\" (content/en/in/it/taxonomy/foundations/existence.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"There is and there are\" (content/en/in/it/taxonomy/foundations/existence.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-frequency",
     "area": "content",
     "title": "Review & source [EN A1] How often?",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"How often?\" (content/en/in/it/taxonomy/foundations/frequency.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"How often?\" (content/en/in/it/taxonomy/foundations/frequency.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-have-got",
     "area": "content",
     "title": "Review & source [EN A1] Possession with have got",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Possession with have got\" (content/en/in/it/taxonomy/foundations/have-got.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Possession with have got\" (content/en/in/it/taxonomy/foundations/have-got.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-imperative",
     "area": "content",
     "title": "Review & source [EN A1] Giving instructions",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Giving instructions\" (content/en/in/it/taxonomy/foundations/imperative.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Giving instructions\" (content/en/in/it/taxonomy/foundations/imperative.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-irregular-plurals",
     "area": "content",
     "title": "Review & source [EN A1] Irregular plurals",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Irregular plurals\" (content/en/in/it/taxonomy/foundations/irregular-plurals.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Irregular plurals\" (content/en/in/it/taxonomy/foundations/irregular-plurals.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-likes",
     "area": "content",
     "title": "Review & source [EN A1] Talking about likes",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Talking about likes\" (content/en/in/it/taxonomy/foundations/likes.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Talking about likes\" (content/en/in/it/taxonomy/foundations/likes.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-much-many",
     "area": "content",
     "title": "Review & source [EN A1] How much or how many?",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"How much or how many?\" (content/en/in/it/taxonomy/foundations/much-many.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"How much or how many?\" (content/en/in/it/taxonomy/foundations/much-many.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-now-vs-usually",
     "area": "content",
     "title": "Review & source [EN A1] Usually and right now",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Usually and right now\" (content/en/in/it/taxonomy/foundations/now-vs-usually.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Usually and right now\" (content/en/in/it/taxonomy/foundations/now-vs-usually.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-object-pronouns",
     "area": "content",
     "title": "Review & source [EN A1] Object pronouns",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Object pronouns\" (content/en/in/it/taxonomy/foundations/object-pronouns.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Object pronouns\" (content/en/in/it/taxonomy/foundations/object-pronouns.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-place",
     "area": "content",
     "title": "Review & source [EN A1] In, on and under",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"In, on and under\" (content/en/in/it/taxonomy/foundations/place.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"In, on and under\" (content/en/in/it/taxonomy/foundations/place.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-possessive-adjectives",
     "area": "content",
     "title": "Review & source [EN A1] Whose is it?",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Whose is it?\" (content/en/in/it/taxonomy/foundations/possessive-adjectives.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Whose is it?\" (content/en/in/it/taxonomy/foundations/possessive-adjectives.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-possessive-s",
     "area": "content",
     "title": "Review & source [EN A1] Possessive ’s",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Possessive ’s\" (content/en/in/it/taxonomy/foundations/possessive-s.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Possessive ’s\" (content/en/in/it/taxonomy/foundations/possessive-s.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-present-negative",
     "area": "content",
     "title": "Review & source [EN A1] Don't and doesn't",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Don't and doesn't\" (content/en/in/it/taxonomy/foundations/present-negative.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Don't and doesn't\" (content/en/in/it/taxonomy/foundations/present-negative.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-present-questions",
     "area": "content",
     "title": "Review & source [EN A1] Questions with do and does",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Questions with do and does\" (content/en/in/it/taxonomy/foundations/present-questions.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Questions with do and does\" (content/en/in/it/taxonomy/foundations/present-questions.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-present-simple",
     "area": "content",
     "title": "Review & source [EN A1] Habits and routines",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Habits and routines\" (content/en/in/it/taxonomy/foundations/present-simple.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Habits and routines\" (content/en/in/it/taxonomy/foundations/present-simple.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-regular-plurals",
     "area": "content",
     "title": "Review & source [EN A1] Regular plurals",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Regular plurals\" (content/en/in/it/taxonomy/foundations/regular-plurals.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Regular plurals\" (content/en/in/it/taxonomy/foundations/regular-plurals.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-short-answers",
     "area": "content",
     "title": "Review & source [EN A1] Short answers",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Short answers\" (content/en/in/it/taxonomy/foundations/short-answers.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Short answers\" (content/en/in/it/taxonomy/foundations/short-answers.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-some-any",
     "area": "content",
     "title": "Review & source [EN A1] Some and any",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Some and any\" (content/en/in/it/taxonomy/foundations/some-any.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Some and any\" (content/en/in/it/taxonomy/foundations/some-any.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-subject-pronouns",
     "area": "content",
     "title": "Review & source [EN A1] Subject pronouns",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Subject pronouns\" (content/en/in/it/taxonomy/foundations/subject-pronouns.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Subject pronouns\" (content/en/in/it/taxonomy/foundations/subject-pronouns.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-third-person",
     "area": "content",
     "title": "Review & source [EN A1] Third-person endings",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Third-person endings\" (content/en/in/it/taxonomy/foundations/third-person.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Third-person endings\" (content/en/in/it/taxonomy/foundations/third-person.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-third-person-y",
     "area": "content",
     "title": "Review & source [EN A1] Studies or plays?",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Studies or plays?\" (content/en/in/it/taxonomy/foundations/third-person-y.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Studies or plays?\" (content/en/in/it/taxonomy/foundations/third-person-y.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-time-prepositions",
     "area": "content",
     "title": "Review & source [EN A1] Clock times and days",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Clock times and days\" (content/en/in/it/taxonomy/foundations/time-prepositions.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Clock times and days\" (content/en/in/it/taxonomy/foundations/time-prepositions.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a1-wh-questions",
     "area": "content",
     "title": "Review & source [EN A1] Where, when and why",
-    "status": "blocked",
+    "status": "todo",
     "priority": "high",
-    "notes": "Revisiona la lezione di grammatica \"Where, when and why\" (content/en/in/it/taxonomy/foundations/wh-questions.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Where, when and why\" (content/en/in/it/taxonomy/foundations/wh-questions.md), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-advice",
     "area": "content",
     "title": "Review & source [EN A2] Advice",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Advice\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Advice\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-arrangements",
     "area": "content",
     "title": "Review & source [EN A2] Arrangements",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Arrangements\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Arrangements\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-basic-passive",
     "area": "content",
     "title": "Review & source [EN A2] Basic passive",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Basic passive\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Basic passive\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-comparatives",
     "area": "content",
     "title": "Review & source [EN A2] Comparatives",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Comparatives\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Comparatives\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-double-object",
     "area": "content",
     "title": "Review & source [EN A2] Double object",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Double object\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Double object\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-duration",
     "area": "content",
     "title": "Review & source [EN A2] Duration",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Duration\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Duration\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-equality",
     "area": "content",
     "title": "Review & source [EN A2] Equality",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Equality\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Equality\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-first-conditional",
     "area": "content",
     "title": "Review & source [EN A2] First conditional",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"First conditional\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"First conditional\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-future-choice",
     "area": "content",
     "title": "Review & source [EN A2] Future choice",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Future choice\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Future choice\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-going-to",
     "area": "content",
     "title": "Review & source [EN A2] Going to",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Going to\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Going to\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-indefinite-place",
     "area": "content",
     "title": "Review & source [EN A2] Indefinite place",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Indefinite place\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Indefinite place\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-indefinites",
     "area": "content",
     "title": "Review & source [EN A2] Indefinites",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Indefinites\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Indefinites\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-manner",
     "area": "content",
     "title": "Review & source [EN A2] Manner",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Manner\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Manner\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-movement",
     "area": "content",
     "title": "Review & source [EN A2] Movement",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Movement\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Movement\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-obligation",
     "area": "content",
     "title": "Review & source [EN A2] Obligation",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Obligation\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Obligation\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-participles",
     "area": "content",
     "title": "Review & source [EN A2] Participles",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Participles\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Participles\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-past-be",
     "area": "content",
     "title": "Review & source [EN A2] Past be",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Past be\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Past be\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-past-continuous",
     "area": "content",
     "title": "Review & source [EN A2] Past continuous",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Past continuous\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Past continuous\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-past-questions",
     "area": "content",
     "title": "Review & source [EN A2] Past questions",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Past questions\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Past questions\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-past-simple",
     "area": "content",
     "title": "Review & source [EN A2] Past simple",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Past simple\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Past simple\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-phrasal-intro",
     "area": "content",
     "title": "Review & source [EN A2] Phrasal intro",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Phrasal intro\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Phrasal intro\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-place-at-in",
     "area": "content",
     "title": "Review & source [EN A2] Place at in",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Place at in\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Place at in\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-possessive-pronouns",
     "area": "content",
     "title": "Review & source [EN A2] Possessive pronouns",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Possessive pronouns\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Possessive pronouns\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-present-perfect",
     "area": "content",
     "title": "Review & source [EN A2] Present perfect",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Present perfect\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Present perfect\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-prohibition",
     "area": "content",
     "title": "Review & source [EN A2] Prohibition",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Prohibition\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Prohibition\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-purpose",
     "area": "content",
     "title": "Review & source [EN A2] Purpose",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Purpose\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Purpose\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-recent-results",
     "area": "content",
     "title": "Review & source [EN A2] Recent results",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Recent results\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Recent results\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-relative-basic",
     "area": "content",
     "title": "Review & source [EN A2] Relative basic",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Relative basic\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Relative basic\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-requests",
     "area": "content",
     "title": "Review & source [EN A2] Requests",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Requests\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Requests\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-subject-questions",
     "area": "content",
     "title": "Review & source [EN A2] Subject questions",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Subject questions\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Subject questions\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-superlatives",
     "area": "content",
     "title": "Review & source [EN A2] Superlatives",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Superlatives\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Superlatives\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-time-order",
     "area": "content",
     "title": "Review & source [EN A2] Time order",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Time order\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Time order\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-too-enough",
     "area": "content",
     "title": "Review & source [EN A2] Too enough",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Too enough\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Too enough\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-verb-patterns",
     "area": "content",
     "title": "Review & source [EN A2] Verb patterns",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Verb patterns\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Verb patterns\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-will",
     "area": "content",
     "title": "Review & source [EN A2] Will",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Will\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Will\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-a2-zero-conditional",
     "area": "content",
     "title": "Review & source [EN A2] Zero conditional",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Zero conditional\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Zero conditional\" (sources/en/pilot/A2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-adjective-preposition",
     "area": "content",
     "title": "Review & source [EN B1] Adjective preposition",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Adjective preposition\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Adjective preposition\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-agreement-responses",
     "area": "content",
     "title": "Review & source [EN B1] Agreement responses",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Agreement responses\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Agreement responses\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-articles-generic",
     "area": "content",
     "title": "Review & source [EN B1] Articles generic",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Articles generic\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Articles generic\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-contrast",
     "area": "content",
     "title": "Review & source [EN B1] Contrast",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Contrast\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Contrast\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-deduction",
     "area": "content",
     "title": "Review & source [EN B1] Deduction",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Deduction\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Deduction\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-defining-relative",
     "area": "content",
     "title": "Review & source [EN B1] Defining relative",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Defining relative\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Defining relative\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-either-neither",
     "area": "content",
     "title": "Review & source [EN B1] Either neither",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Either neither\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Either neither\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-future-continuous",
     "area": "content",
     "title": "Review & source [EN B1] Future continuous",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Future continuous\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Future continuous\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-gerund-subject",
     "area": "content",
     "title": "Review & source [EN B1] Gerund subject",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Gerund subject\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Gerund subject\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-get-used-to",
     "area": "content",
     "title": "Review & source [EN B1] Get used to",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Get used to\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Get used to\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-indirect-questions",
     "area": "content",
     "title": "Review & source [EN B1] Indirect questions",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Indirect questions\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Indirect questions\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-nondefining-relative",
     "area": "content",
     "title": "Review & source [EN B1] Nondefining relative",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Nondefining relative\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Nondefining relative\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-other-another",
     "area": "content",
     "title": "Review & source [EN B1] Other another",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Other another\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Other another\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-participial-adjectives",
     "area": "content",
     "title": "Review & source [EN B1] Participial adjectives",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Participial adjectives\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Participial adjectives\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-passive",
     "area": "content",
     "title": "Review & source [EN B1] Passive",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Passive\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Passive\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-past-ability",
     "area": "content",
     "title": "Review & source [EN B1] Past ability",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Past ability\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Past ability\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-past-perfect",
     "area": "content",
     "title": "Review & source [EN B1] Past perfect",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Past perfect\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Past perfect\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-perfect-continuous",
     "area": "content",
     "title": "Review & source [EN B1] Perfect continuous",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Perfect continuous\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Perfect continuous\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-phrasal-transitivity",
     "area": "content",
     "title": "Review & source [EN B1] Phrasal transitivity",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Phrasal transitivity\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Phrasal transitivity\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-possibility",
     "area": "content",
     "title": "Review & source [EN B1] Possibility",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Possibility\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Possibility\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-present-perfect-vs-past-simple",
     "area": "content",
     "title": "Review & source [EN B1] Present perfect vs past simple",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Present perfect vs past simple\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Present perfect vs past simple\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-quantifiers",
     "area": "content",
     "title": "Review & source [EN B1] Quantifiers",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Quantifiers\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Quantifiers\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-reason-result",
     "area": "content",
     "title": "Review & source [EN B1] Reason result",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Reason result\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Reason result\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-reflexives",
     "area": "content",
     "title": "Review & source [EN B1] Reflexives",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Reflexives\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Reflexives\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-reported-questions",
     "area": "content",
     "title": "Review & source [EN B1] Reported questions",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Reported questions\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Reported questions\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-reported-statements",
     "area": "content",
     "title": "Review & source [EN B1] Reported statements",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Reported statements\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Reported statements\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-second-conditional",
     "area": "content",
     "title": "Review & source [EN B1] Second conditional",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Second conditional\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Second conditional\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-stative",
     "area": "content",
     "title": "Review & source [EN B1] Stative",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Stative\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Stative\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-tags",
     "area": "content",
     "title": "Review & source [EN B1] Tags",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Tags\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Tags\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-time-clauses",
     "area": "content",
     "title": "Review & source [EN B1] Time clauses",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Time clauses\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Time clauses\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-unless",
     "area": "content",
     "title": "Review & source [EN B1] Unless",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Unless\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Unless\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-used-to-vs-would",
     "area": "content",
     "title": "Review & source [EN B1] Used to vs would",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Used to vs would\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Used to vs would\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b1-verb-preposition",
     "area": "content",
     "title": "Review & source [EN B1] Verb preposition",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Verb preposition\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Verb preposition\" (sources/en/pilot/B1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-adjective-order",
     "area": "content",
     "title": "Review & source [EN B2] Adjective order",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Adjective order\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Adjective order\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-adverb-position",
     "area": "content",
     "title": "Review & source [EN B2] Adverb position",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Adverb position\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Adverb position\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-alternatives",
     "area": "content",
     "title": "Review & source [EN B2] Alternatives",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Alternatives\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Alternatives\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-causative",
     "area": "content",
     "title": "Review & source [EN B2] Causative",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Causative\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Causative\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-causative-bare",
     "area": "content",
     "title": "Review & source [EN B2] Causative bare",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Causative bare\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Causative bare\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-concession",
     "area": "content",
     "title": "Review & source [EN B2] Concession",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Concession\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Concession\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-connectors",
     "area": "content",
     "title": "Review & source [EN B2] Connectors",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Connectors\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Connectors\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-degree",
     "area": "content",
     "title": "Review & source [EN B2] Degree",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Degree\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Degree\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-determiners",
     "area": "content",
     "title": "Review & source [EN B2] Determiners",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Determiners\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Determiners\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-future-in-past",
     "area": "content",
     "title": "Review & source [EN B2] Future in past",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Future in past\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Future in past\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-future-perfect",
     "area": "content",
     "title": "Review & source [EN B2] Future perfect",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Future perfect\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Future perfect\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-future-perfect-continuous",
     "area": "content",
     "title": "Review & source [EN B2] Future perfect continuous",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Future perfect continuous\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Future perfect continuous\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-mixed-conditionals",
     "area": "content",
     "title": "Review & source [EN B2] Mixed conditionals",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Mixed conditionals\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Mixed conditionals\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-modal-perfect",
     "area": "content",
     "title": "Review & source [EN B2] Modal perfect",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Modal perfect\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Modal perfect\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-noun-clauses",
     "area": "content",
     "title": "Review & source [EN B2] Noun clauses",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Noun clauses\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Noun clauses\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-noun-preposition",
     "area": "content",
     "title": "Review & source [EN B2] Noun preposition",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Noun preposition\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Noun preposition\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-paired-comparison",
     "area": "content",
     "title": "Review & source [EN B2] Paired comparison",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Paired comparison\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Paired comparison\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-participle-clause",
     "area": "content",
     "title": "Review & source [EN B2] Participle clause",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Participle clause\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Participle clause\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-passive-modal",
     "area": "content",
     "title": "Review & source [EN B2] Passive modal",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Passive modal\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Passive modal\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-passive-two-objects",
     "area": "content",
     "title": "Review & source [EN B2] Passive two objects",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Passive two objects\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Passive two objects\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-past-criticism",
     "area": "content",
     "title": "Review & source [EN B2] Past criticism",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Past criticism\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Past criticism\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-past-perfect-continuous",
     "area": "content",
     "title": "Review & source [EN B2] Past perfect continuous",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Past perfect continuous\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Past perfect continuous\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-perfect-aspect",
     "area": "content",
     "title": "Review & source [EN B2] Perfect aspect",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Perfect aspect\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Perfect aspect\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-preference",
     "area": "content",
     "title": "Review & source [EN B2] Preference",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Preference\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Preference\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-reciprocal",
     "area": "content",
     "title": "Review & source [EN B2] Reciprocal",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Reciprocal\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Reciprocal\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-reduced-relative",
     "area": "content",
     "title": "Review & source [EN B2] Reduced relative",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Reduced relative\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Reduced relative\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-relative-preposition",
     "area": "content",
     "title": "Review & source [EN B2] Relative preposition",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Relative preposition\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Relative preposition\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-reporting-passive",
     "area": "content",
     "title": "Review & source [EN B2] Reporting passive",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Reporting passive\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Reporting passive\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-reporting-verbs",
     "area": "content",
     "title": "Review & source [EN B2] Reporting verbs",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Reporting verbs\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Reporting verbs\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-third-conditional",
     "area": "content",
     "title": "Review & source [EN B2] Third conditional",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Third conditional\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Third conditional\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-verb-meaning",
     "area": "content",
     "title": "Review & source [EN B2] Verb meaning",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Verb meaning\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Verb meaning\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-b2-wish",
     "area": "content",
     "title": "Review & source [EN B2] Wish",
-    "status": "blocked",
+    "status": "todo",
     "priority": "medium",
-    "notes": "Revisiona la lezione di grammatica \"Wish\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Wish\" (sources/en/pilot/B2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-absolute-clause",
     "area": "content",
     "title": "Review & source [EN C1] Absolute clause",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Absolute clause\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Absolute clause\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-advanced-comparison",
     "area": "content",
     "title": "Review & source [EN C1] Advanced comparison",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Advanced comparison\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Advanced comparison\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-advanced-modals",
     "area": "content",
     "title": "Review & source [EN C1] Advanced modals",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Advanced modals\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Advanced modals\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-agreement-complex",
     "area": "content",
     "title": "Review & source [EN C1] Agreement complex",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Agreement complex\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Agreement complex\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-bound-relatives",
     "area": "content",
     "title": "Review & source [EN C1] Bound relatives",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Bound relatives\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Bound relatives\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-complex-np",
     "area": "content",
     "title": "Review & source [EN C1] Complex np",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Complex np\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Complex np\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-concessive-fronting",
     "area": "content",
     "title": "Review & source [EN C1] Concessive fronting",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Concessive fronting\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Concessive fronting\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-conditional-inversion",
     "area": "content",
     "title": "Review & source [EN C1] Conditional inversion",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Conditional inversion\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Conditional inversion\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-dependent-prepositions",
     "area": "content",
     "title": "Review & source [EN C1] Dependent prepositions",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Dependent prepositions\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Dependent prepositions\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-ellipsis",
     "area": "content",
     "title": "Review & source [EN C1] Ellipsis",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Ellipsis\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Ellipsis\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-emphatic-do",
     "area": "content",
     "title": "Review & source [EN C1] Emphatic do",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Emphatic do\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Emphatic do\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-extraposition",
     "area": "content",
     "title": "Review & source [EN C1] Extraposition",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Extraposition\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Extraposition\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-fronting",
     "area": "content",
     "title": "Review & source [EN C1] Fronting",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Fronting\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Fronting\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-hedging",
     "area": "content",
     "title": "Review & source [EN C1] Hedging",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Hedging\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Hedging\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-it-cleft",
     "area": "content",
     "title": "Review & source [EN C1] It cleft",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"It cleft\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"It cleft\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-linker-register",
     "area": "content",
     "title": "Review & source [EN C1] Linker register",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Linker register\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Linker register\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-mandative",
     "area": "content",
     "title": "Review & source [EN C1] Mandative",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Mandative\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Mandative\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-modal-nuance",
     "area": "content",
     "title": "Review & source [EN C1] Modal nuance",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Modal nuance\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Modal nuance\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-negative-inversion",
     "area": "content",
     "title": "Review & source [EN C1] Negative inversion",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Negative inversion\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Negative inversion\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-nominalisation",
     "area": "content",
     "title": "Review & source [EN C1] Nominalisation",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Nominalisation\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Nominalisation\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-past-reporting",
     "area": "content",
     "title": "Review & source [EN C1] Past reporting",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Past reporting\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Past reporting\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-perfect-participle",
     "area": "content",
     "title": "Review & source [EN C1] Perfect participle",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Perfect participle\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Perfect participle\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-substitution",
     "area": "content",
     "title": "Review & source [EN C1] Substitution",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Substitution\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Substitution\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-unreal-time",
     "area": "content",
     "title": "Review & source [EN C1] Unreal time",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Unreal time\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Unreal time\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c1-wh-cleft",
     "area": "content",
     "title": "Review & source [EN C1] Wh cleft",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Wh cleft\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Wh cleft\" (sources/en/pilot/C1.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-agent-recovery",
     "area": "content",
     "title": "Review & source [EN C2] Agent recovery",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Agent recovery\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Agent recovery\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-attachment",
     "area": "content",
     "title": "Review & source [EN C2] Attachment",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Attachment\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Attachment\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-cohesion-rewrite",
     "area": "content",
     "title": "Review & source [EN C2] Cohesion rewrite",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Cohesion rewrite\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Cohesion rewrite\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-compression-loss",
     "area": "content",
     "title": "Review & source [EN C2] Compression loss",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Compression loss\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Compression loss\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-conditional-scope",
     "area": "content",
     "title": "Review & source [EN C2] Conditional scope",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Conditional scope\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Conditional scope\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-counterfactual-chain",
     "area": "content",
     "title": "Review & source [EN C2] Counterfactual chain",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Counterfactual chain\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Counterfactual chain\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-evidential-distance",
     "area": "content",
     "title": "Review & source [EN C2] Evidential distance",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Evidential distance\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Evidential distance\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-focus-scope",
     "area": "content",
     "title": "Review & source [EN C2] Focus scope",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Focus scope\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Focus scope\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-information-flow",
     "area": "content",
     "title": "Review & source [EN C2] Information flow",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Information flow\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Information flow\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-integrated-rewrite",
     "area": "content",
     "title": "Review & source [EN C2] Integrated rewrite",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Integrated rewrite\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Integrated rewrite\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-ironic-understatement",
     "area": "content",
     "title": "Review & source [EN C2] Ironic understatement",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Ironic understatement\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Ironic understatement\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-modal-distance",
     "area": "content",
     "title": "Review & source [EN C2] Modal distance",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Modal distance\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Modal distance\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-narrative-viewpoint",
     "area": "content",
     "title": "Review & source [EN C2] Narrative viewpoint",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Narrative viewpoint\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Narrative viewpoint\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-parallelism",
     "area": "content",
     "title": "Review & source [EN C2] Parallelism",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Parallelism\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Parallelism\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-polite-implication",
     "area": "content",
     "title": "Review & source [EN C2] Polite implication",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Polite implication\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Polite implication\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-precision-edit",
     "area": "content",
     "title": "Review & source [EN C2] Precision edit",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Precision edit\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Precision edit\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-reference-repair",
     "area": "content",
     "title": "Review & source [EN C2] Reference repair",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Reference repair\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Reference repair\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-register-shift",
     "area": "content",
     "title": "Review & source [EN C2] Register shift",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Register shift\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Register shift\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-scope",
     "area": "content",
     "title": "Review & source [EN C2] Scope",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Scope\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Scope\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-source-en-c2-stance-qualification",
     "area": "content",
     "title": "Review & source [EN C2] Stance qualification",
-    "status": "blocked",
+    "status": "todo",
     "priority": "low",
-    "notes": "Revisiona la lezione di grammatica \"Stance qualification\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources. [Blocked: requires human linguistic reviewer sign-off and verified CC BY 4.0 source citations.]"
+    "notes": "Revisiona la lezione di grammatica \"Stance qualification\" (sources/en/pilot/C2.json), verifica spiegazione ed esempi, trova fonti open affidabili (grammatiche open, descrittori CEFR, corpora) e inseriscile nel campo sources."
   },
   {
     "id": "review-assessment-pg-a1-mcq-01",

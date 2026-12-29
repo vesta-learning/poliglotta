@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: be fiilinin şimdiki zaman biçimleri
 status: draft
@@ -36,3 +36,9 @@ Okurken kısa biçimleri açarak düşünün: `I'm` = `I am`, `she's` = `she is`
 | they | **are** | they're |
 
 [!TIP] Günlük konuşma dilinde ve mesajlarda neredeyse her zaman kısa biçimler (`I'm`, `she's`, `they're`) kullanılır.
+
+## Kaynaklar
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 düzeyinde kendini tanıtma ve basit betimlemeler
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — am, is, are olumlu biçimleri ve temel kısaltmalar
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — be fiilinin şimdiki zaman çekimi ve kısaltılmış biçimleri

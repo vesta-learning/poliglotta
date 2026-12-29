@@ -34,3 +34,9 @@ Non usare l’apostrofo per contare. Two books indica due libri. The book’s co
 | Vocale + `-y` | `+ -s` | toy → **toys** |
 
 [!TIP] Pronuncia sempre la sillaba extra in `-es` (come in *boxes* e *buses*): ti aiuta a ricordare la grafia.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Contare e nominare più oggetti quotidiani al plurale a livello A1
+- [Cambridge English Grammar Profile — Regular plural nouns (A1)](https://www.englishprofile.org/english-grammar-profile) — Desinenze regolari -s, -es dopo sibilanti e trasformazione consonante + -y in -ies
+- [Cambridge Dictionary Grammar — Nouns: singular and plural](https://dictionary.cambridge.org/grammar/british-grammar/nouns-singular-and-plural) — Regole ortografiche dei plurali regolari e pronuncia della sillaba in -es

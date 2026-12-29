@@ -10,6 +10,8 @@ questions:
   options:
   - 'on'
   - at
+  - in
+  - to
   answer: 1
 - id: time-prepositions-0002
   difficulty: 1
@@ -20,6 +22,8 @@ questions:
   options:
   - at
   - 'on'
+  - in
+  - to
   answer: 0
 - id: time-prepositions-0003
   difficulty: 2
@@ -38,6 +42,8 @@ questions:
   options:
   - at
   - 'on'
+  - in
+  - to
   answer: 0
 - id: time-prepositions-0005
   difficulty: 1
@@ -48,6 +54,8 @@ questions:
   options:
   - 'on'
   - at
+  - in
+  - to
   answer: 1
 - id: time-prepositions-0006
   difficulty: 2
@@ -66,6 +74,8 @@ questions:
   options:
   - 'on'
   - in
+  - at
+  - to
   answer: 0
 - id: time-prepositions-0008
   difficulty: 1
@@ -76,6 +86,8 @@ questions:
   options:
   - in
   - 'on'
+  - at
+  - to
   answer: 1
 - id: time-prepositions-0009
   difficulty: 2
@@ -94,6 +106,8 @@ questions:
   options:
   - in
   - 'on'
+  - at
+  - to
   answer: 1
 - id: time-prepositions-0011
   difficulty: 1
@@ -104,6 +118,8 @@ questions:
   options:
   - 'on'
   - in
+  - at
+  - to
   answer: 0
 - id: time-prepositions-0012
   difficulty: 2

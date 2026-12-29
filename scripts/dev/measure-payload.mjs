@@ -2,7 +2,7 @@
 // Measure raw and gzipped byte payload of built HTML pages in dist/.
 // Zero external dependencies — uses only Node built-in modules.
 
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
@@ -58,7 +58,8 @@ function main() {
   let totalRawBytes = 0
   let totalGzipBytes = 0
 
-  for (const relPath of TARGET_PAGES) {
+  const shared = readdirSync(path.join(DIST_DIR,'assets')).filter(name=>/^studio(?:-client|-data|-vocabulary)?\.[a-f0-9]+\.(js|css)$/.test(name))
+  for (const relPath of [...TARGET_PAGES,...shared.map(name=>'assets/'+name)]) {
     const fullPath = path.join(DIST_DIR, relPath)
     if (!existsSync(fullPath)) {
       missing.push(relPath)

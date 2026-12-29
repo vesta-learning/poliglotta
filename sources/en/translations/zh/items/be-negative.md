@@ -1,5 +1,5 @@
 ---
-source_hash: 6bf1a32299f19b37
+source_hash: 977e76ae8acf154b
 item: be-negative
 title: be 动词的否定形式
 status: draft
@@ -35,3 +35,9 @@ status: draft
 | we / they | are not | we're / they're not | **aren't** |
 
 [!WARNING] 绝对不要把 `am` 和 `not` 缩写成一个词：搭配 `I` 时永远使用 **`I'm not`**。
+
+## 来源
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 级别用动词 be 构成简单句否定形式
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — 否定形式 am not、isn't、aren't 及常见缩写
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — 不加助动词 do 而直接加 not 的否定用法

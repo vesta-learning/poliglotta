@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: Tegenwoordige vormen van be
 status: draft
@@ -36,3 +36,9 @@ Schrijf korte vormen tijdens het lezen soms voluit: `I'm` = `I am`, `she's` = `s
 | they | **are** | they're |
 
 [!TIP] In gesproken Engels en alledaagse berichten worden bijna altijd de korte vormen gebruikt (`I'm`, `she's`, `they're`).
+
+## Bronnen
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Persoonlijke voorstelling en eenvoudige beschrijvingen op A1-niveau
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Bevestigende vormen am, is, are en basisverkortingen
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Vervoeging in de tegenwoordige tijd en verkorte vormen van be

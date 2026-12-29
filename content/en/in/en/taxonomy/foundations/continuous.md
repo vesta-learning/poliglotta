@@ -29,3 +29,9 @@ Not all final consonants double. Sit → sitting and swim → swimming, but read
 - Question: put `be` before the subject (`Are you reading?`).
 
 [!WARNING] Never drop the auxiliary `be`! *She working now* is incorrect — write **She is working now**.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Describing actions happening at the moment of speaking at A1 level
+- [Cambridge English Grammar Profile — Present continuous (A1)](https://www.englishprofile.org/english-grammar-profile) — Formation of be + -ing in positive, negative, and question clauses
+- [British Council LearnEnglish — Present continuous](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/present-continuous) — Spelling rules for -ing forms and use with present time expressions

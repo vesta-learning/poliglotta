@@ -29,3 +29,9 @@ Non tutte le consonanti raddoppiano. Sit → sitting e swim → swimming, ma rea
 - Domanda: inverti `be` e soggetto (`Are you reading?`).
 
 [!WARNING] Non dimenticare mai l’ausiliare `be`! *She working now* è errato: scrivi **She is working now**.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Descrizione di azioni in corso nel presente immediato a livello A1
+- [Cambridge English Grammar Profile — Present continuous (A1)](https://www.englishprofile.org/english-grammar-profile) — Formazione di be + -ing nelle frasi affermative, negative e interrogative
+- [British Council LearnEnglish — Present continuous](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/present-continuous) — Regole ortografiche per il suffisso -ing e uso con espressioni di tempo presenti

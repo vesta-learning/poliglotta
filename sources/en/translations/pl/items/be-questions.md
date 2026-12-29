@@ -1,5 +1,5 @@
 ---
-source_hash: 1db7c57d3d4bec20
+source_hash: 55852362b6269abe
 item: be-questions
 title: Pytania z czasownikiem be
 status: draft
@@ -36,3 +36,9 @@ Pytaj o stan za pomocą `be`. Postaw `are` przed `you`.
 
 - Krótkie odpowiedzi twierdzące: `Yes, I am.` / `Yes, she is.` / `Yes, they are.` (nigdy nie są skracane!)
 - Krótkie odpowiedzi przeczące: `No, I'm not.` / `No, she isn't.` / `No, they aren't.`
+
+## Źródła
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Pytania zamknięte i krótkie odpowiedzi na poziomie A1
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Inwersja czasownika z podmiotem i krótkie odpowiedzi z be
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Konstrukcja pytająca z am, is, are bez czasownika posiłkowego do

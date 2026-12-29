@@ -32,3 +32,9 @@ Its shows possession. It's is short for it is or it has. The dog likes its bed. 
 - Never place `the` before a possessive adjective (`my book`, not *the my book*).
 
 [!WARNING] Keep **its** (possessive, no apostrophe) separate from **it's** (`it is` / `it has`), and **their** from **they're**.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Identifying ownership and family or personal relationships at A1 level
+- [Cambridge English Grammar Profile — Possessive determiners (A1)](https://www.englishprofile.org/english-grammar-profile) — Possessive determiners (my, your, his, her, its, our, their) agreeing with the owner
+- [Cambridge Dictionary Grammar — Possessives: adjectives](https://dictionary.cambridge.org/grammar/british-grammar/possessives-adjectives) — Use without articles and distinction between its and it's or their and they're

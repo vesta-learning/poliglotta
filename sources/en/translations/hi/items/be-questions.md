@@ -1,5 +1,5 @@
 ---
-source_hash: 1db7c57d3d4bec20
+source_hash: 55852362b6269abe
 item: be-questions
 title: be के साथ प्रश्न
 status: draft
@@ -36,3 +36,9 @@ status: draft
 
 - सकारात्मक संक्षिप्त उत्तर: `Yes, I am.` / `Yes, she is.` / `Yes, they are.` (कभी संक्षिप्त नहीं किए जाते!)
 - नकारात्मक संक्षिप्त उत्तर: `No, I'm not.` / `No, she isn't.` / `No, they aren't.`
+
+## स्रोत
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 स्तर पर हाँ/नहीं प्रश्न और संक्षिप्त उत्तर
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — be के साथ क्रिया-कर्ता क्रम परिवर्तन और संक्षिप्त उत्तर
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — सहायक क्रिया do के बिना am, is, are के साथ प्रश्न संरचना

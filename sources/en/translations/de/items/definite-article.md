@@ -1,5 +1,5 @@
 ---
-source_hash: 6d2d41f21be2bab8
+source_hash: 971f951e07b8fc73
 item: definite-article
 title: Von a/an zu the
 status: draft
@@ -34,3 +34,9 @@ Selbst die erste Nennung kann the bekommen, wenn klar ist, welche Sache gemeint 
 - **Mia:** Thanks! **The** orange is for my lunch.
 
 [!COMPARE] **A bag** führt eine Tasche ein; **an orange** eine Orange mit Vokallaut. **The bag** und **the orange** beziehen sich auf genau diese beiden nun bekannten Dinge.
+
+## Quellen
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Grammatikreferenz (A1)
+- [Cambridge English Grammar Profile — Definite article 'the' (A1)](https://www.englishprofile.org/english-grammar-profile) — Grammatikreferenz (A1)
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — Grammatikreferenz (A1)

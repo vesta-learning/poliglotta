@@ -1,5 +1,5 @@
 ---
-source_hash: 1db7c57d3d4bec20
+source_hash: 55852362b6269abe
 item: be-questions
 title: Fragen mit be
 status: draft
@@ -36,3 +36,9 @@ Your brother entspricht he, your brothers entspricht they. Vergleiche Is your br
 
 - Bejahende Kurzantworten: Yes, I am. / Yes, she is. / Yes, they are. Das letzte Verb wird nicht verkürzt.
 - Verneinende Kurzantworten: No, I'm not. / No, she isn't. / No, they aren't.
+
+## Quellen
+
+- [Council of Europe — CEFR Companion Volume (A1-Deskriptoren)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Ja/Nein-Fragen und Kurzantworten auf Niveau A1
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Inversion von Verb und Subjekt sowie Kurzantworten mit be
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Fragestruktur mit am, is, are ohne das Hilfsverb do

@@ -37,3 +37,9 @@ Non contrarre la forma affermativa finale di be. Alla domanda Are you ready? ris
 - Sostituisci i nomi propri con pronomi soggetto (`Mark` → `he`).
 
 [!TIP] Rispondere solo *Yes* o *No* può sembrare brusco: aggiungi sempre soggetto + ausiliare (**Yes, I do.** / **No, she doesn't.**).
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Rispondere in modo naturale e cortese alle domande sì/no a livello A1
+- [Cambridge English Grammar Profile — Short answers (A1)](https://www.englishprofile.org/english-grammar-profile) — Struttura Yes/No + pronome soggetto + ausiliare corrispondente (be, do/does, can)
+- [Cambridge Dictionary Grammar — Questions: short answers](https://dictionary.cambridge.org/grammar/british-grammar/questions-short-answers) — Ripresa dell'ausiliare, sostituzione dei nomi con pronomi e forme negative contratte

@@ -1,5 +1,5 @@
 ---
-source_hash: 61edad5c0d68b226
+source_hash: 165a63aea77c0787
 item: adjectives
 title: Plaats van het bijvoeglijk naamwoord
 status: draft
@@ -26,3 +26,9 @@ Ook na are blijft clean onveranderd.
 - Zet very vóór het bijvoeglijk naamwoord om het te versterken. (`very cold`)
 
 [!WARNING] Voeg geen meervouds-s toe aan cold. *two colds days* → **two cold days**
+
+## Bronnen
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — ERK-kader op A1-niveau voor eenvoudig beschrijvend gebruik van bijvoeglijke naamwoorden
+- [Cambridge English Grammar Profile — Adjectives (A1)](https://www.englishprofile.org/english-grammar-profile) — Attributieve en predicatieve plaatsing van bijvoeglijke naamwoorden op A1-niveau
+- [British Council LearnEnglish — Adjectives](https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/adjectives) — Plaats en onveranderlijkheid van bijvoeglijke naamwoorden in het Engels

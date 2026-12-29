@@ -28,3 +28,9 @@ Move the adjective without changing its form. The bags are heavy → They are he
 - Place `very` before an adjective to intensify it (`very cold`).
 
 [!WARNING] Never write *two colds days* or *a day cold*: keep the adjective invariant and before the noun.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — CEFR A1 framework for basic descriptive use of adjectives
+- [Cambridge English Grammar Profile — Adjectives (A1)](https://www.englishprofile.org/english-grammar-profile) — Attributive and predicative adjective position at A1 level
+- [British Council LearnEnglish — Adjectives](https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/adjectives) — Position and invariability of adjectives in English

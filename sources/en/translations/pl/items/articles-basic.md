@@ -1,5 +1,5 @@
 ---
-source_hash: cef7cc81d6cebb90
+source_hash: 45056d95a2acf813
 item: articles-basic
 title: A czy an?
 status: draft
@@ -36,3 +36,9 @@ Litera u brzmi tu na początku jak y w yes.
 [!WARNING] W hour nie wymawiamy h, a w hotel je wymawiamy.
 
 [!COMPARE] **an** hour ↔ **a** hotel
+
+## Źródła
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Określniki i przedimki nieokreślone na poziomie A1
+- [Cambridge English Grammar Profile — Articles a/an (A1)](https://www.englishprofile.org/english-grammar-profile) — Dobór fonetyczny przedimków a i an przed rzeczownikami policzalnymi w liczbie pojedynczej
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — Zasada pierwszej głoski (samogłoskowej lub spółgłoskowej)

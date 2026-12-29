@@ -263,6 +263,36 @@ describe('account.js focus restoration and learner crowd-vote UI', () => {
     expect(JSON.parse(storage.getItem(key)!)).toEqual({scores:{local:'10 / 10'}})
   })
 
+  it('auto-merges divergent cloud and local progress instead of pausing on conflict', async () => {
+    seedSession('merge-user')
+    const key = 'polyglotta.studio.a1.v1'
+    storage.setItem(key, JSON.stringify({scores:{local:'8 / 10', shared:'9 / 10'}}))
+    storage.setItem('polyglotta.vocab.en.a1.v1', JSON.stringify({cat:true}))
+    let savedBody: Record<string, unknown> | null = null
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (!String(input).endsWith('/api/me/progress')) return Response.json({})
+      if (init?.method === 'PUT') {
+        savedBody = JSON.parse(String(init.body))
+        return Response.json({ok:true, updated_at:'2026-02-01T00:00:00.000Z'})
+      }
+      return Response.json({
+        payload:{progress:{
+          [key]:{scores:{remote:'10 / 10', shared:'6 / 10'}},
+          'polyglotta.vocab.en.a1.v1':{dog:true},
+        }},
+        updated_at:'2026-01-15T00:00:00.000Z',
+      })
+    })
+    const {trigger,dialog} = mountAccountScript(fetchMock as unknown as typeof fetch)
+    trigger.click()
+    const push = Array.from(dialog.querySelectorAll('button')).find(b => b.textContent === 'Sincronizza')!
+    push.click()
+    await vi.waitFor(() => expect(savedBody).not.toBeNull())
+    expect(dialog.textContent).not.toContain('I progressi cloud sono cambiati')
+    expect(JSON.parse(storage.getItem(key)!)).toEqual({scores:{local:'8 / 10', shared:'9 / 10', remote:'10 / 10'}})
+    expect(JSON.parse(storage.getItem('polyglotta.vocab.en.a1.v1')!)).toEqual({cat:true, dog:true})
+  })
+
   it('contains zero innerHTML usage in scripts/ui/account.js', () => {
     expect(readAccountSource()).not.toContain('innerHTML')
   })

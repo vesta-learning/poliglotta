@@ -75,7 +75,8 @@ const PAGE_CSS = `
 .ac-sec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .ac-sec-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; min-height: 7.5rem; padding: 1.4rem 1.25rem; text-align: center; background: var(--card); border: 1px solid var(--rule); border-radius: 0.85rem; color: var(--ink); cursor: pointer; font: inherit; transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease; }
 .ac-sec-tile:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); transform: translateY(-1px); }
-.ac-sec-tile svg { width: 1.65rem; height: 1.65rem; color: var(--accent); flex-shrink: 0; }
+.ac-sec-tile > svg { width: 1.65rem; height: 1.65rem; color: var(--ink); flex-shrink: 0; }
+.ac-sec-tile .ac-pill svg { width: 0.85rem; height: 0.85rem; color: currentColor; flex-shrink: 0; }
 .ac-sec-tile strong { font: normal 1.25rem/1.2 var(--font-serif); color: var(--ink); }
 .ac-sec-detail { width: 100%; max-width: 34rem; margin-inline: auto; display: grid; gap: 0.85rem; }
 .ac-back-btn { justify-self: start; }

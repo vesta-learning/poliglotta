@@ -1,5 +1,5 @@
 ---
-source_hash: 1db7c57d3d4bec20
+source_hash: 55852362b6269abe
 item: be-questions
 title: be 动词的疑问句
 status: draft
@@ -36,3 +36,9 @@ status: draft
 
 - 肯定简略回答：`Yes, I am.` / `Yes, she is.` / `Yes, they are.`（不能缩写！）
 - 否定简略回答：`No, I'm not.` / `No, she isn't.` / `No, they aren't.`
+
+## 来源
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 级别一般疑问句与简略回答
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — be 动词与主语倒装及简略回答
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — 不用助动词 do 的 am、is、are 疑问句结构

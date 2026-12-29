@@ -10,6 +10,8 @@ questions:
   options:
   - reds
   - red
+  - redes
+  - redly
   answer: 1
 - id: adjectives-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - red
   - reds
+  - redes
+  - redly
   answer: 0
 - id: adjectives-0005
   difficulty: 2
@@ -64,6 +68,8 @@ questions:
   options:
   - small
   - smalls
+  - smalles
+  - a small
   answer: 0
 - id: adjectives-0008
   difficulty: 2
@@ -91,6 +97,8 @@ questions:
   options:
   - smalls
   - small
+  - smalles
+  - a small
   answer: 1
 - id: adjectives-0011
   difficulty: 2

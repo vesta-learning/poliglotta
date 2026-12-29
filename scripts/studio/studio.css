@@ -4692,7 +4692,8 @@ a.lesson-back.is-promoted {
   line-height: 1.5;
 }
 
-.pg-sources-list a {
+.pg-sources-list a,
+.pg-inline-link {
   color: var(--brand);
   font-weight: 600;
   text-underline-offset: 0.18em;

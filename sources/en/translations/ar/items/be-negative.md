@@ -1,5 +1,5 @@
 ---
-source_hash: 6bf1a32299f19b37
+source_hash: 977e76ae8acf154b
 item: be-negative
 title: النفي مع الفعل be
 status: draft
@@ -36,3 +36,9 @@ dir: rtl
 | we / they | are not | we're / they're not | **aren't** |
 
 [!WARNING] لا تُختصر `am` مع `not` في كلمة واحدة أبدًا؛ مع `I` استعمل دائمًا **`I'm not`**.
+
+## المصادر
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — نفي الجمل البسيطة مع الفعل be في مستوى A1
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — صيغ النفي am not وisn't وaren't والاختصارات الشائعة
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — النفي المباشر باستخدام not دون الفعل المساعد do

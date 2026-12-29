@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs'
+import {DatabaseSync} from 'node:sqlite'
 import {pathToFileURL} from 'node:url'
 
 export function loadTasks() {
@@ -20,6 +21,15 @@ export function loadTasks() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [id] = process.argv.slice(2)
+  if (id && id !== 'next') {
+    const db = new DatabaseSync(new URL('../../docs/tracker.sqlite',import.meta.url),{readOnly:true})
+    const row = db.prepare('SELECT * FROM item_kanban WHERE id=?').get(id)
+    db.close()
+    if(row){
+      console.log(JSON.stringify([row],null,2))
+      process.exit(0)
+    }
+  }
   const rank = ['high','medium','low']
   const rows = loadTasks().filter(t => id && id !== 'next' ? t.id === id : t.status === 'todo')
     .sort((a,b) => rank.indexOf(a.priority)-rank.indexOf(b.priority) || a.id.localeCompare(b.id))

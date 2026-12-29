@@ -28,3 +28,9 @@ Find the unit before of. One glass of water is enough. Two glasses of water are 
 - Count them using a measure phrase (`a slice of bread`, `a glass of water`).
 
 [!WARNING] Watch common uncountable nouns: `advice`, `information`, and `furniture` never take `-s` or `a / an`.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Referring to quantities, food, and everyday objects at A1 level
+- [Cambridge English Grammar Profile — Countable and uncountable nouns (A1)](https://www.englishprofile.org/english-grammar-profile) — Distinction between countable and uncountable nouns and verb agreement
+- [British Council LearnEnglish — Nouns: countable and uncountable](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/nouns-countable-and-uncountable) — Use of a/an, plurals, and measure phrases with uncountable nouns

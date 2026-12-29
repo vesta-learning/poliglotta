@@ -1,5 +1,5 @@
 ---
-source_hash: 363fdcd7bbe662f7
+source_hash: 61beddc3e0d45a29
 item: basic-linkers
 title: Ideen verbinden
 status: draft
@@ -31,3 +31,9 @@ Because leitet einen Satz ein. Because of steht mit einer Nomengruppe. We stay i
 - Verwende **because**, um auf `Why?` zu antworten.
 
 [!COMPARE] Trenne immer `because` + Satz (`because it rains`) von `because of` + Nomen (`because of the rain`).
+
+## Quellen
+
+- [Council of Europe — CEFR Companion Volume (A1-Deskriptoren)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Elementare lineare Konnektoren (and, but, because) auf Niveau A1
+- [Cambridge English Grammar Profile — Conjunctions (A1)](https://www.englishprofile.org/english-grammar-profile) — Grundlegende Beiordnung und kausale Unterordnung
+- [British Council LearnEnglish — Conjunctions: 'and', 'but', 'or', 'so', 'because'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/conjunctions-and-but-or-so-because) — Verwendung von and, but und because zur Verbindung von Sätzen und Ideen

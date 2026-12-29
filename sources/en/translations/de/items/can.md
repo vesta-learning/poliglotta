@@ -1,5 +1,5 @@
 ---
-source_hash: b9aad8907c0a5f70
+source_hash: ec688b944889ad23
 item: can
 title: Fähigkeit und Erlaubnis
 status: draft
@@ -25,3 +25,9 @@ Um Erlaubnis zu fragen, tauschst du Subjekt und can ohne do: I can leave → Can
 - Frage: `can` vor das Subjekt stellen (`Can you help me?`).
 
 [!WARNING] Vermeide zwei häufige Fehler: niemals *he cans* und niemals *can to swim*.
+
+## Quellen
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Grammatikreferenz (A1)
+- [Cambridge English Grammar Profile — Modality: 'can' (A1)](https://www.englishprofile.org/english-grammar-profile) — Grammatikreferenz (A1)
+- [Cambridge Dictionary Grammar — Can](https://dictionary.cambridge.org/grammar/british-grammar/can) — Grammatikreferenz (A1)

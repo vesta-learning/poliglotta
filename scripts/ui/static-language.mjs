@@ -1,4 +1,5 @@
 import { LANG_FLAGS, LANG_EN_NAMES, MISSING_LABEL_I18N, SKIP_LINK_I18N } from './locales-meta.js'
+import { FLAG_SHAPES } from './flag-icons.js'
 import { API_LABELS, CONTRIBUTE_LABELS, LICENSE_LABELS, PROJECT_LABELS, RESOURCES_LABELS, RULES_LABELS } from './footer-copy.mjs'
 import { MISSION_COPY } from './mission-copy.mjs'
 
@@ -21,6 +22,31 @@ zh: ['语言','浅色主题','深色主题','开发计划','下载与数据'],
 }
 export const STATIC_LANGUAGE_SCRIPT = `setTimeout(function () {
   var flags = ${JSON.stringify(LANG_FLAGS)}
+  var flagShapes = ${JSON.stringify(FLAG_SHAPES)}
+  function makeFlagSvg(code, cls) {
+    var shapes = flagShapes[code]
+    if (!shapes) {
+      var fallback = document.createElement('span')
+      fallback.className = cls || 'pg-flag-svg'
+      fallback.textContent = (code || '').toUpperCase()
+      return fallback
+    }
+    var ns = 'http://www.w3.org/2000/svg'
+    var svg = document.createElementNS(ns, 'svg')
+    svg.setAttribute('viewBox', '0 0 24 16')
+    svg.setAttribute('width', '24')
+    svg.setAttribute('height', '16')
+    svg.setAttribute('aria-hidden', 'true')
+    svg.setAttribute('focusable', 'false')
+    svg.setAttribute('class', cls || 'pg-flag-svg')
+    for (var i = 0; i < shapes.length; i++) {
+      var node = document.createElementNS(ns, shapes[i][0])
+      var attrs = shapes[i][1]
+      for (var k in attrs) node.setAttribute(k, String(attrs[k]))
+      svg.append(node)
+    }
+    return svg
+  }
   var missing = ${JSON.stringify(MISSING_LABEL_I18N)}
   var skipLabels = ${JSON.stringify(SKIP_LINK_I18N)}
   var names = ${JSON.stringify(LANG_EN_NAMES)}
@@ -60,7 +86,7 @@ export const STATIC_LANGUAGE_SCRIPT = `setTimeout(function () {
     var button = document.createElement('button')
     button.type = 'button'
     button.lang = code
-    button.textContent = flags[code] + ' ' + text
+    button.append(makeFlagSvg(code, 'pg-flag-svg'), document.createTextNode(' ' + text))
     if (code === selected) button.setAttribute('aria-current','true')
     button.onclick = function() {
       choose(code)
@@ -99,7 +125,7 @@ export const STATIC_LANGUAGE_SCRIPT = `setTimeout(function () {
     selected = Object.hasOwn(names,code) ? code : 'it'
     document.documentElement.lang = selected
     document.documentElement.dir = selected === 'ar' ? 'rtl' : 'ltr'
-    summary.textContent = flags[selected]
+    summary.replaceChildren(makeFlagSvg(selected, 'pg-flag-svg is-dock'))
     summary.setAttribute('aria-label', labels[selected][0] + ': ' + nativeNames[selected])
     summary.title = summary.getAttribute('aria-label')
     search.placeholder = labels[selected][0]

@@ -1,5 +1,5 @@
 ---
-source_hash: b9aad8907c0a5f70
+source_hash: ec688b944889ad23
 item: can
 title: Capacidad y permiso
 status: draft
@@ -25,3 +25,9 @@ Para pedir permiso invierte el orden sin do: I can leave → Can I leave? Puedes
 - Pregunta: coloca `can` antes del sujeto (`Can you help me?`).
 
 [!WARNING] Evita dos errores comunes: nunca *he cans* y nunca *can to swim*.
+
+## Fuentes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Referencia gramatical (A1)
+- [Cambridge English Grammar Profile — Modality: 'can' (A1)](https://www.englishprofile.org/english-grammar-profile) — Referencia gramatical (A1)
+- [Cambridge Dictionary Grammar — Can](https://dictionary.cambridge.org/grammar/british-grammar/can) — Referencia gramatical (A1)

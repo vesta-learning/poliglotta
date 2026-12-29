@@ -1,5 +1,5 @@
 ---
-source_hash: cef7cc81d6cebb90
+source_hash: 45056d95a2acf813
 item: articles-basic
 title: a と an の使い分け
 status: draft
@@ -36,3 +36,9 @@ status: draft
 [!WARNING] hour の h は発音しませんが、hotel の h は発音します。
 
 [!COMPARE] **an** hour ↔ **a** hotel
+
+## 出典
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 レベルにおける限定詞と不定冠詞
+- [Cambridge English Grammar Profile — Articles a/an (A1)](https://www.englishprofile.org/english-grammar-profile) — 単数可算名詞の前の音による a と an の使い分け
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — 語頭の母音音・子音音による規則

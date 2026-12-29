@@ -7,16 +7,16 @@ const ROOT = resolve(import.meta.dirname, '../../..')
 const BE_LOCALES = ['hi', 'ko', 'ru', 'tr'] as const
 const BE_SLUGS = ['be-positive', 'be-negative', 'be-questions'] as const
 const BE_HASHES: Record<(typeof BE_SLUGS)[number], string> = {
-  'be-positive': '251bc823124954f7',
-  'be-negative': '6bf1a32299f19b37',
-  'be-questions': '1db7c57d3d4bec20',
+  'be-positive': '5ff0fa0e673ece0b',
+  'be-negative': '977e76ae8acf154b',
+  'be-questions': '55852362b6269abe',
 }
 
 const PT_BATCH_2_SLUGS = ['articles-basic', 'adjectives', 'basic-linkers'] as const
 const PT_BATCH_2_HASHES: Record<(typeof PT_BATCH_2_SLUGS)[number], string> = {
-  'articles-basic': 'cef7cc81d6cebb90',
-  adjectives: '61edad5c0d68b226',
-  'basic-linkers': '363fdcd7bbe662f7',
+  'articles-basic': '45056d95a2acf813',
+  adjectives: '165a63aea77c0787',
+  'basic-linkers': '61beddc3e0d45a29',
 }
 
 function parseFrontmatter(md: string): Record<string, string> {

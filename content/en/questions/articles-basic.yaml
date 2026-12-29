@@ -10,6 +10,8 @@ questions:
   options:
   - a
   - an
+  - these
+  - many
   answer: 1
 - id: articles-basic-0002
   difficulty: 1
@@ -20,6 +22,8 @@ questions:
   options:
   - an
   - a
+  - those
+  - many
   answer: 0
 - id: articles-basic-0003
   difficulty: 2
@@ -38,6 +42,8 @@ questions:
   options:
   - an
   - a
+  - these
+  - two
   answer: 0
 - id: articles-basic-0005
   difficulty: 1
@@ -48,6 +54,8 @@ questions:
   options:
   - a
   - an
+  - those
+  - many
   answer: 0
 - id: articles-basic-0006
   difficulty: 1
@@ -58,6 +66,8 @@ questions:
   options:
   - an
   - a
+  - these
+  - two
   answer: 1
 - id: articles-basic-0007
   difficulty: 2
@@ -76,6 +86,8 @@ questions:
   options:
   - an
   - a
+  - those
+  - many
   answer: 1
 - id: articles-basic-0009
   difficulty: 1
@@ -86,6 +98,8 @@ questions:
   options:
   - a
   - an
+  - these
+  - those
   answer: 1
 - id: articles-basic-0010
   difficulty: 1
@@ -96,6 +110,8 @@ questions:
   options:
   - an
   - a
+  - these
+  - two
   answer: 0
 - id: articles-basic-0011
   difficulty: 2
@@ -114,6 +130,8 @@ questions:
   options:
   - an
   - a
+  - these
+  - those
   answer: 0
 - id: articles-basic-0013
   difficulty: 1
@@ -124,6 +142,8 @@ questions:
   options:
   - a
   - an
+  - these
+  - many
   answer: 0
 - id: articles-basic-0014
   difficulty: 1
@@ -134,6 +154,8 @@ questions:
   options:
   - an
   - a
+  - those
+  - many
   answer: 1
 - id: articles-basic-0015
   difficulty: 2
@@ -152,6 +174,8 @@ questions:
   options:
   - an
   - a
+  - these
+  - two
   answer: 1
 - id: articles-basic-0017
   difficulty: 2
@@ -273,7 +297,11 @@ questions:
   status: draft
   type: mcq
   prompt: "My dad works in ___ office."
-  options: ["a", "an"]
+  options:
+  - a
+  - an
+  - these
+  - many
   answer: 1
 - id: articles-basic-0030
   difficulty: 2
@@ -281,7 +309,11 @@ questions:
   status: draft
   type: mcq
   prompt: "She needs ___ uniform for school."
-  options: ["a", "an"]
+  options:
+  - a
+  - an
+  - those
+  - two
   answer: 0
 - id: articles-basic-0031
   difficulty: 2
@@ -289,7 +321,11 @@ questions:
   status: draft
   type: mcq
   prompt: "We have ___ hour before lunch."
-  options: ["an", "a"]
+  options:
+  - an
+  - a
+  - these
+  - two
   answer: 0
 - id: articles-basic-0032
   difficulty: 2
@@ -297,5 +333,9 @@ questions:
   status: draft
   type: mcq
   prompt: "He wants ___ blue umbrella."
-  options: ["an", "a"]
+  options:
+  - an
+  - a
+  - these
+  - many
   answer: 1

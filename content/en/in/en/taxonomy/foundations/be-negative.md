@@ -34,3 +34,9 @@ Shorten either the subject and verb or the verb and not. She's not late and She 
 | we / they | are not | we're / they're not | **aren't** |
 
 [!WARNING] Never contract `am` and `not`: with `I`, always say **`I'm not`**.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Negating simple clauses with the verb be at A1 level
+- [Cambridge English Grammar Profile — Negative forms of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Negative forms am not, isn't, aren't, and standard contractions
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Direct negation with not without the auxiliary do

@@ -28,3 +28,16 @@ compare `yesterday` e il present perfect è corretto, perché `since` apre un
 periodo che arriva fino a ora. Chi ha imparato «`yesterday` → past simple»
 come automatismo sbaglia qui, ed è esattamente il punto in cui si vede se la
 regola è stata capita o solo memorizzata.
+
+| Tempo verbale | Focus | Segnali tipici |
+|---|---|---|
+| **Past Simple** | Momento concluso | `yesterday`, `last week`, `in 2019`, `two hours ago` |
+| **Present Perfect** | Legame col presente | `ever`, `never`, `just`, `already`, `yet`, `since` / `for` |
+
+[!COMPARE] *I **lived** in Rome for two years.* (non ci vivo più) vs *I **have lived** in Rome for two years.* (ci vivo ancora adesso).
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume](https://www.coe.int/en/web/common-european-framework-reference-languages) — Distinzione tra eventi conclusi e situazioni collegate al presente
+- [Cambridge English Grammar Profile — Present perfect vs past simple](https://www.englishprofile.org/english-grammar-profile) — Scelta del tempo verbale in base al rapporto con il momento presente
+- [Cambridge Dictionary Grammar — Present perfect or past simple?](https://dictionary.cambridge.org/grammar/british-grammar/) — Contrasto aspettuale e uso di since/for con il present perfect

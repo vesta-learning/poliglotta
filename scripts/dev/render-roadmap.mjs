@@ -97,7 +97,7 @@ main {max-width: min(94rem, 100%)}
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-.rm-more,.rm-less {
+.rm-more,.rm-less,#item-prev,#item-next {
   flex: 1 1 auto;
   display: inline-flex;
   align-items: center;
@@ -317,6 +317,45 @@ const PAGE_SCRIPT = `(function () {
   const validAreas = new Set(Array.from(area.options, o => o.value).filter(Boolean))
   const validPrios = new Set(['high', 'medium', 'low'])
   const pageSize = 4
+  const isHttp = location.protocol === 'http:' || location.protocol === 'https:'
+  const isTestOrigin = location.hostname === 'localhost' && location.port === '3000'
+  const staticIds = new Set(Array.from(document.querySelectorAll('.rm-card'), c => c.id))
+  let dynamicItems = []
+  let dynamicLoaded = false
+  function makeDynamicCard(row) {
+    const card = document.createElement('article')
+    card.className = 'rm-card is-dynamic'
+    card.id = row.id
+    card.dataset.area = row.area
+    card.dataset.priority = 'medium'
+    const meta = document.createElement('div')
+    meta.className = 'rm-card-meta'
+    const areaPill = document.createElement('span')
+    areaPill.className = 'pg-pill'
+    areaPill.textContent = row.area
+    const prioPill = document.createElement('span')
+    prioPill.className = 'rm-prio rm-prio-medium'
+    prioPill.textContent = words[10]
+    meta.append(areaPill, prioPill)
+    const h3 = document.createElement('h3')
+    h3.lang = 'en'
+    const a = document.createElement('a')
+    a.href = '#' + row.id
+    const prefix = [row.language.toUpperCase(), row.level, row.slug, row.locale].filter(Boolean).join(' · ')
+    a.textContent = row.area === 'translation' ? 'Translate ' + prefix : row.area === 'mcq' ? 'Expand 2-option quiz · ' + prefix : 'Add sources · ' + prefix
+    h3.append(a)
+    const details = document.createElement('details')
+    const summary = document.createElement('summary')
+    summary.textContent = words[16]
+    const code = document.createElement('code')
+    code.textContent = 'npm run -s kanban -- ' + row.id
+    const p = document.createElement('p')
+    p.lang = 'en'
+    p.textContent = row.file
+    details.append(summary, code, p)
+    card.append(meta, h3, details)
+    return card
+  }
   function buildUrl(includeHash = true) {
     const params = new URLSearchParams(location.search)
     if (area.value) params.set('area', area.value)
@@ -371,23 +410,32 @@ const PAGE_SCRIPT = `(function () {
   }
   const lists = Array.from(document.querySelectorAll('.rm-col'), col => {
     const cards = Array.from(col.querySelectorAll('.rm-card'))
+    const isTodo = col.dataset.status === 'todo'
+    const listHost = col.querySelector('.rm-col-list')
     const actions = col.querySelector('.rm-col-actions')
     const more = col.querySelector('.rm-more')
     const less = col.querySelector('.rm-less')
     const shown = col.querySelector('.rm-col-shown')
     const count = col.querySelector('.rm-col-count')
+    const extraCount = Number(count.dataset.extraCount || '0')
     const index = new Map(cards.map(card=>[card, (card.id+' '+card.dataset.area+' '+card.dataset.priority+' '+card.querySelector('h3').textContent+' '+card.querySelector('p').textContent).toLowerCase()]))
     let visible = cards
+    let renderedDyn = []
     let page = 0
     function update(reset, target) {
       if (reset) page = 0
       const query = search.value.trim().toLowerCase()
-      const matches = cards.filter(card =>
+      const staticMatches = cards.filter(card =>
         (!area.value || area.value === card.dataset.area) &&
         (!prio.value || prio.value === card.dataset.priority) &&
         (!query || index.get(card).includes(query)))
+      const dynMatches = (isTodo && dynamicLoaded) ? dynamicItems.filter(row =>
+        (!area.value || area.value === row.area) &&
+        (!prio.value || prio.value === 'medium') &&
+        (!query || row.haystack.includes(query))) : []
+      const matches = staticMatches.concat(dynMatches)
       const totalPages = Math.max(1, Math.ceil(matches.length / pageSize))
-      const targetIndex = target ? matches.indexOf(target) : -1
+      const targetIndex = target ? staticMatches.indexOf(target) : -1
       if (targetIndex >= 0) {
         page = Math.floor(targetIndex / pageSize)
         const details = target.querySelector('details')
@@ -396,14 +444,29 @@ const PAGE_SCRIPT = `(function () {
       if (page < 0) page = 0
       if (page >= totalPages) page = totalPages - 1
       visible.forEach(card => { card.hidden = true })
+      renderedDyn.forEach(node => node.remove())
+      renderedDyn = []
       const start = page * pageSize
       const end = Math.min(start + pageSize, matches.length)
-      visible = matches.slice(start, end)
-      visible.forEach(card => { localizeCard(card); card.hidden = false })
-      count.textContent = String(matches.length)
+      const slice = matches.slice(start, end)
+      visible = []
+      const emptyEl = col.querySelector('.rm-empty')
+      slice.forEach(entry => {
+        if (entry instanceof Element) {
+          localizeCard(entry)
+          entry.hidden = false
+          visible.push(entry)
+        } else {
+          const node = makeDynamicCard(entry)
+          listHost.insertBefore(node, emptyEl)
+          renderedDyn.push(node)
+        }
+      })
+      const badgeTotal = (isTodo && !dynamicLoaded && !area.value && !prio.value && !query) ? (matches.length + extraCount) : matches.length
+      count.textContent = String(badgeTotal)
       shown.hidden = matches.length === 0
-      shown.textContent = matches.length ? ((start + 1) + '–' + end + ' / ' + matches.length + ' · ' + (page + 1) + '/' + totalPages) : ''
-      col.querySelector('.rm-empty').hidden = matches.length > 0
+      shown.textContent = matches.length ? ((start + 1) + '–' + end + ' / ' + badgeTotal + ' · ' + (page + 1) + '/' + totalPages) : ''
+      emptyEl.hidden = matches.length > 0
       more.hidden = totalPages <= 1
       less.hidden = totalPages <= 1
       more.disabled = page >= totalPages - 1
@@ -413,7 +476,7 @@ const PAGE_SCRIPT = `(function () {
       moreLbl.textContent = words[17] + (totalPages > 1 ? ' (' + (page + 1) + '/' + totalPages + ')' : '')
       lessLbl.textContent = words[18]
       actions.hidden = totalPages <= 1
-      return matches
+      return staticMatches
     }
     more.onclick = () => {
       page += 1
@@ -481,6 +544,32 @@ const PAGE_SCRIPT = `(function () {
     lists.forEach(update=>update(true))
     reveal()
   })
+  if (isHttp && !isTestOrigin && typeof fetch === 'function') {
+    Promise.all(['translation', 'mcq', 'source'].map(k =>
+      fetch(k + '.json').then(r => (r.ok ? r.json() : [])).catch(() => []),
+    )).then(groups => {
+      const merged = []
+      groups.forEach(arr => {
+        if (!Array.isArray(arr)) return
+        arr.forEach(row => {
+          if (!row || !row.id || staticIds.has(row.id)) return
+          merged.push({
+            id: row.id,
+            area: row.area,
+            language: row.language || '',
+            level: row.level || '',
+            slug: row.slug || '',
+            locale: row.locale || '',
+            file: row.file || '',
+            haystack: [row.id, row.area, row.language, row.level, row.slug, row.locale, row.file].join(' ').toLowerCase(),
+          })
+        })
+      })
+      dynamicItems = merged
+      dynamicLoaded = true
+      lists.forEach(update => update(false))
+    }).catch(() => {})
+  }
 })()`
 
 function loadTrackerSnapshot(baseDir) {
@@ -510,6 +599,7 @@ function loadTrackerSnapshot(baseDir) {
     const richAllTotal = num('en_all_rich_total', 180)
     return {
       tasks,
+      items:db.prepare('SELECT id,area,language,level,slug,locale,file,status FROM item_kanban ORDER BY area,level,language,locale,slug,id').all(),
       areasDone:db.prepare("SELECT area, count(*) AS total, sum(status='done') AS closed FROM roadmap_tasks GROUP BY area ORDER BY area").all(),
       updated,
       stats: {
@@ -535,10 +625,14 @@ export async function exportRoadmap(root = '.') {
   const baseDir = resolve(root)
   const outDir = join(baseDir, 'dist', 'roadmap')
   await mkdir(outDir, { recursive: true })
-  const {tasks,updated,stats,areasDone} = loadTrackerSnapshot(baseDir)
+  const {tasks,updated,stats,areasDone,items} = loadTrackerSnapshot(baseDir)
 
   await writeFile(join(outDir, 'tasks.json'), JSON.stringify(tasks, null, 2))
-  const areas = [...new Set(tasks.map((t) => t.area))].sort()
+  const itemGroups = Object.groupBy(items,row=>row.area)
+  for(const kind of ['translation','mcq','source']){
+    await writeFile(join(outDir,kind+'.json'),JSON.stringify(itemGroups[kind]||[]))
+  }
+  const areas = [...new Set([...tasks.map((t) => t.area), 'translation', 'mcq', 'source'])].sort()
   const columns = [
     { key: 'todo', label: 'Da fare' },
     { key: 'in_progress', label: 'In corso' },
@@ -565,21 +659,26 @@ export async function exportRoadmap(root = '.') {
     </article>`
   }
 
+  const taskIds = new Set(tasks.map(t => t.id))
+  const todoExtraItems = items.filter(row => !taskIds.has(row.id))
+
   const boardHtml = columns
     .map((col) => {
       const colTasks = tasks.filter((t) => t.status === col.key)
       const shownCount = Math.min(4, colTasks.length)
       const totalPages = Math.max(1, Math.ceil(colTasks.length / 4))
+      const extraAttr = col.key === 'todo' ? ` data-extra-count="${todoExtraItems.length}"` : ''
+      const displayCount = col.key === 'todo' ? colTasks.length + todoExtraItems.length : colTasks.length
       return `<section class="rm-col" data-status="${escapeHtml(col.key)}">
         <div class="rm-col-head">
           <h2 tabindex="-1">${escapeHtml(col.label)}</h2>
-          <span class="rm-col-count">${colTasks.length}</span>
+          <span class="rm-col-count"${extraAttr}>${displayCount}</span>
         </div>
         <div class="rm-col-list" role="region" aria-label="${escapeHtml(col.label)}">
           ${colTasks.map(renderCard).join('\n          ')}
           <p class="rm-empty"${colTasks.length ? ' hidden' : ''}>Nessuna attività per questo filtro.</p>
         </div>
-        <p class="rm-col-shown" aria-live="polite"${colTasks.length ? '' : ' hidden'}>1–${shownCount} / ${colTasks.length} · 1/${totalPages}</p>
+        <p class="rm-col-shown" aria-live="polite"${colTasks.length ? '' : ' hidden'}>1–${shownCount} / ${displayCount} · 1/${totalPages}</p>
         <div class="rm-col-actions"${totalPages <= 1 ? ' hidden' : ''}>
           <button type="button" class="rm-less" disabled><svg class="rm-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span class="rm-btn-label">Mostra meno</span></button>
           <button type="button" class="rm-more"${totalPages <= 1 ? ' disabled' : ''}><span class="rm-btn-label">Mostra altro</span><svg class="rm-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
@@ -592,12 +691,12 @@ export async function exportRoadmap(root = '.') {
     accessibility: 'eye', admin: 'shield', api: 'code', assessment: 'award',
     audio: 'volume', content: 'book', curriculum: 'compass', data: 'database',
     docs: 'file', editorial: 'file', i18n: 'globe', infra: 'sliders',
-    listening: 'headphones', performance: 'zap', practice: 'check',
+    listening: 'headphones', mcq: 'check', performance: 'zap', practice: 'check',
     privacy: 'lock', quality: 'award', release: 'tag', research: 'compass',
-    security: 'shield', study: 'book', ui: 'layout',
+    security: 'shield', source: 'file', study: 'book', translation: 'globe', ui: 'layout',
   }
   const areaOptions = areas.map(a => `<option data-icon="${areaIconMap[a] || 'tag'}">${escapeHtml(a)}</option>`).join('')
-  const openCount = tasks.length
+  const openCount = tasks.length + todoExtraItems.length
   const pct = (a, b) => (b > 0 ? Math.min(100, Math.round((a / b) * 100)) : 0)
   const label=i=>`<span data-rm="${i}">${escapeHtml(roadmapLabels.it[i])}</span>`
   const track=value=>`<span class="rm-track" aria-hidden="true"><i style="width:${value}%"></i></span>`

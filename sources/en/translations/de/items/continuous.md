@@ -1,5 +1,5 @@
 ---
-source_hash: 0005a8c2bbd90866
+source_hash: aaa2b8456b80c0e4
 item: continuous
 title: Laufende Handlungen
 status: draft
@@ -30,3 +30,9 @@ Nicht jeder Endkonsonant wird verdoppelt: sit → sitting und swim → swimming,
 - Frage: `be` vor das Subjekt (`Are you reading?`).
 
 [!WARNING] Lasse niemals das Hilfsverb `be` weg! *She working now* ist falsch — schreibe **She is working now**.
+
+## Quellen
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Grammatikreferenz (A1)
+- [Cambridge English Grammar Profile — Present continuous (A1)](https://www.englishprofile.org/english-grammar-profile) — Grammatikreferenz (A1)
+- [British Council LearnEnglish — Present continuous](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/present-continuous) — Grammatikreferenz (A1)

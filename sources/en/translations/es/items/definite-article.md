@@ -1,5 +1,5 @@
 ---
-source_hash: 6d2d41f21be2bab8
+source_hash: 971f951e07b8fc73
 item: definite-article
 title: De a/an a the
 status: draft
@@ -34,3 +34,9 @@ Incluso la primera mención puede llevar the si el oyente sabe a qué te refiere
 - **Mia:** Thanks! **The** orange is for my lunch.
 
 [!COMPARE] **A bag** presenta un bolso; **an orange** una naranja con sonido vocálico. **The bag** y **the orange** remiten a esas mismas cosas ya conocidas por ambos hablantes.
+
+## Fuentes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Referencia gramatical (A1)
+- [Cambridge English Grammar Profile — Definite article 'the' (A1)](https://www.englishprofile.org/english-grammar-profile) — Referencia gramatical (A1)
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — Referencia gramatical (A1)

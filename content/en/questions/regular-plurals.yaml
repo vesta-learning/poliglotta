@@ -10,6 +10,8 @@ questions:
   options:
   - book's
   - books
+  - book
+  - bookes
   answer: 1
 - id: regular-plurals-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - books
   - book's
+  - book
+  - bookes
   answer: 0
 - id: regular-plurals-0005
   difficulty: 1
@@ -47,6 +51,8 @@ questions:
   options:
   - boxes
   - boxs
+  - box
+  - box's
   answer: 0
 - id: regular-plurals-0006
   difficulty: 2
@@ -74,6 +80,8 @@ questions:
   options:
   - boxs
   - boxes
+  - box
+  - box's
   answer: 1
 - id: regular-plurals-0009
   difficulty: 1
@@ -84,6 +92,8 @@ questions:
   options:
   - citys
   - cities
+  - city
+  - city's
   answer: 1
 - id: regular-plurals-0010
   difficulty: 2
@@ -111,6 +121,8 @@ questions:
   options:
   - cities
   - citys
+  - city
+  - city's
   answer: 0
 - id: regular-plurals-0013
   difficulty: 1
@@ -121,6 +133,8 @@ questions:
   options:
   - toys
   - toies
+  - toy
+  - toy's
   answer: 0
 - id: regular-plurals-0014
   difficulty: 2
@@ -148,6 +162,8 @@ questions:
   options:
   - toies
   - toys
+  - toy
+  - toy's
   answer: 1
 - id: regular-plurals-0017
   difficulty: 2
@@ -269,7 +285,11 @@ questions:
   status: draft
   type: mcq
   prompt: "There is only one ___ on the wall."
-  options: ["clocks", "clock"]
+  options:
+  - clocks
+  - clock
+  - clock's
+  - clockes
   answer: 1
 - id: regular-plurals-0030
   difficulty: 2
@@ -277,7 +297,11 @@ questions:
   status: draft
   type: mcq
   prompt: "We need two ___ for the picnic."
-  options: ["boxes", "boxs"]
+  options:
+  - boxes
+  - boxs
+  - box
+  - box's
   answer: 0
 - id: regular-plurals-0031
   difficulty: 2
@@ -285,7 +309,11 @@ questions:
   status: draft
   type: mcq
   prompt: "The shop has one toy ___ left."
-  options: ["bus", "buses"]
+  options:
+  - bus
+  - buses
+  - bus's
+  - busses
   answer: 0
 - id: regular-plurals-0032
   difficulty: 2
@@ -293,5 +321,9 @@ questions:
   status: draft
   type: mcq
   prompt: "Both ___ are near the sea."
-  options: ["citys", "cities"]
+  options:
+  - citys
+  - cities
+  - city
+  - city's
   answer: 1

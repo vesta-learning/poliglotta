@@ -2246,5 +2246,13 @@
     "status": "done",
     "priority": "medium",
     "notes": "Created pure JS scripts/studio/fsrs-tune.js with DEFAULT_WEIGHTS, scheduleCard, buildDailyReviewQueue, and benchmarkScheduler. Verified by media-and-fsrs.test.ts (7/7)."
+  },
+  {
+    "id": "perf-audio-lazy-manifest-and-opus",
+    "area": "performance",
+    "title": "Verify whether production ships a pronunciation bundle",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Closed as inapplicable. Default deployment contains zero MP3 files. Web Speech provides pronunciation and the listening catalogue links to external media. Reassess only if bundled audio is enabled."
   }
 ]

@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: Formas afirmativas de be no presente
 status: draft
@@ -36,3 +36,9 @@ Ao ler, expanda as contrações para praticar: `I'm = I am`, `she's = she is`, `
 | they | **are** | they're |
 
 [!TIP] Na fala cotidiana e em mensagens informais, quase sempre se usam as formas contraídas (`I'm`, `she's`, `they're`).
+
+## Fontes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Apresentações pessoais e descrições simples no nível A1
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Formas afirmativas am, is, are e contrações básicas
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Conjugação no presente e formas contraídas de be

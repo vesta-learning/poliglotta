@@ -29,3 +29,9 @@ Answer Is there a lift? with Yes, there is or No, there isn't. For several thing
 - Do not contract affirmative short answers (`Yes, there is`, not *Yes, there's*).
 
 [!TIP] Contrast `There is` (introducing existence) with `It is` (identifying or describing something already known).
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Stating the existence or presence of places and objects at A1 level
+- [Cambridge English Grammar Profile — 'There is / there are' (A1)](https://www.englishprofile.org/english-grammar-profile) — Existential positive, negative, question, and short-answer patterns
+- [Cambridge Dictionary Grammar — There is / there are](https://dictionary.cambridge.org/grammar/british-grammar/there-is-there-are) — Singular and plural agreement and contrast with it is

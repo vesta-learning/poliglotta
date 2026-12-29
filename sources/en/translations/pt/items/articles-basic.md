@@ -1,5 +1,5 @@
 ---
-source_hash: cef7cc81d6cebb90
+source_hash: 45056d95a2acf813
 item: articles-basic
 title: A ou an?
 status: draft
@@ -41,3 +41,9 @@ Aqui o `u` começa com o som de `y` em `yes` (`/juː/`).
 - **Mia:** Thanks! **The** orange is for my lunch.
 
 [!COMPARE] **A bag** apresenta uma bolsa; **an orange** apresenta uma laranja (som de vogal). **The bag** e **the orange** referem-se às mesmas coisas, agora conhecidas por ambos.
+
+## Fontes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Determinantes e artigos indefinidos no nível A1
+- [Cambridge English Grammar Profile — Articles a/an (A1)](https://www.englishprofile.org/english-grammar-profile) — Escolha fonética entre a e an antes de substantivos contáveis no singular
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — Regra do som inicial vocálico ou consonantal

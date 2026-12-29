@@ -35,3 +35,9 @@ Your brother stands for he. Your brothers stands for they. Compare Is your broth
 
 - Positive short answers: `Yes, I am.` / `Yes, she is.` / `Yes, they are.` (never contracted!)
 - Negative short answers: `No, I'm not.` / `No, she isn't.` / `No, they aren't.`
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Closed questions and short answers at A1 level
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Verb-subject inversion and short answers with be
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Interrogative structure with am, is, are without the auxiliary do

@@ -37,3 +37,9 @@ Even when talking about just one person, use the base form with I and you. I liv
 - With `I / you / we / they`, use no auxiliary in positive statements.
 
 [!WARNING] Never put `am / is / are` before an ordinary present-simple verb: write **I walk**, never *I am walk*.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Describing everyday habits, routines, and general facts at A1 level
+- [Cambridge English Grammar Profile — Present simple: affirmative (A1)](https://www.englishprofile.org/english-grammar-profile) — Base verb form with I, you, we, they and common routine time phrases
+- [Cambridge Dictionary Grammar — Present simple (I work)](https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work) — Affirmative present simple usage for repeated actions without auxiliary be

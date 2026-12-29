@@ -322,7 +322,13 @@ function loadAssessmentBankSync(langCode, rootDir) {
  * Single source of truth for question counts across every active course, level, and question type.
  * Combines curriculum practice banks, dedicated chapter/final exam tuples, and `sources/<iso>/assessments/`.
  */
-export function collectCourseQuestionStats(rootDir = '.') {
+export function collectCourseQuestionStats(rootDir = '.', onBinary = null) {
+  function count(row, question, bank, slug, id, file) {
+    addItemToRow(row, question, bank)
+    if (question.type === 'mcq' && question.options?.length === 2) {
+      onBinary?.(row.language, row.level, slug, id, file)
+    }
+  }
   const root = resolve(rootDir)
   const rowMap = new Map()
   const getRow = (lang, level) => {
@@ -346,7 +352,7 @@ export function collectCourseQuestionStats(rootDir = '.') {
         const slug = file.slice(0, -5)
         if (!a1Slugs.has(slug)) continue
         const parsed = parseYaml(readFileSync(join(qDir, file), 'utf8'))
-        for (const q of parsed?.questions || []) addItemToRow(a1Row, q, false)
+        for (const q of parsed?.questions || []) count(a1Row, q, false, slug, q.id, 'content/en/questions/'+file)
       }
     }
 
@@ -357,8 +363,8 @@ export function collectCourseQuestionStats(rootDir = '.') {
       const a1Exam = JSON.parse(readFileSync(a1ExamPath, 'utf8'))
       for (const [slug, tuples] of Object.entries(a1Exam.questions || {})) {
         if (!a1Slugs.has(slug)) continue
-        for (const [, correct, wrong] of tuples || []) {
-          addItemToRow(a1Row, { type: 'mcq', options: [correct, wrong] }, false)
+        for (const [i, tuple] of (tuples || []).entries()) {
+          count(a1Row, { type: 'mcq', options: tuple.slice(1) }, false, slug, slug+'-exam-'+i, 'sources/en/assessment.json')
         }
       }
     }
@@ -401,9 +407,9 @@ export function collectCourseQuestionStats(rootDir = '.') {
       const built = makeLevel(lvl, curriculum, pilot, sourceText, contrasts, notes, cues)
       const row = getRow('en', lvl)
       for (const { slug } of built.path) {
-        for (const q of built.en[slug]?.questions || []) addItemToRow(row, q, false)
-        for (const [, correct, wrong] of built.exam[slug] || []) {
-          addItemToRow(row, { type: 'mcq', options: [correct, wrong] }, false)
+        for (const q of built.en[slug]?.questions || []) count(row, q, false, slug, q.id, 'sources/en/practice/'+lvl+'.txt')
+        for (const [i, tuple] of (built.exam[slug] || []).entries()) {
+          count(row, { type: 'mcq', options: tuple.slice(1) }, false, slug, slug+'-exam-'+i, 'sources/en/practice/'+lvl+'.txt')
         }
       }
     }
@@ -412,10 +418,11 @@ export function collectCourseQuestionStats(rootDir = '.') {
   // 2. German (de): starter lessons from scripts/landing/german-preview.mjs
   for (const l of DE_LESSONS) {
     const row = getRow('de', l.level)
-    addItemToRow(row, { type: 'mcq', options: l.options }, false)
-    for (const p of l.practice || []) addItemToRow(row, { type: 'mcq', options: p.options }, false)
+    const file = 'scripts/landing/german-preview.mjs'
+    count(row, { type: 'mcq', options: l.options }, false, l.id, l.id+'-quiz', file)
+    for (const [i,p] of (l.practice || []).entries()) count(row, { type: 'mcq', options: p.options }, false, l.id, l.id+'-p'+(i+1), file)
     const examItems = l.examItems?.length ? l.examItems : [{ options: l.options }]
-    for (const ex of examItems) addItemToRow(row, { type: 'mcq', options: ex.options }, false)
+    for (const [i,ex] of examItems.entries()) count(row, { type: 'mcq', options: ex.options }, false, l.id, l.id+'-exam-'+i, file)
   }
 
   // 3. Dedicated assessment banks discovered automatically across all `sources/<iso>/assessments/`
@@ -426,7 +433,7 @@ export function collectCourseQuestionStats(rootDir = '.') {
       const lang = entry.name
       const items = loadAssessmentBankSync(lang, root)
       for (const item of items) {
-        addItemToRow(getRow(lang, item.level), item, true)
+        count(getRow(lang, item.level), item, true, item.slug, item.id, 'sources/'+lang+'/assessments/')
       }
     }
   }

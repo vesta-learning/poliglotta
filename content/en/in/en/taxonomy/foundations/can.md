@@ -24,3 +24,9 @@ Ask permission by changing the order without do. I can leave → Can I leave? Th
 - Question: invert `can` and the subject (`Can you help me?`).
 
 [!WARNING] Avoid two common mistakes: never *he cans* and never *can to swim*.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Expressing basic ability and simple permission requests at A1 level
+- [Cambridge English Grammar Profile — Modality: 'can' (A1)](https://www.englishprofile.org/english-grammar-profile) — Use of can for ability, possibility, and permission with a bare infinitive
+- [Cambridge Dictionary Grammar — Can](https://dictionary.cambridge.org/grammar/british-grammar/can) — Affirmative, negative (cannot / can't), and question structures

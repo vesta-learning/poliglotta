@@ -1,5 +1,5 @@
 ---
-source_hash: 61edad5c0d68b226
+source_hash: 165a63aea77c0787
 item: adjectives
 title: Stellung des Adjektivs
 status: draft
@@ -29,3 +29,9 @@ Verschiebe das Adjektiv, ohne seine Form zu verändern. The bags are heavy → T
 - Stelle `very` vor ein Adjektiv, um es zu verstärken (`very cold`).
 
 [!WARNING] Schreibe niemals *two colds days* oder *a day cold*: Das Adjektiv bleibt unverändert und steht vor dem Nomen.
+
+## Quellen
+
+- [Council of Europe — CEFR Companion Volume (A1-Deskriptoren)](https://www.coe.int/en/web/common-european-framework-reference-languages) — GER-A1-Rahmen für den grundlegenden beschreibenden Gebrauch von Adjektiven
+- [Cambridge English Grammar Profile — Adjectives (A1)](https://www.englishprofile.org/english-grammar-profile) — Attributiver und prädikativer Gebrauch von Adjektiven auf Niveau A1
+- [British Council LearnEnglish — Adjectives](https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/adjectives) — Stellung und Unveränderlichkeit von Adjektiven im Englischen

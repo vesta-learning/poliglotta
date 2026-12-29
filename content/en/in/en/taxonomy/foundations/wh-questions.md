@@ -30,3 +30,9 @@ Why asks for a reason. Why do you walk? Because I like it. The reply explains th
 - Read the reply first to see which piece of information the question asks for.
 
 [!TIP] Quick pairing: `Where` ↔ place · `When` ↔ date/time · `Why` ↔ `Because…`
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Asking for specific information about places, times, and reasons at A1 level
+- [Cambridge English Grammar Profile — Wh- questions: where, when, why (A1)](https://www.englishprofile.org/english-grammar-profile) — Question-word order: Wh-word + auxiliary (be / do / does) + subject (+ base verb)
+- [Cambridge Dictionary Grammar — Questions: wh-questions](https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions) — Semantic mapping of where, when, and why to place, time, and reason replies

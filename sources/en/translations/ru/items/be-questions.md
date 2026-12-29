@@ -1,5 +1,5 @@
 ---
-source_hash: 1db7c57d3d4bec20
+source_hash: 55852362b6269abe
 item: be-questions
 title: Вопросы с be
 status: draft
@@ -36,3 +36,9 @@ status: draft
 
 - Утвердительные краткие ответы: `Yes, I am.` / `Yes, she is.` / `Yes, they are.` (глагол в конце не сокращается!)
 - Отрицательные краткие ответы: `No, I'm not.` / `No, she isn't.` / `No, they aren't.`
+
+## Источники
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Общие вопросы и краткие ответы на уровне A1
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Инверсия глагола и подлежащего и краткие ответы с be
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Вопросительная конструкция с am, is, are без вспомогательного глагола do

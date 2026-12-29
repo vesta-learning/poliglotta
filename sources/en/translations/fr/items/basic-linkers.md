@@ -1,5 +1,5 @@
 ---
-source_hash: 363fdcd7bbe662f7
+source_hash: 61beddc3e0d45a29
 item: basic-linkers
 title: Relier ses idées
 status: draft
@@ -31,3 +31,9 @@ Because introduit une proposition. Because of est suivi d’un groupe nominal. W
 - Utilisez **because** pour répondre à `Why?`.
 
 [!COMPARE] Distinguez toujours `because` + proposition (`because it rains`) de `because of` + nom (`because of the rain`).
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Connecteurs simples de base (and, but, because) au niveau A1
+- [Cambridge English Grammar Profile — Conjunctions (A1)](https://www.englishprofile.org/english-grammar-profile) — Coordination de base et subordination causale
+- [British Council LearnEnglish — Conjunctions: 'and', 'but', 'or', 'so', 'because'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/conjunctions-and-but-or-so-because) — Emploi de and, but et because pour relier propositions et idées

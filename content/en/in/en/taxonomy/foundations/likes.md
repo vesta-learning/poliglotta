@@ -28,3 +28,9 @@ Both I like reading and I like to read are possible. With enjoy use I enjoy read
 - After `enjoy`, always use the `-ing` form.
 
 [!WARNING] Avoid *I enjoy to read* or *We like read*: use `enjoy` + `-ing`, and `like` + `-ing` or `to`-infinitive.
+
+## Sources
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Expressing personal likes, preferences, and favourite activities at A1 level
+- [Cambridge English Grammar Profile — Verb patterns: like, love, enjoy (A1)](https://www.englishprofile.org/english-grammar-profile) — Verb complementation with -ing forms and to-infinitives after like, love, and enjoy
+- [Cambridge Dictionary Grammar — Hate, like, love and prefer](https://dictionary.cambridge.org/grammar/british-grammar/hate-like-love-and-prefer) — Noun, -ing, and to-infinitive patterns following verbs of preference

@@ -10,6 +10,8 @@ questions:
   options:
   - have
   - has
+  - is
+  - are
   answer: 1
 - id: have-got-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - has
   - have
+  - is
+  - are
   answer: 0
 - id: have-got-0005
   difficulty: 2
@@ -64,6 +68,8 @@ questions:
   options:
   - Have
   - Has
+  - Are
+  - Is
   answer: 0
 - id: have-got-0008
   difficulty: 2
@@ -91,6 +97,8 @@ questions:
   options:
   - Has
   - Have
+  - Are
+  - Is
   answer: 1
 - id: have-got-0011
   difficulty: 2

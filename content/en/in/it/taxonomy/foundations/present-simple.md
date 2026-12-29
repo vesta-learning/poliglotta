@@ -37,3 +37,9 @@ Anche se si tratta di una sola persona, con I e you la forma resta invariata. I 
 - Con `I / you / we / they` non serve alcun ausiliare nella frase affermativa.
 
 [!WARNING] Non inserire `am / is / are` davanti a un verbo ordinario al present simple: scrivi **I walk**, mai *I am walk*.
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Descrivere abitudini quotidiane, routine e fatti generali a livello A1
+- [Cambridge English Grammar Profile — Present simple: affirmative (A1)](https://www.englishprofile.org/english-grammar-profile) — Forma base del verbo con I, you, we, they ed espressioni di routine ricorrenti
+- [Cambridge Dictionary Grammar — Present simple (I work)](https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work) — Uso del present simple affermativo per azioni abituali senza ausiliare be

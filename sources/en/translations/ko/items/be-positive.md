@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: be의 현재형
 status: draft
@@ -36,3 +36,9 @@ status: draft
 | they | **are** | they're |
 
 [!TIP] 구어체 영어와 일상 메시지에서는 거의 항상 축약형(`I'm`, `she's`, `they're`)을 사용합니다.
+
+## 출처
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — A1 수준의 자기소개와 간단한 묘사
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — 긍정형 am, is, are 및 기본 축약형
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — be동사의 현재 시제 활용과 축약형

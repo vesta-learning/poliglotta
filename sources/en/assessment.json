@@ -5,748 +5,1020 @@
       [
         "___ is my brother.",
         "He",
-        "Him"
+        "Him",
+        "His",
+        "Her"
       ],
       [
         "My sister and I are at the beach. ___ can swim.",
         "We",
-        "They"
+        "They",
+        "Us",
+        "Our"
       ],
       [
         "My coat is blue. ___ is on the bed.",
         "It",
-        "They"
+        "They",
+        "Its",
+        "Them"
       ],
       [
         "These are my friends. ___ live here.",
         "They",
-        "Them"
+        "Them",
+        "Their",
+        "He"
       ]
     ],
     "be-positive": [
       [
         "The train ___ here.",
         "is",
-        "are"
+        "are",
+        "am",
+        "be"
       ],
       [
         "My aunt and I ___ neighbours.",
         "are",
-        "am"
+        "am",
+        "is",
+        "be"
       ],
       [
         "I ___ sixteen.",
         "am",
-        "are"
+        "are",
+        "is",
+        "be"
       ],
       [
         "Your friends ___ nice.",
         "are",
-        "is"
+        "is",
+        "am",
+        "be"
       ]
     ],
     "be-negative": [
       [
         "The door ___ red.",
         "isn't",
-        "aren't"
+        "aren't",
+        "am not",
+        "don't"
       ],
       [
         "The flowers ___ blue.",
         "aren't",
-        "isn't"
+        "isn't",
+        "am not",
+        "doesn't"
       ],
       [
         "You ___ my teacher.",
         "aren't",
-        "isn't"
+        "isn't",
+        "am not",
+        "doesn't"
       ],
       [
         "I ___ in a hurry.",
         "am not",
-        "is not"
+        "is not",
+        "are not",
+        "don't"
       ]
     ],
     "be-questions": [
       [
         "___ these your keys?",
         "Are",
-        "Is"
+        "Is",
+        "Am",
+        "Do"
       ],
       [
         "___ your name Sara?",
         "Is",
-        "Are"
+        "Are",
+        "Am",
+        "Does"
       ],
       [
         "___ I too early?",
         "Am",
-        "Is"
+        "Is",
+        "Are",
+        "Do"
       ],
       [
         "___ you in my class?",
         "Are",
-        "Am"
+        "Am",
+        "Is",
+        "Does"
       ]
     ],
     "articles-basic": [
       [
         "Wait for ___ hour.",
         "an",
-        "a"
+        "a",
+        "some",
+        "many"
       ],
       [
         "He is ___ young man.",
         "a",
-        "an"
+        "an",
+        "some",
+        "any"
       ],
       [
         "This is ___ European city.",
         "a",
-        "an"
+        "an",
+        "some",
+        "any"
       ],
       [
         "I need ___ extra chair.",
         "an",
-        "a"
+        "a",
+        "some",
+        "many"
       ]
     ],
     "regular-plurals": [
       [
         "I see three ___.",
         "birds",
-        "bird"
+        "bird",
+        "birdes",
+        "bird's"
       ],
       [
         "We own two ___.",
         "watches",
-        "watchs"
+        "watchs",
+        "watch",
+        "watchies"
       ],
       [
         "The ___ are asleep.",
         "babies",
-        "babys"
+        "babys",
+        "baby",
+        "babyes"
       ],
       [
         "I need two ___.",
         "keys",
-        "keies"
+        "keies",
+        "key",
+        "keyes"
       ]
     ],
     "present-simple": [
       [
         "On Sundays we ___ our aunt.",
         "visit",
-        "visits"
+        "visits",
+        "visiting",
+        "are visit"
       ],
       [
         "I ___ tea at breakfast.",
         "drink",
-        "drinks"
+        "drinks",
+        "drinking",
+        "am drink"
       ],
       [
         "The buses ___ here.",
         "stop",
-        "stops"
+        "stops",
+        "stopping",
+        "is stop"
       ],
       [
         "You ___ English very well.",
         "speak",
-        "speaks"
+        "speaks",
+        "speaking",
+        "are speak"
       ]
     ],
     "third-person": [
       [
         "The cat ___ on my bed.",
         "sleeps",
-        "sleep"
+        "sleep",
+        "sleepes",
+        "sleeping"
       ],
       [
         "My friends ___ music.",
         "like",
-        "likes"
+        "likes",
+        "liking",
+        "are like"
       ],
       [
         "Leo and Ava ___ the car.",
         "wash",
-        "washes"
+        "washes",
+        "washs",
+        "washing"
       ],
       [
         "She ___ maths.",
         "teaches",
-        "teachs"
+        "teachs",
+        "teach",
+        "teaching"
       ]
     ],
     "third-person-y": [
       [
         "My sister ___ a small bag.",
         "carries",
-        "carrys"
+        "carrys",
+        "carry",
+        "carryes"
       ],
       [
         "The plane ___ to Madrid.",
         "flies",
-        "flys"
+        "flys",
+        "fly",
+        "flyes"
       ],
       [
         "My son ___ music.",
         "enjoys",
-        "enjoies"
+        "enjoies",
+        "enjoy",
+        "enjoyes"
       ],
       [
         "He ___ fruit.",
         "buys",
-        "buies"
+        "buies",
+        "buy",
+        "buyes"
       ]
     ],
     "present-negative": [
       [
         "They ___ watch films.",
         "don't",
-        "doesn't"
+        "doesn't",
+        "not",
+        "isn't"
       ],
       [
         "My cat ___ eat rice.",
         "doesn't",
-        "don't"
+        "don't",
+        "aren't",
+        "isn't"
       ],
       [
         "I don't ___ a car.",
         "need",
-        "needs"
+        "needs",
+        "needing",
+        "to need"
       ],
       [
         "She doesn't ___ cash.",
         "carry",
-        "carries"
+        "carries",
+        "carrying",
+        "carrys"
       ]
     ],
     "present-questions": [
       [
         "___ your sister study here?",
         "Does",
-        "Do"
+        "Do",
+        "Is",
+        "Are"
       ],
       [
         "___ the children eat lunch at school?",
         "Do",
-        "Does"
+        "Does",
+        "Are",
+        "Is"
       ],
       [
         "Does your father ___ dinner?",
         "cook",
-        "cooks"
+        "cooks",
+        "cooking",
+        "to cook"
       ],
       [
         "Where does your aunt ___?",
         "live",
-        "lives"
+        "lives",
+        "living",
+        "to live"
       ]
     ],
     "short-answers": [
       [
         "Does your cat sleep here? Yes, it ___.",
         "does",
-        "do"
+        "do",
+        "is",
+        "doesn't"
       ],
       [
         "Do they eat meat? No, they ___.",
         "don't",
-        "doesn't"
+        "doesn't",
+        "aren't",
+        "do"
       ],
       [
         "Does he drive? No, he ___.",
         "doesn't",
-        "don't"
+        "don't",
+        "isn't",
+        "does"
       ],
       [
         "Do you work here? Yes, I ___.",
         "do",
-        "does"
+        "does",
+        "am",
+        "don't"
       ]
     ],
     "possessive-adjectives": [
       [
         "I open ___ window.",
         "my",
-        "I"
+        "I",
+        "me",
+        "mine"
       ],
       [
         "We finish ___ lunch.",
         "our",
-        "we"
+        "we",
+        "us",
+        "ours"
       ],
       [
         "He takes ___ coat.",
         "his",
-        "he"
+        "he",
+        "him",
+        "he's"
       ],
       [
         "You write ___ name.",
         "your",
-        "you"
+        "you",
+        "yours",
+        "you're"
       ]
     ],
     "possessive-s": [
       [
         "The bike belongs to Leo. It is ___ bike.",
         "Leo's",
-        "Leos"
+        "Leos",
+        "Leos'",
+        "of Leo"
       ],
       [
         "The hats belong to both boys. They are the ___ hats.",
         "boys'",
-        "boy's"
+        "boy's",
+        "boys",
+        "boy"
       ],
       [
         "This is my ___ phone. It belongs to my mother.",
         "mother's",
-        "mothers"
+        "mothers",
+        "mothers'",
+        "mother"
       ],
       [
         "Two brothers share a car. The ___ car is old.",
         "brothers'",
-        "brother's"
+        "brother's",
+        "brothers",
+        "brother"
       ]
     ],
     "demonstratives": [
       [
         "___ cup here is hot.",
         "This",
-        "These"
+        "These",
+        "That",
+        "Those"
       ],
       [
         "___ boats over there are blue.",
         "Those",
-        "That"
+        "That",
+        "This",
+        "These"
       ],
       [
         "Try ___ cakes here.",
         "these",
-        "this"
+        "this",
+        "that",
+        "those"
       ],
       [
         "Look at ___ mountain over there.",
         "that",
-        "those"
+        "those",
+        "this",
+        "these"
       ]
     ],
     "irregular-plurals": [
       [
         "Five ___ work in this shop.",
         "men",
-        "mans"
+        "mans",
+        "man",
+        "mens"
       ],
       [
         "Three ___ are talking.",
         "women",
-        "womans"
+        "womans",
+        "woman",
+        "womens"
       ],
       [
         "I brush my ___ every day.",
         "teeth",
-        "tooths"
+        "tooths",
+        "tooth",
+        "teeths"
       ],
       [
         "Six ___ are on the bus.",
         "people",
-        "person"
+        "person",
+        "peoples",
+        "persons'"
       ]
     ],
     "adjectives": [
       [
         "I see two ___ cars.",
         "blue",
-        "blues"
+        "blues",
+        "a blue",
+        "blued"
       ],
       [
         "They live in a ___.",
         "white house",
-        "house white"
+        "house white",
+        "whites house",
+        "white houses"
       ],
       [
         "These socks are ___.",
         "green",
-        "greens"
+        "greens",
+        "a green",
+        "greened"
       ],
       [
         "We see a ___.",
         "big tree",
-        "tree big"
+        "tree big",
+        "bigs tree",
+        "big trees"
       ]
     ],
     "definite-article": [
       [
         "I see ___ bike for the first time.",
         "a",
-        "an"
+        "an",
+        "the",
+        "some"
       ],
       [
         "I need ___ envelope.",
         "an",
-        "a"
+        "a",
+        "some",
+        "many"
       ],
       [
         "She buys a hat. ___ hat is pink.",
         "The",
-        "An"
+        "An",
+        "Some",
+        "These"
       ],
       [
         "He finds an old coin. ___ same coin is now in a museum.",
         "The",
-        "An"
+        "An",
+        "A",
+        "Some"
       ]
     ],
     "existence": [
       [
         "There ___ two paths.",
         "are",
-        "is"
+        "is",
+        "am",
+        "be"
       ],
       [
         "___ there a doctor here?",
         "Is",
-        "Are"
+        "Are",
+        "Am",
+        "Do"
       ],
       [
         "There ___ some juice left.",
         "is",
-        "are"
+        "are",
+        "am",
+        "be"
       ],
       [
         "___ there any shops nearby?",
         "Are",
-        "Is"
+        "Is",
+        "Am",
+        "Do"
       ]
     ],
     "place": [
       [
         "The book is ___ the flat surface of the table.",
         "on",
-        "in"
+        "in",
+        "under",
+        "behind"
       ],
       [
         "The coins are inside my pocket. They are ___ my pocket.",
         "in",
-        "on"
+        "on",
+        "under",
+        "next"
       ],
       [
         "The dog is below the bench. It is ___ the bench.",
         "under",
-        "on"
+        "on",
+        "in",
+        "between"
       ],
       [
         "The note is stuck ___ the surface of the fridge.",
         "on",
-        "in"
+        "in",
+        "under",
+        "into"
       ]
     ],
     "countability": [
       [
         "The milk in my cup ___ cold.",
         "is",
-        "are"
+        "are",
+        "am",
+        "be"
       ],
       [
         "Three bowls of soup ___ on the desk.",
         "are",
-        "is"
+        "is",
+        "am",
+        "be"
       ],
       [
         "One bag of rice ___ on the floor.",
         "is",
-        "are"
+        "are",
+        "am",
+        "be"
       ],
       [
         "The two bags of flour ___ open.",
         "are",
-        "is"
+        "is",
+        "am",
+        "be"
       ]
     ],
     "some-any": [
       [
         "Would you like ___ grapes?",
         "some",
-        "a"
+        "a",
+        "an",
+        "much"
       ],
       [
         "There isn't ___ water left.",
         "any",
-        "a"
+        "a",
+        "an",
+        "many"
       ],
       [
         "I need ___ potatoes.",
         "some",
-        "an"
+        "an",
+        "a",
+        "much"
       ],
       [
         "We don't have ___ onions.",
         "any",
-        "a"
+        "a",
+        "an",
+        "much"
       ]
     ],
     "much-many": [
       [
         "How ___ cups are clean?",
         "many",
-        "much"
+        "much",
+        "any",
+        "a"
       ],
       [
         "How ___ bread is left?",
         "much",
-        "many"
+        "many",
+        "few",
+        "a"
       ],
       [
         "How ___ juice do you want?",
         "much",
-        "many"
+        "many",
+        "few",
+        "an"
       ],
       [
         "How ___ slices of bread do you need?",
         "many",
-        "much"
+        "much",
+        "little",
+        "a"
       ]
     ],
     "time-prepositions": [
       [
         "My birthday is ___ July.",
         "in",
-        "at"
+        "at",
+        "on",
+        "to"
       ],
       [
         "The train arrives ___ midnight.",
         "at",
-        "in"
+        "in",
+        "on",
+        "for"
       ],
       [
         "We meet ___ Tuesday.",
         "on",
-        "at"
+        "at",
+        "in",
+        "from"
       ],
       [
         "School starts ___ September.",
         "in",
-        "on"
+        "on",
+        "at",
+        "by"
       ]
     ],
     "frequency": [
       [
         "She ___ tennis.",
         "often plays",
-        "often play"
+        "often play",
+        "plays often",
+        "often playing"
       ],
       [
         "I am ___ on time.",
         "always",
-        "always am"
+        "always am",
+        "am always",
+        "ever"
       ],
       [
         "He ___ eats meat.",
         "never",
-        "doesn't never"
+        "doesn't never",
+        "don't never",
+        "isn't never"
       ],
       [
         "We ___ to work.",
         "usually walk",
-        "usually walks"
+        "usually walks",
+        "walk usually",
+        "usually walking"
       ]
     ],
     "wh-questions": [
       [
         "___ are you here? Because I need help.",
         "Why",
-        "When"
+        "When",
+        "Where",
+        "Who"
       ],
       [
         "___ is Jo? At school.",
         "Where",
-        "Why"
+        "Why",
+        "When",
+        "What"
       ],
       [
         "___ does the bus leave? At four.",
         "When",
-        "Where"
+        "Where",
+        "Why",
+        "Who"
       ],
       [
         "___ are you running? Because I'm late.",
         "Why",
-        "Where"
+        "Where",
+        "When",
+        "Who"
       ]
     ],
     "object-pronouns": [
       [
         "Can you call ___ after lunch?",
         "me",
-        "I"
+        "I",
+        "my",
+        "mine"
       ],
       [
         "Please listen to ___.",
         "her",
-        "she"
+        "she",
+        "hers",
+        "she's"
       ],
       [
         "Please sit next to ___.",
         "us",
-        "we"
+        "we",
+        "our",
+        "ours"
       ],
       [
         "I often see ___ here.",
         "them",
-        "they"
+        "they",
+        "their",
+        "theirs"
       ]
     ],
     "have-got": [
       [
         "___ your sister got a job?",
         "Has",
-        "Have"
+        "Have",
+        "Does",
+        "Is"
       ],
       [
         "My friends ___ got a new flat.",
         "have",
-        "has"
+        "has",
+        "are",
+        "do"
       ],
       [
         "We ___ got a map.",
         "haven't",
-        "hasn't"
+        "hasn't",
+        "aren't",
+        "don't"
       ],
       [
         "The dog ___ got a ball.",
         "hasn't",
-        "haven't"
+        "haven't",
+        "isn't",
+        "doesn't"
       ]
     ],
     "can": [
       [
         "___ he come in?",
         "Can",
-        "Cans"
+        "Cans",
+        "Is",
+        "Does"
       ],
       [
         "You can ___ my phone.",
         "use",
-        "to use"
+        "to use",
+        "uses",
+        "using"
       ],
       [
         "My sister ___ ride a bike.",
         "can",
-        "cans"
+        "cans",
+        "is",
+        "do"
       ],
       [
         "I can't ___ my coat.",
         "find",
-        "to find"
+        "to find",
+        "finds",
+        "finding"
       ]
     ],
     "imperative": [
       [
         "___ your book, please.",
         "Open",
-        "Opens"
+        "Opens",
+        "Opening",
+        "To open"
       ],
       [
         "___ walk on the grass.",
         "Don't",
-        "Doesn't"
+        "Doesn't",
+        "Not",
+        "Isn't"
       ],
       [
         "___ a seat.",
         "Take",
-        "Takes"
+        "Takes",
+        "Taking",
+        "To take"
       ],
       [
         "Please ___ shout.",
         "don't",
-        "doesn't"
+        "doesn't",
+        "aren't",
+        "not"
       ]
     ],
     "continuous": [
       [
         "The girl ___ writing.",
         "is",
-        "are"
+        "are",
+        "am",
+        "does"
       ],
       [
         "I am ___ by the door.",
         "sitting",
-        "siting"
+        "siting",
+        "sit",
+        "sits"
       ],
       [
         "We are ___ now.",
         "dancing",
-        "danceing"
+        "danceing",
+        "dance",
+        "dances"
       ],
       [
         "They ___ waiting outside.",
         "are",
-        "is"
+        "is",
+        "am",
+        "do"
       ]
     ],
     "now-vs-usually": [
       [
         "Look! The dog ___ now.",
         "is swimming",
-        "swimming"
+        "swimming",
+        "swims",
+        "swim"
       ],
       [
         "He usually ___ to school.",
         "cycles",
-        "cycling"
+        "cycling",
+        "cycle",
+        "is cycle"
       ],
       [
         "Listen! They ___ now.",
         "are singing",
-        "is singing"
+        "is singing",
+        "singing",
+        "sing"
       ],
       [
         "I usually ___ from home.",
         "work",
-        "working"
+        "working",
+        "works",
+        "am work"
       ]
     ],
     "likes": [
       [
         "We enjoy ___.",
         "dancing",
-        "to dance"
+        "to dance",
+        "dance",
+        "dances"
       ],
       [
         "Do you like ___ tennis?",
         "playing",
-        "play"
+        "play",
+        "plays",
+        "played"
       ],
       [
         "I love ___ in the sea.",
         "to swim",
-        "swim"
+        "swim",
+        "swims",
+        "swam"
       ],
       [
         "She enjoys ___ pictures.",
         "drawing",
-        "to draw"
+        "to draw",
+        "draw",
+        "draws"
       ]
     ],
     "basic-linkers": [
       [
         "I have a pen ___ a pencil.",
         "and",
-        "because"
+        "because",
+        "because of",
+        "while"
       ],
       [
         "I'm hungry ___ I missed lunch.",
         "because",
-        "because of"
+        "because of",
+        "and",
+        "but"
       ],
       [
         "The bag is old ___ it still looks good.",
         "but",
-        "because of"
+        "because of",
+        "or",
+        "so"
       ],
       [
         "We take an umbrella ___ it is raining.",
         "because",
-        "because of"
+        "because of",
+        "but",
+        "or"
       ]
     ]
   }

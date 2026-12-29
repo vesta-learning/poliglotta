@@ -1,5 +1,5 @@
 ---
-source_hash: 251bc823124954f7
+source_hash: 5ff0fa0e673ece0b
 item: be-positive
 title: Präsensformen von be
 status: draft
@@ -36,3 +36,9 @@ Löse beim Lesen Kurzformen auf: I'm = I am, she's = she is, we're = we are.
 | they | are | they're |
 
 [!TIP] In Gesprächen und alltäglichen Nachrichten sind Kurzformen wie I'm, she's und they're sehr üblich.
+
+## Quellen
+
+- [Council of Europe — CEFR Companion Volume (A1-Deskriptoren)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Sich vorstellen und einfache Beschreibungen auf Niveau A1
+- [Cambridge English Grammar Profile — Present simple of 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Bejahte Formen am, is, are und grundlegende Kurzformen
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Präsenskonjugation und Kurzformen von be

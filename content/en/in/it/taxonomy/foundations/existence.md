@@ -29,3 +29,9 @@ Per rispondere a Is there a lift? usa Yes, there is oppure No, there isn't. Al p
 - Nelle risposte brevi afferma senza contrarre (`Yes, there is` — non *Yes, there's*).
 
 [!TIP] Non confondere `There is` (esistenza: *c’è*) con `It is` (identità o descrizione: *è*).
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Indicazione della presenza di luoghi e oggetti nell'ambiente quotidiano a livello A1
+- [Cambridge English Grammar Profile — 'There is / there are' (A1)](https://www.englishprofile.org/english-grammar-profile) — Strutture esistenziali affermative, negative, interrogative e risposte brevi
+- [Cambridge Dictionary Grammar — There is / there are](https://dictionary.cambridge.org/grammar/british-grammar/there-is-there-are) — Accordo al singolare e al plurale e confronto con it is

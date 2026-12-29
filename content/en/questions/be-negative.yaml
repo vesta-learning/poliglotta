@@ -10,6 +10,8 @@ questions:
   options:
   - aren't
   - isn't
+  - am not
+  - doesn't be
   answer: 1
 - id: be-negative-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - isn't
   - aren't
+  - am not
+  - doesn't be
   answer: 0
 - id: be-negative-0005
   difficulty: 1
@@ -47,6 +51,8 @@ questions:
   options:
   - aren't
   - isn't
+  - am not
+  - don't be
   answer: 0
 - id: be-negative-0006
   difficulty: 2
@@ -74,6 +80,8 @@ questions:
   options:
   - isn't
   - aren't
+  - am not
+  - don't be
   answer: 1
 - id: be-negative-0009
   difficulty: 1
@@ -84,6 +92,8 @@ questions:
   options:
   - don't be
   - am not
+  - isn't
+  - aren't
   answer: 1
 - id: be-negative-0010
   difficulty: 1
@@ -94,6 +104,8 @@ questions:
   options:
   - am not
   - don't be
+  - isn't
+  - aren't
   answer: 0
 - id: be-negative-0011
   difficulty: 2
@@ -113,6 +125,8 @@ questions:
   options:
   - am not
   - don't be
+  - isn't
+  - aren't
   answer: 0
 - id: be-negative-0013
   difficulty: 1
@@ -123,6 +137,8 @@ questions:
   options:
   - aren't
   - don't be
+  - isn't
+  - am not
   answer: 0
 - id: be-negative-0014
   difficulty: 1
@@ -133,6 +149,8 @@ questions:
   options:
   - don't be
   - aren't
+  - isn't
+  - am not
   answer: 1
 - id: be-negative-0015
   difficulty: 2
@@ -151,6 +169,8 @@ questions:
   options:
   - don't be
   - aren't
+  - isn't
+  - am not
   answer: 1
 - id: be-negative-0017
   difficulty: 2
@@ -272,7 +292,11 @@ questions:
   status: draft
   type: mcq
   prompt: "I ___ not at the station yet."
-  options: ["are", "am"]
+  options:
+  - are
+  - am
+  - is
+  - be
   answer: 1
 - id: be-negative-0030
   difficulty: 2
@@ -280,7 +304,11 @@ questions:
   status: draft
   type: mcq
   prompt: "My glasses ___ not in my bag."
-  options: ["are", "is"]
+  options:
+  - are
+  - is
+  - am
+  - be
   answer: 0
 - id: be-negative-0031
   difficulty: 2
@@ -288,7 +316,11 @@ questions:
   status: draft
   type: mcq
   prompt: "The cinema ___ not open today."
-  options: ["is", "are"]
+  options:
+  - is
+  - are
+  - am
+  - be
   answer: 0
 - id: be-negative-0032
   difficulty: 2
@@ -296,5 +328,9 @@ questions:
   status: draft
   type: mcq
   prompt: "We ___ not ready for lunch."
-  options: ["am", "are"]
+  options:
+  - am
+  - are
+  - is
+  - be
   answer: 1

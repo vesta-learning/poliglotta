@@ -10,6 +10,8 @@ questions:
   options:
   - don't never
   - never
+  - not never
+  - never don't
   answer: 1
 - id: frequency-0002
   difficulty: 1
@@ -20,6 +22,8 @@ questions:
   options:
   - never
   - don't never
+  - not never
+  - never don't
   answer: 0
 - id: frequency-0003
   difficulty: 2
@@ -38,6 +42,8 @@ questions:
   options:
   - never
   - don't never
+  - not never
+  - never don't
   answer: 0
 - id: frequency-0005
   difficulty: 1
@@ -48,6 +54,8 @@ questions:
   options:
   - don't never
   - never
+  - not never
+  - never don't
   answer: 1
 - id: frequency-0006
   difficulty: 2
@@ -66,6 +74,8 @@ questions:
   options:
   - always
   - always are
+  - are always
+  - always be
   answer: 0
 - id: frequency-0008
   difficulty: 1
@@ -76,6 +86,8 @@ questions:
   options:
   - always are
   - always
+  - are always
+  - always be
   answer: 1
 - id: frequency-0009
   difficulty: 2
@@ -94,6 +106,8 @@ questions:
   options:
   - always are
   - always
+  - are always
+  - always be
   answer: 1
 - id: frequency-0011
   difficulty: 1
@@ -104,6 +118,8 @@ questions:
   options:
   - always
   - always are
+  - are always
+  - always be
   answer: 0
 - id: frequency-0012
   difficulty: 2

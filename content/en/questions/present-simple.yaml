@@ -10,6 +10,8 @@ questions:
   options:
   - walks
   - walk
+  - walking
+  - to walk
   answer: 1
 - id: present-simple-0002
   difficulty: 2
@@ -37,6 +39,8 @@ questions:
   options:
   - walk
   - walks
+  - walking
+  - to walk
   answer: 0
 - id: present-simple-0005
   difficulty: 1
@@ -47,6 +51,8 @@ questions:
   options:
   - eat
   - eats
+  - eating
+  - to eat
   answer: 0
 - id: present-simple-0006
   difficulty: 2
@@ -74,6 +80,8 @@ questions:
   options:
   - eats
   - eat
+  - eating
+  - to eat
   answer: 1
 - id: present-simple-0009
   difficulty: 1
@@ -84,6 +92,8 @@ questions:
   options:
   - to play
   - play
+  - plays
+  - playing
   answer: 1
 - id: present-simple-0010
   difficulty: 1
@@ -94,6 +104,8 @@ questions:
   options:
   - play
   - to play
+  - plays
+  - playing
   answer: 0
 - id: present-simple-0011
   difficulty: 2
@@ -112,6 +124,8 @@ questions:
   options:
   - play
   - to play
+  - plays
+  - playing
   answer: 0
 - id: present-simple-0013
   difficulty: 1
@@ -122,6 +136,8 @@ questions:
   options:
   - read
   - reading
+  - reads
+  - to read
   answer: 0
 - id: present-simple-0014
   difficulty: 2
@@ -149,6 +165,8 @@ questions:
   options:
   - reading
   - read
+  - reads
+  - to read
   answer: 1
 - id: present-simple-0017
   difficulty: 2

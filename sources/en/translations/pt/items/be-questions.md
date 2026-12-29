@@ -1,5 +1,5 @@
 ---
-source_hash: 1db7c57d3d4bec20
+source_hash: 55852362b6269abe
 item: be-questions
 title: Perguntas com be
 status: draft
@@ -36,3 +36,9 @@ Pergunte sobre um estado usando `be`, colocando `are` antes de `you`.
 
 - Respostas curtas afirmativas: `Yes, I am.` / `Yes, she is.` / `Yes, they are.` (nunca contraídas!)
 - Respostas curtas negativas: `No, I'm not.` / `No, she isn't.` / `No, they aren't.`
+
+## Fontes
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Perguntas fechadas e respostas curtas no nível A1
+- [Cambridge English Grammar Profile — Questions with 'be' (A1)](https://www.englishprofile.org/english-grammar-profile) — Inversão verbo-sujeito e respostas curtas com be
+- [Cambridge Dictionary Grammar — Be](https://dictionary.cambridge.org/grammar/british-grammar/be) — Estrutura interrogativa com am, is, are sem o auxiliar do

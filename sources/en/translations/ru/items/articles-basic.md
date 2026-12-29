@@ -1,5 +1,5 @@
 ---
-source_hash: cef7cc81d6cebb90
+source_hash: 45056d95a2acf813
 item: articles-basic
 title: A или an?
 status: draft
@@ -36,3 +36,9 @@ status: draft
 [!WARNING] В hour буква h не произносится, а в hotel произносится.
 
 [!COMPARE] **an** hour ↔ **a** hotel
+
+## Источники
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Определители и неопределённые артикли на уровне A1
+- [Cambridge English Grammar Profile — Articles a/an (A1)](https://www.englishprofile.org/english-grammar-profile) — Фонетический выбор a и an перед исчисляемыми существительными в единственном числе
+- [British Council LearnEnglish — Articles: 'a', 'an', 'the'](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/articles-a-an-the) — Правило начального гласного или согласного звука

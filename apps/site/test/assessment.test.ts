@@ -173,17 +173,17 @@ it('validates all 180 Poliglotta assessment items and keeps UniversalCEFR gated 
     options?: string[]
     provenance: { source: string }
   }>
-  expect(items).toHaveLength(180)
+  expect(items).toHaveLength(396)
   expect(loaded.universalBank.learner_display_allowed).toBe(false)
   expect(loaded.universalcefr).toHaveLength(0)
 
   for (const lvl of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']) {
     const subset = items.filter((q) => q.level === lvl)
-    expect(subset).toHaveLength(30)
+    expect(subset).toHaveLength(66)
     expect(subset.filter((q) => q.type === 'mcq')).toHaveLength(10)
     expect(subset.filter((q) => q.type === 'mcq' && q.options?.length === 4)).toHaveLength(10)
-    expect(subset.filter((q) => q.type === 'multi-gap' && q.mode === 'bank')).toHaveLength(6)
-    expect(subset.filter((q) => q.type === 'multi-gap' && q.mode === 'select')).toHaveLength(6)
+    expect(subset.filter((q) => q.type === 'multi-gap' && q.mode === 'bank')).toHaveLength(24)
+    expect(subset.filter((q) => q.type === 'multi-gap' && q.mode === 'select')).toHaveLength(24)
     expect(subset.filter((q) => q.type === 'gap')).toHaveLength(4)
     expect(subset.filter((q) => q.type === 'error-id')).toHaveLength(4)
     expect(subset.every((q) => q.provenance.source === 'poliglotta')).toBe(true)
@@ -343,10 +343,10 @@ it('collects accurate multi-course question-type statistics across EN and DE', (
   expect(stats.languages).toContain('en')
   expect(stats.languages).toContain('de')
   const en = stats.byLanguage.en
-  expect(en.assessmentBankCount).toBe(180)
-  expect(en.mcq3Plus).toBe(60)
-  expect(en.mgBank).toBe(36)
-  expect(en.mgSelect).toBe(36)
+  expect(en.assessmentBankCount).toBe(396)
+  expect(en.mcq3Plus).toBe(3374)
+  expect(en.mgBank).toBe(144)
+  expect(en.mgSelect).toBe(144)
   expect(en.total).toBeGreaterThan(6000)
   const deA1 = stats.rows.find((r) => r.language === 'de' && r.level === 'A1')
   expect(deA1).toBeDefined()

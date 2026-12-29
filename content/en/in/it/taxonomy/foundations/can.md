@@ -24,3 +24,9 @@ Nelle domande di permesso cambia l’ordine, senza do. I can leave → Can I lea
 - Domanda: inverti `can` e soggetto (`Can you help me?`).
 
 [!WARNING] Evita due errori tipici: mai *he cans* e mai *can to swim*!
+
+## Fonti
+
+- [Council of Europe — CEFR Companion Volume (A1 descriptors)](https://www.coe.int/en/web/common-european-framework-reference-languages) — Espressione di capacità di base e richieste di permesso a livello A1
+- [Cambridge English Grammar Profile — Modality: 'can' (A1)](https://www.englishprofile.org/english-grammar-profile) — Uso di can per abilità, possibilità e permesso con verbo base
+- [Cambridge Dictionary Grammar — Can](https://dictionary.cambridge.org/grammar/british-grammar/can) — Struttura affermativa, negativa (cannot / can't) e interrogativa
