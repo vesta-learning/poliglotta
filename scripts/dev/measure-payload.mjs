@@ -85,13 +85,30 @@ function main() {
     }
   }
 
+  const routes=[]
+  for(const entry of entries.filter(x=>/^(en|de)\/[abc][12]\/index\.html$/.test(x.path))){
+    const html=readFileSync(path.join(DIST_DIR,entry.path),'utf8')
+    const assets=new Set([...html.matchAll(/(?:src|href)="\/(assets\/studio[\w.-]+\.(?:js|css))"/g)].map(m=>m[1]))
+    const files=entries.filter(x=>assets.has(x.path))
+    if(files.length!==3)throw Error('Missing Studio JS, data or CSS for '+entry.path)
+    const data=files.find(x=>x.path.includes('studio-data.'))
+    const json=readFileSync(path.join(DIST_DIR,data.path),'utf8')
+    const explanations=[...json.matchAll(/"studio-explain-[\w.-]+\.json"/g)].map(m=>JSON.parse(m[0]))
+    const maxLocaleBytes=Math.max(0,...explanations.map(file=>gzipSync(readFileSync(path.join(DIST_DIR,'assets',file))).byteLength))
+    const initialBytes=entry.gzipBytes+files.reduce((sum,x)=>sum+x.gzipBytes,0)
+    routes.push({path:entry.path,initialBytes,maxLocaleBytes,totalBytes:initialBytes+maxLocaleBytes})
+  }
+  for(const route of routes) {
+    if(route.totalBytes > 450*1024)throw Error('Studio route exceeds 450 KiB gzip: '+route.path)
+  }
   const top5 = [...entries]
     .sort((a, b) => b.rawBytes - a.rawBytes)
     .slice(0, 5)
 
   const report = {
     distDir: 'dist',
-    pagesMeasured: entries.length,
+    routes,
+    pagesMeasured: TARGET_PAGES.length-missing.length,
     pagesExpected: TARGET_PAGES.length,
     budgetKB,
     warnings,
@@ -117,7 +134,7 @@ function main() {
   }
 
   const pathCol = Math.max(20, ...entries.map((e) => e.path.length))
-  console.log(`\nBuilt Page Payload (${entries.length}/${TARGET_PAGES.length} pages in dist/)`)
+  console.log(`\nBuilt Page Payload (${report.pagesMeasured}/${TARGET_PAGES.length} pages in dist/)`)
   console.log(`${'Page'.padEnd(pathCol)}  ${'Raw (KB)'.padStart(10)}  ${'Gzip (KB)'.padStart(10)}  ${'Ratio'.padStart(7)}`)
   console.log(`${'-'.repeat(pathCol)}  ${'-'.repeat(10)}  ${'-'.repeat(10)}  ${'-'.repeat(7)}`)
   for (const e of entries) {
@@ -135,6 +152,8 @@ function main() {
     console.log(`  ${idx + 1}. ${e.path.padEnd(pathCol)}  ${formatKB(e.rawBytes).padStart(8)} KB raw  /  ${formatKB(e.gzipBytes).padStart(6)} KB gzip`)
   })
 
+  console.log('Studio gzip estimate (HTML + client + level data + CSS + largest optional explanation file)')
+  for(const route of routes)console.log(route.path,formatKB(route.initialBytes),'+',formatKB(route.maxLocaleBytes),'=',formatKB(route.totalBytes),'KiB')
   if (warnings.length > 0) {
     console.log(`\nSoft gzip budget warnings (> ${budgetKB} KB):`)
     for (const w of warnings) {
@@ -145,7 +164,7 @@ function main() {
       }
     }
   } else {
-    console.log(`\nSoft gzip budget check OK (all pages <= ${budgetKB} KB gzip).`)
+    console.log(`\nSoft gzip budget check OK (all individual files <= ${budgetKB} KB gzip).`)
   }
 
   if (missing.length > 0) {

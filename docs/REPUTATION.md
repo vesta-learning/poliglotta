@@ -1,12 +1,12 @@
 # Reputation & Credibility System
 
-Poliglotta uses a transparent, teacher-anchored reputation system to keep lesson quality high, prioritize community reports, and reward thoughtful contributors—without collecting email addresses or exposing private data.
+See [XP and leagues](XP.md) for private study progress, ranking examples and recalculation. Registration supports accounts with or without a supplied email address.
 
 ## How It Works
 
-1. **Community votes (`👍 Clear & helpful` / `👎 Needs work`)**
+1. **Community ratings from 1 to 5**
    - Signed-in learners can vote on lessons and quiz questions directly after reading or answering.
-   - Each vote takes the higher of the voter's current **credibility multiplier** and their strongest assigned role's weight. Credibility ranges from `0.40×` to `3.00×` and starts at `1.00×`. Role weights are student 1, contributor and moderator 1.5, teacher, editor and administrator 3. Multiple roles produce a single weight. Contribution voting also factors in Elo-adjusted credibility.
+   - Each vote takes the higher of the voter's current **credibility multiplier** and their strongest assigned role's weight. Credibility ranges from `0.40×` to `3.00×` and starts at `1.00×`. Role weights are student 1, contributor and moderator 1.5, editor 2, teacher and administrator 3. Multiple roles produce a single weight. Contribution voting also factors in Elo-adjusted credibility.
 
 2. **Teacher priority queue**
    - Items flagged most often as unclear or incorrect—weighted by the credibility of voters—automatically rise to the top of the **Review Queue** for teachers, editors, and admins.
@@ -14,11 +14,11 @@ Poliglotta uses a transparent, teacher-anchored reputation system to keep lesson
 
      ```text
      priority = SUM(weight × factor) + count(bad_votes)
-     rating 1 → 3.0, 2 → 2.0, 3 → withdraw vote, 4 → −0.4, 5 → −0.6
+     rating 1 → 3.0, 2 → 2.0, 3 → neutral (weight 0), 4 → −0.4, 5 → −0.6
      ```
 
 3. **Teacher verdicts settle scores**
-   - Verified teachers, editors, and admins act as the ground truth when reviewing an item with one of three actions:
+   - Teachers and admins act as the ground truth when reviewing an item with one of three actions:
      - **Confirm: correct (`correct`)**
      - **Needs fix / wrong (`wrong`)**
      - **Edited (`edited`)**
@@ -36,7 +36,7 @@ Poliglotta uses a transparent, teacher-anchored reputation system to keep lesson
 
 5. **Bounds & safety**
    - Credibility is always clamped between **`0.40×`** (minimum) and **`3.00×`** (maximum).
-   - Each reviewer’s latest verdict replaces their crowd vote in the weighted evidence for the item. Positive and negative evidence each start at 2, then add crowd vote weights and 3 for each respective independent reviewer verdict. Reliability is 100 × positive evidence divided by total evidence, rounded to the closest percentage. Level confidence is the average of item reliability scores. The review queue uses the same evidence. The review console saves edits independently from verdicts, with a reason and version history for comparison and restoration.
+   - Each reviewer’s latest verdict replaces their crowd vote in the weighted evidence for the item. Positive and negative evidence each start at 2, then add crowd vote weights and 3 for each respective independent reviewer verdict in the Worker queue. Reliability is 100 × positive evidence divided by total evidence, rounded to the closest percentage. Level confidence is the average of item reliability scores. The review queue uses the same evidence. The review console saves edits independently from verdicts, with a reason and version history for comparison and restoration.
 
 Independent accounts can still coordinate votes or matching verdicts across items. These checks enforce per-account eligibility and do not establish reviewer independence. Concurrent settlements require further transaction-level hardening.
 
@@ -55,5 +55,5 @@ As your XP and credibility grow, your profile automatically levels up and earns 
 ## Privacy & Leaderboard
 
 - Public profiles are **opt-in** (`public_profile = 0` by default).
-- The contributor leaderboard shows only your chosen **username**, role, level/badge, XP, approved contributions, and optional `https://` links (website, GitHub, LinkedIn).
-- No email addresses are required to sign up or ever shown publicly.
+- The contributor leaderboard may expose username, role, course list, counts, editorial reputation, links, bio and self-reported languages. See [data boundaries](DATABASE.md).
+- The leaderboard API omits account email. Avoid personal information in public profile text.

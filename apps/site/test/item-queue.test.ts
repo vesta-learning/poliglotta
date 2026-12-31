@@ -29,7 +29,13 @@ it('indexes each live binary exercise, each missing translation and each source 
     }
     expect(cardIds).toEqual(actual.sort())
     expect(db.prepare('SELECT id FROM kanban GROUP BY id HAVING COUNT(*)>1').all()).toEqual([])
-    expect(db.prepare("SELECT COUNT(*) AS n FROM item_tasks WHERE area='translation'").get()).toEqual(db.prepare("SELECT COUNT(*) AS n FROM content_translations WHERE status!='complete'").get())
+    expect(db.prepare(`SELECT t.slug,t.locale FROM content_translations t
+      WHERE t.status!='complete' AND NOT EXISTS (
+        SELECT 1 FROM item_tasks i WHERE i.area='translation' AND i.language=t.language
+        AND i.item=t.slug AND i.locale=t.locale) AND NOT EXISTS (
+        SELECT 1 FROM editorial_matrix m WHERE m.kind='lesson' AND m.slug=t.slug AND m.locale=t.locale AND m.state='approved')`).all()).toEqual([])
+    expect(db.prepare(`SELECT count(*) AS n FROM item_tasks WHERE id LIKE 'propagate-%'`).get()).toEqual(
+      db.prepare("SELECT count(*) AS n FROM editorial_matrix WHERE rev>0 AND locale!='it' AND state!='approved'").get())
   }finally{db.close()}
 })
 

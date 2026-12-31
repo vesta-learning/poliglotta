@@ -281,6 +281,8 @@ export async function propagateTrustChain(
          JOIN question_votes b
            ON a.record_id = b.record_id AND a.vote = b.vote AND a.user_id < b.user_id
          WHERE a.record_id != ?
+           AND a.vote IN ('good', 'bad')
+           AND b.vote IN ('good', 'bad')
          GROUP BY a.user_id, b.user_id
          LIMIT 250`,
       )
@@ -339,6 +341,11 @@ export async function propagateTrustChain(
   return appliedCount
 }
 
+function clearBallot(db: D1Database, record: string, user: string) {
+  return ['vote_ratings','question_votes','neutral_votes'].map(table =>
+    db.prepare('DELETE FROM ' + table + ' WHERE record_id = ? AND user_id = ?').bind(record, user))
+}
+
 export async function handleCastVote(
   req: Request,
   db: D1Database,
@@ -354,20 +361,17 @@ export async function handleCastVote(
   if (!recordId || recordId.length > 200) {
     return Response.json({ error: 'record_id non valido' }, { status: 400 })
   }
+  if (vote === 'clear' || body.rating === 0) {
+    await db.batch(clearBallot(db, recordId, utente.id))
+    return Response.json({ record_id: recordId, vote: 'clear', rating: 0, deleted: true })
+  }
   const rating = body.rating ?? (vote === 'good' ? 4 : vote === 'bad' ? 2 : 3)
   if (typeof rating !== 'number' || !Number.isInteger(rating) || rating < 1 || rating > 5 ||
       vote !== (rating > 3 ? 'good' : rating < 3 ? 'bad' : 'neutral')) {
     return Response.json({ error: 'Valutazione incoerente' }, { status: 400 })
   }
-  if (vote === 'neutral') {
-    await db.batch([
-      db.prepare('DELETE FROM question_votes WHERE record_id = ? AND user_id = ?').bind(recordId, utente.id),
-      db.prepare('DELETE FROM vote_ratings WHERE record_id = ? AND user_id = ?').bind(recordId, utente.id),
-    ])
-    return Response.json({ record_id: recordId, vote, weight: 0 })
-  }
-  if (!VOTE_SET.has(vote)) {
-    return Response.json({ error: "vote deve essere 'good' o 'bad'" }, { status: 400 })
+  if (vote !== 'neutral' && !VOTE_SET.has(vote)) {
+    return Response.json({ error: "vote deve essere 'good', 'neutral', 'bad' o 'clear'" }, { status: 400 })
   }
 
   let reason: string | null = null
@@ -383,26 +387,62 @@ export async function handleCastVote(
   }
 
   const rep = await ensureReputation(db, utente.id)
-  const weight = Math.max(clampCredibility(rep.credibility), roleVoteWeight(utente))
+  const weight = vote === 'neutral' ? 0 : Math.max(clampCredibility(rep.credibility), roleVoteWeight(utente))
   const id = crypto.randomUUID()
   const now = new Date().toISOString()
 
-  const ballot = db
-    .prepare(
-      `INSERT INTO question_votes (id, record_id, user_id, vote, weight, reason, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT(record_id, user_id) DO UPDATE SET
-         vote = excluded.vote,
-         weight = excluded.weight,
-         reason = excluded.reason,
-         created_at = excluded.created_at`,
-    )
-    .bind(id, recordId, utente.id, vote, weight, reason, now)
-  await db.batch([ballot, db.prepare(
-    'INSERT OR REPLACE INTO vote_ratings (record_id,user_id,rating) VALUES (?,?,?)',
-  ).bind(recordId, utente.id, rating)])
+  const clear = clearBallot(db, recordId, utente.id)
+  if (vote === 'neutral') {
+    await db.batch([...clear, db.prepare(
+      'INSERT INTO neutral_votes (id,record_id,user_id,reason,created_at) VALUES (?,?,?,?,?)'
+    ).bind(id, recordId, utente.id, reason, now)])
+  } else {
+    await db.batch([...clear, db.prepare(
+      'INSERT INTO question_votes (id,record_id,user_id,vote,weight,reason,created_at) VALUES (?,?,?,?,?,?,?)'
+    ).bind(id, recordId, utente.id, vote, weight, reason, now),
+    db.prepare('INSERT INTO vote_ratings (record_id,user_id,rating) VALUES (?,?,?)').bind(recordId, utente.id, rating)])
+  }
 
-  return Response.json({ record_id: recordId, vote, weight }, { status: 200 })
+  return Response.json({ record_id: recordId, vote, rating, weight }, { status: 200 })
+}
+
+export async function handleDeleteVote(
+  req: Request,
+  db: D1Database,
+  utente: AuthUser,
+): Promise<Response> {
+  const url = new URL(req.url)
+  let recordId = (url.searchParams.get('record_id') || '').trim()
+  if (!recordId) {
+    const body = await readJsonObject(req).catch(() => null)
+    recordId = typeof body?.record_id === 'string' ? body.record_id.trim() : ''
+  }
+  if (!recordId || recordId.length > 200) {
+    return Response.json({ error: 'record_id non valido' }, { status: 400 })
+  }
+  await db.batch(clearBallot(db, recordId, utente.id))
+  return Response.json({ record_id: recordId, deleted: true }, { status: 200 })
+}
+
+export async function handleGetMyVotes(
+  db: D1Database,
+  utente: AuthUser,
+): Promise<Response> {
+  const { results } = await db
+    .prepare(
+      `SELECT record_id, vote, rating, updated_at
+       FROM question_ballots
+       WHERE user_id = ?
+       ORDER BY updated_at DESC
+       LIMIT 500`,
+    )
+    .bind(utente.id)
+    .all<{ record_id: string; vote: string; rating: number; updated_at: string }>()
+  const votes: Record<string, { vote: string; rating: number }> = {}
+  for (const row of results ?? []) {
+    votes[row.record_id] = { vote: row.vote, rating: Number(row.rating) }
+  }
+  return Response.json({ votes }, { status: 200 })
 }
 
 // A reviewer verdict supersedes that reviewer's crowd vote on the same record.
@@ -424,15 +464,14 @@ function evidenceQuery(recordsSql: string, suffix: string): string {
     votes AS (
       SELECT qv.record_id,
         SUM(qv.vote = 'bad') AS bad_votes, SUM(qv.vote = 'good') AS good_votes,
-        ROUND(SUM(qv.weight * CASE WHEN vr.rating = 1 THEN 3.0 WHEN vr.rating = 5 THEN -0.6
-          WHEN qv.vote = 'bad' THEN 2.0 ELSE -0.4 END) + SUM(qv.vote = 'bad'), 4) AS priority_score,
-        MAX(qv.created_at) AS latest_vote_at,
+        ROUND(SUM(qv.weight * CASE WHEN qv.rating = 1 THEN 3.0 WHEN qv.rating = 5 THEN -0.6
+          WHEN qv.vote = 'bad' THEN 2.0 WHEN qv.vote = 'good' THEN -0.4 ELSE 0 END) + SUM(qv.vote = 'bad'), 4) AS priority_score,
+        MAX(qv.updated_at) AS latest_vote_at,
         SUM(CASE WHEN qv.vote = 'good' THEN qv.weight ELSE 0 END) AS good_weight,
         SUM(CASE WHEN qv.vote = 'bad' THEN qv.weight ELSE 0 END) AS bad_weight
-      FROM question_votes qv JOIN records r ON r.record_id = qv.record_id
-      LEFT JOIN vote_ratings vr USING(record_id,user_id)
+      FROM question_ballots qv JOIN records r ON r.record_id = qv.record_id
       LEFT JOIN latest l ON l.record_id = qv.record_id AND l.teacher_id = qv.user_id
-      WHERE l.teacher_id IS NULL
+      WHERE l.teacher_id IS NULL AND qv.vote IN ('good', 'bad')
       GROUP BY qv.record_id
     )
     SELECT r.record_id, COALESCE(v.bad_votes,0) AS bad_votes, COALESCE(v.good_votes,0) AS good_votes,
@@ -458,7 +497,7 @@ export async function handlePriorityQueue(
     course === 'en' ? "WHERE record_id NOT LIKE 'de-%'" : ''
   const { results } = await db
     .prepare(evidenceQuery(
-      `SELECT record_id FROM (SELECT record_id FROM question_votes UNION SELECT record_id FROM teacher_verdicts) ${where}`,
+      `SELECT record_id FROM (SELECT record_id FROM question_votes WHERE vote IN ('good', 'bad') UNION SELECT record_id FROM teacher_verdicts) ${where}`,
       'ORDER BY priority_score DESC, latest_vote_at DESC LIMIT 50',
     ))
     .all<{
@@ -593,6 +632,7 @@ export async function handleTeacherVerdict(
   // Load all unsettled votes on this record
   const { results: votes } = await db
     .prepare(`SELECT user_id, vote FROM question_votes q WHERE record_id = ?
+      AND q.vote IN ('good', 'bad')
       AND NOT EXISTS (SELECT 1 FROM teacher_verdicts v
         WHERE v.record_id = q.record_id AND (v.teacher_id = q.user_id OR v.created_at >= q.created_at))
       AND NOT EXISTS (SELECT 1 FROM reputation_events e
@@ -797,27 +837,12 @@ export async function recomputeUserXp(
   const nowIso = new Date(nowMs).toISOString()
   const rep = await ensureReputation(db, userId)
 
-  let snap: { study_xp: number; editorial_xp: number; completed_json: string; xp_recomputed_at: string } | null = null
-  try {
-    snap = await db
-      .prepare('SELECT study_xp, editorial_xp, completed_json, xp_recomputed_at FROM user_xp_snapshots WHERE user_id = ?')
-      .bind(userId)
-      .first<{ study_xp: number; editorial_xp: number; completed_json: string; xp_recomputed_at: string }>()
-  } catch {
-    snap = null
-  }
-
-  let progressRow: { payload: string } | null = null
-  try {
-    progressRow = await db
-      .prepare('SELECT payload FROM user_progress WHERE user_id = ?')
-      .bind(userId)
-      .first<{ payload: string }>()
-  } catch {
-    progressRow = null
-  }
-
-  if (!opts.force && ((snap && !isXpRecomputeDue(snap.xp_recomputed_at, nowMs)) || (!snap && !progressRow))) {
+  const snap = await db.prepare('SELECT study_xp, completed_json, xp_recomputed_at FROM user_xp_snapshots WHERE user_id = ?')
+    .bind(userId).first<{ study_xp:number; completed_json:string; xp_recomputed_at:string }>()
+  const fresh = !opts.force && snap && !isXpRecomputeDue(snap.xp_recomputed_at, nowMs)
+  const progressRow = fresh ? null : await db.prepare('SELECT payload,updated_at FROM user_progress WHERE user_id = ?')
+    .bind(userId).first<{payload:string; updated_at:string}>()
+  if (fresh || (!opts.force && !snap && !progressRow)) {
     let completed: CompletedProgressCounts = { lessons: 0, tests: 0, vocab: 0, listening: 0 }
     if (snap?.completed_json) {
       try {
@@ -825,7 +850,7 @@ export async function recomputeUserXp(
       } catch {}
     }
     const studyXp = Number(snap?.study_xp) || 0
-    const editorialXp = snap ? Number(snap.editorial_xp) || 0 : Math.max(0, (Number(rep.xp) || 0) - studyXp)
+    const editorialXp = Math.max(0, (Number(rep.xp) || 0) - studyXp)
     return {
       xp: Math.max(0, Math.floor(Number(rep.xp) || 0)),
       study_xp: studyXp,
@@ -845,7 +870,7 @@ export async function recomputeUserXp(
       try {
         unpacked = JSON.parse(progressRow.payload)
       } catch {
-        unpacked = null
+        throw Error('Invalid progress snapshot')
       }
     }
   }
@@ -858,22 +883,19 @@ export async function recomputeUserXp(
   const level = computeLevel(totalXp, rep.credibility).level
 
   try {
-    await db.batch([
-      db
-        .prepare(
-          `INSERT INTO user_xp_snapshots (user_id, study_xp, editorial_xp, completed_json, xp_recomputed_at)
-           VALUES (?, ?, ?, ?, ?)
-           ON CONFLICT(user_id) DO UPDATE SET
-             study_xp = excluded.study_xp,
-             editorial_xp = excluded.editorial_xp,
-             completed_json = excluded.completed_json,
-             xp_recomputed_at = excluded.xp_recomputed_at`,
-        )
+    const [changed] = await db.batch([
+      db.prepare(`UPDATE user_reputation SET xp=?, level=?, updated_at=?
+        WHERE user_id=? AND xp=? AND updated_at=?
+          AND (SELECT updated_at FROM user_progress WHERE user_id=?) IS ?
+          AND (SELECT xp_recomputed_at FROM user_xp_snapshots WHERE user_id=?) IS ?`)
+        .bind(totalXp, level, nowIso, userId, rep.xp, rep.updated_at, userId, progressRow?.updated_at ?? null, userId, snap?.xp_recomputed_at ?? null),
+      db.prepare(`INSERT INTO user_xp_snapshots (user_id, study_xp, editorial_xp, completed_json, xp_recomputed_at)
+        SELECT ?,?,?,?,? WHERE changes()=1
+        ON CONFLICT(user_id) DO UPDATE SET study_xp=excluded.study_xp, editorial_xp=excluded.editorial_xp,
+          completed_json=excluded.completed_json, xp_recomputed_at=excluded.xp_recomputed_at`)
         .bind(userId, nextStudyXp, editorialXp, JSON.stringify(completed), nowIso),
-      db
-        .prepare('UPDATE user_reputation SET xp = ?, level = ?, updated_at = ? WHERE user_id = ?')
-        .bind(totalXp, level, nowIso, userId),
     ])
+    if (!changed?.meta.changes) throw Error('Concurrent XP update')
   } catch {
     return { xp: rep.xp, level: rep.level, completed, study_xp: Number(snap?.study_xp ?? 0), editorial_xp: editorialXp, xp_recomputed_at: snap?.xp_recomputed_at ?? null, recomputed: false, failed: true }
   }
@@ -902,14 +924,14 @@ export async function handleAdminRecomputeXp(
   const targetUserId = typeof body.user_id === 'string' && body.user_id.trim() ? body.user_id.trim() : ''
   if (targetUserId) {
     const res = await recomputeUserXp(db, targetUserId, { force })
-    return Response.json({ user_id: targetUserId, ...res })
+    return Response.json({ user_id: targetUserId, ...res },{status:res.failed?503:200})
   }
   const cursor = typeof body.cursor === 'string' ? body.cursor : ''
   const { results } = await db
-    .prepare('SELECT user_id FROM user_progress WHERE user_id > ? ORDER BY user_id LIMIT 201')
+    .prepare('SELECT user_id FROM user_progress WHERE user_id > ? ORDER BY user_id LIMIT 6')
     .bind(cursor)
     .all<{ user_id: string }>()
-  const batch = (results ?? []).slice(0, 200)
+  const batch = (results ?? []).slice(0, 5)
   let recomputedCount = 0
   const failed: string[] = []
   for (const row of batch) {
@@ -931,6 +953,7 @@ export async function handleGetMyReputation(
   utente: AuthUser,
 ): Promise<Response> {
   const xpState = await recomputeUserXp(db, utente.id)
+  if (xpState.failed) return Response.json({error:'Ricalcolo da riprovare'}, {status:503})
   const [row, elo, events] = await Promise.all([
     ensureReputation(db, utente.id),
     ensureUserElo(db, utente.id),

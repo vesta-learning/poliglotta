@@ -117,7 +117,7 @@ test('weighted voting, upsert, and priority queue ordering', async () => {
     body: { record_id: 'q-high', vote: 'bad', reason: 'Risposta ambigua' },
   })
   expect(v1.status).toBe(200)
-  expect(await v1.json()).toEqual({ record_id: 'q-high', vote: 'bad', weight: 2.5 })
+  expect(await v1.json()).toEqual({ record_id: 'q-high', vote: 'bad', rating: 2, weight: 2.5 })
 
   // student-lo votes 'bad' on q-low (weight 0.5 -> 0.5 * 2 + 1 = 2.0)
   const v2 = await call('/api/votes', {
@@ -125,7 +125,7 @@ test('weighted voting, upsert, and priority queue ordering', async () => {
     body: { record_id: 'q-low', vote: 'bad' },
   })
   expect(v2.status).toBe(200)
-  expect(await v2.json()).toEqual({ record_id: 'q-low', vote: 'bad', weight: 1 })
+  expect(await v2.json()).toEqual({ record_id: 'q-low', vote: 'bad', rating: 2, weight: 1 })
 
   // student-hi votes 'good' on q-good (weight 2.5 -> -2.5 * 0.4 + 0 = -1.0)
   const v3 = await call('/api/votes', {
@@ -140,7 +140,7 @@ test('weighted voting, upsert, and priority queue ordering', async () => {
     body: { record_id: 'q-low', vote: 'good' },
   })
   expect(vUpsert.status).toBe(200)
-  expect(await vUpsert.json()).toEqual({ record_id: 'q-low', vote: 'good', weight: 1 })
+  expect(await vUpsert.json()).toEqual({ record_id: 'q-low', vote: 'good', rating: 4, weight: 1 })
 
   // Queue ordering: q-high (6.0) > q-low (-0.2) > q-good (-1.0)
   const qRes = await call('/api/review/queue', { token: 'tok-teacher-1' })
@@ -581,7 +581,7 @@ test('Elo and voting abuse vectors: rate limiting, rating bounds, neutral cleanu
 
   // Extreme / non-integer / NaN-equivalent ratings are rejected
   const call = createWorkerCaller(DB)
-  for (const bad of [0, 6, -5, 4.5, '5', true]) {
+  for (const bad of [6, -5, 4.5, '5', true]) {
     const res = await call('/api/votes', {
       token: 'tok-t-rl',
       body: { record_id: 'q-bad-rating', vote: 'good', rating: bad },
@@ -589,14 +589,30 @@ test('Elo and voting abuse vectors: rate limiting, rating bounds, neutral cleanu
     expect(res.status).toBe(400)
   }
 
-  // Neutral withdrawal removes both question_votes and vote_ratings rows
+  // Neutral rating (3) is persisted in question_votes with weight = 0 and excluded from priority queues
   expect((await call('/api/votes', { token: 'tok-t-rl', body: { record_id: 'q-wd', vote: 'bad', rating: 1 } })).status).toBe(200)
-  expect(sql.prepare("SELECT COUNT(*) AS n FROM vote_ratings WHERE record_id = 'q-wd' AND user_id = 't-rl'").get()?.n).toBe(1)
+  expect(sql.prepare("SELECT rating FROM question_ballots WHERE record_id = 'q-wd' AND user_id = 't-rl'").get()?.rating).toBe(1)
   expect((await call('/api/votes', { token: 'tok-t-rl', body: { record_id: 'q-wd', vote: 'neutral', rating: 3 } })).status).toBe(200)
-  expect(sql.prepare("SELECT COUNT(*) AS n FROM question_votes WHERE record_id = 'q-wd' AND user_id = 't-rl'").get()?.n).toBe(0)
-  expect(sql.prepare("SELECT COUNT(*) AS n FROM vote_ratings WHERE record_id = 'q-wd' AND user_id = 't-rl'").get()?.n).toBe(0)
+  const neutralRow = sql.prepare("SELECT vote, rating, weight FROM question_ballots WHERE record_id = 'q-wd' AND user_id = 't-rl'").get()
+  expect(neutralRow).toMatchObject({ vote: 'neutral', rating: 3, weight: 0 })
+
+  // GET /api/votes/me returns the user's active votes including neutral rating 3
+  const myVotesRes = await call('/api/votes/me', { token: 'tok-t-rl' })
+  expect(myVotesRes.status).toBe(200)
+  const myVotes = (await myVotesRes.json()) as { votes: Record<string, { vote: string; rating: number }> }
+  expect(myVotes.votes['q-wd']).toEqual({ vote: 'neutral', rating: 3 })
+
+  // DELETE /api/votes removes the vote completely
+  expect((await call('/api/votes?record_id=q-wd', { token: 'tok-t-rl', method: 'DELETE' })).status).toBe(200)
+  expect(sql.prepare("SELECT COUNT(*) AS n FROM question_ballots WHERE record_id = 'q-wd' AND user_id = 't-rl'").get()?.n).toBe(0)
+
+  // POST /api/votes with vote: 'clear' also removes the vote
+  expect((await call('/api/votes', { token: 'tok-t-rl', body: { record_id: 'q-wd2', vote: 'good', rating: 5 } })).status).toBe(200)
+  expect((await call('/api/votes', { token: 'tok-t-rl', body: { record_id: 'q-wd2', vote: 'clear', rating: 0 } })).status).toBe(200)
+  expect(sql.prepare("SELECT COUNT(*) AS n FROM question_ballots WHERE record_id = 'q-wd2' AND user_id = 't-rl'").get()?.n).toBe(0)
 
   // Rate limiting protects /api/votes and /api/review/verdict
+  sql.exec('DELETE FROM rate_limits')
   const limitedEnv = { DB, RATE_LIMIT_MAX: '2' }
   const postVote = (recordId: string) =>
     worker.fetch(

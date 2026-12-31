@@ -228,25 +228,21 @@ export async function handleRecoverAccount(req: Request, env: Env): Promise<Resp
   const now = new Date().toISOString()
   const expiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString()
 
-  await env.DB.batch([
-    env.DB.prepare('UPDATE utenti SET password_hash = ? WHERE id = ?').bind(`${salt}:${passwordHash}`, row.id),
-    env.DB.prepare('UPDATE user_profiles SET recovery_hash = ?, updated_at = ? WHERE user_id = ?').bind(
-      nextRecoveryHash,
-      now,
-      row.id,
-    ),
-    env.DB.prepare('DELETE FROM user_totp WHERE user_id = ?').bind(row.id),
-    env.DB
-      .prepare('DELETE FROM admin_elevated_sessions WHERE session_token IN (SELECT token FROM sessioni WHERE user_id = ?)')
-      .bind(row.id),
-    env.DB.prepare('UPDATE agent_tokens SET revoked_at = ? WHERE created_by = ? AND revoked_at IS NULL').bind(now, row.id),
-    env.DB.prepare('DELETE FROM sessioni WHERE user_id = ?').bind(row.id),
-    env.DB.prepare('INSERT INTO sessioni (token, user_id, expires_at) VALUES (?, ?, ?)').bind(
-      token,
-      row.id,
-      expiresAt,
-    ),
+  // Only the winner of the recovery-code swap can mutate credentials in this transaction.
+  const guard = ' AND EXISTS (SELECT 1 FROM user_profiles WHERE user_id = ? AND recovery_hash = ?)'
+  const guarded = (sql: string, ...args: string[]) => env.DB.prepare(sql + guard).bind(...args, row.id, nextRecoveryHash)
+  const [swap] = await env.DB.batch([
+    env.DB.prepare('UPDATE user_profiles SET recovery_hash = ?, updated_at = ? WHERE user_id = ? AND recovery_hash = ?')
+      .bind(nextRecoveryHash, now, row.id, codeHash),
+    guarded('UPDATE utenti SET password_hash = ? WHERE id = ?', salt + ':' + passwordHash, row.id),
+    guarded('DELETE FROM user_totp WHERE user_id = ?', row.id),
+    guarded('DELETE FROM admin_elevated_sessions WHERE session_token IN (SELECT token FROM sessioni WHERE user_id = ?)', row.id),
+    guarded('UPDATE agent_tokens SET revoked_at = ? WHERE created_by = ? AND revoked_at IS NULL', now, row.id),
+    guarded('UPDATE contributor_tokens SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL', now, row.id),
+    guarded('DELETE FROM sessioni WHERE user_id = ?', row.id),
+    guarded('INSERT INTO sessioni (token,user_id,expires_at) SELECT ?,?,? WHERE 1', token, row.id, expiresAt),
   ])
+  if (!swap?.meta.changes) return Response.json({error:'Codice non valido'}, {status:401})
 
   return Response.json({
     token,
@@ -510,8 +506,17 @@ export async function handleGetProgress(db: D1Database, utente: AuthUser): Promi
   return Response.json({ payload: parsed, updated_at: row.updated_at })
 }
 
+async function clearProgress(db: D1Database, userId:string) {
+  // The next reputation read must replace the study component even within the cache window.
+  await db.batch([
+    db.prepare('DELETE FROM user_progress WHERE user_id = ?').bind(userId),
+    db.prepare("UPDATE user_xp_snapshots SET xp_recomputed_at='1970-01-01T00:00:00Z',completed_json='{}' WHERE user_id=?").bind(userId),
+    db.prepare('DELETE FROM league_stats_cache'),
+  ])
+}
+
 export async function handleDeleteProgress(db: D1Database, utente: AuthUser): Promise<Response> {
-  await db.prepare('DELETE FROM user_progress WHERE user_id = ?').bind(utente.id).run()
+  await clearProgress(db,utente.id)
   return Response.json({ ok: true, cleared: true })
 }
 
@@ -527,7 +532,7 @@ export async function handleAdminDeleteUserProgress(
   if (!target) {
     return Response.json({ error: 'Utente non trovato' }, { status: 404 })
   }
-  await db.prepare('DELETE FROM user_progress WHERE user_id = ?').bind(userId).run()
+  await clearProgress(db,userId)
   return Response.json({ ok: true, id: userId, cleared: true })
 }
 
@@ -620,7 +625,7 @@ export async function handleLeaderboard(db: D1Database, course: string | null = 
          p.linkedin_url,
          p.bio, l.studying, l.known,
          COALESCE(r.credibility, 1.0) AS credibility,
-         COALESCE(r.xp, 0) AS xp,
+         MAX(0, COALESCE(r.xp, 0) - COALESCE(s.study_xp, 0)) AS xp,
          COALESCE(r.votes_aligned, 0) AS votes_aligned,
          COALESCE(r.votes_misaligned, 0) AS votes_misaligned,
          COALESCE(r.teacher_agreements, 0) AS teacher_agreements
@@ -628,8 +633,9 @@ export async function handleLeaderboard(db: D1Database, course: string | null = 
        JOIN user_profiles p ON p.user_id = u.id
        LEFT JOIN user_reputation r ON r.user_id = u.id
        LEFT JOIN profile_languages l ON l.user_id = u.id
-       WHERE p.public_profile = 1 ${match ? 'AND contributions > 0' : ''}
-       ORDER BY ${match ? 'contributions' : '(contributions * 50 + COALESCE(r.xp, 0))'} DESC, p.username ASC
+       LEFT JOIN user_xp_snapshots s ON s.user_id = u.id
+       WHERE p.public_profile = 1 AND u.id NOT IN (SELECT editor FROM suspended_editors) ${match ? 'AND contributions > 0' : ''}
+       ORDER BY ${match ? 'contributions' : '(contributions * 50 + MAX(0, COALESCE(r.xp, 0) - COALESCE(s.study_xp, 0)))'} DESC, p.username ASC
        LIMIT 100`,
     )
     .all<{
@@ -836,6 +842,10 @@ export async function deleteOrAnonymizeUser(
     db.prepare('DELETE FROM user_reputation WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM user_elo WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM reputation_events WHERE user_id = ?').bind(userId),
+    db.prepare('UPDATE community_contributions SET token_id=NULL WHERE token_id IN (SELECT id FROM contributor_tokens WHERE user_id=?)').bind(userId),
+    db.prepare('DELETE FROM user_xp_snapshots WHERE user_id=?').bind(userId),
+    db.prepare('DELETE FROM report_authors WHERE user_id=?').bind(userId),
+    db.prepare('DELETE FROM neutral_votes WHERE user_id=?').bind(userId),
     db.prepare('DELETE FROM contributor_tokens WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM contribution_votes WHERE user_id = ?').bind(userId),
     db.prepare('DELETE FROM question_votes WHERE user_id = ?').bind(userId),

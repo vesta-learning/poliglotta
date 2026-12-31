@@ -10,7 +10,7 @@ function fixture() {
     sql.prepare("INSERT INTO sessioni VALUES(?,?,'2099-01-01')").run(id, id)
   }
   sql
-    .prepare("INSERT INTO segnalazioni VALUES('rep-1','subject-pronouns-exam-2','Controllare il pronome','open','2026-01-01T00:00:00.000Z')")
+    .prepare("INSERT INTO segnalazioni (id, domanda_id, messaggio, status, created_at) VALUES ('rep-1','subject-pronouns-exam-2','Controllare il pronome','open','2026-01-01T00:00:00.000Z')")
     .run()
 
   const rawCall = createWorkerCaller(DB)
@@ -180,15 +180,15 @@ test('moderation agent can audit users, rollback revisions, promote non-admins, 
   expect((await call('/api/agent/users/editor/promote', mod.token, 'POST', { role: 'admin', reason: 'nope' })).status).toBe(403)
   expect((await call('/api/agent/users/owner/promote', mod.token, 'POST', { role: 'student', reason: 'nope' })).status).toBe(403)
 
-  // Promote editor to teacher & trusted
+  expect((await call('/api/agent/users/editor/promote', mod.token, 'POST', { role:'teacher', reason:'test' })).status).toBe(403)
   const promoRes = await call('/api/agent/users/editor/promote', mod.token, 'POST', {
-    role: 'teacher',
+    role: 'moderator',
     trusted: true,
     reason: 'Ottime revisioni verificate',
   })
   expect(promoRes.status).toBe(200)
   const promoBody = (await promoRes.json()) as { user: { ruolo: string; trusted: boolean } }
-  expect(promoBody.user.ruolo).toBe('teacher')
+  expect(promoBody.user.ruolo).toBe('moderator')
   expect(promoBody.user.trusted).toBe(true)
 
   // Grant XP & credibility bonus
@@ -202,6 +202,9 @@ test('moderation agent can audit users, rollback revisions, promote non-admins, 
   expect(bonusBody.reputation.xp).toBe(150)
   expect(bonusBody.reputation.credibility).toBe(1.25)
   expect(bonusBody.reputation.level).toBe(2)
+
+  expect(sql.prepare("SELECT action FROM moderation_events WHERE subject_id='editor' ORDER BY rowid").all())
+    .toEqual([{action:'role'},{action:'bonus'}])
 
   // Rollback malicious revision with audited agent reason
   const rbRes = await call('/api/agent/revisions/rev-1/rollback', mod.token, 'POST', { reason: 'Modifica non corretta' }, mockStorage)

@@ -31,7 +31,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preview', action='store_true')
     rows = read_syllabus()
-    print(dict(Counter(row['level'] for row in rows)))
+    parser.add_argument('--json', action='store_true')
+    print(json.dumps(rows) if parser.parse_args().json else dict(Counter(row['level'] for row in rows)))
     if parser.parse_args().preview:
         subprocess.run(['node', 'scripts/studio/build.mjs'], cwd=ROOT, input=json.dumps(rows),
                        text=True, check=True)

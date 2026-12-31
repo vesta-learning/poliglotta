@@ -24,16 +24,16 @@ Any registered user (including `student`) can connect Codex/Claude/ChatGPT using
 - `POST /api/contrib/submit` — submit one item or `{ items: [...] }` (max 25 per batch) with `license: "CC-BY-4.0"` and `provenance`
 - `GET /api/contrib/submissions` — list community submissions with Bayesian crowd reliability scores
 - `POST /api/contrib/submissions/:id/vote` — cast weighted peer vote (`approve` | `reject`, no self-voting)
-- `POST /api/contrib/submissions/:id/decision` — teacher/moderator/admin ground-truth verdict updating XP, credibility, **Elo**, and 2-hop peer trust chains
+- `POST /api/contrib/submissions/:id/decision` — teacher/editor/admin ground-truth verdict updating XP, credibility, **Elo**, and 2-hop peer trust chains
 
 CLI helper: `POLIGLOTTA_TOKEN=pg_pat_... node scripts/dev/translation-agent.mjs tasks --locale es`
 
 ## Scoped LLM Reviewer API (Online & Local Admin)
-Works identically on the **online Worker (`staff.poliglotta.org`)** and the **local Admin Server (`127.0.0.1:8791`)** when authorized with a scoped Bearer token (`pg_agent_...`, created online via `POST /api/admin/agent-tokens` or locally via `npm run admin:agent-token create`). Advisory reviewer agents can inspect student reports and submit non-binding review notes:
+The cloud Worker and local server expose separate manifests. Check GET /api/agent/manifest for the current token and environment. Default reviewer access is advisory.
 - `GET /api/agent/manifest` — machine-readable tool specification & restrictions
 - `GET /api/agent/reports?status=open` — list student reports
 - `GET /api/agent/records/:id` — inspect a lesson or question record (local admin server)
 - `GET /api/agent/reviews` — list submitted advisory reviews
 - `POST /api/agent/reviews` — submit `{ record_id, opinion: "support" | "oppose" | "uncertain", reason }`
 
-Agents cannot approve, publish, delete records, or manage user accounts.
+Default reviewers cannot publish or manage accounts. Explicit moderation scopes grant additional actions including role changes, bonuses and rollback. See docs/ARCHITECTURE.md.

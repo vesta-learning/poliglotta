@@ -1,3 +1,4 @@
+import { studyCatalog } from './study-catalog.ts'
 /**
  * Pure reputation, Elo, wisdom-of-the-crowds, and chained trust propagation engine.
  * Zero DOM, Node, or Cloudflare dependencies — shared across apps/admin, Studio, and tests.
@@ -290,6 +291,7 @@ export interface CompletedProgressCounts {
   tests: number
   vocab: number
   listening: number
+  leaguePoints?: number
 }
 
 function parseMaybeJson(value: unknown): unknown {
@@ -303,89 +305,45 @@ function parseMaybeJson(value: unknown): unknown {
   }
 }
 
-function collectFromStudioState(raw: unknown, lessons: Set<string>, tests: Set<string>, prefix: string): void {
-  const obj = parseMaybeJson(raw)
-  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return
-  const rec = obj as Record<string, unknown>
-  if (rec.scores && typeof rec.scores === 'object' && !Array.isArray(rec.scores)) {
-    for (const [slug, val] of Object.entries(rec.scores as Record<string, unknown>)) {
-      if (val && String(val) !== '0' && String(val) !== '') lessons.add(`${prefix}:lesson:${slug}`)
-    }
-  }
-  if (rec.tests && typeof rec.tests === 'object' && !Array.isArray(rec.tests)) {
-    for (const [name, val] of Object.entries(rec.tests as Record<string, unknown>)) {
-      if (val && String(val) !== '0' && String(val) !== '') tests.add(`${prefix}:test:${name}`)
-    }
-  }
-  if (rec.readiness && typeof rec.readiness === 'object' && !Array.isArray(rec.readiness)) {
-    for (const [key, entry] of Object.entries(rec.readiness as Record<string, unknown>)) {
-      if (entry && typeof entry === 'object' && (entry as Record<string, unknown>).passed) {
-        tests.add(`${prefix}:readiness:${key}`)
-      }
-    }
-  }
+function dictionary(input: unknown): Record<string, unknown> {
+  const parsed = parseMaybeJson(input)
+  return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed as Record<string, unknown> : {}
 }
 
-/**
- * Counts unique completed lessons, tests, mastered vocab cards, and listening resources
- * from any Poliglotta `user_progress` snapshot without depending on legacy per-click deltas.
- */
-export function extractCompletedProgressCounts(progressPayload: unknown): CompletedProgressCounts {
-  const root = parseMaybeJson(progressPayload)
-  const lessons = new Set<string>()
-  const tests = new Set<string>()
-  const vocab = new Set<string>()
-  const listening = new Set<string>()
+function ratio(value: unknown): number {
+  const pair = typeof value === 'string' && /^(\d{1,6})\s*\/\s*(\d{1,6})$/.exec(value)
+  if (!pair || !Number(pair[2]) || Number(pair[1]) > Number(pair[2])) return 0
+  return Number(pair[1]) / Number(pair[2])
+}
 
-  if (!root || typeof root !== 'object' || Array.isArray(root)) {
-    return { lessons: 0, tests: 0, vocab: 0, listening: 0 }
-  }
-
-  const map = root as Record<string, unknown>
-  const hasPolyglottaKeys = Object.keys(map).some((k) => k.startsWith('polyglotta.'))
-
-  if (!hasPolyglottaKeys) {
-    collectFromStudioState(map, lessons, tests, 'default')
-    return { lessons: lessons.size, tests: tests.size, vocab: vocab.size, listening: listening.size }
-  }
-
-  for (const [k, v] of Object.entries(map)) {
-    if (k.startsWith('polyglotta.studio.')) {
-      collectFromStudioState(v, lessons, tests, k)
-    } else if (k === 'polyglotta.de.done.v1') {
-      const arr = parseMaybeJson(v)
-      if (Array.isArray(arr)) {
-        for (const id of arr) {
-          if (typeof id === 'string' && id.trim()) lessons.add(`de:done:${id.trim()}`)
-        }
-      }
-    } else if (k.startsWith('polyglotta.vocab.')) {
-      const obj = parseMaybeJson(v)
-      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
-        for (const [id, entry] of Object.entries(obj as Record<string, unknown>)) {
-          if (entry === true || (entry && typeof entry === 'object' && (entry as Record<string, unknown>).known === true)) {
-            vocab.add(`${k}:${id}`)
-          }
-        }
-      }
-    } else if (k.startsWith('polyglotta.listening.')) {
-      const obj = parseMaybeJson(v)
-      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
-        for (const [id, entry] of Object.entries(obj as Record<string, unknown>)) {
-          if (entry === true || (entry && typeof entry === 'object' && Boolean((entry as Record<string, unknown>).done))) {
-            listening.add(`${k}:${id}`)
-          }
-        }
+export function extractCompletedProgressCounts(payload: unknown): CompletedProgressCounts {
+  const root = dictionary(payload)
+  const map = 'progress' in root ? dictionary(root.progress) : root
+  let lessons = 0, tests = 0, vocab = 0, listening = 0, points = 0
+  for (const [key, ids] of Object.entries(studyCatalog)) {
+    const state = dictionary(map['polyglotta.studio.' + key.replace(/^en\./, '') + '.v1'])
+    const scores = dictionary(state.scores)
+    const latest = dictionary(state.tests)
+    const history = dictionary(state.testHistory)
+    for (const slug of ids.lessons) {
+      const score = ratio(scores[slug])
+      if (score > 0) lessons++
+      if (score >= 0.95) points++
+    }
+    for (const name of ids.tests) {
+      const score = ratio(latest[name])
+      if (score >= 0.8) tests++
+      const attempts = history[name]
+      if (score >= 0.95 || (Array.isArray(attempts) && attempts.some(x => ratio(dictionary(x).score) >= 0.95))) {
+        points += name === 'final' ? 10 : 5
       }
     }
+    const cards = dictionary(map['polyglotta.vocab.' + key + '.v1'])
+    const audio = dictionary(map['polyglotta.listening.' + key + '.v1'])
+    for (const id of ids.vocab) if (cards[id] === true || dictionary(cards[id]).known === true) vocab++
+    for (const id of ids.listening) if (audio[id] === true || dictionary(audio[id]).done === true) listening++
   }
-
-  return {
-    lessons: lessons.size,
-    tests: tests.size,
-    vocab: vocab.size,
-    listening: listening.size,
-  }
+  return { lessons, tests, vocab, listening, leaguePoints: Math.min(625, points) }
 }
 
 export function computeDerivedStudyXp(counts: CompletedProgressCounts): number {

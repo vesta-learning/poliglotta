@@ -27,11 +27,37 @@ const flags={ar:'🇸🇦',de:'🇩🇪',en:'🇬🇧',es:'🇪🇸',fr:'🇫�
 const enNames={ar:'Arabic',de:'German',en:'English',es:'Spanish',fr:'French',hi:'Hindi',it:'Italian',ja:'Japanese',ko:'Korean',nl:'Dutch',pl:'Polish',pt:'Portuguese',ru:'Russian',tr:'Turkish',zh:'Chinese'}
 const courseLabels={it:'Corso:',en:'Course:',fr:'Cours :',es:'Curso:',de:'Kurs:',pt:'Curso:',nl:'Cursus:',pl:'Kurs:',ru:'Курс:',tr:'Kurs:',ar:'الدورة:',hi:'कोर्स:',ja:'コース:',ko:'코스:',zh:'课程：'}
 const skipLabels={it:'Salta al contenuto',en:'Skip to main content',de:'Zum Inhalt springen',es:'Saltar al contenido',fr:'Aller au contenu',pt:'Ir para o conteúdo',nl:'Naar inhoud springen',pl:'Przejdź do treści',ru:'Перейти к содержимому',tr:'İçeriğe geç',ar:'انتقل إلى المحتوى',hi:'मुख्य सामग्री पर जाएं',ja:'本文へスキップ',ko:'본문으로 건너뛰기',zh:'跳至主要内容'}
+const isHttp=location.protocol==='http:'||location.protocol==='https:'
+const volumesNav=document.querySelector('nav.volumes')
+const pageCourse=volumesNav?.dataset.course||''
+if(isHttp){
+  if(pageCourse){
+    if(!/^\/[a-z]{2}\/(?:index\.html)?$/i.test(location.pathname)){
+      history.replaceState(null,'','/'+pageCourse+'/')
+    }
+  }else if(location.pathname!=='/'&&location.pathname!=='/index.html'){
+    history.replaceState(null,'','/')
+  }
+  document.querySelectorAll('a[href]').forEach(a=>{
+    const raw=a.getAttribute('href')||''
+    if(!raw||raw.startsWith('/')||raw.startsWith('#')||/^(?:https?:|mailto:|tel:|javascript:)/i.test(raw))return
+    if(pageCourse){
+      if(raw.startsWith('../'))a.setAttribute('href','/'+raw.slice(3))
+      else a.setAttribute('href','/'+pageCourse+'/'+raw.replace(/^\.\//,''))
+    }else{
+      a.setAttribute('href','/'+raw.replace(/^\.\//,''))
+    }
+  })
+}
 const courseSelect=document.querySelector('.course-switcher-select')
 if(courseSelect){
  courseSelect.addEventListener('change',()=>{
   const next=courseSelect.value
   if(!next||next===courseSelect.dataset.currentCourse)return
+  if(isHttp){
+   location.href='/'+next+'/index.html'
+   return
+  }
   const rootPrefix=courseSelect.closest('[data-course-root]')?.dataset.courseRoot||'..'
   location.href=rootPrefix+'/'+next+'/index.html'
  })
@@ -189,37 +215,17 @@ picker.onkeydown=e=>{
   }
 }
 document.addEventListener('click',e=>{if(!picker.contains(e.target))picker.open=false})
-const theme=document.createElement('button')
-theme.type='button';theme.className='theme-toggle'
 let settings=readShared()
-const system=matchMedia('(prefers-color-scheme: dark)')
-let night=settings.theme==='night'||(!['light','paper'].includes(settings.theme)&&system.matches)
 function applyTheme(){
- const active=settings.theme==='paper'?'paper':night?'night':'light'
- document.documentElement.dataset.theme=active
- theme.textContent=night?'☀':'☾'
- const label=document.documentElement.lang==='it'
-  ?(night?'Tema chiaro':'Tema scuro')
-  :(night?'Light theme':'Dark theme')
- theme.setAttribute('aria-label',label)
- theme.title=label
+ document.documentElement.dataset.theme='night'
 }
 function syncPreferences(){
  settings=readShared()
- night=settings.theme==='night'||(!['light','paper'].includes(settings.theme)&&system.matches)
  const saved=readUiFallback()
  if(saved&&saved!==document.documentElement.lang)choose(saved)
  applyTheme()
 }
 applyTheme()
-theme.onclick=()=>{
- night=!night
- settings.theme=night?'night':'light'
- applyTheme()
- try{localStorage.setItem('polyglotta.reading.v1',JSON.stringify(settings))}catch{}
- writeWindowFallback({theme:settings.theme})
-}
 window.addEventListener('pageshow',syncPreferences)
 window.addEventListener('storage',syncPreferences)
 window.addEventListener('poliglotta:lang',applyTheme)
-floating.append(theme)

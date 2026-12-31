@@ -342,7 +342,7 @@ const PAGE_SCRIPT = `(function () {
     const a = document.createElement('a')
     a.href = '#' + row.id
     const prefix = [row.language.toUpperCase(), row.level, row.slug, row.locale].filter(Boolean).join(' · ')
-    a.textContent = row.area === 'translation' ? 'Translate ' + prefix : row.area === 'mcq' ? 'Expand 2-option quiz · ' + prefix : 'Add sources · ' + prefix
+    a.textContent = row.id.startsWith('propagate-') ? 'Review · ' + row.id : row.area === 'translation' ? 'Translate ' + prefix : row.area === 'mcq' ? 'Expand 2-option quiz · ' + prefix : 'Add sources · ' + prefix
     h3.append(a)
     const details = document.createElement('details')
     const summary = document.createElement('summary')

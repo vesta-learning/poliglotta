@@ -1,7 +1,7 @@
 import {groupBy} from '../ui/compat.js'
 import {el, trapFocus} from '../ui/dom.js'
 import '../ui/ux-polish.js'
-import {levelRoute, changesView, restoreLevelRoute, slugifySegment, buildLevelUrl, parseLevelSubpath} from '../ui/level-nav.mjs'
+import {levelRoute, changesView, restoreLevelRoute, slugifySegment, buildLevelUrl, publicStudyUrl, parseLevelSubpath} from '../ui/level-nav.mjs'
 import {chapterStages} from './stages.js'
 import {finalQueue,finalSize,buildLevelAssessmentPool,pickLevelAssessment,evaluateLevelReadiness} from './assessment.js'
 import {renderInteractiveQuestion,renderDidacticFeedback,renderProvenancePill,renderStatusPill} from './question-ui.js'
@@ -25,7 +25,10 @@ const main = $('main')
 const data = window.__PG_STUDIO_DATA__ || JSON.parse($('#data')?.textContent || 'null')
 if(!data || typeof data!=='object' || !Array.isArray(data.path)) throw Error('Studio course data is missing or invalid')
 const isHttp = location.protocol==='http:'||location.protocol==='https:'
-const levelMatch = isHttp ? location.pathname.match(/^(.*?\/[a-z]{2}\/(?:a1|a2|b1|b2|c1|c2))(?=\/|$)/i) : null
+const levelMatch = isHttp
+  ? (location.pathname.match(/^(\/[a-z]{2}\/(?:a1|a2|b1|b2|c1|c2))(?=\/|$)/i)
+    || location.pathname.match(/^(.*?\/[a-z]{2}\/(?:a1|a2|b1|b2|c1|c2))(?=\/|$)/i))
+  : null
 const levelBasePath = levelMatch ? levelMatch[1] : ''
 const levelRootHref = isHttp && levelBasePath ? (location.origin+levelBasePath+'/') : location.href
 const siteRoot = isHttp && levelBasePath ? levelBasePath.replace(/\/[a-z]{2}\/(?:a1|a2|b1|b2|c1|c2)$/i,'') : ''
@@ -229,134 +232,218 @@ const ideas=journal(key+'.ideas',()=>$('#warning').textContent=t('collision'))
 function exportIdeas(){
   downloadJSON('ideas-'+code,{format:'polyglotta-ideas-1',items:ideas.read()})
 }
-const votesKey=STORAGE_KEYS.votes
+let voteGeneration=0
+let cloudVotesCache={}
+let votesHydratedToken=''
 function readVotes(){
-  try{
-    const parsed=JSON.parse(localStorage.getItem(votesKey)||'{}')
-    return parsed && typeof parsed==='object' && !Array.isArray(parsed)?parsed:{}
-  }catch{return {}}
+  if(!readSessionToken())return {}
+  return cloudVotesCache
 }
 function saveVotes(votes){
-  try{localStorage.setItem(votesKey,JSON.stringify(votes))}catch{}
+  cloudVotesCache=votes&&typeof votes==='object'&&!Array.isArray(votes)?votes:{}
+
 }
+function syncMyVotesFromCloud(force=false){
+  const token=readSessionToken()
+  if(token!==votesHydratedToken){
+    voteGeneration++
+    cloudVotesCache={}
+  }
+  if(!token){
+    votesHydratedToken=''
+    cloudVotesCache={}
+    window.dispatchEvent(new Event('poliglotta:votes'))
+    return
+  }
+  if(!force&&votesHydratedToken===token)return
+  if(typeof fetch!=='function')return
+  votesHydratedToken=token
+  const generation=++voteGeneration
+  fetch(getApiOrigin()+'/api/votes/me',{
+    method:'GET',
+    headers:{Authorization:'Bearer '+token,Accept:'application/json'},
+  }).then(res=>{
+    if(!res.ok)throw Error()
+    return res.json()
+  }).then(payload=>{
+    if(readSessionToken()!==token||generation!==voteGeneration)return
+    if(payload&&payload.votes&&typeof payload.votes==='object'){
+      saveVotes(payload.votes)
+      window.dispatchEvent(new Event('poliglotta:votes'))
+    }
+  }).catch(()=>{
+    if(votesHydratedToken===token)votesHydratedToken=''
+  })
+}
+syncMyVotesFromCloud()
+window.addEventListener('poliglotta:session',()=>syncMyVotesFromCloud(true))
 function sendVote(recordId,vote,rating){
   const token=readSessionToken()
-  if(!token||typeof fetch!=='function')return
+  if(!token||typeof fetch!=='function')return Promise.resolve(false)
+  if(vote==='clear'||rating===0){
+    return fetch(getApiOrigin()+'/api/votes?record_id='+encodeURIComponent(recordId),{
+      method:'DELETE',
+      headers:{Authorization:'Bearer '+token,Accept:'application/json'},
+    }).then(r=>r.ok).catch(()=>false)
+  }
   const payload={record_id:recordId,vote}
   if(typeof rating==='number')payload.rating=rating
-  fetch(getApiOrigin()+'/api/votes',{
+  return fetch(getApiOrigin()+'/api/votes',{
     method:'POST',
     headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,Accept:'application/json'},
     body:JSON.stringify(payload)
-  }).catch(()=>{})
+  }).then(r=>{
+    if(r.status===401)window.poliglottaOpenAccount?.('login')
+    return r.ok
+  }).catch(()=>false)
 }
-function voteBar(recordId,container){
+function ratingFaceSvg(score){
+  const eyeLeft=['circle',{cx:'9',cy:'10',r:'1',fill:'currentColor',stroke:'none'}]
+  const eyeRight=['circle',{cx:'15',cy:'10',r:'1',fill:'currentColor',stroke:'none'}]
+  const face=['circle',{cx:'12',cy:'12',r:'9'}]
+  const mouths={
+    1:['path',{d:'M8 16.5c1-2 2.5-3 4-3s3 1 4 3'}],
+    2:['path',{d:'M8.5 16c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8'}],
+    3:['line',{x1:'8.5',y1:'15',x2:'15.5',y2:'15'}],
+    4:['path',{d:'M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2'}],
+    5:['path',{d:'M7.8 14c1 2.2 2.5 3.3 4.2 3.3s3.2-1.1 4.2-3.3Z'}],
+  }
+  return svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'vote-icon'},[
+    face,eyeLeft,eyeRight,mouths[score]||mouths[3]
+  ])
+}
+function voteChoices(it){
+  return [
+    {score:1,vote:'bad',cls:'vote-1',label:it?'Molto confuso':'Very confusing'},
+    {score:2,vote:'bad',cls:'vote-2',label:it?'Confuso':'Confusing'},
+    {score:3,vote:'neutral',cls:'vote-3',label:it?'Neutro':'Neutral'},
+    {score:4,vote:'good',cls:'vote-4',label:it?'Utile':'Useful'},
+    {score:5,vote:'good',cls:'vote-5',label:it?'Molto utile':'Very useful'},
+  ]
+}
+function normalizeVoteScore(entry){
+  if(entry&&typeof entry==='object'&&typeof entry.rating==='number')return entry.rating
+  if(entry==='good')return 4
+  if(entry==='bad')return 2
+  if(entry==='neutral')return 3
+  return 0
+}
+function voteBar(recordId,container,opts={}){
   if(!recordId||!container)return null
   const it=state.lang==='it'
-  const wrap=add(container,'div','','vote-bar')
+  const section=opts.bare?container:add(container,'section','','feedback-section')
+  if(!opts.bare){
+    add(section,'h3',it?'Lascia un feedback':'Leave feedback','feedback-heading')
+  }
+  const row=add(section,'div','','feedback-bar-row')
+  const wrap=add(row,'div','','vote-bar')
   wrap.setAttribute('role','group')
   wrap.setAttribute('aria-label',it?'Valuta questa lezione':'Rate this lesson')
-  const choices=[
-    {score:5,vote:'good',cls:'vote-5',label:it?'Molto utile':'Very useful'},
-    {score:4,vote:'good',cls:'vote-4',label:it?'Utile':'Useful'},
-    {score:3,vote:'neutral',cls:'vote-3',label:it?'Neutro':'Neutral'},
-    {score:2,vote:'bad',cls:'vote-2',label:it?'Confuso':'Confusing'},
-    {score:1,vote:'bad',cls:'vote-1',label:it?'Molto confuso':'Very confusing'},
-  ]
-  const btns=choices.map(ch=>({ch,el:button(wrap,ch.label,()=>pick(ch),'vote-btn '+ch.cls)}))
-  function normalize(entry){
-    if(entry&&typeof entry==='object'&&typeof entry.rating==='number')return entry.rating
-    if(entry==='good')return 4
-    if(entry==='bad')return 2
-    if(entry==='neutral')return 3
-    return 0
-  }
-  function sync(activeScore){
+  wrap.dataset.voteBar=recordId
+  const choices=voteChoices(it)
+  const btns=choices.map(ch=>{
+    const elBtn=button(wrap,'',()=>pick(ch),'vote-btn '+ch.cls)
+    elBtn.append(ratingFaceSvg(ch.score))
+    add(elBtn,'span',ch.label)
+    return {ch,el:elBtn}
+  })
+  let authNote=null
+  let syncActive=()=>{
+    const activeScore=normalizeVoteScore(readVotes()[recordId])
     for(const {ch,el} of btns){
       const active=ch.score===activeScore
       el.classList.toggle('is-active',active)
       el.setAttribute('aria-pressed',String(active))
     }
   }
-  function pick(ch){
-    const votes=readVotes()
-    votes[recordId]={vote:ch.vote,rating:ch.score}
+  function showAuthHint(){
+    if(!authNote)return
+    authNote.textContent=it?'Accedi o registrati per votare o inviare un feedback.':'Sign in or register to rate or send feedback.'
+    authNote.hidden=false
+  }
+  async function pick(ch){
+    if(!readSessionToken()){
+      showAuthHint()
+      window.poliglottaOpenAccount?.('login')
+      return
+    }
+    if(authNote)authNote.hidden=true
+    const token=readSessionToken()
+    const clear=normalizeVoteScore(readVotes()[recordId])===ch.score
+    for(const {el} of btns)el.disabled=true
+    const saved=await sendVote(recordId,clear?'clear':ch.vote,clear?0:ch.score)
+    for(const {el} of btns)el.disabled=false
+    if(token!==readSessionToken())return
+    if(!saved){
+      authNote.textContent=it?'Voto non salvato. Riprova tra poco.':'Rating not saved. Try again shortly.'
+      authNote.hidden=false
+      return
+    }
+    const votes={...readVotes()}
+    if(clear)delete votes[recordId]
+    else votes[recordId]={vote:ch.vote,rating:ch.score}
     saveVotes(votes)
-    sync(ch.score)
-    sendVote(recordId,ch.vote,ch.score)
+    voteGeneration++
+    window.dispatchEvent(new Event('poliglotta:votes'))
+    if(!clear&&typeof opts.onRate==='function')opts.onRate(ch)
   }
-  sync(normalize(readVotes()[recordId]))
-  return wrap
+  let onVotesChange=()=>{
+    syncActive()
+    if(authNote&&readSessionToken())authNote.hidden=true
+  }
+  window.addEventListener('poliglotta:votes',onVotesChange)
+  window.addEventListener('poliglotta:viewchange',()=>window.removeEventListener('poliglotta:votes',onVotesChange),{once:true})
+  syncActive()
+  if(opts.withToggle===false){
+    authNote=add(section,'small','','feedback-auth-note')
+    authNote.hidden=true
+    return {section,row,wrap,showAuthHint}
+  }
+  authNote=add(section,'small','','feedback-auth-note')
+  authNote.hidden=true
+  return {section,row,wrap,showAuthHint}
 }
-function shareButton(shareTitle,shareText){
+function feedbackSection(recordId,container){
+  if(!recordId||!container)return null
   const it=state.lang==='it'
-  const idleLabel=it?'Condividi':'Share'
-  const copiedLabel=it?'Link copiato!':'Copied!'
-  const b=document.createElement('button')
-  b.type='button'
-  b.className='share-btn'
-  b.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'btn-icon'},[
-    ['circle',{cx:'18',cy:'5',r:'3'}],
-    ['circle',{cx:'6',cy:'12',r:'3'}],
-    ['circle',{cx:'18',cy:'19',r:'3'}],
-    ['line',{x1:'8.59',y1:'13.51',x2:'15.42',y2:'17.49'}],
-    ['line',{x1:'15.41',y1:'6.51',x2:'8.59',y2:'10.49'}],
+  const revision=data.revisions?.[recordId]||data.revision||'v1'
+  const section=add(container,'section','','feedback-section')
+  add(section,'h3',it?'Lascia un feedback':'Leave feedback','feedback-heading')
+  let panelOpen=false
+  const toggleBtn=document.createElement('button')
+  toggleBtn.type='button'
+  toggleBtn.className='feedback-toggle-btn'
+  toggleBtn.setAttribute('aria-expanded','false')
+  toggleBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'btn-icon'},[
+    ['path',{d:'M12 20h9'}],
+    ['path',{d:'M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z'}],
   ]))
-  const label=add(b,'span',idleLabel)
-  let resetTimer=0
-  function flashCopied(){
-    label.textContent=copiedLabel
-    b.classList.add('is-copied')
-    if(resetTimer)clearTimeout(resetTimer)
-    resetTimer=setTimeout(()=>{
-      label.textContent=idleLabel
-      b.classList.remove('is-copied')
-    },2200)
-  }
-  b.onclick=async()=>{
-    const url=location.href
-    if(typeof navigator.share==='function'){
-      try{
-        await navigator.share({title:shareTitle,text:shareText,url})
-        return
-      }catch(err){
-        if(err&&err.name==='AbortError')return
-      }
+  add(toggleBtn,'span',it?'Suggerisci correzione':'Suggest edit')
+  const {row}=voteBar(recordId,section,{
+    bare:true,
+    withToggle:false,
+    onRate:()=>{
+      setOpen(true,true)
     }
-    try{
-      if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
-        await navigator.clipboard.writeText(url)
-        flashCopied()
-        return
-      }
-    }catch{}
-    try{
-      const temp=document.createElement('input')
-      temp.value=url
-      temp.setAttribute('readonly','')
-      temp.style.position='fixed'
-      temp.style.opacity='0'
-      document.body.append(temp)
-      temp.select()
-      document.execCommand('copy')
-      temp.remove()
-      flashCopied()
-    }catch{}
+  })
+  row.append(toggleBtn)
+  const panel=buildContributionPanel(recordId,revision,section)
+  panel.hidden=true
+  function setOpen(next,scroll=false){
+    panelOpen=Boolean(next)
+    panel.hidden=!panelOpen
+    toggleBtn.setAttribute('aria-expanded',String(panelOpen))
+    toggleBtn.classList.toggle('is-open',panelOpen)
+    if(panelOpen&&scroll){
+      requestAnimationFrame(()=>panel.scrollIntoView?.({behavior:'smooth',block:'nearest'}))
+    }
   }
-  return b
+  toggleBtn.onclick=()=>setOpen(!panelOpen,!panelOpen)
+  return section
 }
-window.addEventListener('poliglotta:session',()=>document.querySelectorAll('[data-send-idea]').forEach(b=>b.refresh()))
-function suggest(id){
-  const revision=data.revisions[id]
-  if(!revision)return
+function buildContributionPanel(id,revision,parent){
   const it=state.lang==='it'
-  const panel=line('details','','contribution')
-  add(panel,'summary',t('suggest'))
-  panel.ontoggle=()=>{
-    if(panel.open){
-      requestAnimationFrame(()=>panel.scrollIntoView({behavior:'smooth',block:'center'}))
-    }
-  }
+  const panel=add(parent,'div','','contribution-panel')
   const meta=add(panel,'div','','contribution-meta')
   add(meta,'code',id,'contribution-id')
   const note=add(meta,'span','','contribution-note')
@@ -398,6 +485,11 @@ function suggest(id){
   undo.title=t('undoIdea')
   undo.setAttribute('aria-label',undo.title)
   undo.disabled=true
+  const exp=button(bar,'',exportIdeas,'contribution-export')
+  exp.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'btn-icon'},[
+    ['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}],
+  ]))
+  add(exp,'span',it?'Esporta contributi':'Export contributions')
   let sent='', busy=false
   const send=button(bar,'',async()=>{
     const token=readSessionToken()
@@ -418,20 +510,164 @@ function suggest(id){
     }catch{
       status.textContent=it?'Invio fallito. Riprova.':'Could not send. Try again.'
     }finally{busy=false;refresh()}
-  },'primary')
+  },'primary contribution-send')
+  send.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'btn-icon'},[
+    ['path',{d:'M22 2 11 13'}],
+    ['path',{d:'M22 2 15 22 11 13 2 9 22 2z'}],
+  ]))
+  const sendLabel=add(send,'span','')
   function refresh(){
     const auth=!!readSessionToken()
-    send.textContent=auth?(it?'Invia':'Send'):(it?'Invia · Accedi o registrati':'Send · Sign in or register')
+    sendLabel.textContent=auth?(it?'Invia':'Send'):(it?'Invia · Accedi':'Send · Sign in')
     send.disabled=busy||(auth&&(!input.value.trim()||input.value.trim()===sent))
   }
   send.dataset.sendIdea=''
   send.refresh=refresh
   refresh()
-  const exp=button(bar,'',exportIdeas,'contribution-export')
-  exp.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'btn-icon'},[
-    ['path',{d:'M12 3v12m-5-5 5 5 5-5M4 19h16'}],
+  return panel
+}
+function shareButton(shareTitle,shareText){
+  const url=publicStudyUrl(courseCode,level,state,routeCtx)
+  const it=state.lang==='it'
+  const wrap=document.createElement('details')
+  wrap.className='share-menu'
+  const summary=document.createElement('summary')
+  summary.className='share-btn'
+  summary.setAttribute('aria-label',it?'Apri menu di condivisione':'Open share menu')
+  summary.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'btn-icon'},[
+    ['circle',{cx:'18',cy:'5',r:'3'}],
+    ['circle',{cx:'6',cy:'12',r:'3'}],
+    ['circle',{cx:'18',cy:'19',r:'3'}],
+    ['line',{x1:'8.59',y1:'13.51',x2:'15.42',y2:'17.49'}],
+    ['line',{x1:'15.41',y1:'6.51',x2:'8.59',y2:'10.49'}],
   ]))
-  add(exp,'span',it?'Esporta contributi':'Export contributions')
+  add(summary,'span',it?'Condividi':'Share')
+  const pop=document.createElement('div')
+  pop.className='share-popover'
+  pop.setAttribute('role','menu')
+  wrap.append(summary,pop)
+
+  const copyBtn=document.createElement('button')
+  copyBtn.type='button'
+  copyBtn.className='share-item'
+  copyBtn.setAttribute('role','menuitem')
+  copyBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'btn-icon'},[
+    ['rect',{x:'9',y:'9',width:'13',height:'13',rx:'2'}],
+    ['path',{d:'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'}],
+  ]))
+  const copyIdle=it?'Copia link':'Copy link'
+  const copiedLabel=it?'Link copiato!':'Copied!'
+  const copyLabel=add(copyBtn,'span',copyIdle)
+  let resetTimer=0
+  function flashCopied(){
+    copyLabel.textContent=copiedLabel
+    copyBtn.classList.add('is-copied')
+    if(resetTimer)clearTimeout(resetTimer)
+    resetTimer=setTimeout(()=>{
+      copyLabel.textContent=copyIdle
+      copyBtn.classList.remove('is-copied')
+    },2000)
+  }
+  copyBtn.onclick=async()=>{
+    try{
+      if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+        await navigator.clipboard.writeText(url)
+        flashCopied()
+        return
+      }
+    }catch{}
+    try{
+      const temp=document.createElement('input')
+      temp.value=url
+      temp.setAttribute('readonly','')
+      temp.style.position='fixed'
+      temp.style.opacity='0'
+      document.body.append(temp)
+      temp.select()
+      document.execCommand('copy')
+      temp.remove()
+      flashCopied()
+    }catch{}
+  }
+  pop.append(copyBtn)
+
+  function makeLink(label,children,target='_blank'){
+    const a=document.createElement('a')
+    a.className='share-item'
+    a.setAttribute('role','menuitem')
+    if(target){
+      a.target=target
+      a.rel='noopener noreferrer'
+    }
+    a.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'btn-icon'},children))
+    add(a,'span',label)
+    a.addEventListener('click',()=>{wrap.open=false})
+    pop.append(a)
+    return a
+  }
+  const tgLink=makeLink('Telegram',[['path',{d:'M22 2 11 13'}],['path',{d:'M22 2 15 22 11 13 2 9 22 2z'}]])
+  const waLink=makeLink('WhatsApp',[['path',{d:'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'}]])
+  const xLink=makeLink('X',[['path',{d:'M4 4l16 16M20 4 4 20'}]])
+  const mailLink=makeLink('Email',[['rect',{x:'2',y:'4',width:'20',height:'16',rx:'2'}],['path',{d:'m22 7-10 6L2 7'}]],'')
+
+  if(typeof navigator.share==='function'){
+    const nativeBtn=document.createElement('button')
+    nativeBtn.type='button'
+    nativeBtn.className='share-item'
+    nativeBtn.setAttribute('role','menuitem')
+    nativeBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'btn-icon'},[
+      ['path',{d:'M12 3v12'}],
+      ['path',{d:'m7 8 5-5 5 5'}],
+      ['path',{d:'M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4'}],
+    ]))
+    add(nativeBtn,'span',it?'Condividi con dispositivo…':'Share via device…')
+    nativeBtn.onclick=async()=>{
+      wrap.open=false
+      try{
+        await navigator.share({title:shareTitle,text:shareText,url})
+      }catch(err){
+        if(err&&err.name==='AbortError')return
+      }
+    }
+    pop.append(nativeBtn)
+  }
+
+  function refreshUrls(){
+    const encUrl=encodeURIComponent(url)
+    const encText=encodeURIComponent(shareText||shareTitle)
+    const encCombo=encodeURIComponent((shareText||shareTitle)+' '+url)
+    tgLink.href='https://t.me/share/url?url='+encUrl+'&text='+encText
+    waLink.href='https://wa.me/?text='+encCombo
+    xLink.href='https://twitter.com/intent/tweet?url='+encUrl+'&text='+encText
+    mailLink.href='mailto:?subject='+encodeURIComponent(shareTitle)+'&body='+encCombo
+  }
+  refreshUrls()
+  wrap.addEventListener('toggle',()=>{if(wrap.open)refreshUrls()})
+  wrap.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&wrap.open){
+      wrap.open=false
+      summary.focus()
+    }
+  })
+  const onDocClick=e=>{
+    if(wrap.open&&!wrap.contains(e.target))wrap.open=false
+  }
+  document.addEventListener('click',onDocClick)
+  window.addEventListener('poliglotta:viewchange',()=>document.removeEventListener('click',onDocClick),{once:true})
+  return wrap
+}
+window.addEventListener('poliglotta:session',()=>document.querySelectorAll('[data-send-idea]').forEach(b=>b.refresh()))
+function suggest(id){
+  const revision=data.revisions?.[id]||data.revision||'v1'
+  const it=state.lang==='it'
+  const panel=line('details','','contribution')
+  add(panel,'summary',it?'Suggerisci correzione':'Suggest edit')
+  panel.ontoggle=()=>{
+    if(panel.open){
+      requestAnimationFrame(()=>panel.scrollIntoView({behavior:'smooth',block:'center'}))
+    }
+  }
+  buildContributionPanel(id,revision,panel)
 }
 const controls=$('.header-controls')||$('header')
 function svgIcon(tag,attrs,children){
@@ -1132,7 +1368,7 @@ function tools(){
     ()=>download(),'primary')
   dlAnki.disabled=!data.path.length
   const guideLink=add(front,'a',it?'Guida alla configurazione di Anki →':'Anki setup guide →','tools-guide-link')
-  guideLink.href='../../anki-guide/index.html'
+  guideLink.href=isHttp?(sitePrefix+'anki-guide/index.html'):'../../anki-guide/index.html'
 
   const sampleSlug=data.path[0]?.slug
   if(sampleSlug){
@@ -1403,7 +1639,7 @@ function map() {
     const empty=line('section','','map-empty-card')
     add(empty,'p',it?'Lezioni in preparazione per questo livello.':'Lessons are being prepared for this level.')
     const backLink=add(empty,'a',it?'← Torna ai livelli':'← Back to levels','lesson-back')
-    backLink.href='../index.html'
+    backLink.href=isHttp?(coursePrefix+'index.html'):'../index.html'
     return
   }
 
@@ -1727,28 +1963,26 @@ function read() {
   const chapterLessons = chapters.get(chapterName)
   const chapterDone = chapterLessons.filter(item => state.scores[item.slug]).length
 
-  const topbar = line('div','','lesson-topbar')
-  const topbarMeta = add(topbar,'div','','lesson-topbar-meta')
-  topbarMeta.append(shareButton(
-    'Poliglotta · '+level+' · '+info.title,
-    state.lang==='it'?'Studia "'+info.title+'" in '+(courseMeta.it||courseMeta.native)+' '+level+' su Poliglotta.':'Study "'+info.title+'" in '+(courseMeta.en||courseMeta.native)+' '+level+' on Poliglotta.'
-  ))
-  const countText = state.lang==='it'
-    ? 'Lezione '+(pos+1)+' di '+data.path.length
-    : 'Lesson '+(pos+1)+' of '+data.path.length
-  add(topbarMeta,'span',countText,'lesson-pill')
-  topbarMeta.append(renderStatusPill(info.status, Array.isArray(info.sources) ? info.sources.length : 0, selectedUi))
-
   const hasTranslation = Boolean(info._translated) || selectedUi === 'it' || selectedUi === 'en'
   const layout = line('div','','lesson-layout')
   layout.lang=info._translated || state.lang
   layout.dir=info.dir || (layout.lang==='ar'?'rtl':'ltr')
   const sidebar = add(layout,'aside','','lesson-sidebar')
   const toc = add(sidebar,'details','','lesson-toc')
-  toc.open = window.matchMedia('(min-width: 56.01rem)').matches
+  toc.open = false
   const tocSummary = add(toc,'summary')
-  add(tocSummary,'span',title(chapterName))
+  tocSummary.setAttribute('aria-label',state.lang==='it'?'Indice delle lezioni del capitolo':'Chapter lesson index')
+  tocSummary.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-toc-icon'},[
+    ['line',{x1:'4',y1:'6',x2:'20',y2:'6'}],
+    ['line',{x1:'4',y1:'12',x2:'20',y2:'12'}],
+    ['line',{x1:'4',y1:'18',x2:'14',y2:'18'}],
+  ]))
+  add(tocSummary,'span',title(chapterName),'lesson-toc-label')
   add(tocSummary,'span',chapterDone+' / '+chapterLessons.length,'lesson-toc-count')
+  tocSummary.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-toc-chevron'},[
+    ['polyline',{points:'6 9 12 15 18 9'}],
+  ]))
+  toc.addEventListener('toggle',()=>layout.classList.toggle('is-toc-open',toc.open))
   const tocList = add(toc,'div','','lesson-toc-list')
   chapterLessons.forEach((item, idx) => {
     const jump = button(tocList,'',()=>go('lesson',item.slug),'lesson-toc-item')
@@ -1760,7 +1994,18 @@ function read() {
 
   const article = add(layout,'article','','lesson-article')
   missingBanner(article, hasTranslation)
-  add(article,'h1',info.title)
+  const headerRow = add(article,'div','','lesson-header-row')
+  add(headerRow,'h1',info.title)
+  const topbarMeta = add(headerRow,'div','','lesson-topbar-meta')
+  topbarMeta.append(renderStatusPill(info.status, Array.isArray(info.sources) ? info.sources.length : 0, selectedUi))
+  const countText = state.lang==='it'
+    ? 'Lezione '+(pos+1)+' di '+data.path.length
+    : 'Lesson '+(pos+1)+' of '+data.path.length
+  add(topbarMeta,'span',countText,'lesson-pill')
+  topbarMeta.append(shareButton(
+    'Poliglotta · '+level+' · '+info.title,
+    state.lang==='it'?'Studia "'+info.title+'" in '+(courseMeta.it||courseMeta.native)+' '+level+' su Poliglotta.':'Study "'+info.title+'" in '+(courseMeta.en||courseMeta.native)+' '+level+' on Poliglotta.'
+  ))
 
   if(info.prerequisites.length){
     const prereqs = add(article,'div','','lesson-prereqs')
@@ -1779,65 +2024,6 @@ function read() {
   renderRichBlocks(article,info.corpo,{targetLang,uiLang:state.lang,isLesson:true,enableAudio:false})
   if(Array.isArray(info.sources)&&info.sources.length>0){
     renderSourcesBlock(article,{sources:info.sources,body:info.corpo||'',lang:state.lang,onPropose:()=>go('contribute')})
-  }
-
-  const savedAnchor=state.bookmarks?.[slug]
-  const targetAnchorEl=savedAnchor&&savedAnchor!=='b-0'?article.querySelector('[data-lesson-anchor="'+savedAnchor+'"]'):null
-  if(targetAnchorEl){
-    const banner=document.createElement('div')
-    banner.className='lesson-resume-banner'
-    const label=document.createElement('span')
-    label.textContent=state.lang==='it'?'Ripreso dal punto salvato':'Resumed where you left off'
-    const topBtn=document.createElement('button')
-    topBtn.type='button'
-    topBtn.textContent=state.lang==='it'?'Torna su':'Back to top'
-    topBtn.onclick=()=>{
-      if(state.bookmarks)delete state.bookmarks[slug]
-      save()
-      banner.remove()
-      window.scrollTo({top:0,behavior:'smooth'})
-    }
-    banner.append(label,topBtn)
-    const h1=article.querySelector('h1')
-    if(h1)h1.after(banner)
-    else article.prepend(banner)
-    requestAnimationFrame(()=>{targetAnchorEl.scrollIntoView?.({block:'start'})})
-  }
-  const anchorNodes=[...article.querySelectorAll('[data-lesson-anchor]')]
-  if(anchorNodes.length>1){
-    let bmTimer=null
-    const recordAnchor=anchor=>{
-      if(!anchor||!/^b-\d{1,4}$/.test(anchor))return
-      state.bookmarks??={}
-      if(anchor==='b-0'){
-        if(state.bookmarks[slug]){delete state.bookmarks[slug];save()}
-        return
-      }
-      if(state.bookmarks[slug]===anchor)return
-      state.bookmarks[slug]=anchor
-      save()
-    }
-    if(typeof IntersectionObserver==='function'){
-      const obs=new IntersectionObserver(entries=>{
-        const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)
-        if(!visible.length)return
-        const id=visible[0].target.dataset?.lessonAnchor
-        if(bmTimer)clearTimeout(bmTimer)
-        bmTimer=setTimeout(()=>recordAnchor(id),250)
-      },{rootMargin:'-10% 0px -65% 0px',threshold:0})
-      for(const node of anchorNodes)obs.observe(node)
-      activeAnchorCleanup=()=>{if(bmTimer)clearTimeout(bmTimer);obs.disconnect()}
-    }else{
-      const onScroll=()=>{
-        if(bmTimer)clearTimeout(bmTimer)
-        bmTimer=setTimeout(()=>{
-          const cur=anchorNodes.find(n=>n.getBoundingClientRect().bottom>60)
-          if(cur)recordAnchor(cur.dataset?.lessonAnchor)
-        },250)
-      }
-      window.addEventListener('scroll',onScroll,{passive:true})
-      activeAnchorCleanup=()=>{if(bmTimer)clearTimeout(bmTimer);window.removeEventListener('scroll',onScroll)}
-    }
   }
 
   const lessonCode = (s) => {
@@ -1872,7 +2058,7 @@ function read() {
 
   if(data.writing)writing(slug,data.writing[slug])
 
-  voteBar(slug,article)
+  feedbackSection(slug,article)
 
   const nextLvl=nextReadyLevel()
   const finalCount=levelFinalQuestionCount()
@@ -1883,9 +2069,10 @@ function read() {
     const prevSlug=studyPath[pos-1].slug
     const prevCode=lessonCode(prevSlug)
     const prevBtn=button(pager,'',()=>go('lesson',prevSlug),'lesson-pager-card lesson-pager-prev')
+    prevBtn.setAttribute('aria-label',(state.lang==='it'?'Lezione precedente: ':'Previous lesson: ')+(prevCode?prevCode+' · ':'')+lesson(prevSlug).title)
     prevBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M19 12H5m6 6-6-6 6-6'}]]))
     const txt=add(prevBtn,'span','','lesson-pager-text')
-    add(txt,'small',(state.lang==='it'?'Lezione precedente':'Previous lesson')+(prevCode?' · '+prevCode:''))
+    add(txt,'small',prevCode||(state.lang==='it'?'Precedente':'Previous'))
     add(txt,'strong',lesson(prevSlug).title)
   }
   const srcBtn=button(pager,'',()=>go('contribute'),'lesson-pager-card lesson-pager-sources')
@@ -1895,8 +2082,9 @@ function read() {
     const nextSlug=studyPath[pos+1].slug
     const nextCode=lessonCode(nextSlug)
     const nextBtn=button(pager,'',()=>go('lesson',nextSlug),'lesson-pager-card lesson-pager-next')
+    nextBtn.setAttribute('aria-label',(state.lang==='it'?'Lezione successiva: ':'Next lesson: ')+(nextCode?nextCode+' · ':'')+lesson(nextSlug).title)
     const txt=add(nextBtn,'span','','lesson-pager-text')
-    add(txt,'small',(state.lang==='it'?'Lezione successiva':'Next lesson')+(nextCode?' · '+nextCode:''))
+    add(txt,'small',nextCode||(state.lang==='it'?'Successiva':'Next'))
     add(txt,'strong',lesson(nextSlug).title)
     nextBtn.append(svgIcon('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'lesson-pager-arrow'},[['path',{d:'M5 12h14m-6-6 6 6-6 6'}]]))
   }else if(nextLvl){
@@ -2498,7 +2686,6 @@ function render() {
   else if(state.page==='assessments') renderAssessmentsView(hubCtx())
   else if(state.page==='map') map()
   else levelHub()
-  if(state.page==='lesson')suggest(state.slug)
   if(state.page==='quiz'){
     const ref=state.run.queue[state.run.position]
     if(ref)suggest(ref.id||ref.slug+'-exam-'+ref.index)

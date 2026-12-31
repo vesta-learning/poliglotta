@@ -130,18 +130,6 @@ export const STATIC_LANGUAGE_SCRIPT = `setTimeout(function () {
     summary.title = summary.getAttribute('aria-label')
     search.placeholder = labels[selected][0]
     search.setAttribute('aria-label', labels[selected][0])
-    var toggle = document.getElementById('theme-toggle')
-    function themeLabel() {
-      if (!toggle) return
-      var label = labels[selected][document.documentElement.dataset.theme === 'night' ? 1 : 2]
-      toggle.setAttribute('aria-label',label)
-      toggle.title = label
-    }
-    themeLabel()
-    if (toggle && !toggle.dataset.localized) {
-      toggle.dataset.localized = 'true'
-      new MutationObserver(themeLabel).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
-    }
     document.querySelectorAll('.footer-link').forEach(function(link) {
       var span = link.querySelector('span')
       if (!span) return

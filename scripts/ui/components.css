@@ -331,6 +331,20 @@
   background: var(--surface);
 }
 
+.rich-table tbody tr:nth-child(odd) td {
+  background: transparent;
+}
+
+.rich-table tbody tr:nth-child(even) td,
+main table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--surface) 48%, transparent);
+}
+
+.rich-table tbody tr:hover td,
+main table tbody tr:hover td {
+  background: color-mix(in srgb, var(--hover) 72%, transparent);
+}
+
 .rich-table tbody tr:last-child td {
   border-bottom: 0;
 }

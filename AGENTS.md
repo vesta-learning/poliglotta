@@ -4,7 +4,7 @@ This repository is **public** (`vesta-learning/poliglotta`). Never commit creden
 
 ## Kanban contributions
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). For open-ended work run `npm run -s kanban -- next`, check existing PRs and select one unclaimed todo. Edit `docs/kanban.json`, regenerate the tracker and verify. Keep completed IDs in the archive. Never infer permission to publish from a task description.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [current priorities](docs/STATO_PROGETTO.md). For open-ended work run `npm run -s kanban -- next`, check existing PRs and select one unclaimed todo. For manual tasks edit `docs/kanban.json`, regenerate the tracker and verify. Keep completed IDs in the archive. Never infer permission to publish from a task description.
 
 ## Read First
 
@@ -37,7 +37,9 @@ npm run tracker:missing -- --locale de --level A1 --limit 25
 Before changing lessons, sources, tests for learners or translations, read [the editorial plan](docs/PIANO_EDITORIALE.md) and [the review guide](docs/REVISIONE_LEZIONI.md). Work on one ID and one source revision at a time. Compare the assembled Studio lesson with its source. After `npm run studio`, use `node scripts/dev/editorial-baseline.mjs` for the English inventory.
 
 - `complete` in the tracker describes a legacy hash check or an assumed base locale. `rich` describes formatting. Neither grants approval. Never refresh hashes in bulk to clear work.
-- Until per-revision propagation is implemented, record one Kanban task per affected destination locale for each source change, including EN for an Italian change. Follow section 7 of the plan. Link existing tasks, keep the source revision, fields, evidence, blocker and next action visible. A translation receiving a change must not start another propagation cycle.
+- Read [the current workflow](docs/FLUSSO_EDITORIALE.md). After source changes run `npm run tracker:sync`. Review the append-only `docs/editorial-revisions.jsonl`, generated `propagate-*` tasks and `editorial_matrix`. Never duplicate these tasks by hand or approve your own translation. Include the ledger, tracker and scorecard together. Run `npm run tracker:check` to detect drift.
+- For vocabulary, follow [the etymology guide](docs/ETIMOLOGIA.md). Candidate dictionary URLs require sense, source and license checks.
+- For storage, auth or scoring changes read [DATABASE](docs/DATABASE.md) and [XP](docs/XP.md). Run `npm run studio`, review the prose and update generated appendices with `npm run contracts:sync`. Run `npm run verify` afterwards.
 - Preserve English stimuli, examples, stable IDs and answer mappings. Check a specific source for each claim and each wrong choice for useful feedback. Only an authorized human can approve the exact revision.
 
 ## Core Product, Design-Token & Safety Invariants
@@ -76,7 +78,7 @@ Before changing lessons, sources, tests for learners or translations, read [the 
 | Local Admin / Teacher Console | `scripts/studio/admin-server.mjs`, `portal.js`, `portal.css`, `versions.js` | Role-gated 5-tab console (`LOCAL_AUTO_LOGIN=1` in `./0_start.sh`), WYSIWYG editor, version timeline, `303` logout |
 | Cloud Admin Worker & D1 | `apps/admin/` | Auth/recovery, rate limiting, `/api/health`, progress sync, leaderboard, weighted voting, verdicts, revisions, `/api/agent/*` |
 | Static Astro site | `apps/site/` | Zero-JS static theory pages and Vitest test suite (`apps/site/test/`) |
-| Tracker & Scorecard | `scripts/dev/tracker.mjs`, `docs/tracker.sqlite`, `docs/SCORECARD.md` | Zero-dependency `node:sqlite` tracker covering lessons, translations, `lesson_enrichment`, and `level_modules` |
+| Tracker & Scorecard | `scripts/dev/tracker.mjs`, `docs/tracker.sqlite`, `docs/SCORECARD.md` | Public SQLite index built from Studio sources, revision history and review evidence |
 | Dataset Exporter | `scripts/dev/export-datasets.mjs`, `scripts/dev/downloads.css` | Generates `dist/downloads/` JSON, SQLite, manifest, and flip-card schema guide |
 | Provenance & Licenses | `LICENSE`, `docs/LICENSE.md`, `docs/LICENSE-CONTENT.md`, `sources/common/ATTRIBUTIONS.md`, `sources/<iso>/SOURCES.md` | Dual MIT + CC BY 4.0 licensing and linguistic/frequency-list attributions |
 
@@ -97,10 +99,10 @@ npm run assessment:init -- --lang <iso>     # Scaffold provenance-separated asse
 npm run catalog:sync                        # Append new IDs into packages/core/src/progress-catalog-v1.ts
 npm run catalog:check                       # Verify append-only slots and full coverage in progress catalog
 npm run release:sync-tags -- --dry-run      # Preview semantic-release tag alignment after history rewrites
-npm run screenshots -- --out <dir>          # Headless Chromium desktop (light/dark) and mobile screenshots
+npm run screenshots -- --out <dir>          # Chromium desktop and mobile captures with OS color preferences
 npm run audit:public                        # Scan tracked files for local paths, emails, keys, or secret files
 npm run admin:agent-token create            # Mint scoped advisory-only Bearer token (pg_agent_...)
-npm run db:export / npm run db:import       # Export/import D1 database snapshots
+npm run db:export / npm run db:import       # Three local simulation tables only. See docs/DATABASE.md.
 ```
 
 ## Git, Identity & Safety Rules

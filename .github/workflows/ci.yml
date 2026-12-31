@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -21,9 +23,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y espeak-ng lame
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng lame fonts-dejavu-core
+      - run: python3 -m pip install Pillow==11.3.0
       - run: npm ci
       - run: npm run studio
+      - run: npm run foundations:check
+        env:
+          EDITORIAL_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      - run: node scripts/dev/check-export-gate.mjs
       - name: Audit English review records
         run: node scripts/dev/review-english.mjs
       - name: Validate content catalog
@@ -41,7 +48,7 @@ jobs:
       - name: Check i18n consistency
         run: python3 scripts/i18n.py check
       - name: Run Vitest suite
-        run: npm test
+        run: npm run test:built
       - name: Audit tracked files for public safety
         run: npm run audit:public
       - name: Report stale translations

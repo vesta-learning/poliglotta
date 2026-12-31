@@ -8,7 +8,9 @@
   ],
   "scripts": {
     "kanban": "node scripts/dev/kanban.mjs",
+    "pretest": "npm run studio",
     "test": "vitest run",
+    "test:built": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -p packages/core && tsc -p packages/content && tsc -p packages/schema && tsc -p packages/validate && tsc -p scripts && tsc -p apps/admin && npm run --silent check --workspace @poliglotta/site",
     "dev": "npm run dev --workspace @poliglotta/site",
@@ -37,6 +39,10 @@
     "db:pull-cloud": "node scripts/dev/d1-backup-verify.mjs --sync-local",
     "studio": "python3 scripts/curriculum.py --preview",
     "preview:studio": "npm run studio && node scripts/dev/preview.mjs",
+    "tracker:check": "node scripts/dev/tracker.mjs check",
+    "contracts:check": "node scripts/dev/contracts.mjs",
+    "contracts:sync": "node scripts/dev/contracts.mjs --write",
+    "foundations:check": "npm run tracker:check && npm run contracts:check && node scripts/dev/check-foundations.mjs",
     "verify": "node scripts/dev/verify.mjs",
     "screenshots": "node scripts/dev/screenshots.mjs",
     "audit:public": "node scripts/dev/audit-public.mjs"

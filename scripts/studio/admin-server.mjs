@@ -196,7 +196,7 @@ export function studioServer(
     ...records.map((x) => '/en/' + x.level.toLowerCase() + '/index.html'),
   ])
   const ids = new Set(records.map((x) => x.id))
-  const create = db.prepare("INSERT INTO segnalazioni VALUES (?,?,?,'open',datetime('now'))")
+  const create = db.prepare("INSERT INTO segnalazioni (id, domanda_id, messaggio, status, created_at) VALUES (?,?,?,'open',datetime('now'))")
   if (!db.prepare('SELECT 1 FROM segnalazioni LIMIT 1').get()) {
     for (const [i, text] of [
       'Verificare il pronome riferito al cappotto',
@@ -270,6 +270,7 @@ export function studioServer(
         path === '/api/leaderboard' ||
         path === '/api/reports' ||
         path === '/api/votes' ||
+        path.startsWith('/api/votes/') ||
         path.startsWith('/api/reputation/') ||
         path.startsWith('/api/contrib/') ||
         path.startsWith('/api/review/')

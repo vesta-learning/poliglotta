@@ -1,7 +1,11 @@
 import { describe, expect, test } from 'vitest'
-import { buildLevelUrl, parseLevelSubpath, slugifySegment } from '../../../scripts/ui/level-nav.mjs'
+import { publicStudyUrl, buildLevelUrl, parseLevelSubpath, slugifySegment } from '../../../scripts/ui/level-nav.mjs'
 
 describe('clean language-neutral hierarchical studio URLs', () => {
+  test('shares canonical study paths and never includes local state in a public link',()=>{
+    expect(publicStudyUrl('en','A1',{page:'lesson',slug:'be-positive'},ctx)).toBe('https://poliglotta.org/en/a1/grammar/introductions/be-positive/')
+    expect(publicStudyUrl('de','A1',{page:'scorecard',slug:'private'},ctx)).toBe('https://poliglotta.org/de/a1/')
+  })
   const ctx = {
     chapterBySlug: { 'subject-pronouns': 'Presentarsi', 'be-positive': 'Presentarsi' },
     chapterSlug: (ch: string) => (ch === 'Presentarsi' ? 'introductions' : slugifySegment(ch)),

@@ -22,7 +22,7 @@ Concise, enforceable rules shared across Landing, Course Catalog, Study Studio, 
 - Breadcrumbs must always reflect the active view (Hub, Grammar, Vocabulary, Listening, Search, Progress, Anki & Backup) and return cleanly to the caller view.
 
 ## 5. Strict Separation: UI Chrome vs. Course Content Localization
-- Every public page, including informational pages such as the Manifesto, must expose the shared bottom-left language picker and theme control. Preserve the shared UI language and reading theme across navigation. The Manifesto must translate its entire content in all 15 UI locales, including headings, links and footer labels; Arabic sets RTL direction. Test every locale and inspect desktop/mobile screenshots before finishing.
+- Keep language switching accessible from the shared header on study and information pages. Preserve the UI language and reading preferences across pages. Night is the current study theme.
 - **Shared UI chrome** (header `Sign in`, buttons, tabs, Hub cards, search UI, footer labels, missing-translation banner) **must** be localized across all 15 supported ISO locales — never fall back silently to English.
 - **Course content** uses the explanation language for lesson and chapter titles, guidance and feedback. Keep assessed sentences and answer options in the studied language. Surface missing fields with explicit localized badges even when a lesson body is available. See the [editorial plan](PIANO_EDITORIALE.md) for current coverage gaps.
 
@@ -32,7 +32,7 @@ Concise, enforceable rules shared across Landing, Course Catalog, Study Studio, 
 - Provide 1-click CEFR level filter pills, scope filters, an inline clear (`×`) control, and full keyboard navigation (`ArrowDown`/`ArrowUp`, `Escape`).
 
 ## 7. Visual Verification Gate
-- After UI, layout, or CSS changes, capture and visually inspect headless Chromium screenshots (`npm run screenshots`) across light/dark desktop and mobile viewports before finishing.
+- Inspect desktop, narrow mobile and RTL layouts. The screenshot script varies browser color preferences. Study pages currently keep a dark appearance in both modes.
 - Fix any alignment, contrast, overflow, or stray-border defects caught in the screenshots and re-capture to confirm.
 
 ## 8. Monochrome Icon Convention

@@ -52,7 +52,8 @@ describe('accessibility statement page and reading ergonomics', () => {
     expect(html).toContain('WCAG 2.2 AA')
     expect(html).toContain('id="main-content"')
     expect(html).toContain('class="skip-link"')
-    expect(html).toContain('id="theme-toggle"')
+    expect(html).not.toContain('id="theme-toggle"')
+    expect(html).toContain('data-theme="night"')
     expect(html).toContain('poliglotta:language')
     expect(html).toContain('https://github.com/vesta-learning/poliglotta/issues/new?labels=accessibility')
 
@@ -101,16 +102,23 @@ describe('accessibility statement page and reading ergonomics', () => {
     })
 
     dock.applyThemeUI()
+    expect(document.documentElement.dataset.theme).toBe('night')
     expect(dock.readingPanel).toBeInstanceOf(HTMLDetailsElement)
 
     const lineToggle = dock.readingPanel.querySelector('input[data-ergonomics="lineSpacing"]') as HTMLInputElement
     const letterToggle = dock.readingPanel.querySelector('input[data-ergonomics="letterSpacing"]') as HTMLInputElement
     const fontToggle = dock.readingPanel.querySelector('input[data-ergonomics="legibleFont"]') as HTMLInputElement
+    const futureToggles = dock.readingPanel.querySelectorAll('input[data-ergonomics-future]')
     const resetBtn = dock.readingPanel.querySelector('.reading-ergo-reset') as HTMLButtonElement
 
     expect(lineToggle).not.toBeNull()
     expect(letterToggle).not.toBeNull()
     expect(fontToggle).not.toBeNull()
+    expect(futureToggles.length).toBe(4)
+    for (const el of futureToggles) {
+      expect((el as HTMLInputElement).disabled).toBe(true)
+    }
+    expect(resetBtn.querySelector('svg')).not.toBeNull()
 
     lineToggle.checked = true
     lineToggle.dispatchEvent(new Event('change'))

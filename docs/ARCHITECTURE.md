@@ -61,16 +61,16 @@ The [local editorial revision plan](PIANO_EDITORIALE.md) proposes extending the 
    - **Language Comparison**: Up to 2 `<select>` pickers (`Confronta con:`), both empty by default, never auto-opened, mutually excluding duplicate selections.
    - **Equidistant 1–5 Status Pills**: The 5 active verdicts (`verdicts.slice(1)`) fill a 5-column grid with keyboard numbers `1`–`5`; clicking the active pill or pressing `0` resets to `Da leggere`.
    - **Safe Keyboard Shortcuts**: `G` (correct), `X` (incorrect), `E` (toggle edit), `1`–`5` (status), `0` (reset), `Esc` (close drawer / exit edit), `←` / `→` (navigate). Disabled while typing in inputs, textareas, selects, or `contenteditable` elements (except `Esc`).
-   - **Language Picker Separation**: Top-right `Corso:` selector switches the course under review and preserves the active tab via `currentTabHash()`. Bottom-left circular flag picker switches UI/explanation language.
+   - **Language Picker Separation**: Top-right `Corso:` selector switches the course under review and preserves the active tab via `currentTabHash()`. Header flag picker switches UI/explanation language.
    - **Unified 2-Column Courses Grid**: Both English and Deutsch render 6 CEFR cards (`A1 | A2`, `B1 | B2`, `C1 | C2`) in `.portal-courses-grid`. Empty preview levels show an `In preparazione` badge with no broken links.
    - **Clean Logout**: `POST /logout` in `scripts/studio/admin-server.mjs` clears the session cookie and returns `303` redirecting to `HOME_URL` (default `http://127.0.0.1:4173/`).
 6. **Role & Agent Isolation**:
    - The `Utenti` tab (`#tab-users`) is accessible to administrators and moderators. Moderators have read-only access. Administrators assign multiple roles via `ruoli` while `ruolo` retains the highest assigned role for compatibility. All users can study. Administrator, teacher and editor roles enable review actions.
    - The review entry opens six CEFR level cards. Coverage counts distinct published record IDs with at least one current reviewer verdict, divided by the total records in that level. Weighted confidence averages the per-record reliability scores over **evidenced items only** (items with at least one verdict or weighted crowd vote) and displays `Unverified (0 rated)` instead of neutral `50%` when no evidence exists. Empty levels are disabled; unavailable metrics are reported explicitly. The cloud level hub uses the same published ID-to-level index and verdict metrics for the selected course. Its priority queue lists up to 50 records with votes or verdicts, filterable by CEFR level. The separate queue metrics cover the displayed queue only.
-   - Votes use the higher of individual credibility (or Elo-adjusted credibility for contributions) and the strongest assigned role's weight. Role weights are student 1, contributor and moderator 1.5, teacher, editor and administrator 3. Role weights are never added together. A reviewer earns no voter reward or trust-chain bonus from their own verdict. Five independently confirmed aligned votes earn the contributor role for students. Reliability combines positive and negative weighted votes, the latest verdict per reviewer weighted by 3 (superseding their vote on the same item), and a symmetric prior of 2 on each side. The percentage is positive evidence divided by all evidence, rounded to the nearest integer.
-   - Deleting a user via `DELETE /api/admin/users/:id` refuses self-deletion (`400`) and deleting other admins (`403`). It performs a hard delete only if no FK-referenced history exists; otherwise it anonymizes the account and appends a `suspend` event to preserve audit history.
+   - Votes use the higher of individual credibility (or Elo-adjusted credibility for contributions) and the strongest assigned role's weight. Role weights are student 1, contributor and moderator 1.5, editor 2, teacher and administrator 3. Role weights are never added together. A reviewer earns no voter reward or trust-chain bonus from their own verdict. Five independently confirmed aligned votes earn the contributor role for students. Reliability combines positive and negative weighted votes, the latest verdict per reviewer weighted by 3 (superseding their vote on the same item), and a symmetric prior of 2 on each side. The percentage is positive evidence divided by all evidence, rounded to the nearest integer.
+   - Account removal may anonymize and suspend a user to preserve referenced history. Free text and private backups require separate review. See [DATABASE](DATABASE.md).
    - Advisory agent tokens (`pg_agent_*`) never authenticate as human sessions.
-   - Moderation agent tokens (`moderation:read`, `moderation:write`) can audit users/activity, roll back revisions (prefixed `[agent:<name>]`), grant bounded XP/credibility bonuses (`xp_delta` integer `-500..1000`, `credibility_delta` `-0.5..0.5`), and promote non-admin roles — they can **never** promote to `admin` or modify an existing `admin` account (`403`).
+   - Moderation tokens can inspect user activity, request rollback and adjust non-protected roles, trust or bounded bonuses. Changes to teacher or admin accounts and grants of either role are rejected by the promotion route. Role and bonus actions are recorded in `moderation_events`.
    - Contributor translator tokens issued via `POST /api/me/translator-token` are strictly scoped to `translations:read,translations:write` and forbidden to `student` (`403`). All submitted drafts require separate human approval.
 7. **Guest-First Study, Longevity & Versioning Contract**:
    - Guest study, local JSON backup, Anki TSV export, and `/downloads/` work without an account.
@@ -93,7 +93,7 @@ The [local editorial revision plan](PIANO_EDITORIALE.md) proposes extending the 
 | `admin` | Cloud sync | Yes | Yes | Yes | Yes | Yes (via admin API) | Yes |
 | Agent: default (`reports:read`, `records:read`, `reviews:read/write`) | No | Advisory only | No | No | No (`403`) | No (`403`) | No (`403`) |
 | Agent: `translations:read/write` | No | No | No | Draft submissions only | No (`403`) | No (`403`) | No (`403`) |
-| Agent: `moderation:read/write` | No | Audit read | No | Read activity | Non-admin promote & bounded bonus | No (`403`) | Yes (audited) |
+| Agent: `moderation:read/write` | No | Audit read | No | Read activity | Restricted role changes and bounded bonus | No (`403`) | Yes (audited) |
 
 ---
 
@@ -109,6 +109,8 @@ The [local editorial revision plan](PIANO_EDITORIALE.md) proposes extending the 
 | Self LLM | `POST /api/me/translator-token` | Bearer (contributor, teacher, editor or admin) | Issues personal `pg_agent_` token scoped to `translations:read,translations:write`. |
 | Self Personal LLM | `POST /api/me/contrib-token`, `GET /api/me/contrib-tokens`, `POST /api/me/contrib-tokens/:id/revoke` | Bearer (any user, incl. `student`) | Issues/lists/revokes personal `pg_pat_` token for Codex/LLM community contributions. |
 | Contrib Pipeline | `GET /api/contrib/guide`, `GET /api/contrib/tasks`, `POST /api/contrib/submit`, `GET /api/contrib/submissions`, `POST /api/contrib/submissions/:id/vote`, `POST /api/contrib/submissions/:id/decision` | Public (`guide`) / `pg_pat_*` or session / teacher, editor or admin (`decision`) | CC BY 4.0 batch validation, weighted crowd voting, teacher verdict settling author + voters + Elo + 2-hop trust chain. |
+| Votes | `POST /api/votes`, `DELETE /api/votes`, `GET /api/votes/me` | Session | 1–5 with persistent neutral, withdrawal and recent choices. |
+| Verdict | `POST /api/review/verdict` | Teacher or admin | Editors can inspect the queue but cannot issue binding verdicts. |
 | Review confidence | `GET /api/review/verdict?record_id=x&record_id=y`, local `GET /verdicts/confidence` | Reviewer or authenticated local staff | Up to 100 record IDs per request. Returns `items` with weighted vote totals, latest reviewer verdict totals, and `reliability_score`. |
 | Reputation Ledger | `GET /api/reputation/me`, `GET /api/reputation/ledger` | Bearer (session or `pg_pat_*`) | Returns `reputation`, `elo` (`rating`, `matches`, `wins`, `losses`, `chain_bonus`, `vote_weight`), and append-only event ledger. |
 | Admin Users | `GET /api/admin/users?q=` | Bearer (admin or moderator) | Lists users with `ruoli`, legacy `ruolo`, `trusted`, `suspended`, `xp`, `level`. |
@@ -120,7 +122,7 @@ The [local editorial revision plan](PIANO_EDITORIALE.md) proposes extending the 
 | Agent Advisory | `GET /api/agent/manifest`, `GET /api/agent/reports`, `GET/POST /api/agent/reviews` | `pg_agent_*` | Advisory-only non-binding reviews. |
 | Agent Translations | `GET/POST /api/agent/translations` | `translations:read/write` | Reads approved source items; submits pending drafts for human review. |
 | Agent Moderation | `GET /api/agent/users`, `GET /api/agent/users/:id/activity` | `moderation:read` | Lists users and inspects revisions/verdicts/editorial changes. |
-| Agent Moderation | `POST /api/agent/revisions/:id/rollback`, `.../users/:id/promote`, `.../users/:id/bonus` | `moderation:write` | Audited rollback, non-admin promotion, bounded XP/credibility adjustment. |
+| Agent Moderation | `POST /api/agent/revisions/:id/rollback`, `.../users/:id/promote`, `.../users/:id/bonus` | `moderation:write` | Audited rollback, restricted role change, bounded XP/credibility adjustment. |
 
 ### Concurrent Draft Edits & Conflict Recovery (HTTP 409)
 - **Local review verdicts (`base_verdict_id` / `current_verdict_id`)**: When a record opens in the loopback Editorial Console, `localVerdicts.capture()` fetches the latest `base_verdict_id` (`empty` before the first save). Submitting a verdict sends that baseline; if another tab or reviewer changed the verdict meanwhile, the server returns HTTP `409` with both `current` and proposed payloads and `showVerdictConflict()` displays them side by side without overwriting either.
@@ -131,19 +133,9 @@ The [local editorial revision plan](PIANO_EDITORIALE.md) proposes extending the 
 
 ## 6. Status Ledger & Remaining Milestones
 
-### Completed & Verified
-- Learning Path stage sorting inside `chapterStages()` before `displayOrder` and 2+1 `.chapters-grid.triple` layout.
-- Review Console overhaul: fixed top-right `Modifica`/`Annulla modifica` toggle, zero auto-scroll, select-based language comparison (up to 2), equidistant 1–5 status pills, `G`/`X`/`E`/`1–5`/`0`/`Esc`/`←`/`→` shortcuts, logout SVG icon, `Corso:` label & tooltip.
-- Word-like WYSIWYG editor (`versions.js`): live `contenteditable` editing, plain-text paste, inline lesson title editing, per-field modified dot + quick look-back + restore original, mandatory edit reason, manual JSON backup/restore removed.
-- Staff users can open the Dashboard from the study header and return to study through a dedicated link. The study session remains active.
-- Admin User Management tab (`Utenti`, admin write and moderator read access + `activity` + safe `DELETE`/anonymize APIs).
-- Contributor self-service LLM translator token (`POST /api/me/translator-token` + account dialog UI) and scoped LLM moderation API (`moderation:read/write`).
-- Shared Design System components stylesheet (`scripts/ui/components.css`) wired into Landing, Portal, Learning Path, Review/Admin Console, and Downloads; duplicated pill, badge, kbd, progress bar, and toast rules removed from `studio.css` and `portal.css`.
-- Contributor LLM translation workflow end-to-end: locale-filtered `GET /api/agent/translations?locale=<code>`, batch CLI `scripts/dev/translation-agent.mjs` (`manifest`, `jobs --locale`, `submit`, `submit-batch`), human approval in `/api/editorial/decision`, and automatic `+25 XP` / `+0.02` credibility reward to the token owner.
-- Automated architectural contract tests (`apps/site/test/contracts.test.ts`).
-- Full Editorial Authoring Studio overhaul: `multi-gap` schema/grading/pack/UI support, shared `scripts/studio/editor-fields.js` helpers, editable exercise `Titolo` / `Traccia`, unified `.editor-submit-panel` (required reason) with red-flash validation, redesigned `.version-timeline` with `↺ Riparti da questa versione`, `+ Nuovo elemento` authoring persisted via `GET/POST /items/new`, and deduplicated `portal.css`.
-- Multi-format, provenance-separated assessment & durability hardening: `scripts/studio/assessment-banks.mjs` (framework-agnostic validator & telemetry), `sources/en/assessments/poliglotta-en.json` (180 original CC BY 4.0 English items across `A1`–`C2` with bilingual 4-step didactic feedback) separated from `universalcefr-en.json` (default-deny, `learner_display_allowed: false`), `scripts/studio/question-ui.js` (zero-DOM-HTML renderer for 4-option MCQ, drag/click & inline-select `multi-gap`, typed `gap`, and clickable-token `error-id`), Readiness Hub (`Quick 25`/`Standard 50`/`Full 100`, `Fresh`/`Set A–C`), `question_type_stats` in SQLite/SCORECARD/Admin Scorecard, versioned backup migrator (`BACKUP_SCHEMA_VERSION` + `migrateProgressBackup()` + dynamic multi-course collection export), and CI-enforced `assessment:check` + append-only `catalog:check`.
-- Infrastructure hardening & Rich Content Engine: D1-backed fixed-window rate limiting (`apps/admin/src/rate-limit.ts`) on `/api/auth/register`, `login`, `recover`, and `/api/reports`, `GET /api/health` readiness check, security headers (`X-Content-Type-Options`, `Referrer-Policy`), local demo account seeder (`npm run admin:seed-demo`), debounced automatic cloud sync (`poliglotta:progress` + non-destructive login pull) and local Admin console launch in `scripts/ui/account.js`, unified English/German studio (`A1`–`C2` with preserved level on course switch, single `Studia` button, disabled empty levels, `session-banner` resume/discard, global `Ctrl+K` curriculum search, end-of-chapter/level progression bridges), and zero-`innerHTML` rich content engine (`scripts/studio/rich-content.js`) supporting tables, lists, callouts, safe figures, inline formatting, and Web Speech pronunciation across Studio and Admin Console.
+### Verification and handoff
+
+The [operational overview](STATO_PROGETTO.md) lists reproducible checks and open risks. Use [DATABASE](DATABASE.md) for current SQLite schemas and data boundaries, [XP](XP.md) for scoring and [the editorial workflow](FLUSSO_EDITORIALE.md) for source revisions. The [scorecard](SCORECARD.md) is generated locally. A passing build cannot establish production availability or human review.
 
 ### Interface translation suggestions
 
@@ -166,7 +158,7 @@ in a reviewed localization change. Approval alone never changes the static site.
    `POLIGLOTTA_AGENT_TOKEN=pg_agent_... node scripts/dev/translation-agent.mjs jobs --locale hi`
 3. **Submit translations** (single or array via stdin; always stored as `pending`, never auto-published):
    `POLIGLOTTA_AGENT_TOKEN=pg_agent_... node scripts/dev/translation-agent.mjs submit-batch < drafts.json`
-4. **Human approval & automatic reward**: An admin/reviewer approves the draft via `/api/editorial/decision`. The contributor automatically receives `+25 XP`, `+0.02` credibility, and `+1 teacher_agreements`.
+4. An independent admin decides through `/api/editorial/decision`. Approved translations with an identified token owner can earn 25 XP, 0.02 credibility and one teacher agreement. The source change still requires integration into Git.
 
 ### Remaining Milestones (One Feature at a Time)
 | Milestone | Area | Definition of Done | Priority |
@@ -177,7 +169,7 @@ in a reviewed localization change. Approval alone never changes the static site.
 
 ### Learning leagues and exercise codes
 
-Profile learning points use synchronized Studio progress across languages. Each lesson with a score of at least 95% earns one point, each chapter test five, and each level final ten. A grade advances every 25 points, through five grades each in copper, bronze, silver, gold and platinum. Every language badge requires all lessons, chapter tests and final assessments at 95% or above in all six CEFR levels. Assessment history counts qualifying attempts. Contribution XP remains a separate reputation measure. Exercises display their existing question code (or the chapter-exam slug and index) in quizzes and results. Paste an exact exercise code into Studio search to open the individual exercise, including links across available levels and courses.
+Read [XP](XP.md) for the 95% learning league, private XP and public ranking. Existing exercise codes identify questions or chapter exam positions. Keep IDs stable when correcting the text.
 
 ### Assessment reference policy
 

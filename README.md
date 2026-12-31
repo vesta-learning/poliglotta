@@ -29,11 +29,10 @@
 
 ## What you can do
 
-- **Structured courses by proficiency level:** follow ordered learning paths organized with each language's official framework (`CEFR`, `JLPT`, `HSK 3.0`, `TRKI`), with prerequisites, clear explanations, examples, and tests.
-- **Grammar, Vocabulary, Listening & Assessments:** every level hub combines grammar lessons, high-frequency core word lists with pronunciation audio, curated listening resources, and multi-format assessments (4-option MCQ, drag/select multi-gap, typed gap, error-ID) with provenance labels and structured didactic feedback.
-- **Privacy-first study:** progress, ratings, and theme stay locally in your browser. Export or restore a JSON backup, generate Anki TSV decks, or create an optional **email-free** account (`username` + `password` + one-time recovery code) to sync across devices.
-- **Comfortable interface:** switch freely between light, paper, and dark themes, RTL-ready layouts, and 15 interface languages while keeping your UI language, explanation language, and studied language independent.
-- **Open datasets:** download structured **JSON** and **SQLite** dumps (with schema guides) directly from the **Downloads** page.
+- Study English from A1 through C2 or explore the German A1 preview. The other courses are planned. Published exercises and explanations still need independent review.
+- Use grammar, vocabulary, listening links and assessments as a guest. Save a JSON backup or export an Anki TSV. An optional account synchronizes progress and lets you rate material and send reports.
+- Choose among 15 interface languages. English lesson explanations are available in 15 languages, including drafts. Chapter titles, feedback and other labels have partial coverage. Study pages use a dark theme with reading adjustments.
+- Download course extracts as JSON, SQLite or CSV. Each course manifest also lists gzip packages and checksums.
 
 ## Want to help?
 
@@ -46,6 +45,11 @@
 
 | Document | Description |
 | --- | --- |
+| [Stato del progetto](docs/STATO_PROGETTO.md) | Controlli riproducibili, rischi e passi prima di invitare i revisori. |
+| [Database](docs/DATABASE.md) | Confini tra browser, D1, simulazione e dataset pubblici, dati in chiaro e schemi verificati. |
+| [XP e classifiche](docs/XP.md) | Come cambiano XP personali, reputazione pubblica e punti lega. |
+| [Flusso editoriale](docs/FLUSSO_EDITORIALE.md) | Revisioni, query e propagazione automatica per lingua. |
+| [Etimologia](docs/ETIMOLOGIA.md) | Come scegliere un confronto utile e verificare la voce di dizionario. |
 | [Development & Contributing Guide](docs/DEVELOPMENT.md) | Local setup, scripts, repository map, API endpoints, and deployment. |
 | [Architecture](docs/ARCHITECTURE.md) | Canonical pages, decoupled layers, invariants, and API contracts. |
 | [New Language & Sourcing Guide](docs/NEW_LANGUAGE_GUIDE.md) | Step-by-step blueprint for humans and LLMs to add or expand any language. |

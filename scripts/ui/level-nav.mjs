@@ -80,6 +80,12 @@ export function buildLevelUrl(levelBasePath, state, ctx = {}) {
   return `${base}/`
 }
 
+// Share a public lesson or level. Local paths, account queries and fragments must stay private.
+export function publicStudyUrl(course, level, state, ctx) {
+  const page = state.page === 'lesson' ? state : {page:'hub'}
+  return 'https://poliglotta.org' + buildLevelUrl('/'+course+'/'+level.toLowerCase(), page, ctx)
+}
+
 export function parseLevelSubpath(subpath, ctx = {}) {
   const { chapterBySlug = {}, chapterBySeg = {}, scenarios = {} } = ctx
   const parts = String(subpath || '')

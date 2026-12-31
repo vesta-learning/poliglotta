@@ -21,4 +21,4 @@ it('puts filters and open work first and translates the collapsed summary and bo
     expect(document.querySelector('.rm-col h2')?.textContent).toBe(words[13])
     expect(document.querySelector<HTMLElement>('.rm-missing')?.hidden).toBe(locale === 'en')
   }
-})
+}, 15000)

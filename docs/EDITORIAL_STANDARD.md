@@ -1,19 +1,19 @@
 # Poliglotta — Editorial Standard & Governance
 
-This document defines how Poliglotta moves from unreviewed drafts to authoritative, verifiable, community-trusted open educational resources — **without sacrificing transparency, open licensing, or learner autonomy**.
+This standard describes editorial acceptance criteria. For implemented checks see [the current workflow](FLUSSO_EDITORIALE.md).
 
 ## 1. Editorial Lifecycle States
 
-Every lesson, vocabulary entry, listening resource, and assessment item carries an explicit editorial state:
+Use these states when reviewing a revision. Older material may lack an explicit state. A citation count or a generated translation never proves approval.
 
 | State | Badge | Meaning |
 | --- | --- | --- |
 | **`draft`** | **Bozza · Draft** | Initial draft content (including AI-assisted drafts). Open to community proposals, corrections, and verifiable source citations. |
-| **`sourced`** | **Verificato · Fonti (N)** | Supported by one or more verified, open/checkable linguistic references (`## Fonti` or structured `sources[]`), independently checked for accuracy and license compatibility. |
+| **`sourced`** | **Fonti (N)** | Supported by one or more verified, open/checkable linguistic references (`## Fonti` or structured `sources[]`), independently checked for accuracy and license compatibility. |
 | **`verified` / `reviewed`** | **Verificato** | Explicitly approved for this revision by a verified teacher or authorized administrator with zero unresolved critical errors. |
 | **`calibrated`** | **Calibrato** | Assessment item validated empirically on learner cohorts (item difficulty & discrimination index measured on held-out samples). |
 
-> **Honesty rule:** Unrated levels never display a misleading neutral `50%` confidence score. Weighted confidence averages only over items with at least one real verdict or crowd vote; otherwise it explicitly displays **`Unverified (0 rated)`**.
+Report the number of evidenced items alongside confidence. Unrated material must be visibly unverified.
 
 ## 2. Who Reviews What & Manual Teacher Verification (Wikipedia Model)
 
@@ -25,15 +25,12 @@ Poliglotta follows a **Wikipedia-inspired** tiered review workflow: anyone can s
 | **Contributor** | `1.5` | Vote on community proposals, earn reputation, issue scoped translator token | 5 independently confirmed aligned votes or admin grant |
 | **Moderator** | `1.5` | Read user activity (emails redacted), triage/resolve/delete reports queue, protect against abuse | Admin grant |
 | **Editor** *(Patroller / Pending Changes Reviewer)* | `2.0` | Edit Markdown drafts, verify citations & formatting, triage routine community submissions and priority queues — **cannot publish directly or issue binding linguistic verdicts** | Admin grant |
-| **Teacher** *(Verified Subject Reviewer)* | `3.0` | Issue binding linguistic verdicts (`teacher_verdicts` → **`Verified`** status), settle disputes, approve academic accuracy | **Manual verification by the project administrator** (credentials / identity reviewed privately before role assignment) |
+| **Teacher** *(Verified Subject Reviewer)* | `3.0` | Issue binding linguistic verdicts in `teacher_verdicts`, settle disputes, approve academic accuracy | **Manual verification by the project administrator** (credentials / identity reviewed privately before role assignment) |
 | **Administrator** | `3.0` | Manage roles, manually approve teachers, final publication/rollback, oversee D1/backups & public releases (protected by Zero Trust) | Project maintainer |
 
-## 3. Derived Daily XP Policy (Drift-Free Scoring)
+## 3. Study and community XP
 
-Study XP is **never** permanently incremented per click when completing a single exercise or unit. Instead, the server stores **what each learner has completed** (`user_progress`) and periodically recomputes `study_xp` from scratch (at most once every **24 hours**, cached in `user_xp_snapshots` with an admin recompute endpoint for immediate batch refresh).
-
-- Deterministic weights: **lesson completed = 15 XP**, **test passed = 25 XP**, **vocab card mastered = 2 XP**, **listening resource completed = 10 XP**.
-- Editorial/community XP (verified votes, accepted contributions, consensus) is tracked separately so reorganizing lessons, adding new questions, or retiring old tests never corrupts historical scores.
+Read [XP](XP.md) for the current scoring rules. Study totals refresh on demand, normally after 24 hours. A public contribution ranking excludes self-reported study XP. A badge cannot grant a teaching role.
 
 ## 4. Acceptance & Rejection Criteria
 
@@ -51,6 +48,8 @@ Use the [worked lesson review guide](REVISIONE_LEZIONI.md) for the pilot, per-ch
 - **Rights separation:** Original CC BY 4.0 items (`Poliglotta`) stay physically separated from research-only corpora (`UniversalCEFR`, default-deny pending explicit author permission).
 
 ### Sources & Citations
+
+Use enough direct evidence to support every substantive claim. See [lesson review](REVISIONE_LEZIONI.md) and [word origins](ETIMOLOGIA.md).
 - Choose references by the claims they support. There is no fixed count. Record a precise section and what it establishes. A framework overview can motivate curriculum placement but cannot by itself substantiate a grammar rule. Keep unsupported claims open for review.
 - Accepted sources: official CEFR Companion Volume descriptors, open-licensed grammars (`CC BY` / `CC0`), peer-reviewed linguistics papers (metadata/citations, never copied NC text), Wiktionary/open frequency lists with recorded licenses.
 - Every URL must use `https://` and include author/work, section, and license where applicable.

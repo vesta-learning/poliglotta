@@ -2,34 +2,34 @@
   {
     "id": "editorial-field-inventory",
     "area": "quality",
-    "title": "Index English editorial fields and compare them with Studio output",
+    "title": "Split editorial units into independently reviewable fields",
     "status": "todo",
     "priority": "high",
-    "notes": "Start with phase 1 of docs/PIANO_EDITORIALE.md. Cover articles-basic, duration, hedging and subject-pronouns-0001. Prove IT-only edits, missing examples, chapter titles and per-option gaps are detectable. Reconcile legacy counters and assessment review IDs with current assets."
+    "notes": "The unit matrix now exists. Add per-field hashes for lesson introductions, examples, notes and option feedback, reconcile localized runtime labels and preserve all current unit revisions. See docs/FLUSSO_EDITORIALE.md."
   },
   {
     "id": "editorial-revision-ledger",
     "area": "quality",
-    "title": "Persist field revisions and review evidence across SQLite rebuilds",
-    "status": "blocked",
+    "title": "Verify reviewer authority and record rejections and withdrawals",
+    "status": "todo",
     "priority": "high",
-    "notes": "Depends on editorial-field-inventory. Implement versioned manifests and matrix views in docs/PIANO_EDITORIALE.md. Preserve unknown baselines and require proof of approval on the exact revision. Test two rebuilds, a clean clone and conflicting edits."
+    "notes": "Unit history and evidence matching are in Git. Verify review URLs, reviewer authorization, conflicts of interest and refusal/withdrawal events. Test with fixtures only."
   },
   {
     "id": "editorial-propagation-kanban",
     "area": "i18n",
-    "title": "Create one actionable Kanban card per affected language and revision",
-    "status": "blocked",
+    "title": "Retain claims across superseded propagation tasks and bridge D1 decisions",
+    "status": "todo",
     "priority": "high",
-    "notes": "Depends on editorial-revision-ledger. Test one Italian edit creating 14 cards including English, idempotent resync, a later revision during review, and no reverse propagation. Reconcile CLI, roadmap, feed, manual history and CI."
+    "notes": "tracker:sync creates one task per pending locale. Add claim history for superseded revisions and an explicit, reviewed import from D1. Never auto-approve or publish."
   },
   {
     "id": "editorial-example-parity",
     "area": "i18n",
-    "title": "Restore shared English examples and track missing localized segments",
+    "title": "Review localized context surrounding shared examples",
     "status": "todo",
     "priority": "high",
-    "notes": "Compare duration in IT, EN, FR and AR. Reuse shared example IDs in A2-C2, check localized notes and introductions, detect duplicates and preserve A1 quoted lines. Test all 15 locales against the assembled lesson."
+    "notes": "Studio and CI now reuse and compare the English example blocks across all locales. Check local commentary, meaning, introduction and placement in duration and hedging before generalizing."
   },
   {
     "id": "editorial-lesson-pilot",
@@ -3886,5 +3886,93 @@
     "status": "todo",
     "priority": "medium",
     "notes": "Verify 20 vocabulary entries, 3 listening items, frequency-list attributions in sources/de/SOURCES.md, and links/transcripts in sources/de/level-modules.json."
+  },
+  {
+    "id": "a11y-dyslexia-mode",
+    "area": "ui",
+    "title": "Implement dyslexia-friendly reading mode (font & reading ruler)",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Wire the disabled dyslexia toggle in scripts/ui/reading-dock.js to a dyslexia-friendly font option, optional line-focus reading ruler, and persistence in polyglotta.reading.v1."
+  },
+  {
+    "id": "a11y-colorblind-palettes",
+    "area": "ui",
+    "title": "Add colorblind-safe palette presets (Deuteranopia, Protanopia, Tritanopia)",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Wire the disabled colorblind toggle in scripts/ui/reading-dock.js to tested semantic token overrides in scripts/ui/tokens.css covering good/bad, rating pills, and CEFR badges."
+  },
+  {
+    "id": "a11y-high-contrast",
+    "area": "ui",
+    "title": "Add WCAG AAA high-contrast dark mode",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Wire the disabled high-contrast toggle in scripts/ui/reading-dock.js to a >= 7:1 contrast token theme in scripts/ui/tokens.css with stronger borders and focus rings."
+  },
+  {
+    "id": "a11y-reduced-motion",
+    "area": "ui",
+    "title": "Add in-app reduced-motion toggle in reading dock",
+    "status": "todo",
+    "priority": "low",
+    "notes": "Wire the disabled reduced-motion toggle in scripts/ui/reading-dock.js to disable transitions and smooth scrolling in addition to respecting prefers-reduced-motion."
+  },
+  {
+    "id": "moderation-concurrency",
+    "area": "quality",
+    "title": "Make all reputation settlements safe under concurrent requests",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Test concurrent verdicts, promotions, agent bonuses and approvals. Guarantee one award per eligible event and bound D1 queries on large voter groups."
+  },
+  {
+    "id": "abuse-monitoring",
+    "area": "quality",
+    "title": "Test coordinated abuse before inviting reviewers",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Exercise independent IP and user limits, duplicate accounts and coordinated votes with synthetic local fixtures. Define retention, appeal path and thresholds with moderators."
+  },
+  {
+    "id": "account-secrets",
+    "area": "quality",
+    "title": "Reduce the impact of a private database leak",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Design a compatible migration for session digests and TOTP encryption with separate keys. Test key loss, rotation, recovery and emergency revocation on synthetic data."
+  },
+  {
+    "id": "restore-rehearsal",
+    "area": "quality",
+    "title": "Prove private database restoration before opening review",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Run a separate authorized restore rehearsal with an encrypted retained backup. Report only anonymous counts, schema checks and recovery timing."
+  },
+  {
+    "id": "dictionary-pilot",
+    "area": "quality",
+    "title": "Review learner-specific word origins and dictionary links",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Follow docs/ETIMOLOGIA.md. Start with EN and DE vocabulary, IT and one different writing system. Check sense, reference section, provenance, script and optional display."
+  },
+  {
+    "id": "assessment-review-gap",
+    "area": "quality",
+    "title": "Reconcile uncovered assessment IDs with human review",
+    "status": "todo",
+    "priority": "high",
+    "notes": "Query assessment_review_gaps by course. Match existing work and create missing review tasks with exact IDs and no automatic approval."
+  },
+  {
+    "id": "studio-cold-load",
+    "area": "quality",
+    "title": "Measure real mobile cold loads and reduce per-level data",
+    "status": "todo",
+    "priority": "medium",
+    "notes": "Use measure-payload.mjs as an estimate. Measure loaded bytes and interaction latency on a throttled device, then split optional assets without breaking offline study or deep links."
   }
 ]

@@ -8,6 +8,8 @@ function run(label, cmd, args) {
 }
 
 run('Build local studio preview', 'npm', ['run', 'studio'])
+run('Check editorial tracking, schemas, docs and exports', 'npm', ['run', 'foundations:check'])
+run('Measure Studio routes', 'node', ['scripts/dev/measure-payload.mjs'])
 run('Check public dataset credits', 'node', ['scripts/dev/check-export-gate.mjs'])
 run('Audit English review records','node',['scripts/dev/review-english.mjs'])
 run('Validate content catalog', 'npm', ['run', 'validate'])
@@ -17,7 +19,7 @@ run('Verify append-only progress catalog coverage', 'npm', ['run', 'catalog:chec
 run('Typecheck all workspaces', 'npm', ['run', 'typecheck'])
 run('Test i18n tooling', 'python3', ['-B', 'scripts/test_i18n.py'])
 run('Check i18n consistency', 'python3', ['scripts/i18n.py', 'check'])
-run('Run Vitest suite', 'npm', ['test'])
+run('Run Vitest suite on the verified build', 'npm', ['run','test:built'])
 run('Audit tracked files for public safety', 'npm', ['run', 'audit:public'])
 
 console.log('\n→ Check CSS token parity between scripts/ui/tokens.css and apps/site/src/stili/globale.css')

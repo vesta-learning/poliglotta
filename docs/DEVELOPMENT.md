@@ -8,8 +8,8 @@ Install espeak-ng and optionally lame before running `npm run studio` to generat
 
 ## Prerequisites
 
-- **Node.js 22+** (required for built-in `node:sqlite` in `tracker.mjs`)
-- **Python 3.12+** (used by `scripts/curriculum.py` and i18n checks)
+- Use Node.js 24 as in CI, with built-in `node:sqlite`.
+- Use Python 3.12 with Pillow for Open Graph previews, DejaVu fonts, espeak-ng and lame. CI installs these dependencies before building.
 
 ## Quick Start
 
@@ -17,6 +17,9 @@ Install espeak-ng and optionally lame before running `npm run studio` to generat
 git clone https://github.com/vesta-learning/poliglotta.git
 cd poliglotta
 npm ci
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install Pillow==11.3.0
 ```
 
 | Command | What it opens |
@@ -40,8 +43,10 @@ ADMIN_EMAIL=admin@example.org ./0_start.sh --admin
 | `npm run preview:studio` | Rebuilds studio and serves `dist/` locally on `127.0.0.1:4173` |
 | `npm run validate` | Runs content validator CLI on `content/` |
 | `npm run typecheck` | Runs `tsc` across all packages, `scripts/`, `apps/admin/`, and `astro check` on `apps/site/` |
-| `npm test` / `npm run test:watch` | Runs the full Vitest suite across all test files |
+| `npm test` / `npm run test:watch` | The test command builds Studio before parallel Vitest readers start. Use `npm run test:built` only with a fresh build. Watch mode requires a build first |
 | `node scripts/dev/editorial-baseline.mjs` | Read-only JSON report on the latest English Studio build, pilot pairs and Kanban coverage. Run `npm run studio` first. See [interpretation and limits](PIANO_EDITORIALE.md). |
+| `npm run foundations:check` | After building Studio, compare the tracker, DB contracts, XP source fingerprint, examples and compressed exports. |
+| `npm run contracts:sync` | Regenerate the [DB](DATABASE.md) and [XP](XP.md) appendices after reviewing the human explanations. |
 | `npm run tracker:sync` | Rebuilds `docs/tracker.sqlite` and `docs/SCORECARD.md` (lessons, translations, `lesson_enrichment`, `level_modules`) |
 | `npm run tracker:status` | Prints compact KPI summary, translation coverage, rich-content counts, and open roadmap tasks |
 | `npm run tracker:next -- --kind rich --level A1` | Token-saving work queue for next un-enriched lessons (`rich`), `vocab`, `listening`, or `tasks` |
@@ -54,7 +59,7 @@ ADMIN_EMAIL=admin@example.org ./0_start.sh --admin
 | `npm run catalog:sync` | Appends new lesson, question (incl. all `sources/*/assessments/*.json`), vocab, and chapter IDs into `packages/core/src/progress-catalog-v1.ts` atomically |
 | `npm run catalog:check` | CI check enforcing append-only slot ordering, zero duplicates, and complete coverage in `packages/core/src/progress-catalog-v1.ts` |
 | `npm run release:sync-tags -- --dry-run` | Previews `semantic-release` tag alignment after a history rewrite (add `--apply --push` to execute) |
-| `npm run screenshots -- --out <dir>` | Captures headless Chromium desktop (light/dark) and mobile screenshots |
+| `npm run screenshots -- --out <dir>` | Captures headless Chromium desktop and mobile screenshots |
 | `npm run audit:public` | Scans all tracked files for local paths, emails, API keys, or secret files |
 | `npm run admin:agent-token create` | Mints a scoped advisory-only Bearer token (`pg_agent_...`) |
 | `npm run db:export` / `npm run db:import` | Exchanges three local simulation tables only. For private D1 recovery see the continuity handbook |
@@ -82,16 +87,16 @@ ADMIN_EMAIL=admin@example.org ./0_start.sh --admin
 ## Key UI & Architecture Conventions
 
 - **No `innerHTML`**: All dynamic DOM rendering in `scripts/ui/`, `scripts/studio/`, and `scripts/landing/` uses safe DOM APIs (`createElement`, `textContent`, `replaceChildren`).
-- **Floating bottom-left dock**: Circular flag-only language picker (dual `Native · English` search) + circular theme toggle persisted via `polyglotta.ui` and `polyglotta.reading.v1`.
-- **Strict missing-translation markers**: Missing translations on multi-language previews render explicit clickable red badges (`⚠ Missing <LOCALE> · Click to suggest`). Submitting requires sign-in.
+- The header language picker stores `polyglotta.ui`. Studio reading settings use `polyglotta.reading.v1`. Study pages select the night theme. OS preferences are still useful regression inputs.
+- Show explicit missing-translation badges. Some chapter titles and controls still use English. Track gaps separately from lesson body coverage.
 - **Email-free accounts**: Registration uses `username` + `password` + confirmation and displays a one-time `PG-...` recovery code (`POST /api/auth/recover`).
-- **5-level lesson rating**: `Very useful (5)` · `Useful (4)` · `Neutral (3)` · `Confusing (2)` · `Very confusing (1)`, stored locally in `polyglotta.votes.v1` and synced to `/api/votes` when signed in.
+- Signed-in ratings use POST and DELETE on `/api/votes` and GET on `/api/votes/me`. The client holds recent ratings in memory. A 3 is neutral. Selecting the active rating again withdraws it.
 
 ### Review and ranking
 
 Review cards expose the item ID in their details control and accept ID searches. The editorial form shows the active explanation language and requires a reason for each saved revision. Edits to blank markers reconcile surviving answers and distractors with the prompt, including when a marker is removed and reinserted during the same edit. The live preview updates with each change.
 
-Apply the idempotent `apps/admin/schema.sql` before updating the Worker to create `vote_ratings`, `profile_languages`, and `user_roles`. Multiple roles are returned as `ruoli` while the highest assigned role remains available as legacy `ruolo`. Both the leaderboard and review queue accept `?course=en` or `?course=de`. German IDs start with `de-`. Other existing IDs belong to English. Course rankings use accepted contributions, global rankings add XP. Language lists are self-reported and visible only on public profiles.
+Apply the idempotent `apps/admin/schema.sql` before updating the Worker to create `vote_ratings`, `profile_languages`, and `user_roles`. Multiple roles are returned as `ruoli` while the highest assigned role remains available as legacy `ruolo`. Both the leaderboard and review queue accept `?course=en` or `?course=de`. German IDs start with `de-`. Other existing IDs belong to English. Course rankings use accepted contributions, global rankings add editorial XP. Language lists are self-reported and visible only on public profiles.
 
 The local console ranks open reports (+3 each) and current verdicts (suspend +12, error +9, ambiguous +6, level +3, confirmed −1). Export up to 50 weighted results from the Worker queue and import the JSON in Filters to add those scores until reload. Local-only review uses the loopback database. When authenticated to the cloud, the console can also submit verdicts to the Worker. Edit opens a private draft in the card with live formatting for *bold*, _italics_, inline code and quoted examples. German A1 currently ships 10 lessons (`scripts/landing/german-preview.mjs`) and their questions. Spanish explanations are partial.
 
@@ -103,8 +108,8 @@ The shared footer links to `/licenses/` for the software and content terms and t
 
 - **Single-domain UI**: legacy `staff.poliglotta.org/` and `/admin` redirect `302` to `https://poliglotta.org/staff/`. Teachers, editors, moderators, and admins sign in normally on `poliglotta.org` and see only the tabs allowed for their server-verified roles (`user.ruoli`).
 - **Private User Area (`/account/`)**: profile & language settings, optional RFC 6238 **TOTP 2FA** (offline SVG QR code generated locally via `qrcode-generator` plus manual 4-char grouped Base32 key, stored in `user_totp` with 30s replay protection), username change (`POST /api/me/username`), password change (revokes other sessions), `PG-...` recovery code rotation, sign-out all devices, personal `pg_pat_*` LLM tokens, and self-service **account deletion** (`POST /api/me/delete` or `DELETE /api/me`; hard-deletes fresh accounts, irreversibly anonymizes & locks accounts with approved contribution/editorial history, and blocks deleting the sole active admin).
-- **Cloudflare Zero Trust Access (sole admin protection & emergency recovery)**: set three Worker secrets (`CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`, `ADMIN_ACCESS_EMAIL`) and point a single Cloudflare Access Application (email OTP allow-list = only the admin email) at **`staff.poliglotta.org/api/auth/admin-elevate`**. Setting `REQUIRE_ADMIN_ACCESS=1` (or providing a partial set of the three vars) fails closed with `503`. Privileged admin mutations (`POST /api/admin/users/:id/role`, `DELETE /api/admin/users/:id`, `/api/admin/agent-tokens*`, `POST /api/auth/invite`, `POST /api/editors/:id`, `POST /api/revisions/*/rollback`, `POST /api/editorial/decision`, `PUT /api/items/:slug`, `PUT /api/questions/:slug`, and `POST /api/proposals/:id/{approve,reject}`) verify an RS256-elevated session (`admin_elevated_sessions`, 8h TTL) or a valid `Cf-Access-Jwt-Assertion` header and return `403 { admin_access_required: true }` otherwise. For direct passwordless admin login or lockout recovery (with no default password), `GET /api/auth/admin-elevate?mode=login` validates the Access JWT, reuses or auto-bootstraps the sole admin account, creates a 2-minute single-use code, and redirects to `/account/#zt_code=...`, which exchanges it via `POST /api/auth/admin-elevate/exchange`. While Zero Trust-elevated, the admin can set/reset username, password, recovery code, and TOTP without the old password or a lost authenticator app. Learners, teachers, editors, and moderators are unaffected.
-- **Numbered D1 migrations & pre-deploy backup**: `apps/admin/migrations/0001_initial_schema.sql` mirrors `apps/admin/schema.sql` as the numbered baseline. Add future structural changes as `0005_<name>.sql`, keep `.github/workflows/release.yml` exporting a pre-deploy D1 backup snapshot before applying schema updates, and register the baseline in `d1_migrations` before switching production from `wrangler d1 execute --file=schema.sql` to `wrangler d1 migrations apply`. Expired rows in `rate_limits`, `sessioni`, `admin_elevations`, and `admin_elevated_sessions` are pruned boundedly on fresh rate-limit windows (`pruneExpiredAuthState`).
+- **Cloudflare Zero Trust Access (deployment configuration)**: set three Worker secrets (`CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`, `ADMIN_ACCESS_EMAIL`) and point a single Cloudflare Access Application (email OTP allow-list = only the admin email) at **`staff.poliglotta.org/api/auth/admin-elevate`**. Setting `REQUIRE_ADMIN_ACCESS=1` (or providing a partial set of the three vars) fails closed with `503`. Privileged admin mutations (`POST /api/admin/users/:id/role`, `DELETE /api/admin/users/:id`, `/api/admin/agent-tokens*`, `POST /api/auth/invite`, `POST /api/editors/:id`, `POST /api/revisions/*/rollback`, `POST /api/editorial/decision`, `PUT /api/items/:slug`, `PUT /api/questions/:slug`, and `POST /api/proposals/:id/{approve,reject}`) verify an RS256-elevated session (`admin_elevated_sessions`, 8h TTL) or a valid `Cf-Access-Jwt-Assertion` header and return `403 { admin_access_required: true }` otherwise. For direct passwordless admin login or lockout recovery (with no default password), `GET /api/auth/admin-elevate?mode=login` validates the Access JWT, reuses or auto-bootstraps the sole admin account, creates a 2-minute single-use code, and redirects to `/account/#zt_code=...`, which exchanges it via `POST /api/auth/admin-elevate/exchange`. While Zero Trust-elevated, the admin can set/reset username, password, recovery code, and TOTP without the old password or a lost authenticator app. Learners, teachers, editors, and moderators are unaffected.
+- The initial migration is a historical baseline. The complete sequence must match `apps/admin/schema.sql`. Release applies that schema after verifying a temporary export. See [storage and recovery](DATABASE.md).
 
 ## Storage and recovery
 
@@ -136,7 +141,7 @@ For progress, GET returns the snapshot and `updated_at`. PUT sends `{payload:{pr
 - **Community & reputation**: `POST /api/votes` (accepts `good`/`neutral`/`bad` + optional `rating: 1..5`), `GET /api/leaderboard` (opt-in public profiles).
 - **Reviewer confidence, verdicts & rollback**: `GET /api/review/queue`, `GET /api/review/verdict?record_id=x&record_id=y` (up to 100 IDs, returns weighted evidence and reliability per item), `POST /api/review/verdict`, revision history and single-item or per-author rollback (`content_revisions`). Privileged local review uses `GET /verdicts/confidence` with the same repeated ID parameters and response.
 - **User roles**: administrators and moderators can list users and inspect their activity. Only administrators can change roles via `POST /api/admin/users/:id/role` (`ruoli: [...]` or the legacy single `ruolo`).
-- **Scoped LLM Reviewer API (advisory-only)**: Bearer token `pg_agent_...` — cannot approve, publish, delete records, or manage users.
+- The default reviewer token is advisory. Explicit moderation scopes permit additional user changes and rollback, subject to the [role matrix](ARCHITECTURE.md).
   - Endpoints: `GET /api/agent/manifest`, `GET /api/agent/reports?status=open`, `GET /api/agent/records/:id` (local), `GET /api/agent/reviews`, `POST /api/agent/reviews`.
   - See [`apps/site/public/llms.txt`](../apps/site/public/llms.txt).
 
@@ -186,6 +191,6 @@ Run `node scripts/dev/tracker.mjs stale` to report obsolete explanation files an
 
 ### Progress maintenance
 
-- Call `POST /api/admin/recompute-xp` as an administrator with an optional `force` flag. Pass each returned `next_cursor` as `cursor` on the next request until it is null. Each page scans at most 200 users. Retry IDs in `failed` separately using `user_id`.
-- `GET /api/leagues/stats` returns five aggregate counts from the reputation table. The first request after 24 hours refreshes the cache. Counts reflect accounts with reputation records only.
+- Call `POST /api/admin/recompute-xp` as an administrator with an optional `force` flag. Pass each returned `next_cursor` as `cursor` on the next request until it is null. Each page scans at most five users. Retry IDs in `failed` separately using `user_id`.
+- `GET /api/leagues/stats` caches counts from eligible study snapshots for up to 24 hours. See [XP](XP.md) for the calculation and exclusions.
 - `npm run db:pull-cloud` replaces the private local simulation with a verified remote snapshot. Stop the local server and back up any local work first. This operation can bring personal data onto the machine. Keep it outside the repository and public build, and use synthetic fixtures for routine testing.

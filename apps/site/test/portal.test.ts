@@ -4,11 +4,10 @@ import {attachScenarios, validateSeparation} from '../../../scripts/studio/valid
 import {correggi} from '@poliglotta/core'
 import {practice, chunks, backup, mergeProgress} from '../../../scripts/studio/session.js'
 import {it, expect} from 'vitest'
-import {execFileSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
 
 it('builds a private review index covering every lesson and draft question',()=>{
-  execFileSync('python3',['scripts/curriculum.py','--preview'])
+  // The pretest or verification step builds Studio once before parallel readers start.
   const home=readFileSync('dist/index.html','utf8')
   expect(home).toContain('en/index.html')
   expect(home).not.toMatch(/Guida admin|Revisione|Proposte|Scorecard|bozz|polyglotta-editor|<script[^>]*id="data"/i)

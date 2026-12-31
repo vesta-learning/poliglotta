@@ -63,3 +63,7 @@ Core vocabulary cards rendered in the 3-card Level Hub (`scripts/studio/level-mo
 ## Local pronunciation builds
 
 [eSpeak NG](https://github.com/espeak-ng/espeak-ng) (GPL-3.0-or-later) synthesizes original lesson examples and vocabulary during the build. [LAME](https://lame.sourceforge.io/) (LGPL) optionally encodes the output. Only generated audio is served. No executable or voice database is bundled.
+
+## Dictionary lookup candidates
+
+[Wiktionary entry layout](https://en.wiktionary.org/wiki/Wiktionary:Entry_layout) and language-edition links (`https://<locale>.wiktionary.org/wiki/<lemma>`). External reference only. Original site terms and per-entry licenses apply. No dictionary text, audio or example is imported or relicensed. Check the exact sense, revision and reuse terms before recording an approved source. See [word origins](../../docs/ETIMOLOGIA.md).

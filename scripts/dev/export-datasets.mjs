@@ -11,6 +11,19 @@ import { readSharedUiCss } from '../ui/assets.mjs'
 import { DOWNLOAD_LANGUAGE_SCRIPT } from './downloads-language.mjs'
 import { THEME_TOGGLE_SCRIPT } from '../ui/page-shell.mjs'
 
+import {gzipSync} from 'node:zlib'
+
+async function compressedFiles(dir, entries) {
+  const files = []
+  for (const entry of entries.filter(file => !file.upcoming)) {
+    const filename = entry.filename + '.gz'
+    await writeTextAtomic(join(dir, filename), gzipSync(await readFile(join(dir, entry.filename)), {level: 9}))
+    files.push(await fileEntry(dir, filename, entry.format + '.gz', entry.scope,
+      entry.lessons_count, entry.records_count, entry.generated_at))
+  }
+  return files
+}
+
 async function writeTextAtomic(path, content) {
   const temp = `${path}.${process.pid}.${randomBytes(8).toString('hex')}.tmp`
   await writeFile(temp, content, 'utf8')
@@ -743,7 +756,7 @@ ORDER BY level;`
 
 
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -764,9 +777,7 @@ ORDER BY level;`
       </select>
     </div>
   </header>
-  <div class="floating-controls">
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">☾</button>
-  </div>
+  <div class="floating-controls"></div>
 
   <main id="main" tabindex="-1" data-mission data-course="${escapeHtml(course)}">
     <section class="dl-hero">
@@ -938,6 +949,7 @@ export async function exportDatasets(root = '.') {
     generated_at: generatedAt,
     files,
     csv_files: csvFiles,
+    compressed_files: await compressedFiles(outDir, [...files, ...csvFiles]),
   }
   await writeJsonAtomic(join(outDir, 'manifest.json'), manifest)
 
@@ -1044,7 +1056,13 @@ export async function exportDatasets(root = '.') {
       upcoming: true,
     })),
   ]
-  const deManifest = { ...credits, schema_version: 1, generated_at: generatedAt, files: deFiles }
+  const deCsvFiles = [
+    await fileEntry(germanDir, 'poliglotta-de-lessons.csv', 'csv', 'lessons', deCsv.lessonsCount, deCsv.lessonsCount, generatedAt),
+    await fileEntry(germanDir, 'poliglotta-de-questions.csv', 'csv', 'questions', deCsv.lessonsCount, deCsv.questionsCount, generatedAt),
+  ]
+  const deManifest = { ...credits, schema_version: 1, generated_at: generatedAt, files: deFiles,
+    csv_files: deCsvFiles, compressed_files: await compressedFiles(germanDir, [...deFiles, ...deCsvFiles]) }
+  await writeJsonAtomic(join(germanDir, 'manifest.json'), deManifest)
   const deHtml = renderDownloadsPage({
     css,
     pageCss,

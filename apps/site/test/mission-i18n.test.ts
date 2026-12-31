@@ -49,10 +49,11 @@ it.each(['mission', 'licenses'])('switches all of %s, persists UI language and s
   vi.unstubAllGlobals()
 })
 
-it('keeps language and theme controls in every generated informational page', () => {
+it('keeps language picker and forced dark theme in every generated informational page', () => {
   for (const page of ['mission', 'licenses', 'contribute', 'api', 'roadmap', 'anki-guide', 'downloads']) {
     const html = readFileSync('dist/' + page + '/index.html', 'utf8')
-    expect(html, page).toContain('id="theme-toggle"')
+    expect(html, page).not.toContain('id="theme-toggle"')
+    expect(html, page).toContain('data-theme="night"')
     expect(html, page).toContain("picker.className = 'language-picker'")
     expect(html, page).toContain('polyglotta.ui')
   }

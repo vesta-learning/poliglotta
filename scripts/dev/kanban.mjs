@@ -21,18 +21,21 @@ export function loadTasks() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [id] = process.argv.slice(2)
-  if (id && id !== 'next') {
-    const db = new DatabaseSync(new URL('../../docs/tracker.sqlite',import.meta.url),{readOnly:true})
-    const row = db.prepare('SELECT * FROM item_kanban WHERE id=?').get(id)
-    db.close()
-    if(row){
-      console.log(JSON.stringify([row],null,2))
-      process.exit(0)
-    }
-  }
+  const db = new DatabaseSync(new URL('../../docs/tracker.sqlite',import.meta.url),{readOnly:true})
   const rank = ['high','medium','low']
-  const rows = loadTasks().filter(t => id && id !== 'next' ? t.id === id : t.status === 'todo')
-    .sort((a,b) => rank.indexOf(a.priority)-rank.indexOf(b.priority) || a.id.localeCompare(b.id))
-  if (id && id !== 'next' && !rows.length) throw Error('Unknown task '+id)
-  console.log(JSON.stringify(id === 'next' ? rows.slice(0,1) : rows, null, 2))
+  const manual = loadTasks()
+  try {
+    if (id && id !== 'next') {
+      const row = db.prepare('SELECT * FROM item_kanban WHERE id=?').get(id) || manual.find(t=>t.id===id)
+      if(!row)throw Error('Unknown task '+id)
+      console.log(JSON.stringify([row],null,2))
+    } else {
+      const tasks = manual.filter(t=>t.status==='todo' && !t.id.startsWith('propagate-'))
+        .sort((a,b) => rank.indexOf(a.priority)-rank.indexOf(b.priority) || a.id.localeCompare(b.id))
+      const queue = db.prepare("SELECT * FROM item_kanban WHERE id LIKE 'propagate-%' AND status='todo' ORDER BY id LIMIT ?")
+        .all(id==='next'?1:-1)
+      const rows = [...queue,...tasks]
+      console.log(JSON.stringify(id==='next'?rows.slice(0,1):rows,null,2))
+    }
+  } finally {db.close()}
 }

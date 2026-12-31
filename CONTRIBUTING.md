@@ -1,6 +1,6 @@
 # From the Kanban to a draft pull request
 
-Use Node 24, Python 3.12 and Git. The queue is public. Reading it and testing a contribution locally require no account or API key. The admin agent API is separate from Git contributions.
+Use Node 24, Python 3.12 with Pillow, Git and the [build dependencies](docs/DEVELOPMENT.md). The queue is public. Reading it and testing a contribution locally require no account or API key. The admin agent API is separate from Git contributions.
 
 ## Start with one task
 
@@ -32,11 +32,11 @@ npm ci
 
 To delegate publication as well, specify the fork, upstream and base branch explicitly. For example, “I authorize pushing this task branch to my fork and opening a draft PR against vesta-learning/poliglotta main. Do not merge or deploy.”
 
-For lesson and translation work, follow the [editorial plan](docs/PIANO_EDITORIALE.md) and [review checklist](docs/REVISIONE_LEZIONI.md). A source change can require several linked tasks, one per affected locale. Keep one primary assignment and record the follow-ups in the same change.
+For lesson and translation work, follow the [current workflow](docs/FLUSSO_EDITORIALE.md) and [review checklist](docs/REVISIONE_LEZIONI.md). The CLI lists pending propagation tasks first. Rebuild them with `npm run tracker:sync`. Commit the append-only revision file along with the tracker and scorecard. Never mark generated items done manually.
 
 ## Edit and verify
 
-- Edit the assigned object in docs/kanban.json. Keep its stable ID. A new task needs a unique lowercase slug, area, title, notes with a checkable result, priority (high, medium or low), and status.
+- For manual tasks, edit the assigned object in docs/kanban.json. Keep its stable ID. A new task needs a unique lowercase slug, area, title, notes with a checkable result, priority and status.
 - Move verified completed objects to docs/kanban-archive.json with status done. Keep IDs stable. The tracker reads both files.
 - Use todo for actionable work, in_progress for ongoing work, blocked with a concrete dependency, and done only after checking the result. Record evidence in the PR. Keep unfinished or unverified scope visible. Human editorial approval remains a separate step.
 - Run the commands below. If a check fails, fix the problem or reopen the task and regenerate. Include docs/tracker.sqlite and docs/SCORECARD.md with tracker changes. Resolve conflicts in source files first and regenerate the binary. Never hand-edit generated files.

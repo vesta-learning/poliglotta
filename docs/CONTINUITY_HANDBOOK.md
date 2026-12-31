@@ -33,7 +33,7 @@ All production infrastructure can be re-provisioned from this repository into a 
    - Run `npm run cf:setup` to bootstrap Pages custom domains and Access configuration.
 2. **Initialize or restore D1 schema:**
    - Apply [`apps/admin/schema.sql`](../apps/admin/schema.sql) to a fresh D1 database.
-   - Apply sequential migrations in order from `apps/admin/migrations/` (currently `0001_initial_schema.sql`, `0002_user_xp_snapshots.sql` and `0003_leaderboard_indexes.sql`).
+   - Alternatively, initialize an empty database from the complete ordered migration sequence. Use one bootstrap path. On an existing database, inspect the installed schema and apply only missing changes after a verified private backup. See [DATABASE](DATABASE.md).
 3. **Deploy the Admin Worker:**
    - Use [`scripts/dev/deploy-admin-worker.mjs`](../scripts/dev/deploy-admin-worker.mjs) (`npm run cf:deploy-admin`) after configuring bindings and secrets in Cloudflare.
 4. **Required Worker variables & secrets (names only — store values in Cloudflare / vault):**

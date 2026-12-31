@@ -52,8 +52,10 @@ import {
 import {
   handleAdminRecomputeXp,
   handleCastVote,
+  handleDeleteVote,
   handleGetMyLedger,
   handleGetMyReputation,
+  handleGetMyVotes,
   handlePriorityQueue,
   handleTeacherVerdict,
   handleReviewConfidence,
@@ -181,10 +183,14 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
 
   const storage = ottieniStorage(env)
   try {
-    // Strictly-scoped advisory-only LLM Reviewer API (never authenticates as a human session).
+    // Scope-based LLM Reviewer API (never authenticates as a human session).
     if (path.startsWith('/api/agent/')) {
       const agent = await authenticateAgent(req, env.DB)
       if (!agent) return Response.json({ error: 'Token agente non valido' }, { status: 401 })
+      if (method === 'POST') {
+        const rl = await checkRateLimit(env.DB, 'agent-write', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX, agent.id)
+        if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
+      }
       if (path === '/api/agent/translations') return translate(req, env.DB, agent)
       if (path === '/api/agent/manifest' && method === 'GET') {
         return handleAgentManifest(agent)
@@ -325,15 +331,18 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       const cached = await env.DB.prepare(
         'SELECT counts_json, total_users, updated_at FROM league_stats_cache WHERE id = 1',
       ).first<{ counts_json: string; total_users: number; updated_at: string }>()
-      if (cached && Number.isFinite(Date.parse(cached.updated_at)) && now - Date.parse(cached.updated_at) < ttlMs) {
+      if (cached && Array.isArray(JSON.parse(cached.counts_json)?.tiers) && Number.isFinite(Date.parse(cached.updated_at)) && now - Date.parse(cached.updated_at) < ttlMs) {
         return Response.json({
-          tiers: JSON.parse(cached.counts_json),
+          tiers: JSON.parse(cached.counts_json).tiers,
           total: cached.total_users,
           updated_at: cached.updated_at,
         })
       }
       const { results } = await env.DB.prepare(
-        'SELECT MIN(4, MAX(0, CAST(xp / 125 AS INTEGER))) AS tier, COUNT(*) AS n FROM user_reputation GROUP BY tier',
+        `SELECT MIN(4, MAX(0, CAST(json_extract(completed_json,'$.leaguePoints') / 125 AS INTEGER))) AS tier,
+                COUNT(*) AS n FROM user_xp_snapshots
+           WHERE json_type(completed_json,'$.leaguePoints')='integer'
+             AND user_id NOT IN (SELECT editor FROM suspended_editors) GROUP BY tier`,
       ).all<{ tier: number; n: number }>()
       const tiers = [0, 0, 0, 0, 0]
       for (const row of results ?? []) tiers[row.tier] = row.n
@@ -343,7 +352,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         `INSERT INTO league_stats_cache (id, counts_json, total_users, updated_at)
          VALUES (1, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET counts_json = excluded.counts_json, total_users = excluded.total_users, updated_at = excluded.updated_at`,
-      ).bind(JSON.stringify(tiers), total, updatedAt).run()
+      ).bind(JSON.stringify({tiers}), total, updatedAt).run()
       return Response.json({ tiers, total, updated_at: updatedAt })
     }
     if (path === '/api/me' && method === 'GET') {
@@ -443,7 +452,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
         return await handleContribTasks(req, env.DB)
       }
       if (path === '/api/contrib/submit' && method === 'POST') {
-        const rl = await checkRateLimit(env.DB, 'contrib-submit', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX)
+        const rl = await checkRateLimit(env.DB, 'contrib-submit', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX, contribActor.user.id)
         if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
         return await handleContribSubmit(req, env.DB, contribActor)
       }
@@ -452,11 +461,13 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       }
       const contribVoteMatch = path.match(/^\/api\/contrib\/submissions\/([a-z0-9-]+)\/vote$/)
       if (contribVoteMatch && method === 'POST') {
+        const rl = await checkRateLimit(env.DB, 'contrib-vote', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX, contribActor.user.id)
+        if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
         return await handleVoteContribSubmission(contribVoteMatch[1]!, req, env.DB, contribActor)
       }
       const contribDecideMatch = path.match(/^\/api\/contrib\/submissions\/([a-z0-9-]+)\/decision$/)
       if (contribDecideMatch && method === 'POST') {
-        if (!utente) return Response.json({ error: 'Per decidere serve una sessione docente/moderatore/admin' }, { status: 401 })
+        if (!utente) return Response.json({ error: 'Per decidere serve una sessione docente/redattore/admin' }, { status: 401 })
         return await handleDecideContribSubmission(contribDecideMatch[1]!, req, env.DB, utente)
       }
       return Response.json({ error: 'Endpoint contrib non trovato' }, { status: 404 })
@@ -575,9 +586,9 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     // API Segnalazioni
     if (path === '/api/reports' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
-      const rl = await checkRateLimit(env.DB, 'reports', req, 40, 15 * 60_000, env.RATE_LIMIT_MAX)
+      const rl = await checkRateLimit(env.DB, 'reports', req, 40, 15 * 60_000, env.RATE_LIMIT_MAX, utente.id)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleCreaSegnalazione(req, env.DB)
+      return await handleCreaSegnalazione(req, env.DB, utente)
     }
     if (path === '/api/reports' && method === 'GET') {
       return await handleListSegnalazioni(env.DB, utente)
@@ -594,9 +605,19 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     // API Voti, Reputazione e Revisione linguistica
     if (path === '/api/votes' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
-      const rl = await checkRateLimit(env.DB, 'votes', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX)
+      const rl = await checkRateLimit(env.DB, 'votes', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX, utente.id)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
       return await handleCastVote(req, env.DB, utente)
+    }
+    if (path === '/api/votes' && method === 'DELETE') {
+      if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+      const rl = await checkRateLimit(env.DB, 'votes', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX, utente.id)
+      if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
+      return await handleDeleteVote(req, env.DB, utente)
+    }
+    if (path === '/api/votes/me' && method === 'GET') {
+      if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+      return await handleGetMyVotes(env.DB, utente)
     }
     if (path === '/api/reputation/me' && method === 'GET') {
       const repActor = await authenticateContribActor(req, env.DB, utente)
@@ -618,7 +639,7 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     }
     if (path === '/api/review/verdict' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
-      const rl = await checkRateLimit(env.DB, 'review-verdict', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX)
+      const rl = await checkRateLimit(env.DB, 'review-verdict', req, 60, 15 * 60_000, env.RATE_LIMIT_MAX, utente.id)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
       return await handleTeacherVerdict(req, env.DB, utente)
     }

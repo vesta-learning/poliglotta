@@ -568,13 +568,17 @@ it('serves every hub section directly without requiring SPA rewrites', () => {
               .replace(/(href|src)="\.\.\/\.\.\/\.\.\//g, '$1="../../'),
       )
       .join('')
+  const normalizeOg = (html: string) =>
+    html
+      .replace(/<title>[\s\S]*?<\/title>/, '<title>__TITLE__</title>')
+      .replace(/<meta (?:property|name)="(?:og|twitter):(?:title|description|url|image)" content="[^"]*">/g, '')
   for (const {file} of STUDIO_LEVEL_PAGES) {
     const entry = resolve(DIST_DIR, file)
     const hub = readFileSync(entry, 'utf8')
     for (const section of ['grammar', 'vocabulary', 'listening', 'assessments']) {
       const path = resolve(dirname(entry), section, 'index.html')
       const sectionHtml = readFileSync(path, 'utf8')
-      expect(normalizeDepth(sectionHtml).replace('src="../../../assets/studio-data.', 'src="../../assets/studio-data.'), path).toBe(hub)
+      expect(normalizeOg(normalizeDepth(sectionHtml).replace('src="../../../assets/studio-data.', 'src="../../assets/studio-data.')), path).toBe(normalizeOg(hub))
       expect(readStudioData(path).path).toEqual(readStudioData(entry).path)
     }
   }

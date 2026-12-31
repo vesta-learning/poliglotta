@@ -193,19 +193,27 @@ export async function landing(root, section = false, counts = null, course = 'en
       ? 'Corso gratuito e open source di grammatica tedesca CEFR A1 con spiegazioni bilingue e lessico ad alta frequenza.'
       : 'Corso gratuito e open source di grammatica inglese CEFR A1–C2 con spiegazioni bilingue e ripasso mirato.')
     : 'Impara la grammatica con spiegazioni chiare nella tua lingua. Open source, gratuito e pensato per lo studio quotidiano.'
+  const ogImage = 'https://poliglotta.org/og/' + (section ? course : 'home') + '.png'
+  const ogUrl = 'https://poliglotta.org/' + (section ? course + '/' : '')
   const ogTags =
     '<meta property="og:title" content="' +
     escape(ogTitle) +
     '"><meta property="og:description" content="' +
     escape(ogDesc) +
-    '"><meta property="og:type" content="website"><meta property="og:site_name" content="Poliglotta"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' +
+    '"><meta property="og:url" content="' +
+    escape(ogUrl) +
+    '"><meta property="og:image" content="' +
+    escape(ogImage) +
+    '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:site_name" content="Poliglotta"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' +
     escape(ogTitle) +
     '"><meta name="twitter:description" content="' +
     escape(ogDesc) +
+    '"><meta name="twitter:image" content="' +
+    escape(ogImage) +
     '">'
 
   return (
-    '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Poliglotta</title>' +
+    '<!doctype html><html lang="it" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Poliglotta</title>' +
     ogTags +
     '<link rel="icon" type="image/svg+xml" href="' +
     (section ? '../favicon.svg' : counts ? 'favicon.svg' : '/favicon.svg') +

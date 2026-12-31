@@ -8,8 +8,6 @@ export interface RateLimitResult {
 function clientIdentifier(req: Request): string {
   const cfIp = req.headers.get('CF-Connecting-IP')?.trim()
   if (cfIp) return cfIp.slice(0, 64)
-  const forwarded = req.headers.get('X-Forwarded-For')?.split(',')[0]?.trim()
-  if (forwarded) return forwarded.slice(0, 64)
   return 'local'
 }
 
@@ -36,50 +34,27 @@ export async function checkRateLimit(
   limit: number,
   windowMs: number,
   overrideMax?: string,
+  actor?: string,
 ): Promise<RateLimitResult> {
-  if (!db || typeof db.prepare !== 'function') {
-    return { allowed: true, retryAfterSec: 0 }
-  }
-  const parsedOverride = overrideMax ? Number(overrideMax) : NaN
-  const max = Number.isFinite(parsedOverride) && parsedOverride > 0 ? Math.floor(parsedOverride) : limit
-  const key = `${bucket}:${clientIdentifier(req)}`
+  const max = Number.isSafeInteger(Number(overrideMax)) && Number(overrideMax) > 0 ? Number(overrideMax) : limit
+  const source = actor ? 'actor:' + actor : 'ip:' + clientIdentifier(req)
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(bucket + ':' + source))
+  const key = bucket + ':' + Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('')
   const now = Date.now()
-  try {
-    const existing = await db
-      .prepare('SELECT count, reset_at FROM rate_limits WHERE key = ?')
-      .bind(key)
-      .first<{ count: number; reset_at: number }>()
-
-    if (!existing || existing.reset_at <= now) {
-      await db
-        .prepare(
-          'INSERT INTO rate_limits (key, count, reset_at) VALUES (?, 1, ?) ' +
-            'ON CONFLICT(key) DO UPDATE SET count = 1, reset_at = excluded.reset_at',
-        )
-        .bind(key, now + windowMs)
-        .run()
-      // Bound expired rate-limit rows per fresh window without scanning the whole table.
-      await db
-        .prepare(
-          'DELETE FROM rate_limits WHERE key IN (SELECT key FROM rate_limits WHERE reset_at <= ? ORDER BY reset_at LIMIT 16)',
-        )
-        .bind(now)
-        .run()
-      await pruneExpiredAuthState(db, new Date(now).toISOString())
-      return { allowed: true, retryAfterSec: 0 }
-    }
-
-    if (existing.count >= max) {
-      const retryAfterSec = Math.max(1, Math.ceil((existing.reset_at - now) / 1000))
-      return { allowed: false, retryAfterSec }
-    }
-
-    await db.prepare('UPDATE rate_limits SET count = count + 1 WHERE key = ?').bind(key).run()
-    return { allowed: true, retryAfterSec: 0 }
-  } catch {
-    // Fail open if rate_limits table has not been migrated yet.
-    return { allowed: true, retryAfterSec: 0 }
+  const row = await db.prepare(`
+    INSERT INTO rate_limits (key,count,reset_at) VALUES (?,1,?)
+    ON CONFLICT(key) DO UPDATE SET
+      count = CASE WHEN reset_at <= ? THEN 1 ELSE MIN(count+1, ?) END,
+      reset_at = CASE WHEN reset_at <= ? THEN excluded.reset_at ELSE reset_at END
+    RETURNING count,reset_at`).bind(key, now + windowMs, now, max + 1, now)
+    .first<{ count:number; reset_at:number }>()
+  if (!row) throw Error('Rate limit unavailable')
+  if (row.count === 1) {
+    await db.prepare('DELETE FROM rate_limits WHERE key IN (SELECT key FROM rate_limits WHERE reset_at <= ? ORDER BY reset_at LIMIT 16)').bind(now).run()
+    await pruneExpiredAuthState(db, new Date(now).toISOString())
   }
+  return row.count <= max ? { allowed:true, retryAfterSec:0 }
+    : { allowed:false, retryAfterSec:Math.max(1, Math.ceil((row.reset_at-now)/1000)) }
 }
 
 export function rateLimitResponse(retryAfterSec: number): Response {

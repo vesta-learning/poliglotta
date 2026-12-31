@@ -1,6 +1,13 @@
 import { hasRole } from '../lib/http.ts'
 
-export async function handleCreaSegnalazione(req: Request, db: D1Database): Promise<Response> {
+export async function handleCreaSegnalazione(
+  req: Request,
+  db: D1Database,
+  utente?: { id?: string } | null,
+): Promise<Response> {
+  if (!utente?.id) {
+    return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
+  }
   let body: { domandaId?: unknown; messaggio?: unknown }
   try {
     body = (await req.json()) as { domandaId?: unknown; messaggio?: unknown }
@@ -16,9 +23,11 @@ export async function handleCreaSegnalazione(req: Request, db: D1Database): Prom
   const id = crypto.randomUUID()
   const now = new Date().toISOString()
 
-  await db.prepare(
-    'INSERT INTO segnalazioni (id, domanda_id, messaggio, status, created_at) VALUES (?, ?, ?, ?, ?)',
-  ).bind(id, domandaId, messaggio, 'open', now).run()
+  await db.batch([
+    db.prepare('INSERT INTO segnalazioni (id, domanda_id, messaggio, status, created_at) VALUES (?, ?, ?, ?, ?)')
+      .bind(id, domandaId, messaggio, 'open', now),
+    db.prepare('INSERT INTO report_authors (report_id, user_id) VALUES (?, ?)').bind(id, utente.id),
+  ])
 
   return new Response(JSON.stringify({ success: true, id }))
 }
@@ -30,7 +39,15 @@ export async function handleListSegnalazioni(db: D1Database, utente: any): Promi
 
   if (!hasRole(utente, new Set(['admin', 'moderator', 'teacher', 'editor'])))
     return Response.json({error:'Ruolo di revisione richiesto'},{status:403})
-  const { results } = await db.prepare('SELECT * FROM segnalazioni ORDER BY created_at DESC').all()
+  const { results } = await db
+    .prepare(
+      `SELECT s.*, a.user_id, up.username
+       FROM segnalazioni s
+       LEFT JOIN report_authors a ON a.report_id = s.id
+       LEFT JOIN user_profiles up ON up.user_id = a.user_id
+       ORDER BY s.created_at DESC`,
+    )
+    .all()
   return new Response(JSON.stringify({ segnalazioni: results ?? [] }))
 }
 

@@ -1,4 +1,6 @@
 import {buildClips} from './pronunciation.mjs'
+import {execFileSync} from 'node:child_process'
+import {slugifySegment} from '../ui/level-nav.mjs'
 import {examFeedback} from './exam-feedback.js'
 import {spanish} from './review-ui.js'
 import {getLevelModules, getCourseVocabularyIndex} from './level-modules.mjs'
@@ -69,7 +71,7 @@ for (const lang of ['it','en']) {
   }))
   data.rules = catalogo.lingua.normalization
 }
-const {outputFiles} = await build({entryPoints:['scripts/studio/client.js'], bundle:true, write:false})
+
 import { a1Families, makeLevel, variants } from './practice.mjs'
 import { attachFeedback, applicationBank, validatePilot, validateSeparation, attachScenarios } from './validate.mjs'
 import { createHash } from 'node:crypto'
@@ -146,7 +148,7 @@ for(const course of Object.values(courses)){
     })
   }
 }
-await mkdir('dist', {recursive:true})
+
 const counts={}
 for(const [level,data] of Object.entries(courses)){
   // Scheduling metadata alone does not invalidate an active session.
@@ -213,6 +215,15 @@ for (const row of curriculum) {
     record(row,slug+'-exam-'+i,i<2?'Capitolo':'Finale',{prompt,answer,alternative:alternatives.join(' · '),...data.examNotes[slug+'-exam-'+i]}))
 }
 if (records.length!==new Set(records.map(r=>r.id)).size) throw Error('Duplicate review ID')
+if (process.argv.includes('--editorial-inventory')) {
+  const de = buildGermanCourses(data.ui,allLocales,data.rules,german.records,fingerprint)
+  const banks = await loadCourseAssessmentBanks('de','.')
+  de.A1.assessmentBank = banks.poliglotta.filter(item => item.level === 'A1')
+  await new Promise(resolve => process.stdout.write(JSON.stringify({ en:courses, de:{ A1:de.A1 }, records }), resolve))
+  process.exit(0)
+}
+await mkdir('dist', {recursive:true})
+const {outputFiles} = await build({entryPoints:['scripts/studio/client.js'], bundle:true, write:false, minifyWhitespace:true})
 const portal = await build({entryPoints:['scripts/studio/portal.js'],bundle:true,write:false})
 const studioCss = [await readSharedUiCss('.'), await read('scripts/studio/studio.css')].join('\n')
 const themeInit = (await read('scripts/ui/theme-init.js')).trim()
@@ -272,26 +283,7 @@ const exerciseIndex=[...records.map(r=>({...r,course:'en'})),...german.records.m
   .filter(r=>r.type==='Pratica'||r.type==='Capitolo'||r.type==='Finale')
   .filter(r=>!r.id.endsWith('-check'))
   .map(({id,slug,level,course})=>({id,slug,level,course}))
-function parseTranslationDraft(md, fallbackLocale) {
-  const normalized = String(md || '').replace(/\r\n/g, '\n')
-  const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(normalized)
-  const meta = {}
-  let corpo = normalized.trim()
-  if (match) {
-    corpo = match[2].trim()
-    for (const line of match[1].split('\n')) {
-      const idx = line.indexOf(':')
-      if (idx > 0) meta[line.slice(0, idx).trim()] = line.slice(idx + 1).trim()
-    }
-  }
-  if (!corpo) return null
-  return {
-    title: meta.title || '',
-    status: meta.status || 'draft',
-    dir: meta.dir === 'rtl' || fallbackLocale === 'ar' ? 'rtl' : 'ltr',
-    corpo,
-  }
-}
+import {assembleExplanation} from './explanation.mjs'
 function buildExplainAssets(course, level, pathRows) {
   if (course !== 'en') return {}
   const assets = {}
@@ -304,7 +296,7 @@ function buildExplainAssets(course, level, pathRows) {
       const draft = `sources/en/translations/${locale}/items/${slug}.md`
       const file = existsSync(primary) ? primary : existsSync(draft) ? draft : ''
       if (!file) continue
-      const parsed = parseTranslationDraft(readFileSync(file, 'utf8'), locale)
+      const parsed = assembleExplanation(readFileSync(file, 'utf8'), locale, level, courses[level].en[slug].corpo)
       if (parsed) entries[slug] = parsed
     }
     if (!Object.keys(entries).length) continue
@@ -345,33 +337,134 @@ function renderStudioPage(courseData,level,useExternalAssets=false){
     .replace('Poliglotta · English A1','Poliglotta · '+courseTitle+' '+level)
 }
 
+const CEFR_OG_ACCENT = {
+  a1: '#facc15',
+  a2: '#fb923c',
+  b1: '#38bdf8',
+  b2: '#60a5fa',
+  c1: '#fb7185',
+  c2: '#f87171',
+}
+const OG_ORIGIN = 'https://poliglotta.org'
+const ogCards = [
+  { path: 'dist/og/home.png', eyebrow: 'POLIGLOTTA · OPEN SOURCE', title: 'Una lingua, una pagina alla volta.', subtitle: 'Grammatica chiara, esempi commentati e pratica gratuita.', accent: '#ffa588' },
+  { path: 'dist/og/en.png', eyebrow: 'CORSO · INGLESE', title: 'English · CEFR A1–C2', subtitle: 'Lezioni, lessico, ascolto ed esercizi interattivi.', accent: '#38bdf8' },
+  { path: 'dist/og/de.png', eyebrow: 'CORSO · TEDESCO', title: 'Deutsch · A1 Preview', subtitle: 'Lezioni, lessico e prime verifiche in tedesco.', accent: '#facc15' },
+]
+function applyOgMeta(html, { title, description, url, image }) {
+  const esc = escapeHtml
+  return html
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)
+    .replace(/<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${esc(title)}">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${esc(description)}">`)
+    .replace(/<meta name="twitter:title" content="[^"]*">/, () => `<meta name="twitter:title" content="${esc(title)}">`)
+    .replace(/<meta name="twitter:description" content="[^"]*">/, () => `<meta name="twitter:description" content="${esc(description)}">`)
+    .replace(
+      /<meta property="og:site_name" content="[^"]*">/,
+      () => `<meta property="og:site_name" content="Poliglotta">\n<meta property="og:url" content="${esc(url)}">\n<meta property="og:image" content="${esc(image)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:image" content="${esc(image)}">`,
+    )
+}
+function rewriteRelativeDepth(html, extraLevels) {
+  const prefix = '../'.repeat(extraLevels)
+  return html
+    .split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/gi)
+    .map((chunk, i) => i % 2 === 1 ? chunk : chunk
+      .replace(/(href|src)="\.\.\/\.\.\//g, `$1="${prefix}../../`)
+      .replace(/(href|src)="\.\.\/index\.html"/g, `$1="${prefix}../index.html"`))
+    .join('')
+}
+
 // Serve direct section URLs even on static hosts that fall back to the landing
 // page for unknown paths. Reuse identical bytes locally and in content-addressed uploads.
-async function writeLevelEntries(dir,html){
+async function writeLevelEntries(dir,html,courseData=null,level=''){
   for(const [name,content] of studioDataFiles){
     const tmp='dist/assets/'+name+'.'+process.pid+'.tmp'
     await writeFile(tmp,content)
     await rename(tmp,'dist/assets/'+name)
     studioDataFiles.delete(name)
   }
+  const course = courseData?.course || (dir.includes('/de/') ? 'de' : 'en')
+  const lvlLower = String(level || dir.split('/').pop() || 'a1').toLowerCase()
+  const lvlUpper = lvlLower.toUpperCase()
+  const courseTitle = courseData?.courseMeta?.native || (course === 'de' ? 'Deutsch' : 'English')
+  const accent = CEFR_OG_ACCENT[lvlLower] || '#ffa588'
+  const hubOgFile = `${course}-${lvlLower}.png`
+  const hubTitle = `Poliglotta · ${courseTitle} ${lvlUpper}`
+  const hubDesc = `Corso gratuito di ${courseTitle} livello ${lvlUpper}: grammatica, lessico, ascolto ed esercizi interattivi.`
+  ogCards.push({
+    path: `dist/og/${hubOgFile}`,
+    eyebrow: `${courseTitle} · ${lvlUpper}`,
+    title: `${courseTitle} ${lvlUpper}`,
+    subtitle: 'Grammatica, lessico, ascolto e valutazioni',
+    accent,
+  })
   await mkdir(dir,{recursive:true})
   const index=dir+'/index.html'
-  await writeFile(index,html)
-  // Sub-section pages sit one directory deeper than <course>/<level>/index.html,
-  // so rewrite relative ../../ and ../ links in static markup (leaving <script> and <style> untouched).
-  const deeperHtml=html
-    .split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/gi)
-    .map((chunk,i)=>i%2===1?chunk:chunk
-      .replace(/(href|src)="\.\.\/\.\.\//g,'$1="../../../')
-      .replace(/(href|src)="\.\.\/index\.html"/g,'$1="../../index.html"'))
-    .join('')
+  await writeFile(index, applyOgMeta(html, {
+    title: hubTitle,
+    description: hubDesc,
+    url: `${OG_ORIGIN}/${course}/${lvlLower}/`,
+    image: `${OG_ORIGIN}/og/${hubOgFile}`,
+  }))
+  const sectionLabels = {
+    grammar: ['Grammatica', 'Spiegazioni chiare ed esempi commentati'],
+    vocabulary: ['Lessico', 'Parole chiave ad alta frequenza'],
+    listening: ['Ascolto', 'Risorse di comprensione orale'],
+    assessments: ['Valutazioni', 'Verifica le tue competenze'],
+  }
+  const baseDeeperHtml = rewriteRelativeDepth(html, 1)
     .replaceAll('src="../../assets/studio-data.', 'src="../../../assets/studio-data.')
   for(const section of ['grammar','vocabulary','listening','assessments']){
     const folder=dir+'/'+section
     await mkdir(folder,{recursive:true})
     const target=folder+'/index.html'
     await rm(target,{force:true})
-    await writeFile(target,deeperHtml)
+    const [secLabel, secDesc] = sectionLabels[section]
+    const secOgFile = `${course}-${lvlLower}-${section}.png`
+    ogCards.push({
+      path: `dist/og/${secOgFile}`,
+      eyebrow: `${courseTitle} · ${lvlUpper}`,
+      title: `${secLabel} · ${courseTitle} ${lvlUpper}`,
+      subtitle: secDesc,
+      accent,
+    })
+    await writeFile(target, applyOgMeta(baseDeeperHtml, {
+      title: `Poliglotta · ${courseTitle} ${lvlUpper} · ${secLabel}`,
+      description: `${secDesc} (${courseTitle} ${lvlUpper}).`,
+      url: `${OG_ORIGIN}/${course}/${lvlLower}/${section}/`,
+      image: `${OG_ORIGIN}/og/${secOgFile}`,
+    }))
+  }
+  // Generate static OG meta shells + PNG preview cards for every individual lesson.
+  if (Array.isArray(courseData?.path) && courseData.path.length) {
+    const chapterList = [...new Set(courseData.path.map((r) => r.chapter))]
+    const chapterNames = courseData.chapterNames || ['Introductions','Objects','Habits','Conversation','People and things','Home and shopping','A day in your life','Actions']
+    const chapterSlugMap = Object.fromEntries(
+      chapterList.map((ch, i) => [ch, slugifySegment(chapterNames[i] || ch)])
+    )
+    const lessonBaseHtml = rewriteRelativeDepth(html, 3)
+    for (const row of courseData.path) {
+      const chSeg = chapterSlugMap[row.chapter]
+      const slugSeg = slugifySegment(row.slug)
+      const infoIt = courseData.it?.[row.slug] || courseData.en?.[row.slug] || {}
+      const lessonTitle = infoIt.title || row.slug
+      const lessonOgFile = `${course}-${lvlLower}-${slugSeg}.png`
+      ogCards.push({
+        path: `dist/og/${lessonOgFile}`,
+        eyebrow: `${courseTitle} · ${lvlUpper} · ${row.chapter}`,
+        title: lessonTitle,
+        subtitle: `Lezione di ${courseTitle} ${lvlUpper}`,
+        accent,
+      })
+      const lessonDir = `${dir}/grammar/${chSeg}/${slugSeg}`
+      await mkdir(lessonDir, { recursive: true })
+      await writeFile(`${lessonDir}/index.html`, applyOgMeta(lessonBaseHtml, {
+        title: `${lessonTitle} · ${courseTitle} ${lvlUpper} · Poliglotta`,
+        description: `${row.chapter} — ${lessonTitle} (${courseTitle} ${lvlUpper}) su Poliglotta.`,
+        url: `${OG_ORIGIN}/${course}/${lvlLower}/grammar/${chSeg}/${slugSeg}/`,
+        image: `${OG_ORIGIN}/og/${lessonOgFile}`,
+      }))
+    }
   }
 }
 for(const [level,data] of Object.entries(courses)){
@@ -385,7 +478,7 @@ for(const [level,data] of Object.entries(courses)){
   data.revisions=Object.fromEntries(records.filter(r=>r.level===level).map(r=>[r.id,r.revision]))
   await mkdir(privateDir+'/en/'+level.toLowerCase(),{recursive:true,mode:0o700})
   await writeFile(privateDir+'/en/'+level.toLowerCase()+'/index.html',renderStudioPage(data,level,false),{mode:0o600})
-  await writeLevelEntries('dist/en/'+level.toLowerCase(),renderStudioPage(data,level,true))
+  await writeLevelEntries('dist/en/'+level.toLowerCase(),renderStudioPage(data,level,true),data,level)
 }
 function portalPage(payload,header,iconHref='favicon.svg'){
   const footer=renderFooterHtml({links:buildSiteFooterLinks('https://poliglotta.org'),rootPrefix:'https://poliglotta.org'})
@@ -427,7 +520,7 @@ for(const {code} of LEVELS){
       universalcefrStatus:deAssessmentBanks.meta.universalcefrStatus,
       universalcefrLearnerDisplay:deAssessmentBanks.meta.universalcefrLearnerDisplay,
     }
-    await writeLevelEntries(dir,renderStudioPage(germanCourses[code],code,true))
+    await writeLevelEntries(dir,renderStudioPage(germanCourses[code],code,true),germanCourses[code],code)
   }else{
     await mkdir(dir,{recursive:true})
     for(const section of ['grammar','vocabulary','listening','assessments']){
@@ -468,11 +561,27 @@ async function placement(course,name,bank,size,written=0,rules=[]){
     }
   }
   const payload={course,bank,size,written,rules,titles,revision:fingerprint([bank,size,written,rules])}
-  const page=template.replace('<body>','<body class="placement">')
-    .replace('Poliglotta · English A1','Poliglotta · '+name)
-    .replace(/<nav class="course-path">[\s\S]*?<\/header>/,()=>'<span aria-hidden="true">/</span><a href="../index.html">'+name+'</a></header>')
-    .replace('/*DATA*/',()=>JSON.stringify(payload).replaceAll('<','\\u003c'))
-    .replace('/*CLIENT*/',()=>placementClient.replaceAll('</script','<\\/script'))
+  const placementOgFile = `${course}-placement.png`
+  ogCards.push({
+    path: `dist/og/${placementOgFile}`,
+    eyebrow: `PLACEMENT TEST · ${name}`,
+    title: `Scopri il tuo livello di ${name}`,
+    subtitle: 'Valutazione rapida e gratuita',
+    accent: '#ffa588',
+  })
+  const page=applyOgMeta(
+    template.replace('<body>','<body class="placement">')
+      .replace('Poliglotta · English A1','Poliglotta · '+name)
+      .replace(/<nav class="course-path">[\s\S]*?<\/header>/,()=>'<span aria-hidden="true">/</span><a href="../index.html">'+name+'</a></header>')
+      .replace('/*DATA*/',()=>JSON.stringify(payload).replaceAll('<','\\u003c'))
+      .replace('/*CLIENT*/',()=>placementClient.replaceAll('</script','<\\/script')),
+    {
+      title: `Placement test · ${name} · Poliglotta`,
+      description: `Test di livello gratuito di ${name} su Poliglotta.`,
+      url: `${OG_ORIGIN}/${course}/placement/`,
+      image: `${OG_ORIGIN}/og/${placementOgFile}`,
+    },
+  )
   await writeFile(dir+'/index.html',page)
 }
 const bank={}
@@ -574,4 +683,6 @@ await exportLeaderboardPage('.')
 await exportLeaguesPage('.')
 await exportHubPages('.')
 await exportAccessibilityPage('.')
+execFileSync('python3', ['scripts/dev/generate-og.py'], { input: JSON.stringify(ogCards) })
+console.log('OG previews → dist/og/', ogCards.length, 'PNG cards')
 console.log('Studio → dist/index.html',records.length,'records in',packets.length,'chapter packets')

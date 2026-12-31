@@ -701,7 +701,7 @@ test('admits the 2000th account, keeps sign-in working and prunes expired sessio
   expect(sql.prepare("SELECT token FROM sessioni WHERE token='admin-tok'").get()).toBeDefined()
 })
 
-test('recovery rotates codes, revokes sessions across two devices, preserves progress, and revokes contributor token separately', async () => {
+test('recovery rotates codes, revokes sessions across two devices, preserves progress, and automatically revokes contributor tokens', async () => {
   const { call, sql } = fixture()
 
   const reg = (await (
@@ -768,14 +768,6 @@ test('recovery rotates codes, revokes sessions across two devices, preserves pro
   const restored = (await (await call('/api/me/progress', { token: rec.token })).json()) as { payload: unknown }
   expect(restored.payload).toEqual(progress)
 
-  // Contributor token revocation is verified independently
-  expect((await call('/api/me/contrib-tokens', { token: rec.token })).status).toBe(200)
-  const revokeRes = await call(`/api/me/contrib-tokens/${pat.id}/revoke`, {
-    token: rec.token,
-    method: 'POST',
-    body: {},
-  })
-  expect(revokeRes.status).toBe(200)
   expect((await call('/api/contrib/tasks', { token: pat.token })).status).toBe(401)
 
   sql.close()

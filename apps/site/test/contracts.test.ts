@@ -371,7 +371,7 @@ describe('architectural contracts and invariants', () => {
       expect(html, label).not.toContain('Poliglotta · GitHub')
     }
     expect(homeHtml).toContain('>GitHub<')
-    expect(studioJs).toContain('add(ghLink, "span", "GitHub")')
+    expect(studioJs).toMatch(/add\(ghLink,\s*"span",\s*"GitHub"\)/)
 
     const portal = read('scripts/studio/portal.js')
     expect(portal).toContain('review-secondary review-eval-card')

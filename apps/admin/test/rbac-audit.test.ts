@@ -31,9 +31,19 @@ describe('RBAC audit hardening', () => {
   it('allows moderators to resolve/reopen/delete reports, blocks students, and rejects malformed JSON', async () => {
     const { sql, db } = setupDb()
     try {
+      const unauth = await handleCreaSegnalazione(
+        new Request('https://staff.example.org/api/reports', {
+          method: 'POST',
+          body: JSON.stringify({ domandaId: 'q-1', messaggio: 'Refuso' }),
+        }),
+        db,
+      )
+      expect(unauth.status).toBe(401)
+
       const bad = await handleCreaSegnalazione(
         new Request('https://staff.example.org/api/reports', { method: 'POST', body: '{bad-json' }),
         db,
+        { id: 'stu-1' },
       )
       expect(bad.status).toBe(400)
 
@@ -43,6 +53,7 @@ describe('RBAC audit hardening', () => {
           body: JSON.stringify({ domandaId: '  q-1  ', messaggio: '  Refuso  ' }),
         }),
         db,
+        { id: 'stu-1' },
       )
       expect(created.status).toBe(200)
       const { id } = (await created.json()) as { id: string }
@@ -342,11 +353,11 @@ describe('RBAC audit hardening', () => {
       // Seed editorial XP = 50 and user_progress with 2 lessons + 1 test + 3 vocab + 1 listening
       sql.prepare("INSERT INTO user_reputation VALUES ('stu-1', 1.2, 50, 1, 2, 0, 0, ?)").run(now)
       const progressV1 = {
-        'polyglotta.studio.en.A1': { scores: { 'be-positive': '5 / 5', 'be-negative': '4 / 5' }, tests: { Intro: '8 / 10' } },
-        'polyglotta.vocab.en.A1': { 'en-a1-be': { known: true }, 'en-a1-have': { known: true }, 'en-a1-do': { known: true }, 'en-a1-go': { known: false } },
-        'polyglotta.listening.en.A1': { 'en-listen-a1-bc': { done: true } },
+        'polyglotta.studio.a1.v1': { scores: { 'be-positive': '5 / 5', 'be-negative': '4 / 5' }, tests: { Presentarsi: '8 / 10' } },
+        'polyglotta.vocab.en.a1.v1': { 'en-a1-be': { known: true }, 'en-a1-have': { known: true }, 'en-a1-do': { known: true }, 'en-a1-go': { known: false } },
+        'polyglotta.listening.en.a1.v1': { 'en-listen-a1-bc': { done: true } },
       }
-      sql.prepare("INSERT INTO user_progress (user_id, payload, updated_at) VALUES ('stu-1', ?, ?)").run(JSON.stringify(progressV1), now)
+      sql.prepare("INSERT INTO user_progress (user_id, payload, updated_at) VALUES ('stu-1', ?, ?)").run(JSON.stringify({progress:progressV1}), now)
 
       const t0 = Date.parse('2026-12-27T10:00:00.000Z')
       const r1 = await recomputeUserXp(db, 'stu-1', { nowMs: t0 })
@@ -363,9 +374,9 @@ describe('RBAC audit hardening', () => {
 
       // Remove 1 lesson and add 1 test; after 24h, study_xp recalculates cleanly without drift!
       const progressV2 = {
-        'polyglotta.studio.en.A1': { scores: { 'be-positive': '5 / 5' }, tests: { Intro: '8 / 10', Objects: '9 / 10' } },
-        'polyglotta.vocab.en.A1': { 'en-a1-be': { known: true }, 'en-a1-have': { known: true }, 'en-a1-do': { known: true } },
-        'polyglotta.listening.en.A1': { 'en-listen-a1-bc': { done: true } },
+        'polyglotta.studio.a1.v1': { scores: { 'be-positive': '5 / 5' }, tests: { Presentarsi: '8 / 10', Oggetti: '9 / 10' } },
+        'polyglotta.vocab.en.a1.v1': { 'en-a1-be': { known: true }, 'en-a1-have': { known: true }, 'en-a1-do': { known: true } },
+        'polyglotta.listening.en.a1.v1': { 'en-listen-a1-bc': { done: true } },
       }
       sql.prepare("UPDATE user_progress SET payload = ?, updated_at = ? WHERE user_id = 'stu-1'").run(JSON.stringify(progressV2), now)
       const r2 = await recomputeUserXp(db, 'stu-1', { nowMs: t0 + 25 * 3_600_000 })

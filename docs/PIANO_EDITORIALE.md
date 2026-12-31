@@ -1,8 +1,8 @@
 # Inglese A1–C2 · Piano di revisione e sincronizzazione
 
-**Decisione proposta.** Conservare i testi e le decisioni verificabili in Git. Estendere [SQLite](tracker.sqlite) per interrogare ogni versione, lingua, dipendenza e incarico. Se domani si cancella il database, da un clone pulito si deve poter ricostruire anche il lavoro rimasto a metà. Nessun servizio esterno necessario.
+**Stato attuale.** La prima versione del registro, la matrice SQLite e la propagazione per lingua sono operative con `npm run tracker:sync`. Seguire il [flusso attuale e le query eseguibili](FLUSSO_EDITORIALE.md). Per le spiegazioni leggere [gli esempi di revisione](REVISIONE_LEZIONI.md) e [l’etimologia](ETIMOLOGIA.md).
 
-**Da dove partire.** Il primo intervento tecnico è `editorial-field-inventory`. Per lavorare sulla didattica aprire [il manuale con gli esempi](REVISIONE_LEZIONI.md). Per una sessione breve leggere solo il §1, la riga del proprio incarico nel §6 e la procedura del §7. Il §2 descrive strumenti già disponibili. Le sezioni da 3 a 6 contengono le specifiche da implementare. L'automazione delle 14 schede non è ancora attiva.
+Questo piano conserva la misurazione iniziale e le specifiche per le fasi successive. Alcuni esempi SQL e nomi di tabelle nelle sezioni 3–6 sono proposte. La granularità attuale è per unità. La raccolta delle firme per singolo campo e la verifica indipendente dell’autorità dei revisori restano aperte.
 
 ## 1. Cosa abbiamo misurato
 
@@ -68,9 +68,7 @@ SELECT id, status, notes FROM kanban
 WHERE id IN ('review-source-en-a2-duration','review-source-en-c1-hedging');
 ```
 
-**Perché oggi una modifica si perde.** [scanLessonTranslations](../scripts/dev/tracker.mjs) per A1 combina tassonomia ed EN, usa IT solo se manca EN. Per A2–C2 usa tutta la scheda del pilot, inclusi campi estranei alla spiegazione, e ignora parti aggiunte in fase di build. IT ed EN sono considerate complete a priori. Per le altre lingue `translated_hash` può essere il valore dichiarato nel file, indipendentemente dal corpo. `updated_at` è l’ora di sincronizzazione. La CI segnala `stale` con avvisi. Questi dati non ricostruiscono le revisioni.
-
-[Il generatore di schede](../scripts/dev/item-tasks.mjs) crea già una voce per lingua mancante o obsoleta. L’ID non distingue revisioni, un vecchio `done` può coprire un nuovo problema e le coppie scenario/apply/check vengono inferite dalla struttura. [Il comando Kanban](../scripts/dev/kanban.mjs) legge le schede generate per ID ma `next` sceglie fra quelle manuali. Estendere questo percorso, compresi [roadmap e feed](../scripts/dev/render-roadmap.mjs).
+Le impronte precedenti restano disponibili come confronto storico. L’indice per unità rileva anche una modifica solo italiana. La coda corrente rimuove i doppioni fra schede di propagazione e vecchie richieste di traduzione.
 
 ## 3. Modello locale da implementare
 
@@ -176,10 +174,10 @@ Per confrontare A1 e B2 usare un obiettivo comune, per esempio «tutte le lezion
 
 ## 7. Passaggio fra sessioni
 
-**Oggi**, prima dell’automazione, per una modifica effettiva alla fonte, aprire manualmente una scheda per lingua in [kanban.json](kanban.json) nello stesso cambiamento. Usare ID con revisione univoca, sei campi come da [CONTRIBUTING](../CONTRIBUTING.md) e indicare nelle note la base, il campo e l’eventuale ID automatico esistente. Per esempio, per una nuova revisione italiana di A1, usare `propagate-en-a1-articles-basic-r8-fr` per il francese e sostituire l’ultimo codice per le altre 13 destinazioni. Prima che esista il registro, usare come revisione un identificatore univoco della modifica, uguale per tutte le destinazioni. Riusare una scheda già pertinente alla stessa revisione. Verificare che ogni lingua sia rappresentata una sola volta come incarico operativo. Le righe automatiche legacy sono segnali di copertura, non una seconda assegnazione. Con la fase 3 migrare queste associazioni senza perdere lo storico. Nessuna scheda di propagazione serve per la sola scrittura di questo piano.
+Usare [la procedura per una singola revisione](FLUSSO_EDITORIALE.md). Le schede automatiche sono leggibili dalla CLI, dal tracker e dal feed della roadmap.
 
 **All’inizio** leggere un solo ID, controllare PR e incarichi, stato Git, sorgente e dipendenze. **Alla fine** aggiornare la scheda con risultato riproducibile, file e selettore, versione, prova eseguita, ostacolo e prossima operazione precisa. I task tecnici possono essere conclusi con le prove richieste. Tenere separato il giudizio umano. Prima del commit locale eseguire `npm run tracker:sync`, `npm run verify`, `git diff --check` e `npm run audit:public` dopo lo staging. Non distribuire, inviare o pubblicare senza autorizzazione.
 
 ### Prompt di avvio per il prossimo agente
 
-> Leggi AGENTS.md, CONTRIBUTING.md e docs/PIANO_EDITORIALE.md. Apri `npm run -s kanban -- editorial-field-inventory` e controlla che sia libero. Implementa solo la fase 1, con fixture e interrogazioni sulla versione generata. Usa `node scripts/dev/editorial-baseline.mjs` dopo la build per il confronto. Dimostra che una modifica al solo italiano A1 è visibile e che una traduzione priva di esempi resta distinguibile da una completa. Non riscrivere il corso, non aggiornare in blocco gli hash e non assegnare approvazioni. Lascia test, limiti e primo ID per la sessione successiva. Commit locale in inglese. Nessun push o deploy.
+> Leggi AGENTS.md, CONTRIBUTING.md e docs/FLUSSO_EDITORIALE.md. Esegui `npm run -s kanban -- next`, verifica che la scheda sia libera e riproduci il caso. Lavora su un ID alla volta. Lascia la decisione linguistica al revisore autorizzato.

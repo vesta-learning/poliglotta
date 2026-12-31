@@ -21,13 +21,13 @@ const infoStudiata = studiata ? infoLingua(studiata) : null
 ---
 
 <!doctype html>
-<html lang={veicolare}>
+<html lang={veicolare} data-theme="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titolo} — {t('sito.nome')}</title>
     {descrizione && <meta name="description" content={descrizione} />}
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style is:global set:html={FOOTER_CSS} />
   </head>

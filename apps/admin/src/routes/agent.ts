@@ -8,7 +8,7 @@ export { sha256Hex }
 
 const DEFAULT_SCOPES = ['reports:read', 'records:read', 'reviews:read', 'reviews:write']
 const ALLOWED_SCOPES = [...DEFAULT_SCOPES, 'translations:read', 'translations:write', 'moderation:read', 'moderation:write']
-const PROMOTABLE_ROLES = new Set(['student', 'contributor', 'moderator', 'teacher', 'editor'])
+const PROMOTABLE_ROLES = new Set(['student', 'contributor', 'moderator', 'editor'])
 const VALID_OPINIONS = new Set(['support', 'oppose', 'uncertain'])
 
 export interface AgentIdentity {
@@ -64,7 +64,7 @@ export function handleAgentManifest(agent: AgentIdentity): Response {
       : 'advisory-reviewer'
   const restrictions = hasScope(agent, 'moderation:write')
     ? [
-        'Cannot promote users to admin or modify admin accounts',
+        'Cannot grant teacher or admin roles or modify accounts with either role',
         'Cannot manage admin tokens or delete records directly',
       ]
     : [
@@ -84,7 +84,7 @@ export function handleAgentManifest(agent: AgentIdentity): Response {
       ]:[]),
       ...(hasScope(agent,'moderation:write')?[
         {method:'POST',path:'/api/agent/revisions/:id/rollback',body:{reason:'string'},description:'Revert a content revision with an audited agent reason'},
-        {method:'POST',path:'/api/agent/users/:userId/promote',body:{role:'student|contributor|moderator|teacher|editor',trusted:'boolean',reason:'string'},description:'Promote/update a non-admin user role or trusted status'},
+        {method:'POST',path:'/api/agent/users/:userId/promote',body:{role:'student|contributor|moderator|editor',trusted:'boolean',reason:'string'},description:'Promote/update a non-admin user role or trusted status'},
         {method:'POST',path:'/api/agent/users/:userId/bonus',body:{xp_delta:'integer (-500..1000)',credibility_delta:'number (-0.5..0.5)',reason:'string'},description:'Adjust a contributor’s XP and credibility score'},
       ]:[]),
       { method: 'GET', path: '/api/agent/manifest', description: 'Machine-readable tool specification & restrictions' },
@@ -373,6 +373,16 @@ export async function handleAgentRollbackRevision(
   })
 }
 
+// Recheck protected roles within the same transaction as the mutation.
+function moderationEvent(db:D1Database, id:string, agent:AgentIdentity, userId:string,
+  action:'role'|'bonus', details:object, reason:string) {
+  return db.prepare(`INSERT INTO moderation_events (id,agent_id,subject_id,action,details,reason,created_at)
+    SELECT ?,?,u.id,?,?,?,? FROM utenti u WHERE u.id=? AND u.ruolo NOT IN ('admin','teacher')
+      AND NOT EXISTS (SELECT 1 FROM user_roles WHERE user_id=u.id AND role IN ('admin','teacher'))
+      AND EXISTS (SELECT 1 FROM agent_tokens WHERE id=? AND revoked_at IS NULL)`)
+    .bind(id,agent.id,action,JSON.stringify(details),reason,new Date().toISOString(),userId,agent.id)
+}
+
 export async function handleAgentPromoteUser(
   userId: string,
   req: Request,
@@ -405,16 +415,16 @@ export async function handleAgentPromoteUser(
     return Response.json({ error: 'Utente non trovato' }, { status: 404 })
   }
   const hasAdminRow = await db
-    .prepare("SELECT 1 FROM user_roles WHERE user_id = ? AND role = 'admin' LIMIT 1")
+    .prepare("SELECT 1 FROM user_roles WHERE user_id = ? AND role IN ('admin','teacher') LIMIT 1")
     .bind(userId)
     .first()
-  if (target.ruolo === 'admin' || hasAdminRow) {
-    return Response.json({ error: 'Impossibile modificare un account admin tramite agente' }, { status: 403 })
+  if (target.ruolo === 'admin' || target.ruolo === 'teacher' || hasAdminRow) {
+    return Response.json({ error: 'Account protetto da modifiche tramite agente' }, { status: 403 })
   }
   let nextRole = target.ruolo
   if (hasRole) {
-    if (body.role === 'admin') {
-      return Response.json({ error: 'Un agente non può promuovere utenti ad admin' }, { status: 403 })
+    if (body.role === 'admin' || body.role === 'teacher') {
+      return Response.json({ error: 'Un agente non può promuovere utenti ad admin o teacher' }, { status: 403 })
     }
     if (typeof body.role !== 'string' || !PROMOTABLE_ROLES.has(body.role)) {
       return Response.json({ error: 'Ruolo non valido' }, { status: 400 })
@@ -428,10 +438,14 @@ export async function handleAgentPromoteUser(
     }
     nextTrusted = body.trusted
   }
-  await db.batch([
-    db.prepare('UPDATE utenti SET ruolo = ?, trusted = ? WHERE id = ?').bind(nextRole, nextTrusted ? 1 : 0, userId),
-    ...(hasRole ? [db.prepare('DELETE FROM user_roles WHERE user_id = ?').bind(userId)] : []),
+  const event=crypto.randomUUID()
+  const [recorded]=await db.batch([
+    moderationEvent(db,event,agent,userId,'role',{nextRole,nextTrusted},reason),
+    db.prepare('UPDATE utenti SET ruolo=?, trusted=? WHERE id=? AND EXISTS (SELECT 1 FROM moderation_events WHERE id=?)')
+      .bind(nextRole,nextTrusted?1:0,userId,event),
+    ...(hasRole ? [db.prepare('DELETE FROM user_roles WHERE user_id=? AND EXISTS (SELECT 1 FROM moderation_events WHERE id=?)').bind(userId,event)] : []),
   ])
+  if (!recorded?.meta.changes) return Response.json({error:'Ruolo o token cambiato'}, {status:409})
   return Response.json({
     user: { id: target.id, email: target.email, ruolo: nextRole, trusted: nextTrusted },
     reason,
@@ -474,21 +488,25 @@ export async function handleAgentGrantBonus(
     return Response.json({ error: 'Utente non trovato' }, { status: 404 })
   }
   const hasAdminRow = await db
-    .prepare("SELECT 1 FROM user_roles WHERE user_id = ? AND role = 'admin' LIMIT 1")
+    .prepare("SELECT 1 FROM user_roles WHERE user_id = ? AND role IN ('admin','teacher') LIMIT 1")
     .bind(userId)
     .first()
-  if (exists.ruolo === 'admin' || hasAdminRow) {
-    return Response.json({ error: 'Impossibile modificare un account admin tramite agente' }, { status: 403 })
+  if (exists.ruolo === 'admin' || exists.ruolo === 'teacher' || hasAdminRow) {
+    return Response.json({ error: 'Account protetto da modifiche tramite agente' }, { status: 403 })
   }
   const current = await ensureReputation(db, userId)
   const nextXp = Math.max(0, Math.floor((Number(current.xp) || 0) + xpDelta))
   const nextCred = clampCredibility(Number(current.credibility) + credDelta)
   const tier = computeLevel(nextXp, nextCred)
   const now = new Date().toISOString()
-  await db
-    .prepare('UPDATE user_reputation SET credibility = ?, xp = ?, level = ?, updated_at = ? WHERE user_id = ?')
-    .bind(nextCred, nextXp, tier.level, now, userId)
-    .run()
+  const event=crypto.randomUUID()
+  const [recorded]=await db.batch([
+    moderationEvent(db,event,agent,userId,'bonus',{xpDelta,credDelta},reason),
+    db.prepare(`UPDATE user_reputation SET credibility=?,xp=?,level=?,updated_at=?
+      WHERE user_id=? AND EXISTS (SELECT 1 FROM moderation_events WHERE id=?)`)
+      .bind(nextCred,nextXp,tier.level,now,userId,event),
+  ])
+  if (!recorded?.meta.changes) return Response.json({error:'Ruolo o token cambiato'}, {status:409})
   return Response.json({
     user_id: userId,
     reputation: formatReputation({

@@ -333,4 +333,12 @@ main {
   border-color: var(--matita);
 }
 
+main table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--carta-alta) 55%, transparent);
+}
+
+main table tbody tr:hover td {
+  background: color-mix(in srgb, var(--carta-alta) 85%, transparent);
+}
+
 [hidden] { display: none !important; }

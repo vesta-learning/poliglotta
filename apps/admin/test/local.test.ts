@@ -351,3 +351,42 @@ it('upgrades a staff-only preview and registers a student while preserving exist
     rmSync(dir,{recursive:true,force:true})
   }
 })
+
+it('reads legacy votes and reports without destructive migration', async () => {
+  const { DatabaseSync } = await import('node:sqlite')
+  const dir = mkdtempSync(join(tmpdir(), 'pg-legacy-votes-'))
+  writeFileSync(join(dir, 'index.html'), '<script id="data">{"packets":[],"records":[]}</script>')
+  const old = new DatabaseSync(join(dir, 'simulation.sqlite'))
+  old.exec(`CREATE TABLE utenti (id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL,
+    ruolo TEXT NOT NULL CHECK (ruolo IN ('student', 'contributor', 'moderator', 'teacher', 'editor', 'admin')),
+    trusted INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
+    INSERT INTO utenti VALUES ('u1','u1@example.org','unused','student',0,'2026-01-01');
+    CREATE TABLE question_votes (id TEXT PRIMARY KEY, record_id TEXT NOT NULL, user_id TEXT NOT NULL REFERENCES utenti(id) ON DELETE CASCADE,
+      vote TEXT NOT NULL CHECK (vote IN ('good', 'bad')), weight REAL NOT NULL DEFAULT 1.0, reason TEXT, created_at TEXT NOT NULL,
+      UNIQUE(record_id, user_id));
+    CREATE TABLE vote_ratings (record_id TEXT NOT NULL, user_id TEXT NOT NULL, rating INTEGER NOT NULL CHECK (rating IN (1,2,4,5)),
+      PRIMARY KEY (record_id, user_id));
+    INSERT INTO question_votes VALUES ('v1','be-positive','u1','good',1.0,NULL,'2026-01-01');
+    INSERT INTO vote_ratings VALUES ('be-positive','u1',5);
+    CREATE TABLE segnalazioni (id TEXT PRIMARY KEY, domanda_id TEXT NOT NULL, messaggio TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'resolved')), created_at TEXT NOT NULL);
+    INSERT INTO segnalazioni VALUES ('s1','be-positive','Typo','open','2026-01-01');`)
+  old.close()
+  const { server, db } = studioServer(dir)
+  try {
+    expect(db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='vote_ratings'").get()).toBeDefined()
+    expect(db.prepare("SELECT vote, rating, updated_at FROM question_ballots WHERE id='v1'").get()).toEqual({
+      vote: 'good',
+      rating: 5,
+      updated_at: '2026-01-01',
+    })
+    expect(db.prepare("SELECT id, user_id FROM segnalazioni LEFT JOIN report_authors ON report_id=id WHERE id='s1'").get()).toEqual({
+      id: 's1',
+      user_id: null,
+    })
+    expect(db.prepare('PRAGMA foreign_key_check').all()).toEqual([])
+  } finally {
+    server.close()
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
