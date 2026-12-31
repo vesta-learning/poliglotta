@@ -43,26 +43,43 @@
 
 ## Documentation
 
+### Status & Roadmap
 | Document | Description |
 | --- | --- |
-| [Stato del progetto](docs/STATO_PROGETTO.md) | Controlli riproducibili, rischi e passi prima di invitare i revisori. |
-| [Database](docs/DATABASE.md) | Confini tra browser, D1, simulazione e dataset pubblici, dati in chiaro e schemi verificati. |
-| [XP e classifiche](docs/XP.md) | Come cambiano XP personali, reputazione pubblica e punti lega. |
-| [Flusso editoriale](docs/FLUSSO_EDITORIALE.md) | Revisioni, query e propagazione automatica per lingua. |
-| [Etimologia](docs/ETIMOLOGIA.md) | Come scegliere un confronto utile e verificare la voce di dizionario. |
-| [Development & Contributing Guide](docs/DEVELOPMENT.md) | Local setup, scripts, repository map, API endpoints, and deployment. |
-| [Architecture](docs/ARCHITECTURE.md) | Canonical pages, decoupled layers, invariants, and API contracts. |
-| [New Language & Sourcing Guide](docs/NEW_LANGUAGE_GUIDE.md) | Step-by-step blueprint for humans and LLMs to add or expand any language. |
-| [Sources & Attributions](sources/common/ATTRIBUTIONS.md) | Provenance, frequency-list credits, and external listening links. |
-| [Assessment Guide](docs/ASSESSMENT_GUIDE.md) | How practice, chapter checks, final level tests, rotation, and backups work. |
-| [Editorial Standard & Governance](docs/EDITORIAL_STANDARD.md) | Draft/Sourced/Verified lifecycle, manual teacher approval, 4–5 option MCQ rule, and open-culture guarantees. |
-| [Editorial plan](docs/PIANO_EDITORIALE.md) · [Lesson review guide](docs/REVISIONE_LEZIONI.md) | English course inventory, proposed local revision tracking and worked review examples (Italian). |
+| [Stato del progetto](docs/STATO_PROGETTO.md) | Reproducible checks, completed hardening, and remaining manual milestones. |
 | [Scorecard & Roadmap](docs/SCORECARD.md) | Auto-generated question-type coverage, translation matrix, rich-content progress, and open tasks. |
-| [Reputation System](docs/REPUTATION.md) | Weighted voting, teacher verdicts, XP, credibility, and avatar rings. |
-| [Licensing Guide](docs/LICENSE.md) | Full dual-license terms (**MIT** for code, **CC BY 4.0** for content & datasets). |
-| [Contributors](CONTRIBUTORS.md) | Opt-in list of people who directly contribute to Poliglotta. |
-| [Credits](CREDITS.md) | Research references, external resources, and software acknowledgements. |
+| [Kanban](docs/kanban.json) | Live task board (`npm run -s kanban -- next`). |
+
+### Teachers & Editorial Quality
+| Document | Description |
+| --- | --- |
+| [Teacher Agreement (CC BY 4.0)](docs/ACCORDO_DOCENTI_CC_BY.md) | Bilingual IT/EN brief, 4-point QA checklist, and CC BY 4.0 release agreement template. |
+| [Editorial Standard & Governance](docs/EDITORIAL_STANDARD.md) | Draft/Sourced/Verified lifecycle, manual teacher approval, 4–5 option MCQ rule, and open-culture guarantees. |
+| [Flusso editoriale](docs/FLUSSO_EDITORIALE.md) | Revision ledger, tracker queries, and per-locale propagation workflow. |
+| [Editorial plan](docs/PIANO_EDITORIALE.md) · [Lesson review guide](docs/REVISIONE_LEZIONI.md) | English course inventory, revision tracking, and worked review examples (Italian). |
+| [Guida alla redazione](docs/REDAZIONE.md) | Editorial console workflow and translation agent guidance. |
+| [New Language & Sourcing Guide](docs/NEW_LANGUAGE_GUIDE.md) | Step-by-step blueprint for humans and LLMs to add or expand any language. |
+| [Etimologia](docs/ETIMOLOGIA.md) | Rules for choosing helpful comparisons and verifying dictionary entries. |
+| [Assessment Guide](docs/ASSESSMENT_GUIDE.md) | Practice sets, chapter checks, final level tests, rotation, and backups. |
+| [UniversalCEFR](docs/UNIVERSALCEFR.md) | Reference inventory, rights gate, and difficulty calibration policy. |
+
+### Engineering & Data Architecture
+| Document | Description |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Canonical pages, decoupled layers, invariants, and API contracts. |
+| [Development & Contributing Guide](docs/DEVELOPMENT.md) | Local setup, scripts, repository map, API endpoints, and deployment. |
+| [Database](docs/DATABASE.md) | Boundaries across browser, D1, simulation, and public datasets, plus generated SQLite schemas. |
+| [XP e classifiche](docs/XP.md) · [Reputation System](docs/REPUTATION.md) | Personal XP, Elo/credibility weighting, teacher verdicts, avatar rings, and leagues. |
+| [UI Principles](docs/UI_PRINCIPLES.md) | Enforceable UI/UX, card-affordance, localization, search, and verification rules. |
 | [Agent Instructions](AGENTS.md) | Token-saving tracker workflow, design-token rules, and safety gates. |
+
+### Operations, Security & Legal
+| Document | Description |
+| --- | --- |
+| [Continuity & Recovery Handbook](docs/CONTINUITY_HANDBOOK.md) | DNS, Cloudflare/R2 EU backups, secret rotation, quarterly restore drills, and cold-start rebuilds. |
+| [Licensing Guide](docs/LICENSE.md) | Full dual-license terms (**MIT** for code, **CC BY 4.0** for content & datasets). |
+| [Sources & Attributions](sources/common/ATTRIBUTIONS.md) | Provenance, frequency-list credits, and external listening links. |
+| [Contributors](CONTRIBUTORS.md) · [Credits](CREDITS.md) | Opt-in contributors, research references, and software acknowledgements. |
 
 ## License
 

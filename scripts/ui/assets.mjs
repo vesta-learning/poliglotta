@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { transform } from 'esbuild'
 import { SHARED_UI_CSS_FILES } from './html.mjs'
 import { FOOTER_CSS } from './footer-css.mjs'
 
@@ -20,4 +21,20 @@ export async function emitHashedAsset(baseDir, prefix, content, ext = 'js') {
   await writeFile(tmp, content)
   await rename(tmp, target)
   return fileName
+}
+
+export async function minifyCssInline(cssText) {
+  if (!cssText || !cssText.trim()) return ''
+  const out = await transform(cssText, { loader: 'css', minify: true })
+  return out.code.trim()
+}
+
+export async function emitMinifiedCssAsset(baseDir, prefix, cssText) {
+  const minified = await minifyCssInline(cssText)
+  return emitHashedAsset(baseDir, prefix, minified, 'css')
+}
+
+export async function emitMinifiedJsAsset(baseDir, prefix, jsText) {
+  const out = await transform(jsText, { loader: 'js', minify: true, target: 'es2022' })
+  return emitHashedAsset(baseDir, prefix, out.code, 'js')
 }

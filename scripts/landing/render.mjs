@@ -6,7 +6,7 @@ import { FLAG_SHAPES } from '../ui/flag-icons.js'
 import { COURSE_CATALOG, renderCourseSwitcherHtml } from '../ui/courses.mjs'
 import { buildSiteFooterLinks, escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
 import { API_LABELS, CONTRIBUTE_LABELS, LICENSE_LABELS, PROJECT_LABELS, RESOURCES_LABELS, RULES_LABELS } from '../ui/footer-copy.mjs'
-import { readSharedUiCss } from '../ui/assets.mjs'
+import { emitMinifiedCssAsset, minifyCssInline, readSharedUiCss } from '../ui/assets.mjs'
 
 const icon = (name) => ICONS[name] || ''
 const escape = escapeHtml
@@ -177,7 +177,12 @@ export async function landing(root, section = false, counts = null, course = 'en
       '</nav>' +
       plannedBlock
 
-  const css = [await readSharedUiCss(root), await read('scripts/landing/home.css')].join('\n')
+  const sharedCss = await readSharedUiCss(root)
+  const homeCss = await read('scripts/landing/home.css')
+  const assetPrefix = section ? '../' : counts ? '' : '/'
+  const sharedCssFile = counts ? await emitMinifiedCssAsset(root, 'shared-ui', sharedCss) : null
+  const css = sharedCssFile ? await minifyCssInline(homeCss) : [sharedCss, homeCss].join('\n')
+  const cssHeadHtml = (sharedCssFile ? '<link rel="stylesheet" href="' + assetPrefix + 'assets/' + escape(sharedCssFile) + '">' : '') + (css ? '<style>' + css + '</style>' : '')
   const themeInit = '<script>' + (await read('scripts/ui/theme-init.js')).trim() + '</script>'
   const downloadsHref = counts
     ? section
@@ -268,11 +273,10 @@ export async function landing(root, section = false, counts = null, course = 'en
   return (
     '<!doctype html><html lang="it" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Poliglotta</title>' +
     ogTags +
-    '<link rel="icon" type="image/svg+xml" href="' +
+    '"><link rel="icon" type="image/svg+xml" href="' +
     (section ? '../favicon.svg' : counts ? 'favicon.svg' : '/favicon.svg') +
-    '"><style>' +
-    css +
-    '</style>' +
+    '">' +
+    cssHeadHtml +
     themeInit +
     '</head><body><a class="skip-link" href="#main-content">Salta al contenuto</a><header><a class="logo" href="' +
     (section ? '../index.html' : counts ? 'index.html' : './') +

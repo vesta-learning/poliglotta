@@ -46,9 +46,9 @@ Qui «in chiaro» significa leggibile da chi può interrogare il database o apri
 
 `PKn` indica la posizione nella chiave primaria, `!` il vincolo NOT NULL esplicito. Vincoli CHECK, riferimenti, indici e trigger sono nello [schema](../apps/admin/schema.sql).
 
-Impronta delle sorgenti controllate `39300cba27a7817dd2015e22303c13b0038af8df82173437ecffe6fb42633c34`.
+Impronta delle sorgenti controllate `9437ad086b332dd5b07fe2d8632476f16594b53f6558c44733dafa9949e71273`.
 
-Migrazioni confrontate con lo schema da zero — 0001_initial_schema.sql, 0002_user_xp_snapshots.sql, 0003_leaderboard_indexes.sql, 0004_league_stats_cache.sql, 0005_votes_and_reports_refactor.sql, 0006_rate_limit_expiry.sql, 0007_moderation_events.sql.
+Migrazioni confrontate con lo schema da zero — 0001_initial_schema.sql, 0002_user_xp_snapshots.sql, 0003_leaderboard_indexes.sql, 0004_league_stats_cache.sql, 0005_votes_and_reports_refactor.sql, 0006_rate_limit_expiry.sql, 0007_moderation_events.sql, 0008_hot_query_indexes.sql.
 
 ### D1
 

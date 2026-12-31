@@ -1,6 +1,7 @@
 import { requireAdminZeroTrust } from './access.ts'
 import { hashSessionToken, isHashedSessionToken } from './crypto.ts'
 import { assignedRoles } from './lib/http.ts'
+import { applySecurityHeaders, checkRequestBodyLimit } from './lib/security-headers.ts'
 import { editorial, translate } from './routes/translations.ts'
 import { listEditors, changeEditor } from './routes/editors.ts'
 import { checkRateLimit, rateLimitResponse } from './rate-limit.ts'
@@ -143,21 +144,9 @@ type Runtime = Env & { GITHUB_TOKEN?: string; GITHUB_REPO?: string; STORAGE?: Co
 export default {
   async fetch(req: Request, env: Runtime): Promise<Response> {
     const requestId = crypto.randomUUID().slice(0, 12)
-    const response = await dispatch(req, env, requestId)
-    const path = new URL(req.url).pathname
-    response.headers.set('X-Request-Id', requestId)
-    response.headers.set('X-Content-Type-Options', 'nosniff')
-    response.headers.set('X-Frame-Options', 'DENY')
-    response.headers.set('Referrer-Policy', 'no-referrer')
-    if (path.startsWith('/api/') && !response.headers.has('Cache-Control')) {
-      response.headers.set('Cache-Control', 'no-store')
-    }
-    const origin = req.headers.get('Origin')
-    if (origin && isAllowedOrigin(origin)) {
-      response.headers.set('Access-Control-Allow-Origin', origin)
-      response.headers.append('Vary', 'Origin')
-    }
-    return response
+    const sizeErr = checkRequestBodyLimit(req)
+    const response = sizeErr ?? (await dispatch(req, env, requestId))
+    return applySecurityHeaders(req, response, requestId, isAllowedOrigin)
   },
 }
 

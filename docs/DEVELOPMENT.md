@@ -157,10 +157,11 @@ For progress, GET returns the snapshot and `updated_at`. PUT sends `{payload:{pr
 
 | Branch | Target | Workflow |
 |---|---|---|
-| `main` | `https://poliglotta.org` | [`.github/workflows/release.yml`](../.github/workflows/release.yml) (`semantic-release` + Pages `dist/`) |
+| `main` | `https://poliglotta.org` | [`.github/workflows/release.yml`](../.github/workflows/release.yml) (`semantic-release` + Pages `dist/` + pre-migration D1 → R2 EU snapshot) |
 | `dev` | `https://dev.poliglotta.org` | [`.github/workflows/deploy-dev.yml`](../.github/workflows/deploy-dev.yml) (Pages `dist/`) |
+| Daily cron (`03:15 UTC`) | Private R2 EU bucket | [`.github/workflows/d1-backup.yml`](../.github/workflows/d1-backup.yml) (verified D1 SQL export uploaded with `D1_BACKUP_R2_BUCKET` and optional `D1_BACKUP_R2_JURISDICTION=eu`) |
 
-Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` under GitHub **Settings → Secrets and variables → Actions → Repository secrets**. To bootstrap Pages custom domains and Cloudflare Access locally:
+Add `CLOUDFLARE_API_TOKEN` (with **Account → Workers R2 Storage: Edit** for backups), `CLOUDFLARE_ACCOUNT_ID`, `D1_BACKUP_R2_BUCKET`, and optional `D1_BACKUP_R2_JURISDICTION` (`eu`) under GitHub **Settings → Secrets and variables → Actions**, and `TOTP_ENCRYPTION_KEY` on the Cloudflare Worker to encrypt `user_totp.secret` at rest (`enc:v1:`). To bootstrap Pages custom domains and Cloudflare Access locally:
 
 ```bash
 cp .env.cloudflare.example .env.cloudflare
@@ -194,3 +195,6 @@ Run `node scripts/dev/tracker.mjs stale` to report obsolete explanation files an
 - Call `POST /api/admin/recompute-xp` as an administrator with an optional `force` flag. Pass each returned `next_cursor` as `cursor` on the next request until it is null. Each page scans at most five users. Retry IDs in `failed` separately using `user_id`.
 - `GET /api/leagues/stats` caches counts from eligible study snapshots for up to 24 hours. See [XP](XP.md) for the calculation and exclusions.
 - `npm run db:pull-cloud` replaces the private local simulation with a verified remote snapshot. Stop the local server and back up any local work first. This operation can bring personal data onto the machine. Keep it outside the repository and public build, and use synthetic fixtures for routine testing.
+- `node scripts/dev/export-d1-editorial.mjs` builds an offline, reviewable D1 → Git PR bundle/patch/checklist for approved editorial changes, translation drafts, and contributions.
+- Shared static assets (`shared-ui.<hash>.css`, `account.<hash>.js`, `placement-client.<hash>.js`, `studio.<hash>.css`) are minified via esbuild and emitted once with content hashes under `dist/assets/`; stale hashes are pruned on every build.
+- Cloud Worker internals: `apps/admin/src/lib/reputation-engine.ts` isolates XP/Elo/trust-chain persistence from HTTP handlers, `apps/admin/src/lib/security-headers.ts` centralizes security headers (`CSP`, `HSTS`, `Permissions-Policy`) and the `512 KiB` (`413`) request-body guard, and migration `0008_hot_query_indexes.sql` adds hot-query indexes plus bounded `prune_expired_elevations` cleanup.

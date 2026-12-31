@@ -782,3 +782,70 @@ test('hashes sessioni.token at rest, encrypts user_totp.secret when keyed, and e
 
   sql.close()
 })
+
+test('Worker enforces strict security headers, 413 Content-Length guard, and 0008 hot-query indexes/pruning', async () => {
+  const { sql, DB } = createTestDb()
+
+  // Security headers on HTTPS /api/health
+  const healthRes = await worker.fetch(new Request('https://staff.poliglotta.org/api/health'), { DB })
+  expect(healthRes.status).toBe(200)
+  expect(healthRes.headers.get('Content-Security-Policy')).toBe("default-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+  expect(healthRes.headers.get('Permissions-Policy')).toBe('camera=(), microphone=(), geolocation=()')
+  expect(healthRes.headers.get('Strict-Transport-Security')).toBe('max-age=31536000; includeSubDomains')
+  expect(healthRes.headers.get('Cache-Control')).toBe('no-store')
+
+  // 413 guard on oversized Content-Length, 400 on invalid Content-Length
+  const tooLarge = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Content-Length': String(600 * 1024) },
+      body: '{}',
+    }),
+    { DB },
+  )
+  expect(tooLarge.status).toBe(413)
+
+  const invalidLen = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Content-Length': 'abc' },
+      body: '{}',
+    }),
+    { DB },
+  )
+  expect(invalidLen.status).toBe(400)
+
+  // Verify migration 0008 indexes exist in sqlite_master
+  const indexNames = new Set(
+    (sql.prepare("SELECT name FROM sqlite_master WHERE type='index'").all() as Array<{ name: string }>).map((r) => r.name),
+  )
+  for (const idx of [
+    'proposte_status_created',
+    'proposte_user_status',
+    'inviti_creator_used',
+    'editorial_changes_status_created',
+    'editorial_changes_record_status',
+    'translation_drafts_status_created',
+    'translation_drafts_change',
+    'teacher_verdicts_teacher',
+    'admin_elevated_sessions_expiry',
+  ]) {
+    expect(indexNames.has(idx), `missing index ${idx}`).toBe(true)
+  }
+
+  // Verify prune_expired_elevations trigger removes expired rows on insert
+  sql
+    .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES ('u-elev', 'elev@example.org', 's:h', 'admin', 1, '2026-01-01T00:00:00.000Z')")
+    .run()
+  sql.prepare("INSERT INTO sessioni (token, user_id, expires_at) VALUES ('tok-elev-exp', 'u-elev', '2099-01-01T00:00:00.000Z')").run()
+  sql.prepare("INSERT INTO sessioni (token, user_id, expires_at) VALUES ('tok-elev-new', 'u-elev', '2099-01-01T00:00:00.000Z')").run()
+  sql.prepare("INSERT INTO admin_elevations (nonce, session_token, user_id, expires_at) VALUES ('n-exp', 'tok-elev-exp', 'u-elev', '2000-01-01T00:00:00.000Z')").run()
+  sql.prepare("INSERT INTO admin_elevated_sessions (session_token, verified_email, verified_at, expires_at) VALUES ('tok-elev-exp', 'elev@example.org', '2000-01-01T00:00:00.000Z', '2000-01-01T00:00:00.000Z')").run()
+  sql.prepare("INSERT INTO admin_elevations (nonce, session_token, user_id, expires_at) VALUES ('n-new', 'tok-elev-new', 'u-elev', '2099-01-01T00:00:00.000Z')").run()
+
+  expect(sql.prepare("SELECT count(*) AS n FROM admin_elevations WHERE nonce='n-exp'").get()).toEqual({ n: 0 })
+  expect(sql.prepare("SELECT count(*) AS n FROM admin_elevated_sessions WHERE session_token='tok-elev-exp'").get()).toEqual({ n: 0 })
+  expect(sql.prepare("SELECT count(*) AS n FROM admin_elevations WHERE nonce='n-new'").get()).toEqual({ n: 1 })
+
+  sql.close()
+})

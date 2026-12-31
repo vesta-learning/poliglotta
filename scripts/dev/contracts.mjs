@@ -44,7 +44,7 @@ const dbHash=fingerprints([...admin,'apps/admin/schema.sql',...migrations.map(n=
   'scripts/studio/local-schema.mjs','scripts/studio/admin-server.mjs','scripts/ui/account.js','scripts/ui/storage.js',
   'packages/core/src/progress-bitmap.ts','scripts/dev/editorial-index.mjs','scripts/dev/tracker.mjs'])
 const xpHash=fingerprints(['packages/core/src/reputation.ts','scripts/dev/study-catalog.mjs','apps/admin/src/index.ts',
-  'apps/admin/src/lib/http.ts','scripts/dev/leagues-page.mjs',...admin.filter(x=>/routes\/(users|agent|translations|contributions|reputation)\.ts$/.test(x))])
+  'apps/admin/src/lib/http.ts','apps/admin/src/lib/reputation-engine.ts','scripts/dev/leagues-page.mjs',...admin.filter(x=>/routes\/(users|agent|translations|contributions|reputation)\.ts$/.test(x))])
 update('docs/DATABASE.md','## Inventario generato\n\n`PKn` indica la posizione nella chiave primaria, `!` il vincolo NOT NULL esplicito. Vincoli CHECK, riferimenti, indici e trigger sono nello [schema](../apps/admin/schema.sql).\n\nImpronta delle sorgenti controllate `'+dbHash+'`.\n\nMigrazioni confrontate con lo schema da zero — '+migrations.join(', ')+'.\n\n### D1'+table(db)+'\n\n### Tracker pubblico'+table(tracker)+'\n\n### Download per corso'+table(downloads))
 update('docs/XP.md','## Controllo automatico\n\nImpronta dei file di calcolo e delle rotte sorvegliate `'+xpHash+'`. Il catalogo degli ID è controllato contro Studio da `npm run tracker:check`.')
 for(const conn of [db,replay,tracker,downloads,de])conn.close()

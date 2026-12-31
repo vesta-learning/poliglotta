@@ -203,8 +203,14 @@ describe('architectural contracts and invariants', () => {
 
     const adminIndex = read('apps/admin/src/index.ts')
     expect(adminIndex).toContain("path === '/api/health'")
-    expect(adminIndex).toContain('X-Content-Type-Options')
+    expect(adminIndex).toContain('applySecurityHeaders(')
+    expect(adminIndex).toContain('checkRequestBodyLimit(')
     expect(adminIndex).toContain('checkRateLimit(')
+
+    const secHeaders = read('apps/admin/src/lib/security-headers.ts')
+    expect(secHeaders).toContain('X-Content-Type-Options')
+    expect(secHeaders).toContain('Strict-Transport-Security')
+    expect(secHeaders).toContain('Content-Security-Policy')
 
     const account = read('scripts/ui/account.js')
     expect(account).toContain('poliglotta:progress')

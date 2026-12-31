@@ -8,7 +8,7 @@ import {LOGO_INNER} from '../ui/brand.mjs'
 import {getCourseMeta} from '../ui/courses.mjs'
 import {buildSiteFooterLinks, escapeHtml, renderFooterHtml} from '../ui/html.mjs'
 import {renderStaticPage} from '../ui/page-shell.mjs'
-import {emitHashedAsset, readSharedUiCss} from '../ui/assets.mjs'
+import {emitHashedAsset, emitMinifiedJsAsset, minifyCssInline, readSharedUiCss} from '../ui/assets.mjs'
 import { text } from 'node:stream/consumers'
 // Local, isolated review build. Never place this output under apps/site.
 import {privateDir} from './private.mjs'
@@ -226,7 +226,8 @@ if (process.argv.includes('--editorial-inventory')) {
 await mkdir('dist', {recursive:true})
 const {outputFiles} = await build({entryPoints:['scripts/studio/client.js'], bundle:true, write:false, minifyWhitespace:true})
 const portal = await build({entryPoints:['scripts/studio/portal.js'],bundle:true,write:false})
-const studioCss = [await readSharedUiCss('.'), await read('scripts/studio/studio.css')].join('\n')
+const studioCssRaw = [await readSharedUiCss('.'), await read('scripts/studio/studio.css')].join('\n')
+const studioCss = await minifyCssInline(studioCssRaw)
 const themeInit = (await read('scripts/ui/theme-init.js')).trim()
 const accountClient = await read('scripts/ui/account.js')
 const portalCss = await read('scripts/studio/portal.css')
@@ -237,21 +238,10 @@ const studioCssFile = 'studio.' + cssHash + '.css'
 const studioJsFile = 'studio-client.' + jsHash + '.js'
 const studioDataFiles = new Map()
 const vocabularyAssets = new Map()
-const accountMinified = (await build({
-  entryPoints: ['scripts/ui/account.js'],
-  bundle: false,
-  minifyWhitespace: true,
-  write: false,
-})).outputFiles[0].text
-const accountHash = createHash('sha256').update(accountMinified).digest('hex').slice(0, 12)
-const accountAssetFile = 'account.' + accountHash + '.js'
+await rm('dist/assets', { recursive: true, force: true })
 await mkdir('dist/assets', { recursive: true })
-for (const entry of await readdir('dist/assets')) {
-  if ((/^studio(?:-client|-data|-vocabulary|-explain-[a-z0-9-]+)?\.[a-f0-9]+\.(?:css|js|json)$/.test(entry) && entry !== studioCssFile && entry !== studioJsFile) || (/^account\.[a-f0-9]+\.js$/.test(entry) && entry !== accountAssetFile)) {
-    await rm('dist/assets/' + entry, { force: true })
-  }
-}
-for (const [name, content] of [[studioCssFile, studioCss], [studioJsFile, studioClientBundle], [accountAssetFile, accountMinified]]) {
+const accountAssetFile = await emitMinifiedJsAsset('.', 'account', accountClient)
+for (const [name, content] of [[studioCssFile, studioCss], [studioJsFile, studioClientBundle]]) {
   const tmp = 'dist/assets/' + name + '.' + process.pid + '.tmp'
   await writeFile(tmp, content)
   await rename(tmp, 'dist/assets/' + name)
@@ -606,7 +596,9 @@ async function placement(course,name,bank,size,written=0,rules=[]){
     accent: '#ffa588',
   })
   const page=applyOgMeta(
-    template.replace('<body>','<body class="placement">')
+    pageHtml.replace('<body>','<body class="placement">')
+      .replace('<style>/*CSS*/</style>',()=>`<link rel="stylesheet" href="../../assets/${studioCssFile}">`)
+      .replace('/*THEME*/',()=>themeInit)
       .replace('Poliglotta · English A1','Poliglotta · '+name)
       .replace(/<nav class="course-path">[\s\S]*?<\/header>/,()=>'<span aria-hidden="true">/</span><a href="../index.html">'+name+'</a></header>')
       .replace('/*DATA*/',()=>JSON.stringify(payload).replaceAll('<','\\u003c'))
@@ -702,7 +694,8 @@ await writeFile(
     '  X-Frame-Options: DENY\n' +
     '  Referrer-Policy: strict-origin-when-cross-origin\n' +
     '  Permissions-Policy: camera=(), microphone=(), geolocation=()\n' +
-    '  Content-Security-Policy: default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https:; font-src \'self\' data:; connect-src \'self\' https:; frame-ancestors \'none\'; base-uri \'self\'; object-src \'none\'\n' +
+    '  Strict-Transport-Security: max-age=31536000; includeSubDomains\n' +
+    '  Content-Security-Policy: default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https:; font-src \'self\' data:; connect-src \'self\' https:; frame-ancestors \'none\'; base-uri \'self\'; form-action \'self\'; object-src \'none\'\n' +
     '/downloads/review-index.json\n  Access-Control-Allow-Origin: *\n' +
     '/downloads/exercise-index.json\n  Access-Control-Allow-Origin: *\n' +
     '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n',

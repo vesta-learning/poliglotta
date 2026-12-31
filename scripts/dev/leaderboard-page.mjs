@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { build } from 'esbuild'
 import { renderStaticPage } from '../ui/page-shell.mjs'
-import { emitHashedAsset } from '../ui/assets.mjs'
+import { emitHashedAsset, emitMinifiedJsAsset } from '../ui/assets.mjs'
 
 const PAGE_CSS = `
 .lb-wrap { max-width: 56rem; margin: 0 auto; padding: 1.5rem 0 3rem; display: grid; gap: 1.5rem; }
@@ -54,7 +54,7 @@ export async function exportLeaderboardPage(root = '.') {
   })
   const accountJs = await readFile(join(baseDir, 'scripts/ui/account.js'), 'utf8')
   const pageAsset = await emitHashedAsset(baseDir, 'leaderboard-page', bundled.outputFiles[0].text, 'js')
-  const accountAsset = await emitHashedAsset(baseDir, 'account', accountJs, 'js')
+  const accountAsset = await emitMinifiedJsAsset(baseDir, 'account', accountJs)
   const html = await renderStaticPage({
     baseDir,
     title: 'Poliglotta · Classifiche',

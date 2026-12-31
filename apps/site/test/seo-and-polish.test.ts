@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { extractMarkdownSources } from '../../../scripts/studio/rich-content.js'
 
@@ -107,13 +107,33 @@ describe('SEO artifacts, landing isolation, GDPR notice, and 15-locale rich cont
     expect(readFileSync('dist/dashboard/index.html', 'utf8')).toMatch(/src="\.\.\/assets\/staff-page\.[a-f0-9]{12}\.js" defer/)
     expect(readFileSync('dist/leaderboard/index.html', 'utf8')).toMatch(/src="\.\.\/assets\/leaderboard-page\.[a-f0-9]{12}\.js" defer/)
     expect(readFileSync('dist/en/placement/index.html', 'utf8')).toMatch(/src="\.\.\/\.\.\/assets\/placement-client\.[a-f0-9]{12}\.js" defer/)
-    expect(readFileSync('dist/account/index.html', 'utf8').length).toBeLessThan(145_000)
-    expect(readFileSync('dist/dashboard/index.html', 'utf8').length).toBeLessThan(140_000)
-    expect(readFileSync('dist/leaderboard/index.html', 'utf8').length).toBeLessThan(130_000)
-    expect(readFileSync('dist/en/placement/index.html', 'utf8').length).toBeLessThan(720_000)
+
+    for (const page of [
+      'dist/index.html',
+      'dist/en/index.html',
+      'dist/de/index.html',
+      'dist/teachers/index.html',
+      'dist/account/index.html',
+      'dist/dashboard/index.html',
+      'dist/downloads/index.html',
+    ]) {
+      expect(readFileSync(page, 'utf8'), `${page} shared-ui CSS`).toMatch(/href="[^"]*assets\/shared-ui\.[a-f0-9]{12}\.css"/)
+    }
+
+    const assetEntries = readdirSync('dist/assets')
+    expect(assetEntries.filter((f) => /^account\.[a-f0-9]{12}\.js$/.test(f))).toHaveLength(1)
+    expect(assetEntries.filter((f) => /^shared-ui\.[a-f0-9]{12}\.css$/.test(f))).toHaveLength(1)
+
+    expect(readFileSync('dist/index.html', 'utf8').length).toBeLessThan(90_000)
+    expect(readFileSync('dist/account/index.html', 'utf8').length).toBeLessThan(80_000)
+    expect(readFileSync('dist/dashboard/index.html', 'utf8').length).toBeLessThan(75_000)
+    expect(readFileSync('dist/leaderboard/index.html', 'utf8').length).toBeLessThan(65_000)
+    expect(readFileSync('dist/en/placement/index.html', 'utf8').length).toBeLessThan(560_000)
 
     const headers = readFileSync('dist/_headers', 'utf8')
     expect(headers).not.toContain('interest-cohort=()')
     expect(headers).toContain('Permissions-Policy: camera=(), microphone=(), geolocation=()')
+    expect(headers).toContain('Strict-Transport-Security: max-age=31536000; includeSubDomains')
+    expect(headers).toContain("form-action 'self'")
   })
 })

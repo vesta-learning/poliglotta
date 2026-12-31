@@ -7,7 +7,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { fileURLToPath } from 'node:url'
 import { LOGO_INNER } from '../ui/brand.mjs'
 import { buildSiteFooterLinks, escapeHtml, ICONS, renderFooterHtml } from '../ui/html.mjs'
-import { readSharedUiCss } from '../ui/assets.mjs'
+import { emitMinifiedCssAsset, minifyCssInline, readSharedUiCss } from '../ui/assets.mjs'
 import { DOWNLOAD_LANGUAGE_SCRIPT } from './downloads-language.mjs'
 import { THEME_TOGGLE_SCRIPT } from '../ui/page-shell.mjs'
 
@@ -535,6 +535,7 @@ async function fileEntry(outDir, filename, format, scope, lessonsCount, recordsC
 
 function renderDownloadsPage({
   css,
+  sharedCssFile = '',
   pageCss = '',
   themeInit,
   manifest,
@@ -771,7 +772,8 @@ ORDER BY level;`
   <meta property="og:description" content="${escapeHtml(pageDesc)}">
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
   <link rel="icon" type="image/svg+xml" href="${escapeHtml(rootPrefix)}/favicon.svg">
-  <style>${css}\n${pageCss}</style>
+  ${sharedCssFile ? `<link rel="stylesheet" href="${escapeHtml(rootPrefix)}/assets/${escapeHtml(sharedCssFile)}">` : ''}
+  <style>${css}${pageCss ? `\n${pageCss}` : ''}</style>
   <script>${themeInit}</script>
 </head>
 <body>
@@ -963,10 +965,12 @@ export async function exportDatasets(root = '.') {
   await writeJsonAtomic(join(outDir, 'manifest.json'), manifest)
 
   const readUi = (file) => readFile(join(baseDir, 'scripts/ui', file), 'utf8')
-  const css = [await readSharedUiCss(baseDir), await readUi('code-preview.css')].join('\n')
-  const pageCss = await readFile(join(baseDir, 'scripts/dev/downloads.css'), 'utf8')
+  const sharedCss = await readSharedUiCss(baseDir)
+  const sharedCssFile = await emitMinifiedCssAsset(baseDir, 'shared-ui', sharedCss)
+  const css = await minifyCssInline(await readUi('code-preview.css'))
+  const pageCss = await minifyCssInline(await readFile(join(baseDir, 'scripts/dev/downloads.css'), 'utf8'))
   const themeInit = [await readUi('theme-init.js'), await readUi('select-menu.js')].join(';\n')
-  const html = renderDownloadsPage({ css, pageCss, themeInit, manifest, allStats: allBundle.stats })
+  const html = renderDownloadsPage({ css, sharedCssFile, pageCss, themeInit, manifest, allStats: allBundle.stats })
   await writeTextAtomic(join(outDir, 'index.html'), html)
 
   const germanDir = join(outDir, 'de')
@@ -1074,6 +1078,7 @@ export async function exportDatasets(root = '.') {
   await writeJsonAtomic(join(germanDir, 'manifest.json'), deManifest)
   const deHtml = renderDownloadsPage({
     css,
+    sharedCssFile,
     pageCss,
     themeInit,
     manifest: deManifest,

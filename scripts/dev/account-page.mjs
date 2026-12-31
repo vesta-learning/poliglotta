@@ -6,7 +6,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { build } from 'esbuild'
 import { renderStaticPage } from '../ui/page-shell.mjs'
-import { emitHashedAsset } from '../ui/assets.mjs'
+import { emitHashedAsset, emitMinifiedJsAsset } from '../ui/assets.mjs'
 
 const PAGE_CSS = `
 .ac-auth-shell { max-width: 30rem; margin: 1.5rem auto 2.5rem; display: grid; gap: 1rem; }
@@ -182,7 +182,7 @@ export async function exportAccountPage(root = '.') {
   })
   const accountJs = await readFile(join(baseDir, 'scripts/ui/account.js'), 'utf8')
   const pageAsset = await emitHashedAsset(baseDir, 'account-page', bundled.outputFiles[0].text, 'js')
-  const accountAsset = await emitHashedAsset(baseDir, 'account', accountJs, 'js')
+  const accountAsset = await emitMinifiedJsAsset(baseDir, 'account', accountJs)
   const html = await renderStaticPage({
     baseDir,
     title: 'Poliglotta · Area privata',
