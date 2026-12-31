@@ -85,6 +85,6 @@ describe('CycloneDX SBOM generator & lockfile hygiene', () => {
     expect(wf).toContain('cron:')
     expect(wf).toContain('scripts/dev/generate-sbom.mjs --check')
     expect(wf).toContain('npm audit --audit-level=high --omit=dev')
-    expect(wf).toContain('upload-artifact@v4')
+    expect(wf).toContain('upload-artifact@v7')
   })
 })
