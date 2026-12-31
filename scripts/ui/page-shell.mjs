@@ -18,6 +18,9 @@ export async function renderStaticPage({
   baseDir,
   lang = 'it',
   title,
+  description = '',
+  canonicalPath = '',
+  noindex = false,
   crumb,
   crumbs,
   headerRightHtml = '',
@@ -27,6 +30,7 @@ export async function renderStaticPage({
   headMeta = '',
   bodyHtml,
   extraScript = '',
+  externalScripts = [],
   footerOpts = {},
 }) {
   const sharedCss = await readSharedUiCss(baseDir)
@@ -50,6 +54,24 @@ export async function renderStaticPage({
       }).join('')}</span>`
     : `<span class="crumb" aria-hidden="true">/</span>\n    <span class="crumb-current" aria-current="page">${escapeHtml(crumb)}</span>`
 
+  const seoTags = []
+  if (noindex) seoTags.push('<meta name="robots" content="noindex">')
+  if (description) {
+    const descEsc = escapeHtml(description)
+    seoTags.push(`<meta name="description" content="${descEsc}">`)
+    seoTags.push(`<meta property="og:description" content="${descEsc}">`)
+    seoTags.push(`<meta name="twitter:description" content="${descEsc}">`)
+  }
+  if (canonicalPath) {
+    const canonicalUrl = `https://poliglotta.org${canonicalPath}`
+    seoTags.push(`<link rel="canonical" href="${escapeHtml(canonicalUrl)}">`)
+    seoTags.push(`<meta property="og:url" content="${escapeHtml(canonicalUrl)}">`)
+  }
+  const seoHeadHtml = seoTags.join('\n  ')
+  const externalScriptsHtml = externalScripts
+    .map((src) => `\n  <script src="${escapeHtml(src)}" defer></script>`)
+    .join('')
+
   return `<!doctype html>
 <html lang="${escapeHtml(lang)}" data-theme="night">
 <head>
@@ -57,6 +79,7 @@ export async function renderStaticPage({
   ${headMeta}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
+  ${seoHeadHtml}
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Poliglotta">
@@ -81,7 +104,7 @@ export async function renderStaticPage({
     ${bodyHtml}
   </main>
   ${renderFooterHtml({ links: buildSiteFooterLinks(rootPrefix, footerOpts), rootPrefix, avatarSrc: footerOpts.avatarSrc || '' })}
-  <script>${scriptBody}</script>
+  <script>${scriptBody}</script>${externalScriptsHtml}
 </body>
 </html>
 `

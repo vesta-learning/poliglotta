@@ -85,6 +85,8 @@ export async function exportTeachersPage(root = '.') {
   const html = await renderStaticPage({
     baseDir,
     title: TEACHERS_I18N.it.pageTitle,
+    description: 'Collabora come docente o revisore linguistico su Poliglotta: linee guida editoriali, accordo CC BY 4.0 e strumenti online di revisione.',
+    canonicalPath: '/teachers/',
     crumb: TEACHERS_I18N.it.crumb,
     rootPrefix: '..',
     pageCss: PAGE_CSS,

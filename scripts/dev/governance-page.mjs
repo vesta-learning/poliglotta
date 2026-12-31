@@ -199,6 +199,8 @@ export async function exportGovernancePage(root = '.') {
   const html = await renderStaticPage({
     baseDir,
     title: GOVERNANCE_I18N.it.pageTitle,
+    description: 'Standard editoriale, metriche live di revisione, fonti verificabili e governance aperta di Poliglotta.',
+    canonicalPath: '/governance/',
     crumb: GOVERNANCE_I18N.it.crumb,
     rootPrefix: '..',
     pageCss: PAGE_CSS,

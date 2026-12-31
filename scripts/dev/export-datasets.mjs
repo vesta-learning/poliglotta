@@ -755,12 +755,21 @@ ORDER BY level;`
     .join('\n        ')
 
 
+  const canonicalPath = course === 'en' ? '/downloads/' : `/downloads/${course}/`
+  const canonicalUrl = `https://poliglotta.org${canonicalPath}`
+  const pageDesc = `Open ${courseTitle} dataset downloads (JSON, CSV, SQLite 3, gzip) from Poliglotta under CC BY 4.0.`
+
   return `<!doctype html>
 <html lang="en" data-theme="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Poliglotta · ${escapeHtml(courseTitle)} Downloads &amp; Open Dataset</title>
+  <meta name="description" content="${escapeHtml(pageDesc)}">
+  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  <meta property="og:title" content="Poliglotta · ${escapeHtml(courseTitle)} Downloads &amp; Open Dataset">
+  <meta property="og:description" content="${escapeHtml(pageDesc)}">
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
   <link rel="icon" type="image/svg+xml" href="${escapeHtml(rootPrefix)}/favicon.svg">
   <style>${css}\n${pageCss}</style>
   <script>${themeInit}</script>

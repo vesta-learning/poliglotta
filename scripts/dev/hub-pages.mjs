@@ -298,6 +298,8 @@ export async function exportHubPages(root = '.') {
     await renderStaticPage({
       baseDir,
       title: PROJECT_I18N.it.pageTitle,
+      description: 'Esplora il progetto Poliglotta: manifesto, roadmap pubblica, governance editoriale e licenze aperte.',
+      canonicalPath: '/project/',
       crumbs: [{ label: PROJECT_I18N.it.crumb }],
       rootPrefix: '..',
       pageCss: HUB_CSS,
@@ -318,6 +320,8 @@ export async function exportHubPages(root = '.') {
     await renderStaticPage({
       baseDir,
       title: RESOURCES_I18N.it.pageTitle,
+      description: 'Risorse aperte di Poliglotta: dataset scaricabili JSON/SQLite, API, guida ai contributi ed esportazione Anki.',
+      canonicalPath: '/resources/',
       crumbs: [{ label: RESOURCES_I18N.it.crumb }],
       rootPrefix: '..',
       pageCss: HUB_CSS,
@@ -338,6 +342,8 @@ export async function exportHubPages(root = '.') {
     await renderStaticPage({
       baseDir,
       title: RULES_I18N.it.pageTitle,
+      description: 'Regole della community, informativa privacy GDPR, basi giuridiche, tempi di conservazione e diritti dell’utente su Poliglotta.',
+      canonicalPath: '/rules/',
       crumbs: [{ label: RULES_I18N.it.crumb }],
       rootPrefix: '..',
       pageCss: HUB_CSS,

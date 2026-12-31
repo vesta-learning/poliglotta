@@ -634,6 +634,8 @@ GET  /api/contrib/submissions?mine=1</code></pre>
   const html = await renderStaticPage({
     baseDir,
     title: 'Poliglotta · Contribuisci',
+    description: 'Guida ai contributi su Poliglotta: segnala errori, proponi traduzioni o miglioramenti alle lezioni e invia Pull Request aperte.',
+    canonicalPath: '/contribute/',
     crumb: contributeCopy.it[0],
     pageCss: css,
     extraCssFiles: ['scripts/ui/code-preview.css'],

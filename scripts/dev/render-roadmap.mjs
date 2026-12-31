@@ -744,6 +744,8 @@ export async function exportRoadmap(root = '.') {
   const html = await renderStaticPage({
     baseDir,
     title: 'Poliglotta · Roadmap & Kanban',
+    description: 'Roadmap pubblica e bacheca Kanban di Poliglotta: stato dei corsi, revisione editoriale, traduzioni e priorità infrastrutturali.',
+    canonicalPath: '/roadmap/',
     crumb: 'Roadmap',
     rootPrefix: '..',
     headMeta: `<meta name="date" content="${escapeHtml(updated)}">`,

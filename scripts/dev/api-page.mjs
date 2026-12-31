@@ -314,6 +314,8 @@ node scripts/dev/translation-agent.mjs submit-contrib &lt; drafts.json</code></p
   const html = await renderStaticPage({
     baseDir,
     title: t.pageTitle,
+    description: 'Documentazione API di Poliglotta per contributori e strumenti automatici di revisione e traduzione con token con ambito limitato.',
+    canonicalPath: '/api/',
     crumb: t.crumb,
     rootPrefix: '..',
     pageCss: PAGE_CSS,

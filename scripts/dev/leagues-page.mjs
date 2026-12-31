@@ -508,6 +508,8 @@ export async function exportLeaguesPage(root = '.') {
   const html = await renderStaticPage({
     baseDir,
     title: t.pageTitle,
+    description: 'Leghe e livelli di studio su Poliglotta: come funzionano i punti di apprendimento e revisione, senza pubblicità né manipolazioni.',
+    canonicalPath: '/leagues/',
     crumb: t.crumb,
     rootPrefix: '..',
     pageCss: PAGE_CSS,

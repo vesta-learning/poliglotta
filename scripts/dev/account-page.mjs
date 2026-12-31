@@ -6,6 +6,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { build } from 'esbuild'
 import { renderStaticPage } from '../ui/page-shell.mjs'
+import { emitHashedAsset } from '../ui/assets.mjs'
 
 const PAGE_CSS = `
 .ac-auth-shell { max-width: 30rem; margin: 1.5rem auto 2.5rem; display: grid; gap: 1rem; }
@@ -180,16 +181,20 @@ export async function exportAccountPage(root = '.') {
     write: false,
   })
   const accountJs = await readFile(join(baseDir, 'scripts/ui/account.js'), 'utf8')
-  const extraScript = (bundled.outputFiles[0].text + '\n' + accountJs).replaceAll('</script', '<\\/script')
+  const pageAsset = await emitHashedAsset(baseDir, 'account-page', bundled.outputFiles[0].text, 'js')
+  const accountAsset = await emitHashedAsset(baseDir, 'account', accountJs, 'js')
   const html = await renderStaticPage({
     baseDir,
     title: 'Poliglotta · Area privata',
+    description: 'Gestisci il tuo profilo Poliglotta, la sincronizzazione opzionale, la sicurezza 2FA e i token personali.',
+    canonicalPath: '/account/',
+    noindex: true,
     crumb: 'Area privata',
     headerRightHtml: '<div class="dash-header-end" id="dash-header-end"><a class="dash-header-btn is-home" id="dash-home-link" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home page</span></a></div>',
     rootPrefix: '..',
     pageCss: PAGE_CSS,
-    bodyHtml: '<div id="account-page-root" data-localized-page></div>',
-    extraScript,
+    bodyHtml: '<div id="account-page-root" data-localized-page><h1 class="sr-only">Area privata</h1></div>',
+    externalScripts: [`../assets/${pageAsset}`, `../assets/${accountAsset}`],
   })
   await writeFile(join(outDir, 'index.html'), html)
 }

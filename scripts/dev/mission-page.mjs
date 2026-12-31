@@ -174,6 +174,8 @@ export async function exportMissionPage(root = '.') {
   const html = await renderStaticPage({
     baseDir,
     title: text.title,
+    description: 'Manifesto di Poliglotta: apprendimento linguistico aperto, revisionato da docenti umani, gratuito e rispettoso della privacy.',
+    canonicalPath: '/mission/',
     crumb: 'Manifesto',
     rootPrefix: '..',
     pageCss: PAGE_CSS,
@@ -193,6 +195,8 @@ export async function exportMissionPage(root = '.') {
   const licenseHtml = await renderStaticPage({
     baseDir,
     title: text.licenses,
+    description: 'Licenze aperte di Poliglotta: software MIT, contenuti e dataset didattici CC BY 4.0 con attribuzione verificabile.',
+    canonicalPath: '/licenses/',
     crumb: text.licenseCrumb,
     rootPrefix: '..',
     pageCss: PAGE_CSS,

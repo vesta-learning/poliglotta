@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { build } from 'esbuild'
 import { renderStaticPage } from '../ui/page-shell.mjs'
+import { emitHashedAsset } from '../ui/assets.mjs'
 
 const PAGE_CSS = `
 .lb-wrap { max-width: 56rem; margin: 0 auto; padding: 1.5rem 0 3rem; display: grid; gap: 1.5rem; }
@@ -52,16 +53,19 @@ export async function exportLeaderboardPage(root = '.') {
     write: false,
   })
   const accountJs = await readFile(join(baseDir, 'scripts/ui/account.js'), 'utf8')
-  const extraScript = (bundled.outputFiles[0].text + '\n' + accountJs).replaceAll('</script', '<\\/script')
+  const pageAsset = await emitHashedAsset(baseDir, 'leaderboard-page', bundled.outputFiles[0].text, 'js')
+  const accountAsset = await emitHashedAsset(baseDir, 'account', accountJs, 'js')
   const html = await renderStaticPage({
     baseDir,
     title: 'Poliglotta · Classifiche',
+    description: 'Classifiche pubbliche opzionali della community Poliglotta per studio, contributi e revisioni linguistiche.',
+    canonicalPath: '/leaderboard/',
     crumb: 'Classifiche',
     headerRightHtml: '<div class="dash-header-end" id="dash-header-end"></div>',
     rootPrefix: '..',
     pageCss: PAGE_CSS,
-    bodyHtml: '<div id="leaderboard-root" class="lb-wrap" data-localized-page></div>',
-    extraScript,
+    bodyHtml: '<div id="leaderboard-root" class="lb-wrap" data-localized-page><h1 class="sr-only">Classifiche</h1></div>',
+    externalScripts: [`../assets/${pageAsset}`, `../assets/${accountAsset}`],
   })
   await writeFile(join(outDir, 'index.html'), html)
 }

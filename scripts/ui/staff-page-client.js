@@ -473,6 +473,18 @@ if (root) {
     chapterSel.id = 'review-chapter'
     const allChOpt = el(chapterSel, 'option', t('allChapters'))
     allChOpt.value = ''
+    const qualityLbl = el(filterRow, 'label', t('qualityFilterLabel'))
+    const qualitySel = el(qualityLbl, 'select')
+    qualitySel.id = 'review-quality'
+    for (const [val, key] of [
+      ['all', 'qualityAll'],
+      ['unreviewed', 'qualityUnreviewed'],
+      ['generic_source', 'qualityGenericSource'],
+      ['missing_distractor', 'qualityMissingDistractor'],
+    ]) {
+      const opt = el(qualitySel, 'option', t(key))
+      opt.value = val
+    }
     const kindLbl = el(filterRow, 'label', '')
     const kindSel = el(kindLbl, 'select')
     for (const [val, txt] of [
@@ -837,16 +849,43 @@ if (root) {
       }
     }
 
+    function matchesQualityFilter(item, qFilter) {
+      if (!qFilter || qFilter === 'all') return true
+      const id = item.record_id || item.id || ''
+      if (qFilter === 'unreviewed') {
+        const cached = verdictCache.get(id)
+        const vCount = cached ? Number(cached.verdicts_count || 0) : Number(item.correct_verdicts || 0) + Number(item.wrong_verdicts || 0)
+        return vCount === 0
+      }
+      if (qFilter === 'generic_source') {
+        if (item.kind !== 'lesson') return false
+        const urls = extractHttpsUrls((item.body_it || '') + '\n' + (item.body_en || ''))
+        return urls.length === 0 || urls.every((u) => GENERIC_SOURCE_URLS.has(u))
+      }
+      if (qFilter === 'missing_distractor') {
+        if (!Array.isArray(item.options) || item.options.length <= 2) return false
+        const distMap = item.distractors && typeof item.distractors === 'object' ? item.distractors : {}
+        const wrongNotes = item.options
+          .map((_, idx) => (idx === item.answer ? null : String(distMap[String(idx)] || distMap[idx] || '').trim()))
+          .filter((v) => v !== null)
+        if (wrongNotes.some((v) => !v)) return true
+        return wrongNotes.length > 1 && new Set(wrongNotes).size === 1
+      }
+      return true
+    }
+
     function renderListRows(items) {
       list.replaceChildren()
       const q = searchInp.value.trim().toLowerCase()
       const kind = kindSel.value
       const lvl = levelSel.value.toUpperCase()
       const ch = chapterSel.value
+      const qualityFilter = qualitySel.value
       filteredRecords = items.filter((it) => {
         if (lvl && String(it.level || '').toUpperCase() !== lvl) return false
         if (ch && String(it.chapter || '') !== ch) return false
         if (kind && it.kind && it.kind !== kind) return false
+        if (!matchesQualityFilter(it, qualityFilter)) return false
         if (q) {
           const hay = [it.record_id, it.slug, it.title_it, it.title_en, it.prompt, it.chapter].join(' ').toLowerCase()
           if (!hay.includes(q)) return false
@@ -959,15 +998,26 @@ if (root) {
     courseSel.onchange = load
     levelSel.onchange = load
     const applyFiltersAndFetch = () => {
+      const targetPool = loadedRecords.filter((it) => {
+        const lvl = levelSel.value.toUpperCase()
+        const ch = chapterSel.value
+        const kind = kindSel.value
+        if (lvl && String(it.level || '').toUpperCase() !== lvl) return false
+        if (ch && String(it.chapter || '') !== ch) return false
+        if (kind && it.kind && it.kind !== kind) return false
+        return true
+      })
       renderListRows(loadedRecords)
-      if (mode === 'browse' && filteredRecords.length) {
-        const chunk = filteredRecords.slice(0, 100).map((it) => it.record_id)
+      if (mode === 'browse') {
+        const basis = qualitySel.value === 'unreviewed' ? targetPool : filteredRecords
+        const chunk = basis.slice(0, 100).map((it) => it.record_id)
         if (chunk.some((id) => id && !verdictCache.has(id))) {
           fetchBatchConfidence(chunk).then(() => renderListRows(loadedRecords))
         }
       }
     }
     chapterSel.onchange = applyFiltersAndFetch
+    qualitySel.onchange = applyFiltersAndFetch
     kindSel.onchange = applyFiltersAndFetch
     searchInp.oninput = () => renderListRows(loadedRecords)
     load()

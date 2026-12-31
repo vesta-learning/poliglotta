@@ -78,4 +78,42 @@ describe('SEO artifacts, landing isolation, GDPR notice, and 15-locale rich cont
     expect(extractMarkdownSources('## 出典\n- [CEFR](https://www.coe.int) — A1')).toHaveLength(1)
     expect(extractMarkdownSources('## 来源\n- [CEFR](https://www.coe.int) — A1')).toHaveLength(1)
   })
+
+  it('ships universal SEO metadata, noindex gates, externalized heavy bundles, and clean Permissions-Policy', () => {
+    for (const [page, canonical] of [
+      ['dist/teachers/index.html', 'https://poliglotta.org/teachers/'],
+      ['dist/governance/index.html', 'https://poliglotta.org/governance/'],
+      ['dist/mission/index.html', 'https://poliglotta.org/mission/'],
+      ['dist/rules/index.html', 'https://poliglotta.org/rules/'],
+      ['dist/downloads/index.html', 'https://poliglotta.org/downloads/'],
+      ['dist/contribute/index.html', 'https://poliglotta.org/contribute/'],
+      ['dist/accessibility/index.html', 'https://poliglotta.org/accessibility/'],
+      ['dist/roadmap/index.html', 'https://poliglotta.org/roadmap/'],
+      ['dist/anki-guide/index.html', 'https://poliglotta.org/anki-guide/'],
+      ['dist/api/index.html', 'https://poliglotta.org/api/'],
+      ['dist/leaderboard/index.html', 'https://poliglotta.org/leaderboard/'],
+      ['dist/leagues/index.html', 'https://poliglotta.org/leagues/'],
+    ]) {
+      const html = readFileSync(page, 'utf8')
+      expect(html, `${page} description`).toContain('<meta name="description"')
+      expect(html, `${page} canonical`).toContain(`<link rel="canonical" href="${canonical}">`)
+    }
+
+    for (const page of ['dist/account/index.html', 'dist/dashboard/index.html', 'dist/404.html']) {
+      expect(readFileSync(page, 'utf8'), `${page} noindex`).toContain('<meta name="robots" content="noindex">')
+    }
+
+    expect(readFileSync('dist/account/index.html', 'utf8')).toMatch(/src="\.\.\/assets\/account-page\.[a-f0-9]{12}\.js" defer/)
+    expect(readFileSync('dist/dashboard/index.html', 'utf8')).toMatch(/src="\.\.\/assets\/staff-page\.[a-f0-9]{12}\.js" defer/)
+    expect(readFileSync('dist/leaderboard/index.html', 'utf8')).toMatch(/src="\.\.\/assets\/leaderboard-page\.[a-f0-9]{12}\.js" defer/)
+    expect(readFileSync('dist/en/placement/index.html', 'utf8')).toMatch(/src="\.\.\/\.\.\/assets\/placement-client\.[a-f0-9]{12}\.js" defer/)
+    expect(readFileSync('dist/account/index.html', 'utf8').length).toBeLessThan(145_000)
+    expect(readFileSync('dist/dashboard/index.html', 'utf8').length).toBeLessThan(140_000)
+    expect(readFileSync('dist/leaderboard/index.html', 'utf8').length).toBeLessThan(130_000)
+    expect(readFileSync('dist/en/placement/index.html', 'utf8').length).toBeLessThan(720_000)
+
+    const headers = readFileSync('dist/_headers', 'utf8')
+    expect(headers).not.toContain('interest-cohort=()')
+    expect(headers).toContain('Permissions-Policy: camera=(), microphone=(), geolocation=()')
+  })
 })

@@ -8,7 +8,7 @@ import {LOGO_INNER} from '../ui/brand.mjs'
 import {getCourseMeta} from '../ui/courses.mjs'
 import {buildSiteFooterLinks, escapeHtml, renderFooterHtml} from '../ui/html.mjs'
 import {renderStaticPage} from '../ui/page-shell.mjs'
-import {readSharedUiCss} from '../ui/assets.mjs'
+import {emitHashedAsset, readSharedUiCss} from '../ui/assets.mjs'
 import { text } from 'node:stream/consumers'
 // Local, isolated review build. Never place this output under apps/site.
 import {privateDir} from './private.mjs'
@@ -563,6 +563,8 @@ for(const {code} of LEVELS){
       baseDir:'.',
       lang:'it',
       title:'Poliglotta · Deutsch '+code,
+      description:`Livello Deutsch ${code} pianificato su Poliglotta. Inizia subito da Deutsch A1 oppure contribuisci al curriculum aperto.`,
+      canonicalPath:`/de/${code.toLowerCase()}/`,
       crumb:'Deutsch '+code,
       rootPrefix:'../..',
       bodyHtml:`<section class="pg-card" style="max-width:42rem;margin:3rem auto;text-align:center;display:grid;gap:1rem;padding:2.2rem 1.8rem">
@@ -581,7 +583,8 @@ for(const {code} of LEVELS){
 }
 const faviconSvg = await read('apps/site/public/favicon.svg')
 // The assessment loads on its own route, keeping course home pages small.
-const placementClient=(await build({entryPoints:['scripts/landing/placement.js'],bundle:true,write:false})).outputFiles[0].text
+const placementClient=(await build({entryPoints:['scripts/landing/placement.js'],bundle:true,minify:true,write:false})).outputFiles[0].text
+const placementAssetFile=await emitHashedAsset('.','placement-client',placementClient,'js')
 async function placement(course,name,bank,size,written=0,rules=[]){
   const dir='dist/'+course+'/placement'
   await mkdir(dir,{recursive:true})
@@ -607,7 +610,7 @@ async function placement(course,name,bank,size,written=0,rules=[]){
       .replace('Poliglotta · English A1','Poliglotta · '+name)
       .replace(/<nav class="course-path">[\s\S]*?<\/header>/,()=>'<span aria-hidden="true">/</span><a href="../index.html">'+name+'</a></header>')
       .replace('/*DATA*/',()=>JSON.stringify(payload).replaceAll('<','\\u003c'))
-      .replace('/*CLIENT*/',()=>placementClient.replaceAll('</script','<\\/script')),
+      .replace('<script>/*CLIENT*/</script>',()=>`<script src="../../assets/${placementAssetFile}" defer></script>`),
     {
       title: `Placement test · ${name} · Poliglotta`,
       description: `Test di livello gratuito di ${name} su Poliglotta.`,
@@ -698,7 +701,7 @@ await writeFile(
     '  X-Content-Type-Options: nosniff\n' +
     '  X-Frame-Options: DENY\n' +
     '  Referrer-Policy: strict-origin-when-cross-origin\n' +
-    '  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n' +
+    '  Permissions-Policy: camera=(), microphone=(), geolocation=()\n' +
     '  Content-Security-Policy: default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: https:; font-src \'self\' data:; connect-src \'self\' https:; frame-ancestors \'none\'; base-uri \'self\'; object-src \'none\'\n' +
     '/downloads/review-index.json\n  Access-Control-Allow-Origin: *\n' +
     '/downloads/exercise-index.json\n  Access-Control-Allow-Origin: *\n' +
@@ -742,6 +745,8 @@ const notFoundHtml = await renderStaticPage({
   baseDir: '.',
   lang: 'it',
   title: 'Poliglotta · 404',
+  description: 'Pagina non trovata su Poliglotta. Torna alla home, a English A1 o al placement test.',
+  noindex: true,
   crumb: '404',
   rootPrefix: '',
   bodyHtml: `<section class="pg-card" style="max-width:42rem;margin:3.5rem auto;text-align:center;display:grid;gap:1rem;padding:2.4rem 1.8rem">

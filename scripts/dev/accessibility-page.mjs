@@ -224,6 +224,8 @@ export async function exportAccessibilityPage(root = '.') {
   const html = await renderStaticPage({
     baseDir,
     title: text.title,
+    description: 'Dichiarazione di accessibilità di Poliglotta: supporto tastiera, modalità ad alto contrasto, dislessia, daltonismo e riduzione del movimento.',
+    canonicalPath: '/accessibility/',
     crumb: text.crumb,
     rootPrefix: '..',
     pageCss: PAGE_CSS,

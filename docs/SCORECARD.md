@@ -4,7 +4,7 @@
 
 See [editorial workflow](FLUSSO_EDITORIALE.md) for revisions and evidence. 7987 units, 14 pending propagation tasks and 0 example mismatches among indexed variants. Presence does not establish approval.
 
-**Last synced:** `2026-12-31T03:05:16Z` · **Brand:** Poliglotta
+**Last synced:** `2026-12-31T03:31:17Z` · **Brand:** Poliglotta
 
 ## Summary KPIs
 

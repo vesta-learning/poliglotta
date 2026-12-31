@@ -407,6 +407,8 @@ export async function exportAnkiGuide(root = '.') {
   const html = await renderStaticPage({
     baseDir,
     title: t.pageTitle,
+    description: 'Guida pratica per esportare le schede di Poliglotta in formato TSV e importarle gratuitamente in Anki con ripetizione spaziata.',
+    canonicalPath: '/anki-guide/',
     crumb: t.crumb,
     rootPrefix: '..',
     pageCss: PAGE_CSS,
