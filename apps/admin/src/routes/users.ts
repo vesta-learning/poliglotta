@@ -1,6 +1,7 @@
 import { PROGRESS_CATALOG_V1, packCloudProgress, unpackCloudProgress } from '@poliglotta/core'
 import { isAdminAccessConfigured, isSessionAdminElevated, type AccessEnv } from '../access.ts'
 import { generaSalt, generaToken, hashPassword } from '../auth.ts'
+import { hashSessionToken } from '../crypto.ts'
 import type { Env } from './auth.ts'
 import { formatReputation } from './reputation.ts'
 import {
@@ -147,6 +148,7 @@ export async function handleRegister(req: Request, env: Env): Promise<Response> 
   const id = crypto.randomUUID()
   const now = new Date().toISOString()
   const token = generaToken()
+  const storedToken = await hashSessionToken(token)
   const expiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString()
 
   try {
@@ -158,7 +160,7 @@ export async function handleRegister(req: Request, env: Env): Promise<Response> 
         'INSERT INTO user_profiles (user_id, username, public_profile, website_url, github_url, linkedin_url, bio, recovery_hash, updated_at) VALUES (?, ?, 0, NULL, NULL, NULL, NULL, ?, ?)',
       ).bind(id, username, recoveryHash, now),
       env.DB.prepare('INSERT INTO sessioni (token, user_id, expires_at) VALUES (?, ?, ?)').bind(
-        token,
+        storedToken,
         id,
         expiresAt,
       ),
@@ -225,6 +227,7 @@ export async function handleRecoverAccount(req: Request, env: Env): Promise<Resp
   const nextRecoveryCode = generateRecoveryCode()
   const nextRecoveryHash = await sha256Hex(normalizeRecoveryCode(nextRecoveryCode))
   const token = generaToken()
+  const storedToken = await hashSessionToken(token)
   const now = new Date().toISOString()
   const expiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString()
 
@@ -240,7 +243,7 @@ export async function handleRecoverAccount(req: Request, env: Env): Promise<Resp
     guarded('UPDATE agent_tokens SET revoked_at = ? WHERE created_by = ? AND revoked_at IS NULL', now, row.id),
     guarded('UPDATE contributor_tokens SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL', now, row.id),
     guarded('DELETE FROM sessioni WHERE user_id = ?', row.id),
-    guarded('INSERT INTO sessioni (token,user_id,expires_at) SELECT ?,?,? WHERE 1', token, row.id, expiresAt),
+    guarded('INSERT INTO sessioni (token,user_id,expires_at) SELECT ?,?,? WHERE 1', storedToken, row.id, expiresAt),
   ])
   if (!swap?.meta.changes) return Response.json({error:'Codice non valido'}, {status:401})
 

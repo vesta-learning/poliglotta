@@ -213,43 +213,88 @@ export async function applyReputationEvent(
   if (!insertRes.meta?.changes) return { applied: false }
   if (ev.applyDeltas === false) return { applied: true }
 
-  const rep = await ensureReputation(db, ev.userId)
-  const elo = await ensureUserElo(db, ev.userId)
-
-  const nextXp = Math.max(0, Math.floor((Number(rep.xp) || 0) + xpDelta))
-  const nextCred = clampCredibility(Number(rep.credibility) + credDelta)
-  const nextLevel = computeLevel(nextXp, nextCred).level
-  const nextAligned = Math.max(0, (Number(rep.votes_aligned) || 0) + (ev.votesAlignedDelta ?? 0))
-  const nextMisaligned = Math.max(0, (Number(rep.votes_misaligned) || 0) + (ev.votesMisalignedDelta ?? 0))
-  const nextAgreements = Math.max(0, (Number(rep.teacher_agreements) || 0) + (ev.teacherAgreementsDelta ?? 0))
-
-  const nextElo = clampElo(Number(elo.rating) + eloDelta)
+  const alignedDelta = ev.votesAlignedDelta ?? 0
+  const misalignedDelta = ev.votesMisalignedDelta ?? 0
+  const agreementsDelta = ev.teacherAgreementsDelta ?? 0
   const isMatch = ev.matchOutcome === 'win' || ev.matchOutcome === 'loss'
-  const nextMatches = (Number(elo.matches) || 0) + (isMatch ? 1 : 0)
-  const nextWins = (Number(elo.wins) || 0) + (ev.matchOutcome === 'win' ? 1 : 0)
-  const nextLosses = (Number(elo.losses) || 0) + (ev.matchOutcome === 'loss' ? 1 : 0)
-  const nextChainBonus = Math.round(((Number(elo.chain_bonus) || 0) + (depth > 0 ? credDelta : 0)) * 100) / 100
+  const matchesDelta = isMatch ? 1 : 0
+  const winsDelta = ev.matchOutcome === 'win' ? 1 : 0
+  const lossesDelta = ev.matchOutcome === 'loss' ? 1 : 0
+  const chainDelta = depth > 0 ? credDelta : 0
 
-  await db.batch([
+  const batch: D1PreparedStatement[] = [
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO user_reputation
+           (user_id, credibility, xp, level, votes_aligned, votes_misaligned, teacher_agreements, updated_at)
+         VALUES (?, 1.0, 0, 1, 0, 0, 0, ?)`,
+      )
+      .bind(ev.userId, now),
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO user_elo (user_id, rating, matches, wins, losses, chain_bonus, updated_at)
+         VALUES (?, ?, 0, 0, 0, 0.0, ?)`,
+      )
+      .bind(ev.userId, DEFAULT_ELO, now),
     db
       .prepare(
         `UPDATE user_reputation
-         SET credibility = ?, xp = ?, level = ?, votes_aligned = ?, votes_misaligned = ?, teacher_agreements = ?, updated_at = ?
+         SET credibility = MIN(3.0, MAX(0.4, ROUND(credibility + ?, 2))),
+             xp = MAX(0, xp + ?),
+             votes_aligned = MAX(0, votes_aligned + ?),
+             votes_misaligned = MAX(0, votes_misaligned + ?),
+             teacher_agreements = MAX(0, teacher_agreements + ?),
+             level = CASE
+               WHEN MAX(0, xp + ?) >= 1500 AND MIN(3.0, MAX(0.4, ROUND(credibility + ?, 2))) >= 2.0 THEN 5
+               WHEN MAX(0, xp + ?) >= 700 AND MIN(3.0, MAX(0.4, ROUND(credibility + ?, 2))) >= 1.5 THEN 4
+               WHEN MAX(0, xp + ?) >= 300 AND MIN(3.0, MAX(0.4, ROUND(credibility + ?, 2))) >= 1.2 THEN 3
+               WHEN MAX(0, xp + ?) >= 100 THEN 2
+               ELSE 1
+             END,
+             updated_at = ?
          WHERE user_id = ?`,
       )
-      .bind(nextCred, nextXp, nextLevel, nextAligned, nextMisaligned, nextAgreements, now, ev.userId),
+      .bind(
+        credDelta,
+        xpDelta,
+        alignedDelta,
+        misalignedDelta,
+        agreementsDelta,
+        xpDelta,
+        credDelta,
+        xpDelta,
+        credDelta,
+        xpDelta,
+        credDelta,
+        xpDelta,
+        now,
+        ev.userId,
+      ),
     db
       .prepare(
         `UPDATE user_elo
-         SET rating = ?, matches = ?, wins = ?, losses = ?, chain_bonus = ?, updated_at = ?
+         SET rating = MIN(2400, MAX(400, rating + ?)),
+             matches = matches + ?,
+             wins = wins + ?,
+             losses = losses + ?,
+             chain_bonus = ROUND(chain_bonus + ?, 2),
+             updated_at = ?
          WHERE user_id = ?`,
       )
-      .bind(nextElo, nextMatches, nextWins, nextLosses, nextChainBonus, now, ev.userId),
-  ])
+      .bind(eloDelta, matchesDelta, winsDelta, lossesDelta, chainDelta, now, ev.userId),
+  ]
 
-  if ((ev.votesAlignedDelta ?? 0) > 0) {
-    await db.prepare("UPDATE utenti SET ruolo = 'contributor' WHERE id = ? AND ruolo = 'student' AND (SELECT votes_aligned FROM user_reputation WHERE user_id = ?) >= 5").bind(ev.userId, ev.userId).run()
+  if (alignedDelta > 0) {
+    batch.push(
+      db
+        .prepare(
+          "UPDATE utenti SET ruolo = 'contributor' WHERE id = ? AND ruolo = 'student' AND (SELECT votes_aligned FROM user_reputation WHERE user_id = ?) >= 5",
+        )
+        .bind(ev.userId, ev.userId),
+    )
   }
+
+  await db.batch(batch)
   return { applied: true }
 }
 

@@ -41,6 +41,9 @@ All production infrastructure can be re-provisioned from this repository into a 
    - `CF_ACCESS_AUD` — Access application audience tag.
    - `ADMIN_ACCESS_EMAIL` — authorized staff identity email validated at runtime.
    - `SITE_ORIGIN` — canonical public site origin (`https://poliglotta.org`).
+   - `TOTP_ENCRYPTION_KEY` — optional (recommended for production) secret key used to encrypt `user_totp.secret` at rest with AES-256-GCM (`enc:v1:...`).
+   - `D1_BACKUP_R2_BUCKET` — GitHub Actions secret or variable naming the private R2 bucket that archives daily and pre-migration verified D1 snapshots (see `.github/workflows/d1-backup.yml`).
+   - `D1_BACKUP_R2_JURISDICTION` — optional GitHub Actions secret or variable specifying the R2 bucket jurisdiction (e.g. `eu` for EU-jurisdiction buckets), passed as `--jurisdiction` to Wrangler during uploads.
    - `BOOTSTRAP_ADMIN_PASSWORD` — optional one-time bootstrap secret (remove or rotate immediately after initial admin creation).
 5. **Post-deploy smoke check:**
    - Verify `GET /api/health` returns `200 OK`.
@@ -80,6 +83,8 @@ Cloud D1 is the single dynamic datastore (accounts, progress snapshots, revision
 | Zero Trust Access policy / keys | Security admin | Quarterly policy review; rotate keys on compromise | Update Cloudflare Access application and `CF_ACCESS_AUD` if recreated | Ensure backup admin access path exists before tightening |
 | Admin TOTP & recovery codes | Each staff admin | Annual audit + immediate rotation on device loss | Re-enroll TOTP via `/account/` security panel; regenerate recovery code | Recovery clears TOTP and forces fresh enrollment |
 | `BOOTSTRAP_ADMIN_PASSWORD` | Infra admin | Delete immediately after bootstrap; single-use only | Unset Worker secret once initial admin account exists | Never reuse across environments |
+| `TOTP_ENCRYPTION_KEY` | Security admin | Annual planned rotation or immediate on suspected leak | Re-encrypt `user_totp.secret` rows inside private maintenance window; keep previous key until migration completes | Missing/wrong key fails TOTP checks closed with HTTP `503` |
+| `D1_BACKUP_R2_BUCKET` | Infra admin | Review retention & bucket policy quarterly | Verify daily run of `.github/workflows/d1-backup.yml` and pre-migration upload in `release.yml` (set `D1_BACKUP_R2_JURISDICTION=eu` for EU-jurisdiction buckets) | Runner-local snapshots without R2 bucket are ephemeral |
 | Scoped agent tokens (`pg_agent_*`) | Editorial/infra admin | Every 90 days or per-agent task end | Mint/revoke via [`scripts/studio/agent-token.mjs`](../scripts/studio/agent-token.mjs) (`npm run admin:agent-token`) | Advisory-only scope; revoke immediately if exposed |
 
 ## 7. Planned Handover & Emergency Cold-Start Procedure

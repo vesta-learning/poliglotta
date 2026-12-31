@@ -19,7 +19,8 @@ Qui «in chiaro» significa leggibile da chi può interrogare il database o apri
 | `utenti.password_hash` | PBKDF2 con SHA-256, 100.000 iterazioni, sale casuale di 16 byte e risultato di 32 byte. Sale e risultato sono esadecimali separati da due punti. [Implementazione](../apps/admin/src/auth.ts). |
 | `user_profiles.recovery_hash` | SHA-256 del codice normalizzato. Il recupero confronta e ruota il codice, sostituisce la password, azzera TOTP, revoca sessioni e token personali e crea una sessione nuova in un batch condizionato. Conservare il nuovo codice fuori dal sito. |
 | `agent_tokens` e `contributor_tokens` | Impronta SHA-256 del token, permessi, proprietario se presente e revoca. Il valore consegnato al titolare è una credenziale. |
-| `sessioni.token`, inviti, elevazioni, `user_totp.secret` | Valori utilizzabili in chiaro a livello applicativo. Una sessione di registrazione dura 30 giorni. Il browser legge `polyglotta.session.v1` da localStorage. Un dump può consentire accessi. |
+| `sessioni.token` | Impronta `sha256:<hex>` del token emesso per tutte le nuove sessioni (login, registrazione, recupero e scambio Zero Trust). Il token grezzo viene restituito solo al client; il middleware rifiuta eventuali valori con prefisso `sha256:` per impedire il replay del digest. Compatibilità temporanea per righe legacy senza prefisso. Durata sessione di registrazione: 30 giorni. |
+| `user_totp.secret`, inviti, elevazioni | Se il Worker espone `TOTP_ENCRYPTION_KEY`, `user_totp.secret` viene cifrato con AES-256-GCM (`enc:v1:<iv>:<ciphertext>`) e aggiornato opportunisticamente al primo accesso valido; senza chiave o con chiave errata la verifica TOTP fallisce chiusa (`503`). Inviti ed elevazioni restano token monouso a breve scadenza. |
 | Identità e testi | Username, indirizzo fornito o identificatore sintetico, lingue, bio, motivi, voti e proposte sono leggibili. La classifica è facoltativa. Vedi [campi pubblici](XP.md). |
 | `user_progress.payload` | JSON o formati `PGZ1.`, `PGB1.`, `PGB2.` compatibili col [codec](../packages/core/src/progress-bitmap.ts). Compressione, bitmap, Base64 e CRC non proteggono la riservatezza. |
 | `rate_limits` | Funzione, impronta di identità o IP, contatore e scadenza. La pseudonimizzazione non garantisce anonimato. |
@@ -45,7 +46,7 @@ Qui «in chiaro» significa leggibile da chi può interrogare il database o apri
 
 `PKn` indica la posizione nella chiave primaria, `!` il vincolo NOT NULL esplicito. Vincoli CHECK, riferimenti, indici e trigger sono nello [schema](../apps/admin/schema.sql).
 
-Impronta delle sorgenti controllate `7b83a48735a7c1f8de995b82540d9967236d29be62fd2b6d2846cd820ad37ac1`.
+Impronta delle sorgenti controllate `e405beff895801e60de7dcd53e700db8224f63442cf15ca09d76657b31179f65`.
 
 Migrazioni confrontate con lo schema da zero — 0001_initial_schema.sql, 0002_user_xp_snapshots.sql, 0003_leaderboard_indexes.sql, 0004_league_stats_cache.sql, 0005_votes_and_reports_refactor.sql, 0006_rate_limit_expiry.sql, 0007_moderation_events.sql.
 

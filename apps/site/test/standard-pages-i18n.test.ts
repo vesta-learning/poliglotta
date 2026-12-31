@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { LANG_FLAGS } from '../../../scripts/ui/locales-meta.js'
 import { PROJECT_I18N, RESOURCES_I18N, RULES_I18N } from '../../../scripts/dev/i18n/hub-i18n.mjs'
 import { GOVERNANCE_I18N } from '../../../scripts/dev/i18n/governance-i18n.mjs'
+import { TEACHERS_I18N } from '../../../scripts/dev/i18n/teachers-i18n.mjs'
 import { API_I18N } from '../../../scripts/dev/i18n/api-i18n.mjs'
 import { ANKI_GUIDE_I18N } from '../../../scripts/dev/i18n/anki-guide-i18n.mjs'
 import { ACCESSIBILITY_COPY } from '../../../scripts/dev/i18n/accessibility-i18n.mjs'
@@ -41,6 +42,7 @@ describe('standard pages 15-locale coverage', () => {
     assertAll15LocalesAndParity('RESOURCES_I18N', RESOURCES_I18N)
     assertAll15LocalesAndParity('RULES_I18N', RULES_I18N)
     assertAll15LocalesAndParity('GOVERNANCE_I18N', GOVERNANCE_I18N)
+    assertAll15LocalesAndParity('TEACHERS_I18N', TEACHERS_I18N)
     assertAll15LocalesAndParity('API_I18N', API_I18N)
     assertAll15LocalesAndParity('ANKI_GUIDE_I18N', ANKI_GUIDE_I18N)
     assertAll15LocalesAndParity('ACCESSIBILITY_COPY', ACCESSIBILITY_COPY)
@@ -57,6 +59,7 @@ describe('standard pages 15-locale coverage', () => {
       'dist/resources/index.html',
       'dist/rules/index.html',
       'dist/governance/index.html',
+      'dist/teachers/index.html',
       'dist/api/index.html',
       'dist/anki-guide/index.html',
       'dist/accessibility/index.html',

@@ -7,6 +7,7 @@ import {
   eloVoteWeight,
 } from '@poliglotta/core'
 import worker from '../src/index.ts'
+import { applyReputationEvent } from '../src/routes/reputation.ts'
 import { createTestDb, createWorkerCaller } from './helpers.ts'
 
 function fixture() {
@@ -678,6 +679,67 @@ test('Elo and voting abuse vectors: rate limiting, rating bounds, neutral cleanu
   expect(updates[1]!.credibilityDelta).toBeLessThanOrEqual(0.02)
   expect(updates[1]!.eloDelta).toBeLessThanOrEqual(4)
   expect(updates[1]!.xpDelta).toBeLessThanOrEqual(2)
+
+  sql.close()
+})
+
+test('applyReputationEvent applies concurrent deltas atomically without lost updates', async () => {
+  const { sql, DB } = createTestDb()
+  sql
+    .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES ('race-u', 'race@example.org', 'locked:test', 'student', 0, '2026-01-01T00:00:00.000Z')")
+    .run()
+
+  const events = [
+    ...Array.from({ length: 6 }, (_, i) => ({
+      userId: 'race-u',
+      kind: 'vote_aligned',
+      sourceId: `src-${i}`,
+      xpDelta: 20,
+      credibilityDelta: 0.05,
+      eloDelta: 12,
+      matchOutcome: 'win' as const,
+      votesAlignedDelta: 1,
+    })),
+    // Duplicate sourceId must be ignored idempotently
+    {
+      userId: 'race-u',
+      kind: 'vote_aligned',
+      sourceId: 'src-0',
+      xpDelta: 999,
+      credibilityDelta: 1.0,
+      eloDelta: 100,
+      matchOutcome: 'win' as const,
+      votesAlignedDelta: 1,
+    },
+  ]
+
+  const results = await Promise.all(events.map((ev) => applyReputationEvent(DB, ev)))
+  expect(results.filter((r) => r.applied).length).toBe(6)
+
+  const rep = sql.prepare("SELECT xp, credibility, level, votes_aligned FROM user_reputation WHERE user_id = 'race-u'").get() as {
+    xp: number
+    credibility: number
+    level: number
+    votes_aligned: number
+  }
+  expect(rep.xp).toBe(120)
+  expect(rep.credibility).toBe(1.3)
+  expect(rep.level).toBe(2)
+  expect(rep.votes_aligned).toBe(6)
+
+  const elo = sql.prepare("SELECT rating, matches, wins, losses FROM user_elo WHERE user_id = 'race-u'").get() as {
+    rating: number
+    matches: number
+    wins: number
+    losses: number
+  }
+  expect(elo.rating).toBe(1072)
+  expect(elo.matches).toBe(6)
+  expect(elo.wins).toBe(6)
+  expect(elo.losses).toBe(0)
+
+  const user = sql.prepare("SELECT ruolo FROM utenti WHERE id = 'race-u'").get() as { ruolo: string }
+  expect(user.ruolo).toBe('contributor')
 
   sql.close()
 })

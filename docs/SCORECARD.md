@@ -4,7 +4,7 @@
 
 See [editorial workflow](FLUSSO_EDITORIALE.md) for revisions and evidence. 7987 units, 14 pending propagation tasks and 0 example mismatches among indexed variants. Presence does not establish approval.
 
-**Last synced:** `2026-12-31T01:22:25Z` · **Brand:** Poliglotta
+**Last synced:** `2026-12-31T03:05:16Z` · **Brand:** Poliglotta
 
 ## Summary KPIs
 
@@ -17,7 +17,7 @@ See [editorial workflow](FLUSSO_EDITORIALE.md) for revisions and evidence. 7987 
 | Taxonomy directories | **2/15** available | Excludes Studio translation assets |
 | Legacy translation hashes | **2687/2700** complete | 13 stale · 0 missing across 180 lessons × 15 locales |
 | `translations.json` review | **0** reviewed · **485** draft | Tracked landing, course, and studio UI strings |
-| Roadmap progress | **282** done · **2** in progress · **457** planned · **38** blocked | 779 tracked milestones |
+| Roadmap progress | **289** done · **2** in progress · **450** planned · **38** blocked | 779 tracked milestones |
 | Rich content (EN A1) | **34/34** lessons rich | Table, list, and/or callout in both IT & EN |
 | Level modules | **426** vocab words · **36** listening items | Across ready courses & CEFR levels |
 | Question bank total | **6818** items (450 in assessment banks) | 3430 MCQ 3–4 opt · 0 MCQ 2 opt · 324 multi-gap · 613 error-id |
@@ -679,6 +679,20 @@ Every English lesson slug (180 total: A1 from `content/en/`, A2–C2 from `sourc
   _Created pure JS scripts/studio/fsrs-tune.js with DEFAULT_WEIGHTS, scheduleCard, buildDailyReviewQueue, and benchmarkScheduler. Verified by media-and-fsrs.test.ts (7/7)._
 - [x] **`perf-audio-lazy-manifest-and-opus`** (performance, medium) — Verify whether production ships a pronunciation bundle\
   _Closed as inapplicable. Default deployment contains zero MP3 files. Web Speech provides pronunciation and the listening catalogue links to external media. Reassess only if bundled audio is enabled._
+- [x] **`a11y-dyslexia-mode`** (ui, medium) — Implement dyslexia-friendly reading mode (font & reading ruler)\
+  _Wired active dyslexia toggle in scripts/ui/reading-dock.js (15 locales, data-reading-dyslexia=on, legible sans font, line-height 1.9, letter/word spacing, hover reading ruler) persisted in polyglotta.reading.v1; tested in accessibility-page.test.ts._
+- [x] **`a11y-colorblind-palettes`** (ui, medium) — Add colorblind-safe palette presets (Deuteranopia, Protanopia, Tritanopia)\
+  _Wired active colorblind toggle in scripts/ui/reading-dock.js backed by Okabe-Ito semantic & CEFR token overrides in scripts/ui/tokens.css (mirrored in globale.css); tested in accessibility-page.test.ts._
+- [x] **`a11y-high-contrast`** (ui, medium) — Add WCAG AAA high-contrast dark mode\
+  _Wired active WCAG AAA high-contrast toggle in scripts/ui/reading-dock.js backed by tokens in scripts/ui/tokens.css (mirrored in globale.css); tested in accessibility-page.test.ts._
+- [x] **`a11y-reduced-motion`** (ui, low) — Add in-app reduced-motion toggle in reading dock\
+  _Wired active in-app reduced-motion toggle in scripts/ui/reading-dock.js disabling animations/transitions/smooth scrolling in scripts/ui/tokens.css (mirrored in globale.css); tested in accessibility-page.test.ts._
+- [x] **`moderation-concurrency`** (quality, high) — Make all reputation settlements safe under concurrent requests\
+  _Converted applyReputationEvent and translation approval rewards to atomic relative SQL batch updates with idempotent reputation_events inserts and atomic contributor promotion. Verified under Promise.all in apps/admin/test/reputation.test.ts._
+- [x] **`account-secrets`** (quality, high) — Reduce the impact of a private database leak\
+  _Implemented sha256: session token hashing at rest (auth/users/security/index + replay rejection) and optional AES-256-GCM user_totp.secret encryption via TOTP_ENCRYPTION_KEY (enc:v1: with legacy upgrade & 503 fail-closed). Verified in apps/admin/test/security.test.ts._
+- [x] **`assessment-review-gap`** (quality, high) — Reconcile uncovered assessment IDs with human review\
+  _Auto-indexed all uncovered assessment_review_gaps (240 items across EN/DE) idempotently into item_tasks/item_kanban (area=assessment) in scripts/dev/editorial-index.mjs and scripts/dev/item-tasks.mjs with zero automatic approval._
 
 ### Next Up (In Progress)
 
@@ -1581,26 +1595,12 @@ Every English lesson slug (180 total: A1 from `content/en/`, A2–C2 from `sourc
   _Verify 56 vocabulary entries, 6 listening items, frequency-list attributions in sources/de/SOURCES.md, and links/transcripts in sources/de/level-modules.json._
 - [ ] **`review-module-de-a2`** (content, medium) — Review & source [DE A2] Vocabulary & listening module\
   _Verify 20 vocabulary entries, 3 listening items, frequency-list attributions in sources/de/SOURCES.md, and links/transcripts in sources/de/level-modules.json._
-- [ ] **`a11y-dyslexia-mode`** (ui, medium) — Implement dyslexia-friendly reading mode (font & reading ruler)\
-  _Wire the disabled dyslexia toggle in scripts/ui/reading-dock.js to a dyslexia-friendly font option, optional line-focus reading ruler, and persistence in polyglotta.reading.v1._
-- [ ] **`a11y-colorblind-palettes`** (ui, medium) — Add colorblind-safe palette presets (Deuteranopia, Protanopia, Tritanopia)\
-  _Wire the disabled colorblind toggle in scripts/ui/reading-dock.js to tested semantic token overrides in scripts/ui/tokens.css covering good/bad, rating pills, and CEFR badges._
-- [ ] **`a11y-high-contrast`** (ui, medium) — Add WCAG AAA high-contrast dark mode\
-  _Wire the disabled high-contrast toggle in scripts/ui/reading-dock.js to a >= 7:1 contrast token theme in scripts/ui/tokens.css with stronger borders and focus rings._
-- [ ] **`a11y-reduced-motion`** (ui, low) — Add in-app reduced-motion toggle in reading dock\
-  _Wire the disabled reduced-motion toggle in scripts/ui/reading-dock.js to disable transitions and smooth scrolling in addition to respecting prefers-reduced-motion._
-- [ ] **`moderation-concurrency`** (quality, high) — Make all reputation settlements safe under concurrent requests\
-  _Test concurrent verdicts, promotions, agent bonuses and approvals. Guarantee one award per eligible event and bound D1 queries on large voter groups._
 - [ ] **`abuse-monitoring`** (quality, high) — Test coordinated abuse before inviting reviewers\
   _Exercise independent IP and user limits, duplicate accounts and coordinated votes with synthetic local fixtures. Define retention, appeal path and thresholds with moderators._
-- [ ] **`account-secrets`** (quality, high) — Reduce the impact of a private database leak\
-  _Design a compatible migration for session digests and TOTP encryption with separate keys. Test key loss, rotation, recovery and emergency revocation on synthetic data._
 - [ ] **`restore-rehearsal`** (quality, high) — Prove private database restoration before opening review\
   _Run a separate authorized restore rehearsal with an encrypted retained backup. Report only anonymous counts, schema checks and recovery timing._
 - [ ] **`dictionary-pilot`** (quality, medium) — Review learner-specific word origins and dictionary links\
   _Follow docs/ETIMOLOGIA.md. Start with EN and DE vocabulary, IT and one different writing system. Check sense, reference section, provenance, script and optional display._
-- [ ] **`assessment-review-gap`** (quality, high) — Reconcile uncovered assessment IDs with human review\
-  _Query assessment_review_gaps by course. Match existing work and create missing review tasks with exact IDs and no automatic approval._
 - [ ] **`studio-cold-load`** (quality, medium) — Measure real mobile cold loads and reduce per-level data\
   _Use measure-payload.mjs as an estimate. Measure loaded bytes and interaction latency on a throttled device, then split optional assets without breaking offline study or deep links._
 

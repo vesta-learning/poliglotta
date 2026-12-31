@@ -1,5 +1,8 @@
 import type { ContentStorage } from '../backend/storage.ts'
+import type { UserRole } from '../lib/http.ts'
 import { computeRevisionHash, extractBaseRevision, recordRevision, stripBaseRevision } from './revisions.ts'
+
+type ItemActor = { id: string; ruolo: string; ruoli?: UserRole[] }
 
 type ContentKind = 'item' | 'question'
 
@@ -34,21 +37,23 @@ async function saveContentRecord(
   req: Request,
   storage: ContentStorage,
   db: D1Database,
-  utente: { id: string; ruolo: string },
+  utente: ItemActor,
 ): Promise<Response> {
   const cfg = KIND_CONFIG[kind]
   const rawBody = await req.json()
   const baseRevision = extractBaseRevision(req, rawBody)
   const payload = stripBaseRevision(rawBody)
 
-  if (utente.ruolo !== 'admin') {
-    // Every editor needs independent review, including legacy trusted accounts.
+  const isAdmin = (utente.ruoli ?? [utente.ruolo]).includes('admin')
+  if (!isAdmin) {
+    // Every editor needs independent review, including legacy trusted and multi-role accounts.
     const id = crypto.randomUUID()
     const now = new Date().toISOString()
     const proposal = await db
       .prepare(
         `INSERT INTO proposte (id,user_id,item_slug,tipo,payload,status,created_at)
-       SELECT ?,id,?,?,?,?,? FROM utenti WHERE id=? AND ruolo='editor'
+       SELECT ?,id,?,?,?,?,? FROM utenti WHERE id=?
+         AND (ruolo='editor' OR EXISTS (SELECT 1 FROM user_roles WHERE user_id=utenti.id AND role='editor'))
          AND id NOT IN (SELECT editor FROM suspended_editors) RETURNING id`,
       )
       .bind(id, slug, kind, JSON.stringify(payload), 'pending', now, utente.id)
@@ -103,7 +108,7 @@ export const handleSalvaItem = (
   req: Request,
   storage: ContentStorage,
   db: D1Database,
-  utente: { id: string; ruolo: string },
+  utente: ItemActor,
 ): Promise<Response> => saveContentRecord('item', slug, req, storage, db, utente)
 
 export const handleGetQuestions = (slug: string, storage: ContentStorage): Promise<Response> =>
@@ -114,5 +119,5 @@ export const handleSalvaQuestions = (
   req: Request,
   storage: ContentStorage,
   db: D1Database,
-  utente: { id: string; ruolo: string },
+  utente: ItemActor,
 ): Promise<Response> => saveContentRecord('question', slug, req, storage, db, utente)

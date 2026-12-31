@@ -11,7 +11,7 @@ import { readSharedUiCss } from '../ui/assets.mjs'
 const icon = (name) => ICONS[name] || ''
 const escape = escapeHtml
 
-export async function landing(root, section = false, counts = null, course = 'en') {
+export async function landing(root, section = false, counts = null, course = 'en', accountAsset = null) {
   const courseKey = course === 'de' ? 'german' : 'english'
   const read = (file) => readFile(join(root, file), 'utf8')
   const locales = {}
@@ -96,6 +96,64 @@ export async function landing(root, section = false, counts = null, course = 'en
             '</a>',
         )
         .join('')
+  const readyCourses = COURSE_CATALOG.filter((c) => c.ready)
+  const plannedCourses = COURSE_CATALOG.filter((c) => !c.ready)
+  const renderCourseCard = (c) => {
+    if (c.ready) {
+      const href = counts ? `${c.code}/index.html` : '/inglese/'
+      const sub =
+        c.code === 'en'
+          ? `${c.native} · ${counts ? c.levelSummary : 'IT / EN'}`
+          : `${c.native} · ${c.levelSummary}`
+      return (
+        '<a class="row" href="' +
+        href +
+        '">' +
+        icon('book') +
+        '<span><span class="name">' +
+        c.flag +
+        ' ' +
+        tr(c.localeKey) +
+        '</span><small>' +
+        escape(sub) +
+        '</small></span>' +
+        icon('arrow') +
+        '</a>'
+      )
+    }
+    return (
+      '<div class="row">' +
+      icon('clock') +
+      '<span><span class="name">' +
+      c.flag +
+      ' ' +
+      tr(c.localeKey) +
+      '</span><small>' +
+      tr('soon') +
+      ' · ' +
+      escape(c.framework) +
+      '</small></span></div>'
+    )
+  }
+  const plannedBlock = plannedCourses.length
+    ? '<details class="planned-courses"><summary>' +
+      tr('soon') +
+      ' · ' +
+      plannedCourses.length +
+      '</summary><nav class="planned-grid">' +
+      plannedCourses.map(renderCourseCard).join('') +
+      '</nav></details>'
+    : ''
+  const quickActions = counts
+    ? '<div class="hero-actions">' +
+      '<a class="hero-cta is-primary" href="en/a1/index.html?view=hub">' +
+      icon('book') +
+      '<span>English A1</span></a>' +
+      '<a class="hero-cta" href="en/placement/index.html">' +
+      icon('arrow') +
+      '<span>Placement test</span></a>' +
+      '</div>'
+    : ''
   const body = section
     ? '<section><div class="placement-heading"><h1>' +
       tr(courseKey) +
@@ -106,49 +164,18 @@ export async function landing(root, section = false, counts = null, course = 'en
       tr('headline') +
       ' <em>' +
       tr('flourish') +
-      '</em></h1></div>' +
+      '</em></h1><p class="hero-summary">' +
+      tr('summary') +
+      '</p>' +
+      quickActions +
+      '</div>' +
       (await read('scripts/landing/letters.svg')) +
       '</section><h2>' +
       tr('study') +
-      '</h2><nav>' +
-      COURSE_CATALOG.map((c) => {
-        if (c.ready) {
-          const href = counts ? `${c.code}/index.html` : '/inglese/'
-          const sub =
-            c.code === 'en'
-              ? `${c.native} · ${counts ? c.levelSummary : 'IT / EN'}`
-              : `${c.native} · ${c.levelSummary}`
-          return (
-            '<a class="row" href="' +
-            href +
-            '">' +
-            icon('book') +
-            '<span><span class="name">' +
-            c.flag +
-            ' ' +
-            tr(c.localeKey) +
-            '</span><small>' +
-            escape(sub) +
-            '</small></span>' +
-            icon('arrow') +
-            '</a>'
-          )
-        }
-        return (
-          '<div class="row">' +
-          icon('clock') +
-          '<span><span class="name">' +
-          c.flag +
-          ' ' +
-          tr(c.localeKey) +
-          '</span><small>' +
-          tr('soon') +
-          ' · ' +
-          escape(c.framework) +
-          '</small></span></div>'
-        )
-      }).join('') +
-      '</nav>'
+      '</h2><nav class="active-courses">' +
+      readyCourses.map(renderCourseCard).join('') +
+      '</nav>' +
+      plannedBlock
 
   const css = [await readSharedUiCss(root), await read('scripts/landing/home.css')].join('\n')
   const themeInit = '<script>' + (await read('scripts/ui/theme-init.js')).trim() + '</script>'
@@ -195,8 +222,32 @@ export async function landing(root, section = false, counts = null, course = 'en
     : 'Impara la grammatica con spiegazioni chiare nella tua lingua. Open source, gratuito e pensato per lo studio quotidiano.'
   const ogImage = 'https://poliglotta.org/og/' + (section ? course : 'home') + '.png'
   const ogUrl = 'https://poliglotta.org/' + (section ? course + '/' : '')
+  const jsonLdObj = section
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        name: ogTitle,
+        description: ogDesc,
+        url: ogUrl,
+        inLanguage: course,
+        isAccessibleForFree: true,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        provider: { '@type': 'Organization', name: 'Poliglotta', url: 'https://poliglotta.org/' },
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'Poliglotta',
+        description: ogDesc,
+        url: 'https://poliglotta.org/',
+        inLanguage: ['it', 'en'],
+      }
   const ogTags =
-    '<meta property="og:title" content="' +
+    '<meta name="description" content="' +
+    escape(ogDesc) +
+    '"><link rel="canonical" href="' +
+    escape(ogUrl) +
+    '"><meta property="og:title" content="' +
     escape(ogTitle) +
     '"><meta property="og:description" content="' +
     escape(ogDesc) +
@@ -210,7 +261,9 @@ export async function landing(root, section = false, counts = null, course = 'en
     escape(ogDesc) +
     '"><meta name="twitter:image" content="' +
     escape(ogImage) +
-    '">'
+    '"><script type="application/ld+json">' +
+    JSON.stringify(jsonLdObj).replaceAll('<', '\\u003c') +
+    '</script>'
 
   return (
     '<!doctype html><html lang="it" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Poliglotta</title>' +
@@ -247,7 +300,11 @@ export async function landing(root, section = false, counts = null, course = 'en
     (await read('scripts/landing/progress.js')) +
     '\n' +
     (await read('scripts/ui/ux-polish.js')) +
-    (counts ? '\n' + (await read('scripts/ui/select-menu.js')) + '\n' + (await read('scripts/ui/account.js')) : '') +
-    '</script></body></html>'
+    (counts ? (accountAsset ? '' : '\n' + (await read('scripts/ui/select-menu.js')) + '\n' + (await read('scripts/ui/account.js'))) : '') +
+    '</script>' +
+    (counts && accountAsset
+      ? '<script>' + (await read('scripts/ui/select-menu.js')) + '</script><script src="' + (section ? '../' : '') + 'assets/' + escape(accountAsset) + '" defer></script>'
+      : '') +
+    '</body></html>'
   )
 }

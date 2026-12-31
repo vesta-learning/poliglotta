@@ -160,6 +160,12 @@ export function indexUnits(db,units,history,decisions,locales){
     const file=u.kind==='lesson' && u.course==='en' && u.locale!=='en' ? translationFile(u.course,u.slug,u.locale) : 'docs/FLUSSO_EDITORIALE.md'
     task.run(id,'translation',u.course,u.level,u.slug,u.item,u.locale,file)
   }
+  const insertGap=db.prepare('INSERT OR IGNORE INTO item_tasks VALUES (?,?,?,?,?,?,?,?)')
+  for(const g of db.prepare('SELECT course,level,slug,item FROM assessment_review_gaps ORDER BY course,level,item').all()){
+    const id='review-assessment-'+g.item
+    const file='sources/'+g.course+'/assessments/poliglotta-'+g.course+'.json'
+    insertGap.run(id,'assessment',g.course,g.level,g.slug,g.item,'',file)
+  }
 }
 
 export function indexEditorial(db,locales) {

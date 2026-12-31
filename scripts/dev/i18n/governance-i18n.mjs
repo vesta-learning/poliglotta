@@ -87,6 +87,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'Licenze',
     linkRoadmap: 'Roadmap & Kanban',
     linkDownloads: 'Download & Dataset',
+    linkTeachers: "Per docenti e revisori",
   },
   en: {
     pageTitle: 'Poliglotta · Editorial Standard & Governance',
@@ -175,6 +176,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'Licenses',
     linkRoadmap: 'Roadmap & Kanban',
     linkDownloads: 'Downloads & Datasets',
+    linkTeachers: "For teachers & reviewers",
   },
   de: {
     pageTitle: 'Poliglotta · Redaktionsstandard & Governance',
@@ -263,6 +265,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'Lizenzen',
     linkRoadmap: 'Roadmap & Kanban',
     linkDownloads: 'Downloads & Datensätze',
+    linkTeachers: "Für Lehrkräfte & Prüfer",
   },
   es: {
     pageTitle: 'Poliglotta · Estándar Editorial y Gobernanza',
@@ -351,6 +354,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'Licencias',
     linkRoadmap: 'Hoja de ruta y Kanban',
     linkDownloads: 'Descargas y datos',
+    linkTeachers: "Para docentes y revisores",
   },
   fr: {
     pageTitle: 'Poliglotta · Standard Éditorial & Gouvernance',
@@ -439,6 +443,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'Licences',
     linkRoadmap: 'Feuille de route & Kanban',
     linkDownloads: 'Téléchargements & données',
+    linkTeachers: "Pour les enseignants",
   },
   pt: {
     pageTitle: 'Poliglotta · Padrão Editorial e Governança',
@@ -527,6 +532,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'Licenças',
     linkRoadmap: 'Roteiro e Kanban',
     linkDownloads: 'Transferências e dados',
+    linkTeachers: "Para professores",
   },
   nl: {
     pageTitle: 'Poliglotta · Redactionele standaard & Governance',
@@ -615,6 +621,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'Licenties',
     linkRoadmap: 'Roadmap & Kanban',
     linkDownloads: 'Downloads & datasets',
+    linkTeachers: "Voor docenten",
   },
   pl: {
     pageTitle: 'Poliglotta · Standard redakcyjny i zarządzanie',
@@ -703,6 +710,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'Licencje',
     linkRoadmap: 'Plan rozwoju i Kanban',
     linkDownloads: 'Pobieranie i dane',
+    linkTeachers: "Dla nauczycieli",
   },
   ru: {
     pageTitle: 'Poliglotta · Редакционный стандарт и управление',
@@ -791,6 +799,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'Лицензии',
     linkRoadmap: 'Дорожная карта и Kanban',
     linkDownloads: 'Загрузки и данные',
+    linkTeachers: "Для преподавателей",
   },
   tr: {
     pageTitle: 'Poliglotta · Editoryal Standart ve Yönetişim',
@@ -879,6 +888,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'Lisanslar',
     linkRoadmap: 'Yol Haritası ve Kanban',
     linkDownloads: 'İndirmeler ve veriler',
+    linkTeachers: "Öğretmenler için",
   },
   ar: {
     pageTitle: 'Poliglotta · المعيار التحريري والحوكمة',
@@ -967,6 +977,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'التراخيص',
     linkRoadmap: 'خطة التطوير وKanban',
     linkDownloads: 'التنزيلات والبيانات',
+    linkTeachers: "للمعلمين والمراجعين",
   },
   hi: {
     pageTitle: 'Poliglotta · संपादकीय मानक और शासन',
@@ -1055,6 +1066,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'लाइसेंस',
     linkRoadmap: 'रोडमैप और Kanban',
     linkDownloads: 'डाउनलोड और डेटासेट',
+    linkTeachers: "शिक्षकों के लिए",
   },
   ja: {
     pageTitle: 'Poliglotta · 編集基準とガバナンス',
@@ -1143,6 +1155,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: 'ライセンス',
     linkRoadmap: 'ロードマップと Kanban',
     linkDownloads: 'ダウンロードとデータ',
+    linkTeachers: "教師・査読者の方へ",
   },
   ko: {
     pageTitle: 'Poliglotta · 편집 기준 및 거버넌스',
@@ -1231,6 +1244,7 @@ export const GOVERNANCE_I18N = {
     linkLicenses: '라이선스',
     linkRoadmap: '로드맵 및 Kanban',
     linkDownloads: '다운로드 및 데이터',
+    linkTeachers: "교사 및 검토자 안내",
   },
   zh: {
     pageTitle: 'Poliglotta · 编辑标准与治理',
@@ -1319,5 +1333,6 @@ export const GOVERNANCE_I18N = {
     linkLicenses: '许可证',
     linkRoadmap: '路线图与 Kanban',
     linkDownloads: '下载与数据',
+    linkTeachers: "面向教师与审校者",
   },
 }

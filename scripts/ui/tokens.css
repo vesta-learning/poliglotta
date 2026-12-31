@@ -143,3 +143,65 @@
 :root[data-size='112'] { font-size: 112.5%; }
 :root[data-size='125'] { font-size: 125%; }
 :root[data-size='150'] { font-size: 150%; }
+
+/* Okabe-Ito colorblind-safe semantic & CEFR overrides */
+:root[data-reading-colorblind='on'] {
+  --good: #009e73;
+  --bad: #d55e00;
+  --rating-again: #cc79a7;
+  --rating-review: #e69f00;
+  --cefr-a1: #f0e442;
+  --cefr-a2: #e69f00;
+  --cefr-b1: #56b4e9;
+  --cefr-b2: #0072b2;
+  --cefr-c1: #cc79a7;
+  --cefr-c2: #d55e00;
+}
+:root[data-theme='light'][data-reading-colorblind='on'],
+:root[data-theme='paper'][data-reading-colorblind='on'] {
+  --good: #007253;
+  --bad: #b04600;
+  --rating-again: #8f3a6d;
+  --rating-review: #8a5a00;
+  --cefr-a1: #7a6800;
+  --cefr-a2: #9a5500;
+  --cefr-b1: #006699;
+  --cefr-b2: #004c7a;
+  --cefr-c1: #8a2c63;
+  --cefr-c2: #b04600;
+}
+
+/* WCAG AAA (>= 7:1) high-contrast reading mode */
+:root[data-reading-contrast='high'] {
+  --paper: #000000;
+  --card: #0a0a0a;
+  --panel: #0a0a0a;
+  --surface: #141414;
+  --surface-hover: #222222;
+  --hover: #222222;
+  --ink: #ffffff;
+  --muted: #e5e7eb;
+  --brand: #ffd60a;
+  --accent: #ffd60a;
+  --rule: #ffffff;
+  --line: #ffffff;
+  --good: #5cff9d;
+  --bad: #ff7a7a;
+}
+
+/* Explicit reduced-motion preference */
+:root[data-reading-motion='reduce'],
+:root[data-reading-motion='reduce'] * {
+  scroll-behavior: auto !important;
+}
+:root[data-reading-motion='reduce'] *,
+:root[data-reading-motion='reduce'] *::before,
+:root[data-reading-motion='reduce'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+:root[data-reading-motion='reduce'] .anki-flip-inner,
+:root[data-reading-motion='reduce'] .vocab-flashcard-inner {
+  transition: none !important;
+}

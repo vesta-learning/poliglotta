@@ -45,7 +45,15 @@ function collectTransparencyMetrics(baseDir) {
     const db = new DatabaseSync(trackerPath, { readOnly: true })
     try {
       totalLessons = Number(db.prepare("SELECT COUNT(*) AS n FROM lesson_enrichment WHERE language = 'en'").get()?.n) || 0
-      draftLessons = totalLessons
+      let reviewedLessons = 0
+      try {
+        reviewedLessons = Number(
+          db.prepare(
+            "SELECT COUNT(DISTINCT id) AS n FROM editorial_matrix WHERE course = 'en' AND kind = 'lesson' AND state = 'approved'",
+          ).get()?.n,
+        ) || 0
+      } catch {}
+      draftLessons = Math.max(0, totalLessons - reviewedLessons)
       openTasks = Number(db.prepare("SELECT COUNT(*) AS n FROM roadmap_tasks WHERE status != 'done'").get()?.n) || 0
       doneTasks = Number(db.prepare("SELECT COUNT(*) AS n FROM roadmap_tasks WHERE status = 'done'").get()?.n) || 0
     } finally {
@@ -156,6 +164,7 @@ function buildBodyHtml(metrics) {
       <li><strong data-gov="s4Li3Lead">${t.s4Li3Lead}</strong><span data-gov="s4Li3A">${t.s4Li3A}</span><strong>MIT</strong><span data-gov="s4Li3B">${t.s4Li3B}</span><strong>CC BY 4.0</strong><span data-gov="s4Li3C">${t.s4Li3C}</span></li>
     </ul>
     <div class="gov-links">
+      <a class="gov-link" href="../teachers/index.html" data-gov="linkTeachers">${t.linkTeachers}</a>
       <a class="gov-link" href="../contribute/index.html" data-gov="linkContribute">${t.linkContribute}</a>
       <a class="gov-link" href="../licenses/index.html" data-gov="linkLicenses">${t.linkLicenses}</a>
       <a class="gov-link" href="../roadmap/index.html" data-gov="linkRoadmap">${t.linkRoadmap}</a>

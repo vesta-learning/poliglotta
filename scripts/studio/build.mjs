@@ -23,6 +23,7 @@ import {exportApiPage} from '../dev/api-page.mjs'
 import {exportAccountPage} from '../dev/account-page.mjs'
 import {exportStaffPage} from '../dev/staff-page.mjs'
 import {exportGovernancePage} from '../dev/governance-page.mjs'
+import {exportTeachersPage} from '../dev/teachers-page.mjs'
 import {exportLeaderboardPage} from '../dev/leaderboard-page.mjs'
 import {exportLeaguesPage} from '../dev/leagues-page.mjs'
 import {exportHubPages} from '../dev/hub-pages.mjs'
@@ -236,13 +237,21 @@ const studioCssFile = 'studio.' + cssHash + '.css'
 const studioJsFile = 'studio-client.' + jsHash + '.js'
 const studioDataFiles = new Map()
 const vocabularyAssets = new Map()
+const accountMinified = (await build({
+  entryPoints: ['scripts/ui/account.js'],
+  bundle: false,
+  minifyWhitespace: true,
+  write: false,
+})).outputFiles[0].text
+const accountHash = createHash('sha256').update(accountMinified).digest('hex').slice(0, 12)
+const accountAssetFile = 'account.' + accountHash + '.js'
 await mkdir('dist/assets', { recursive: true })
 for (const entry of await readdir('dist/assets')) {
-  if (/^studio(?:-client|-data|-vocabulary|-explain-[a-z0-9-]+)?\.[a-f0-9]+\.(?:css|js|json)$/.test(entry) && entry !== studioCssFile && entry !== studioJsFile) {
+  if ((/^studio(?:-client|-data|-vocabulary|-explain-[a-z0-9-]+)?\.[a-f0-9]+\.(?:css|js|json)$/.test(entry) && entry !== studioCssFile && entry !== studioJsFile) || (/^account\.[a-f0-9]+\.js$/.test(entry) && entry !== accountAssetFile)) {
     await rm('dist/assets/' + entry, { force: true })
   }
 }
-for (const [name, content] of [[studioCssFile, studioCss], [studioJsFile, studioClientBundle]]) {
+for (const [name, content] of [[studioCssFile, studioCss], [studioJsFile, studioClientBundle], [accountAssetFile, accountMinified]]) {
   const tmp = 'dist/assets/' + name + '.' + process.pid + '.tmp'
   await writeFile(tmp, content)
   await rename(tmp, 'dist/assets/' + name)
@@ -351,11 +360,35 @@ const ogCards = [
   { path: 'dist/og/en.png', eyebrow: 'CORSO · INGLESE', title: 'English · CEFR A1–C2', subtitle: 'Lezioni, lessico, ascolto ed esercizi interattivi.', accent: '#38bdf8' },
   { path: 'dist/og/de.png', eyebrow: 'CORSO · TEDESCO', title: 'Deutsch · A1 Preview', subtitle: 'Lezioni, lessico e prime verifiche in tedesco.', accent: '#facc15' },
 ]
+const sitemapUrls = new Set([
+  `${OG_ORIGIN}/`,
+  `${OG_ORIGIN}/en/`,
+  `${OG_ORIGIN}/de/`,
+  `${OG_ORIGIN}/en/placement/`,
+  `${OG_ORIGIN}/de/placement/`,
+  `${OG_ORIGIN}/project/`,
+  `${OG_ORIGIN}/resources/`,
+  `${OG_ORIGIN}/rules/`,
+  `${OG_ORIGIN}/mission/`,
+  `${OG_ORIGIN}/licenses/`,
+  `${OG_ORIGIN}/governance/`,
+  `${OG_ORIGIN}/teachers/`,
+  `${OG_ORIGIN}/downloads/`,
+  `${OG_ORIGIN}/downloads/de/`,
+  `${OG_ORIGIN}/contribute/`,
+  `${OG_ORIGIN}/api/`,
+  `${OG_ORIGIN}/anki-guide/`,
+  `${OG_ORIGIN}/accessibility/`,
+  `${OG_ORIGIN}/roadmap/`,
+  `${OG_ORIGIN}/leaderboard/`,
+  `${OG_ORIGIN}/leagues/`,
+])
 function applyOgMeta(html, { title, description, url, image }) {
   const esc = escapeHtml
+  sitemapUrls.add(url)
   return html
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)
-    .replace(/<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${esc(title)}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, () => `<meta name="description" content="${esc(description)}">\n<link rel="canonical" href="${esc(url)}">\n<meta property="og:title" content="${esc(title)}">`)
     .replace(/<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${esc(description)}">`)
     .replace(/<meta name="twitter:title" content="[^"]*">/, () => `<meta name="twitter:title" content="${esc(title)}">`)
     .replace(/<meta name="twitter:description" content="[^"]*">/, () => `<meta name="twitter:description" content="${esc(description)}">`)
@@ -500,11 +533,11 @@ for (const old of ['dist/inglese', 'dist/english-a1.html', 'dist/english-a2.html
   await rm(old, { recursive: true, force: true })
 }
 await mkdir('dist/en',{recursive:true})
-await writeFile('dist/index.html',await landing('.',false,counts))
-await writeFile('dist/en/index.html',await landing('.',true,counts))
+await writeFile('dist/index.html',await landing('.',false,counts,'en',accountAssetFile))
+await writeFile('dist/en/index.html',await landing('.',true,counts,'en',accountAssetFile))
 await mkdir('dist/de',{recursive:true})
 const deCounts=Object.fromEntries(LEVELS.map(l=>[l.code,{...l,lessons:l.code==='A1'?LESSONS.length:0}]))
-await writeFile('dist/de/index.html',await landing('.',true,deCounts,'de'))
+await writeFile('dist/de/index.html',await landing('.',true,deCounts,'de',accountAssetFile))
 const germanCourses=buildGermanCourses(data.ui,allLocales,data.rules,german.records,fingerprint)
 const deAssessmentBanks=await loadCourseAssessmentBanks('de','.')
 for(const {code} of LEVELS){
@@ -679,10 +712,50 @@ await exportApiPage('.')
 await exportAccountPage('.')
 await exportStaffPage('.')
 await exportGovernancePage('.')
+await exportTeachersPage('.')
 await exportLeaderboardPage('.')
 await exportLeaguesPage('.')
 await exportHubPages('.')
 await exportAccessibilityPage('.')
+await writeFile(
+  'dist/robots.txt',
+  [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /dashboard/',
+    'Disallow: /staff/',
+    'Disallow: /account/',
+    `Sitemap: ${OG_ORIGIN}/sitemap.xml`,
+    '',
+  ].join('\n'),
+)
+const sitemapXml =
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  [...sitemapUrls]
+    .sort()
+    .map((u) => `  <url><loc>${escapeHtml(u)}</loc></url>`)
+    .join('\n') +
+  '\n</urlset>\n'
+await writeFile('dist/sitemap.xml', sitemapXml)
+const notFoundHtml = await renderStaticPage({
+  baseDir: '.',
+  lang: 'it',
+  title: 'Poliglotta · 404',
+  crumb: '404',
+  rootPrefix: '',
+  bodyHtml: `<section class="pg-card" style="max-width:42rem;margin:3.5rem auto;text-align:center;display:grid;gap:1rem;padding:2.4rem 1.8rem">
+    <p class="pg-pill" style="justify-self:center">404</p>
+    <h1 style="margin:0">Pagina non trovata · Page not found</h1>
+    <p style="margin:0;color:var(--muted)">L’indirizzo richiesto non esiste o è stato spostato. Puoi ripartire dalla home, da English A1 o dal placement test.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.7rem;margin-top:0.5rem">
+      <a class="pg-btn pg-btn-primary" href="/index.html">Home</a>
+      <a class="pg-btn" href="/en/a1/index.html?view=hub">English A1</a>
+      <a class="pg-btn" href="/en/placement/index.html">Placement test</a>
+    </div>
+  </section>`,
+})
+await writeFile('dist/404.html', notFoundHtml)
 execFileSync('python3', ['scripts/dev/generate-og.py'], { input: JSON.stringify(ogCards) })
 console.log('OG previews → dist/og/', ogCards.length, 'PNG cards')
 console.log('Studio → dist/index.html',records.length,'records in',packets.length,'chapter packets')

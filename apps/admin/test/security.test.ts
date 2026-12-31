@@ -644,3 +644,141 @@ test('security headers, CORS allowlist, Content-Type, and cookie CSRF protection
 
   sql.close()
 })
+
+test('hashes sessioni.token at rest, encrypts user_totp.secret when keyed, and emits X-Request-Id', async () => {
+  const { sql, DB } = createTestDb()
+  const keyA = 'test-totp-encryption-key-alpha-32b'
+  const keyB = 'test-totp-encryption-key-beta-wrong'
+  const runtime = { DB, TOTP_ENCRYPTION_KEY: keyA }
+
+  // Register stores sha256: digest in sessioni.token (never plaintext)
+  const regRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'hash_user', password: 'strong-password-1' }),
+    }),
+    runtime,
+  )
+  expect(regRes.status).toBe(201)
+  expect(regRes.headers.get('X-Request-Id')).toBeTruthy()
+  const regData = (await regRes.json()) as { token: string; recovery_code: string }
+  const storedAfterReg = sql.prepare('SELECT token FROM sessioni LIMIT 1').get() as { token: string }
+  expect(storedAfterReg.token.startsWith('sha256:')).toBe(true)
+  expect(storedAfterReg.token).not.toBe(regData.token)
+
+  // Raw token works
+  const meOk = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me', {
+      headers: { Authorization: `Bearer ${regData.token}` },
+    }),
+    runtime,
+  )
+  expect(meOk.status).toBe(200)
+  expect(meOk.headers.get('X-Request-Id')).toBeTruthy()
+
+  // Replaying stored digest as Bearer is rejected
+  const replayDigest = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me', {
+      headers: { Authorization: `Bearer ${storedAfterReg.token}` },
+    }),
+    runtime,
+  )
+  expect(replayDigest.status).toBe(401)
+
+  // TOTP setup encrypts secret at rest
+  const setupRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/totp/setup', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${regData.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: 'strong-password-1' }),
+    }),
+    runtime,
+  )
+  expect(setupRes.status).toBe(200)
+  const setupData = (await setupRes.json()) as { secret: string }
+  const totpRow = sql.prepare('SELECT secret FROM user_totp LIMIT 1').get() as { secret: string }
+  expect(totpRow.secret.startsWith('enc:v1:')).toBe(true)
+  expect(totpRow.secret).not.toContain(setupData.secret)
+
+  // Missing or wrong key fails closed (503) on verify
+  const codeNow = await totpCodeWebCrypto(setupData.secret)
+  const noKeyVerify = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/totp/verify', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${regData.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: codeNow }),
+    }),
+    { DB },
+  )
+  expect(noKeyVerify.status).toBe(503)
+  const wrongKeyVerify = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/totp/verify', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${regData.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: codeNow }),
+    }),
+    { DB, TOTP_ENCRYPTION_KEY: keyB },
+  )
+  expect(wrongKeyVerify.status).toBe(503)
+
+  // Right key verifies and enables TOTP
+  const verifyOk = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/me/totp/verify', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${regData.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: codeNow }),
+    }),
+    runtime,
+  )
+  expect(verifyOk.status).toBe(200)
+
+  // Logout deletes the hashed session cleanly
+  const logoutRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/logout', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${regData.token}` },
+    }),
+    runtime,
+  )
+  expect(logoutRes.status).toBe(200)
+  expect(sql.prepare('SELECT count(*) AS n FROM sessioni').get()).toEqual({ n: 0 })
+
+  // Recovery creates a new hashed session and clears TOTP
+  const recRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/recover', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: 'hash_user',
+        recovery_code: regData.recovery_code,
+        new_password: 'new-strong-password-2',
+      }),
+    }),
+    runtime,
+  )
+  expect(recRes.status).toBe(200)
+  const storedAfterRec = sql.prepare('SELECT token FROM sessioni LIMIT 1').get() as { token: string }
+  expect(storedAfterRec.token.startsWith('sha256:')).toBe(true)
+
+  // Legacy plaintext TOTP row opportunistically upgrades to enc:v1: on valid login
+  const recData = (await recRes.json()) as { token: string }
+  const plainSecret = 'JBSWY3DPEHPK3PXP'
+  const userId = (sql.prepare('SELECT user_id FROM user_profiles WHERE username = ?').get('hash_user') as { user_id: string }).user_id
+  sql.prepare("INSERT INTO user_totp (user_id, secret, enabled, last_step, created_at, verified_at) VALUES (?, ?, 1, NULL, '2026-01-01', '2026-01-01')").run(userId, plainSecret)
+  const legacyLoginCode = await totpCodeWebCrypto(plainSecret)
+  const loginRes = await worker.fetch(
+    new Request('https://staff.poliglotta.org/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier: 'hash_user', password: 'new-strong-password-2', totp_code: legacyLoginCode }),
+    }),
+    runtime,
+  )
+  expect(loginRes.status).toBe(200)
+  const upgradedRow = sql.prepare('SELECT secret FROM user_totp WHERE user_id = ?').get(userId) as { secret: string }
+  expect(upgradedRow.secret.startsWith('enc:v1:')).toBe(true)
+  expect(recData.token).toBeTruthy()
+
+  sql.close()
+})

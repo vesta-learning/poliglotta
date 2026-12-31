@@ -1,4 +1,5 @@
 import { requireAdminZeroTrust } from './access.ts'
+import { hashSessionToken, isHashedSessionToken } from './crypto.ts'
 import { assignedRoles } from './lib/http.ts'
 import { editorial, translate } from './routes/translations.ts'
 import { listEditors, changeEditor } from './routes/editors.ts'
@@ -109,11 +110,13 @@ async function autentica(req: Request, db: D1Database) {
     }
   }
 
-  if (!token || !authMethod) return null
+  if (!token || !authMethod || isHashedSessionToken(token)) return null
 
+  const hashed = await hashSessionToken(token)
   const row = await db.prepare(
-    'SELECT u.id, u.email, u.ruolo, u.trusted, s.expires_at FROM sessioni s JOIN utenti u ON s.user_id = u.id WHERE s.token = ? AND u.id NOT IN (SELECT editor FROM suspended_editors)',
-  ).bind(token).first<{
+    'SELECT s.token AS stored_token, u.id, u.email, u.ruolo, u.trusted, s.expires_at FROM sessioni s JOIN utenti u ON s.user_id = u.id WHERE s.token IN (?, ?) AND u.id NOT IN (SELECT editor FROM suspended_editors)',
+  ).bind(hashed, token).first<{
+    stored_token: string
     id: string
     email: string
     ruolo: UserRole
@@ -123,7 +126,7 @@ async function autentica(req: Request, db: D1Database) {
 
   if (!row || !(Date.parse(row.expires_at) > Date.now())) return null
   return {
-    sessionToken: token,
+    sessionToken: row.stored_token,
     authMethod,
     user: {
       id: row.id,
@@ -139,8 +142,10 @@ type Runtime = Env & { GITHUB_TOKEN?: string; GITHUB_REPO?: string; STORAGE?: Co
 
 export default {
   async fetch(req: Request, env: Runtime): Promise<Response> {
-    const response = await dispatch(req, env)
+    const requestId = crypto.randomUUID().slice(0, 12)
+    const response = await dispatch(req, env, requestId)
     const path = new URL(req.url).pathname
+    response.headers.set('X-Request-Id', requestId)
     response.headers.set('X-Content-Type-Options', 'nosniff')
     response.headers.set('X-Frame-Options', 'DENY')
     response.headers.set('Referrer-Policy', 'no-referrer')
@@ -156,7 +161,7 @@ export default {
   },
 }
 
-async function dispatch(req: Request, env: Runtime): Promise<Response> {
+async function dispatch(req: Request, env: Runtime, requestId: string): Promise<Response> {
   const url = new URL(req.url)
   const path = url.pathname
   const method = req.method
@@ -363,49 +368,49 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'me-delete', req, 15, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleDeleteMyAccount(req, env.DB, utente)
+      return await handleDeleteMyAccount(req, env.DB, utente, env.TOTP_ENCRYPTION_KEY)
     }
     if (path === '/api/me/delete' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'me-delete', req, 15, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleDeleteMyAccount(req, env.DB, utente)
+      return await handleDeleteMyAccount(req, env.DB, utente, env.TOTP_ENCRYPTION_KEY)
     }
     if (path === '/api/me/password' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'me-password', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleChangePassword(req, env.DB, utente, sessionToken)
+      return await handleChangePassword(req, env.DB, utente, sessionToken, env.TOTP_ENCRYPTION_KEY)
     }
     if (path === '/api/me/username' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'me-username', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleChangeUsername(req, env.DB, utente, sessionToken)
+      return await handleChangeUsername(req, env.DB, utente, sessionToken, env.TOTP_ENCRYPTION_KEY)
     }
     if (path === '/api/me/recovery-code' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'me-recovery', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleRotateRecoveryCode(req, env.DB, utente, sessionToken)
+      return await handleRotateRecoveryCode(req, env.DB, utente, sessionToken, env.TOTP_ENCRYPTION_KEY)
     }
     if (path === '/api/me/totp/setup' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'totp-setup', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleTotpSetup(req, env.DB, utente, sessionToken)
+      return await handleTotpSetup(req, env.DB, utente, sessionToken, env.TOTP_ENCRYPTION_KEY)
     }
     if (path === '/api/me/totp/verify' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'totp-verify', req, 25, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleTotpVerify(req, env.DB, utente)
+      return await handleTotpVerify(req, env.DB, utente, env.TOTP_ENCRYPTION_KEY)
     }
     if (path === '/api/me/totp/disable' && method === 'POST') {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
       const rl = await checkRateLimit(env.DB, 'totp-disable', req, 20, 15 * 60_000, env.RATE_LIMIT_MAX)
       if (!rl.allowed) return rateLimitResponse(rl.retryAfterSec)
-      return await handleTotpDisable(req, env.DB, utente, sessionToken)
+      return await handleTotpDisable(req, env.DB, utente, sessionToken, env.TOTP_ENCRYPTION_KEY)
     }
     if (path === '/api/me/profile' && (method === 'PUT' || method === 'POST')) {
       if (!utente) return Response.json({ error: 'Autenticazione richiesta' }, { status: 401 })
@@ -651,7 +656,16 @@ async function dispatch(req: Request, env: Runtime): Promise<Response> {
     }
 
     return Response.json({ error: 'Endpoint non trovato' }, { status: 404 })
-  } catch {
-    return Response.json({ error: 'Operazione non riuscita' }, { status: 500 })
+  } catch (err) {
+    console.error(
+      JSON.stringify({
+        level: 'error',
+        request_id: requestId,
+        method,
+        path,
+        error: err instanceof Error ? err.message : String(err),
+      }),
+    )
+    return Response.json({ error: 'Operazione non riuscita', request_id: requestId }, { status: 500 })
   }
 }

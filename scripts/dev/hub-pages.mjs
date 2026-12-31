@@ -249,6 +249,10 @@ const RULES_BODY = `
       <li><strong data-rules="s2Li2Lead">${r.s2Li2Lead}</strong><span data-rules="s2Li2Body">${r.s2Li2Body}</span></li>
       <li><strong data-rules="s2Li3Lead">${r.s2Li3Lead}</strong><span data-rules="s2Li3Body">${r.s2Li3Body}</span></li>
       <li><strong data-rules="s2Li4Lead">${r.s2Li4Lead}</strong><span data-rules="s2Li4Mid">${r.s2Li4Mid}</span><a href="../account/index.html" data-rules="s2Li4Link">${r.s2Li4Link}</a><span data-rules="s2Li4Tail">${r.s2Li4Tail}</span></li>
+      <li><strong data-rules="s2Li5Lead">${r.s2Li5Lead}</strong><span data-rules="s2Li5Body">${r.s2Li5Body}</span><a href="mailto:privacy@poliglotta.org">privacy@poliglotta.org</a>.</li>
+      <li><strong data-rules="s2Li6Lead">${r.s2Li6Lead}</strong><span data-rules="s2Li6Body">${r.s2Li6Body}</span></li>
+      <li><strong data-rules="s2Li7Lead">${r.s2Li7Lead}</strong><span data-rules="s2Li7Body">${r.s2Li7Body}</span></li>
+      <li><strong data-rules="s2Li8Lead">${r.s2Li8Lead}</strong><span data-rules="s2Li8Body">${r.s2Li8Body}</span></li>
     </ul>
   </section>
 

@@ -5,6 +5,14 @@
  */
 import { isAdminAccessConfigured, isSessionAdminElevated, verifyCloudflareAccessJwt, type AccessEnv } from '../access.ts'
 import { generaSalt, generaToken, hashPassword, verificaPassword } from '../auth.ts'
+import {
+  decryptTotpSecret,
+  encryptTotpSecret,
+  hashSessionToken,
+  isEncryptedTotpSecret,
+  TotpDecryptError,
+  TotpKeyUnavailableError,
+} from '../crypto.ts'
 import { assignedRoles, hasRole, randomHex, readJsonObject, sha256Hex, type AuthUser, type UserRole } from '../lib/http.ts'
 import { buildOtpAuthUri, generateBase32Secret, verifyTotpWebCrypto } from '../totp.ts'
 import {
@@ -59,6 +67,7 @@ async function verifyActiveTotpIfEnabled(
   db: D1Database,
   userId: string,
   rawCode: unknown,
+  totpEncryptionKey?: string,
 ): Promise<{ ok: true; enabled: boolean } | { ok: false; response: Response }> {
   const row = await db
     .prepare('SELECT secret, enabled, last_step FROM user_totp WHERE user_id = ? AND enabled = 1')
@@ -75,7 +84,22 @@ async function verifyActiveTotpIfEnabled(
       ),
     }
   }
-  const check = await verifyTotpWebCrypto(row.secret, code, { lastStep: row.last_step })
+  let secret: string
+  try {
+    secret = await decryptTotpSecret(row.secret, totpEncryptionKey)
+  } catch (err) {
+    if (err instanceof TotpKeyUnavailableError || err instanceof TotpDecryptError) {
+      return {
+        ok: false,
+        response: Response.json(
+          { error: 'Chiave di cifratura TOTP non disponibile o non valida' },
+          { status: 503 },
+        ),
+      }
+    }
+    throw err
+  }
+  const check = await verifyTotpWebCrypto(secret, code, { lastStep: row.last_step })
   if (!check.valid || check.step === undefined) {
     return {
       ok: false,
@@ -85,9 +109,16 @@ async function verifyActiveTotpIfEnabled(
       ),
     }
   }
-  await db.prepare('UPDATE user_totp SET last_step = ? WHERE user_id = ?')
-    .bind(check.step, userId)
-    .run()
+  if (totpEncryptionKey?.trim() && !isEncryptedTotpSecret(row.secret)) {
+    const encrypted = await encryptTotpSecret(secret, totpEncryptionKey)
+    await db.prepare('UPDATE user_totp SET last_step = ?, secret = ? WHERE user_id = ?')
+      .bind(check.step, encrypted, userId)
+      .run()
+  } else {
+    await db.prepare('UPDATE user_totp SET last_step = ? WHERE user_id = ?')
+      .bind(check.step, userId)
+      .run()
+  }
   return { ok: true, enabled: true }
 }
 
@@ -96,6 +127,7 @@ export async function handleTotpSetup(
   db: D1Database,
   utente: AuthUser,
   sessionToken: string | null = null,
+  totpEncryptionKey?: string,
 ): Promise<Response> {
   const body = await readJsonObject(req)
   const password = typeof body?.password === 'string' ? body.password : ''
@@ -113,6 +145,7 @@ export async function handleTotpSetup(
     return Response.json({ error: 'La 2FA (TOTP) è già attiva su questo account' }, { status: 409 })
   }
   const secret = generateBase32Secret(20)
+  const storedSecret = await encryptTotpSecret(secret, totpEncryptionKey)
   const now = new Date().toISOString()
   await db
     .prepare(
@@ -125,7 +158,7 @@ export async function handleTotpSetup(
          created_at = excluded.created_at,
          verified_at = NULL`,
     )
-    .bind(utente.id, secret, now)
+    .bind(utente.id, storedSecret, now)
     .run()
   const account = user.username || user.email
   return Response.json({
@@ -140,6 +173,7 @@ export async function handleTotpVerify(
   req: Request,
   db: D1Database,
   utente: AuthUser,
+  totpEncryptionKey?: string,
 ): Promise<Response> {
   const body = await readJsonObject(req)
   const code = typeof body?.code === 'string' ? body.code.trim() : ''
@@ -153,15 +187,35 @@ export async function handleTotpVerify(
   if (row.enabled) {
     return Response.json({ error: 'La 2FA (TOTP) è già attiva' }, { status: 409 })
   }
-  const check = await verifyTotpWebCrypto(row.secret, code)
+  let secret: string
+  try {
+    secret = await decryptTotpSecret(row.secret, totpEncryptionKey)
+  } catch (err) {
+    if (err instanceof TotpKeyUnavailableError || err instanceof TotpDecryptError) {
+      return Response.json(
+        { error: 'Chiave di cifratura TOTP non disponibile o non valida' },
+        { status: 503 },
+      )
+    }
+    throw err
+  }
+  const check = await verifyTotpWebCrypto(secret, code)
   if (!check.valid || check.step === undefined) {
     return Response.json({ error: 'Codice TOTP non valido' }, { status: 401 })
   }
   const now = new Date().toISOString()
-  await db
-    .prepare('UPDATE user_totp SET enabled = 1, last_step = ?, verified_at = ? WHERE user_id = ?')
-    .bind(check.step, now, utente.id)
-    .run()
+  if (totpEncryptionKey?.trim() && !isEncryptedTotpSecret(row.secret)) {
+    const encrypted = await encryptTotpSecret(secret, totpEncryptionKey)
+    await db
+      .prepare('UPDATE user_totp SET enabled = 1, last_step = ?, verified_at = ?, secret = ? WHERE user_id = ?')
+      .bind(check.step, now, encrypted, utente.id)
+      .run()
+  } else {
+    await db
+      .prepare('UPDATE user_totp SET enabled = 1, last_step = ?, verified_at = ? WHERE user_id = ?')
+      .bind(check.step, now, utente.id)
+      .run()
+  }
   return Response.json({ enabled: true, verified_at: now })
 }
 
@@ -170,6 +224,7 @@ export async function handleTotpDisable(
   db: D1Database,
   utente: AuthUser,
   sessionToken: string | null = null,
+  totpEncryptionKey?: string,
 ): Promise<Response> {
   const body = await readJsonObject(req)
   const password = typeof body?.password === 'string' ? body.password : ''
@@ -180,7 +235,7 @@ export async function handleTotpDisable(
     if (!(await verifyCurrentPassword(user.password_hash, password))) {
       return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
     }
-    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code ?? body?.code)
+    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code ?? body?.code, totpEncryptionKey)
     if (!totpCheck.ok) return totpCheck.response
   }
   await db.prepare('DELETE FROM user_totp WHERE user_id = ?').bind(utente.id).run()
@@ -192,6 +247,7 @@ export async function handleChangePassword(
   db: D1Database,
   utente: AuthUser,
   currentSessionToken: string | null,
+  totpEncryptionKey?: string,
 ): Promise<Response> {
   const body = await readJsonObject(req)
   const currentPassword = typeof body?.current_password === 'string' ? body.current_password : ''
@@ -206,7 +262,7 @@ export async function handleChangePassword(
     if (!(await verifyCurrentPassword(user.password_hash, currentPassword))) {
       return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
     }
-    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code)
+    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code, totpEncryptionKey)
     if (!totpCheck.ok) return totpCheck.response
   }
 
@@ -236,6 +292,7 @@ export async function handleChangeUsername(
   db: D1Database,
   utente: AuthUser,
   sessionToken: string | null = null,
+  totpEncryptionKey?: string,
 ): Promise<Response> {
   const body = await readJsonObject(req)
   const rawUsername = typeof body?.username === 'string' ? body.username : ''
@@ -260,7 +317,7 @@ export async function handleChangeUsername(
     if (!(await verifyCurrentPassword(user.password_hash, password))) {
       return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
     }
-    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code)
+    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code, totpEncryptionKey)
     if (!totpCheck.ok) return totpCheck.response
   }
 
@@ -290,6 +347,7 @@ export async function handleRotateRecoveryCode(
   db: D1Database,
   utente: AuthUser,
   sessionToken: string | null = null,
+  totpEncryptionKey?: string,
 ): Promise<Response> {
   const body = await readJsonObject(req)
   const password = typeof body?.password === 'string' ? body.password : ''
@@ -300,7 +358,7 @@ export async function handleRotateRecoveryCode(
     if (!(await verifyCurrentPassword(user.password_hash, password))) {
       return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
     }
-    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code)
+    const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code, totpEncryptionKey)
     if (!totpCheck.ok) return totpCheck.response
   }
 
@@ -345,6 +403,7 @@ export async function handleDeleteMyAccount(
   req: Request,
   db: D1Database,
   utente: AuthUser,
+  totpEncryptionKey?: string,
 ): Promise<Response> {
   const body = await readJsonObject(req)
   const password = typeof body?.password === 'string' ? body.password : ''
@@ -354,7 +413,7 @@ export async function handleDeleteMyAccount(
   if (!user || !(await verifyCurrentPassword(user.password_hash, password))) {
     return Response.json({ error: 'Password attuale non valida' }, { status: 401 })
   }
-  const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code)
+  const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code, totpEncryptionKey)
   if (!totpCheck.ok) return totpCheck.response
 
   const expectedUsername = (user.username || '').toUpperCase()
@@ -470,7 +529,7 @@ export async function handleAdminElevateComplete(
       adminRow = { id, email: jwtCheck.email, ruolo: 'admin', trusted: 1 }
     }
 
-    const sessionToken = generaToken()
+    const placeholderStored = await hashSessionToken(generaToken())
     const sessionExpiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString()
     const elevatedUntil = new Date(Date.now() + ELEVATION_SESSION_TTL_MS).toISOString()
     const exchangeCode = randomHex(32)
@@ -479,7 +538,7 @@ export async function handleAdminElevateComplete(
     await env.DB.batch([
       env.DB.prepare('DELETE FROM admin_elevations WHERE expires_at <= ?').bind(nowIso),
       env.DB.prepare('INSERT INTO sessioni (token, user_id, expires_at) VALUES (?, ?, ?)').bind(
-        sessionToken,
+        placeholderStored,
         adminRow.id,
         sessionExpiresAt,
       ),
@@ -490,10 +549,10 @@ export async function handleAdminElevateComplete(
            verified_email = excluded.verified_email,
            verified_at = excluded.verified_at,
            expires_at = excluded.expires_at`,
-      ).bind(sessionToken, jwtCheck.email, nowIso, elevatedUntil),
+      ).bind(placeholderStored, jwtCheck.email, nowIso, elevatedUntil),
       env.DB.prepare(
         'INSERT INTO admin_elevations (nonce, session_token, user_id, expires_at) VALUES (?, ?, ?, ?)',
-      ).bind(exchangeCode, sessionToken, adminRow.id, exchangeExpiresAt),
+      ).bind(exchangeCode, placeholderStored, adminRow.id, exchangeExpiresAt),
     ])
 
     return new Response(null, {
@@ -594,9 +653,35 @@ export async function handleAdminElevateExchange(
     return Response.json({ error: 'Accesso riservato all’amministratore' }, { status: 403 })
   }
 
+  const elev = await env.DB.prepare(
+    'SELECT verified_email, verified_at, expires_at FROM admin_elevated_sessions WHERE session_token = ?',
+  )
+    .bind(row.session_token)
+    .first<{ verified_email: string; verified_at: string; expires_at: string }>()
+
+  const rawToken = generaToken()
+  const newStored = await hashSessionToken(rawToken)
+  const swapBatch = [
+    env.DB.prepare('INSERT INTO sessioni (token, user_id, expires_at) VALUES (?, ?, ?)').bind(
+      newStored,
+      userRow.id,
+      userRow.expires_at,
+    ),
+  ]
+  if (elev) {
+    swapBatch.push(
+      env.DB.prepare(
+        `INSERT INTO admin_elevated_sessions (session_token, verified_email, verified_at, expires_at)
+         VALUES (?, ?, ?, ?)`,
+      ).bind(newStored, elev.verified_email, elev.verified_at, elev.expires_at),
+    )
+  }
+  swapBatch.push(env.DB.prepare('DELETE FROM sessioni WHERE token = ?').bind(row.session_token))
+  await env.DB.batch(swapBatch)
+
   return Response.json(
     {
-      token: row.session_token,
+      token: rawToken,
       expiresAt: userRow.expires_at,
       admin_elevated: true,
       user: {

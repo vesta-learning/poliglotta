@@ -3888,60 +3888,12 @@
     "notes": "Verify 20 vocabulary entries, 3 listening items, frequency-list attributions in sources/de/SOURCES.md, and links/transcripts in sources/de/level-modules.json."
   },
   {
-    "id": "a11y-dyslexia-mode",
-    "area": "ui",
-    "title": "Implement dyslexia-friendly reading mode (font & reading ruler)",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Wire the disabled dyslexia toggle in scripts/ui/reading-dock.js to a dyslexia-friendly font option, optional line-focus reading ruler, and persistence in polyglotta.reading.v1."
-  },
-  {
-    "id": "a11y-colorblind-palettes",
-    "area": "ui",
-    "title": "Add colorblind-safe palette presets (Deuteranopia, Protanopia, Tritanopia)",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Wire the disabled colorblind toggle in scripts/ui/reading-dock.js to tested semantic token overrides in scripts/ui/tokens.css covering good/bad, rating pills, and CEFR badges."
-  },
-  {
-    "id": "a11y-high-contrast",
-    "area": "ui",
-    "title": "Add WCAG AAA high-contrast dark mode",
-    "status": "todo",
-    "priority": "medium",
-    "notes": "Wire the disabled high-contrast toggle in scripts/ui/reading-dock.js to a >= 7:1 contrast token theme in scripts/ui/tokens.css with stronger borders and focus rings."
-  },
-  {
-    "id": "a11y-reduced-motion",
-    "area": "ui",
-    "title": "Add in-app reduced-motion toggle in reading dock",
-    "status": "todo",
-    "priority": "low",
-    "notes": "Wire the disabled reduced-motion toggle in scripts/ui/reading-dock.js to disable transitions and smooth scrolling in addition to respecting prefers-reduced-motion."
-  },
-  {
-    "id": "moderation-concurrency",
-    "area": "quality",
-    "title": "Make all reputation settlements safe under concurrent requests",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Test concurrent verdicts, promotions, agent bonuses and approvals. Guarantee one award per eligible event and bound D1 queries on large voter groups."
-  },
-  {
     "id": "abuse-monitoring",
     "area": "quality",
     "title": "Test coordinated abuse before inviting reviewers",
     "status": "todo",
     "priority": "high",
     "notes": "Exercise independent IP and user limits, duplicate accounts and coordinated votes with synthetic local fixtures. Define retention, appeal path and thresholds with moderators."
-  },
-  {
-    "id": "account-secrets",
-    "area": "quality",
-    "title": "Reduce the impact of a private database leak",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Design a compatible migration for session digests and TOTP encryption with separate keys. Test key loss, rotation, recovery and emergency revocation on synthetic data."
   },
   {
     "id": "restore-rehearsal",
@@ -3958,14 +3910,6 @@
     "status": "todo",
     "priority": "medium",
     "notes": "Follow docs/ETIMOLOGIA.md. Start with EN and DE vocabulary, IT and one different writing system. Check sense, reference section, provenance, script and optional display."
-  },
-  {
-    "id": "assessment-review-gap",
-    "area": "quality",
-    "title": "Reconcile uncovered assessment IDs with human review",
-    "status": "todo",
-    "priority": "high",
-    "notes": "Query assessment_review_gaps by course. Match existing work and create missing review tasks with exact IDs and no automatic approval."
   },
   {
     "id": "studio-cold-load",

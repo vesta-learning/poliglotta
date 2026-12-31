@@ -7,6 +7,7 @@ import { pruneExpiredAuthState } from '../src/rate-limit.ts'
 import { changeEditor } from '../src/routes/editors.ts'
 import { handleCreaSegnalazione, handleEliminaSegnalazione, handleRisolviSegnalazione } from '../src/routes/reports.ts'
 import { handleRollbackRevision } from '../src/routes/revisions.ts'
+import { handleSalvaItem } from '../src/routes/items.ts'
 import { handleTeacherVerdict, recomputeUserXp } from '../src/routes/reputation.ts'
 import { handleLogoutAll } from '../src/routes/security.ts'
 import { editorial } from '../src/routes/translations.ts'
@@ -385,6 +386,56 @@ describe('RBAC audit hardening', () => {
       expect(r2.study_xp).toBe(81)
       expect(r2.editorial_xp).toBe(50)
       expect(r2.xp).toBe(131)
+    } finally {
+      sql.close()
+    }
+  })
+
+  it('allows multi-role teacher+editor users to queue item proposals while blocking students', async () => {
+    const { sql, db } = setupDb()
+    try {
+      const now = new Date().toISOString()
+      sql
+        .prepare("INSERT INTO utenti (id, email, password_hash, ruolo, trusted, created_at) VALUES ('te-1', 'te@example.org', 'locked:test', 'teacher', 1, ?)")
+        .run(now)
+      sql.prepare("INSERT INTO user_roles (user_id, role) VALUES ('te-1', 'editor')").run()
+
+      const fakeStorage = {
+        leggiItem: async () => null,
+        salvaItem: async () => {},
+        leggiPool: async () => null,
+        salvaPool: async () => {},
+        assegnaId: async () => 1,
+        ritiraId: async () => {},
+      }
+
+      const okRes = await handleSalvaItem(
+        'articles-basic',
+        new Request('https://staff.example.org/api/items/articles-basic', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: 'Updated' }),
+        }),
+        fakeStorage,
+        db,
+        { id: 'te-1', ruolo: 'teacher', ruoli: ['teacher', 'editor'] },
+      )
+      expect(okRes.status).toBe(202)
+      const count = sql.prepare("SELECT count(*) AS n FROM proposte WHERE user_id = 'te-1'").get() as { n: number }
+      expect(count.n).toBe(1)
+
+      const blockedRes = await handleSalvaItem(
+        'articles-basic',
+        new Request('https://staff.example.org/api/items/articles-basic', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: 'Nope' }),
+        }),
+        fakeStorage,
+        db,
+        { id: 'stu-1', ruolo: 'student', ruoli: ['student'] },
+      )
+      expect(blockedRes.status).toBe(403)
     } finally {
       sql.close()
     }

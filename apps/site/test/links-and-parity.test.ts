@@ -571,6 +571,8 @@ it('serves every hub section directly without requiring SPA rewrites', () => {
   const normalizeOg = (html: string) =>
     html
       .replace(/<title>[\s\S]*?<\/title>/, '<title>__TITLE__</title>')
+      .replace(/<meta name="description" content="[^"]*">\s*/g, '')
+      .replace(/<link rel="canonical" href="[^"]*">\s*/g, '')
       .replace(/<meta (?:property|name)="(?:og|twitter):(?:title|description|url|image)" content="[^"]*">/g, '')
   for (const {file} of STUDIO_LEVEL_PAGES) {
     const entry = resolve(DIST_DIR, file)

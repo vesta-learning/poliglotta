@@ -2254,5 +2254,61 @@
     "status": "done",
     "priority": "medium",
     "notes": "Closed as inapplicable. Default deployment contains zero MP3 files. Web Speech provides pronunciation and the listening catalogue links to external media. Reassess only if bundled audio is enabled."
+  },
+  {
+    "id": "a11y-dyslexia-mode",
+    "area": "ui",
+    "title": "Implement dyslexia-friendly reading mode (font & reading ruler)",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Wired active dyslexia toggle in scripts/ui/reading-dock.js (15 locales, data-reading-dyslexia=on, legible sans font, line-height 1.9, letter/word spacing, hover reading ruler) persisted in polyglotta.reading.v1; tested in accessibility-page.test.ts."
+  },
+  {
+    "id": "a11y-colorblind-palettes",
+    "area": "ui",
+    "title": "Add colorblind-safe palette presets (Deuteranopia, Protanopia, Tritanopia)",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Wired active colorblind toggle in scripts/ui/reading-dock.js backed by Okabe-Ito semantic & CEFR token overrides in scripts/ui/tokens.css (mirrored in globale.css); tested in accessibility-page.test.ts."
+  },
+  {
+    "id": "a11y-high-contrast",
+    "area": "ui",
+    "title": "Add WCAG AAA high-contrast dark mode",
+    "status": "done",
+    "priority": "medium",
+    "notes": "Wired active WCAG AAA high-contrast toggle in scripts/ui/reading-dock.js backed by tokens in scripts/ui/tokens.css (mirrored in globale.css); tested in accessibility-page.test.ts."
+  },
+  {
+    "id": "a11y-reduced-motion",
+    "area": "ui",
+    "title": "Add in-app reduced-motion toggle in reading dock",
+    "status": "done",
+    "priority": "low",
+    "notes": "Wired active in-app reduced-motion toggle in scripts/ui/reading-dock.js disabling animations/transitions/smooth scrolling in scripts/ui/tokens.css (mirrored in globale.css); tested in accessibility-page.test.ts."
+  },
+  {
+    "id": "moderation-concurrency",
+    "area": "quality",
+    "title": "Make all reputation settlements safe under concurrent requests",
+    "status": "done",
+    "priority": "high",
+    "notes": "Converted applyReputationEvent and translation approval rewards to atomic relative SQL batch updates with idempotent reputation_events inserts and atomic contributor promotion. Verified under Promise.all in apps/admin/test/reputation.test.ts."
+  },
+  {
+    "id": "account-secrets",
+    "area": "quality",
+    "title": "Reduce the impact of a private database leak",
+    "status": "done",
+    "priority": "high",
+    "notes": "Implemented sha256: session token hashing at rest (auth/users/security/index + replay rejection) and optional AES-256-GCM user_totp.secret encryption via TOTP_ENCRYPTION_KEY (enc:v1: with legacy upgrade & 503 fail-closed). Verified in apps/admin/test/security.test.ts."
+  },
+  {
+    "id": "assessment-review-gap",
+    "area": "quality",
+    "title": "Reconcile uncovered assessment IDs with human review",
+    "status": "done",
+    "priority": "high",
+    "notes": "Auto-indexed all uncovered assessment_review_gaps (240 items across EN/DE) idempotently into item_tasks/item_kanban (area=assessment) in scripts/dev/editorial-index.mjs and scripts/dev/item-tasks.mjs with zero automatic approval."
   }
 ]

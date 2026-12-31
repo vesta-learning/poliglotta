@@ -342,3 +342,44 @@ main table tbody tr:hover td {
 }
 
 [hidden] { display: none !important; }
+
+/* Okabe-Ito colorblind-safe semantic & CEFR overrides (mirrored from scripts/ui/tokens.css) */
+:root[data-reading-colorblind='on'] {
+  --corretto: #009e73;
+  --sbagliato: #d55e00;
+  --rating-again: #cc79a7;
+  --rating-review: #e69f00;
+  --cefr-a1: #f0e442;
+  --cefr-a2: #e69f00;
+  --cefr-b1: #56b4e9;
+  --cefr-b2: #0072b2;
+  --cefr-c1: #cc79a7;
+  --cefr-c2: #d55e00;
+}
+
+/* WCAG AAA (>= 7:1) high-contrast reading mode */
+:root[data-reading-contrast='high'] {
+  --carta: #000000;
+  --carta-alta: #0a0a0a;
+  --superficie: #141414;
+  --inchiostro: #ffffff;
+  --inchiostro-tenue: #e5e7eb;
+  --matita: #ffd60a;
+  --accento: #ffd60a;
+  --riga-colore: #ffffff;
+  --corretto: #5cff9d;
+  --sbagliato: #ff7a7a;
+}
+
+/* Explicit reduced-motion preference */
+:root[data-reading-motion='reduce'],
+:root[data-reading-motion='reduce'] * {
+  scroll-behavior: auto !important;
+}
+:root[data-reading-motion='reduce'] *,
+:root[data-reading-motion='reduce'] *::before,
+:root[data-reading-motion='reduce'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}

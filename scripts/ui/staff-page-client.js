@@ -243,51 +243,692 @@ if (root) {
     }
   }
 
+  const GENERIC_SOURCE_URLS = new Set([
+    'https://www.coe.int/en/web/common-european-framework-reference-languages',
+    'https://www.englishprofile.org/english-grammar-profile',
+    'https://dictionary.cambridge.org/grammar/british-grammar/',
+  ])
+  const SESSION_LOG_KEY = 'polyglotta.teacherSession.v1'
+  const curriculumCache = new Map()
+  const verdictCache = new Map()
+  let pendingReviewId = ''
+
+  function readSessionLog() {
+    try {
+      const parsed = JSON.parse(sessionStorage.getItem(SESSION_LOG_KEY) || '[]')
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      return []
+    }
+  }
+
+  function appendSessionLog(entry) {
+    const next = readSessionLog()
+    next.push({ ...entry, at: new Date().toISOString() })
+    try {
+      sessionStorage.setItem(SESSION_LOG_KEY, JSON.stringify(next.slice(-500)))
+    } catch {}
+    return next
+  }
+
+  function downloadJsonFile(filename, data) {
+    const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = filename
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+
+  async function sha256Hex16(text) {
+    const data = new TextEncoder().encode(String(text ?? ''))
+    const digest = await crypto.subtle.digest('SHA-256', data)
+    return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('').slice(0, 16)
+  }
+
+  function extractHttpsUrls(text) {
+    const seen = new Set()
+    const matches = String(text ?? '').match(/https:\/\/[^\s)\]>"]+/g) || []
+    for (const raw of matches) {
+      const cleaned = raw.replace(/[.,;]+$/, '')
+      seen.add(cleaned)
+    }
+    return [...seen]
+  }
+
+  function parseJsonSafe(raw) {
+    if (typeof raw !== 'string') return raw
+    try {
+      return JSON.parse(raw)
+    } catch {
+      return raw
+    }
+  }
+
+  function formatPrettyJson(raw) {
+    if (raw === null || raw === undefined) return ''
+    if (typeof raw === 'object') return JSON.stringify(raw, null, 2)
+    try {
+      return JSON.stringify(JSON.parse(String(raw)), null, 2)
+    } catch {
+      return String(raw)
+    }
+  }
+
+  function flattenCourseBundle(bundle, courseCode) {
+    const out = []
+    const levels = bundle?.level ? { [bundle.level]: bundle } : (bundle?.levels || {})
+    for (const [lvl, data] of Object.entries(levels)) {
+      for (const l of data?.lessons || []) {
+        out.push({
+          record_id: l.slug,
+          course: courseCode,
+          level: String(l.level || lvl).toUpperCase(),
+          kind: 'lesson',
+          slug: l.slug,
+          chapter: l.chapter_en || l.chapter_it || '',
+          title_it: l.title_it || '',
+          title_en: l.title_en || '',
+          body_it: l.body_it || '',
+          body_en: l.body_en || '',
+          status: l.status || 'draft',
+        })
+        for (const q of l.questions || []) {
+          out.push({
+            record_id: q.id,
+            course: courseCode,
+            level: String(l.level || lvl).toUpperCase(),
+            kind: 'question',
+            slug: l.slug,
+            chapter: l.chapter_en || l.chapter_it || '',
+            prompt: q.prompt || '',
+            options: Array.isArray(q.options) ? q.options : [],
+            answer: q.answer,
+            accept: Array.isArray(q.accept) ? q.accept : null,
+            explanation_it: q.explanation_it || '',
+            explanation_en: q.explanation_en || '',
+            distractors: q.distractors || null,
+            status: q.status || 'draft',
+          })
+        }
+      }
+      for (const ex of data?.exam || []) {
+        out.push({
+          record_id: ex.id,
+          course: courseCode,
+          level: String(lvl).toUpperCase(),
+          kind: 'exam',
+          slug: ex.slug || '',
+          prompt: ex.prompt || '',
+          answer_text: ex.answer || '',
+          alternative: ex.alternative || '',
+          explanation_it: ex.feedback_it || '',
+          explanation_en: ex.feedback_en || '',
+          status: 'draft',
+        })
+      }
+      for (const sc of data?.scenarios || []) {
+        out.push({
+          record_id: sc.id,
+          course: courseCode,
+          level: String(lvl).toUpperCase(),
+          kind: 'exam',
+          slug: sc.slug || '',
+          chapter: sc.chapter_en || sc.chapter_it || '',
+          prompt: sc.prompt || '',
+          answer_text: sc.answer || '',
+          alternative: sc.alternative || '',
+          explanation_it: sc.explanation_it || '',
+          explanation_en: sc.explanation_en || '',
+          status: 'draft',
+        })
+      }
+    }
+    return out
+  }
+
+  async function loadCurriculumRecords(courseCode, levelFilter) {
+    const course = courseCode === 'de' ? 'de' : 'en'
+    const lvl = levelFilter && CEFR_LEVELS.includes(levelFilter.toUpperCase()) ? levelFilter.toUpperCase() : ''
+    const url = course === 'de'
+      ? '../downloads/de/poliglotta-de-a1.json'
+      : lvl
+        ? `../downloads/poliglotta-en-${lvl.toLowerCase()}.json`
+        : '../downloads/poliglotta-all.json'
+    if (curriculumCache.has(url)) return curriculumCache.get(url)
+    const res = await fetch(url)
+    if (!res.ok) throw new Error('HTTP ' + res.status)
+    const json = await res.json()
+    const rows = flattenCourseBundle(json, course)
+    curriculumCache.set(url, rows)
+    return rows
+  }
+
+  function openRecordInReview(recordId) {
+    pendingReviewId = String(recordId || '').trim()
+    const targetTile = activeTiles.find((tile) => tile.key === 'review' && typeof tile.render === 'function')
+    if (!targetTile) return
+    location.hash = pendingReviewId ? `#review?id=${encodeURIComponent(pendingReviewId)}` : '#review'
+    renderSection(targetTile)
+  }
+
   function buildReviewTab(host) {
+    const userRoles = Array.isArray(activeUser?.ruoli) ? activeUser.ruoli : [activeUser?.ruolo || 'student']
+    const canVerdict = hasAny(userRoles, ['teacher', 'admin'])
     const card = el(host, 'section', '', 'st-card')
     el(card, 'h2', t('reviewTitle'))
+
+    let mode = pendingReviewId ? 'browse' : 'queue'
+    let selectedId = pendingReviewId || ''
+    let loadedRecords = []
+    let filteredRecords = []
+    let recordMap = new Map()
+    pendingReviewId = ''
+
+    const modeBar = el(card, 'div', '', 'wb-mode-bar')
+    const modeGroup = el(modeBar, 'div', '', 'wb-mode-group')
+    const queueModeBtn = el(modeGroup, 'button', t('modeQueue'), 'st-btn')
+    queueModeBtn.type = 'button'
+    const browseModeBtn = el(modeGroup, 'button', t('modeBrowse'), 'st-btn')
+    browseModeBtn.type = 'button'
+
+    const sessionBar = el(modeBar, 'div', '', 'wb-session-bar')
+    const sessionCountEl = el(sessionBar, 'span', t('sessionReportLabel', { count: readSessionLog().length }))
+    const exportSessionBtn = el(sessionBar, 'button', t('exportSessionReport'), 'st-btn')
+    exportSessionBtn.type = 'button'
+    exportSessionBtn.onclick = () => {
+      const entries = readSessionLog()
+      const day = new Date().toISOString().slice(0, 10)
+      downloadJsonFile(`poliglotta-teacher-session-${day}.json`, {
+        schema_version: 1,
+        exported_at: new Date().toISOString(),
+        reviewer: activeUser?.username || activeUser?.id || 'reviewer',
+        actions_count: entries.length,
+        actions: entries,
+      })
+    }
+    const bumpSessionCount = () => {
+      sessionCountEl.textContent = t('sessionReportLabel', { count: readSessionLog().length })
+    }
+
     const filterRow = el(card, 'div', '', 'st-inline')
     const courseLbl = el(filterRow, 'label', t('course'))
     const courseSel = el(courseLbl, 'select')
-    for (const [val, txt] of [['', t('allLanguages')], ['en', 'English'], ['de', 'Deutsch']]) {
+    for (const [val, txt] of [['en', 'English'], ['de', 'Deutsch'], ['', t('allLanguages')]]) {
       const opt = el(courseSel, 'option', txt)
       opt.value = val
     }
     const levelLbl = el(filterRow, 'label', t('level'))
     const levelSel = el(levelLbl, 'select')
     levelSel.id = 'queue-level'
-    for (const val of ['', ...CEFR_LEVELS, 'unknown']) {
+    for (const val of ['', ...CEFR_LEVELS]) {
       const opt = el(levelSel, 'option', val || t('allLevels'))
       opt.value = val
     }
+    const chapterLbl = el(filterRow, 'label', t('chapterLabel'))
+    const chapterSel = el(chapterLbl, 'select')
+    chapterSel.id = 'review-chapter'
+    const allChOpt = el(chapterSel, 'option', t('allChapters'))
+    allChOpt.value = ''
+    const kindLbl = el(filterRow, 'label', '')
+    const kindSel = el(kindLbl, 'select')
+    for (const [val, txt] of [
+      ['', t('kindAll')],
+      ['lesson', t('kindLessons')],
+      ['question', t('kindQuestions')],
+      ['exam', t('kindExams')],
+    ]) {
+      const opt = el(kindSel, 'option', txt)
+      opt.value = val
+    }
+    const searchInp = el(filterRow, 'input')
+    searchInp.type = 'search'
+    searchInp.placeholder = t('searchItems')
     const refreshBtn = el(filterRow, 'button', t('refreshQueue'), 'st-btn is-primary')
     refreshBtn.type = 'button'
 
     const levelGrid = el(card, 'div', '', 'review-level-grid')
     levelGrid.id = 'review-level-grid'
     const metrics = el(card, 'p', '', 'st-status')
+    const progressWrap = el(card, 'div', '', 'wb-progress')
+    progressWrap.setAttribute('aria-hidden', 'true')
+    const progressFill = el(progressWrap, 'div', '', 'wb-progress-fill')
     const status = el(card, 'p', '', 'st-status')
-    const list = el(card, 'div', '', 'st-list')
 
-    async function loadQueue() {
+    function syncProgressBar(reviewed, total) {
+      const pct = total ? Math.round((reviewed / total) * 100) : 0
+      progressFill.style.width = `${pct}%`
+      metrics.textContent = t('reviewedInView', { reviewed, total, pct })
+    }
+
+    function populateChapterFilter(items) {
+      const prev = chapterSel.value
+      const chapters = [...new Set(items.map((it) => String(it.chapter || '').trim()).filter(Boolean))].sort()
+      chapterSel.replaceChildren()
+      const first = el(chapterSel, 'option', t('allChapters'))
+      first.value = ''
+      for (const ch of chapters) {
+        const opt = el(chapterSel, 'option', ch)
+        opt.value = ch
+      }
+      if (prev && chapters.includes(prev)) chapterSel.value = prev
+      chapterLbl.hidden = chapters.length === 0
+    }
+
+    async function fetchBatchConfidence(ids) {
+      const missing = ids.filter((id) => id && !verdictCache.has(id))
+      for (let i = 0; i < missing.length; i += 100) {
+        const chunk = missing.slice(i, i + 100)
+        const qs = chunk.map((id) => `record_id=${encodeURIComponent(id)}`).join('&')
+        try {
+          const res = await api('/api/review/verdict?' + qs)
+          if (!res.ok) continue
+          const returned = new Map((res.data?.items || []).map((e) => [e.record_id, e]))
+          for (const id of chunk) {
+            verdictCache.set(id, returned.get(id) || { record_id: id, verdicts_count: 0, correct_verdicts: 0, wrong_verdicts: 0, good_votes: 0, bad_votes: 0, reliability_score: 0 })
+          }
+        } catch {}
+      }
+    }
+
+    const layout = el(card, 'div', '', 'wb-layout')
+    const list = el(layout, 'div', '', 'st-list wb-list')
+    const inspector = el(layout, 'aside', '', 'wb-inspector')
+    inspector.id = 'review-inspector'
+    el(inspector, 'p', t('selectItemHint'), 'st-muted')
+
+    function syncModeButtons() {
+      queueModeBtn.classList.toggle('is-primary', mode === 'queue')
+      queueModeBtn.setAttribute('aria-pressed', String(mode === 'queue'))
+      browseModeBtn.classList.toggle('is-primary', mode === 'browse')
+      browseModeBtn.setAttribute('aria-pressed', String(mode === 'browse'))
+    }
+
+    async function renderInspector(item) {
+      inspector.replaceChildren()
+      if (!item) {
+        el(inspector, 'p', t('selectItemHint'), 'st-muted')
+        return
+      }
+      const id = item.record_id || item.id || ''
+      const course = item.course || (String(id).startsWith('de-') ? 'de' : 'en')
+      const lvlLower = (item.level || 'a1').toLowerCase()
+      const head = el(inspector, 'div', '', 'wb-insp-head')
+      const titleBox = el(head, 'div', '', 'wb-insp-title')
+      el(titleBox, 'h3', id)
+      const badges = el(titleBox, 'div', '', 'wb-badges')
+      if (item.level) {
+        const lp = el(badges, 'span', item.level, 'st-pill')
+        lp.dataset.level = lvlLower
+      }
+      if (item.kind) el(badges, 'span', item.kind, 'st-pill')
+      el(badges, 'span', item.status || 'draft', 'st-pill is-accent')
+
+      const navActs = el(head, 'div', '', 'wb-nav-acts')
+      const curIdx = filteredRecords.findIndex((r) => (r.record_id || r.id) === id)
+      const prevBtn = el(navActs, 'button', t('prevItem'), 'st-btn')
+      prevBtn.type = 'button'
+      prevBtn.disabled = curIdx <= 0
+      prevBtn.onclick = () => {
+        if (curIdx > 0) {
+          const prevItem = filteredRecords[curIdx - 1]
+          selectedId = prevItem.record_id || prevItem.id
+          renderListRows(loadedRecords)
+          renderInspector(prevItem)
+        }
+      }
+      const nextBtn = el(navActs, 'button', t('nextItem'), 'st-btn')
+      nextBtn.type = 'button'
+      nextBtn.disabled = curIdx === -1 || curIdx >= filteredRecords.length - 1
+      nextBtn.onclick = () => {
+        if (curIdx >= 0 && curIdx < filteredRecords.length - 1) {
+          const nextItem = filteredRecords[curIdx + 1]
+          selectedId = nextItem.record_id || nextItem.id
+          renderListRows(loadedRecords)
+          renderInspector(nextItem)
+        }
+      }
+      const studioLink = el(navActs, 'a', t('openInStudio'), 'st-btn')
+      studioLink.href = `../${course}/${CEFR_LEVELS.map((l) => l.toLowerCase()).includes(lvlLower) ? lvlLower : 'a1'}/index.html`
+      studioLink.target = '_blank'
+      studioLink.rel = 'noopener noreferrer'
+
+      // Content preview
+      if (item.kind === 'lesson') {
+        const boxIt = el(inspector, 'div', '', 'wb-block')
+        el(boxIt, 'strong', `${item.title_it || item.slug} (IT)`)
+        el(boxIt, 'pre', item.body_it || '—')
+        const boxEn = el(inspector, 'div', '', 'wb-block')
+        el(boxEn, 'strong', `${item.title_en || item.slug} (EN)`)
+        el(boxEn, 'pre', item.body_en || '—')
+        const urls = extractHttpsUrls((item.body_it || '') + '\n' + (item.body_en || ''))
+        if (urls.length) {
+          const srcBox = el(inspector, 'div', '', 'wb-block')
+          el(srcBox, 'strong', t('sourcesLabel'))
+          const ul = el(srcBox, 'ul', '', 'wb-src-list')
+          for (const u of urls) {
+            const li = el(ul, 'li')
+            const a = el(li, 'a', u)
+            a.href = u
+            a.target = '_blank'
+            a.rel = 'noopener noreferrer'
+            if (GENERIC_SOURCE_URLS.has(u)) {
+              el(li, 'div', '⚠ ' + t('genericSourceWarn'), 'wb-warn')
+            }
+          }
+        }
+      } else {
+        const boxQ = el(inspector, 'div', '', 'wb-block')
+        el(boxQ, 'strong', t('promptLabel'))
+        el(boxQ, 'pre', item.prompt || id)
+        if (Array.isArray(item.options) && item.options.length) {
+          const ol = el(boxQ, 'ol', '', 'wb-opt-list')
+          const distMap = item.distractors && typeof item.distractors === 'object' ? item.distractors : {}
+          const distValues = Object.values(distMap).map((v) => String(v || '').trim()).filter(Boolean)
+          const allSameDist = distValues.length > 1 && new Set(distValues).size === 1
+          item.options.forEach((opt, idx) => {
+            const li = el(ol, 'li', '', 'wb-opt' + (idx === item.answer ? ' is-correct' : ''))
+            el(li, 'span', `${idx === item.answer ? '✓ ' : ''}${opt}`)
+            if (idx !== item.answer) {
+              const note = distMap[String(idx)] || distMap[idx]
+              if (note && !allSameDist) el(li, 'small', String(note), 'st-muted')
+              else el(li, 'small', '⚠ ' + t('distractorMissing'), 'wb-warn')
+            }
+          })
+        } else if (item.answer_text || item.accept) {
+          const ansText = item.answer_text || item.accept.join(' / ')
+          el(boxQ, 'small', `${t('answerLabel')}: ${ansText}${item.alternative ? ` · alt: ${item.alternative}` : ''}`, 'st-muted')
+        }
+        if (item.explanation_it) {
+          el(boxQ, 'strong', t('explanationIt'))
+          el(boxQ, 'pre', item.explanation_it)
+        }
+        if (item.explanation_en) {
+          el(boxQ, 'strong', t('explanationEn'))
+          el(boxQ, 'pre', item.explanation_en)
+        }
+      }
+
+      // Live evidence block
+      const evBox = el(inspector, 'div', '', 'wb-block')
+      el(evBox, 'strong', t('evidenceTitle'))
+      const evText = el(evBox, 'small', t('loading'), 'st-muted')
+      async function refreshEvidence() {
+        const res = await api(`/api/review/verdict?record_id=${encodeURIComponent(id)}`)
+        if (!res.ok) {
+          evText.textContent = res.data?.error || t('error')
+          return
+        }
+        const entry = Array.isArray(res.data?.items) ? res.data.items[0] : null
+        if (entry) verdictCache.set(id, entry)
+        const totalEv = Number(entry?.good_votes || 0) + Number(entry?.bad_votes || 0) + Number(entry?.verdicts_count || 0)
+        if (!entry || totalEv === 0) {
+          evText.textContent = t('unverifiedZero')
+          return
+        }
+        evText.textContent = `${t('votes')}: +${entry.good_votes || 0}/-${entry.bad_votes || 0} · ${t('tileReview')}: ${entry.verdicts_count || 0} · ${t('confidence')}: ${entry.reliability_score}%`
+      }
+      refreshEvidence()
+
+      // Authoritative verdict panel
+      const vBox = el(inspector, 'div', '', 'wb-block')
+      el(vBox, 'strong', t('verdictTitle'))
+      if (!canVerdict) {
+        el(vBox, 'p', t('editorOnlyNote'), 'st-muted')
+      } else {
+        const chkGrid = el(vBox, 'div', '', 'wb-checklist')
+        const chkState = []
+        for (const key of ['chkAccuracy', 'chkClarity', 'chkDistractors', 'chkSources']) {
+          const lbl = el(chkGrid, 'label', '', 'wb-check')
+          const cb = el(lbl, 'input')
+          cb.type = 'checkbox'
+          el(lbl, 'span', t(key))
+          chkState.push({ key, cb })
+        }
+        const noteInp = el(vBox, 'textarea', '', 'wb-textarea')
+        noteInp.placeholder = t('verdictNote')
+        const vStatus = el(vBox, 'p', '', 'st-status')
+        const acts = el(vBox, 'div', '', 'st-actions')
+        for (const [verdict, label, primary] of [
+          ['correct', t('verdictCorrect'), true],
+          ['wrong', t('verdictWrong'), false],
+          ['edited', t('verdictEdited'), false],
+        ]) {
+          const vb = el(acts, 'button', label, 'st-btn' + (primary ? ' is-primary' : ''))
+          vb.type = 'button'
+          vb.onclick = async () => {
+            const passed = chkState.filter((x) => x.cb.checked).map((x) => t(x.key))
+            const rawNote = noteInp.value.trim()
+            const combined = [rawNote, passed.length ? `Checklist: ${passed.join(', ')}` : ''].filter(Boolean).join(' | ').slice(0, 1000)
+            const out = await api('/api/review/verdict', {
+              method: 'POST',
+              body: { record_id: id, verdict, ...(combined ? { note: combined } : {}) },
+            })
+            if (!out.ok) setStatus(vStatus, out.data?.error || t('error'), 'error')
+            else {
+              appendSessionLog({ action: 'verdict', record_id: id, verdict, note: combined || null })
+              bumpSessionCount()
+              setStatus(vStatus, t('verdictSaved'), 'ok')
+              await refreshEvidence()
+              renderListRows(loadedRecords)
+            }
+          }
+        }
+      }
+
+      // Inline edit proposal panel (POST /api/editorial)
+      const edBox = el(inspector, 'form', '', 'wb-block')
+      el(edBox, 'strong', t('editProposalTitle'))
+      const edLocRow = el(edBox, 'div', '', 'st-inline')
+      const srcSel = el(edLocRow, 'select')
+      for (const [val, label] of [['it', 'IT'], ['en', 'EN']]) {
+        const opt = el(srcSel, 'option', label)
+        opt.value = val
+      }
+      const edText = el(edBox, 'textarea', '', 'wb-textarea')
+      const syncInitialText = () => {
+        if (item.kind === 'lesson') {
+          edText.value = srcSel.value === 'en' ? (item.body_en || '') : (item.body_it || '')
+        } else {
+          edText.value = srcSel.value === 'en' ? (item.explanation_en || item.prompt || '') : (item.explanation_it || item.prompt || '')
+        }
+      }
+      syncInitialText()
+      srcSel.onchange = syncInitialText
+
+      // Structured helper: per-distractor feedback (questions) or add specific HTTPS source (lessons)
+      const distractorInputs = []
+      if (item.kind !== 'lesson' && Array.isArray(item.options) && item.options.length > 1) {
+        const dWrap = el(edBox, 'details', '', 'wb-details')
+        el(dWrap, 'summary', t('distractorHelperTitle'))
+        const dGrid = el(dWrap, 'div', '', 'wb-helper-grid')
+        const distMap = item.distractors && typeof item.distractors === 'object' ? item.distractors : {}
+        item.options.forEach((opt, idx) => {
+          if (idx === item.answer) return
+          const lbl = el(dGrid, 'label', `${opt}`)
+          const inp = el(lbl, 'input', '', 'wb-input')
+          inp.type = 'text'
+          inp.placeholder = t('distractorPlaceholder')
+          inp.value = String(distMap[String(idx)] || distMap[idx] || '')
+          distractorInputs.push({ opt, idx, inp })
+        })
+      } else if (item.kind === 'lesson') {
+        const sWrap = el(edBox, 'details', '', 'wb-details')
+        el(sWrap, 'summary', t('addSourceTitle'))
+        const sGrid = el(sWrap, 'div', '', 'wb-helper-grid')
+        const sRow = el(sGrid, 'div', '', 'wb-source-row')
+        const sTitle = el(sRow, 'input', '', 'wb-input')
+        sTitle.type = 'text'
+        sTitle.placeholder = t('sourceTitlePlaceholder')
+        const sUrl = el(sRow, 'input', '', 'wb-input')
+        sUrl.type = 'url'
+        sUrl.placeholder = t('sourceUrlPlaceholder')
+        const sNote = el(sGrid, 'input', '', 'wb-input')
+        sNote.type = 'text'
+        sNote.placeholder = t('sourceNotePlaceholder')
+        const sMsg = el(sGrid, 'small', '', 'wb-warn')
+        const sAddBtn = el(sGrid, 'button', t('addSourceBtn'), 'st-btn')
+        sAddBtn.type = 'button'
+        sAddBtn.onclick = () => {
+          const titleVal = sTitle.value.trim()
+          const urlVal = sUrl.value.trim()
+          const noteVal = sNote.value.trim()
+          if (!titleVal || !urlVal.startsWith('https://')) {
+            sMsg.textContent = t('invalidSourceUrl')
+            return
+          }
+          sMsg.textContent = ''
+          const line = `- [${titleVal}](${urlVal})${noteVal ? ` — ${noteVal}` : ''}`
+          const heading = srcSel.value === 'en' ? '## Sources' : '## Fonti'
+          const base = edText.value.trimEnd()
+          edText.value = /#{2,3}\s+(fonti|sources|references)/i.test(base)
+            ? `${base}\n${line}`
+            : `${base}\n\n${heading}\n\n${line}`
+          sTitle.value = ''
+          sUrl.value = ''
+          sNote.value = ''
+        }
+      }
+
+      const reasonInp = el(edBox, 'input', '', 'wb-input')
+      reasonInp.type = 'text'
+      reasonInp.required = true
+      reasonInp.maxLength = 300
+      reasonInp.placeholder = t('editReasonPlaceholder')
+      const edStatus = el(edBox, 'p', '', 'st-status')
+      const edBtn = el(edBox, 'button', t('submitEditProposal'), 'st-btn is-primary')
+      edBtn.type = 'submit'
+      edBox.onsubmit = async (e) => {
+        e.preventDefault()
+        let textVal = edText.value.trim()
+        const filledDist = distractorInputs.filter((d) => d.inp.value.trim())
+        if (filledDist.length) {
+          textVal += '\n\nDistractors:\n' + filledDist.map((d) => `- [${d.idx}] ${d.opt}: ${d.inp.value.trim()}`).join('\n')
+        }
+        const reasonVal = reasonInp.value.trim()
+        if (!textVal || !reasonVal) return
+        edBtn.disabled = true
+        try {
+          const safeRecord = String(id).replace(/[^a-z0-9_-]/gi, '_')
+          const revision = await sha256Hex16(`${id}|${srcSel.value}|${textVal}`)
+          const out = await api('/api/editorial', {
+            method: 'POST',
+            body: {
+              record: safeRecord,
+              revision,
+              source: srcSel.value,
+              values: { [srcSel.value]: textVal },
+              reason: reasonVal,
+            },
+          })
+          if (!out.ok) setStatus(edStatus, out.data?.error || t('error'), 'error')
+          else {
+            appendSessionLog({ action: 'edit_proposal', record_id: id, locale: srcSel.value, reason: reasonVal })
+            bumpSessionCount()
+            setStatus(edStatus, t('editProposalSent'), 'ok')
+            reasonInp.value = ''
+          }
+        } finally {
+          edBtn.disabled = false
+        }
+      }
+    }
+
+    function renderListRows(items) {
+      list.replaceChildren()
+      const q = searchInp.value.trim().toLowerCase()
+      const kind = kindSel.value
+      const lvl = levelSel.value.toUpperCase()
+      const ch = chapterSel.value
+      filteredRecords = items.filter((it) => {
+        if (lvl && String(it.level || '').toUpperCase() !== lvl) return false
+        if (ch && String(it.chapter || '') !== ch) return false
+        if (kind && it.kind && it.kind !== kind) return false
+        if (q) {
+          const hay = [it.record_id, it.slug, it.title_it, it.title_en, it.prompt, it.chapter].join(' ').toLowerCase()
+          if (!hay.includes(q)) return false
+        }
+        return true
+      })
+      const reviewedInView = filteredRecords.filter((it) => {
+        const cached = verdictCache.get(it.record_id || it.id)
+        const vCount = cached ? Number(cached.verdicts_count || 0) : Number(it.correct_verdicts || 0) + Number(it.wrong_verdicts || 0)
+        return vCount > 0
+      }).length
+      syncProgressBar(reviewedInView, filteredRecords.length)
+
+      if (!filteredRecords.length) {
+        el(list, 'p', mode === 'queue' ? t('noQueuedItems') : t('noRecordsMatch'), 'st-muted')
+        return
+      }
+      for (const item of filteredRecords.slice(0, 80)) {
+        const id = item.record_id || item.id || '?'
+        const btn = el(list, 'button', '', 'st-row st-row-btn')
+        btn.type = 'button'
+        btn.setAttribute('aria-pressed', String(id === selectedId))
+        const top = el(btn, 'div', '', 'wb-row-top')
+        el(top, 'strong', id)
+        const cached = verdictCache.get(id)
+        const okV = cached ? Number(cached.correct_verdicts || 0) : Number(item.correct_verdicts || 0)
+        const badV = cached ? Number(cached.wrong_verdicts || 0) : Number(item.wrong_verdicts || 0)
+        const dot = el(top, 'span', okV > 0 ? '✓' : badV > 0 ? '✗' : '○', 'wb-dot ' + (okV > 0 ? 'is-ok' : badV > 0 ? 'is-bad' : 'is-none'))
+        dot.setAttribute('aria-hidden', 'true')
+        if (item.title_it || item.title_en || item.prompt) {
+          el(btn, 'span', (item.title_it || item.title_en || item.prompt).slice(0, 90), 'st-muted')
+        }
+        const metaParts = [item.level || '—']
+        if (item.kind) metaParts.push(item.kind)
+        if (item.chapter) metaParts.push(item.chapter)
+        if (item.good_votes !== undefined || item.bad_votes !== undefined) {
+          metaParts.push(`${t('votes')}: +${item.good_votes || 0}/-${item.bad_votes || 0}`)
+        }
+        if (item.reliability_score !== undefined) {
+          metaParts.push(`${t('confidence')}: ${item.reliability_score}%`)
+        }
+        el(btn, 'small', metaParts.join(' · '), 'st-muted')
+        btn.onclick = () => {
+          selectedId = id
+          list.querySelectorAll('.st-row-btn').forEach((n) => n.setAttribute('aria-pressed', 'false'))
+          btn.setAttribute('aria-pressed', 'true')
+          const resolved = recordMap.get(id) || item
+          renderInspector(resolved)
+        }
+      }
+    }
+
+    async function load() {
+      syncModeButtons()
       setStatus(status, t('loading'))
       levelGrid.replaceChildren()
       list.replaceChildren()
-      const qs = new URLSearchParams()
-      if (courseSel.value) qs.set('course', courseSel.value)
-      if (levelSel.value) qs.set('level', levelSel.value)
-      const out = await api('/api/review/queue' + (qs.toString() ? '?' + qs.toString() : ''))
-      if (!out.ok) {
-        setStatus(status, out.data?.error || t('queueUnavailable'), 'error')
-        return
+      if (mode === 'queue') {
+        const qs = new URLSearchParams()
+        if (courseSel.value) qs.set('course', courseSel.value)
+        const out = await api('/api/review/queue' + (qs.toString() ? '?' + qs.toString() : ''))
+        if (!out.ok) {
+          setStatus(status, out.data?.error || t('queueUnavailable'), 'error')
+          return
+        }
+        const items = Array.isArray(out.data?.items) ? out.data.items : Array.isArray(out.data?.queue) ? out.data.queue : []
+        loadedRecords = items
+        setStatus(status, '')
+      } else {
+        try {
+          loadedRecords = await loadCurriculumRecords(courseSel.value || 'en', levelSel.value)
+          recordMap = new Map(loadedRecords.map((r) => [r.record_id, r]))
+          setStatus(status, '')
+        } catch {
+          setStatus(status, t('queueUnavailable'), 'error')
+          return
+        }
       }
-      const items = Array.isArray(out.data?.items) ? out.data.items : Array.isArray(out.data?.queue) ? out.data.queue : []
-      const reviewed = items.filter((it) => Number(it.correct_verdicts || 0) + Number(it.wrong_verdicts || 0) > 0).length
-      const pct = items.length ? Math.round((reviewed / items.length) * 100) : 0
-      metrics.textContent = t('queueCoverage', { reviewed, total: items.length, pct })
+      populateChapterFilter(loadedRecords)
 
       for (const lvl of CEFR_LEVELS) {
-        const sub = items.filter((it) => String(it.level || '').toUpperCase() === lvl)
+        const sub = loadedRecords.filter((it) => String(it.level || '').toUpperCase() === lvl)
         const box = el(levelGrid, 'button', '', 'review-level-card')
         box.type = 'button'
         box.dataset.level = lvl.toLowerCase()
@@ -296,26 +937,40 @@ if (root) {
         el(box, 'small', `${sub.length} ${t('items')}`)
         box.onclick = () => {
           levelSel.value = levelSel.value === lvl ? '' : lvl
-          loadQueue()
+          load()
         }
       }
 
-      setStatus(status, '')
-      if (!items.length) {
-        el(list, 'p', t('noQueuedItems'), 'st-muted')
-        return
+      renderListRows(loadedRecords)
+      if (mode === 'browse' && filteredRecords.length) {
+        fetchBatchConfidence(filteredRecords.slice(0, 100).map((it) => it.record_id)).then(() => {
+          renderListRows(loadedRecords)
+        })
       }
-      for (const item of items.slice(0, 50)) {
-        const row = el(list, 'div', '', 'st-row')
-        el(row, 'strong', item.record_id || item.id || '?')
-        el(row, 'small', `${item.level || '—'} · ${t('votes')}: ${item.votes || 0} · ${t('confidence')}: ${Math.round((Number(item.confidence ?? 0.5)) * 100)}%`, 'st-muted')
+      if (selectedId) {
+        const found = loadedRecords.find((r) => (r.record_id || r.id) === selectedId) || recordMap.get(selectedId)
+        renderInspector(found || { record_id: selectedId, level: levelSel.value || 'A1', kind: 'question', status: 'draft' })
       }
     }
 
-    refreshBtn.onclick = loadQueue
-    courseSel.onchange = loadQueue
-    levelSel.onchange = loadQueue
-    loadQueue()
+    queueModeBtn.onclick = () => { mode = 'queue'; load() }
+    browseModeBtn.onclick = () => { mode = 'browse'; load() }
+    refreshBtn.onclick = load
+    courseSel.onchange = load
+    levelSel.onchange = load
+    const applyFiltersAndFetch = () => {
+      renderListRows(loadedRecords)
+      if (mode === 'browse' && filteredRecords.length) {
+        const chunk = filteredRecords.slice(0, 100).map((it) => it.record_id)
+        if (chunk.some((id) => id && !verdictCache.has(id))) {
+          fetchBatchConfidence(chunk).then(() => renderListRows(loadedRecords))
+        }
+      }
+    }
+    chapterSel.onchange = applyFiltersAndFetch
+    kindSel.onchange = applyFiltersAndFetch
+    searchInp.oninput = () => renderListRows(loadedRecords)
+    load()
   }
 
   function buildProposalsTab(host) {
@@ -334,6 +989,11 @@ if (root) {
       for (const p of rows) {
         const row = el(list, 'div', '', 'st-row')
         el(row, 'strong', `${p.item_slug || p.id} · ${p.tipo || ''} (${p.status || ''})`)
+        const meta = [p.user_id ? `author: ${p.user_id}` : '', p.created_at ? String(p.created_at).slice(0, 19) : '', p.held ? 'HELD' : ''].filter(Boolean).join(' · ')
+        if (meta) el(row, 'small', meta, p.held ? 'wb-warn' : 'st-muted')
+        const det = el(row, 'details', '', 'wb-details')
+        el(det, 'summary', t('viewPayload'))
+        el(det, 'pre', formatPrettyJson(p.payload))
         const acts = el(row, 'div', '', 'st-actions')
         if (p.status === 'pending') {
           const ap = el(acts, 'button', t('approve'), 'st-btn is-primary')
@@ -365,16 +1025,25 @@ if (root) {
       for (const s of rows.slice(0, 50)) {
         const row = el(list, 'div', '', 'st-row')
         el(row, 'strong', `${s.target_id} · ${s.course}/${s.level} → ${s.target_locale} (${s.status})`)
-        el(row, 'small', `${t('license')}: ${s.license} · CC: ${s.cc_status} · +${s.votes_up || 0}/-${s.votes_down || 0}`, 'st-muted')
+        const metaParts = [`${t('license')}: ${s.license}`, `CC: ${s.cc_status}`, `+${s.votes_up || 0}/-${s.votes_down || 0}`]
+        if (s.ai_assisted) metaParts.push(`${t('aiAssisted')}${s.tool_name ? `: ${s.tool_name}` : ''}`)
+        el(row, 'small', metaParts.join(' · '), 'st-muted')
+        const det = el(row, 'details', '', 'wb-details')
+        el(det, 'summary', t('viewPayload'))
+        el(det, 'pre', formatPrettyJson({ payload: parseJsonSafe(s.payload_json), provenance: parseJsonSafe(s.provenance_json) }))
         if (s.status === 'pending' || s.status === 'crowd_ready') {
+          const noteInp = el(row, 'input', '', 'wb-input')
+          noteInp.type = 'text'
+          noteInp.placeholder = t('reviewNotePlaceholder')
           const acts = el(row, 'div', '', 'st-actions')
           for (const [dec, label] of [['approved', t('approve')], ['rejected', t('reject')]]) {
             const db = el(acts, 'button', label, 'st-btn' + (dec === 'approved' ? ' is-primary' : ''))
             db.type = 'button'
             db.onclick = async () => {
+              const note = noteInp.value.trim()
               const r = await api(`/api/contrib/submissions/${encodeURIComponent(s.id)}/decision`, {
                 method: 'POST',
-                body: { decision: dec },
+                body: { decision: dec, ...(note ? { note } : {}) },
               })
               if (!r.ok) setStatus(status, r.data?.error || t('decisionFailed'), 'error')
               else load()
@@ -404,8 +1073,13 @@ if (root) {
         const row = el(list, 'div', '', 'st-row')
         el(row, 'strong', `${r.domanda_id} (${r.status})`)
         el(row, 'p', r.messaggio)
+        const acts = el(row, 'div', '', 'st-actions')
+        if (activeTiles.some((tile) => tile.key === 'review')) {
+          const jumpBtn = el(acts, 'button', t('openInReview'), 'st-btn is-primary')
+          jumpBtn.type = 'button'
+          jumpBtn.onclick = () => openRecordInReview(r.domanda_id)
+        }
         if (r.status === 'open') {
-          const acts = el(row, 'div', '', 'st-actions')
           const resBtn = el(acts, 'button', t('markResolved'), 'st-btn')
           resBtn.type = 'button'
           resBtn.onclick = async () => { await api(`/api/reports/${encodeURIComponent(r.id)}/resolve`, { method: 'POST' }); load() }
@@ -808,7 +1482,13 @@ if (root) {
   }
 
   function renderRouteFromHash() {
-    const key = String(location.hash || '').replace(/^#+/, '').toLowerCase()
+    const rawHash = String(location.hash || '').replace(/^#+/, '')
+    const [keyPart, queryPart] = rawHash.split('?')
+    const key = keyPart.toLowerCase()
+    if (key === 'review' && queryPart) {
+      const id = new URLSearchParams(queryPart).get('id')
+      if (id) pendingReviewId = id
+    }
     const match = activeTiles.find((tile) => tile.key === key && typeof tile.render === 'function')
     if (match) renderSection(match)
     else renderHub()

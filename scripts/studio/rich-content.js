@@ -14,10 +14,26 @@ export const SPEECH_LOCALE = {
 }
 
 const CALLOUT_LABELS = {
-  tip: { it: 'Consiglio', en: 'Tip' },
-  note: { it: 'Nota', en: 'Note' },
-  warning: { it: 'Attenzione', en: 'Warning' },
-  compare: { it: 'Confronto', en: 'Comparison' },
+  tip: {
+    it: 'Consiglio', en: 'Tip', de: 'Tipp', es: 'Consejo', fr: 'Conseil',
+    pt: 'Dica', nl: 'Tip', pl: 'Wskazówka', ru: 'Совет', tr: 'İpucu',
+    ar: 'نصيحة', hi: 'सुझाव', ja: 'ヒント', ko: '팁', zh: '提示',
+  },
+  note: {
+    it: 'Nota', en: 'Note', de: 'Hinweis', es: 'Nota', fr: 'Note',
+    pt: 'Nota', nl: 'Opmerking', pl: 'Uwaga', ru: 'Примечание', tr: 'Not',
+    ar: 'ملاحظة', hi: 'नोट', ja: 'メモ', ko: '참고', zh: '注意',
+  },
+  warning: {
+    it: 'Attenzione', en: 'Warning', de: 'Achtung', es: 'Atención', fr: 'Attention',
+    pt: 'Atenção', nl: 'Let op', pl: 'Uwaga!', ru: 'Внимание', tr: 'Dikkat',
+    ar: 'تنبيه', hi: 'सावधानी', ja: '注意', ko: '주의', zh: '警告',
+  },
+  compare: {
+    it: 'Confronto', en: 'Comparison', de: 'Vergleich', es: 'Comparación', fr: 'Comparaison',
+    pt: 'Comparação', nl: 'Vergelijking', pl: 'Porównanie', ru: 'Сравнение', tr: 'Karşılaştırma',
+    ar: 'مقارنة', hi: 'तुलना', ja: '比較', ko: '비교', zh: '对比',
+  },
 }
 
 export function isSafeMediaUrl(url) {
@@ -546,7 +562,7 @@ export function extractMarkdownSources(body) {
   const out = []
   for (const raw of lines) {
     const line = raw.trim()
-    if (/^#{2,3}\s+(fonti|references|sources|riferimenti)\b/i.test(line)) {
+    if (/^#{2,3}\s+(fonti|references|sources|riferimenti|quellen|fuentes|fontes|bronnen|źródła|источники|kaynaklar|المصادر|स्रोत|出典|출처|来源)(?:\s|$)/i.test(line)) {
       inSources = true
       continue
     }

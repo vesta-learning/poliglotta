@@ -56,9 +56,11 @@ export function indexItemTasks(db,root,binary,lessons) {
       SELECT i.*,coalesce(r.status,'todo') AS status,coalesce(r.priority,'medium') AS priority,
       CASE WHEN i.id LIKE 'propagate-%' THEN 'Review '||i.item||' in '||i.locale||' ('||i.id||')' ELSE CASE i.area WHEN 'mcq' THEN 'Expand two-option question '||i.item
         WHEN 'source' THEN 'Cite lesson '||i.slug||' ('||i.locale||')'
+        WHEN 'assessment' THEN 'Review assessment item '||i.item
         ELSE 'Translate '||i.slug||' into '||i.locale END END AS title,
       CASE WHEN i.id LIKE 'propagate-%' THEN 'Check source revision and target hash in editorial_matrix. See docs/FLUSSO_EDITORIALE.md.' ELSE CASE i.area WHEN 'mcq' THEN 'Add plausible distractors or use a written response. Check grading, feedback and stable IDs.'
         WHEN 'source' THEN 'Check the explanation and cite relevant references under ## Sources or ## Fonti.'
+        WHEN 'assessment' THEN 'Verify answer key, 4+ plausible distractors, per-choice diagnostics and CC BY 4.0 provenance.'
         ELSE 'Preserve English examples and source_hash. Check direction and request language review.' END END AS notes
       FROM item_tasks i LEFT JOIN roadmap_tasks r ON r.id=i.id;
     CREATE VIEW kanban AS SELECT * FROM roadmap_tasks UNION ALL

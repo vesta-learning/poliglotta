@@ -12,6 +12,10 @@ afterEach(() => {
   delete document.documentElement.dataset.readingLine
   delete document.documentElement.dataset.readingLetter
   delete document.documentElement.dataset.readingFont
+  delete document.documentElement.dataset.readingDyslexia
+  delete document.documentElement.dataset.readingColorblind
+  delete document.documentElement.dataset.readingContrast
+  delete document.documentElement.dataset.readingMotion
   delete document.documentElement.dataset.theme
   delete document.documentElement.dataset.size
   document.documentElement.classList.remove('quiet')
@@ -108,16 +112,19 @@ describe('accessibility statement page and reading ergonomics', () => {
     const lineToggle = dock.readingPanel.querySelector('input[data-ergonomics="lineSpacing"]') as HTMLInputElement
     const letterToggle = dock.readingPanel.querySelector('input[data-ergonomics="letterSpacing"]') as HTMLInputElement
     const fontToggle = dock.readingPanel.querySelector('input[data-ergonomics="legibleFont"]') as HTMLInputElement
+    const dyslexiaToggle = dock.readingPanel.querySelector('input[data-ergonomics="dyslexia"]') as HTMLInputElement
+    const colorblindToggle = dock.readingPanel.querySelector('input[data-ergonomics="colorblind"]') as HTMLInputElement
+    const contrastToggle = dock.readingPanel.querySelector('input[data-ergonomics="highContrast"]') as HTMLInputElement
+    const motionToggle = dock.readingPanel.querySelector('input[data-ergonomics="reducedMotion"]') as HTMLInputElement
     const futureToggles = dock.readingPanel.querySelectorAll('input[data-ergonomics-future]')
     const resetBtn = dock.readingPanel.querySelector('.reading-ergo-reset') as HTMLButtonElement
 
-    expect(lineToggle).not.toBeNull()
-    expect(letterToggle).not.toBeNull()
-    expect(fontToggle).not.toBeNull()
-    expect(futureToggles.length).toBe(4)
-    for (const el of futureToggles) {
-      expect((el as HTMLInputElement).disabled).toBe(true)
+    const allToggles = [lineToggle, letterToggle, fontToggle, dyslexiaToggle, colorblindToggle, contrastToggle, motionToggle]
+    for (const el of allToggles) {
+      expect(el).not.toBeNull()
+      expect(el.disabled).toBe(false)
     }
+    expect(futureToggles.length).toBe(0)
     expect(resetBtn.querySelector('svg')).not.toBeNull()
 
     lineToggle.checked = true
@@ -132,6 +139,22 @@ describe('accessibility statement page and reading ergonomics', () => {
     fontToggle.dispatchEvent(new Event('change'))
     expect(document.documentElement.dataset.readingFont).toBe('sans')
 
+    dyslexiaToggle.checked = true
+    dyslexiaToggle.dispatchEvent(new Event('change'))
+    expect(document.documentElement.dataset.readingDyslexia).toBe('on')
+
+    colorblindToggle.checked = true
+    colorblindToggle.dispatchEvent(new Event('change'))
+    expect(document.documentElement.dataset.readingColorblind).toBe('on')
+
+    contrastToggle.checked = true
+    contrastToggle.dispatchEvent(new Event('change'))
+    expect(document.documentElement.dataset.readingContrast).toBe('high')
+
+    motionToggle.checked = true
+    motionToggle.dispatchEvent(new Event('change'))
+    expect(document.documentElement.dataset.readingMotion).toBe('reduce')
+
     const saved = JSON.parse(stored.get('polyglotta.reading.v1')!)
     expect(saved).toEqual({
       theme: 'paper',
@@ -139,17 +162,29 @@ describe('accessibility statement page and reading ergonomics', () => {
       lineSpacing: true,
       letterSpacing: true,
       legibleFont: true,
+      dyslexia: true,
+      colorblind: true,
+      highContrast: true,
+      reducedMotion: true,
     })
-    expect(persistSettings).toHaveBeenCalledTimes(3)
+    expect(persistSettings).toHaveBeenCalledTimes(7)
 
     resetBtn.click()
     expect(document.documentElement.dataset.readingLine).toBeUndefined()
     expect(document.documentElement.dataset.readingLetter).toBeUndefined()
     expect(document.documentElement.dataset.readingFont).toBeUndefined()
+    expect(document.documentElement.dataset.readingDyslexia).toBeUndefined()
+    expect(document.documentElement.dataset.readingColorblind).toBeUndefined()
+    expect(document.documentElement.dataset.readingContrast).toBeUndefined()
+    expect(document.documentElement.dataset.readingMotion).toBeUndefined()
     const resetSaved = JSON.parse(stored.get('polyglotta.reading.v1')!)
     expect(resetSaved.lineSpacing).toBe(false)
     expect(resetSaved.letterSpacing).toBe(false)
     expect(resetSaved.legibleFont).toBe(false)
+    expect(resetSaved.dyslexia).toBe(false)
+    expect(resetSaved.colorblind).toBe(false)
+    expect(resetSaved.highContrast).toBe(false)
+    expect(resetSaved.reducedMotion).toBe(false)
     expect(resetSaved.theme).toBe('paper')
 
     // Escape closes the panel and restores focus to its summary.

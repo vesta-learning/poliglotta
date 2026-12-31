@@ -1,6 +1,6 @@
 import { hasRole } from '../lib/http.ts'
 import type {AgentIdentity, SessionUser} from './agent.ts'
-import {clampCredibility, computeLevel, ensureReputation} from './reputation.ts'
+import {applyReputationEvent} from './reputation.ts'
 import {forbidden, jsonError as fail, readJsonObject, REVIEWER_ROLES, SUPPORTED_LOCALES} from '../lib/http.ts'
 
 const TRANSLATION_XP_REWARD = 25
@@ -61,13 +61,15 @@ export async function editorial(req: Request, db: D1Database, user: SessionUser)
       JOIN agent_tokens t ON t.id = d.agent_id WHERE d.id = ?`)
       .bind(data.id).first<{created_by:string}>()
     if(owner?.created_by) {
-      const rep = await ensureReputation(db, owner.created_by)
-      const nextXp = (Number(rep.xp) || 0) + TRANSLATION_XP_REWARD
-      const nextCred = clampCredibility(Number(rep.credibility) + TRANSLATION_CRED_REWARD)
-      const tier = computeLevel(nextXp, nextCred)
-      const now = new Date().toISOString()
-      await db.prepare(`UPDATE user_reputation SET credibility=?, xp=?, level=?, teacher_agreements=teacher_agreements+1, updated_at=? WHERE user_id=?`)
-        .bind(nextCred, nextXp, tier.level, now, owner.created_by).run()
+      await applyReputationEvent(db, {
+        userId: owner.created_by,
+        kind: 'translation_approved',
+        sourceId: 'translation:' + data.id,
+        xpDelta: TRANSLATION_XP_REWARD,
+        credibilityDelta: TRANSLATION_CRED_REWARD,
+        teacherAgreementsDelta: 1,
+        note: 'Approved translation draft',
+      })
       return Response.json({ok:true, rewarded_user_id:owner.created_by, xp_awarded:TRANSLATION_XP_REWARD})
     }
   }
