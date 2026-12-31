@@ -35,4 +35,4 @@ Un giudizio da 1 a 5 esprime l’esperienza dello studente. Il 3 è registrato c
 
 ## Controllo automatico
 
-Impronta dei file di calcolo e delle rotte sorvegliate `faf8010c29ca6f9c552925d4bcc5cb40fc83a57425e5e490d02ba064996d2d60`. Il catalogo degli ID è controllato contro Studio da `npm run tracker:check`.
+Impronta dei file di calcolo e delle rotte sorvegliate `8de9bf5ed4ad91edc0a5f49df08c3c7b910b38fcf0358af41ebb8888631d8abf`. Il catalogo degli ID è controllato contro Studio da `npm run tracker:check`.

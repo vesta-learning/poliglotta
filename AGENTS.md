@@ -39,7 +39,7 @@ Before changing lessons, sources, tests for learners or translations, read [the 
 - `complete` in the tracker describes a legacy hash check or an assumed base locale. `rich` describes formatting. Neither grants approval. Never refresh hashes in bulk to clear work.
 - Read [the current workflow](docs/FLUSSO_EDITORIALE.md). After source changes run `npm run tracker:sync`. Review the append-only `docs/editorial-revisions.jsonl`, generated `propagate-*` tasks and `editorial_matrix`. Never duplicate these tasks by hand or approve your own translation. Include the ledger, tracker and scorecard together. Run `npm run tracker:check` to detect drift.
 - For vocabulary, follow [the etymology guide](docs/ETIMOLOGIA.md). Candidate dictionary URLs require sense, source and license checks.
-- For storage, auth or scoring changes read [DATABASE](docs/DATABASE.md) and [XP](docs/XP.md). Run `npm run studio`, review the prose and update generated appendices with `npm run contracts:sync`. Run `npm run verify` afterwards.
+- For storage, backup workflows, editorial exports, auth or scoring changes read [DATABASE](docs/DATABASE.md) and [XP](docs/XP.md). Run `npm run studio`, review the prose and update generated appendices with `npm run contracts:sync`. Run `npm run verify` afterwards. Keep private review bundles outside the repository. A dashboard session log is not approval evidence. See [the handoff](docs/REDAZIONE.md).
 - Preserve English stimuli, examples, stable IDs and answer mappings. Check a specific source for each claim and each wrong choice for useful feedback. Only an authorized human can approve the exact revision.
 
 ## Core Product, Design-Token & Safety Invariants

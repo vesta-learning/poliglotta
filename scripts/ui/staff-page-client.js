@@ -248,14 +248,16 @@ if (root) {
     'https://www.englishprofile.org/english-grammar-profile',
     'https://dictionary.cambridge.org/grammar/british-grammar/',
   ])
-  const SESSION_LOG_KEY = 'polyglotta.teacherSession.v1'
+  // Legacy session logs had no owner. Never attribute them to the next reviewer.
+  const sessionLogKey = () => 'polyglotta.teacherSession.v1.' + activeUser.id
   const curriculumCache = new Map()
   const verdictCache = new Map()
   let pendingReviewId = ''
 
   function readSessionLog() {
+    if (!activeUser?.id) return []
     try {
-      const parsed = JSON.parse(sessionStorage.getItem(SESSION_LOG_KEY) || '[]')
+      const parsed = JSON.parse(sessionStorage.getItem(sessionLogKey()) || '[]')
       return Array.isArray(parsed) ? parsed : []
     } catch {
       return []
@@ -263,10 +265,11 @@ if (root) {
   }
 
   function appendSessionLog(entry) {
+    if (!activeUser?.id) return []
     const next = readSessionLog()
     next.push({ ...entry, at: new Date().toISOString() })
     try {
-      sessionStorage.setItem(SESSION_LOG_KEY, JSON.stringify(next.slice(-500)))
+      sessionStorage.setItem(sessionLogKey(), JSON.stringify(next.slice(-500)))
     } catch {}
     return next
   }

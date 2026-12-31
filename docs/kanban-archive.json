@@ -2274,10 +2274,10 @@
   {
     "id": "a11y-high-contrast",
     "area": "ui",
-    "title": "Add WCAG AAA high-contrast dark mode",
+    "title": "Add a high-contrast display mode",
     "status": "done",
     "priority": "medium",
-    "notes": "Wired active WCAG AAA high-contrast toggle in scripts/ui/reading-dock.js backed by tokens in scripts/ui/tokens.css (mirrored in globale.css); tested in accessibility-page.test.ts."
+    "notes": "The Reading Dock exposes a high-contrast toggle backed by shared tokens. Component tests do not establish WCAG conformance across pages and interaction states."
   },
   {
     "id": "a11y-reduced-motion",

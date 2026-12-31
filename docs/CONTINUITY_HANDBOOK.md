@@ -41,9 +41,9 @@ All production infrastructure can be re-provisioned from this repository into a 
    - `CF_ACCESS_AUD` — Access application audience tag.
    - `ADMIN_ACCESS_EMAIL` — authorized staff identity email validated at runtime.
    - `SITE_ORIGIN` — canonical public site origin (`https://poliglotta.org`).
-   - `TOTP_ENCRYPTION_KEY` — optional (recommended for production) secret key used to encrypt `user_totp.secret` at rest with AES-256-GCM (`enc:v1:...`).
+   - `TOTP_ENCRYPTION_KEY` — production secret key used to encrypt `user_totp.secret` at rest with AES-256-GCM (`enc:v1:...`).
    - `D1_BACKUP_R2_BUCKET` — GitHub Actions secret or variable naming the private R2 bucket that archives daily and pre-migration verified D1 snapshots (see `.github/workflows/d1-backup.yml`).
-   - `D1_BACKUP_R2_JURISDICTION` — optional GitHub Actions secret or variable specifying the R2 bucket jurisdiction (e.g. `eu` for EU-jurisdiction buckets), passed as `--jurisdiction` to Wrangler during uploads.
+   - `D1_BACKUP_R2_JURISDICTION` — optional GitHub Actions secret or variable specifying the R2 bucket jurisdiction (e.g. `eu` for EU-jurisdiction buckets), passed as `--jurisdiction` to Wrangler during upload and readback.
    - `BOOTSTRAP_ADMIN_PASSWORD` — optional one-time bootstrap secret (remove or rotate immediately after initial admin creation).
 5. **Post-deploy smoke check:**
    - Verify `GET /api/health` returns `200 OK`.
@@ -53,16 +53,19 @@ All production infrastructure can be re-provisioned from this repository into a 
 
 Cloud D1 is the single dynamic datastore (accounts, progress snapshots, revisions, verdicts, reputation, and suggestions).
 
-- **Export snapshot:** Run `node scripts/dev/d1-backup-verify.mjs --export` from the repository root. Check the reported table counts against expected activity and retain an encrypted copy outside the runner before relying on it. Release runner snapshots are temporary. The local simulation commands `db:export` and `db:import` cover only three editorial tables.
-- **Offline encrypted storage:** Encrypt every backup archive with strong authenticated encryption (e.g., age or GPG) before storing it in off-site redundant storage and offline cold media. **Never commit database dumps or `.sqlite` user backups to Git.**
-- **Retention:** Keep daily/weekly snapshots for 30 days, monthly snapshots for 12 months, and yearly archives according to privacy policy.
-- **Quarterly restore drill:**
-  1. Provision a temporary staging D1 database (never overwrite production during a drill).
-  2. Decrypt the latest backup outside Git. Verify it with `node scripts/dev/d1-backup-verify.mjs --verify dump.sql`, then use Wrangler D1 execute with the isolated staging database name and the verified SQL file. Check the target before executing.
-  3. Apply any newer migrations from `apps/admin/migrations/`.
-  4. Verify table row counts (`utenti`, `user_profiles`, `user_progress`, `content_revisions`, `translation_drafts`).
-  5. Test `/api/health`, a login check on a synthetic test account, and progress snapshot decompression.
-  6. Record drill date, archive checksum, and findings in private steward notes, then destroy the temporary staging database.
+The [scheduled workflow](../.github/workflows/d1-backup.yml) requests `--export --archive daily`. A Cloudflare-enabled [release](../.github/workflows/release.yml) requests `--export --archive pre-migrate` before publishing. Both require Cloudflare credentials, a private bucket and permission to write and read objects. Set the bucket jurisdiction for both operations. Do not copy production credentials into forks.
+
+1. The verifier restores the new SQL dump in a fresh SQLite file outside Git, checks integrity, foreign keys and all 35 application tables present through migration 0008. Extend this baseline only after a new table reaches production. It checks structure, not whether every expected row was exported.
+2. It uploads that same file, retrieves the object by its unique key, compares bytes and removes the temporary download. Missing configuration, a failed transfer or a difference fails the archive step. Check that the release deploy steps actually ran. For local verification only, `node scripts/dev/d1-backup-verify.mjs --export` keeps a private SQL file without uploading it. Keep row counts in private notes.
+3. Treat the R2 object as sensitive SQL. The workflow adds no client-side encryption. Old snapshots may contain usable credentials. Keep public access off, restrict access and store any independent offline copy under authenticated encryption with separate key custody. See [credential migration](DATABASE.md). Never publish dumps or raw logs.
+4. Verify the lifecycle rule covers both prefixes. A 30-day rule is age-based. Each release adds another object. Check shared usage and [R2 pricing](https://developers.cloudflare.com/r2/pricing/) separately from billing alerts. Avoid assuming that a working daily job guarantees long-term retention.
+
+### Quarterly restore drill
+
+- Obtain approval for a private isolated staging database. Check account, database ID and binding independently. Never use a public preview or production target. Use an empty database for a full dump.
+- Retrieve a retained object outside Git. Decrypt an independently encrypted copy if applicable. Run `node scripts/dev/d1-backup-verify.mjs --verify dump.sql`, then follow [D1 import instructions](https://developers.cloudflare.com/d1/best-practices/import-export-data/) against the isolated target. Apply only migrations missing from the snapshot.
+- Check schema, aggregate counts and foreign keys. Disable external side effects. Test health, login and progress recovery using a synthetic account. Do not sign in as a real user. Record archive age, elapsed recovery time, checksum and failures privately. Destroy the temporary database and local copies after the exercise.
+- If readback or a restore fails, stop the release, retain the previous known-good archive, investigate privately and repeat the drill. SQLite verification alone cannot prove D1 import or application recovery.
 
 ## 5. GitHub Repository, Releases & Security Advisories
 

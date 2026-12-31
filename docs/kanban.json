@@ -21,7 +21,7 @@
     "title": "Retain claims across superseded propagation tasks and bridge D1 decisions",
     "status": "todo",
     "priority": "high",
-    "notes": "tracker:sync creates one task per pending locale. Add claim history for superseded revisions and an explicit, reviewed import from D1. Never auto-approve or publish."
+    "notes": "tracker:sync creates one task per pending locale. The private D1 exporter prepares a review bundle. Bind proposals to their original source hash, reject stale input, preserve claims across revisions and test an explicit reviewed import. Never auto-approve or publish."
   },
   {
     "id": "editorial-example-parity",
@@ -357,7 +357,7 @@
     "title": "Measure D1 usage and forecast signup capacity",
     "status": "in_progress",
     "priority": "high",
-    "notes": "Live D1 baseline: 319 KB (0 users). Shipped transparent PGZ1 deflate-raw+CRC32 storage (3.6x smaller on realistic snapshots) with a hard 64 KiB stored cap per user and raised the atomic signup trigger to 2,000 accounts (worst-case ~146 MB total < 30% of D1 Free 500 MB; typical 2 KiB snapshots ~21 MB). Investigate at 350 MB or 70% of a daily quota."
+    "notes": "Measure actual database size, daily rows read and written, indexes, logs and backups against current account quotas. Include non-progress data and growth before raising signup limits. Do not extrapolate total capacity from a compressed progress sample."
   },
   {
     "id": "kv-read-cache",
@@ -637,7 +637,7 @@
     "title": "Automate encrypted D1 snapshot backups and document quarterly restore drills",
     "status": "todo",
     "priority": "high",
-    "notes": "Blocked on live Cloudflare D1 production credentials and quarterly drill schedule."
+    "notes": "The scheduled and pre-migration workflows now verify a SQLite restore and compare the private SQL object after R2 upload. Plan separate client-side encryption, independent key custody and recovery testing before relying on an offline archive. See restore-rehearsal."
   },
   {
     "id": "arch-offline-pwa-service-worker-cache",

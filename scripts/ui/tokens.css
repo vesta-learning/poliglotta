@@ -171,7 +171,7 @@
   --cefr-c2: #b04600;
 }
 
-/* WCAG AAA (>= 7:1) high-contrast reading mode */
+/* High-contrast reading mode */
 :root[data-reading-contrast='high'] {
   --paper: #000000;
   --card: #0a0a0a;

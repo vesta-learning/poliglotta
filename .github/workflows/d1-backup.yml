@@ -14,8 +14,6 @@ permissions:
 jobs:
   backup:
     runs-on: ubuntu-latest
-    env:
-      BACKUP_ENABLED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,26 +22,9 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Export, verify, and archive D1 snapshot
-        if: env.BACKUP_ENABLED == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           D1_BACKUP_R2_BUCKET: ${{ secrets.D1_BACKUP_R2_BUCKET || vars.D1_BACKUP_R2_BUCKET }}
           D1_BACKUP_R2_JURISDICTION: ${{ secrets.D1_BACKUP_R2_JURISDICTION || vars.D1_BACKUP_R2_JURISDICTION }}
-        run: |
-          node scripts/dev/d1-backup-verify.mjs --export
-          LATEST_DUMP="$(find "$HOME/.local/share/polyglotta/studio/backups" -name 'd1-poliglotta-admin-db-*.sql' -type f 2>/dev/null | sort | tail -n 1 || true)"
-          if [ -n "$D1_BACKUP_R2_BUCKET" ]; then
-            if [ -z "$LATEST_DUMP" ]; then
-              echo "::error::Expected verified D1 snapshot in $HOME/.local/share/polyglotta/studio/backups before R2 upload."
-              exit 1
-            fi
-            R2_ARGS=(--file="$LATEST_DUMP")
-            if [ -n "${D1_BACKUP_R2_JURISDICTION:-}" ]; then
-              R2_ARGS+=(--jurisdiction "$D1_BACKUP_R2_JURISDICTION")
-            fi
-            npx wrangler r2 object put "$D1_BACKUP_R2_BUCKET/daily/$(date -u +%Y/%m/%d)/$(basename "$LATEST_DUMP")" "${R2_ARGS[@]}"
-            echo "Archived verified D1 snapshot to R2."
-          else
-            echo "::warning::D1_BACKUP_R2_BUCKET not configured — daily D1 export verified locally but not archived off-runner."
-          fi
+        run: node scripts/dev/d1-backup-verify.mjs --export --archive daily

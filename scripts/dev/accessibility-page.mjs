@@ -35,13 +35,7 @@ const PAGE_CSS = `
   font: 700 0.78rem/1.2 var(--font-sans);
   letter-spacing: 0.02em;
 }
-.a11y-intro {
-  margin: 0;
-  max-width: 68ch;
-  color: var(--muted);
-  font-size: 1.02rem;
-  line-height: 1.55;
-}
+
 .a11y-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -72,15 +66,7 @@ const PAGE_CSS = `
   font-size: 0.95rem;
   line-height: 1.55;
 }
-.a11y-list {
-  margin: 0;
-  padding-inline-start: 1.2rem;
-  display: grid;
-  gap: 0.45rem;
-  font-size: 0.94rem;
-  line-height: 1.5;
-  color: var(--ink);
-}
+
 .a11y-meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -161,7 +147,6 @@ export async function exportAccessibilityPage(root = '.') {
         ${t('title', 'h1')}
         ${t('conformanceBadge', 'span', 'a11y-badge')}
       </div>
-      ${t('intro', 'p', 'a11y-intro')}
     </section>
     <section class="a11y-grid">
       <article class="a11y-card a11y-card-wide">
@@ -185,9 +170,6 @@ export async function exportAccessibilityPage(root = '.') {
       <article class="a11y-card">
         ${t('keyboardTitle', 'h2')}
         ${t('keyboardBody', 'p')}
-        <ul class="a11y-list">
-          ${['kbSkip', 'kbTab', 'kbEsc', 'kbArrows'].map((k) => t(k, 'li')).join('')}
-        </ul>
       </article>
       <article class="a11y-card">
         ${t('rtlTitle', 'h2')}

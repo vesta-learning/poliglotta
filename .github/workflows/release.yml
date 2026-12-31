@@ -42,23 +42,7 @@ jobs:
           D1_BACKUP_R2_BUCKET: ${{ secrets.D1_BACKUP_R2_BUCKET || vars.D1_BACKUP_R2_BUCKET }}
           D1_BACKUP_R2_JURISDICTION: ${{ secrets.D1_BACKUP_R2_JURISDICTION || vars.D1_BACKUP_R2_JURISDICTION }}
         if: env.DEPLOY_ENABLED == 'true'
-        run: |
-          node scripts/dev/d1-backup-verify.mjs --export
-          LATEST_DUMP="$(find "$HOME/.local/share/polyglotta/studio/backups" -name 'd1-poliglotta-admin-db-*.sql' -type f 2>/dev/null | sort | tail -n 1 || true)"
-          if [ -n "$D1_BACKUP_R2_BUCKET" ]; then
-            if [ -z "$LATEST_DUMP" ]; then
-              echo "::error::Expected verified D1 snapshot in $HOME/.local/share/polyglotta/studio/backups before R2 upload."
-              exit 1
-            fi
-            R2_ARGS=(--file="$LATEST_DUMP")
-            if [ -n "${D1_BACKUP_R2_JURISDICTION:-}" ]; then
-              R2_ARGS+=(--jurisdiction "$D1_BACKUP_R2_JURISDICTION")
-            fi
-            npx wrangler r2 object put "$D1_BACKUP_R2_BUCKET/pre-migrate/$(basename "$LATEST_DUMP")" "${R2_ARGS[@]}"
-            echo "Uploaded verified pre-migration D1 snapshot to R2."
-          else
-            echo "::warning::D1_BACKUP_R2_BUCKET not configured — runner-local D1 snapshot is ephemeral and will not persist after this job."
-          fi
+        run: node scripts/dev/d1-backup-verify.mjs --export --archive pre-migrate
       - name: Semantic Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

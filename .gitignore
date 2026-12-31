@@ -11,3 +11,13 @@ dist/
 .astro/
 apps/site/public/packs/
 __pycache__/
+
+# Private backup and teacher handoff artifacts
+.dev.vars.*
+d1-poliglotta-admin-db-*.sql*
+editorial-bundle.json
+editorial-changes.patch
+poliglotta-teacher-session-*.json
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal

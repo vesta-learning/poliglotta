@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
   buildEditorialExportBundle,
+  fetchFromApi,
   renderReviewChecklist,
 } from '../../../scripts/dev/export-d1-editorial.mjs'
 
@@ -74,4 +75,28 @@ describe('online teacher review workbench and D1 -> Git handoff', () => {
     expect(checklist).toContain('npm run tracker:sync')
     expect(checklist).toContain('Approved editorial changes: **1**')
   })
+})
+
+it('exports every cursor page and keeps unmapped API fields for manual review', async () => {
+  const submitted = Array.from({ length: 101 }, (_, i) => ({
+    id: String(1000 + i), status: 'approved',
+    fields: i === 100 ? { target: 'content/test.md', after: 'proposal' } : { text: 'review' },
+  }))
+  const api = async (path: string) => {
+    const url = new URL(path)
+    if (url.pathname === '/api/editorial') return Response.json({ changes: [], drafts: [] })
+    const after = url.searchParams.get('after')
+    expect(['', '1099']).toContain(after)
+    return Response.json(after
+      ? { submissions: submitted.slice(100), next_cursor: null }
+      : { submissions: submitted.slice(0, 100), next_cursor: '1099' })
+  }
+  const input = await fetchFromApi({ POLIGLOTTA_TOKEN: 'fixture' }, api)
+  const bundle = buildEditorialExportBundle(input)
+  expect(bundle.counts.approved_contributions).toBe(101)
+  expect(bundle.patch_entries[0].after).toBe('proposal')
+  expect(renderReviewChecklist(bundle)).toContain('manual file mapping: **100**')
+  expect(() => buildEditorialExportBundle({ actions: [] })).toThrow('session log')
+  await expect(fetchFromApi({ POLIGLOTTA_TOKEN: 'fixture' }, async () =>
+    Response.json({ changes: [], drafts: [], submissions: submitted }))).rejects.toThrow('cursor')
 })

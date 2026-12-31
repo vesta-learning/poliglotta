@@ -41,6 +41,7 @@ function update(file,body){
 }
 const dbHash=fingerprints([...admin,'apps/admin/schema.sql',...migrations.map(n=>'apps/admin/migrations/'+n),
   'scripts/dev/export-datasets.mjs','scripts/dev/sync-db.mjs','scripts/dev/d1-backup-verify.mjs',
+  '.github/workflows/release.yml','.github/workflows/d1-backup.yml','scripts/dev/export-d1-editorial.mjs',
   'scripts/studio/local-schema.mjs','scripts/studio/admin-server.mjs','scripts/ui/account.js','scripts/ui/storage.js',
   'packages/core/src/progress-bitmap.ts','scripts/dev/editorial-index.mjs','scripts/dev/tracker.mjs'])
 const xpHash=fingerprints(['packages/core/src/reputation.ts','scripts/dev/study-catalog.mjs','apps/admin/src/index.ts',

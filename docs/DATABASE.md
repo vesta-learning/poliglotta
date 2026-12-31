@@ -20,10 +20,26 @@ Qui «in chiaro» significa leggibile da chi può interrogare il database o apri
 | `user_profiles.recovery_hash` | SHA-256 del codice normalizzato. Il recupero confronta e ruota il codice, sostituisce la password, azzera TOTP, revoca sessioni e token personali e crea una sessione nuova in un batch condizionato. Conservare il nuovo codice fuori dal sito. |
 | `agent_tokens` e `contributor_tokens` | Impronta SHA-256 del token, permessi, proprietario se presente e revoca. Il valore consegnato al titolare è una credenziale. |
 | `sessioni.token` | Impronta `sha256:<hex>` del token emesso per tutte le nuove sessioni (login, registrazione, recupero e scambio Zero Trust). Il token grezzo viene restituito solo al client; il middleware rifiuta eventuali valori con prefisso `sha256:` per impedire il replay del digest. Compatibilità temporanea per righe legacy senza prefisso. Durata sessione di registrazione: 30 giorni. |
-| `user_totp.secret`, inviti, elevazioni | Se il Worker espone `TOTP_ENCRYPTION_KEY`, `user_totp.secret` viene cifrato con AES-256-GCM (`enc:v1:<iv>:<ciphertext>`) e aggiornato opportunisticamente al primo accesso valido; senza chiave o con chiave errata la verifica TOTP fallisce chiusa (`503`). Inviti ed elevazioni restano token monouso a breve scadenza. |
+| `user_totp.secret`, inviti, elevazioni | Con `TOTP_ENCRYPTION_KEY` il Worker cifra il segreto TOTP con AES-256-GCM (`enc:v1:<iv>:<ciphertext>`). Senza chiave una nuova configurazione può restare in chiaro. Una riga già cifrata richiede la chiave corretta, altrimenti la verifica restituisce `503`. Inviti ed elevazioni usano token a scadenza. |
 | Identità e testi | Username, indirizzo fornito o identificatore sintetico, lingue, bio, motivi, voti e proposte sono leggibili. La classifica è facoltativa. Vedi [campi pubblici](XP.md). |
 | `user_progress.payload` | JSON o formati `PGZ1.`, `PGB1.`, `PGB2.` compatibili col [codec](../packages/core/src/progress-bitmap.ts). Compressione, bitmap, Base64 e CRC non proteggono la riservatezza. |
 | `rate_limits` | Funzione, impronta di identità o IP, contatore e scadenza. La pseudonimizzazione non garantisce anonimato. |
+
+## Passaggio dalle vecchie credenziali
+
+Impostare la chiave nel Worker agisce sulle scritture future. Un segreto TOTP precedente viene cifrato quando l’utente conferma un codice valido con la chiave configurata. Aprire la dashboard con una sessione esistente non esegue quel passaggio. Login e azioni protette condividono un aggiornamento condizionato al segreto attivo e a un intervallo TOTP successivo all’ultimo accettato. Se due richieste presentano lo stesso codice nello stesso intervallo, una sola può consumarlo. Prima di emettere la sessione il login ricontrolla password memorizzata e fattore attivo.
+
+Conservare la chiave nel deposito privato e verificare di avere il codice di recupero. Senza chiudere l’accesso funzionante, provare un nuovo login con password e TOTP in un altro profilo. Dopo la conferma, revocare le vecchie sessioni tramite disconnessione globale e accedere di nuovo. Ogni utente migra separatamente. La scadenza rende inutilizzabile la sessione anche se il valore precedente resta nel database. Prima di cambiare chiave pianificare la ricifratura e il recupero degli archivi storici.
+
+Per un controllo privato in sola lettura usare le due condizioni seguenti. Uno indica che restano righe da gestire. Zero non dimostra che la chiave possa decifrare le righe o che le copie storiche siano state eliminate.
+
+```sql
+SELECT EXISTS(SELECT 1 FROM user_totp
+              WHERE enabled = 1 AND secret NOT LIKE 'enc:v1:%') AS legacy_totp,
+       EXISTS(SELECT 1 FROM sessioni
+              WHERE token NOT LIKE 'sha256:%'
+                AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ','now')) AS legacy_active_sessions;
+```
 
 ## Contratti che proteggono le scritture
 
@@ -36,7 +52,7 @@ Qui «in chiaro» significa leggibile da chi può interrogare il database o apri
 ## Cambiare schema e ripristinare
 
 1. Provare la modifica su una copia privata con righe esistenti. Aggiungere una migrazione numerata e aggiornare lo schema completo. La pipeline di rilascio applica `schema.sql`, non scorre le migrazioni. Per modifiche incompatibili progettare prima la transizione. La sola clausola `IF NOT EXISTS` non modifica una vecchia colonna.
-2. Eseguire `npm run tracker:sync` e `npm run studio`. Leggere il diff di campi, permessi e dati pubblici. Aggiornare le sezioni scritte a mano, poi `npm run contracts:sync` e `npm run verify`. [Il controllo](../scripts/dev/contracts.mjs) applica due volte lo schema in memoria, riparte da zero con le migrazioni, confronta anche indici, trigger e viste, controlla i due export e ricalcola le impronte del codice. Segnala modifiche da riesaminare. Non verifica il significato della prosa né lo stato remoto.
+2. Eseguire `npm run tracker:sync` e `npm run studio`. Leggere il diff di campi, permessi e dati pubblici. Aggiornare le sezioni scritte a mano, poi `npm run contracts:sync` e `npm run verify`. [Il controllo](../scripts/dev/contracts.mjs) applica due volte lo schema in memoria, riparte da zero con le migrazioni, confronta anche indici, trigger e viste, controlla i due export e ricalcola le impronte del codice, dei flussi di backup e del passaggio da D1 alla redazione. Segnala modifiche da riesaminare. Non verifica il significato della prosa né lo stato remoto.
 3. Per un ripristino seguire il [manuale di continuità](CONTINUITY_HANDBOOK.md). `db:export` e `db:import` scambiano solo `segnalazioni`, `simulation_events` e `local_agent_reviews` locali. `db:pull-cloud` sostituisce il file di simulazione con una copia privata verificata. Chiudere prima il server e salvare la simulazione. Un dump SQL in una CI temporanea non costituisce un archivio recuperabile.
 4. Prima di aprire a volontari verificare un ripristino separato, rotazione credenziali, revoche e trattamento dei testi liberi. Tenere dump, sessioni e segreti fuori da Git, allegati e log pubblici. Riferimenti operativi per [query D1](https://developers.cloudflare.com/d1/worker-api/prepared-statements/) e [autenticazione](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html).
 
@@ -46,7 +62,7 @@ Qui «in chiaro» significa leggibile da chi può interrogare il database o apri
 
 `PKn` indica la posizione nella chiave primaria, `!` il vincolo NOT NULL esplicito. Vincoli CHECK, riferimenti, indici e trigger sono nello [schema](../apps/admin/schema.sql).
 
-Impronta delle sorgenti controllate `9437ad086b332dd5b07fe2d8632476f16594b53f6558c44733dafa9949e71273`.
+Impronta delle sorgenti controllate `3ee99ebe229dfee1705979ee405a99580a196f4d6642042b6e46fdf1ecbd7191`.
 
 Migrazioni confrontate con lo schema da zero — 0001_initial_schema.sql, 0002_user_xp_snapshots.sql, 0003_leaderboard_indexes.sql, 0004_league_stats_cache.sql, 0005_votes_and_reports_refactor.sql, 0006_rate_limit_expiry.sql, 0007_moderation_events.sql, 0008_hot_query_indexes.sql.
 

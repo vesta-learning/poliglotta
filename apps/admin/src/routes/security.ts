@@ -63,17 +63,17 @@ async function verifyCurrentPassword(passwordHash: string, password: string): Pr
   return await verificaPassword(password, hash, salt)
 }
 
-async function verifyActiveTotpIfEnabled(
+export async function verifyActiveTotpIfEnabled(
   db: D1Database,
   userId: string,
   rawCode: unknown,
   totpEncryptionKey?: string,
-): Promise<{ ok: true; enabled: boolean } | { ok: false; response: Response }> {
+): Promise<{ ok: true; enabled: boolean; storedSecret: string | null } | { ok: false; response: Response }> {
   const row = await db
     .prepare('SELECT secret, enabled, last_step FROM user_totp WHERE user_id = ? AND enabled = 1')
     .bind(userId)
     .first<{ secret: string; enabled: number; last_step: number | null }>()
-  if (!row) return { ok: true, enabled: false }
+  if (!row) return { ok: true, enabled: false, storedSecret: null }
   const code = typeof rawCode === 'string' ? rawCode.trim() : ''
   if (!code) {
     return {
@@ -100,26 +100,27 @@ async function verifyActiveTotpIfEnabled(
     throw err
   }
   const check = await verifyTotpWebCrypto(secret, code, { lastStep: row.last_step })
-  if (!check.valid || check.step === undefined) {
-    return {
-      ok: false,
-      response: Response.json(
-        { error: 'Codice TOTP non valido o già utilizzato', totp_required: true },
-        { status: 401 },
-      ),
-    }
+  // The verification may race a second request or a replacement of the factor.
+  // Only the request that consumes this step on the original row can proceed.
+  if (check.valid && check.step !== undefined) {
+    const storedSecret = totpEncryptionKey?.trim() && !isEncryptedTotpSecret(row.secret)
+      ? await encryptTotpSecret(secret, totpEncryptionKey)
+      : row.secret
+    const consumed = await db.prepare(
+      `UPDATE user_totp SET last_step = ?, secret = ?
+       WHERE user_id = ? AND enabled = 1 AND secret = ?
+         AND (last_step IS NULL OR last_step < ?)
+       RETURNING user_id`,
+    ).bind(check.step, storedSecret, userId, row.secret, check.step).first()
+    if (consumed) return { ok: true, enabled: true, storedSecret }
   }
-  if (totpEncryptionKey?.trim() && !isEncryptedTotpSecret(row.secret)) {
-    const encrypted = await encryptTotpSecret(secret, totpEncryptionKey)
-    await db.prepare('UPDATE user_totp SET last_step = ?, secret = ? WHERE user_id = ?')
-      .bind(check.step, encrypted, userId)
-      .run()
-  } else {
-    await db.prepare('UPDATE user_totp SET last_step = ? WHERE user_id = ?')
-      .bind(check.step, userId)
-      .run()
+  return {
+    ok: false,
+    response: Response.json(
+      { error: 'Codice TOTP non valido o già utilizzato', totp_required: true },
+      { status: 401 },
+    ),
   }
-  return { ok: true, enabled: true }
 }
 
 export async function handleTotpSetup(
@@ -147,7 +148,7 @@ export async function handleTotpSetup(
   const secret = generateBase32Secret(20)
   const storedSecret = await encryptTotpSecret(secret, totpEncryptionKey)
   const now = new Date().toISOString()
-  await db
+  const pending = await db
     .prepare(
       `INSERT INTO user_totp (user_id, secret, enabled, last_step, created_at, verified_at)
        VALUES (?, ?, 0, NULL, ?, NULL)
@@ -156,10 +157,12 @@ export async function handleTotpSetup(
          enabled = 0,
          last_step = NULL,
          created_at = excluded.created_at,
-         verified_at = NULL`,
+         verified_at = NULL
+       WHERE user_totp.enabled = 0 RETURNING user_id`,
     )
     .bind(utente.id, storedSecret, now)
-    .run()
+    .first()
+  if (!pending) return Response.json({ error: 'La 2FA (TOTP) è già attiva' }, { status: 409 })
   const account = user.username || user.email
   return Response.json({
     secret,
@@ -204,18 +207,14 @@ export async function handleTotpVerify(
     return Response.json({ error: 'Codice TOTP non valido' }, { status: 401 })
   }
   const now = new Date().toISOString()
-  if (totpEncryptionKey?.trim() && !isEncryptedTotpSecret(row.secret)) {
-    const encrypted = await encryptTotpSecret(secret, totpEncryptionKey)
-    await db
-      .prepare('UPDATE user_totp SET enabled = 1, last_step = ?, verified_at = ?, secret = ? WHERE user_id = ?')
-      .bind(check.step, now, encrypted, utente.id)
-      .run()
-  } else {
-    await db
-      .prepare('UPDATE user_totp SET enabled = 1, last_step = ?, verified_at = ? WHERE user_id = ?')
-      .bind(check.step, now, utente.id)
-      .run()
-  }
+  const storedSecret = totpEncryptionKey?.trim() && !isEncryptedTotpSecret(row.secret)
+    ? await encryptTotpSecret(secret, totpEncryptionKey)
+    : row.secret
+  const activated = await db.prepare(
+    `UPDATE user_totp SET enabled = 1, last_step = ?, verified_at = ?, secret = ?
+     WHERE user_id = ? AND enabled = 0 AND secret = ? RETURNING user_id`,
+  ).bind(check.step, now, storedSecret, utente.id, row.secret).first()
+  if (!activated) return Response.json({ error: 'Configurazione TOTP cambiata' }, { status: 409 })
   return Response.json({ enabled: true, verified_at: now })
 }
 
@@ -237,8 +236,13 @@ export async function handleTotpDisable(
     }
     const totpCheck = await verifyActiveTotpIfEnabled(db, utente.id, body?.totp_code ?? body?.code, totpEncryptionKey)
     if (!totpCheck.ok) return totpCheck.response
+    const removed = await db.prepare(
+      'DELETE FROM user_totp WHERE user_id = ? AND (enabled = 0 OR secret = ?) RETURNING user_id',
+    ).bind(utente.id, totpCheck.storedSecret).first()
+    if (!removed) return Response.json({ error: 'Configurazione TOTP cambiata o assente' }, { status: 409 })
+  } else {
+    await db.prepare('DELETE FROM user_totp WHERE user_id = ?').bind(utente.id).run()
   }
-  await db.prepare('DELETE FROM user_totp WHERE user_id = ?').bind(utente.id).run()
   return Response.json({ enabled: false })
 }
 

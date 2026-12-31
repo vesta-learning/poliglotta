@@ -2,8 +2,8 @@
 // Pure offline D1 -> Git PR handoff bundle exporter for approved editorial changes,
 // translation drafts, community contributions, and teacher verdicts.
 // Never runs git, never modifies tracked source files directly, and never auto-approves drafts.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { mkdirSync, realpathSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, relative, sep, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { replaceGeneratedFiles } from './atomic-files.mjs'
 import { formatUnifiedDiff } from './export-contrib-patch.mjs'
@@ -19,6 +19,12 @@ function safeJsonParse(raw, fallback = null) {
 }
 
 export function buildEditorialExportBundle(input = {}) {
+  if (Array.isArray(input?.actions)) throw Error('A teacher session log is not a D1 decision export')
+  const keys = ['changes', 'drafts', 'submissions', 'verdicts']
+  if (!input || !keys.some(k => Array.isArray(input[k])) ||
+      keys.some(k => Object.hasOwn(input, k) && !Array.isArray(input[k]))) {
+    throw Error('Expected D1 changes, drafts, submissions or verdicts arrays')
+  }
   const editorialChanges = Array.isArray(input.changes) ? input.changes : []
   const translationDrafts = Array.isArray(input.drafts) ? input.drafts : []
   const contributions = Array.isArray(input.submissions) ? input.submissions : []
@@ -30,7 +36,7 @@ export function buildEditorialExportBundle(input = {}) {
 
   const patchEntries = []
   for (const c of approvedContributions) {
-    const payload = safeJsonParse(c.payload_json ?? c.payload, {})
+    const payload = safeJsonParse(c.fields ?? c.payload_json ?? c.payload, {})
     if (payload && typeof payload.target === 'string' && payload.after !== undefined) {
       patchEntries.push({
         id: String(c.id ?? ''),
@@ -77,7 +83,8 @@ export function renderReviewChecklist(bundle) {
     `- Approved translation drafts: **${c.approved_translation_drafts}**`,
     `- Approved community contributions: **${c.approved_contributions}**`,
     `- Teacher verdicts included: **${c.teacher_verdicts}**`,
-    `- Unified diff patch entries: **${c.patch_entries}**`,
+    `- Illustrative diff entries: **${c.patch_entries}**`,
+    `- Approved contributions requiring manual file mapping: **${c.approved_contributions - c.patch_entries}**`,
     '',
     '## Maintainer Steps (Manual PR Required)',
     '',
@@ -89,27 +96,38 @@ export function renderReviewChecklist(bundle) {
   ].join('\n')
 }
 
-async function fetchFromApi() {
-  const origin = (process.env.POLIGLOTTA_API_ORIGIN || 'https://staff.poliglotta.org').replace(/\/+$/, '')
-  const token = process.env.POLIGLOTTA_TOKEN || ''
-  if (!token) {
-    throw new Error('Set POLIGLOTTA_TOKEN in your environment when using --fetch')
+export async function fetchFromApi(env = process.env, request = (url, opts) => fetch(url, opts)) {
+  const url = new URL(env.POLIGLOTTA_API_ORIGIN || 'https://staff.poliglotta.org')
+  if (url.username || url.password || (url.protocol !== 'https:' &&
+      !(url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)))) {
+    throw Error('Use HTTPS or a local test server')
   }
+  const token = env.POLIGLOTTA_TOKEN
+  if (!token) throw Error('Set POLIGLOTTA_TOKEN in your environment when using --fetch')
   const headers = { Authorization: `Bearer ${token}`, Accept: 'application/json' }
-  const [edRes, contribRes] = await Promise.all([
-    fetch(`${origin}/api/editorial`, { headers }),
-    fetch(`${origin}/api/contrib/submissions?status=approved`, { headers }),
-  ])
-  if (!edRes.ok) throw new Error(`GET /api/editorial failed (${edRes.status})`)
-  if (!contribRes.ok) throw new Error(`GET /api/contrib/submissions failed (${contribRes.status})`)
-  const ed = await edRes.json()
-  const contrib = await contribRes.json()
-  return {
-    changes: ed.changes || [],
-    drafts: ed.drafts || [],
-    submissions: contrib.submissions || [],
-    verdicts: [],
+  const get = async path => {
+    const res = await request(url.origin + path, { headers, redirect: 'error' })
+    if (!res.ok) throw Error(`GET ${path} failed (${res.status})`)
+    return res.json()
   }
+  const ed = await get('/api/editorial')
+  if (!Array.isArray(ed.changes) || !Array.isArray(ed.drafts)) throw Error('Invalid editorial response')
+  const submissions = []
+  let after = ''
+  while (true) {
+    const page = await get('/api/contrib/submissions?status=approved&limit=100&after=' + encodeURIComponent(after))
+    if (!Array.isArray(page.submissions)) throw Error('Invalid submissions response')
+    for (const row of page.submissions) {
+      if (typeof row.id !== 'string' || row.id <= after || row.status !== 'approved') {
+        throw Error('Invalid contribution order or decision')
+      }
+      submissions.push(row)
+      after = row.id
+    }
+    if (page.next_cursor === null) break
+    if (!page.submissions.length || page.next_cursor !== after) throw Error('Missing or inconsistent submissions cursor')
+  }
+  return { changes: ed.changes, drafts: ed.drafts, submissions, verdicts: [] }
 }
 
 function parseArgs(argv) {
@@ -126,16 +144,20 @@ function parseArgs(argv) {
 
 async function runCli() {
   const { inPath, outDir, doFetch } = parseArgs(process.argv.slice(2))
-  if ((!inPath && !doFetch) || !outDir) {
+  if (Boolean(inPath) === doFetch || !outDir) {
     throw new Error('Usage: node scripts/dev/export-d1-editorial.mjs (--in <file.json> | --fetch) --out <dir>')
   }
+  process.umask(0o077)
+  const root = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '../..'))
+  mkdirSync(resolve(outDir), { recursive: true, mode: 0o700 })
+  const targetDir = realpathSync(resolve(outDir))
+  const rel = relative(root, targetDir)
+  if (rel !== '..' && !rel.startsWith('..' + sep)) throw Error('Keep private handoffs outside the repository')
   const raw = doFetch ? await fetchFromApi() : JSON.parse(readFileSync(resolve(inPath), 'utf8'))
   const bundle = buildEditorialExportBundle(raw)
   const patch = bundle.patch_entries.length ? formatUnifiedDiff(bundle.patch_entries) : '# poliglotta-contrib-patch v1\n# (no file-targeted patch entries)\n'
   const checklist = renderReviewChecklist(bundle)
 
-  const targetDir = resolve(outDir)
-  mkdirSync(targetDir, { recursive: true })
   const files = [
     join(targetDir, 'editorial-bundle.json'),
     join(targetDir, 'editorial-changes.patch'),

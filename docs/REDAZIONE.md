@@ -33,3 +33,17 @@ node scripts/dev/translation-agent.mjs submit < bozza.json
 
 5. Invia una bozza per lingua. In caso di 409 rileggi la coda prima di riprovare. Una bozza in attesa o approvata esclude quella lingua dai lavori successivi. Un rifiuto la rimette in coda se la fonte resta approvata. Revoca dalla console il token quando dismetti l'agente.
 6. Verifica ogni traduzione con un revisore della lingua di arrivo. Un amministratore approva o rifiuta. Esporta i risultati, confronta la revisione con i sorgenti correnti e integra i testi nei contenuti versionati. Esegui `npm run verify`, controlla l'anteprima e pubblica con la normale procedura del sito. L'approvazione da sola non modifica il corso. Il client non avvia un modello né pianifica esecuzioni periodiche.
+
+## Dalla dashboard a una PR verificabile
+
+Il resoconto JSON della dashboard elenca fino a 500 azioni nella scheda del browser, separate per account. Può contenere note private. Non contiene tutte le proposte né dimostra che siano state approvate. L’esportatore lo rifiuta. Per preparare la consegna usare una sessione autorizzata in `POLIGLOTTA_TOKEN` oppure un JSON privato con array `changes`, `drafts`, `submissions` o `verdicts`. Eseguire uno dei due comandi in una directory di lavoro fidata dalla radice del progetto.
+
+```bash
+node scripts/dev/export-d1-editorial.mjs --fetch --out "$HOME/.local/share/polyglotta/handoff"
+node scripts/dev/export-d1-editorial.mjs --in "$HOME/.local/share/polyglotta/input.json" --out "$HOME/.local/share/polyglotta/handoff"
+```
+
+- Il recupero online vede solo le modifiche e le bozze accessibili al ruolo corrente. Per i contributi approvati segue le pagine in ordine di ID. Un cambiamento delle decisioni durante la lettura può richiedere un nuovo export. I verdetti sono inclusi solo se forniti nel JSON locale.
+- Confrontare i conteggi della checklist con il JSON. Molti contributi indicano solo un ID e campi testuali. Restano nel JSON per l’associazione manuale al file. Il diff è illustrativo, anche quando sono presenti percorso e testo. Trattare percorsi e contenuti come input esterni. Mai eseguire una patch alla cieca o allegare il fascicolo a una PR pubblica.
+- Nella dashboard la revisione breve identifica il **testo proposto**. Non prova quale versione della fonte abbia letto il docente. Registrare separatamente ID, lingua e impronta di partenza dalla [matrice](FLUSSO_EDITORIALE.md) prima di iniziare. Se manca questo riferimento o la fonte è cambiata, richiedere un nuovo confronto. Controllare anche la corrispondenza dell’ID originale e le opzioni dei quiz.
+- Trasferire solo la modifica verificata e la provenienza pubblicabile, sincronizzare il tracker e aprire la PR. Dopo la valutazione indipendente registrare l’evidenza con le impronte esatte secondo il flusso editoriale. Non trasformare il campo `approved` di D1 in un’approvazione automatica del corso.

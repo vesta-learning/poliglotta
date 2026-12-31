@@ -357,10 +357,17 @@ export async function handleListContribSubmissions(
   const localeFilter = (url.searchParams.get('locale') || '').trim().toLowerCase()
   const courseFilter = (url.searchParams.get('course') || '').trim().toLowerCase()
   const mineOnly = url.searchParams.get('mine') === '1'
-  const limit = Math.max(1, Math.min(100, Number(url.searchParams.get('limit')) || 50))
+  const limit = Math.trunc(Math.max(1, Math.min(100, Number(url.searchParams.get('limit')) || 50)))
+  // Explicit cursor mode keeps exports independent of changes to crowd scores.
+  const cursor = url.searchParams.get('after')
+  if (cursor && !/^[a-zA-Z0-9_-]{1,128}$/.test(cursor)) return jsonError('Cursore non valido')
 
   const clauses: string[] = []
   const params: (string | number)[] = []
+  if (cursor) {
+    clauses.push('c.id > ?')
+    params.push(cursor)
+  }
   if (statusFilter) {
     clauses.push('c.status = ?')
     params.push(statusFilter)
@@ -391,7 +398,7 @@ export async function handleListContribSubmissions(
        LEFT JOIN user_reputation r ON r.user_id = c.user_id
        LEFT JOIN user_elo e ON e.user_id = c.user_id
        ${where}
-       ORDER BY c.crowd_score DESC, c.created_at DESC
+       ORDER BY ${cursor === null ? 'c.crowd_score DESC, c.created_at DESC, c.id' : 'c.id'}
        LIMIT ?`,
     )
     .bind(DEFAULT_ELO, ...params, limit)
@@ -439,6 +446,9 @@ export async function handleListContribSubmissions(
     }
   })
 
+  if (cursor !== null) {
+    return Response.json({ submissions, next_cursor: submissions.length === limit ? submissions.at(-1)?.id : null })
+  }
   return Response.json({ submissions })
 }
 

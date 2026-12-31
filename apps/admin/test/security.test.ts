@@ -767,7 +767,7 @@ test('hashes sessioni.token at rest, encrypts user_totp.secret when keyed, and e
   const userId = (sql.prepare('SELECT user_id FROM user_profiles WHERE username = ?').get('hash_user') as { user_id: string }).user_id
   sql.prepare("INSERT INTO user_totp (user_id, secret, enabled, last_step, created_at, verified_at) VALUES (?, ?, 1, NULL, '2026-01-01', '2026-01-01')").run(userId, plainSecret)
   const legacyLoginCode = await totpCodeWebCrypto(plainSecret)
-  const loginRes = await worker.fetch(
+  const login = () => worker.fetch(
     new Request('https://staff.poliglotta.org/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -775,7 +775,9 @@ test('hashes sessioni.token at rest, encrypts user_totp.secret when keyed, and e
     }),
     runtime,
   )
-  expect(loginRes.status).toBe(200)
+  const logins = await Promise.all([login(), login()])
+  expect(logins.map(r => r.status).sort()).toEqual([200, 401])
+  expect(sql.prepare('SELECT count(*) AS n FROM sessioni').get()).toEqual({ n: 2 })
   const upgradedRow = sql.prepare('SELECT secret FROM user_totp WHERE user_id = ?').get(userId) as { secret: string }
   expect(upgradedRow.secret.startsWith('enc:v1:')).toBe(true)
   expect(recData.token).toBeTruthy()

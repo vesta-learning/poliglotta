@@ -4,7 +4,7 @@
 
 See [editorial workflow](FLUSSO_EDITORIALE.md) for revisions and evidence. 7987 units, 14 pending propagation tasks and 0 example mismatches among indexed variants. Presence does not establish approval.
 
-**Last synced:** `2026-12-31T10:26:17Z` · **Brand:** Poliglotta
+**Last synced:** `2026-12-31T11:15:11Z` · **Brand:** Poliglotta
 
 ## Summary KPIs
 
@@ -683,8 +683,8 @@ Every English lesson slug (180 total: A1 from `content/en/`, A2–C2 from `sourc
   _Wired active dyslexia toggle in scripts/ui/reading-dock.js (15 locales, data-reading-dyslexia=on, legible sans font, line-height 1.9, letter/word spacing, hover reading ruler) persisted in polyglotta.reading.v1; tested in accessibility-page.test.ts._
 - [x] **`a11y-colorblind-palettes`** (ui, medium) — Add colorblind-safe palette presets (Deuteranopia, Protanopia, Tritanopia)\
   _Wired active colorblind toggle in scripts/ui/reading-dock.js backed by Okabe-Ito semantic & CEFR token overrides in scripts/ui/tokens.css (mirrored in globale.css); tested in accessibility-page.test.ts._
-- [x] **`a11y-high-contrast`** (ui, medium) — Add WCAG AAA high-contrast dark mode\
-  _Wired active WCAG AAA high-contrast toggle in scripts/ui/reading-dock.js backed by tokens in scripts/ui/tokens.css (mirrored in globale.css); tested in accessibility-page.test.ts._
+- [x] **`a11y-high-contrast`** (ui, medium) — Add a high-contrast display mode\
+  _The Reading Dock exposes a high-contrast toggle backed by shared tokens. Component tests do not establish WCAG conformance across pages and interaction states._
 - [x] **`a11y-reduced-motion`** (ui, low) — Add in-app reduced-motion toggle in reading dock\
   _Wired active in-app reduced-motion toggle in scripts/ui/reading-dock.js disabling animations/transitions/smooth scrolling in scripts/ui/tokens.css (mirrored in globale.css); tested in accessibility-page.test.ts._
 - [x] **`moderation-concurrency`** (quality, high) — Make all reputation settlements safe under concurrent requests\
@@ -697,7 +697,7 @@ Every English lesson slug (180 total: A1 from `content/en/`, A2–C2 from `sourc
 ### Next Up (In Progress)
 
 - [ ] **`d1-headroom`** (infra, high) — Measure D1 usage and forecast signup capacity\
-  _Live D1 baseline: 319 KB (0 users). Shipped transparent PGZ1 deflate-raw+CRC32 storage (3.6x smaller on realistic snapshots) with a hard 64 KiB stored cap per user and raised the atomic signup trigger to 2,000 accounts (worst-case ~146 MB total < 30% of D1 Free 500 MB; typical 2 KiB snapshots ~21 MB). Investigate at 350 MB or 70% of a daily quota._
+  _Measure actual database size, daily rows read and written, indexes, logs and backups against current account quotas. Include non-progress data and growth before raising signup limits. Do not extrapolate total capacity from a compressed progress sample._
 - [ ] **`translation-coverage-ui`** (quality, high) — Track missing UI strings separately from lesson translations\
   _Build a 15-locale page matrix. Count absent, fallback, stale and reviewed strings separately. Include drawer errors, metadata, accessibility labels and RTL. Verify a suggestion preserves page, locale, source and key. Link the remaining audits._
 
@@ -708,7 +708,7 @@ Every English lesson slug (180 total: A1 from `content/en/`, A2–C2 from `sourc
 - [ ] **`editorial-revision-ledger`** (quality, high) — Verify reviewer authority and record rejections and withdrawals\
   _Unit history and evidence matching are in Git. Verify review URLs, reviewer authorization, conflicts of interest and refusal/withdrawal events. Test with fixtures only._
 - [ ] **`editorial-propagation-kanban`** (i18n, high) — Retain claims across superseded propagation tasks and bridge D1 decisions\
-  _tracker:sync creates one task per pending locale. Add claim history for superseded revisions and an explicit, reviewed import from D1. Never auto-approve or publish._
+  _tracker:sync creates one task per pending locale. The private D1 exporter prepares a review bundle. Bind proposals to their original source hash, reject stale input, preserve claims across revisions and test an explicit reviewed import. Never auto-approve or publish._
 - [ ] **`editorial-example-parity`** (i18n, high) — Review localized context surrounding shared examples\
   _Studio and CI now reuse and compare the English example blocks across all locales. Check local commentary, meaning, introduction and placement in duration and hedging before generalizing._
 - [ ] **`editorial-distractor-feedback`** (assessment, high) — Explain each wrong choice in English practice by stable option ID\
@@ -782,7 +782,7 @@ Every English lesson slug (180 total: A1 from `content/en/`, A2–C2 from `sourc
 - [ ] **`refactor-typed-api-contracts-shared`** (api, medium) — Create shared typed API request/response schemas between apps/admin and UI clients\
   _Define canonical TypeScript/JSDoc contracts for /api/me, /api/reports, /api/proposals, /api/editorial, and /api/contrib/* to eliminate contract drift bugs._
 - [ ] **`ops-d1-automated-backup-restore-drill`** (infra, high) — Automate encrypted D1 snapshot backups and document quarterly restore drills\
-  _Blocked on live Cloudflare D1 production credentials and quarterly drill schedule._
+  _The scheduled and pre-migration workflows now verify a SQLite restore and compare the private SQL object after R2 upload. Plan separate client-side encryption, independent key custody and recovery testing before relying on an offline archive. See restore-rehearsal._
 - [ ] **`arch-offline-pwa-service-worker-cache`** (study, medium) — Add opt-in offline Service Worker caching and web app manifest for calm offline study\
   _Cache visited course levels, fonts, and audio clips locally with explicit cache version invalidation and zero background tracking._
 - [ ] **`ops-synthetic-uptime-and-health-alerts`** (infra, high) — Configure privacy-preserving uptime and /api/health monitoring for poliglotta.org and staff API\

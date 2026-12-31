@@ -1,8 +1,8 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, expect, test } from 'vitest'
-import { isInsideRepo, verifyDumpIntoTempDb } from '../../../scripts/dev/d1-backup-verify.mjs'
+import { archiveVerifiedDump, isInsideRepo, verifyDumpIntoTempDb } from '../../../scripts/dev/d1-backup-verify.mjs'
 
 const temps: string[] = []
 afterEach(() => {
@@ -40,4 +40,42 @@ test('d1-backup-verify supports --sync-local without printing secrets', () => {
   expect(src).toContain('isInsideRepo(targetDb)')
   expect(src).toContain('renameSync(tempDb, targetDb)')
   expect(src).not.toMatch(/console\.log\([^)]*CLOUDFLARE_API_TOKEN/)
+})
+
+test('restore rejects reused databases and checks security tables', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pg-d1-verify-'))
+  temps.push(dir)
+  const dump = join(dir, 'snapshot.sql')
+  const db = join(dir, 'db.sqlite')
+  writeFileSync(dump, 'CREATE TABLE utenti (id TEXT PRIMARY KEY);')
+  expect(verifyDumpIntoTempDb(dump, db).missingTables).toContain('user_totp')
+  expect(() => verifyDumpIntoTempDb(dump, db)).toThrow('empty destination')
+})
+
+test.each(['daily', 'pre-migrate'])('archive %s must read back the exact verified object', kind => {
+  const dir = mkdtempSync(join(tmpdir(), 'pg-r2-'))
+  temps.push(dir)
+  const dump = join(dir, 'snapshot.sql')
+  const env = {
+    CLOUDFLARE_ACCOUNT_ID: 'fixture', CLOUDFLARE_API_TOKEN: 'fixture',
+    D1_BACKUP_R2_BUCKET: 'test-bucket', D1_BACKUP_R2_JURISDICTION: 'eu',
+  }
+  writeFileSync(dump, 'private fixture')
+  let key = ''
+  let bytes = 'changed'
+  const transfer = (_cmd: string, args: string[]) => {
+    expect(args.slice(-2)).toEqual(['--jurisdiction', 'eu'])
+    expect(args[4]).toMatch(new RegExp('^test-bucket/' + kind + '/'))
+    if (args[3] === 'put') key = args[4]
+    else {
+      expect(args[3]).toBe('get')
+      expect(args[4]).toBe(key)
+      writeFileSync(args[6], bytes)
+    }
+  }
+  expect(() => archiveVerifiedDump(dump, kind, {}, transfer)).toThrow('credentials')
+  expect(() => archiveVerifiedDump(dump, kind, env, transfer)).toThrow('mismatch')
+  bytes = 'private fixture'
+  archiveVerifiedDump(dump, kind, env, transfer)
+  expect(readdirSync(dir)).toEqual(['snapshot.sql'])
 })

@@ -1,15 +1,8 @@
 import { constantTimeEqual, generaSalt, generaToken, hashPassword, verificaPassword } from '../auth.ts'
 import type { AccessEnv } from '../access.ts'
-import {
-  decryptTotpSecret,
-  encryptTotpSecret,
-  hashSessionToken,
-  isEncryptedTotpSecret,
-  TotpDecryptError,
-  TotpKeyUnavailableError,
-} from '../crypto.ts'
+import { hashSessionToken } from '../crypto.ts'
+import { verifyActiveTotpIfEnabled } from './security.ts'
 import { assignedRoles, jsonError } from '../lib/http.ts'
-import { verifyTotpWebCrypto } from '../totp.ts'
 import { SESSION_TTL_MS, type UserRole } from './users.ts'
 
 export interface Env extends AccessEnv {
@@ -135,57 +128,20 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
     return jsonError('Credenziali non valide', 401)
   }
 
-  const totpRow = await env.DB.prepare(
-    'SELECT secret, enabled, last_step FROM user_totp WHERE user_id = ? AND enabled = 1',
-  )
-    .bind(user.id)
-    .first<{ secret: string; enabled: number; last_step: number | null }>()
-
-  if (totpRow) {
-    if (!rawTotp) {
-      return Response.json(
-        { error: 'Inserisci il codice a 6 cifre della tua app di autenticazione', totp_required: true },
-        { status: 401 },
-      )
-    }
-    let totpSecret: string
-    try {
-      totpSecret = await decryptTotpSecret(totpRow.secret, env.TOTP_ENCRYPTION_KEY)
-    } catch (err) {
-      if (err instanceof TotpKeyUnavailableError || err instanceof TotpDecryptError) {
-        return Response.json(
-          { error: 'Chiave di cifratura TOTP non disponibile o non valida' },
-          { status: 503 },
-        )
-      }
-      throw err
-    }
-    const verified = await verifyTotpWebCrypto(totpSecret, rawTotp, { lastStep: totpRow.last_step })
-    if (!verified.valid || verified.step === undefined) {
-      return Response.json(
-        { error: 'Codice TOTP non valido o già utilizzato', totp_required: true },
-        { status: 401 },
-      )
-    }
-    if (env.TOTP_ENCRYPTION_KEY?.trim() && !isEncryptedTotpSecret(totpRow.secret)) {
-      const encrypted = await encryptTotpSecret(totpSecret, env.TOTP_ENCRYPTION_KEY)
-      await env.DB.prepare('UPDATE user_totp SET last_step = ?, secret = ? WHERE user_id = ?')
-        .bind(verified.step, encrypted, user.id)
-        .run()
-    } else {
-      await env.DB.prepare('UPDATE user_totp SET last_step = ? WHERE user_id = ?')
-        .bind(verified.step, user.id)
-        .run()
-    }
-  }
+  const factor = await verifyActiveTotpIfEnabled(env.DB, user.id, rawTotp, env.TOTP_ENCRYPTION_KEY)
+  if (!factor.ok) return factor.response
 
   const token = generaToken()
   const storedToken = await hashSessionToken(token)
   const expiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString()
   const session = await env.DB.prepare(
-    'INSERT INTO sessioni (token,user_id,expires_at) SELECT ?,id,? FROM utenti WHERE id=? AND id NOT IN (SELECT editor FROM suspended_editors) RETURNING user_id',
+    `INSERT INTO sessioni (token,user_id,expires_at)
+     SELECT ?,id,? FROM utenti
+     WHERE id=? AND password_hash=? AND id NOT IN (SELECT editor FROM suspended_editors)
+       AND (SELECT secret FROM user_totp WHERE user_id=utenti.id AND enabled=1) IS ?
+     RETURNING user_id`,
   )
-    .bind(storedToken, expiresAt, user.id)
+    .bind(storedToken, expiresAt, user.id, user.password_hash, factor.storedSecret)
     .first()
   if (!session) return Response.json({ error: 'Account non attivo' }, { status: 403 })
 
@@ -199,7 +155,7 @@ export async function handleLogin(req: Request, env: Env): Promise<Response> {
       ruolo: user.ruolo,
       ruoli: await assignedRoles(env.DB, user),
       trusted: Boolean(user.trusted),
-      totp_enabled: Boolean(totpRow),
+      totp_enabled: factor.enabled,
       avatar_px: user.avatar_px ?? null,
       ...(user.studying || user.known
         ? { languages: { studying: JSON.parse(user.studying || '[]'), known: JSON.parse(user.known || '[]') } }

@@ -357,7 +357,7 @@ main table tbody tr:hover td {
   --cefr-c2: #d55e00;
 }
 
-/* WCAG AAA (>= 7:1) high-contrast reading mode */
+/* High-contrast reading mode */
 :root[data-reading-contrast='high'] {
   --carta: #000000;
   --carta-alta: #0a0a0a;

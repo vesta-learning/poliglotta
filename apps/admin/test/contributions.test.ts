@@ -231,3 +231,25 @@ test('UI suggestions stay pending until a separate reviewer decides', async () =
   expect((await decide('tok-alice')).status).toBe(403)
   expect((await decide('tok-teacher-1')).status).toBe(200)
 })
+
+test('cursor listing paginates equal-score submissions without repeats or gaps', async () => {
+  const { call, sql } = fixture()
+  for (const target of ['first', 'second']) {
+    const res = await call('/api/contrib/submit', { token: 'tok-alice', body: {
+      kind: 'translation', course: 'ui', level: 'A1', target_id: 'ui.' + target,
+      source_locale: 'en', target_locale: 'it', license: 'CC-BY-4.0',
+      fields: { source: 'Example', text: 'Esempio' },
+      provenance: { original_work: true, ai_assisted: false, attribution_note: 'Local test' },
+    } })
+    expect(res.status).toBe(201)
+  }
+  const page = async (after: string) => (await call('/api/contrib/submissions?limit=1&after=' + after,
+    { token: 'tok-teacher-1' })).json() as Promise<{next_cursor: string, submissions: {id: string}[]}>
+  const first = await page('')
+  const second = await page(first.next_cursor)
+  expect(first.next_cursor).toBe(first.submissions[0]?.id)
+  expect(second.next_cursor).toBe(second.submissions[0]?.id)
+  expect(first.next_cursor < second.next_cursor).toBe(true)
+  expect(await page(second.next_cursor)).toEqual({ submissions: [], next_cursor: null })
+  sql.close()
+})
