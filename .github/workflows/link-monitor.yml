@@ -1,8 +1,5 @@
 name: External Link Monitor
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 on:
   schedule:
     - cron: '0 6 * * 1'
@@ -15,8 +12,8 @@ jobs:
   check-links:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
@@ -25,7 +22,7 @@ jobs:
         run: node scripts/dev/check-external-links.mjs --live --markdown "$GITHUB_STEP_SUMMARY" --json link-report.json
       - name: Upload link monitor report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: external-link-report
           path: link-report.json

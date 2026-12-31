@@ -62,7 +62,7 @@ SELECT EXISTS(SELECT 1 FROM user_totp
 
 `PKn` indica la posizione nella chiave primaria, `!` il vincolo NOT NULL esplicito. Vincoli CHECK, riferimenti, indici e trigger sono nello [schema](../apps/admin/schema.sql).
 
-Impronta delle sorgenti controllate `3ee99ebe229dfee1705979ee405a99580a196f4d6642042b6e46fdf1ecbd7191`.
+Impronta delle sorgenti controllate `6a05599bcbf43df7b6a857c69874fdfd736f565af7e73081146177e02c382de6`.
 
 Migrazioni confrontate con lo schema da zero — 0001_initial_schema.sql, 0002_user_xp_snapshots.sql, 0003_leaderboard_indexes.sql, 0004_league_stats_cache.sql, 0005_votes_and_reports_refactor.sql, 0006_rate_limit_expiry.sql, 0007_moderation_events.sql, 0008_hot_query_indexes.sql.
 
